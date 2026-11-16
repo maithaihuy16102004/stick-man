@@ -1,0 +1,61 @@
+{
+  "project_id": "ZEUS_EP01_FALL_OF_CRONUS",
+  "job_id": "req_4d4db02aaef5",
+  "engine": "tts_cli (/opt/hatch/bin/tts, Meta Shortwave) — VM stand-in, NOT VieNeu-TTS",
+  "distinct_voices_used": 4,
+  "reuse_warnings": [],
+  "samples": [
+    {
+      "speaker": "Zeus",
+      "script_voice_id": "Đức Trí",
+      "voice": "avocado_v2:ronan",
+      "voice_hint": "giọng nam",
+      "gender": "male",
+      "line_index": 1,
+      "kind": "narration",
+      "text": "Gia đình bạn có thể hơi phức tạp. Nhưng ít nhất, cha bạn chưa từng nuốt sống năm anh chị em của bạn.",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_4d4db02aaef5/voices/line01_Zeus.wav",
+      "mp3_name": "01_Zeus.mp3",
+      "duration_sec": 5.232
+    },
+    {
+      "speaker": "Cronus",
+      "script_voice_id": "Mạnh Dũng",
+      "voice": "avocado_v2:MAI_03",
+      "voice_hint": "giọng nam",
+      "gender": "male",
+      "line_index": 4,
+      "kind": "dialogue",
+      "text": "Nếu không có đứa con nào lớn lên… thì làm sao chúng lật đổ được ta?",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_4d4db02aaef5/voices/line04_Cronus.wav",
+      "mp3_name": "02_Cronus.mp3",
+      "duration_sec": 4.68
+    },
+    {
+      "speaker": "Rhea",
+      "script_voice_id": "AUTO_SELECT_VI_FEMALE",
+      "voice": "avocado_v2:paloma",
+      "voice_hint": "giọng nữ",
+      "gender": "female",
+      "line_index": 8,
+      "kind": "dialogue",
+      "text": "Con phải sống. Một ngày nào đó, con sẽ cứu các anh chị của mình.",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_4d4db02aaef5/voices/line08_Rhea.wav",
+      "mp3_name": "03_Rhea.mp3",
+      "duration_sec": 4.752
+    },
+    {
+      "speaker": "Metis",
+      "script_voice_id": "AUTO_SELECT_VI_FEMALE_DISTINCT",
+      "voice": "avocado_v2:MAI_01",
+      "voice_hint": "giọng nữ",
+      "gender": "female",
+      "line_index": 17,
+      "kind": "dialogue",
+      "text": "Cho cha anh uống thứ này. Phần còn lại, dạ dày của ông ấy sẽ tự giải quyết.",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_4d4db02aaef5/voices/line17_Metis.wav",
+      "mp3_name": "04_Metis.mp3",
+      "duration_sec": 5.088
+    }
+  ]
+}

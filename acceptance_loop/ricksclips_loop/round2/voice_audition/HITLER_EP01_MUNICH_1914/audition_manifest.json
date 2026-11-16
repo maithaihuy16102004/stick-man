@@ -1,0 +1,35 @@
+{
+  "project_id": "HITLER_EP01_MUNICH_1914",
+  "job_id": "req_ede439b89b4d",
+  "engine": "tts_cli (/opt/hatch/bin/tts, Meta Shortwave) — VM stand-in, NOT VieNeu-TTS",
+  "distinct_voices_used": 2,
+  "reuse_warnings": [],
+  "samples": [
+    {
+      "speaker": "Adolf Hitler",
+      "script_voice_id": "Đức Trí",
+      "voice": "avocado_v2:ronan",
+      "voice_hint": "giọng nam",
+      "gender": "male",
+      "line_index": 1,
+      "kind": "narration",
+      "text": "Năm 1914, tôi hai mươi lăm tuổi. Sự nghiệp… chưa có gì đáng kể. Tiền… cũng chẳng có bao nhiêu. Tương lai… khá mù mịt.",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_ede439b89b4d/voices/line01_Adolf Hitler.wav",
+      "mp3_name": "01_Adolf_Hitler.mp3",
+      "duration_sec": 8.4
+    },
+    {
+      "speaker": "Người lính Bavaria",
+      "script_voice_id": "Mạnh Dũng",
+      "voice": "avocado_v2:MAI_03",
+      "voice_hint": "giọng nam",
+      "gender": "male",
+      "line_index": 5,
+      "kind": "dialogue",
+      "text": "Gần như vậy.",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_ede439b89b4d/voices/line05_Người lính Bavaria.wav",
+      "mp3_name": "02_Người_lính_Bavaria.mp3",
+      "duration_sec": 1.248
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "project_id": "req_b3aad2858eb6",
+  "job_id": "req_b3aad2858eb6",
+  "engine": "tts_cli (/opt/hatch/bin/tts, Meta Shortwave) — VM stand-in, NOT VieNeu-TTS",
+  "distinct_voices_used": 3,
+  "reuse_warnings": [],
+  "samples": [
+    {
+      "speaker": "Linh",
+      "script_voice_id": "Thu Hà",
+      "voice": "avocado_v2:paloma",
+      "voice_hint": "giọng nữ",
+      "gender": "female",
+      "line_index": 1,
+      "kind": "narration",
+      "text": "Tôi là Linh, thợ rèn trẻ nhất làng. Sáng hôm đó, tôi tìm thấy một viên đá lạ ngay giữa đường.",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_b3aad2858eb6/voices/line01_Linh.wav",
+      "mp3_name": "01_Linh.mp3",
+      "duration_sec": 6.648
+    },
+    {
+      "speaker": "Ông Ba",
+      "script_voice_id": "Mạnh Dũng",
+      "voice": "avocado_v2:ronan",
+      "voice_hint": "giọng nam",
+      "gender": "male",
+      "line_index": 4,
+      "kind": "dialogue",
+      "text": "Đặt nó xuống đi, nhẹ tay thôi. Nó đã chờ ở đây lâu lắm rồi.",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_b3aad2858eb6/voices/line04_Ông Ba.wav",
+      "mp3_name": "02_Ông_Ba.mp3",
+      "duration_sec": 3.912
+    },
+    {
+      "speaker": "Bé Nam",
+      "script_voice_id": "Minh Quân",
+      "voice": "avocado_v2:MAI_03",
+      "voice_hint": "giọng nam",
+      "gender": "male",
+      "line_index": 6,
+      "kind": "dialogue",
+      "text": "Vì đó là hòn bi ve của con! Con đánh rơi nó xuống lò rèn tuần trước!",
+      "source_wav": "/home/hatch/workspace/agent/jobs/req_b3aad2858eb6/voices/line06_Bé Nam.wav",
+      "mp3_name": "03_Bé_Nam.mp3",
+      "duration_sec": 4.92
+    }
+  ]
+}

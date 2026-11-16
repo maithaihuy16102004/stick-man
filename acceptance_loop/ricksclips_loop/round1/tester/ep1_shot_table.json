@@ -1,0 +1,392 @@
+[
+ {
+  "idx": 0,
+  "scene": 1,
+  "type": "close_up",
+  "start": 0.0,
+  "end": 2.9,
+  "directive": "SC01_SH02",
+  "events": [
+   "SC01_SH02_ACT01",
+   "SC01_SH02_ACT02",
+   "SC01_SH02_ACT03",
+   "SC01_SH02_ACT04"
+  ]
+ },
+ {
+  "idx": 1,
+  "scene": 1,
+  "type": "reaction",
+  "start": 2.9,
+  "end": 5.8,
+  "directive": "SC01_SH03",
+  "events": [
+   "SC01_SH03_ACT01",
+   "SC01_SH03_ACT02",
+   "SC01_SH03_ACT03",
+   "SC01_SH03_ACT04"
+  ]
+ },
+ {
+  "idx": 2,
+  "scene": 1,
+  "type": "establishing",
+  "start": 5.8,
+  "end": 9.06,
+  "directive": "SC01_SH01",
+  "events": [
+   "SC01_SH01_ACT01",
+   "SC01_SH01_ACT02",
+   "SC01_SH01_ACT03",
+   "SC01_SH01_ACT04"
+  ]
+ },
+ {
+  "idx": 3,
+  "scene": 1,
+  "type": "tracking",
+  "start": 9.06,
+  "end": 12.32,
+  "directive": "SC01_SH01",
+  "events": [
+   "SC01_SH01_ACT01",
+   "SC01_SH01_ACT02",
+   "SC01_SH01_ACT03",
+   "SC01_SH01_ACT04"
+  ]
+ },
+ {
+  "idx": 4,
+  "scene": 1,
+  "type": "close_up",
+  "start": 12.32,
+  "end": 15.94,
+  "directive": "SC01_SH01",
+  "events": [
+   "SC01_SH01_ACT01",
+   "SC01_SH01_ACT02",
+   "SC01_SH01_ACT03",
+   "SC01_SH01_ACT04"
+  ]
+ },
+ {
+  "idx": 5,
+  "scene": 2,
+  "type": "medium",
+  "start": 15.94,
+  "end": 16.74,
+  "directive": null,
+  "events": []
+ },
+ {
+  "idx": 6,
+  "scene": 2,
+  "type": "establishing",
+  "start": 16.74,
+  "end": 19.78,
+  "directive": "SC02_SH01",
+  "events": []
+ },
+ {
+  "idx": 7,
+  "scene": 2,
+  "type": "medium",
+  "start": 19.78,
+  "end": 22.82,
+  "directive": "SC02_SH01",
+  "events": []
+ },
+ {
+  "idx": 8,
+  "scene": 2,
+  "type": "close_up",
+  "start": 22.82,
+  "end": 26.21,
+  "directive": "SC02_SH01",
+  "events": []
+ },
+ {
+  "idx": 9,
+  "scene": 3,
+  "type": "object_insert",
+  "start": 26.21,
+  "end": 27.26,
+  "directive": "SC03_SH02",
+  "events": [
+   "SC03_SH02_ACT02",
+   "SC03_SH02_ACT03",
+   "SC03_SH02_ACT04"
+  ]
+ },
+ {
+  "idx": 10,
+  "scene": 3,
+  "type": "medium",
+  "start": 27.26,
+  "end": 29.05,
+  "directive": "SC03_SH03",
+  "events": [
+   "SC03_SH03_ACT01",
+   "SC03_SH03_ACT02",
+   "SC03_SH03_ACT03",
+   "SC03_SH03_ACT04"
+  ]
+ },
+ {
+  "idx": 11,
+  "scene": 3,
+  "type": "object_insert",
+  "start": 29.05,
+  "end": 29.61,
+  "directive": null,
+  "events": []
+ },
+ {
+  "idx": 12,
+  "scene": 3,
+  "type": "medium",
+  "start": 29.61,
+  "end": 32.79,
+  "directive": "SC03_SH01",
+  "events": [
+   "SC03_SH01_ACT01",
+   "SC03_SH01_ACT02",
+   "SC03_SH01_ACT03",
+   "SC03_SH01_ACT04"
+  ]
+ },
+ {
+  "idx": 13,
+  "scene": 3,
+  "type": "object_insert",
+  "start": 32.79,
+  "end": 35.97,
+  "directive": "SC03_SH01",
+  "events": [
+   "SC03_SH01_ACT01",
+   "SC03_SH01_ACT02",
+   "SC03_SH01_ACT03",
+   "SC03_SH01_ACT04"
+  ]
+ },
+ {
+  "idx": 14,
+  "scene": 3,
+  "type": "medium",
+  "start": 35.97,
+  "end": 39.51,
+  "directive": "SC03_SH01",
+  "events": [
+   "SC03_SH01_ACT01",
+   "SC03_SH01_ACT02",
+   "SC03_SH01_ACT03",
+   "SC03_SH01_ACT04"
+  ]
+ },
+ {
+  "idx": 15,
+  "scene": 4,
+  "type": "tracking",
+  "start": 39.51,
+  "end": 42.51,
+  "directive": null,
+  "events": []
+ },
+ {
+  "idx": 16,
+  "scene": 4,
+  "type": "medium",
+  "start": 42.51,
+  "end": 44.78,
+  "directive": "SC04_SH01",
+  "events": [
+   "SC04_SH01_ACT01",
+   "SC04_SH01_ACT02",
+   "SC04_SH01_ACT03",
+   "SC04_SH01_ACT04"
+  ]
+ },
+ {
+  "idx": 17,
+  "scene": 4,
+  "type": "shot_reverse_shot",
+  "start": 44.78,
+  "end": 46.4,
+  "directive": "SC04_SH02",
+  "events": [
+   "SC04_SH02_ACT01",
+   "SC04_SH02_ACT02"
+  ]
+ },
+ {
+  "idx": 18,
+  "scene": 4,
+  "type": "over_the_shoulder",
+  "start": 46.4,
+  "end": 49.22,
+  "directive": "SC04_SH03",
+  "events": [
+   "SC04_SH03_ACT01",
+   "SC04_SH03_ACT02",
+   "SC04_SH03_ACT03"
+  ]
+ },
+ {
+  "idx": 19,
+  "scene": 4,
+  "type": "reaction",
+  "start": 49.22,
+  "end": 51.66,
+  "directive": "SC04_SH04",
+  "events": [
+   "SC04_SH04_ACT01",
+   "SC04_SH04_ACT02",
+   "SC04_SH04_ACT03"
+  ]
+ },
+ {
+  "idx": 20,
+  "scene": 5,
+  "type": "tracking",
+  "start": 51.66,
+  "end": 54.26,
+  "directive": "SC05_SH02",
+  "events": [
+   "SC05_SH02_ACT01",
+   "SC05_SH02_ACT02",
+   "SC05_SH02_ACT03",
+   "SC05_SH02_ACT04",
+   "SC05_SH02_ACT05"
+  ]
+ },
+ {
+  "idx": 21,
+  "scene": 5,
+  "type": "establishing",
+  "start": 54.26,
+  "end": 56.93,
+  "directive": "SC05_SH01",
+  "events": []
+ },
+ {
+  "idx": 22,
+  "scene": 5,
+  "type": "tracking",
+  "start": 56.93,
+  "end": 59.6,
+  "directive": "SC05_SH01",
+  "events": []
+ },
+ {
+  "idx": 23,
+  "scene": 5,
+  "type": "object_insert",
+  "start": 59.6,
+  "end": 62.27,
+  "directive": "SC05_SH01",
+  "events": []
+ },
+ {
+  "idx": 24,
+  "scene": 5,
+  "type": "medium",
+  "start": 62.27,
+  "end": 65.29,
+  "directive": "SC05_SH01",
+  "events": []
+ },
+ {
+  "idx": 25,
+  "scene": 6,
+  "type": "tracking",
+  "start": 65.29,
+  "end": 67.69,
+  "directive": "SC06_SH02",
+  "events": [
+   "SC06_SH02_ACT01",
+   "SC06_SH02_ACT02",
+   "SC06_SH02_ACT03",
+   "SC06_SH02_ACT04"
+  ]
+ },
+ {
+  "idx": 26,
+  "scene": 6,
+  "type": "close_up",
+  "start": 67.69,
+  "end": 68.89,
+  "directive": "SC06_SH03",
+  "events": [
+   "SC06_SH03_ACT02",
+   "SC06_SH03_ACT03",
+   "SC06_SH03_ACT04"
+  ]
+ },
+ {
+  "idx": 27,
+  "scene": 6,
+  "type": "close_up",
+  "start": 68.89,
+  "end": 71.89,
+  "directive": "SC06_SH04",
+  "events": [
+   "SC06_SH04_ACT01",
+   "SC06_SH04_ACT03",
+   "SC06_SH04_ACT04",
+   "SC06_SH04_ACT05"
+  ]
+ },
+ {
+  "idx": 28,
+  "scene": 6,
+  "type": "establishing",
+  "start": 71.89,
+  "end": 74.55,
+  "directive": "SC06_SH01",
+  "events": [
+   "SC06_SH01_ACT02"
+  ]
+ },
+ {
+  "idx": 29,
+  "scene": 6,
+  "type": "tracking",
+  "start": 74.55,
+  "end": 77.21,
+  "directive": "SC06_SH01",
+  "events": [
+   "SC06_SH01_ACT02"
+  ]
+ },
+ {
+  "idx": 30,
+  "scene": 6,
+  "type": "medium",
+  "start": 77.21,
+  "end": 79.87,
+  "directive": "SC06_SH01",
+  "events": [
+   "SC06_SH01_ACT02"
+  ]
+ },
+ {
+  "idx": 31,
+  "scene": 6,
+  "type": "close_up",
+  "start": 79.87,
+  "end": 82.87,
+  "directive": "SC06_SH01",
+  "events": [
+   "SC06_SH01_ACT02"
+  ]
+ },
+ {
+  "idx": 32,
+  "scene": 6,
+  "type": "establishing",
+  "start": 82.87,
+  "end": 85.87,
+  "directive": null,
+  "events": []
+ }
+]

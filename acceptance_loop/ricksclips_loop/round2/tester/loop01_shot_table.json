@@ -1,0 +1,316 @@
+[
+ {
+  "index": 0,
+  "scene": 1,
+  "type": "close_up",
+  "start": 0.0,
+  "end": 2.0,
+  "actor": "Linh",
+  "directive": "SC01_SH02",
+  "camera_angle": "eye_level",
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn"
+  ],
+  "expression": null
+ },
+ {
+  "index": 1,
+  "scene": 1,
+  "type": "tracking",
+  "start": 2.0,
+  "end": 3.4,
+  "actor": "Bé Nam",
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn"
+  ],
+  "expression": null
+ },
+ {
+  "index": 2,
+  "scene": 1,
+  "type": "medium",
+  "start": 3.4,
+  "end": 4.8,
+  "actor": "Linh",
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn"
+  ],
+  "expression": null
+ },
+ {
+  "index": 3,
+  "scene": 1,
+  "type": "establishing",
+  "start": 4.8,
+  "end": 10.91,
+  "actor": null,
+  "directive": "SC01_SH01",
+  "camera_angle": "high_angle",
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn"
+  ],
+  "expression": null
+ },
+ {
+  "index": 4,
+  "scene": 2,
+  "type": "close_up",
+  "start": 10.91,
+  "end": 14.71,
+  "actor": "Ông Ba",
+  "directive": "SC02_SH02",
+  "camera_angle": "eye_level",
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn"
+  ],
+  "expression": null
+ },
+ {
+  "index": 5,
+  "scene": 2,
+  "type": "object_insert",
+  "start": 14.71,
+  "end": 15.71,
+  "actor": null,
+  "directive": "SC02_SH03",
+  "camera_angle": "high_angle",
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn"
+  ],
+  "expression": null
+ },
+ {
+  "index": 6,
+  "scene": 2,
+  "type": "establishing",
+  "start": 15.71,
+  "end": 19.11,
+  "actor": null,
+  "directive": "SC02_SH01",
+  "camera_angle": "high_angle",
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn"
+  ],
+  "expression": null
+ },
+ {
+  "index": 7,
+  "scene": 2,
+  "type": "reaction",
+  "start": 19.11,
+  "end": 22.85,
+  "actor": null,
+  "directive": "SC02_SH01",
+  "camera_angle": "high_angle",
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn"
+  ],
+  "expression": null
+ },
+ {
+  "index": 8,
+  "scene": 3,
+  "type": "tracking",
+  "start": 22.85,
+  "end": 24.45,
+  "actor": "Linh",
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa"
+  ],
+  "expression": null
+ },
+ {
+  "index": 9,
+  "scene": 3,
+  "type": "medium",
+  "start": 24.45,
+  "end": 25.65,
+  "actor": "Linh",
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa"
+  ],
+  "expression": null
+ },
+ {
+  "index": 10,
+  "scene": 3,
+  "type": "over_the_shoulder",
+  "start": 25.65,
+  "end": 28.75,
+  "actor": null,
+  "directive": "SC03_SH01",
+  "camera_angle": "over_shoulder",
+  "props": [
+   "viên_đá_lửa"
+  ],
+  "expression": null
+ },
+ {
+  "index": 11,
+  "scene": 3,
+  "type": "reaction",
+  "start": 28.75,
+  "end": 32.19,
+  "actor": null,
+  "directive": "SC03_SH01",
+  "camera_angle": "over_shoulder",
+  "props": [
+   "viên_đá_lửa"
+  ],
+  "expression": null
+ },
+ {
+  "index": 12,
+  "scene": 3,
+  "type": "medium",
+  "start": 32.19,
+  "end": 36.81,
+  "actor": null,
+  "directive": "SC03_SH02",
+  "camera_angle": "eye_level",
+  "props": [
+   "viên_đá_lửa"
+  ],
+  "expression": null
+ },
+ {
+  "index": 13,
+  "scene": 4,
+  "type": "medium",
+  "start": 36.81,
+  "end": 38.01,
+  "actor": "Ông Ba",
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn",
+   "khiên_gỗ"
+  ],
+  "expression": null
+ },
+ {
+  "index": 14,
+  "scene": 4,
+  "type": "medium",
+  "start": 38.01,
+  "end": 39.21,
+  "actor": "Bé Nam",
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn",
+   "khiên_gỗ"
+  ],
+  "expression": null
+ },
+ {
+  "index": 15,
+  "scene": 4,
+  "type": "medium",
+  "start": 39.21,
+  "end": 41.01,
+  "actor": "Linh",
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn",
+   "khiên_gỗ"
+  ],
+  "expression": null
+ },
+ {
+  "index": 16,
+  "scene": 4,
+  "type": "medium",
+  "start": 41.01,
+  "end": 44.65,
+  "actor": null,
+  "directive": "SC04_SH01",
+  "camera_angle": "eye_level",
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn",
+   "khiên_gỗ"
+  ],
+  "expression": null
+ },
+ {
+  "index": 17,
+  "scene": 4,
+  "type": "reaction",
+  "start": 44.65,
+  "end": 49.13,
+  "actor": null,
+  "directive": "SC04_SH02",
+  "camera_angle": "eye_level",
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn",
+   "khiên_gỗ"
+  ],
+  "expression": "happy"
+ },
+ {
+  "index": 18,
+  "scene": 4,
+  "type": "reaction",
+  "start": 49.13,
+  "end": 52.4,
+  "actor": null,
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn",
+   "khiên_gỗ"
+  ],
+  "expression": "happy"
+ },
+ {
+  "index": 19,
+  "scene": 4,
+  "type": "medium",
+  "start": 52.4,
+  "end": 56.03,
+  "actor": null,
+  "directive": null,
+  "camera_angle": null,
+  "props": [
+   "viên_đá_lửa",
+   "búa_rèn",
+   "khiên_gỗ"
+  ],
+  "expression": "happy"
+ },
+ {
+  "index": 20,
+  "scene": 4,
+  "type": "establishing",
+  "start": 56.03,
+  "end": 59.03,
+  "actor": null,
+  "directive": null,
+  "camera_angle": null,
+  "props": [],
+  "expression": null
+ }
+]
