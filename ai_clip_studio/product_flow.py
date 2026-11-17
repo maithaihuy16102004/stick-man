@@ -76,7 +76,9 @@ from .production_errors import (
     wrap_exception)
 from .prop_system import ForbiddenPropTransition, SemanticPropTracker
 from .reference_crawl import fetch_reference
+from .meme_overlays import validate_meme_overlays, vetoed_shot_indices
 from .reference_popups import (
+    deterministic_place_decisions,
     popup_point_events,
     resolve_shot_popups,
     resolve_speaker_ids,
@@ -92,7 +94,7 @@ from .qa_gates import (
     CharacterArtGate, CreativeGate, TechnicalGate, combine, probe_video,
     script_hash,
 )
-from .subtitles import FONT_PX, phrase_windows, split_subtitle
+from .subtitles import FONT_PX, phrase_windows, split_subtitle, subs_to_srt
 from .timeline import (
     TimelineLine, build_timeline, measure_wav_duration,
 )
@@ -227,6 +229,18 @@ def build_frame_symlinks(frames: list, out_dir: Path) -> str:
         except FileExistsError:
             pass
     return str(out_dir / "f%04d.png")
+
+
+def ffmpeg_mux_timeout_sec(n_frames: int) -> int:
+    """Wall-clock budget for the stage-11 ffmpeg mux, in seconds.
+
+    The mux encodes every frame at 2 threads; a fixed 600s cap
+    killed job req_9e34a777e4a2 (9751 frames, encode still
+    running past 10 minutes). The budget scales with the frame
+    count at 0.25s/frame plus a 120s margin, floored at 600s so
+    short jobs keep the old cap. 9751 frames -> ~2560s.
+    """
+    return max(600, int(n_frames * 0.25) + 120)
 
 
 def _mix_audio_legacy(job_dir: Path, timeline_entries: list[dict],
@@ -1916,31 +1930,69 @@ def run_product_job(script_text: str, job_dir: Path, *,
               f"measured, no truncation (guard: voice <= timeline)")
 
         # --- 6b. Reference pop-ups (crawl feature) -------------------
-        # Gemini's line-keyed decisions (package["gemini_reference_
-        # popups"], only present when enrichment ran) resolve to
-        # shot-keyed records with crawled images, against the REAL
-        # shot plan above (shot text/start/duration are measured).
+        # Two decision sources resolve to shot-keyed records with
+        # images, against the REAL shot plan above (shot text/
+        # start/duration are measured):
+        # - the DETERMINISTIC place pass: every registry LOCATION
+        #   whose name the speaker says gets a decision. It runs
+        #   on every job (no Gemini, no enrichment flag): coverage
+        #   of named places is a product guarantee, not a model
+        #   judgment. It owns its lines: a Gemini decision on a
+        #   line it covers is dropped.
+        # - Gemini's line-keyed decisions (package["gemini_
+        #   reference_popups"], only present when enrichment ran).
+        # Every fetch goes through the crawl gates: the relevance
+        # gate (primary query + trigger), the commercial-use
+        # license allowlist, and the quality floor (see
+        # reference_crawl + the standing meme/crawl policy).
         # A decision that does not survive validation, or whose
-        # crawl finds nothing, drops with a recorded reason --
-        # never a substitute image, never a failed job. The
-        # records attach to the package for the renderer (card),
-        # stage 7a (POINT events) and the audio stage (pop SFX).
+        # image acquisition finds nothing, drops with a recorded
+        # reason -- never a substitute image, never a failed job.
+        # CRAWL-ONLY: real and fictional places alike are
+        # crawled (film stills/photos for fictional places,
+        # through the same strict relevance gate, with
+        # film/still-oriented query variants); nothing in this
+        # flow illustrates. The records attach to the package
+        # for the renderer (card), stage 7a (POINT events) and
+        # the audio stage (pop SFX).
         _gemini_popups = package.get("gemini_reference_popups") or []
+        _locations = package.get("v1_locations") or []
+        _deterministic = deterministic_place_decisions(
+            _locations, shots, _gemini_popups)
+        _covered_lines = {d["line_index"] for d in _deterministic}
+        _kept_gemini = [g for g in _gemini_popups
+                        if isinstance(g, dict)
+                        and g.get("line_index") not in _covered_lines]
+        _all_popups = _deterministic + _kept_gemini
         _popup_records: list[dict] = []
         _popup_dropped: list[dict] = []
-        if _gemini_popups:
+        # Script-declared pop-up specs (CONSTRAINT bullets on the
+        # shot directives): explicit query/caption/duration and
+        # no-popup/reference-only vetoes enrich the decisions
+        # mapped to those shots (see resolve_shot_popups).
+        _popup_specs = {}
+        for _directive in package.get("shot_directives") or []:
+            if (isinstance(_directive, dict) and _directive.get("shot_id")
+                    and isinstance(_directive.get("popup_spec"), dict)):
+                _popup_specs[_directive["shot_id"]] = \
+                    _directive["popup_spec"]
+        if _all_popups:
             _popup_records, _popup_dropped = resolve_shot_popups(
-                _gemini_popups, shots, fetch_fn=fetch_reference,
-                cache_dir=_reference_cache_dir())
+                _all_popups, shots, fetch_fn=fetch_reference,
+                cache_dir=_reference_cache_dir(),
+                locations=_locations, popup_specs=_popup_specs)
         package["reference_popups"] = _popup_records
         (job_dir / "reference_popups.json").write_text(json.dumps(
             {"records": _popup_records, "dropped": _popup_dropped,
-             "decisions": len(_gemini_popups)},
+             "decisions": len(_all_popups),
+             "deterministic": len(_deterministic),
+             "gemini_kept": len(_kept_gemini)},
             indent=2, ensure_ascii=False), encoding="utf-8")
         stage("reference_popups", "done",
               f"{len(_popup_records)} cards, "
               f"{len(_popup_dropped)} dropped, "
-              f"{len(_gemini_popups)} Gemini decisions")
+              f"{len(_deterministic)} deterministic + "
+              f"{len(_kept_gemini)} Gemini decisions")
 
         # --- 6c. Costume states (costume system) ---------------------
         # Per-shot costume resolution over the directive order, from
@@ -1958,6 +2010,43 @@ def run_product_job(script_text: str, job_dir: Path, *,
         stage("costume_states", "done",
               f"{len(_costume_plan['states'])} characters with "
               f"variants, {len(_costume_plan['gaps'])} gaps")
+
+        # --- 6d. Visual meme overlays --------------------------------
+        # Placement decisions (package["meme_decisions"], produced
+        # by a script cue, Gemini enrichment, or a deterministic
+        # humor pass) validate against the real shot plan: shot
+        # exists, image loads, window inside the shot, one overlay
+        # per shot, MEME_POLICY + MEME_MAX_PER_MINUTE from v1_meta,
+        # plus the standing meme/crawl policy guards (0.5-1.5s
+        # window, forbidden-context veto, relevance backstop, no
+        # repeated templates -- see meme_overlays). The density
+        # cap is a MAXIMUM, never a quota: no producer yet means
+        # no decisions means no overlays -- the stage is the seam,
+        # not the placement itself. MEME_MODE (v1_meta) gates the
+        # AUTOMATIC producers only: NONE means the pipeline
+        # invents no placements, while script-marked OPTIONAL_MEME
+        # slots still validate here under the policy guards. The
+        # effective mode is recorded in meme_overlays.json.
+        # Records attach to the package for the renderer.
+        _meme_meta = package.get("v1_meta") or {}
+        _vetoed = vetoed_shot_indices(
+            shots, package.get("shot_directives"),
+            package.get("v1_characters"))
+        _meme_records, _meme_dropped = validate_meme_overlays(
+            package.get("meme_decisions") or [], shots,
+            meme_policy=_meme_meta.get("meme_policy"),
+            max_per_minute=_meme_meta.get("meme_max_per_minute"),
+            total_duration_sec=timeline.total_duration_sec,
+            vetoed_shots=_vetoed)
+        package["meme_overlays"] = _meme_records
+        (job_dir / "meme_overlays.json").write_text(json.dumps(
+            {"policy": "MEME_AND_CRAWL_POLICY v1 (Mai 2026-11-17)",
+             "meme_mode": _meme_meta.get("meme_mode", "CONTEXT_AWARE"),
+             "records": _meme_records, "dropped": _meme_dropped},
+            indent=2, ensure_ascii=False), encoding="utf-8")
+        stage("meme_overlays", "done",
+              f"{len(_meme_records)} overlays, "
+              f"{len(_meme_dropped)} dropped")
 
         # --- 7a. Action compilation (W4: real spans, authoritative) --
         # The stage-5 animation plan used estimated durations; this
@@ -2352,6 +2441,12 @@ def run_product_job(script_text: str, job_dir: Path, *,
                      "phrase": _window["phrase"]})
         (job_dir / "subtitles.json").write_text(json.dumps(
             subs, indent=2, ensure_ascii=False), encoding="utf-8")
+        # The SRT sidecar carries the SAME timing-accurate windows
+        # (never re-derived): Mai adds subtitles herself on
+        # YouTube from this file, and the renderer burns nothing
+        # by default (burn_subtitles job flag, stage 10).
+        (job_dir / "subtitles.srt").write_text(
+            subs_to_srt(subs), encoding="utf-8")
         # Freeze the unified schedule: every later stage reads it,
         # none may move it. A scheduling conflict fails the job here
         # (explicit rebuild, never a silent overwrite).
@@ -2396,8 +2491,13 @@ def run_product_job(script_text: str, job_dir: Path, *,
             "width": 1920, "height": 1080, "fps": FPS,
         }
         frames_dir = job_dir / "frames"
+        # Burned-in subtitles default OFF (job config
+        # "burn_subtitles" opts in): the SRT sidecar from stage 9
+        # carries the timing, and QA validates that file.
+        _burn_subtitles = bool(job.config.get("burn_subtitles", False))
         render = render_product_video(package, timeline_entries, frames_dir,
-                                      workers=2, shots=shots)
+                                      workers=2, shots=shots,
+                                      burn_subtitles=_burn_subtitles)
         job.renderer_info["frames"] = render["n_frames"]
         job.renderer_info["duration_sec"] = render["duration_sec"]
         job.renderer_info["rig_violations"] = len(render["violations"])
@@ -2411,7 +2511,7 @@ def run_product_job(script_text: str, job_dir: Path, *,
         # so the delivery package is self-contained.
         stills = render_storyboard_stills(
             package, timeline_entries, job_dir / "storyboard",
-            shots=shots)
+            shots=shots, burn_subtitles=_burn_subtitles)
         job.renderer_info["storyboard_stills"] = len(stills)
         (job_dir / "renderer_info.json").write_text(json.dumps(
             job.renderer_info, indent=2, ensure_ascii=False),
@@ -2452,7 +2552,9 @@ def run_product_job(script_text: str, job_dir: Path, *,
                "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                "-t", f"{render['duration_sec']:.3f}",
                "-movflags", "+faststart", str(mp4)]
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                           timeout=ffmpeg_mux_timeout_sec(
+                               render["n_frames"]))
         if r.returncode != 0 or not mp4.exists():
             raise RuntimeError(f"ffmpeg mux failed: {r.stderr[:500]}")
         job.mp4_path = str(mp4)
@@ -2647,16 +2749,38 @@ def run_product_job(script_text: str, job_dir: Path, *,
             return job
 
         # --- 14. Creative QA (never self-awarded) -----------------------
+        # Subtitle evidence follows the burn flag: with burn-in OFF
+        # there is no font on any frame to measure, so readability
+        # is judged on the sidecar's phrase structure + the MP4
+        # verifier's subtitle-timing validation (stage 12b), never
+        # on a font size that was never painted.
+        if _burn_subtitles:
+            _subtitle_evidence = {
+                "type": "frame_inspection",
+                "font_sizes_px": [FONT_PX] * len(subs),
+                "max_lines": 2}
+        else:
+            _sub_records = verification.get("subtitles") or []
+            _sub_failures = [
+                f for f in verification.get("failures", [])
+                if str(f).startswith("subtitle line")]
+            _subtitle_evidence = {
+                "type": "sidecar_only",
+                "burn_subtitles": False,
+                "phrases": sum(len(s["phrases"]) for s in subs),
+                "max_lines": 2,
+                "sidecar": "subtitles.srt",
+                "timing_validated": bool(_sub_records)
+                and not _sub_failures
+                and all(r.get("status") == "measured"
+                        for r in _sub_records)}
         creative = CreativeGate().evaluate(
             {c: None for c in
              ("character_art", "environment_art", "cinematography",
               "animation_quality", "acting_expressions",
               "visual_storytelling", "composition", "lighting",
               "audio_experience", "subtitle_readability")},
-            {"subtitle_readability": {
-                "type": "frame_inspection",
-                "font_sizes_px": [FONT_PX] * len(subs),
-                "max_lines": 2},
+            {"subtitle_readability": _subtitle_evidence,
              "audio_experience": {
                 "type": "audio_measurement",
                 "pronunciation_verified": False,
