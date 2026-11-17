@@ -1,0 +1,1018 @@
+{
+  "entries": [
+    {
+      "shot_id": "SC01_SH01",
+      "directive": {
+        "shot_type": "establishing",
+        "camera_angle": "high_angle",
+        "camera_movement": "TRACKING",
+        "camera": "WIDE_ESTABLISHING",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 1,
+        "line_index": 1
+      },
+      "shot_type_resolved": "establishing",
+      "camera_position": [
+        0.0,
+        5.174394481749037,
+        6.360360721173195
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "high_angle",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 32.0,
+        "radius": 7.5
+      },
+      "framing": {
+        "shot_type": "establishing",
+        "crop_scale": 1.0,
+        "focus": "two_shot_center",
+        "composition_rules": [
+          "wide_frame",
+          "horizon_upper_third",
+          "depth_layers"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "TRACKING",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "within-shot movement is not executed: camera fixed within a shot, framing changes by hard cut (Mai verdict 2026-11-12; channel study R9). camera_at() geometry kept for preview only."
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC01_SH02",
+      "directive": {
+        "shot_type": "close_up",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "MEDIUM_CLOSEUP",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": "EP01_FP_01 — “Tiền…”",
+        "scene": 1,
+        "line_index": null
+      },
+      "shot_type_resolved": "close_up",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "close_up",
+        "crop_scale": 2.6,
+        "focus": "subject_head",
+        "composition_rules": [
+          "headroom",
+          "rule_of_thirds",
+          "eye_line"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC01_SH03",
+      "directive": {
+        "shot_type": "reaction",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "CLOSEUP_REACTION",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": "EP01_FP_01 — “Tương lai…”",
+        "scene": 1,
+        "line_index": null
+      },
+      "shot_type_resolved": "reaction",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "reaction",
+        "crop_scale": 2.6,
+        "focus": "subject_head",
+        "composition_rules": [
+          "headroom",
+          "eye_line",
+          "rule_of_thirds"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [
+        "same viewpoint as previous shot: repeated framing, not a new angle (counts as one angle)"
+      ],
+      "errors": []
+    },
+    {
+      "shot_id": "SC02_SH01",
+      "directive": {
+        "shot_type": "establishing",
+        "camera_angle": "birds_eye",
+        "camera_movement": "DOLLY_IN",
+        "camera": "HISTORICAL_MAP_OVERVIEW",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 2,
+        "line_index": 2
+      },
+      "shot_type_resolved": "establishing",
+      "camera_position": [
+        0.0,
+        7.822106946441952,
+        3.5210367208941813
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "birds_eye",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 62.0,
+        "radius": 7.5
+      },
+      "framing": {
+        "shot_type": "establishing",
+        "crop_scale": 1.0,
+        "focus": "two_shot_center",
+        "composition_rules": [
+          "wide_frame",
+          "horizon_upper_third",
+          "depth_layers"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "DOLLY_IN",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "within-shot movement is not executed: camera fixed within a shot, framing changes by hard cut (Mai verdict 2026-11-12; channel study R9). camera_at() geometry kept for preview only."
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC03_SH01",
+      "directive": {
+        "shot_type": "medium",
+        "camera_angle": "eye_level",
+        "camera_movement": "DOLLY_IN",
+        "camera": "MEDIUM_SIDE_SHOT",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 3,
+        "line_index": 3
+      },
+      "shot_type_resolved": "medium",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "medium",
+        "crop_scale": 1.0,
+        "focus": "subject_full",
+        "composition_rules": [
+          "waist_up",
+          "headroom",
+          "rule_of_thirds"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "DOLLY_IN",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "within-shot movement is not executed: camera fixed within a shot, framing changes by hard cut (Mai verdict 2026-11-12; channel study R9). camera_at() geometry kept for preview only."
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC03_SH02",
+      "directive": {
+        "shot_type": "object_insert",
+        "camera_angle": "high_angle",
+        "camera_movement": "STATIC",
+        "camera": "OBJECT_INSERT_CLOSEUP",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": "EP01_FP_03 — “nộp đơn”",
+        "scene": 3,
+        "line_index": null
+      },
+      "shot_type_resolved": "object_insert",
+      "camera_position": [
+        0.0,
+        3.778698435648752,
+        4.126780146552839
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "high_angle",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 32.0,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "object_insert",
+        "crop_scale": 3.4,
+        "focus": "object",
+        "composition_rules": [
+          "centered_object",
+          "fill_frame",
+          "detail_visible"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC03_SH03",
+      "directive": {
+        "shot_type": "medium",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "MEDIUM_SHOT",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 3,
+        "line_index": null
+      },
+      "shot_type_resolved": "medium",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "medium",
+        "crop_scale": 1.0,
+        "focus": "subject_full",
+        "composition_rules": [
+          "waist_up",
+          "headroom",
+          "rule_of_thirds"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC04_SH01",
+      "directive": {
+        "shot_type": "medium",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "MEDIUM_TWO_SHOT",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 4,
+        "line_index": 4
+      },
+      "shot_type_resolved": "medium",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "medium",
+        "crop_scale": 1.0,
+        "focus": "subject_full",
+        "composition_rules": [
+          "waist_up",
+          "headroom",
+          "rule_of_thirds"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [
+        "same viewpoint as previous shot: repeated framing, not a new angle (counts as one angle)"
+      ],
+      "errors": []
+    },
+    {
+      "shot_id": "SC04_SH02",
+      "directive": {
+        "shot_type": "shot_reverse_shot",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "CLOSEUP_REVERSE",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": false,
+        "trigger": null,
+        "scene": 4,
+        "line_index": 5
+      },
+      "shot_type_resolved": "shot_reverse_shot",
+      "camera_position": [
+        -1.4832815729997475,
+        2.0,
+        4.565071278216736
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": -18.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "shot_reverse_shot",
+        "crop_scale": 1.6,
+        "focus": "subject_head",
+        "composition_rules": [
+          "eye_line_match",
+          "rule_of_thirds",
+          "headroom"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC04_SH03",
+      "directive": {
+        "shot_type": "over_the_shoulder",
+        "camera_angle": "over_shoulder",
+        "camera_movement": "STATIC",
+        "camera": "OVER_THE_SHOULDER",
+        "location_override": null,
+        "subject": "Adolf Hitler",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 4,
+        "line_index": 6
+      },
+      "shot_type_resolved": "over_the_shoulder",
+      "camera_position": [
+        1.4534635013722756,
+        2.0,
+        4.2381484457228495
+      ],
+      "target": [
+        -0.8,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "over_shoulder",
+        "azimuth_deg": 28.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "over_the_shoulder",
+        "crop_scale": 1.0,
+        "focus": "subject_head",
+        "composition_rules": [
+          "foreground_shoulder_soft",
+          "subject_in_focus",
+          "rule_of_thirds"
+        ]
+      },
+      "subject": "Adolf Hitler",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC04_SH04",
+      "directive": {
+        "shot_type": "reaction",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "CLOSEUP_REACTION",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 4,
+        "line_index": 7
+      },
+      "shot_type_resolved": "reaction",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "reaction",
+        "crop_scale": 2.6,
+        "focus": "subject_head",
+        "composition_rules": [
+          "headroom",
+          "eye_line",
+          "rule_of_thirds"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC05_SH01",
+      "directive": {
+        "shot_type": "establishing",
+        "camera_angle": "birds_eye",
+        "camera_movement": "STATIC",
+        "camera": "HISTORICAL_MAP_OVERVIEW",
+        "location_override": "LOC_EUROPE_MAP",
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 5,
+        "line_index": 8
+      },
+      "shot_type_resolved": "establishing",
+      "camera_position": [
+        0.0,
+        7.822106946441952,
+        3.5210367208941813
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "birds_eye",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 62.0,
+        "radius": 7.5
+      },
+      "framing": {
+        "shot_type": "establishing",
+        "crop_scale": 1.0,
+        "focus": "two_shot_center",
+        "composition_rules": [
+          "wide_frame",
+          "horizon_upper_third",
+          "depth_layers"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": "LOC_EUROPE_MAP",
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [
+        "location override: LOC_EUROPE_MAP"
+      ],
+      "errors": []
+    },
+    {
+      "shot_id": "SC05_SH02",
+      "directive": {
+        "shot_type": "tracking",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "WIDE_TRACKING",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": "EP01_FP_08 — “Trung đoàn Bộ binh”",
+        "scene": 5,
+        "line_index": null
+      },
+      "shot_type_resolved": "tracking",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "tracking",
+        "crop_scale": 1.0,
+        "focus": "subject_full",
+        "composition_rules": [
+          "subject_left_third",
+          "headroom",
+          "motion_continuity"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC06_SH01",
+      "directive": {
+        "shot_type": "establishing",
+        "camera_angle": "high_angle",
+        "camera_movement": "PAN_RIGHT",
+        "camera": "WIDE_ENVIRONMENTAL_ESTABLISHING",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 6,
+        "line_index": 9
+      },
+      "shot_type_resolved": "establishing",
+      "camera_position": [
+        0.0,
+        5.174394481749037,
+        6.360360721173195
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "high_angle",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 32.0,
+        "radius": 7.5
+      },
+      "framing": {
+        "shot_type": "establishing",
+        "crop_scale": 1.0,
+        "focus": "two_shot_center",
+        "composition_rules": [
+          "wide_frame",
+          "horizon_upper_third",
+          "depth_layers"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "PAN_RIGHT",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "within-shot movement is not executed: camera fixed within a shot, framing changes by hard cut (Mai verdict 2026-11-12; channel study R9). camera_at() geometry kept for preview only."
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC06_SH02",
+      "directive": {
+        "shot_type": "tracking",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "MEDIUM_TRACKING",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": "EP01_FP_09 — “bùn lầy”",
+        "scene": 6,
+        "line_index": null
+      },
+      "shot_type_resolved": "tracking",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "tracking",
+        "crop_scale": 1.0,
+        "focus": "subject_full",
+        "composition_rules": [
+          "subject_left_third",
+          "headroom",
+          "motion_continuity"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [],
+      "errors": []
+    },
+    {
+      "shot_id": "SC06_SH03",
+      "directive": {
+        "shot_type": "close_up",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "MEDIUM_CLOSEUP",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": "EP01_FP_09 — “tiếng pháo”",
+        "scene": 6,
+        "line_index": null
+      },
+      "shot_type_resolved": "close_up",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "close_up",
+        "crop_scale": 2.6,
+        "focus": "subject_head",
+        "composition_rules": [
+          "headroom",
+          "rule_of_thirds",
+          "eye_line"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [
+        "same viewpoint as previous shot: repeated framing, not a new angle (counts as one angle)"
+      ],
+      "errors": []
+    },
+    {
+      "shot_id": "SC06_SH04",
+      "directive": {
+        "shot_type": "close_up",
+        "camera_angle": "eye_level",
+        "camera_movement": "STATIC",
+        "camera": "CLOSEUP",
+        "location_override": null,
+        "subject": "",
+        "counterpart": null,
+        "srs_side": null,
+        "trigger": null,
+        "scene": 6,
+        "line_index": null
+      },
+      "shot_type_resolved": "close_up",
+      "camera_position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov": 46.0,
+      "pose": {
+        "angle": "eye_level",
+        "azimuth_deg": 0.0,
+        "elevation_deg": 9.46,
+        "radius": 4.866
+      },
+      "framing": {
+        "shot_type": "close_up",
+        "crop_scale": 2.6,
+        "focus": "subject_head",
+        "composition_rules": [
+          "headroom",
+          "rule_of_thirds",
+          "eye_line"
+        ]
+      },
+      "subject": "",
+      "counterpart": null,
+      "location_override": null,
+      "screen_direction": "centered",
+      "movement_decision": {
+        "requested": "STATIC",
+        "executed": "STATIC",
+        "documented": true,
+        "reason": "STATIC as requested; camera fixed within shot"
+      },
+      "frame_range": null,
+      "frame_range_note": "filled by ATLAS at render from the timeline",
+      "continuity_notes": [
+        "same viewpoint as previous shot: repeated framing, not a new angle (counts as one angle)"
+      ],
+      "errors": []
+    }
+  ],
+  "accounting": {
+    "total_directives": 17,
+    "mapped": 17,
+    "with_errors": [],
+    "movement_overrides": [
+      "SC01_SH01",
+      "SC02_SH01",
+      "SC03_SH01",
+      "SC06_SH01"
+    ],
+    "repeated_framing": [
+      "SC01_SH03",
+      "SC04_SH01",
+      "SC06_SH03",
+      "SC06_SH04"
+    ],
+    "all_mapped": true
+  }
+}

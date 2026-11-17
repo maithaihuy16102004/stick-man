@@ -527,3 +527,58 @@ def draw_subtitle(draw, text, width=1920, height=1080, font_px=FONT_PX):
                     font_px=font_px,
                     y=height - 40 - (len(phrases) - i) * line_h)
     return phrases
+
+
+def format_srt_timestamp(seconds: float) -> str:
+    """SRT timestamp ``HH:MM:SS,mmm`` (millisecond precision).
+
+    Negative times clamp to zero; the millisecond field is the
+    floor of the fractional part, so a timestamp never claims a
+    later time than the window it labels.
+    """
+    total_ms = max(0, int(float(seconds) * 1000))
+    hours, rem = divmod(total_ms, 3_600_000)
+    minutes, rem = divmod(rem, 60_000)
+    secs, ms = divmod(rem, 1000)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d},{ms:03d}"
+
+
+def windows_to_srt(windows, *, start_index: int = 1) -> str:
+    """Render phrase windows (``{"phrase", "start", "end"}``) as SRT.
+
+    One cue per window, numbered from ``start_index``, in the
+    order given (callers pass windows in timeline order). Each
+    cue's text is the phrase verbatim -- a single line, since
+    phrases are already short (<= ``MAX_CHARS``). A window whose
+    end does not exceed its start is stretched to one frame
+    (1/24 s): an SRT cue must have positive duration. An empty
+    window list yields an empty string. Line endings are LF
+    (accepted by YouTube Studio's subtitle upload); cues are
+    separated by one blank line and the file ends with a newline.
+    """
+    cues = []
+    for i, w in enumerate(windows or []):
+        start = max(0.0, float(w["start"]))
+        end = max(start + 1.0 / 24.0, float(w["end"]))
+        cues.append(
+            f"{start_index + i}\n"
+            f"{format_srt_timestamp(start)} --> "
+            f"{format_srt_timestamp(end)}\n"
+            f"{w['phrase']}")
+    if not cues:
+        return ""
+    return "\n\n".join(cues) + "\n"
+
+
+def subs_to_srt(subs) -> str:
+    """Render a stage-9 subtitles list (``subtitles.json`` shape:
+    ``[{"line_index", "phrases", "windows", "font_px"}]``) as one
+    SRT document, cue-numbered continuously across lines in
+    line order. The windows are the same timing-accurate windows
+    the renderer burns (when burn-in is on) and the MP4 verifier
+    validates against measured speech -- the sidecar never
+    re-derives timing from text."""
+    all_windows = []
+    for entry in subs or []:
+        all_windows.extend(entry.get("windows") or [])
+    return windows_to_srt(all_windows)

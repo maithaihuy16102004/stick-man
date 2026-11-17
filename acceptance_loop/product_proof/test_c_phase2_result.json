@@ -1,0 +1,876 @@
+{
+  "analysis": {
+    "analysis_id": "analysis-37146224e7",
+    "script_hash": "cbca96d522c8049b103f9e7f19ca14062c3a25256b89125b9d36668fcd133216",
+    "planner": "fallback",
+    "planner_detail": "GEMINI_API_KEY not set — deterministic local planner used (labelled fallback, not Gemini output)",
+    "package": {
+      "characters": [
+        {
+          "name": "An",
+          "description": "thanh niên, áo xanh dương, giọng nam",
+          "voice_hint": "giọng nam",
+          "jacket_color": "#2b5ea7",
+          "height_px": 560
+        },
+        {
+          "name": "Bà Cụ",
+          "description": "bà lão tóc bạc, áo nâu, giọng nữ",
+          "voice_hint": "giọng nữ",
+          "jacket_color": "#7a4a2b",
+          "height_px": 540
+        }
+      ],
+      "locations": [
+        "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+        "Trạm xe buýt, mưa nhẹ dần."
+      ],
+      "scenes": [
+        {
+          "number": 1,
+          "title": "TRẠM XE BUÝT ĐÊM MƯA",
+          "setting": "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+          "action_text": "An chạy vào trạm, tay ôm chặt chiếc ô đỏ. Bên cạnh, một bà cụ run run, không có ô.",
+          "audio_text": "Mưa rơi nhẹ, tiếng xe buýt xa xa.",
+          "animation_reqs": "An chạy vào, đưa ô cho bà cụ, bà cụ cười.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "action_lead_sec": 1.8,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Đêm mưa, An chạy vào trạm xe buýt, tay ôm chặt chiếc ô đỏ."
+            },
+            {
+              "speaker": "An",
+              "kind": "dialogue",
+              "text": "May quá, còn kịp chuyến cuối."
+            },
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Bên cạnh, một bà cụ run run, không có ô."
+            },
+            {
+              "speaker": "An",
+              "kind": "dialogue",
+              "text": "Bà ơi, bà cầm ô của cháu đi."
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "TẤM VÉ SỐ",
+          "setting": "Trạm xe buýt, mưa nhẹ dần.",
+          "action_text": "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước.",
+          "audio_text": "Mưa nhẹ dần, tiếng cười ấm áp.",
+          "animation_reqs": "Bà Cụ đưa vé số cho An, An ngạc nhiên rồi cười.",
+          "action_cues": [
+            "smile"
+          ],
+          "action_lead_sec": 0.6,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước."
+            },
+            {
+              "speaker": "Bà Cụ",
+              "kind": "dialogue",
+              "text": "Cảm ơn cháu, chiếc ô này đổi lấy may mắn nhé."
+            },
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "An sững người — tấm vé số trúng giải, chỉ vì một chiếc ô đỏ."
+            }
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S1A",
+          "scene": 1,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 1.8
+        },
+        {
+          "shot_id": "S1L1",
+          "scene": 1,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Đêm mưa, An chạy vào trạm xe buýt, tay ôm chặt chiếc ô đỏ.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S1L2",
+          "scene": 1,
+          "kind": "dialogue",
+          "speaker": "An",
+          "text": "May quá, còn kịp chuyến cuối.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S1L3",
+          "scene": 1,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Bên cạnh, một bà cụ run run, không có ô.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S1L4",
+          "scene": 1,
+          "kind": "dialogue",
+          "speaker": "An",
+          "text": "Bà ơi, bà cầm ô của cháu đi.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S2A",
+          "scene": 2,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "smile"
+          ],
+          "estimated_sec": 0.6
+        },
+        {
+          "shot_id": "S2L6",
+          "scene": 2,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước.",
+          "action_cues": [
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S2L7",
+          "scene": 2,
+          "kind": "dialogue",
+          "speaker": "Bà Cụ",
+          "text": "Cảm ơn cháu, chiếc ô này đổi lấy may mắn nhé.",
+          "action_cues": [
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S2L8",
+          "scene": 2,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "An sững người — tấm vé số trúng giải, chỉ vì một chiếc ô đỏ.",
+          "action_cues": [
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        }
+      ],
+      "audio_events": [
+        {
+          "event": "run",
+          "scene": 1,
+          "at_seconds": 17.8
+        },
+        {
+          "event": "smile",
+          "scene": 1,
+          "at_seconds": 17.8
+        },
+        {
+          "event": "smile",
+          "scene": 2,
+          "at_seconds": 30.4
+        }
+      ],
+      "hook": "Đêm mưa, An chạy vào trạm xe buýt, tay ôm chặt chiếc ô đỏ.",
+      "twist": "An sững người — tấm vé số trúng giải, chỉ vì một chiếc ô đỏ."
+    },
+    "note": "planner is 'gemini' only when a real Gemini call produced the plan; 'fallback' is the labelled local planner."
+  },
+  "preflight": {
+    "passed": true,
+    "planner": "fallback",
+    "checks": [
+      {
+        "name": "script_hash",
+        "passed": true,
+        "detail": "hash matches the ProductionRequest"
+      },
+      {
+        "name": "language",
+        "passed": true,
+        "detail": "language=vi-VN (must be vi-VN for publishing)"
+      },
+      {
+        "name": "output_config",
+        "passed": true,
+        "detail": "1920x1080@24fps (must be 1920x1080@24)"
+      },
+      {
+        "name": "loudness",
+        "passed": true,
+        "detail": "loudness -14.0 LUFS (target -14)"
+      },
+      {
+        "name": "assets",
+        "passed": true,
+        "detail": "all assets present"
+      },
+      {
+        "name": "voices",
+        "passed": true,
+        "detail": "all required voices available"
+      },
+      {
+        "name": "timeline_duration",
+        "passed": true,
+        "detail": "total 32.27s"
+      },
+      {
+        "name": "timeline_measured",
+        "passed": true,
+        "detail": "durations are ESTIMATED — allowed only for planning, measure real TTS before rendering"
+      },
+      {
+        "name": "plan_has_scenes",
+        "passed": true,
+        "detail": "2 scene(s)"
+      },
+      {
+        "name": "plan_has_characters",
+        "passed": true,
+        "detail": "2 character(s): An, Bà Cụ"
+      },
+      {
+        "name": "plan_has_shots",
+        "passed": true,
+        "detail": "9 shot(s) planned"
+      },
+      {
+        "name": "plan_has_hook_and_twist",
+        "passed": true,
+        "detail": "hook + twist identified by the planner"
+      }
+    ]
+  },
+  "job": {
+    "job_id": "req_4ef86d16c0d4",
+    "status": "CREATIVE_REVIEW_REQUIRED",
+    "script_hash": "cbca96d522c8049b103f9e7f19ca14062c3a25256b89125b9d36668fcd133216",
+    "planner": "fallback",
+    "planner_detail": "GEMINI_API_KEY not set — deterministic local planner used (labelled fallback, not Gemini output)",
+    "config": {
+      "language": "vi-VN",
+      "aspect_ratio": "16:9",
+      "analysis_id": "analysis-37146224e7"
+    },
+    "stages": [
+      {
+        "stage": "script_snapshot",
+        "status": "done",
+        "detail": "hash cbca96d522c8…, 1032 chars, vi-VN, 16:9 1920x1080 24fps",
+        "at": 1794449524.1
+      },
+      {
+        "stage": "scene_package",
+        "status": "done",
+        "detail": "planner=fallback: GEMINI_API_KEY not set — deterministic local planner used (labelled fallback, not Gemini output) — 2 characters, 2 scenes, 9 shots; language gate OK (11 lines checked)",
+        "at": 1794449524.1
+      },
+      {
+        "stage": "character_design",
+        "status": "done",
+        "detail": "An (male, #2b5ea7); Bà Cụ (male, #7a4a2b)",
+        "at": 1794449524.1
+      },
+      {
+        "stage": "rig",
+        "status": "done",
+        "detail": "2 characters, bone lengths + foot contact OK (head_ratio 0.34, 12-joint rig)",
+        "at": 1794449524.1
+      },
+      {
+        "stage": "animation",
+        "status": "done",
+        "detail": "9 shots planned (estimated durations; re-timed after TTS measurement)",
+        "at": 1794449524.1
+      },
+      {
+        "stage": "vietnamese_tts",
+        "status": "done",
+        "detail": "7 lines, vi-VN, real TTS (total voice 25.1s)",
+        "at": 1794449527.6
+      },
+      {
+        "stage": "audio_timeline",
+        "status": "done",
+        "detail": "total 30.45s, all lines measured, no truncation (guard: voice <= timeline)",
+        "at": 1794449527.6
+      },
+      {
+        "stage": "sfx_music",
+        "status": "done",
+        "detail": "0 SFX events (deduplicated, each tied to a real on-screen cue), blocked=3, rain bed=no, voice-rain gap=None dB, 0.5s fade-out (no abrupt ending)",
+        "at": 1794449528.8
+      },
+      {
+        "stage": "subtitle",
+        "status": "done",
+        "detail": "7 lines split into short phrases, one consistent 64px",
+        "at": 1794449528.8
+      },
+      {
+        "stage": "renderer",
+        "status": "done",
+        "detail": "code_renderer_fallback (no usable Chrome: /opt/meta-chromium/chrome: cannot launch ([1112/021208.923587:ERROR:chrome/app/chrome_main_delegate.cc:1283] Hatch WebGL domain policy is required for browser startup)); 731 frames, 0 rig violations, duration 30.46s",
+        "at": 1794449650.3
+      },
+      {
+        "stage": "ffmpeg",
+        "status": "done",
+        "detail": "muxed 731 frames + mixed audio -> draft.mp4 (12539238 bytes)",
+        "at": 1794449696.0
+      },
+      {
+        "stage": "mp4",
+        "status": "done",
+        "detail": "1920x1080, 24/1 fps, 30.46s, audio present",
+        "at": 1794449696.3
+      },
+      {
+        "stage": "technical_qa",
+        "status": "done",
+        "detail": "TECHNICAL_PASS: failed=[]",
+        "at": 1794449697.5
+      },
+      {
+        "stage": "creative_qa",
+        "status": "done",
+        "detail": "CREATIVE_REVIEW_REQUIRED (weighted_total=None) — no self-awarded PASS; combined verdict CREATIVE_REVIEW_REQUIRED",
+        "at": 1794449697.5
+      },
+      {
+        "stage": "drive_upload",
+        "status": "done",
+        "detail": "TEST folder, file 1YsgMqA6AblGtmj9MJbsIjwfGBxtWhIoG (12539238 bytes, verified) + QA report + manifest + contact sheet",
+        "at": 1794449707.2
+      }
+    ],
+    "shots": [
+      {
+        "scene": 1,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 1.8,
+        "action_cues": [
+          "run"
+        ],
+        "scene_cues": [
+          "run",
+          "smile"
+        ],
+        "actor": "An",
+        "action_text": "An chạy vào trạm, tay ôm chặt chiếc ô đỏ. Bên cạnh, một bà cụ run run, không có ô.",
+        "visible": [
+          "An"
+        ],
+        "shot_type": "tracking",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 1,
+        "kind": "narration",
+        "speaker": "narrator",
+        "text": "Đêm mưa, An chạy vào trạm xe buýt, tay ôm chặt chiếc ô đỏ.",
+        "line_index": 1,
+        "duration": 5.32,
+        "voice_duration": 4.97,
+        "action_cues": [
+          "run",
+          "smile"
+        ],
+        "scene_cues": [
+          "run",
+          "smile"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "An"
+        ],
+        "shot_type": "establishing",
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 1,
+        "kind": "dialogue",
+        "speaker": "An",
+        "text": "May quá, còn kịp chuyến cuối.",
+        "line_index": 2,
+        "duration": 2.63,
+        "voice_duration": 2.28,
+        "action_cues": [
+          "run",
+          "smile"
+        ],
+        "scene_cues": [
+          "run",
+          "smile"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "An"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 1,
+        "kind": "narration",
+        "speaker": "narrator",
+        "text": "Bên cạnh, một bà cụ run run, không có ô.",
+        "line_index": 3,
+        "duration": 4.0,
+        "voice_duration": 3.65,
+        "action_cues": [
+          "run",
+          "smile"
+        ],
+        "scene_cues": [
+          "run",
+          "smile"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "An"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 1,
+        "kind": "dialogue",
+        "speaker": "An",
+        "text": "Bà ơi, bà cầm ô của cháu đi.",
+        "line_index": 4,
+        "duration": 2.94,
+        "voice_duration": 2.59,
+        "action_cues": [
+          "run",
+          "smile"
+        ],
+        "scene_cues": [
+          "run",
+          "smile"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "An"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 2,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 0.6,
+        "action_cues": [
+          "smile"
+        ],
+        "scene_cues": [
+          "smile"
+        ],
+        "actor": null,
+        "action_text": "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước.",
+        "visible": [
+          "An",
+          "Bà Cụ"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt, mưa nhẹ dần.",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 2,
+        "kind": "narration",
+        "speaker": "narrator",
+        "text": "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước.",
+        "line_index": 5,
+        "duration": 4.07,
+        "voice_duration": 3.72,
+        "action_cues": [
+          "smile"
+        ],
+        "scene_cues": [
+          "smile"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "An",
+          "Bà Cụ"
+        ],
+        "shot_type": "close_up",
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt, mưa nhẹ dần.",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 2,
+        "kind": "dialogue",
+        "speaker": "Bà Cụ",
+        "text": "Cảm ơn cháu, chiếc ô này đổi lấy may mắn nhé.",
+        "line_index": 6,
+        "duration": 3.4,
+        "voice_duration": 3.05,
+        "action_cues": [
+          "smile"
+        ],
+        "scene_cues": [
+          "smile"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "An",
+          "Bà Cụ"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt, mưa nhẹ dần.",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 2,
+        "kind": "narration",
+        "speaker": "narrator",
+        "text": "An sững người — tấm vé số trúng giải, chỉ vì một chiếc ô đỏ.",
+        "line_index": 7,
+        "duration": 5.2,
+        "voice_duration": 4.85,
+        "action_cues": [
+          "smile"
+        ],
+        "scene_cues": [
+          "smile"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "An",
+          "Bà Cụ"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Trạm xe buýt, mưa nhẹ dần.",
+        "mood": "warm",
+        "time_of_day": "day"
+      }
+    ],
+    "mp4": {
+      "path": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4/draft.mp4",
+      "size_bytes": 12539238,
+      "duration_sec": 30.46
+    },
+    "qa": {
+      "language": {
+        "ok": true,
+        "checked": 11,
+        "violations": []
+      },
+      "technical": {
+        "status": "TECHNICAL_PASS",
+        "checks": {
+          "video_valid": {
+            "name": "video_valid",
+            "passed": true,
+            "detail": "video stream present, duration=30.460s",
+            "evidence": {
+              "duration_sec": 30.46
+            }
+          },
+          "codec_h264": {
+            "name": "codec_h264",
+            "passed": true,
+            "detail": "codec=h264 (expected h264)",
+            "evidence": {
+              "codec_name": "h264"
+            }
+          },
+          "fps_24": {
+            "name": "fps_24",
+            "passed": true,
+            "detail": "fps=24.0 (expected 24)",
+            "evidence": {
+              "fps": 24.0
+            }
+          },
+          "resolution_1920x1080": {
+            "name": "resolution_1920x1080",
+            "passed": true,
+            "detail": "resolution=1920x1080 (expected 1920x1080)",
+            "evidence": {
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          "has_audio": {
+            "name": "has_audio",
+            "passed": true,
+            "detail": "audio streams=1",
+            "evidence": {
+              "audio_streams": 1
+            }
+          },
+          "timeline_sync": {
+            "name": "timeline_sync",
+            "passed": true,
+            "detail": "video=30.460s timeline=30.454s diff=0.006s (tolerance 0.6s)",
+            "evidence": {
+              "video_duration_sec": 30.46,
+              "timeline_duration_sec": 30.454,
+              "diff_sec": 0.006000000000000227
+            }
+          },
+          "audio_not_cut": {
+            "name": "audio_not_cut",
+            "passed": true,
+            "detail": "all 7 dialogue windows audible (RMS > 0.005); final line ends at 29.61s inside the timeline",
+            "evidence": {
+              "windows": [
+                {
+                  "line": "?",
+                  "start": 1.8,
+                  "end": 6.768,
+                  "rms": 0.11486686016993844
+                },
+                {
+                  "line": "?",
+                  "start": 7.12,
+                  "end": 9.4,
+                  "rms": 0.055153788578655084
+                },
+                {
+                  "line": "?",
+                  "start": 9.75,
+                  "end": 13.398,
+                  "rms": 0.10225555259186478
+                },
+                {
+                  "line": "?",
+                  "start": 13.75,
+                  "end": 16.342,
+                  "rms": 0.051781627950951994
+                },
+                {
+                  "line": "?",
+                  "start": 17.29,
+                  "end": 21.01,
+                  "rms": 0.13331545523255478
+                },
+                {
+                  "line": "?",
+                  "start": 21.36,
+                  "end": 24.408,
+                  "rms": 0.0835407557914762
+                },
+                {
+                  "line": "?",
+                  "start": 24.76,
+                  "end": 29.608,
+                  "rms": 0.10354817523601587
+                }
+              ]
+            }
+          },
+          "script_hash_match": {
+            "name": "script_hash_match",
+            "passed": true,
+            "detail": "script hash matches",
+            "evidence": {
+              "expected": "cbca96d522c8",
+              "actual": "cbca96d522c8"
+            }
+          },
+          "frames_rendered_real": {
+            "name": "frames_rendered_real",
+            "passed": true,
+            "detail": "motion report total_frames=731, expected round(30.460s x 24.0fps)=731",
+            "evidence": {
+              "total_frames": 731,
+              "expected_frames": 731
+            }
+          },
+          "pipeline_no_errors": {
+            "name": "pipeline_no_errors",
+            "passed": true,
+            "detail": "no pipeline errors",
+            "evidence": {
+              "errors": []
+            }
+          }
+        },
+        "failed_checks": []
+      },
+      "creative": {
+        "status": "CREATIVE_REVIEW_REQUIRED",
+        "scores": {
+          "character_art": null,
+          "environment_art": null,
+          "cinematography": null,
+          "animation_quality": null,
+          "acting_expressions": null,
+          "visual_storytelling": null,
+          "composition": null,
+          "lighting": null,
+          "audio_experience": null,
+          "subtitle_readability": null
+        },
+        "weighted_total": null,
+        "reasons": {
+          "character_art": "evidence insufficient: no evidence supplied",
+          "environment_art": "evidence insufficient: no evidence supplied",
+          "cinematography": "evidence insufficient: no evidence supplied",
+          "animation_quality": "evidence insufficient: no evidence supplied",
+          "acting_expressions": "evidence insufficient: no evidence supplied",
+          "visual_storytelling": "evidence insufficient: no evidence supplied",
+          "composition": "evidence insufficient: no evidence supplied",
+          "lighting": "evidence insufficient: no evidence supplied",
+          "audio_experience": "evidence insufficient: no sfx_events or voice_lines supplied",
+          "subtitle_readability": "no score supplied for this criterion",
+          "_gate": "evidence missing for: character_art, environment_art, cinematography, animation_quality, acting_expressions, visual_storytelling, composition, lighting, audio_experience, subtitle_readability — human creative review required, no PASS invented"
+        },
+        "capped": {}
+      },
+      "character_art": {
+        "status": "CHARACTER_ART_REVIEW_REQUIRED",
+        "scores": {
+          "silhouette": null,
+          "proportion": null,
+          "line_quality": null,
+          "joint_quality": null,
+          "expression": null,
+          "style_consistency": null,
+          "small_size_readability": null,
+          "animation_compatibility": null
+        },
+        "weighted_total": null,
+        "reasons": {
+          "_gate": "evidence insufficient: no evidence supplied"
+        },
+        "design_sheet": {},
+        "human_approved": false
+      },
+      "verdict": {
+        "verdict": "CREATIVE_REVIEW_REQUIRED",
+        "technical_status": "TECHNICAL_PASS",
+        "creative_status": "CREATIVE_REVIEW_REQUIRED",
+        "character_art_status": "CHARACTER_ART_REVIEW_REQUIRED",
+        "draft_passed_qa": false
+      }
+    },
+    "drive": {
+      "file_id": "1YsgMqA6AblGtmj9MJbsIjwfGBxtWhIoG",
+      "url": "https://drive.google.com/file/d/1YsgMqA6AblGtmj9MJbsIjwfGBxtWhIoG/view",
+      "size_bytes": 12539238,
+      "folder": "1RugK0pkCczC_-CWk2V_IzMh3sc2t4fyu",
+      "artifacts": {
+        "qa_report": {
+          "file_id": "1J0_VoLWS8mzEd7btSpGEfFQmvnEy1jOg",
+          "size_bytes": 2749
+        },
+        "manifest": {
+          "file_id": "14Jz_6vyxPyyIOLIfPYti7P7T655HBBvh",
+          "size_bytes": 16550
+        },
+        "contact_sheet": {
+          "file_id": "1SIx-LFCZ9EobpWc1Vk177xsmh25_pSl1",
+          "size_bytes": 230084
+        }
+      }
+    },
+    "artifacts": {
+      "script": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4/script.txt",
+      "scene_package": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4/scene_package.json",
+      "mp4": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4/draft.mp4",
+      "contact_sheet": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4/contact_sheet.png",
+      "qa_report": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4/QA_REPORT.md",
+      "manifest": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4/manifest.json",
+      "renderer_info": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4/renderer_info.json"
+    },
+    "renderer_info": {
+      "renderer": "code_renderer_fallback",
+      "engine": "renderer25d PerspectiveCamera + PIL, frame-by-frame, 24fps",
+      "chrome": {
+        "path": null,
+        "detail": "no usable Chrome: /opt/meta-chromium/chrome: cannot launch ([1112/021208.923587:ERROR:chrome/app/chrome_main_delegate.cc:1283] Hatch WebGL domain policy is required for browser startup)"
+      },
+      "motion_canvas_available": false,
+      "character_style": "PREMIUM_STICKMAN v4 (approved by Mai 2026-11-11)",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "frames": 731,
+      "duration_sec": 30.46,
+      "rig_violations": 0,
+      "storyboard_stills": 9
+    },
+    "loops": [],
+    "errors": [],
+    "master": {}
+  }
+}

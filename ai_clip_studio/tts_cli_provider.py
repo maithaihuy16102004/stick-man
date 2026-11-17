@@ -26,6 +26,16 @@ Each line is synthesised at speed 100 (1.00x, never sped up) with
 --language vi, decoded to 48 kHz mono WAV, RMS-normalised to the voice
 target (peak-guarded, never clipped), and measured. Returns exactly one
 WAV per input line, in order.
+
+Prosody (``prosody=True``, Mai's 2026-11-17 order): a line whose
+voice_prosody plan is not plain is synthesised phrase by phrase, each
+phrase at its planned speed with real silence gaps between phrases,
+then stitched. Phrase WAVs reuse the whole-line cache (same
+``cache_key`` with the phrase text + speed); the stitched line has its
+own ``prosody_cache_key``. Plain plans take the old whole-line path,
+byte-identical. Each phrase is normalised on its own; the stitched
+file is NOT re-normalised (re-measuring over the gaps would inflate
+the gain). The plan is recorded in the manifest per line.
 """
 from __future__ import annotations
 
@@ -36,6 +46,8 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+
+from .voice_prosody import phrase_plan, plan_is_plain
 
 TTS_BIN = "/opt/hatch/bin/tts"
 NARRATOR_VOICE = "avocado_v2:MAI_01"
@@ -91,6 +103,72 @@ def cache_key(*, voice: str, text: str, speed: int = 100,
         "peak_ceiling_db": peak_ceiling_db,
     }, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def prosody_cache_key(*, voice: str, text: str, plan: list) -> str:
+    """Content key for one prosody-stitched line: voice + full text +
+    the whole phrase plan (speeds and gaps). A plan change misses
+    honestly; phrase WAVs inside reuse ``cache_key``."""
+    payload = json.dumps({
+        "v": CACHE_VERSION, "engine": "tts_cli_prosody",
+        "voice": voice, "text": text, "plan": plan,
+    }, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _synthesize_wav(*, voice: str, text: str, speed: int, mp3: Path,
+                    wav: Path, label: str) -> None:
+    """One CLI synthesis + decode to 48 kHz mono WAV. Raises on any
+    failure — never a silent placeholder."""
+    r = subprocess.run(
+        [TTS_BIN, "speak", "--language", "vi", "--speed", str(speed),
+         "--voice", voice, "--output", str(mp3), "--text-stdin"],
+        input=text.encode("utf-8"), capture_output=True, timeout=180)
+    if r.returncode != 0 or not mp3.exists() or mp3.stat().st_size < 1000:
+        raise RuntimeError(
+            f"TTS failed for {label}: "
+            f"{r.stderr.decode('utf-8', 'replace')[:300]}")
+    r2 = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(mp3),
+         "-ac", "1", "-ar", "48000", str(wav)],
+        capture_output=True, text=True, timeout=60)
+    if r2.returncode != 0 or not wav.exists():
+        raise RuntimeError(
+            f"ffmpeg decode failed for {label}: {r2.stderr[:300]}")
+
+
+def _silence_wav(duration_s: float, gaps_dir: Path) -> Path:
+    """Deterministic silence WAV (48 kHz mono) for one gap duration.
+
+    One file per distinct duration, shared by every line in the job.
+    """
+    gaps_dir.mkdir(parents=True, exist_ok=True)
+    path = gaps_dir / f"gap_{int(round(duration_s * 1000)):04d}ms.wav"
+    if path.exists() and path.stat().st_size >= 1000:
+        return path
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+         "anullsrc=r=48000:cl=mono", "-t", f"{duration_s:.3f}",
+         "-ac", "1", "-ar", "48000", str(path)],
+        capture_output=True, text=True, timeout=60)
+    if r.returncode != 0 or not path.exists():
+        raise RuntimeError(f"silence gap failed ({duration_s}s): "
+                           f"{r.stderr[:300]}")
+    return path
+
+
+def _stitch_segments(segments: list[Path], out_wav: Path) -> None:
+    """Concatenate phrase + gap WAVs (all 48 kHz mono, same codec)
+    with the ffmpeg concat demuxer, stream-copied."""
+    list_path = out_wav.with_suffix(".concat.txt")
+    list_path.write_text(
+        "".join(f"file '{p}'\n" for p in segments), encoding="utf-8")
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
+         "-i", str(list_path), "-c", "copy", str(out_wav)],
+        capture_output=True, text=True, timeout=60)
+    if r.returncode != 0 or not out_wav.exists():
+        raise RuntimeError(f"phrase stitch failed: {r.stderr[:300]}")
 
 
 def _gender_of_hint(voice_hint: str = "") -> str:
@@ -164,7 +242,12 @@ def resolve_voice_assignment(speakers, *, voice_hints=None,
         hint = hints.get(speaker, "")
         gender = _gender_of_hint(hint)
         script_id = str(ids.get(speaker) or "")
-        key = (gender, script_id or speaker)
+        # Placeholder ids are the ABSENCE of a voice id, not an id:
+        # every character with VOICE: NONE must NOT collapse onto one
+        # voice. Only a real id shares a voice across speakers.
+        dedup_id = "" if script_id.strip().upper() in (
+            "", "NONE", "AUTO") else script_id
+        key = (gender, dedup_id or speaker)
         if key in used:
             voice = used[key]
         else:
@@ -262,7 +345,8 @@ def _normalize_wav(path: Path, *, target_db: float = VOICE_TARGET_DB,
 def tts_cli_provider(lines, job_dir: Path, *,
                      voice_hints: dict[str, str] | None = None,
                      voice_ids: dict[str, str] | None = None,
-                     cache_dir: Path | None | bool = None
+                     cache_dir: Path | None | bool = None,
+                     prosody: bool = False
                      ) -> list[Path]:
     """Synthesise one real WAV per line. `lines` are TimelineLine objects
     (or dicts with text/speaker). Raises on any failure — never returns a
@@ -273,7 +357,12 @@ def tts_cli_provider(lines, job_dir: Path, *,
     the audio-driven timeline is stable across renders. Pass
     ``cache_dir=False`` to disable; ``None`` uses
     default_cache_dir() (AI_CLIP_TTS_CACHE overrides it, and
-    the value "off" disables the cache)."""
+    the value "off" disables the cache).
+
+    ``prosody=True`` synthesises non-plain lines phrase by phrase
+    (see the module docstring); plain plans keep the whole-line
+    path exactly.
+    """
     job_dir = Path(job_dir)
     out_dir = job_dir / "voices"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -305,6 +394,131 @@ def tts_cli_provider(lines, job_dir: Path, *,
     for i, (text, speaker) in enumerate(parsed, 1):
         voice = assignment[speaker]["voice"]
         wav = out_dir / f"line{i:02d}_{speaker}.wav"
+        plan = phrase_plan(text) if prosody else None
+        if plan and not plan_is_plain(plan):
+            pkey = (prosody_cache_key(voice=voice, text=text, plan=plan)
+                    if cache_path else None)
+            pcached = (cache_path / f"{pkey}.wav") if pkey else None
+            if pcached is not None and pcached.exists() \
+                    and pcached.stat().st_size >= 1000:
+                shutil.copyfile(pcached, wav)
+                cache_hits += 1
+                wavs.append(wav)
+                line_records.append({
+                    "line": i, "speaker": speaker, "voice": voice,
+                    "script_voice_id":
+                        assignment[speaker]["script_voice_id"],
+                    "voice_hint": assignment[speaker]["voice_hint"],
+                    "wav": str(wav), "cached": True, "cache_key": pkey,
+                    "prosody": plan,
+                    "normalisation": {
+                        "note": "cached stitched prosody WAV; "
+                                "phrases normalised before stitching"}})
+                continue
+            # Phrase synthesis with a merge fallback: the TTS backend
+            # deterministically rejects a few short fragments
+            # ("quét sân." fails at every speed, while "Tôi quét
+            # sân." and the merged "quét sân. Hóa ra ..." succeed
+            # -- verified against the live CLI 2026-11-17). When a
+            # phrase fails, merge it with its neighbour (forward
+            # preferred: following context is what unblocks the
+            # backend, and the pause before the failing phrase is
+            # kept) and synthesise the merged text once. Merging
+            # only ever concatenates adjacent approved phrases --
+            # no word is added, removed, or reordered -- and each
+            # merge strictly shortens the entry list, so the loop
+            # terminates; a merged phrase that still fails raises
+            # as before. Merges are recorded on the line record.
+            entries = [dict(e) for e in plan]
+            segments: list[Path] = []
+            phrase_norms = []
+            merges: list[str] = []
+            j = 0
+            while j < len(entries):
+                entry = entries[j]
+                pwav = out_dir / f"line{i:02d}_{speaker}_p{j}.wav"
+                pmp3 = out_dir / f"line{i:02d}_{speaker}_p{j}.mp3"
+                jkey = (cache_key(voice=voice, text=entry["text"],
+                                  speed=entry["speed"])
+                        if cache_path else None)
+                jcached = (cache_path / f"{jkey}.wav") if jkey else None
+                if jcached is not None and jcached.exists() \
+                        and jcached.stat().st_size >= 1000:
+                    shutil.copyfile(jcached, pwav)
+                    phrase_norms.append({"cached": True,
+                                         "cache_key": jkey})
+                else:
+                    try:
+                        _synthesize_wav(
+                            voice=voice, text=entry["text"],
+                            speed=entry["speed"], mp3=pmp3, wav=pwav,
+                            label=f"line {i} phrase {j} ({speaker})")
+                    except RuntimeError:
+                        if len(entries) == 1:
+                            raise
+                        if j + 1 < len(entries):
+                            merged = dict(entry)
+                            merged["text"] = (entry["text"] + " " +
+                                              entries[j + 1]["text"])
+                            merges.append(merged["text"])
+                            entries[j] = merged
+                            del entries[j + 1]
+                        else:
+                            # Last phrase: merge backward into the
+                            # already-built previous segment (pop
+                            # its wav, its gap, and its norm entry;
+                            # the re-processed merged entry
+                            # re-adds the gap itself).
+                            prev = entries[j - 1]
+                            merged = dict(prev)
+                            merged["text"] = (prev["text"] + " " +
+                                              entry["text"])
+                            merges.append(merged["text"])
+                            segments.pop()
+                            if segments and segments[-1].parent.name \
+                                    == "_gaps":
+                                segments.pop()
+                            phrase_norms.pop()
+                            entries[j - 1] = merged
+                            del entries[j]
+                            j -= 1
+                        continue
+                    phrase_norms.append(_normalize_wav(pwav))
+                    if jcached is not None:
+                        try:
+                            cache_path.mkdir(parents=True, exist_ok=True)
+                            tmp = cache_path / f".{jkey}.tmp.wav"
+                            shutil.copyfile(pwav, tmp)
+                            tmp.replace(jcached)
+                        except OSError:
+                            pass
+                if j > 0 and entry["gap_before_s"] > 0:
+                    segments.append(_silence_wav(entry["gap_before_s"],
+                                                 out_dir / "_gaps"))
+                segments.append(pwav)
+                j += 1
+            _stitch_segments(segments, wav)
+            if pcached is not None:
+                try:
+                    cache_path.mkdir(parents=True, exist_ok=True)
+                    tmp = cache_path / f".{pkey}.tmp.wav"
+                    shutil.copyfile(wav, tmp)
+                    tmp.replace(pcached)
+                except OSError:
+                    pass
+            wavs.append(wav)
+            line_records.append({
+                "line": i, "speaker": speaker, "voice": voice,
+                "script_voice_id": assignment[speaker]["script_voice_id"],
+                "voice_hint": assignment[speaker]["voice_hint"],
+                "wav": str(wav), "cached": False, "cache_key": pkey,
+                "prosody": plan,
+                "prosody_merges": merges,
+                "normalisation": {
+                    "note": "phrases normalised individually; "
+                            "stitched file not re-normalised",
+                    "per_phrase": phrase_norms}})
+            continue
         key = cache_key(voice=voice, text=text) if cache_path else None
         cached_wav = (cache_path / f"{key}.wav") if key else None
         if cached_wav is not None and cached_wav.exists() \
@@ -322,20 +536,9 @@ def tts_cli_provider(lines, job_dir: Path, *,
                                           "not re-synthesised"}})
             continue
         mp3 = out_dir / f"line{i:02d}_{speaker}.mp3"
-        r = subprocess.run(
-            [TTS_BIN, "speak", "--language", "vi", "--speed", "100",
-             "--voice", voice, "--output", str(mp3), "--text-stdin"],
-            input=text.encode("utf-8"), capture_output=True, timeout=180)
-        if r.returncode != 0 or not mp3.exists() or mp3.stat().st_size < 1000:
-            raise RuntimeError(
-                f"TTS failed for line {i} ({speaker}): "
-                f"{r.stderr.decode('utf-8', 'replace')[:300]}")
-        r2 = subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-i", str(mp3),
-             "-ac", "1", "-ar", "48000", str(wav)],
-            capture_output=True, text=True, timeout=60)
-        if r2.returncode != 0 or not wav.exists():
-            raise RuntimeError(f"ffmpeg decode failed for line {i}: {r2.stderr[:300]}")
+        _synthesize_wav(voice=voice, text=text, speed=100,
+                        mp3=mp3, wav=wav,
+                        label=f"line {i} ({speaker})")
         norm = _normalize_wav(wav)
         if cached_wav is not None:
             # Best-effort atomic store: a cache failure must
