@@ -1,0 +1,194 @@
+{
+ "dusk7_warmfrac_old": 0.301,
+ "dusk7_paneA_old": [
+  253,
+  194,
+  90
+ ],
+ "dusk7_paneB_old": [
+  254,
+  196,
+  90
+ ],
+ "dusk7_paneC_old": [
+  254,
+  197,
+  90
+ ],
+ "dusk7_sky_old": [
+  103,
+  87,
+  138
+ ],
+ "dusk7_skyRB_old": 0.746,
+ "dusk7_facade_old": [
+  242,
+  127,
+  59
+ ],
+ "dusk7_warmfrac_new": 0.3017,
+ "dusk7_paneA_new": [
+  253,
+  194,
+  90
+ ],
+ "dusk7_paneB_new": [
+  254,
+  196,
+  90
+ ],
+ "dusk7_paneC_new": [
+  254,
+  197,
+  90
+ ],
+ "dusk7_sky_new": [
+  103,
+  87,
+  138
+ ],
+ "dusk7_skyRB_new": 0.746,
+ "dusk7_facade_new": [
+  242,
+  127,
+  59
+ ],
+ "morn1_warmfrac_old": 0.0219,
+ "morn1_warmfrac_new": 0.0219,
+ "night12_winA_old": [
+  42,
+  69,
+  116
+ ],
+ "night12_winB_old": [
+  43,
+  69,
+  115
+ ],
+ "night12_winA_new": [
+  42,
+  69,
+  116
+ ],
+ "night12_winB_new": [
+  43,
+  69,
+  115
+ ],
+ "night12_sky_old": [
+  22,
+  28,
+  46
+ ],
+ "night12_cloudTL_old": [
+  31,
+  29,
+  29
+ ],
+ "night12_cloudTL_dist_old": 19.3,
+ "night12_cloudC_old": [
+  31,
+  29,
+  29
+ ],
+ "night12_cloudC_dist_old": 19.3,
+ "night12_sky_new": [
+  22,
+  28,
+  46
+ ],
+ "night12_cloudTL_new": [
+  31,
+  29,
+  29
+ ],
+ "night12_cloudTL_dist_new": 19.3,
+ "night12_cloudC_new": [
+  31,
+  29,
+  29
+ ],
+ "night12_cloudC_dist_new": 19.3,
+ "moon_s11_old": {
+  "cx": 1344.7,
+  "cy": 234.5,
+  "w": 244,
+  "h": 199,
+  "px": 36171
+ },
+ "moon_s11_new": {
+  "cx": 1344.7,
+  "cy": 243.6,
+  "w": 244,
+  "h": 198,
+  "px": 36154
+ },
+ "moon_s12_old": {
+  "cx": 1190.2,
+  "cy": 488.5,
+  "w": 312,
+  "h": 119,
+  "px": 26937
+ },
+ "moon_s12_new": {
+  "cx": 1729.1,
+  "cy": 220.3,
+  "w": 184,
+  "h": 184,
+  "px": 26793
+ },
+ "moon_s14_old": {
+  "cx": 590.4,
+  "cy": 252.7,
+  "w": 243,
+  "h": 244,
+  "px": 40198
+ },
+ "moon_s14_new": {
+  "cx": 595.8,
+  "cy": 373.3,
+  "w": 244,
+  "h": 243,
+  "px": 40222
+ },
+ "key15_brasspx_old": 12487,
+ "key15_brassmed_old": [
+  203,
+  160,
+  72
+ ],
+ "key15_navypx_old": 5485,
+ "key15_brasspx_new": 12487,
+ "key15_brassmed_new": [
+  203,
+  160,
+  72
+ ],
+ "key15_navypx_new": 5485,
+ "bag_prop_med_old": [
+  115,
+  113,
+  90
+ ],
+ "bag_tanfrac_old": 0.378,
+ "bag_whitefrac_old": 0.0,
+ "bag_prop_med_new": [
+  115,
+  113,
+  90
+ ],
+ "bag_tanfrac_new": 0.378,
+ "bag_whitefrac_new": 0.0,
+ "shadow_med_old": [
+  52,
+  74,
+  110
+ ],
+ "shadow_BminusR_old": 58,
+ "shadow_med_new": [
+  52,
+  74,
+  110
+ ],
+ "shadow_BminusR_new": 58
+}

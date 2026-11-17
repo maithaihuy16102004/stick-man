@@ -1,0 +1,36 @@
+{
+ "R12": {
+  "n_frames": 86,
+  "n_ok": 68,
+  "diff_mean": -0.12,
+  "diff_std": 0.38,
+  "diff_min": -1.05,
+  "diff_max": 0.48,
+  "diff_left_std": 0.48,
+  "diff_right_std": 0.45,
+  "corr_diff_vs_centroid": 0.786,
+  "centroid_std": 92.75,
+  "median_step": 0.15,
+  "longest_hold_run": 29,
+  "runs_ge5": 4,
+  "snaps_gt3": 0,
+  "low_npix_frames": 18
+ },
+ "R13": {
+  "n_frames": 86,
+  "n_ok": 67,
+  "diff_mean": 1.86,
+  "diff_std": 2.47,
+  "diff_min": -0.67,
+  "diff_max": 8.19,
+  "diff_left_std": 2.89,
+  "diff_right_std": 2.34,
+  "corr_diff_vs_centroid": 0.764,
+  "centroid_std": 90.17,
+  "median_step": 0.31,
+  "longest_hold_run": 14,
+  "runs_ge5": 1,
+  "snaps_gt3": 9,
+  "low_npix_frames": 19
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "proof": "Test F (a) Cyclops at anvil",
+  "duration_s": 3.3333333333333335,
+  "frames": 81,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a/proof_anvil/testf_anvil.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a/proof_anvil/testf_anvil_sheet.png",
+  "strike_times_s": [
+    0.5,
+    1.333,
+    2.167,
+    3.0
+  ],
+  "contact_error_exact_px": {
+    "0.5": 0.0,
+    "1.333": 0.0,
+    "2.167": 0.0,
+    "3.0": 0.0
+  },
+  "contact_error_nearest_frame_px": {
+    "0.5": 0.0,
+    "1.333": 0.0,
+    "2.167": 0.0,
+    "3.0": 0.0
+  },
+  "max_foot_displacement_px": 0.0,
+  "frames_with_bad_foot_contact": 0,
+  "strike_point": [
+    850.0,
+    700.0
+  ],
+  "character": {
+    "height": 756,
+    "body_variant": "massive",
+    "eye_count": 1,
+    "head_ratio": 0.34
+  }
+}

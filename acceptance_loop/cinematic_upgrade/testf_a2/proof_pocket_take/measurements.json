@@ -1,0 +1,61 @@
+{
+  "proof": "A2 (i) Hitler takes wallet from coat pocket",
+  "sentences": [
+    "Hitler hơi cúi đầu.",
+    "Lấy ví từ túi áo.",
+    "Mở ví bằng hai tay."
+  ],
+  "cues": [
+    "head_tilt",
+    "take_out",
+    "open"
+  ],
+  "compiled_verbs": [
+    "HEAD_TILT",
+    "TAKE_OUT",
+    "OPEN_WALLET"
+  ],
+  "semantic_types": [
+    "HEAD_TILT_DOWN",
+    "TAKE_FROM_POCKET",
+    "OPEN"
+  ],
+  "duration_s": 3.4,
+  "frames": 82,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a2/proof_pocket_take/proof_pocket_take.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a2/proof_pocket_take/proof_pocket_take_sheet.png",
+  "tracker_initial_location": "IN_POCKET",
+  "ground_rest_allowed_any": false,
+  "wallet_min_clearance_to_ground_px": 241.5,
+  "open_u_at_end": 1.0,
+  "violations": [],
+  "teleports": {
+    "prop_wallet": {
+      "max_jump_px": 11.068014507762838,
+      "max_speed_px_per_sec": 265.63234818630764,
+      "teleport": false
+    }
+  },
+  "states": {
+    "prop_wallet": [
+      "WORLD_STATIC",
+      "APPROACHING",
+      "GRASPED",
+      "ATTACHED_TO_HAND",
+      "IN_USE",
+      "ATTACHED_TO_HAND"
+    ]
+  },
+  "staging": {
+    "char_x": 960.0,
+    "pocket": [
+      990.0,
+      572.8
+    ],
+    "wallet_size_px": [
+      130.0,
+      84.0
+    ],
+    "palette": "STAGING ONLY"
+  }
+}

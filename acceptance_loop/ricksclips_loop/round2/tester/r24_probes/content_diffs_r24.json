@@ -1,0 +1,65 @@
+{
+ "r24_23_vs_r23_22": {
+  "frames": 117,
+  "median_diff_px": 1223889,
+  "max_diff_px": 1239268,
+  "min_diff_px": 1219416,
+  "identical_frames": 0
+ },
+ "r24_24_vs_r23_23": {
+  "frames": 65,
+  "median_diff_px": 1332189,
+  "max_diff_px": 1337138,
+  "min_diff_px": 1329561,
+  "identical_frames": 0
+ },
+ "r24_25_vs_r23_24": {
+  "frames": 64,
+  "median_diff_px": 1299499,
+  "max_diff_px": 1302266,
+  "min_diff_px": 1297969,
+  "identical_frames": 0
+ },
+ "r24_26_vs_r23_25": {
+  "frames": 73,
+  "median_diff_px": 10086,
+  "max_diff_px": 18509,
+  "min_diff_px": 4834,
+  "identical_frames": 0
+ },
+ "r24_27_vs_r23_26": {
+  "frames": 141,
+  "median_diff_px": 836551,
+  "max_diff_px": 854723,
+  "min_diff_px": 832503,
+  "identical_frames": 0
+ },
+ "r24_28_vs_r23_27": {
+  "frames": 72,
+  "median_diff_px": 0,
+  "max_diff_px": 0,
+  "min_diff_px": 0,
+  "identical_frames": 72
+ },
+ "r24_11_vs_r23_11": {
+  "frames": 96,
+  "median_diff_px": 110609,
+  "max_diff_px": 112105,
+  "min_diff_px": 106542,
+  "identical_frames": 0
+ },
+ "r24_13_vs_r23_13": {
+  "frames": 89,
+  "median_diff_px": 112167,
+  "max_diff_px": 113515,
+  "min_diff_px": 108823,
+  "identical_frames": 0
+ },
+ "r24_14_vs_r23_14": {
+  "frames": 129,
+  "median_diff_px": 0,
+  "max_diff_px": 0,
+  "min_diff_px": 0,
+  "identical_frames": 129
+ }
+}

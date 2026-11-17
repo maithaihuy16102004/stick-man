@@ -1,0 +1,26 @@
+{
+ "R13": {
+  "ridge_#1": {
+   "peaks": 22,
+   "profile_std": 12.7,
+   "profile_range": [
+    109,
+    229
+   ]
+  },
+  "field_right": 5.93,
+  "field_left": 6.78
+ },
+ "R14": {
+  "ridge_#1": {
+   "peaks": 43,
+   "profile_std": 17.0,
+   "profile_range": [
+    127,
+    229
+   ]
+  },
+  "field_right": 8.59,
+  "field_left": 8.96
+ }
+}

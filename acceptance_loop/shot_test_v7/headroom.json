@@ -1,0 +1,17 @@
+{
+  "eiffel_v5/S2/object_insert@6.152": 0.204,
+  "eiffel_v5/S2/reaction@6.552": 0.05,
+  "eiffel_v5/S2/reaction@6.952": 0.08,
+  "eiffel_v5/S4/reaction@15.016": 0.05,
+  "eiffel_v5/S5/reaction@19.512": 0.075,
+  "chiec_vi_v4/S1/object_insert@2.8": 0.808,
+  "chiec_vi_v4/S1/object_insert@4.2": 0.538,
+  "chiec_vi_v4/S2/medium@14.647": 0.085,
+  "chiec_vi_v4/S2/object_insert@16.814": 0.435,
+  "chiec_vi_v4/S2/object_insert@18.98": 0.435,
+  "chiec_vi_v4/S3/object_insert@34.012": 0.171,
+  "chiec_vi_v4/S3/reaction@35.712": 0.085,
+  "chiec_vi_v4/S3/object_insert@41.504": 0.084,
+  "min_headroom_frac": 0.05,
+  "n_measured": 13
+}

@@ -1,0 +1,27 @@
+{
+  "fps": 24,
+  "total_frames": 1811,
+  "total_duration_sec": 75.476,
+  "scenes": {
+    "S01": {
+      "mean_joint_displacement_px_per_frame": 5.25,
+      "mean_frame_diff": 0.542,
+      "motion_pass": true
+    },
+    "S02": {
+      "mean_joint_displacement_px_per_frame": 4.14,
+      "mean_frame_diff": 0.422,
+      "motion_pass": true
+    },
+    "S03": {
+      "mean_joint_displacement_px_per_frame": 0.25,
+      "mean_frame_diff": 0.241,
+      "motion_pass": false
+    },
+    "S04": {
+      "mean_joint_displacement_px_per_frame": 2.21,
+      "mean_frame_diff": 0.42,
+      "motion_pass": true
+    }
+  }
+}

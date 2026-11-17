@@ -1,0 +1,46 @@
+{
+ "specs": {
+  "stone_crack": {
+   "identical": true,
+   "sha256": "fb9ee262d4aad80b"
+  },
+  "street_bed": {
+   "identical": true,
+   "sha256": "e3f0c9807636ddba"
+  },
+  "room_tone": {
+   "identical": true,
+   "sha256": "2a1d15db3ae84fcd"
+  },
+  "wind_bed": {
+   "identical": true,
+   "sha256": "198d0c0366b52eb1"
+  },
+  "soft_rustle": {
+   "identical": true,
+   "sha256": "6c7595f990e7ff02"
+  }
+ },
+ "seeded_inputs": {
+  "knock": true,
+  "metal_strike": true,
+  "door_open": true,
+  "paper_rustle": true,
+  "soft_rustle": true,
+  "writing_scratch": true,
+  "stone_crack": true,
+  "crackle_bed": true,
+  "impact": true,
+  "footstep": true,
+  "march_bed": true,
+  "mud_squelch": true,
+  "artillery_rumble": true,
+  "rain_bed": true,
+  "crowd_bed": true,
+  "street_bed": true,
+  "wind_bed": true,
+  "room_tone": true
+ },
+ "distinct_specs_differ": true,
+ "all_noise_seeded": true
+}

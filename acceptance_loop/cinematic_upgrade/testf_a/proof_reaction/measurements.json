@@ -1,0 +1,74 @@
+{
+  "proof": "Test F (c) awe reaction",
+  "duration_s": 2.5,
+  "frames": 61,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a/proof_reaction/testf_reaction.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a/proof_reaction/testf_reaction_sheet.png",
+  "awe_params": {
+    "eye_h": 1.168,
+    "eye_w": 1.108,
+    "eye_dx": 0.0,
+    "brow_in": -0.221,
+    "brow_out": -0.186,
+    "brow_asym": 0.0,
+    "mouth_curve": 0.282,
+    "mouth_open": 0.653,
+    "mouth_w": 1.113,
+    "mouth_dx": 0.0
+  },
+  "transition_violations": [],
+  "transition_warnings": [],
+  "eye_h_monotonic": true,
+  "eye_h_start": 1.0,
+  "eye_h_end": 1.168,
+  "eye_h_series": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.25,
+      1.0
+    ],
+    [
+      0.5,
+      1.012
+    ],
+    [
+      0.75,
+      1.053
+    ],
+    [
+      1.0,
+      1.105
+    ],
+    [
+      1.25,
+      1.149
+    ],
+    [
+      1.5,
+      1.168
+    ],
+    [
+      1.75,
+      1.168
+    ],
+    [
+      2.0,
+      1.168
+    ],
+    [
+      2.25,
+      1.168
+    ],
+    [
+      2.5,
+      1.168
+    ]
+  ],
+  "glow_final_intensity": 1.0,
+  "blink_times": [
+    2.121
+  ]
+}

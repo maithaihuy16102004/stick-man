@@ -1,0 +1,125 @@
+{
+ "checks": {
+  "C1_all_nine_types": {
+   "pass": true,
+   "types": [
+    "close_up",
+    "establishing",
+    "extreme_close_up",
+    "medium",
+    "object_insert",
+    "over_the_shoulder",
+    "reaction",
+    "shot_reverse_shot",
+    "tracking"
+   ],
+   "diversity": {
+    "total_shots": 10,
+    "num_shot_types": 9,
+    "shot_types": [
+     "close_up",
+     "establishing",
+     "extreme_close_up",
+     "medium",
+     "object_insert",
+     "over_the_shoulder",
+     "reaction",
+     "shot_reverse_shot",
+     "tracking"
+    ],
+    "counts": {
+     "establishing": 1,
+     "tracking": 1,
+     "object_insert": 1,
+     "medium": 1,
+     "close_up": 1,
+     "over_the_shoulder": 1,
+     "reaction": 1,
+     "shot_reverse_shot": 2,
+     "extreme_close_up": 1
+    },
+    "has_close_up": true,
+    "has_insert": true,
+    "has_reaction": true,
+    "has_tracking": true,
+    "has_establishing": true
+   }
+  },
+  "C2_safe_frame_no_head_cut": {
+   "pass": true,
+   "bad_shots": {},
+   "scales": {
+    "0": [],
+    "1": [],
+    "2": [
+     1.0
+    ],
+    "3": [],
+    "4": [
+     1.0
+    ],
+    "5": [],
+    "6": [
+     1.0
+    ],
+    "7": [
+     1.0
+    ],
+    "8": [
+     1.0
+    ],
+    "9": [
+     1.0
+    ]
+   }
+  },
+  "C3_headroom_ge_5pct": {
+   "pass": true,
+   "min_headroom": 0.123,
+   "per_shot": {
+    "object_insert": 0.797,
+    "close_up": 0.123,
+    "reaction": 0.127,
+    "shot_reverse_shot": 0.123,
+    "extreme_close_up": 0.123
+   }
+  },
+  "C4_rule_of_thirds": {
+   "pass": true,
+   "per_shot": {
+    "object_insert": 0.362,
+    "close_up": 0.43,
+    "reaction": 0.632,
+    "shot_reverse_shot": 0.58,
+    "extreme_close_up": 0.64
+   }
+  },
+  "C5_tracking_parallax": {
+   "pass": true,
+   "near_shift_px": 574.1,
+   "far_shift_px": 109.7,
+   "ratio": 5.23,
+   "minh_head_x_range": [
+    167.0,
+    649.4
+   ],
+   "minh_in_left_third": false
+  },
+  "C6_ots_foreground_blurred": {
+   "pass": true,
+   "foreground_sharpness": 0.55,
+   "subject_sharpness": 1.44,
+   "ratio": 0.38,
+   "frame": 198
+  },
+  "C7_srs_eyeline_match": {
+   "pass": true,
+   "head_y_A": 265.6,
+   "head_y_B": 265.6,
+   "diff": 0.0
+  }
+ },
+ "passed": 7,
+ "total": 7,
+ "violations": []
+}

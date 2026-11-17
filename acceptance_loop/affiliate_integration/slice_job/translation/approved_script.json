@@ -1,0 +1,40 @@
+{
+  "variant": "dubbed_translation",
+  "target_seconds": 7.37,
+  "engine": "human_review",
+  "engine_detail": "dub script from 3 translated segment(s), style=humorous_viral_review",
+  "segments": [
+    {
+      "segment_id": "SEG01",
+      "section": "HOOK",
+      "text": "Chiếc hộp đựng đồ này rất tiện dụng",
+      "speaker_id": "",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "estimated_sec": 3.18
+    },
+    {
+      "segment_id": "SEG02",
+      "section": "DEMONSTRATION",
+      "text": "Ưu đãi có thời hạn",
+      "speaker_id": "",
+      "start_time": 3.0,
+      "end_time": 6.0,
+      "estimated_sec": 1.64
+    },
+    {
+      "segment_id": "SEG03",
+      "section": "CALL_TO_ACTION",
+      "text": "Chất lượng rất tốt, đáng mua",
+      "speaker_id": "",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "estimated_sec": 2.55
+    }
+  ],
+  "approved": true,
+  "approved_by": "slice human reviewer (vertical-slice job)",
+  "approved_at": "2026-11-12T03:03:28.454710+00:00",
+  "approval_note": "Human-reviewed faithful dub script for the synthetic fixture; approved for TTS in this slice.",
+  "snapshot_hash_at_approval": "640d078cb17a0df9420889d413a60ec9317d2c08df6083ed678cd82e64db8774"
+}

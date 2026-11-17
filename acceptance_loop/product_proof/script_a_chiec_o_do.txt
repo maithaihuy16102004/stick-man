@@ -1,0 +1,21 @@
+## CẢNH 01 — TRẠM XE BUÝT ĐÊM MƯA
+Bối cảnh: Trạm xe buýt đêm mưa, đèn vàng, đường ướt.
+Hành động: An chạy vào trạm, tay ôm chặt chiếc ô đỏ. Bên cạnh, một bà cụ run run, không có ô.
+Người dẫn chuyện: "Đêm mưa, An chạy vào trạm xe buýt, tay ôm chặt chiếc ô đỏ."
+An: "May quá, còn kịp chuyến cuối."
+Người dẫn chuyện: "Bên cạnh, một bà cụ run run, không có ô."
+An: "Bà ơi, bà cầm ô của cháu đi."
+Âm thanh: Mưa rơi nhẹ, tiếng xe buýt xa xa.
+Yêu cầu animation: An chạy vào, đưa ô cho bà cụ, bà cụ cười.
+Nhân vật:
+- An: thanh niên, áo xanh dương, giọng nam
+- Bà Cụ: bà lão tóc bạc, áo nâu, giọng nữ
+
+## CẢNH 02 — TẤM VÉ SỐ
+Bối cảnh: Trạm xe buýt, mưa nhẹ dần.
+Hành động: Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước.
+Người dẫn chuyện: "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước."
+Bà Cụ: "Cảm ơn cháu, chiếc ô này đổi lấy may mắn nhé."
+Người dẫn chuyện: "An sững người — tấm vé số trúng giải, chỉ vì một chiếc ô đỏ."
+Âm thanh: Mưa nhẹ dần, tiếng cười ấm áp.
+Yêu cầu animation: Bà Cụ đưa vé số cho An, An ngạc nhiên rồi cười.

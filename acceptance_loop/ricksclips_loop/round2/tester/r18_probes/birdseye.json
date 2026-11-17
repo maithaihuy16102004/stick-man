@@ -1,0 +1,182 @@
+{
+ "R17_f4": {
+  "head": {
+   "cx": 961.5,
+   "cy": 522.0,
+   "r": 76.25,
+   "top": 451,
+   "bottom": 593,
+   "left": 880,
+   "right": 1043
+  },
+  "annulus": {
+   "face_frac": 0.0,
+   "ink_frac": 0.192,
+   "red_frac": 0.56,
+   "centre_rgb": [
+    137,
+    45,
+    35
+   ],
+   "brim_1.05r_rgb": [
+    176,
+    58,
+    46
+   ]
+  },
+  "extent": {
+   "foot_y": 1079,
+   "extent_over_diam": 4.12
+  }
+ },
+ "R17_f9": {
+  "head": {
+   "cx": 971.0,
+   "cy": 522.5,
+   "r": 76.75,
+   "top": 451,
+   "bottom": 594,
+   "left": 889,
+   "right": 1053
+  },
+  "annulus": {
+   "face_frac": 0.0,
+   "ink_frac": 0.192,
+   "red_frac": 0.553,
+   "centre_rgb": [
+    137,
+    45,
+    35
+   ],
+   "brim_1.05r_rgb": [
+    176,
+    58,
+    46
+   ]
+  },
+  "extent": {
+   "foot_y": 1079,
+   "extent_over_diam": 4.09
+  }
+ },
+ "R17_f14": {
+  "head": {
+   "cx": 980.5,
+   "cy": 524.5,
+   "r": 76.5,
+   "top": 453,
+   "bottom": 596,
+   "left": 899,
+   "right": 1062
+  },
+  "annulus": {
+   "face_frac": 0.0,
+   "ink_frac": 0.19,
+   "red_frac": 0.558,
+   "centre_rgb": [
+    137,
+    45,
+    35
+   ],
+   "brim_1.05r_rgb": [
+    176,
+    58,
+    46
+   ]
+  },
+  "extent": {
+   "foot_y": 1079,
+   "extent_over_diam": 4.09
+  }
+ },
+ "R18_f4": {
+  "head": {
+   "cx": 961.5,
+   "cy": 522.0,
+   "r": 76.25,
+   "top": 451,
+   "bottom": 593,
+   "left": 880,
+   "right": 1043
+  },
+  "annulus": {
+   "face_frac": 0.0,
+   "ink_frac": 0.192,
+   "red_frac": 0.56,
+   "centre_rgb": [
+    137,
+    45,
+    35
+   ],
+   "brim_1.05r_rgb": [
+    176,
+    58,
+    46
+   ]
+  },
+  "extent": {
+   "foot_y": 1079,
+   "extent_over_diam": 4.12
+  }
+ },
+ "R18_f9": {
+  "head": {
+   "cx": 971.0,
+   "cy": 522.5,
+   "r": 76.75,
+   "top": 451,
+   "bottom": 594,
+   "left": 889,
+   "right": 1053
+  },
+  "annulus": {
+   "face_frac": 0.0,
+   "ink_frac": 0.192,
+   "red_frac": 0.553,
+   "centre_rgb": [
+    137,
+    45,
+    35
+   ],
+   "brim_1.05r_rgb": [
+    176,
+    58,
+    46
+   ]
+  },
+  "extent": {
+   "foot_y": 1079,
+   "extent_over_diam": 4.09
+  }
+ },
+ "R18_f14": {
+  "head": {
+   "cx": 980.5,
+   "cy": 524.5,
+   "r": 76.5,
+   "top": 453,
+   "bottom": 596,
+   "left": 899,
+   "right": 1062
+  },
+  "annulus": {
+   "face_frac": 0.0,
+   "ink_frac": 0.19,
+   "red_frac": 0.558,
+   "centre_rgb": [
+    137,
+    45,
+    35
+   ],
+   "brim_1.05r_rgb": [
+    176,
+    58,
+    46
+   ]
+  },
+  "extent": {
+   "foot_y": 1079,
+   "extent_over_diam": 4.09
+  }
+ }
+}

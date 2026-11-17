@@ -1,0 +1,95 @@
+{
+  "proof": "Test F (b) handover + grip",
+  "duration_s": 3.487,
+  "frames": 84,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a/proof_handover/testf_handover.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a/proof_handover/testf_handover_sheet.png",
+  "segments": {
+    "walk_s": 1.087,
+    "handover_s": 1.5,
+    "hold_s": 0.9
+  },
+  "handover_gap_at_transfer_px": 104.122,
+  "handover_gap_at_end_px": 2.693,
+  "violations": [],
+  "teleports": {
+    "prop_bolt": {
+      "max_jump_px": 17.579339603655466,
+      "max_speed_px_per_sec": 421.9041504877327,
+      "teleport": false
+    }
+  },
+  "states": {
+    "prop_bolt": [
+      "ATTACHED_TO_HAND",
+      "TRANSFERRED",
+      "ATTACHED_TO_HAND"
+    ]
+  },
+  "contact": {
+    "H1": [
+      {
+        "satisfied": true,
+        "measured": 2.693193617556669,
+        "reason": ""
+      },
+      {
+        "satisfied": true,
+        "measured": 2.6931543751155345,
+        "reason": ""
+      }
+    ]
+  },
+  "contact_times": {
+    "H1": 2.5833333333333335
+  },
+  "prop_holder_at_end": "zeus",
+  "glow_samples": [
+    [
+      0.0,
+      1.0,
+      "CHAR_A",
+      "ATTACHED_TO_HAND"
+    ],
+    [
+      0.5,
+      1.0,
+      "CHAR_A",
+      "ATTACHED_TO_HAND"
+    ],
+    [
+      1.0,
+      1.0,
+      "CHAR_A",
+      "ATTACHED_TO_HAND"
+    ],
+    [
+      1.5,
+      1.0,
+      "CHAR_A",
+      "TRANSFERRED"
+    ],
+    [
+      2.0,
+      1.0,
+      "CHAR_A",
+      "TRANSFERRED"
+    ],
+    [
+      2.5,
+      1.0,
+      "CHAR_A",
+      "TRANSFERRED"
+    ],
+    [
+      3.0,
+      1.0,
+      "CHAR_B",
+      "ATTACHED_TO_HAND"
+    ]
+  ],
+  "glow_holder_switches": [
+    "CHAR_A",
+    "CHAR_B"
+  ]
+}

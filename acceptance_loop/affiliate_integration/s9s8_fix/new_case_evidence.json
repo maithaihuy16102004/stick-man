@@ -1,0 +1,82 @@
+{
+  "ground_truth": {
+    "text": "新品上市",
+    "x0": 60.0,
+    "y0": 150.0,
+    "vx": 240.0,
+    "vy": 20.0,
+    "tw": 228,
+    "th": 58,
+    "duration": 6.0,
+    "label": "净含量：250ml",
+    "subtitle": "这件衣服质量很好"
+  },
+  "ocr_engine": "rapidocr_onnxruntime",
+  "tracks": [
+    {
+      "text_id": "txt-001",
+      "text": "新品上市",
+      "class": "PROMOTIONAL_OVERLAY",
+      "window": [
+        0.0,
+        3.5
+      ],
+      "samples": 28,
+      "median_box": {
+        "x": 465.0,
+        "y": 197.5,
+        "w": 227.5,
+        "h": 60.0
+      }
+    },
+    {
+      "text_id": "txt-002",
+      "text": "净含量：250ml",
+      "class": "PRODUCT_LABEL",
+      "window": [
+        0.0,
+        6.0
+      ],
+      "samples": 48,
+      "median_box": {
+        "x": 545.0,
+        "y": 397.0,
+        "w": 184.0,
+        "h": 30.0
+      }
+    },
+    {
+      "text_id": "txt-003",
+      "text": "这件衣服质量很好",
+      "class": "SUBTITLE",
+      "window": [
+        0.0,
+        6.0
+      ],
+      "samples": 48,
+      "median_box": {
+        "x": 462.0,
+        "y": 634.0,
+        "w": 352.0,
+        "h": 45.0
+      }
+    }
+  ],
+  "moving_tracks_found": 1,
+  "moving_track_samples": [
+    28
+  ],
+  "dropped_flicker": [],
+  "blur_specs": 2,
+  "preserved": [
+    "txt-002 (PRODUCT_LABEL) '净含量：250ml'"
+  ],
+  "export": {
+    "path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/s9s8_fix/moving_case_export.mp4",
+    "size": 127490,
+    "resolution": "1080x1920",
+    "fps": 30.0,
+    "duration": 6.0,
+    "sha256": "514e29b089e7c231a7c21929b2c55ceeb39b2f9e3030eff73023faa181324b0a"
+  }
+}

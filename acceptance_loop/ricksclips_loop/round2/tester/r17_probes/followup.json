@@ -1,0 +1,68 @@
+{
+ "shackle_f0": {
+  "diag_upper_left_brass": 0,
+  "above_body_brass": 0,
+  "body_bbox": [
+   1306,
+   588,
+   1422,
+   667
+  ]
+ },
+ "shackle_f14": {
+  "diag_upper_left_brass": 959,
+  "above_body_brass": 143,
+  "body_bbox": [
+   1306,
+   588,
+   1422,
+   667
+  ]
+ },
+ "shackle_f27": {
+  "diag_upper_left_brass": 162,
+  "above_body_brass": 1157,
+  "body_bbox": [
+   1306,
+   588,
+   1422,
+   667
+  ]
+ },
+ "brim_shot11_R16": {
+  "band_max_width": 526,
+  "diam": 221.0,
+  "brim_ratio": 2.38
+ },
+ "brim_shot11_R17": {
+  "band_max_width": 534,
+  "diam": 219.5,
+  "brim_ratio": 2.43
+ },
+ "brim_shot14_R16": {
+  "band_max_width": 119,
+  "diam": 182.5,
+  "brim_ratio": 0.65
+ },
+ "brim_shot14_R17": {
+  "band_max_width": 468,
+  "diam": 181.5,
+  "brim_ratio": 2.58
+ },
+ "sit13_R16": {
+  "an_cy": 370.6,
+  "sau_cy": 245.1,
+  "dcy": 125.5,
+  "dcy_over_sau_diam": 0.582,
+  "an_extent": 809,
+  "sau_extent": 936
+ },
+ "sit13_R17": {
+  "an_cy": 387.0,
+  "sau_cy": 245.4,
+  "dcy": 141.7,
+  "dcy_over_sau_diam": 0.66,
+  "an_extent": 789,
+  "sau_extent": 934
+ }
+}

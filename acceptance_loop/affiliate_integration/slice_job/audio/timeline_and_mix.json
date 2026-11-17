@@ -1,0 +1,61 @@
+{
+  "timeline": {
+    "segments": [
+      {
+        "segment_id": "SEG01",
+        "section": "HOOK",
+        "text": "Chiếc hộp đựng đồ này rất tiện dụng",
+        "start": 0.0,
+        "end": 2.232,
+        "voice_wav": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job/audio/voices/SEG01.wav",
+        "measured_sec": 2.232
+      },
+      {
+        "segment_id": "SEG02",
+        "section": "DEMONSTRATION",
+        "text": "Ưu đãi có thời hạn",
+        "start": 2.732,
+        "end": 4.172,
+        "voice_wav": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job/audio/voices/SEG02.wav",
+        "measured_sec": 1.44
+      },
+      {
+        "segment_id": "SEG03",
+        "section": "CALL_TO_ACTION",
+        "text": "Chất lượng rất tốt, đáng mua",
+        "start": 4.672,
+        "end": 6.76,
+        "voice_wav": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job/audio/voices/SEG03.wav",
+        "measured_sec": 2.088
+      }
+    ],
+    "footage_sec": 9.0,
+    "narration_sec": 6.76,
+    "total_sec": 9.0,
+    "all_measured": true,
+    "conflict": null
+  },
+  "mix_plan": {
+    "mode": "REPLACE_ALL",
+    "voice_wav": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job/audio/voice_stem.wav",
+    "original_wav": "",
+    "music_wav": "",
+    "sfx_wavs": [],
+    "bus_gains_db": {
+      "voice": 0.0,
+      "original": -60.0,
+      "music": -20.0,
+      "sfx": -14.0
+    },
+    "ducking_db": 14.0,
+    "fade_in_sec": 0.3,
+    "fade_out_sec": 0.5,
+    "total_sec": 9.0
+  },
+  "voice_stem": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job/audio/voice_stem.wav",
+  "voice_stem_duration_sec": 9.0,
+  "mix_wav": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job/audio/mix.wav",
+  "mix_duration_sec": 9.0,
+  "mix_matches_timeline": true,
+  "music": null
+}

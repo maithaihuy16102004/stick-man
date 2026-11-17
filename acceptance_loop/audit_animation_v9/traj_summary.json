@@ -1,0 +1,37 @@
+{
+  "tag": "traj_only",
+  "violation_frames": 0,
+  "violations": [],
+  "per_segment_motion": {
+    "walk": {
+      "frames": 50,
+      "mean_px": 5.182,
+      "max_px": 8.68
+    },
+    "run": {
+      "frames": 26,
+      "mean_px": 9.258,
+      "max_px": 16.746
+    },
+    "kneel_pick": {
+      "frames": 34,
+      "mean_px": 8.147,
+      "max_px": 16.74
+    },
+    "walk_hold": {
+      "frames": 26,
+      "mean_px": 4.443,
+      "max_px": 8.067
+    },
+    "handover": {
+      "frames": 29,
+      "mean_px": 1.92,
+      "max_px": 3.296
+    },
+    "wave": {
+      "frames": 26,
+      "mean_px": 2.58,
+      "max_px": 8.543
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "test4_zeus_forge": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "3.000000",
+      "size": "247390"
+    }
+  },
+  "test5_zeus_cronus_palace": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "4.541667",
+      "size": "278543"
+    }
+  },
+  "scale_heights_px": {
+    "Zeus": 308.7,
+    "Cronus": 463.4,
+    "Rhea": 308.7
+  }
+}

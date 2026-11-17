@@ -1,0 +1,94 @@
+{
+  "compile": {
+    "events": 52,
+    "unsupported": 19,
+    "total": 71
+  },
+  "proofs": {
+    "A_sit_write_handover": {
+      "knee_angles_at_sit": {
+        "knee_l_deg": 97.3,
+        "knee_r_deg": 101.3,
+        "hip_y": 340.4,
+        "seat_y": 340.4,
+        "foot_l_y": 470.0,
+        "foot_r_y": 470.0,
+        "ground_y": 470.0
+      },
+      "write_pen_tip_max_outside_paper_px": 0.0,
+      "bone_violations": 0,
+      "handover_holder_sequence": [
+        "Adolf Hitler",
+        "Adolf Hitler",
+        "Người lính Bavaria"
+      ],
+      "handover_prop": {
+        "x": 487.2,
+        "y": 186.7,
+        "holder": "Người lính Bavaria",
+        "transfer_u": 0.6
+      }
+    },
+    "B_wallet": {
+      "compiled_wallet_events": 4,
+      "max_speed_px_per_sec": 423.8,
+      "teleport": false,
+      "open_u_at_open_end": 1.0,
+      "open_u_at_close_end": 0.0,
+      "min_wallet_y_rig_space": 703.2,
+      "ground_y_rig_space": 1000.0,
+      "state_machine_diagnostics": [
+        {
+          "prop_id": "prop_letter",
+          "issue": "unstaged: no staging entry and no initial_transform; rest defaults to the origin (0, 0)"
+        },
+        {
+          "prop_id": "prop_pen",
+          "issue": "unstaged: no staging entry and no initial_transform; rest defaults to the origin (0, 0)"
+        },
+        {
+          "prop_id": "prop_military_bag",
+          "issue": "unstaged: no staging entry and no initial_transform; rest defaults to the origin (0, 0)"
+        }
+      ]
+    },
+    "C_walk_carry": {
+      "max_speed_px_per_sec": 783.3,
+      "teleport": false,
+      "min_bag_y_rig_space": 798.1,
+      "ground_y_rig_space": 1000.0,
+      "ground_clearance_px": 186.0
+    },
+    "D_portraits": {
+      "expressions": [
+        "happy",
+        "sad",
+        "surprised",
+        "angry"
+      ],
+      "views": [
+        "front",
+        "three_quarter",
+        "profile",
+        "back"
+      ],
+      "blend_params": {
+        "eye_h": 0.75,
+        "eye_w": 0.975,
+        "eye_dx": 0.0,
+        "brow_in": -0.16,
+        "brow_out": -0.01,
+        "brow_asym": 0.0,
+        "mouth_curve": 0.0,
+        "mouth_open": 0.075,
+        "mouth_w": 1.15,
+        "mouth_dx": 0.0
+      },
+      "negation_case": {
+        "text": "không sợ",
+        "expression": "neutral",
+        "negated": true
+      }
+    }
+  }
+}

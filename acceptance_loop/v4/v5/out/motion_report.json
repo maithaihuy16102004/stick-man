@@ -1,0 +1,67 @@
+{
+  "fps": 24,
+  "total_frames": 514,
+  "shots": {
+    "SH01": {
+      "mean_joint_displacement_px_per_frame": 18.64,
+      "per_joint": {
+        "head": 7.66,
+        "hand_l": 23.29,
+        "hand_r": 25.88,
+        "foot_l": 17.73,
+        "foot_r": 18.66
+      },
+      "mean_frame_diff": 5.74,
+      "motion_pass": true
+    },
+    "SH02": {
+      "mean_joint_displacement_px_per_frame": 4.22,
+      "per_joint": {
+        "head": 1.79,
+        "hand_l": 8.4,
+        "hand_r": 3.19,
+        "foot_l": 3.95,
+        "foot_r": 3.78
+      },
+      "mean_frame_diff": 4.63,
+      "motion_pass": true
+    },
+    "SH03": {
+      "mean_joint_displacement_px_per_frame": 18.81,
+      "per_joint": {
+        "head": 7.62,
+        "hand_l": 24.39,
+        "hand_r": 24.32,
+        "foot_l": 18.78,
+        "foot_r": 18.96
+      },
+      "mean_frame_diff": 6.63,
+      "motion_pass": true
+    },
+    "SH04": {
+      "mean_joint_displacement_px_per_frame": 2.44,
+      "per_joint": {
+        "head": 1.33,
+        "hand_l": 5.2,
+        "hand_r": 5.67,
+        "foot_l": 0.0,
+        "foot_r": 0.0
+      },
+      "mean_frame_diff": 0.76,
+      "motion_pass": true
+    },
+    "SH05": {
+      "mean_joint_displacement_px_per_frame": 10.8,
+      "per_joint": {
+        "head": 4.06,
+        "hand_l": 14.82,
+        "hand_r": 16.04,
+        "foot_l": 9.42,
+        "foot_r": 9.65
+      },
+      "mean_frame_diff": 5.67,
+      "motion_pass": true
+    }
+  },
+  "overall_mean_frame_diff": 5.06
+}

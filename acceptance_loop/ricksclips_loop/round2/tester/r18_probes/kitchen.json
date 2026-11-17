@@ -1,0 +1,46 @@
+{
+ "kitchen17_R17": {
+  "stove_brick_px": 21,
+  "stove_largest_cluster": {
+   "area": 2,
+   "bbox": [
+    606,
+    498,
+    607,
+    498
+   ],
+   "cx": 606.5,
+   "cy": 498.0
+  },
+  "pipe_longest_dark_run": {
+   "length": 380,
+   "x": 687
+  },
+  "pipe_dark_px": 63397,
+  "pot_light_px": 0,
+  "pot_light_frac": 0.0,
+  "lamp_shade": null
+ },
+ "kitchen17_R18": {
+  "stove_brick_px": 802,
+  "stove_largest_cluster": {
+   "area": 114,
+   "bbox": [
+    631,
+    549,
+    652,
+    555
+   ],
+   "cx": 641.2,
+   "cy": 551.9
+  },
+  "pipe_longest_dark_run": {
+   "length": 380,
+   "x": 687
+  },
+  "pipe_dark_px": 66061,
+  "pot_light_px": 448,
+  "pot_light_frac": 0.048,
+  "lamp_shade": null
+ }
+}

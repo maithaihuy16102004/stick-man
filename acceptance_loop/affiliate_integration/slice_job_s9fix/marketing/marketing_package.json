@@ -1,0 +1,33 @@
+{
+  "marketing_package": {
+    "title": "[THÔNG TIN SẢN PHẨM CHƯA CUNG CẤP]",
+    "facts_source": "user_input_only",
+    "source_warning": "",
+    "tiktok_caption": "Chiếc hộp đựng đồ này rất tiện dụng [THÔNG TIN SẢN PHẨM CHƯA CUNG CẤP]\nNếu thấy phù hợp, bạn có thể xem thông tin sản phẩm ở giỏ hàng hoặc đường dẫn mình cung cấp.\n#shopee #shopeehaul #review #tiktokmademebuyit #affiliate #giohang",
+    "reels_caption": "Chiếc hộp đựng đồ này rất tiện dụng [THÔNG TIN SẢN PHẨM CHƯA CUNG CẤP]\nNếu thấy phù hợp, bạn có thể xem thông tin sản phẩm ở giỏ hàng hoặc đường dẫn mình cung cấp.\n#shopee #shopeehaul #review #tiktokmademebuyit #affiliate #giohang",
+    "description": "Sản phẩm: [THÔNG TIN SẢN PHẨM CHƯA CUNG CẤP].",
+    "hashtags": [
+      "#shopee",
+      "#shopeehaul",
+      "#review",
+      "#tiktokmademebuyit",
+      "#affiliate",
+      "#giohang"
+    ],
+    "cta_text": "Nếu thấy phù hợp, bạn có thể xem thông tin sản phẩm ở giỏ hàng hoặc đường dẫn mình cung cấp.",
+    "disclosure": "",
+    "affiliate_link": null,
+    "affiliate_link_provided": false,
+    "thumbnail_suggestion": {
+      "text_overlay": "Chiếc hộp đựng đồ này rất tiện dụng",
+      "suggested_timestamp_sec": 1.0,
+      "note": "Suggestion only — the thumbnail is chosen by the user from a real frame of the exported video."
+    },
+    "video_duration_sec": 9.0,
+    "auto_publish": false,
+    "claim_findings": []
+  },
+  "product_info_status": "MISSING — awaiting Mai (no product name, price, features, or link supplied)",
+  "affiliate_link_status": "MISSING — awaiting Mai",
+  "promise_problems": []
+}

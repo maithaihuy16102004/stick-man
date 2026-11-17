@@ -1,0 +1,18 @@
+{
+  "title": "He sold the Eiffel Tower. Twice. (15s draft)",
+  "slug": "eiffel_16x9_v1",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "hook": "He sold the Eiffel Tower twice, and nobody stopped him.",
+  "twist": "Nobody reported the crime, because the victim was too embarrassed.",
+  "payoff": "So Lustig came back to Paris and tried to sell the tower a second time.",
+  "shots": [
+    {"shot_id": "SH01", "shot_number": 1, "shot_type": "HOOK_CLOSEUP", "duration_sec": 3.75, "purpose": "HOOK", "story_beat_id": "BEAT_01_HOOK", "script_line": "He sold the Eiffel Tower twice, and nobody stopped him.", "camera_is_pov": false, "location_id": "LOC_PARIS_EIFFEL", "staging": {"caption": "He sold the Eiffel Tower twice, and nobody stopped him."}},
+    {"shot_id": "SH02", "shot_number": 2, "shot_type": "MEDIUM_ACTION", "duration_sec": 3.75, "purpose": "ESCALATION", "story_beat_id": "BEAT_05_MONEY", "script_line": "One dealer believed him, paid the bribe, and handed over the money.", "camera_is_pov": false, "location_id": "LOC_HOTEL_MEETING", "staging": {"caption": "One dealer believed him, paid the bribe, and handed over the money."}},
+    {"shot_id": "SH03", "shot_number": 3, "shot_type": "TWIST_REVEAL", "duration_sec": 3.75, "purpose": "TWIST", "story_beat_id": "BEAT_07_TWIST", "script_line": "Nobody reported the crime, because the victim was too embarrassed.", "camera_is_pov": false, "location_id": "LOC_PARIS_STREET", "staging": {"caption": "Nobody reported the crime, because the victim was too embarrassed."}},
+    {"shot_id": "SH04", "shot_number": 4, "shot_type": "PAYOFF_WIDE", "duration_sec": 3.75, "purpose": "PAYOFF", "story_beat_id": "BEAT_08_PAYOFF", "script_line": "So Lustig came back to Paris and tried to sell the tower a second time.", "camera_is_pov": false, "location_id": "LOC_PARIS_EIFFEL", "staging": {"caption": "So Lustig came back to Paris and tried to sell the tower a second time."}}
+  ],
+  "total_duration_sec": 15.0
+}

@@ -1,0 +1,51 @@
+{
+  "proof": "A2 (iii) Minh picks up the wallet from the ground",
+  "sentences": [
+    "Minh cúi người, đưa tay nhặt chiếc ví lên."
+  ],
+  "cues": [
+    "bend_pick"
+  ],
+  "compiled_verbs": [
+    "KNEEL_PICK"
+  ],
+  "semantic_types": [
+    "BEND_PICK"
+  ],
+  "duration_s": 1.8,
+  "frames": 44,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a2/proof_ground_pickup/proof_ground_pickup.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a2/proof_ground_pickup/proof_ground_pickup_sheet.png",
+  "tracker_initial_location": "ON_GROUND",
+  "ground_rest_allowed_at_start": true,
+  "ground_rest_allowed_at_end": false,
+  "wallet_rest_gap_to_ground_px": 0.0,
+  "wallet_hand_gap_after_grasp_max_px": 0.0,
+  "violations": [],
+  "teleports": {
+    "prop_wallet": {
+      "max_jump_px": 37.18348170163895,
+      "max_speed_px_per_sec": 892.4035608393355,
+      "teleport": false
+    }
+  },
+  "states": {
+    "prop_wallet": [
+      "APPROACHING",
+      "GRASPED",
+      "ATTACHED_TO_HAND"
+    ]
+  },
+  "staging": {
+    "char_x": 960.0,
+    "wallet_rest": [
+      1070.0,
+      878.0
+    ],
+    "wallet_size_px": [
+      130.0,
+      84.0
+    ],
+    "palette": "STAGING ONLY"
+  }
+}

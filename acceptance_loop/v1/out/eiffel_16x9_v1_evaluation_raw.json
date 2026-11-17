@@ -1,0 +1,63 @@
+{
+  "title": "He sold the Eiffel Tower. Twice. (15s draft)",
+  "slug": "eiffel_16x9_v1",
+  "technical": {
+    "resolution": "1920x1080",
+    "fps": 24.0,
+    "duration_sec": 15.0,
+    "cropdetect": "1920:1080:0:0",
+    "audio_codec": "aac",
+    "planned_duration_sec": 15.0,
+    "real_audio_duration_sec": 15.0
+  },
+  "scores": {
+    "camera_framing_16x9": {
+      "score": 10.0,
+      "evidence": "1920x1080",
+      "method": "ffprobe + cropdetect"
+    },
+    "voice_narration_timing": {
+      "score": 10.0,
+      "evidence": "planned=15.0s real_audio=15.0",
+      "method": "timeline vs real WAV duration"
+    },
+    "character_consistency": {
+      "score": null,
+      "evidence": null,
+      "method": "needs_visual_review — watch the full video and the contact sheet, then fill in 0-10 with a timestamped reason"
+    },
+    "scene_environment": {
+      "score": null,
+      "evidence": null,
+      "method": "needs_visual_review — watch the full video and the contact sheet, then fill in 0-10 with a timestamped reason"
+    },
+    "motion_smoothness": {
+      "score": null,
+      "evidence": null,
+      "method": "needs_visual_review — watch the full video and the contact sheet, then fill in 0-10 with a timestamped reason"
+    },
+    "story_hook_twist_payoff": {
+      "score": null,
+      "evidence": null,
+      "method": "needs_visual_review — watch the full video and the contact sheet, then fill in 0-10 with a timestamped reason"
+    },
+    "sfx_music_sync": {
+      "score": null,
+      "evidence": null,
+      "method": "needs_visual_review — watch the full video and the contact sheet, then fill in 0-10 with a timestamped reason"
+    },
+    "captions_legibility": {
+      "score": null,
+      "evidence": null,
+      "method": "needs_visual_review — watch the full video and the contact sheet, then fill in 0-10 with a timestamped reason"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "acceptance": {
+    "overall_threshold": 8.0,
+    "per_category_minimum": 7.0,
+    "status": "TECHNICAL_PASS_NEEDS_VISUAL_REVIEW",
+    "note": "Overall score cannot be computed until the visual categories are scored by watching the video. Do not publish on a technical pass alone."
+  }
+}

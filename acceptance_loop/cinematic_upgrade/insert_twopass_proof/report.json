@@ -1,0 +1,31 @@
+{
+ "n_frames": 80,
+ "insert_two_pass": true,
+ "insert_anchor": {
+  "source": "telemetry_median",
+  "kind": "bolt",
+  "x": 928.5660927592152,
+  "y": 527.0815805842858,
+  "n_draws": 80
+ },
+ "crop_anchor": {
+  "scale": 3.4,
+  "focus": [
+   928.5660927592152,
+   527.0815805842858
+  ],
+  "crop_rect": [
+   646,
+   368,
+   1211,
+   686
+  ],
+  "frame_size": [
+   1920,
+   1080
+  ],
+  "frozen": true,
+  "anchor": "standing_box",
+  "shot_type": "object_insert"
+ }
+}

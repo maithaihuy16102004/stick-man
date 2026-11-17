@@ -1,0 +1,84 @@
+{
+  "test": "E prop chain",
+  "duration_s": 12.953,
+  "frames": 311,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/proofs/test_e/test_e.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/proofs/test_e/test_e_sheet.png",
+  "diagnostics": [],
+  "violations": [],
+  "teleports": {
+    "prop_pen": {
+      "max_jump_px": 39.697688973839675,
+      "max_speed_px_per_sec": 952.7445353721657,
+      "teleport": false
+    },
+    "prop_paper": {
+      "max_jump_px": 21.199496217602686,
+      "max_speed_px_per_sec": 508.7879092224717,
+      "teleport": false
+    }
+  },
+  "states": {
+    "prop_pen": [
+      "WORLD_STATIC",
+      "APPROACHING",
+      "GRASPED",
+      "ATTACHED_TO_HAND",
+      "IN_USE",
+      "ATTACHED_TO_HAND"
+    ],
+    "prop_paper": [
+      "WORLD_STATIC",
+      "APPROACHING",
+      "GRASPED",
+      "ATTACHED_TO_HAND",
+      "TRANSFERRED"
+    ]
+  },
+  "contact": {
+    "E1": [
+      {
+        "satisfied": true,
+        "measured": 0.0,
+        "reason": ""
+      }
+    ],
+    "E2": [
+      {
+        "satisfied": true,
+        "measured": 0.0,
+        "reason": ""
+      }
+    ],
+    "E3": [
+      {
+        "satisfied": true,
+        "measured": 0.0,
+        "reason": ""
+      }
+    ],
+    "E4": [
+      {
+        "satisfied": true,
+        "measured": 0.0,
+        "reason": ""
+      }
+    ],
+    "E5": [
+      {
+        "satisfied": true,
+        "measured": 0.4638864631205029,
+        "reason": ""
+      }
+    ]
+  },
+  "contact_times": {
+    "E1": 5.666666666666667,
+    "E2": 7.75,
+    "E3": 9.833333333333334,
+    "E4": 10.916666666666666,
+    "E5": 12.916666666666666
+  },
+  "pen_tip_max_excursion_px": 0.0,
+  "paper_holder_at_end": "receiver"
+}

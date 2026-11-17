@@ -1,0 +1,52 @@
+{
+  "test": "A canonical walk",
+  "duration_s": 11.7,
+  "frames": 281,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/proofs/test_a/test_a.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/proofs/test_a/test_a_sheet.png",
+  "plan_states": [
+    "idle",
+    "start_walk",
+    "walk",
+    "stop_walk",
+    "idle",
+    "turn",
+    "start_walk",
+    "walk",
+    "stop_walk",
+    "idle"
+  ],
+  "expression_violations": [],
+  "blink_times": [
+    1.583,
+    4.715,
+    8.947
+  ],
+  "walk_1": {
+    "step_length": 0.2895076195138076,
+    "stride_length": 0.5788182868331383,
+    "cadence": 80.0,
+    "head_vertical_displacement": 0.0009650585524604643,
+    "foot_sliding": 0.006164757680073966,
+    "stance_duration": 0.8809523809523812,
+    "joint_angle_continuity": 14.751110544990127,
+    "root_movement": 1.6071132318213432,
+    "left_right_symmetry": 0.9966042725090177
+  },
+  "walk_2": {
+    "step_length": 0.2896282769100863,
+    "stride_length": 0.5790087384268969,
+    "cadence": 80.0,
+    "head_vertical_displacement": 0.0009632162443218866,
+    "foot_sliding": 0.0030867344754130143,
+    "stance_duration": 0.7916666666666666,
+    "joint_angle_continuity": 16.204433229777663,
+    "root_movement": 1.070859684852048,
+    "left_right_symmetry": 0.9974363924833528
+  },
+  "facing_continuity_violations": [],
+  "facing_vs_travel_violations": [],
+  "footfalls": 18,
+  "bone_length_violations": 0,
+  "bone_frames_checked": 24
+}

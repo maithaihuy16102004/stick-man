@@ -1,0 +1,81 @@
+{
+ "great_wall_wall_segments": 8,
+ "great_wall_watchtowers": 3,
+ "great_wall_boxes": 14,
+ "great_wall_pixel_span_frac": 1.0,
+ "eiffel_boxes": 13,
+ "eiffel_base_top_ratio": 8.08,
+ "eiffel_height_frac": 0.82,
+ "eiffel_tiers": 3,
+ "rainy_street_features": 21,
+ "rainy_street_rain_px_top_band": 162,
+ "motion_test_street_features": [
+  "utility_pole",
+  "power_lines",
+  "shop_sign_pho",
+  "shop_sign_ca_phe",
+  "shop_sign_banh_mi",
+  "motorbike",
+  "bicycle",
+  "pavement_tiles",
+  "manhole",
+  "drain_grate",
+  "hanging_lantern",
+  "second_utility_pole",
+  "hanging_sign_com_binh_dan",
+  "puddle_lamp_reflection",
+  "puddle_sky_reflection",
+  "pavement_cracks"
+ ],
+ "motion_test_sign_px_frame0": {
+  "PHO": 9450,
+  "CA_PHE": 8884,
+  "BANH_MI": 6867
+ },
+ "layers": {
+  "boxes": 20,
+  "z_range": [
+   -14.0,
+   1.5
+  ],
+  "foreground_boxes_z_gt_0": 5,
+  "midground_boxes": 6,
+  "background_boxes_z_lt_-6": 9
+ },
+ "ground_line_bright_px": 24077,
+ "silhouette_pairs": {
+  "minh-lan": 0.683,
+  "minh-lustig": 0.758,
+  "minh-officer": 0.799,
+  "lan-lustig": 0.614,
+  "lan-officer": 0.776,
+  "lustig-officer": 0.725
+ },
+ "officer_moustache_centre_px": 370,
+ "officer_moustache_side_px": 262,
+ "moustache_styles": [
+  "none",
+  "toothbrush",
+  "handlebar",
+  "full"
+ ],
+ "landmark_names": [
+  "eiffel_tower",
+  "great_wall",
+  "rainy_street"
+ ],
+ "checks": {
+  "F1 Great Wall: >=5 segments + >=2 watchtowers, still span >=60%": true,
+  "F2 Eiffel: >=3 tiers + lattice, base >=2x top, height >=50%": true,
+  "F3 rainy street: >=5 features + rain streaks >=20 in still": true,
+  "F4 motion-test scene: >=5 Vietnamese street details + >=2 shop signs visible in frame 0": true,
+  "F5 FG/MG/BG layers in the motion-test frame": false,
+  "F6 visible ground lines in the motion-test frame": true,
+  "F7 minh-officer silhouette IoU <= 0.78": false,
+  "F8 toothbrush moustache present (centre dark px >30, narrow)": true,
+  "F9 >=3 moustache styles in the accessory system": true,
+  "F10 landmark library >=3 landmarks, parametric": true
+ },
+ "passed": 8,
+ "total": 10
+}

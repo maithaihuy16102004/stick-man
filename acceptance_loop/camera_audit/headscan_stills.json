@@ -1,0 +1,89 @@
+{
+  "1": {
+    "boxes": [
+      [
+        874,
+        1052
+      ],
+      [
+        738,
+        1118
+      ],
+      [
+        738,
+        1118
+      ]
+    ],
+    "stability": {
+      "widths": [
+        178.0,
+        380.0,
+        380.0
+      ],
+      "mean": 312.67,
+      "max_deviation_px": 134.67,
+      "max_deviation_ratio": 0.4307,
+      "ok": false,
+      "n": 3
+    },
+    "shot_type": "close_up"
+  },
+  "4": {
+    "boxes": [
+      [
+        1105,
+        1419
+      ],
+      [
+        1312,
+        1711
+      ],
+      [
+        1410,
+        1733
+      ]
+    ],
+    "stability": {
+      "widths": [
+        314.0,
+        399.0,
+        323.0
+      ],
+      "mean": 345.33,
+      "max_deviation_px": 53.67,
+      "max_deviation_ratio": 0.1554,
+      "ok": false,
+      "n": 3
+    },
+    "shot_type": "establishing"
+  },
+  "10": {
+    "boxes": [
+      [
+        873,
+        1188
+      ],
+      [
+        874,
+        1188
+      ],
+      [
+        876,
+        1141
+      ]
+    ],
+    "stability": {
+      "widths": [
+        315.0,
+        314.0,
+        265.0
+      ],
+      "mean": 298.0,
+      "max_deviation_px": 33.0,
+      "max_deviation_ratio": 0.1107,
+      "ok": false,
+      "n": 3
+    },
+    "shot_type": "medium"
+  }
+}

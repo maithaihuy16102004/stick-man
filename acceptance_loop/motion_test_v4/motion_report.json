@@ -1,0 +1,57 @@
+{
+  "total_frames": 192,
+  "fps": 24,
+  "duration_sec": 8.0,
+  "width": 1920,
+  "height": 1080,
+  "character_style": "PREMIUM_STICKMAN",
+  "style_version": "v4",
+  "head_ratio": 0.34,
+  "renderer": "renderer25d fallback (PerspectiveCamera + PIL)",
+  "violations": [],
+  "per_segment_motion": {
+    "walk": {
+      "frames": 43,
+      "mean_joint_displacement_px_per_frame": 11.667,
+      "min_px": 1.083,
+      "max_px": 22.99
+    },
+    "run": {
+      "frames": 24,
+      "mean_joint_displacement_px_per_frame": 9.201,
+      "min_px": 1.473,
+      "max_px": 15.958
+    },
+    "bend_pick": {
+      "frames": 33,
+      "mean_joint_displacement_px_per_frame": 8.64,
+      "min_px": 1.193,
+      "max_px": 90.024
+    },
+    "walk_hold": {
+      "frames": 34,
+      "mean_joint_displacement_px_per_frame": 12.556,
+      "min_px": 2.879,
+      "max_px": 22.705
+    },
+    "handover": {
+      "frames": 29,
+      "mean_joint_displacement_px_per_frame": 2.299,
+      "min_px": 0.116,
+      "max_px": 45.771
+    },
+    "wave": {
+      "frames": 28,
+      "mean_joint_displacement_px_per_frame": 3.342,
+      "min_px": 0.204,
+      "max_px": 51.344
+    }
+  },
+  "frames": [],
+  "total_violation_frames": 0,
+  "mp4": {
+    "file": "motion_test_v4_minh_lan.mp4",
+    "size_bytes": 1965976,
+    "duration_sec": 8.0
+  }
+}

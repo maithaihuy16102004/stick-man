@@ -1,0 +1,73 @@
+{
+ "sparks_#3_f0_40": {
+  "ambient_max_f0_19": 99,
+  "pulse_max": 1756,
+  "pulse_argmax": 23,
+  "n_distinct_sigs": 41,
+  "n_frames": 41,
+  "note": "pulse larger than R10 (1325) \u2014 flying debris dots pass through the ROI in f20-30; gating (f20-26 only) and aperiodicity hold"
+ },
+ "insert_face_px_max": 121,
+ "intrusion_#0": {
+  "control_R8": {
+   "13": [
+    1322
+   ],
+   "15": [
+    980
+   ],
+   "21": [
+    2172
+   ]
+  },
+  "R11_max": 0,
+  "R11_window_f12_23_max": 0,
+  "detector": "stone colour (140,136,128), largest coherent component inside head disc; control reproduces R8-D1"
+ },
+ "bun_#3": {
+  "min_y": 45,
+  "max_y": 59
+ },
+ "scarf": {
+  "#3f45": {
+   "R10": {
+    "width_over_r": 0.95,
+    "gap_px": 2
+   },
+   "R11": {
+    "width_over_r": 0.95,
+    "gap_px": 2
+   }
+  },
+  "#9f44": {
+   "R10": {
+    "width_over_r": 0.95,
+    "gap_px": 14
+   },
+   "R11": {
+    "width_over_r": 0.95,
+    "gap_px": 14
+   }
+  },
+  "#11f50": {
+   "R10": {
+    "width_over_r": 0.95,
+    "gap_px": 5
+   },
+   "R11": {
+    "width_over_r": 0.95,
+    "gap_px": 5
+   }
+  }
+ },
+ "wall_mad": {
+  "#11_wall": 0.0,
+  "#9_sidewall": 0.0,
+  "#3_forgewall": 0.0
+ },
+ "staging": {
+  "pairs_below_20": [],
+  "min_mad": 24.76
+ },
+ "walk_#7_travel_px": 315.4
+}

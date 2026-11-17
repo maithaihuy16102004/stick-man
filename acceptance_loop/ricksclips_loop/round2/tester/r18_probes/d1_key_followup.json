@@ -1,0 +1,5 @@
+{
+  "method": "Distance from the brass-key centroid to the nearest blue-top pixel (An's top; lean2 blue mask), all 41 frames of Loop 02 shot #15. The first distance metric (nearest ink) was confounded: the wood panel's own ink outlines sit ~19px from the floating key in R17. Key-to-figure distance discriminates.",
+  "R17": {"median": 1495.3, "min": 1467.9, "max": 1511.3, "frames_gt_200": 41},
+  "R18": {"median": 36.3, "min": 30.6, "max": 39.8, "frames_gt_200": 0}
+}

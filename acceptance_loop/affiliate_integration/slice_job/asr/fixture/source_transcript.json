@@ -1,0 +1,11 @@
+{
+  "language": "zh",
+  "language_probability": 1.0,
+  "duration_sec": 9.003,
+  "model": "tiny",
+  "source_path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job/source/fixture.mp4",
+  "speaker_method": "single",
+  "speakers": [],
+  "has_speech": false,
+  "segments": []
+}

@@ -1,0 +1,30 @@
+{
+ "7c14708aeb557782": {
+  "query": "ancient Greek amphitheatre",
+  "file": "ref_7c14708aeb557782.jpg",
+  "provider": "commons",
+  "title": "File:Acropolis amphitheatre of Pergamon (2020).jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Acropolis_amphitheatre_of_Pergamon_%282020%29.jpg/1920px-Acropolis_amphitheatre_of_Pergamon_%282020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Acropolis_amphitheatre_of_Pergamon_(2020).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Antoloji",
+  "width": 1600,
+  "height": 1200,
+  "sha256": "993e32f0372f6844dc00c788f9a69feee286c84437988ef1e13db08937f80944",
+  "fetched_at": "2026-11-16T15:53:46"
+ },
+ "f9b53525ecda9881": {
+  "query": "Colosseum Rome",
+  "file": "ref_f9b53525ecda9881.jpg",
+  "provider": "commons",
+  "title": "File:Colosseum and Via Sacra (Rome).jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Colosseum_and_Via_Sacra_%28Rome%29.jpg/1920px-Colosseum_and_Via_Sacra_%28Rome%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Colosseum_and_Via_Sacra_(Rome).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Livioandronico2013",
+  "width": 1600,
+  "height": 1118,
+  "sha256": "fd680818fd530b2e2edc77dee224103ed37d08fa41909561c2f5a3394cac6cdf",
+  "fetched_at": "2026-11-16T15:53:49"
+ }
+}

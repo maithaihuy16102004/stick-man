@@ -1,0 +1,37 @@
+{
+ "subtitles": {
+  "cues": 7,
+  "phrases": 28,
+  "max_chars": 30,
+  "font_px": [
+   64
+  ],
+  "min_window_s": 0.294
+ },
+ "mp4_verification": {
+  "passed": true,
+  "failures": [],
+  "max_onset_error_s": 0.0233,
+  "lines_measured": 7,
+  "sfx": [
+   {
+    "cue": "SFX_001",
+    "present": true,
+    "onset_error": 0.0
+   },
+   {
+    "cue": "SFX_002",
+    "present": true,
+    "onset_error": 0.0
+   }
+  ]
+ },
+ "mix": {
+  "peak_db": -1.5,
+  "rms_db": -22.3,
+  "tail_rms_db": -65.3
+ },
+ "foley_placements": 91,
+ "music_stem": false,
+ "voices_engine": "tts_cli (/opt/hatch/bin/tts, Meta Shortwave) \u2014 VM stand-in, NOT VieNeu-TTS"
+}

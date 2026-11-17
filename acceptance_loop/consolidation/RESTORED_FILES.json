@@ -1,0 +1,47 @@
+[
+ {
+  "restored": "agent/jobs/req_c4f037b79499/frames/motion_report.json",
+  "bytes": 208337,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ },
+ {
+  "restored": "agent/jobs/req_8faa5a8dd9e2/frames/motion_report.json",
+  "bytes": 218299,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ },
+ {
+  "restored": "agent/jobs/req_01375ee123e9/frames/motion_report.json",
+  "bytes": 181215,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ },
+ {
+  "restored": "agent/jobs/req_9019feeee23b/frames/motion_report.json",
+  "bytes": 71891,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ },
+ {
+  "restored": "agent/jobs/req_4ef86d16c0d4/frames/motion_report.json",
+  "bytes": 71889,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ },
+ {
+  "restored": "acceptance_loop/product_proof/jobs/req_814b755d8820/frames/motion_report.json",
+  "bytes": 210378,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ },
+ {
+  "restored": "acceptance_loop/product_proof/jobs/req_a9f1917a642f/frames/motion_report.json",
+  "bytes": 209794,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ },
+ {
+  "restored": "acceptance_loop/product_proof/jobs/req_cedc064d2e8b/frames/motion_report.json",
+  "bytes": 210378,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ },
+ {
+  "restored": "acceptance_loop/product_proof/jobs/req_f4cfa36ada2d/frames/motion_report.json",
+  "bytes": 210382,
+  "reason": "trim refinement: JSON records are never deleted; frames/motion_report.json is a P9 audit input"
+ }
+]

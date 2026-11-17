@@ -1,0 +1,54 @@
+{
+ "intrusion_stone_colour": [
+  140,
+  136,
+  128
+ ],
+ "intrusion_R10_shot0_max_largest": 31,
+ "intrusion_R10_window_f12_23_max": 29,
+ "intrusion_control_R8": {
+  "f13": [
+   1345
+  ],
+  "f15": [
+   999
+  ],
+  "f21": [
+   2192
+  ]
+ },
+ "wall2_patch_note": "MAD step at f6 in patch x1200-1500/y100-250 is Ong Ba's head top leaving the patch (see s12_region_f0_f12.png); character motion, not camera motion.",
+ "walk_7_red_centroid": {
+  "f0": 1084.7,
+  "f33": 1153.8,
+  "f67": 1210.7,
+  "travel_px": 126.0
+ },
+ "subtitle_bands": {
+  "#1f38": [
+   834,
+   918
+  ],
+  "#6f42": [
+   835,
+   902
+  ],
+  "#8f40": [
+   830,
+   902
+  ],
+  "#13f61": [
+   834,
+   902
+  ],
+  "#9f44": [
+   834,
+   902
+  ],
+  "#12f52": [
+   834,
+   902
+  ]
+ },
+ "subtitle_band_note": "#1 bottom 918 is loose-mask background contamination; tops consistent 830-835 across shots, one 64px font per subtitles.json."
+}

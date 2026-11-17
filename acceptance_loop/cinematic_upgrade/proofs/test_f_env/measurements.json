@@ -1,0 +1,111 @@
+{
+  "location": "LOC_DIVINE_FORGE",
+  "archetype": "FORGE",
+  "match_score": 15,
+  "matched_keywords": [
+    "forge",
+    "lò nung",
+    "blacksmith",
+    "đe",
+    "búa",
+    "furnace",
+    "tia lửa"
+  ],
+  "selection_fields": [
+    "features",
+    "fields.AMBIENCE",
+    "fields.DISTINCTIVE_FEATURES",
+    "fields.TYPE",
+    "type"
+  ],
+  "n_elements": 24,
+  "layers": {
+    "FG": 2,
+    "MG": 10,
+    "BG": 12
+  },
+  "validation": [],
+  "period_errors": [],
+  "ground": {
+    "kind": "dark_stone",
+    "color": [
+      70,
+      62,
+      56
+    ]
+  },
+  "light": {
+    "time_of_day": "day",
+    "mood": "warm",
+    "sky_top": [
+      64,
+      48,
+      40
+    ],
+    "sky_bottom": [
+      120,
+      96,
+      74
+    ],
+    "sun_azimuth_deg": -49.399,
+    "sun_elevation_deg": 65.251
+  },
+  "element_kinds": [
+    "anvil",
+    "barrel",
+    "bellows",
+    "chimney",
+    "crate",
+    "fire",
+    "furnace",
+    "hanging_tool",
+    "smoke",
+    "stone_wall",
+    "tool_rack",
+    "water_surface",
+    "workbench"
+  ],
+  "hijack_case": {
+    "location_keyword": "street",
+    "archetype": "FORGE",
+    "location_keyword_ignored": true
+  },
+  "viewpoints": {
+    "establishing": {
+      "camera_position": [
+        0.0,
+        2.733,
+        7.398
+      ],
+      "frustum_kept": 24,
+      "frustum_culled": 0,
+      "culled_ids": [],
+      "fg_errors": [],
+      "fg_warnings": 0,
+      "mean_luminance": 48.94,
+      "textured_differs_from_flat": true
+    },
+    "medium": {
+      "camera_position": [
+        0.0,
+        2.3,
+        4.8
+      ],
+      "frustum_kept": 24,
+      "frustum_culled": 0,
+      "culled_ids": [],
+      "fg_errors": [],
+      "fg_warnings": 2,
+      "mean_luminance": 49.58,
+      "textured_differs_from_flat": true
+    }
+  },
+  "pipeline_still": {
+    "attempted": true,
+    "ok": true,
+    "scene": 8,
+    "shot_type": "tracking",
+    "applied_scale": 1.0,
+    "violations": []
+  }
+}

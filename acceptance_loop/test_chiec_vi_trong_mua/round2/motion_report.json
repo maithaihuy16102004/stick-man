@@ -1,0 +1,32 @@
+{
+  "fps": 24,
+  "total_frames": 1811,
+  "total_duration_sec": 75.476,
+  "motion_metric": "top3_joint_displacement_px_per_frame: mean of the 3 fastest-moving joints per frame pair; pass > 1.5",
+  "scenes": {
+    "S01": {
+      "mean_joint_displacement_px_per_frame": 5.25,
+      "top3_joint_displacement_px_per_frame": 14.12,
+      "mean_frame_diff": 0.54,
+      "motion_pass": true
+    },
+    "S02": {
+      "mean_joint_displacement_px_per_frame": 4.14,
+      "top3_joint_displacement_px_per_frame": 8.39,
+      "mean_frame_diff": 0.42,
+      "motion_pass": true
+    },
+    "S03": {
+      "mean_joint_displacement_px_per_frame": 0.55,
+      "top3_joint_displacement_px_per_frame": 1.71,
+      "mean_frame_diff": 0.284,
+      "motion_pass": true
+    },
+    "S04": {
+      "mean_joint_displacement_px_per_frame": 2.08,
+      "top3_joint_displacement_px_per_frame": 5.81,
+      "mean_frame_diff": 0.426,
+      "motion_pass": true
+    }
+  }
+}

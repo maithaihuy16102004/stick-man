@@ -1,0 +1,126 @@
+{
+ "9": {
+  "n_frames": 89,
+  "n_tracks": 3,
+  "ring_check": [
+   {
+    "cx": 465.2,
+    "cy": 431.3,
+    "r": 161.0,
+    "dark": 12488,
+    "annulus": 13042
+   },
+   {
+    "cx": 1121.9,
+    "cy": 383.7,
+    "r": 170.0,
+    "dark": 3922,
+    "annulus": 13714
+   },
+   {
+    "cx": 1680.5,
+    "cy": 690.4,
+    "r": 159.5,
+    "dark": 12072,
+    "annulus": 12930
+   }
+  ],
+  "tracks": [
+   {
+    "mean_cx": 459.9,
+    "mean_cy": 432.7,
+    "mean_r": 160.7,
+    "n": 89,
+    "std": 1.91,
+    "mean_offset": 62.49,
+    "min": 59.0,
+    "max": 72.0,
+    "darkfrac": 0.176
+   },
+   {
+    "mean_cx": 1117.3,
+    "mean_cy": 385.5,
+    "mean_r": 170.1,
+    "n": 89,
+    "std": 3.86,
+    "mean_offset": -51.28,
+    "min": -56.14,
+    "max": -41.74,
+    "darkfrac": 0.046
+   },
+   {
+    "mean_cx": 1673.1,
+    "mean_cy": 690.5,
+    "mean_r": 159.5,
+    "n": 89,
+    "std": 4.62,
+    "mean_offset": -50.63,
+    "min": -57.32,
+    "max": -42.97,
+    "darkfrac": 0.302
+   }
+  ]
+ },
+ "14": {
+  "n_frames": 86,
+  "n_tracks": 3,
+  "ring_check": [
+   {
+    "cx": 973.7,
+    "cy": 269.1,
+    "r": 101.0,
+    "dark": 8501,
+    "annulus": 8514
+   },
+   {
+    "cx": 1441.6,
+    "cy": 243.4,
+    "r": 103.5,
+    "dark": 3427,
+    "annulus": 8706
+   },
+   {
+    "cx": 1768.8,
+    "cy": 423.7,
+    "r": 91.5,
+    "dark": 6500,
+    "annulus": 7808
+   }
+  ],
+  "tracks": [
+   {
+    "mean_cx": 972.1,
+    "mean_cy": 269.9,
+    "mean_r": 100.8,
+    "n": 86,
+    "std": 0.8,
+    "mean_offset": 37.84,
+    "min": 36.93,
+    "max": 43.27,
+    "darkfrac": 0.034
+   },
+   {
+    "mean_cx": 1443.2,
+    "mean_cy": 244.5,
+    "mean_r": 103.2,
+    "n": 86,
+    "std": 2.43,
+    "mean_offset": -31.7,
+    "min": -35.36,
+    "max": -25.1,
+    "darkfrac": 0.175
+   },
+   {
+    "mean_cx": 1765.3,
+    "mean_cy": 424.4,
+    "mean_r": 91.6,
+    "n": 86,
+    "std": 2.74,
+    "mean_offset": -28.19,
+    "min": -32.62,
+    "max": -20.23,
+    "darkfrac": 0.306
+   }
+  ]
+ }
+}

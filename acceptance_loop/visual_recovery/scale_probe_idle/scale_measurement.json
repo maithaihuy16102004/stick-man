@@ -1,0 +1,11 @@
+{
+  "method": "idle standing poses, no compiled actions, shot 3 establishing, GREEK_PALACE",
+  "head_to_foot_px": {
+    "Zeus": 308.7,
+    "Cronus": 554.6,
+    "Rhea": 308.6
+  },
+  "cronus_zeus_ratio": 1.797,
+  "declared": 1.8,
+  "still": "/home/hatch/workspace/acceptance_loop/visual_recovery/scale_probe_idle/shot_003/still.png"
+}

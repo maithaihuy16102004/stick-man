@@ -1,0 +1,61 @@
+{
+ "#1f38": {
+  "changed_total": 624,
+  "changed_sky": 0,
+  "changed_ground": 624,
+  "ground_frac": 0.0004,
+  "patch": {
+   "n_patches": 66,
+   "largest": 117,
+   "top5": [
+    117,
+    16,
+    15,
+    10,
+    7
+   ]
+  }
+ },
+ "#0f57": {
+  "changed_total": 33861,
+  "changed_sky": 18231,
+  "changed_ground": 15630,
+  "ground_frac": 0.0109,
+  "patch": {
+   "n_patches": 550,
+   "largest": 660,
+   "top5": [
+    660,
+    512,
+    403,
+    373,
+    239
+   ]
+  }
+ },
+ "#2f43": {
+  "changed_total": 30818,
+  "changed_sky": 7927,
+  "changed_ground": 22891,
+  "ground_frac": 0.0159,
+  "patch": {
+   "n_patches": 639,
+   "largest": 1465,
+   "top5": [
+    1465,
+    534,
+    479,
+    420,
+    398
+   ]
+  }
+ },
+ "scan_#1": {
+  "max_p999_darkening": 0.7,
+  "frame": "f0000.png"
+ },
+ "scan_#0": {
+  "max_p999_darkening": 109.3,
+  "frame": "f0111.png"
+ }
+}

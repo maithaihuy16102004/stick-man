@@ -1,0 +1,20 @@
+{
+ "duration": 12.0,
+ "frames": 288,
+ "violations": [],
+ "m1_min_foot_puddle_distance": 1.49,
+ "m1_pass": true,
+ "m2_hand_hold_frames": 17,
+ "m2_pass": true,
+ "m5_step_foot_y_min": 856.0,
+ "m5_step_target_y": 856.0,
+ "m5_pass": true,
+ "m5_lan_final_root_x": 1527.5,
+ "m5_door": [
+  1462,
+  216,
+  1539,
+  880
+ ],
+ "m5_inside": true
+}

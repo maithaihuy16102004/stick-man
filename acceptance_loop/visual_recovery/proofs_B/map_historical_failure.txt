@@ -1,0 +1,3 @@
+Historical mode without a verified dataset fails loudly, as designed:
+
+No verified historical-border dataset is available for year 1914. Known candidates: CShapes 2.0 (ETH Zürich ICR) (CC BY-NC-SA 4.0 (NonCommercial — needs a license decision before any monetised use), https://icr.ethz.ch/data/cshapes/); historical-basemaps, world_1914.geojson (A. Ourednik) (GPL-3.0; author warns: draft, verify before use, https://github.com/aourednik/historical-basemaps). To render historical mode, supply dataset_path pointing at a verified GeoJSON snapshot plus a provenance dict {dataset, source_url, license, date} and a recorded license decision. Refusing to render modern boundaries as historical.

@@ -1,0 +1,38 @@
+{
+ "R15": {
+  "flame": {
+   "min": 5919,
+   "max": 9721,
+   "std": 916.0,
+   "distinct_sigs": 83,
+   "n": 91,
+   "meanR_std": 10.41
+  },
+  "pool": {
+   "min": 0,
+   "max": 0,
+   "std": 0.0,
+   "distinct_sigs": 1,
+   "n": 91,
+   "meanR_std": 7.53
+  }
+ },
+ "R16": {
+  "flame": {
+   "min": 5919,
+   "max": 9721,
+   "std": 916.0,
+   "distinct_sigs": 83,
+   "n": 91,
+   "meanR_std": 10.41
+  },
+  "pool": {
+   "min": 0,
+   "max": 0,
+   "std": 0.0,
+   "distinct_sigs": 1,
+   "n": 91,
+   "meanR_std": 7.53
+  }
+ }
+}
