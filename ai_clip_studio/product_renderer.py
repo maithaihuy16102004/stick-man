@@ -61,7 +61,7 @@ from .animation.character_art import (
     EXPRESSION_NAMES, EXPRESSIONS, LEGACY_MOOD_TO_EXPRESSION, TEMPLATES,
     VIEWS,
     draw_character_v4, draw_grip_fingers, make_character,
-    make_character_instance, resolve_view,
+    make_character_instance, project_drawn_point, resolve_view,
 )
 from .animation.landmarks import landmark_boxes
 from .animation.locomotion import footfall_times
@@ -112,7 +112,21 @@ from .reference_popups import (
     aim_point as _popup_aim_point,
     card_rect as _popup_card_rect,
     popup_scale_alpha as _popup_scale_alpha,
-    popup_window as _popup_window,
+    record_window as _popup_record_window,
+)
+from .meme_overlays import (
+    OVERLAY_MAX_H,
+    OVERLAY_MAX_W,
+    load_overlay_frames as _load_meme_frames,
+    overlay_frame_at as _meme_frame_at,
+)
+from .ensemble_system import (
+    ensemble_count as _ensemble_count,
+    ensemble_kind as _ensemble_kind,
+    ensemble_member_specs as _ensemble_member_specs,
+    extras_group_char as _extras_group_char,
+    extras_group_key as _extras_group_key,
+    satellite_key as _ensemble_satellite_key,
 )
 from .costume_system import (
     costume_kwargs_for_art,
@@ -140,6 +154,8 @@ from .effects import (
     BURST_TYPES, REACTION_GLOW_COLOR, REACTION_GLOW_RADIUS_PX,
     REACTION_PAINT_FLOOR, burst_color_radius, burst_envelope,
     burst_record, crack_lines, names_set_piece, strike_reaction)
+from .inscription_textures import get_inscription_texture
+from .prop_state_specs import classify_initial_state, declared_fields
 from .environment_v2 import (
     _DEBRIS_LIFETIME, _ENCLOSED_ARCHETYPES, _FLICKER_KINDS,
     _SECONDARY_BURST_DELAY, _SECONDARY_BURST_LIFETIME,
@@ -157,7 +173,8 @@ from .prop_system import (
 from .semantic_contracts import PropLocation
 from .planner_fallback import ACTION_LEAD_SECONDS
 from .subtitles import (
-    caption_metrics, draw_phrase, phrase_windows, split_subtitle,
+    caption_metrics, draw_phrase, get_font, phrase_windows,
+    split_subtitle,
 )
 
 W, H = 1920, 1080
@@ -177,6 +194,12 @@ RAIN_COLOR = (205, 215, 235)
 RAIN_N = 44
 PROP_FILL = (138, 90, 43)
 INK_RGB = (20, 34, 43)
+# Pen/brush barrel: red lacquer, in the book-cover family. The old
+# near-black navy (40, 40, 60) vanished against dark robes and dark
+# backgrounds -- the brush was invisible in job req_9e34a777e4a2
+# shot 48. The ink outline under the barrel defines it on light
+# grounds; the lacquer defines it on dark ones.
+_PEN_BARREL = (165, 55, 50)
 
 SHOT_SCALE = {
     "establishing": 1.0, "medium": 1.6, "close_up": 2.6,
@@ -283,6 +306,9 @@ PROP_KINDS = frozenset({
     "bolt", "hammer", "trident", "helmet", "sword", "staff",
     "shield", "crown", "ring", "hat", "chain", "stone", "boulder",
     "lock",
+    "peach", "raft", "gourd", "furnace", "cloud", "plaque", "pill",
+    "broom", "bottle", "talisman", "pillar", "palm", "table",
+    "spear", "horse",
 })
 
 # Kinds drawn from semantic geometry specs (wiring item 7). The 7
@@ -314,6 +340,13 @@ _PROP_KIND_KEYWORDS = (
     (("dây xích", "xích", "chain", "shackle"), "chain"),
     (("tảng đá", "boulder", "mountain rock", "giant rock"),
      "boulder"),
+    # Pillar BEFORE stone: first-match wins, so "cột đá" / "stone
+    # pillar" must claim before bare "đá"/"stone" is ever
+    # checked -- the same exception as key-before-lock below.
+    # The trait table needs no such move (longest-match there).
+    (("cột thần", "cột đá", "stone pillar",
+      "marble pillar", "cột", "pillar", "column", "trụ"),
+     "pillar"),
     (("hòn đá", "viên đá", "đá", "stone", "rock", "pebble"),
      "stone"),
     (("mũ", "nón", "hat", "cap"), "hat"),
@@ -325,14 +358,54 @@ _PROP_KIND_KEYWORDS = (
     (("ticket", "vé"), "ticket"),
     (("cup", "cốc", "ly", "tách"), "cup"),
     (("bag", "túi", "cặp", "balo", "ba lô", "valise",
-      "suitcase"), "bag"),
+      "suitcase", "giỏ"), "bag"),
     (("key", "chìa", "chìa khóa"), "key"),
     # Lock AFTER key: first-match wins, so "chìa khóa" (a key)
     # must claim before bare "khóa" (a lock) is ever checked.
     (("ổ khóa", "ổ khoá", "padlock", "lock", "khóa"), "lock"),
-    (("book", "sách", "quyển sách", "cuốn sách"), "book"),
+    (("book", "sách", "quyển sách", "cuốn sách", "sổ sinh tử",
+      "sổ", "ledger", "notebook", "register"), "book"),
     (("flower", "hoa", "bó hoa"), "flower"),
     (("pen", "bút", "cây bút", "ngòi bút"), "pen"),
+    # Cycle 7 kinds, appended after the everyday kinds (same
+    # order + vocabulary as trait_derivation.PROP_KEYWORDS, so
+    # both inferences agree): first-match wins here, so the
+    # container rows (bag, gourd) precede the content rows
+    # (peach, pill) -- "Giỏ đào" is a basket, "hồ lô tiên đan"
+    # is a gourd. Exact orthography: "đào" never matches "đao".
+    (("quả đào", "đào tiên", "đào", "peach", "fruit"), "peach"),
+    (("bè gỗ", "bè", "raft", "log raft"), "raft"),
+    (("hồ lô tiên đan", "hồ lô", "gourd", "calabash"), "gourd"),
+    (("lò bát quái", "lò rèn", "lò", "furnace", "kiln"),
+     "furnace"),
+    (("cân đẩu vân", "đẩu vân", "mây", "cloud",
+      "somersault cloud"), "cloud"),
+    (("bảng chức quan", "bảng", "plaque", "nameplate",
+      "tablet"), "plaque"),
+    (("tiên đan", "kim đan", "đan dược", "elixir", "pill",
+      "pills", "pellet"), "pill"),
+    # Cycle 15 kinds, appended after the cycle-7 kinds (same
+    # order + vocabulary as trait_derivation.PROP_KEYWORDS, so
+    # both inferences agree): palm BEFORE table -- first-match
+    # wins here, so "bàn tay" must claim before bare "bàn" is
+    # ever checked, or the hand becomes furniture.
+    (("chổi quét sân", "chổi", "straw broom",
+      "sweeping broom", "broom"), "broom"),
+    (("bình rượu", "wine vessel", "bình", "bottle",
+      "flask", "vase"), "bottle"),
+    (("pháp thiếp", "sacred seal", "thiếp", "talisman",
+      "bùa", "seal", "charm"), "talisman"),
+    # (pillar row lives above the stone row -- see the comment
+    # there -- so "cột đá" claims before bare "đá".)
+    (("bàn tay", "open palm", "buddha palm", "divine hand",
+      "palm"), "palm"),
+    (("bàn tiệc", "banquet table", "bàn", "table", "desk",
+      "altar"), "table"),
+    (("binh khí", "celestial spear", "giáo mác",
+      "cây giáo", "ngọn giáo", "trường mâu", "spear",
+      "mâu", "lance", "pike", "halberd"), "spear"),
+    (("ngựa trời", "celestial horse", "ngựa", "horse",
+      "steed", "stallion", "mare", "pony"), "horse"),
 )
 
 
@@ -3772,10 +3845,21 @@ def plan_shots(package: dict, timeline: list[dict],
                 "location_keyword": "", "setting": "",
                 "mood": "warm", "time_of_day": "day",
                 "v1_location": None, "location_text": "",
-                "end_card_text": end_card.get("text", "") or "",
+                # Title block (cycle 16): the legacy TEXT /
+                # SECONDARY_TEXT spellings win when present;
+                # TITLE / SUBTITLE are the modern spellings.
+                # DISCLAIMER is the small print at the foot;
+                # BACKGROUND tints the card (default black).
+                "end_card_text": end_card.get("text", "")
+                    or end_card.get("title", "") or "",
                 "end_card_secondary":
                     end_card.get("secondary_text")
-                    or end_card.get("secondary") or "",
+                    or end_card.get("secondary")
+                    or end_card.get("subtitle", "") or "",
+                "end_card_disclaimer":
+                    end_card.get("disclaimer", "") or "",
+                "end_card_background":
+                    end_card.get("background", "") or "",
             })
     # W4: every shot carries its start time on the cumulative clock
     # (the same clock render_product_video uses for frame counts), so
@@ -3923,6 +4007,24 @@ def plan_shots(package: dict, timeline: list[dict],
                     _per_name[_name] = _art
             if _per_name:
                 _s["costume_variants"] = _per_name
+    # Inscription attachment (constraint_specs): every shot
+    # carries its directive's resolved inscription spec (if any)
+    # for the renderer, which pastes the shared texture on the
+    # anchor prop. Only specs WITH resolved text attach: an
+    # unresolvable same_as link leaves no key and the renderer
+    # draws nothing (never an invented inscription). Packages
+    # without inscriptions get no key and render as before.
+    _inscriptions = {}
+    for _d in package.get("shot_directives") or []:
+        if (isinstance(_d, dict) and _d.get("shot_id")
+                and isinstance(_d.get("inscription"), dict)
+                and _d["inscription"].get("text")):
+            _inscriptions[_d["shot_id"]] = _d["inscription"]
+    if _inscriptions:
+        for _s in shots:
+            _sid = _s.get("directive_shot_id")
+            if _sid in _inscriptions:
+                _s["inscription"] = _inscriptions[_sid]
     return shots
 def _font(size: int, bold: bool = False):
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
@@ -4018,6 +4120,53 @@ def _paint_geometry_spec(draw, spec, x, y, scale):
             raise ValueError(f"unknown geometry part op {op!r}")
 
 
+def _safe_rounded_rectangle(draw, box, radius, **kwargs):
+    """rounded_rectangle with the radius clamped to the box.
+
+    PIL requires box width/height >= 2*radius + 2 and raises
+    ValueError ("y1 must be greater than or equal to y0") when a
+    box shrinks below its radius. The Round-27 shrink floor
+    (0.15) drives a generic prop's 76x50 footprint to 11x8 px,
+    whose 2/3 box is 7x5 px -- below the fixed radius 8 -- and
+    crashed the Wukong 480p render mid-shot (the wallet flap
+    already carries this clamp from the Ep1 crash; the other
+    _draw_prop branches did not). The clamp is invisible at
+    normal sizes (radius unchanged) and degrades to a plain
+    rectangle as the box vanishes. A degenerate (inverted) box
+    draws nothing: upstream size math must never crash a render.
+    """
+    x0, y0, x1, y1 = (float(v) for v in box)
+    if x1 < x0 or y1 < y0:
+        return
+    r = max(0.0, min(float(radius), (x1 - x0 - 2.0) / 2.0,
+                     (y1 - y0 - 2.0) / 2.0))
+    if r <= 0.0:
+        # A zero radius IS a plain rectangle -- but calling
+        # rounded_rectangle with radius 0 still crashes when
+        # exactly one box dimension is <= 1 px: Pillow's
+        # full_x/full_y corner-join logic reassigns the zero
+        # radius to the short dimension and then builds an
+        # inverted inner rectangle (the furnace rim at shrink
+        # sizes hit this: 1.68 x 0.32 px). Draw the rectangle
+        # directly: the degradation the docstring promises.
+        draw.rectangle([x0, y0, x1, y1], **kwargs)
+        return
+    draw.rounded_rectangle([x0, y0, x1, y1], radius=r, **kwargs)
+
+
+def _safe_rectangle(draw, box, **kwargs):
+    """rectangle that draws nothing for a degenerate box.
+
+    Same crash class as _safe_rounded_rectangle: the newspaper
+    headline bar insets 6 px from each side, which inverts the
+    box once a shrink drives the footprint below 12 px wide.
+    """
+    x0, y0, x1, y1 = (float(v) for v in box)
+    if x1 < x0 or y1 < y0:
+        return
+    draw.rectangle([x0, y0, x1, y1], **kwargs)
+
+
 def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
                tip=None):
     """Draw one prop at (x, y) in the character line language (INK
@@ -4067,8 +4216,8 @@ def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
         return
     ink = INK_RGB
     if kind == "wallet":
-        draw.rounded_rectangle(
-            [x - w / 2, y - h / 2, x + w / 2, y + h / 2],
+        _safe_rounded_rectangle(
+            draw, [x - w / 2, y - h / 2, x + w / 2, y + h / 2],
             radius=9, fill=PROP_FILL, outline=ink, width=3)
         draw.line([(x - w / 2 + 8, y), (x + w / 2 - 8, y)],
                   fill=ink, width=3)
@@ -4105,8 +4254,9 @@ def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
     elif kind == "newspaper":
         draw.rectangle([x - w / 2, y - h / 2, x + w / 2, y + h / 2],
                        fill=(238, 232, 210), outline=ink, width=3)
-        draw.rectangle([x - w / 2 + 6, y - h / 2 + 6, x + w / 2 - 6,
-                        y - h / 2 + 14], fill=ink)
+        _safe_rectangle(draw, [x - w / 2 + 6, y - h / 2 + 6,
+                               x + w / 2 - 6, y - h / 2 + 14],
+                        fill=ink)
         for i, yy in enumerate((-6, 2, 10, 18)):
             draw.line([(x - w / 2 + 6, y + yy),
                        (x + w / 2 - 6, y + yy)], fill=(90, 90, 90),
@@ -4121,8 +4271,8 @@ def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
                    (x + w / 2 - 8, y + h / 2 - 8)], fill=(150, 140, 110),
                   width=2)
     elif kind == "ticket":
-        draw.rounded_rectangle(
-            [x - w / 2, y - h / 3, x + w / 2, y + h / 3],
+        _safe_rounded_rectangle(
+            draw, [x - w / 2, y - h / 3, x + w / 2, y + h / 3],
             radius=6, fill=(250, 240, 190), outline=ink, width=3)
         for yy in range(int(y - h / 3) + 4, int(y + h / 3) - 2, 6):
             draw.line([(x + w / 4, yy), (x + w / 4, yy + 3)],
@@ -4138,8 +4288,8 @@ def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
         draw.line([(x - w / 3, y - h / 2), (x + w / 3, y - h / 2)],
                   fill=ink, width=3)
     elif kind == "bag":
-        draw.rounded_rectangle(
-            [x - w / 2, y - h / 3, x + w / 2, y + h / 2],
+        _safe_rounded_rectangle(
+            draw, [x - w / 2, y - h / 3, x + w / 2, y + h / 2],
             radius=8, fill=(150, 130, 90), outline=ink, width=3)
         draw.arc([x - w / 4, y - h / 2 - 6, x + w / 4, y + h / 6],
                  start=180, end=360, fill=ink, width=3)
@@ -4170,9 +4320,9 @@ def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
         brass = (203, 160, 72)
         _bw, _bh = 0.62 * w, 0.52 * h
         _bcx, _bcy = x, y + 0.16 * h
-        draw.rounded_rectangle(
-            [_bcx - _bw / 2, _bcy - _bh / 2,
-             _bcx + _bw / 2, _bcy + _bh / 2],
+        _safe_rounded_rectangle(
+            draw, [_bcx - _bw / 2, _bcy - _bh / 2,
+                   _bcx + _bw / 2, _bcy + _bh / 2],
             radius=8, fill=brass, outline=ink, width=3)
         _kr = max(2.0, 0.06 * h)
         draw.ellipse([_bcx - _kr, _bcy - _kr - 0.06 * h,
@@ -4221,9 +4371,14 @@ def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
             # (x, y) to the tip, which the write/sign primitives
             # keep ON the paper (see pen_tip_position). Drawing
             # the nib-up rest shape here would float the pen at
-            # the hand with its tip pointing at the face.
+            # the hand with its tip pointing at the face. The
+            # barrel carries the character-style ink outline
+            # (drawn under, wider): a bare 7px dark line vanishes
+            # against dark robes and dark backgrounds, which hid
+            # the brush in job req_9e34a777e4a2 shot 48.
             tx, ty = float(tip[0]), float(tip[1])
-            draw.line([(x, y), (tx, ty)], fill=(40, 40, 60), width=7)
+            draw.line([(x, y), (tx, ty)], fill=ink, width=11)
+            draw.line([(x, y), (tx, ty)], fill=_PEN_BARREL, width=7)
             _dx, _dy = tx - x, ty - y
             _len = math.hypot(_dx, _dy) or 1.0
             _ux, _uy = _dx / _len, _dy / _len
@@ -4236,18 +4391,379 @@ def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
                          fill=(200, 200, 210), outline=ink)
         else:
             # A pen at rest, diagonally: barrel + nib + clip.
+            # Same ink outline under the barrel as the held
+            # branch: the outline is what reads on dark surfaces.
             draw.line([(x - w / 2 + 6, y + h / 3),
                        (x + w / 2 - 14, y - h / 3)],
-                      fill=(40, 40, 60), width=7)
+                      fill=ink, width=11)
+            draw.line([(x - w / 2 + 6, y + h / 3),
+                       (x + w / 2 - 14, y - h / 3)],
+                      fill=_PEN_BARREL, width=7)
             draw.polygon([(x + w / 2 - 14, y - h / 3),
                           (x + w / 2 + 4, y - h / 3 - 8),
                           (x + w / 2 - 6, y - h / 3 + 8)],
                          fill=(200, 200, 210), outline=ink)
             draw.line([(x - w / 4, y + h / 6), (x - w / 4 + 12, y - 2)],
                       fill=ink, width=2)
+    elif kind == "peach":
+        # Round fruit with a cleft, stem, and leaf. The body is
+        # one ellipse; the cleft is a short curve from the stem
+        # hollow, not a second ellipse (two filled ellipses
+        # double the outline and read as a figure-eight).
+        draw.ellipse([x - 0.40 * w, y - 0.30 * h,
+                      x + 0.40 * w, y + 0.50 * h],
+                     fill=(238, 145, 125), outline=ink, width=3)
+        draw.arc([x - 0.10 * w, y - 0.30 * h,
+                  x + 0.10 * w, y + 0.30 * h],
+                 start=90, end=270, fill=ink, width=2)
+        draw.line([(x, y - 0.30 * h), (x + 0.06 * w, y - 0.46 * h)],
+                  fill=(110, 70, 40), width=3)
+        draw.ellipse([x + 0.04 * w, y - 0.50 * h,
+                      x + 0.34 * w, y - 0.32 * h],
+                     fill=(90, 150, 80), outline=ink, width=2)
+    elif kind == "raft":
+        # Lashed logs: four horizontal log rows, log-end rings,
+        # and two vertical lashings. Rows span the full width;
+        # the bottom row's bottom is the footprint bottom.
+        _log_h = 0.20 * h
+        for _i in range(5):
+            _ly0 = y - 0.50 * h + _i * _log_h
+            _safe_rounded_rectangle(
+                draw, [x - w / 2, _ly0, x + w / 2, _ly0 + _log_h],
+                radius=4, fill=(172, 132, 82), outline=ink, width=2)
+            for _ex in (x - w / 2 + 0.07 * w, x + w / 2 - 0.07 * w):
+                draw.ellipse([_ex - 0.05 * w, _ly0 + 0.03 * h,
+                              _ex + 0.05 * w, _ly0 + _log_h - 0.03 * h],
+                             fill=(214, 178, 120), outline=ink, width=1)
+        for _lx in (x - 0.28 * w, x + 0.28 * w):
+            draw.line([(_lx, y - 0.50 * h), (_lx, y + 0.50 * h)],
+                      fill=(90, 60, 30), width=3)
+            draw.line([(_lx - 0.05 * w, y - 0.30 * h),
+                       (_lx + 0.05 * w, y - 0.18 * h)],
+                      fill=(90, 60, 30), width=2)
+            draw.line([(_lx - 0.05 * w, y + 0.30 * h),
+                       (_lx + 0.05 * w, y + 0.18 * h)],
+                      fill=(90, 60, 30), width=2)
+    elif kind == "gourd":
+        # Double-bulb vessel: wide lower bulb, narrow upper
+        # bulb, waist band, cork stopper. The waist band is a
+        # line across the join, not a gap: the bulbs overlap.
+        draw.ellipse([x - 0.38 * w, y - 0.05 * h,
+                      x + 0.38 * w, y + 0.50 * h],
+                     fill=(214, 176, 96), outline=ink, width=3)
+        draw.ellipse([x - 0.24 * w, y - 0.42 * h,
+                      x + 0.24 * w, y + 0.08 * h],
+                     fill=(214, 176, 96), outline=ink, width=3)
+        draw.line([(x - 0.24 * w, y - 0.02 * h),
+                   (x + 0.24 * w, y - 0.02 * h)], fill=ink, width=2)
+        _safe_rounded_rectangle(
+            draw, [x - 0.09 * w, y - 0.50 * h,
+                   x + 0.09 * w, y - 0.36 * h],
+            radius=3, fill=(150, 110, 60), outline=ink, width=2)
+        draw.arc([x - 0.28 * w, y + 0.08 * h,
+                  x + 0.28 * w, y + 0.44 * h],
+                 start=20, end=160, fill=(170, 132, 66), width=2)
+    elif kind == "furnace":
+        # Squat bronze furnace: trapezoid body, rim band, lid
+        # with knob, three legs, fire glow in the belly. The
+        # legs reach the footprint bottom (the support rest).
+        draw.polygon([(x - 0.38 * w, y - 0.18 * h),
+                      (x + 0.38 * w, y - 0.18 * h),
+                      (x + 0.28 * w, y + 0.34 * h),
+                      (x - 0.28 * w, y + 0.34 * h)],
+                     fill=(128, 96, 58), outline=ink, width=3)
+        _safe_rounded_rectangle(
+            draw, [x - 0.42 * w, y - 0.32 * h,
+                   x + 0.42 * w, y - 0.16 * h],
+            radius=4, fill=(160, 122, 72), outline=ink, width=3)
+        draw.pieslice([x - 0.30 * w, y - 0.50 * h,
+                       x + 0.30 * w, y - 0.18 * h],
+                      start=180, end=360, fill=(160, 122, 72),
+                      outline=ink, width=3)
+        draw.ellipse([x - 0.05 * w, y - 0.50 * h,
+                      x + 0.05 * w, y - 0.40 * h],
+                     fill=(90, 66, 38), outline=ink, width=2)
+        for _lx in (x - 0.22 * w, x, x + 0.22 * w):
+            draw.line([(_lx, y + 0.32 * h), (_lx, y + 0.50 * h)],
+                      fill=ink, width=4)
+        draw.ellipse([x - 0.10 * w, y - 0.02 * h,
+                      x + 0.10 * w, y + 0.18 * h],
+                     fill=(240, 140, 50), outline=ink, width=2)
+        draw.ellipse([x - 0.16 * w, y - 0.08 * h,
+                      x + 0.16 * w, y + 0.24 * h],
+                     outline=(212, 168, 64), width=2)
+    elif kind == "cloud":
+        # Puff cluster with a flat bottom: overlapping filled
+        # circles over a bottom bar, one blue-grey fill (pale
+        # enough to read as cloud, dark enough to read against
+        # a white sky), the outline traced over the puff tops
+        # only -- full 180-360 arcs dip into neighbouring puffs
+        # and scribble. Puff centres/radii are chosen so the
+        # union spans exactly the bar width (+/-0.42w).
+        _cfill = (222, 230, 238)
+        _puffs = []
+        for _cx, _cr in ((-0.24, 0.18), (-0.08, 0.22), (0.08, 0.22),
+                         (0.24, 0.18)):
+            # Radius scales with width but never past the box
+            # top: a wide footprint must not balloon the puffs.
+            _r = min(_cr * w, 0.46 * h)
+            _puffs.append((x + _cx * w, _r))
+        for _px, _r in _puffs:
+            draw.ellipse([_px - _r, y - 0.02 * h - _r,
+                          _px + _r, y - 0.02 * h + _r],
+                         fill=_cfill)
+        draw.rectangle([x - 0.42 * w, y - 0.02 * h,
+                        x + 0.42 * w, y + 0.50 * h], fill=_cfill)
+        for _px, _r in _puffs:
+            draw.arc([_px - _r, y - 0.02 * h - _r,
+                      _px + _r, y - 0.02 * h + _r],
+                     start=195, end=345, fill=ink, width=3)
+        draw.line([(x - 0.42 * w, y + 0.50 * h),
+                   (x + 0.42 * w, y + 0.50 * h)], fill=ink, width=3)
+        draw.line([(x - 0.42 * w, y - 0.02 * h),
+                   (x - 0.42 * w, y + 0.50 * h)], fill=ink, width=3)
+        draw.line([(x + 0.42 * w, y - 0.02 * h),
+                   (x + 0.42 * w, y + 0.50 * h)], fill=ink, width=3)
+    elif kind == "plaque":
+        # Hanging official board: cord + ring, lacquer board,
+        # gold inner border and glyph bars.
+        draw.ellipse([x - 0.05 * w, y - 0.50 * h,
+                      x + 0.05 * w, y - 0.40 * h],
+                     outline=ink, width=2)
+        draw.line([(x - 0.05 * w, y - 0.42 * h),
+                   (x - 0.24 * w, y - 0.28 * h)], fill=ink, width=2)
+        draw.line([(x + 0.05 * w, y - 0.42 * h),
+                   (x + 0.24 * w, y - 0.28 * h)], fill=ink, width=2)
+        _safe_rounded_rectangle(
+            draw, [x - 0.30 * w, y - 0.28 * h,
+                   x + 0.30 * w, y + 0.50 * h],
+            radius=5, fill=(150, 44, 40), outline=ink, width=3)
+        draw.rectangle([x - 0.24 * w, y - 0.20 * h,
+                        x + 0.24 * w, y + 0.42 * h],
+                       outline=(212, 168, 64), width=2)
+        for _gy in (-0.06, 0.10, 0.26):
+            draw.line([(x - 0.14 * w, y + _gy * h),
+                       (x + 0.14 * w, y + _gy * h)],
+                      fill=(212, 168, 64), width=3)
+    elif kind == "pill":
+        # Elixir orb: gold sphere with a highlight and sparkle
+        # ticks kept inside the orb's own bbox (the measured
+        # bottom is the orb bottom -- see prop_bottom_offset).
+        _pr = 0.34 * h
+        _pcy = y + 0.16 * h
+        draw.ellipse([x - _pr, _pcy - _pr, x + _pr, _pcy + _pr],
+                     fill=(232, 196, 92), outline=ink, width=3)
+        draw.ellipse([x - 0.55 * _pr, _pcy - 0.62 * _pr,
+                      x - 0.05 * _pr, _pcy - 0.20 * _pr],
+                     fill=(250, 236, 180))
+        for _sx, _sy, _dx, _dy in (
+                (0.45, -0.55, 0.75, -0.55), (0.60, -0.70, 0.60, -0.40)):
+            draw.line([(x + _sx * _pr, _pcy + _sy * _pr),
+                       (x + _dx * _pr, _pcy + _dy * _pr)],
+                      fill=(250, 236, 180), width=2)
+    elif kind == "broom":
+        # Straw broom, upright: bamboo handle, binding, and a
+        # bristle fan widening to the footprint bottom (the
+        # ground contact). The fan -- not the handle -- is the
+        # identity: a plain rod would read as a staff.
+        draw.line([(x, y - 0.50 * h), (x, y + 0.06 * h)],
+                  fill=ink, width=7)
+        draw.line([(x, y - 0.50 * h), (x, y + 0.06 * h)],
+                  fill=(150, 110, 60), width=5)
+        draw.polygon([(x - 0.10 * w, y + 0.04 * h),
+                      (x + 0.10 * w, y + 0.04 * h),
+                      (x + 0.38 * w, y + 0.50 * h),
+                      (x - 0.38 * w, y + 0.50 * h)],
+                     fill=(216, 178, 96), outline=ink, width=3)
+        for _bx in (-0.20, 0.0, 0.20):
+            draw.line([(x + _bx * 0.5 * w, y + 0.14 * h),
+                       (x + _bx * w, y + 0.46 * h)],
+                      fill=(170, 132, 66), width=2)
+        draw.line([(x - 0.14 * w, y + 0.12 * h),
+                   (x + 0.14 * w, y + 0.12 * h)], fill=ink, width=3)
+    elif kind == "bottle":
+        # Ceramic wine vessel: narrow neck, lip, stopper, round
+        # body. The neck draws first so the body ellipse covers
+        # the join; the body bottom is the footprint bottom.
+        draw.rectangle([x - 0.12 * w, y - 0.42 * h,
+                        x + 0.12 * w, y + 0.04 * h],
+                       fill=(168, 196, 176), outline=ink, width=2)
+        draw.ellipse([x - 0.42 * w, y - 0.14 * h,
+                      x + 0.42 * w, y + 0.50 * h],
+                     fill=(168, 196, 176), outline=ink, width=3)
+        _safe_rounded_rectangle(
+            draw, [x - 0.17 * w, y - 0.48 * h,
+                   x + 0.17 * w, y - 0.38 * h],
+            radius=3, fill=(140, 168, 148), outline=ink, width=2)
+        _safe_rounded_rectangle(
+            draw, [x - 0.08 * w, y - 0.50 * h,
+                   x + 0.08 * w, y - 0.44 * h],
+            radius=2, fill=(150, 110, 60), outline=ink, width=2)
+        draw.arc([x - 0.28 * w, y + 0.04 * h,
+                  x + 0.02 * w, y + 0.34 * h],
+                 start=90, end=270, fill=(220, 236, 224), width=2)
+    elif kind == "talisman":
+        # Paper talisman slip: tall paper, hanging hole, red
+        # glyph strokes and a cinnabar seal square at the foot.
+        # Flat bottom at the footprint bottom (a notched hem
+        # would break the measured rest offset).
+        draw.rectangle([x - 0.30 * w, y - 0.50 * h,
+                        x + 0.30 * w, y + 0.50 * h],
+                       fill=(244, 238, 210), outline=ink, width=2)
+        draw.ellipse([x - 0.05 * w, y - 0.46 * h,
+                      x + 0.05 * w, y - 0.38 * h],
+                     outline=ink, width=2)
+        _seal = (200, 60, 40)
+        draw.line([(x, y - 0.30 * h), (x, y + 0.06 * h)],
+                  fill=_seal, width=3)
+        draw.line([(x - 0.14 * w, y - 0.20 * h),
+                   (x + 0.14 * w, y - 0.20 * h)], fill=_seal,
+                  width=2)
+        draw.line([(x - 0.14 * w, y - 0.02 * h),
+                   (x + 0.14 * w, y - 0.02 * h)], fill=_seal,
+                  width=2)
+        draw.line([(x - 0.10 * w, y - 0.12 * h),
+                   (x + 0.10 * w, y + 0.04 * h)], fill=_seal,
+                  width=2)
+        draw.rectangle([x - 0.13 * w, y + 0.22 * h,
+                        x + 0.13 * w, y + 0.42 * h],
+                       fill=_seal, outline=ink, width=2)
+    elif kind == "pillar":
+        # Stone column: capital, fluted shaft, base. The shaft
+        # is the inscription surface (cycle 12): wide, flat,
+        # and centred, so fitted text lands on stone, not air.
+        draw.rectangle([x - 0.30 * w, y - 0.32 * h,
+                        x + 0.30 * w, y + 0.34 * h],
+                       fill=(196, 190, 178), outline=ink, width=3)
+        for _fx in (-0.18, 0.0, 0.18):
+            draw.line([(x + _fx * w, y - 0.28 * h),
+                       (x + _fx * w, y + 0.30 * h)],
+                      fill=(168, 162, 150), width=2)
+        _safe_rounded_rectangle(
+            draw, [x - 0.42 * w, y - 0.50 * h,
+                   x + 0.42 * w, y - 0.30 * h],
+            radius=4, fill=(178, 172, 160), outline=ink, width=3)
+        _safe_rounded_rectangle(
+            draw, [x - 0.42 * w, y + 0.32 * h,
+                   x + 0.42 * w, y + 0.50 * h],
+            radius=4, fill=(178, 172, 160), outline=ink, width=3)
+    elif kind == "palm":
+        # Open hand, fingers up: four staggered capsule fingers,
+        # an angled thumb, a palm pad, and a wrist reaching the
+        # footprint bottom. Draw order hides the seams: wrist,
+        # fingers, and thumb first; the pad covers their bases,
+        # so the digits grow OUT of the palm instead of sitting
+        # on top of it. Five digits must read -- the hand is
+        # the inscription surface for the palm reveal.
+        _skin = (238, 205, 150)
+        draw.rectangle([x - 0.15 * w, y + 0.20 * h,
+                        x + 0.15 * w, y + 0.50 * h],
+                       fill=_skin, outline=ink, width=2)
+        _fw = 0.13 * w
+        for _fx, _top in ((-0.225, -0.40), (-0.075, -0.50),
+                          (0.075, -0.46), (0.225, -0.36)):
+            _safe_rounded_rectangle(
+                draw, [x + _fx * w - _fw / 2, y + _top * h,
+                       x + _fx * w + _fw / 2, y + 0.12 * h],
+                radius=_fw / 2, fill=_skin, outline=ink, width=2)
+        draw.polygon([(x - 0.24 * w, y + 0.18 * h),
+                      (x - 0.44 * w, y - 0.06 * h),
+                      (x - 0.34 * w, y - 0.14 * h),
+                      (x - 0.12 * w, y + 0.08 * h)],
+                     fill=_skin, outline=ink, width=2)
+        _safe_rounded_rectangle(
+            draw, [x - 0.27 * w, y - 0.02 * h,
+                   x + 0.27 * w, y + 0.40 * h],
+            radius=8, fill=_skin, outline=ink, width=3)
+        draw.line([(x - 0.16 * w, y + 0.10 * h),
+                   (x - 0.04 * w, y + 0.26 * h)], fill=ink, width=2)
+        draw.line([(x + 0.16 * w, y + 0.10 * h),
+                   (x + 0.02 * w, y + 0.22 * h)], fill=ink, width=2)
+    elif kind == "table":
+        # Banquet table: cloth-draped top with dish dots, two
+        # legs reaching the footprint bottom. The legs -- not a
+        # floating slab -- separate it from the raft.
+        draw.rectangle([x - 0.50 * w, y - 0.30 * h,
+                        x + 0.50 * w, y - 0.16 * h],
+                       fill=(172, 132, 82), outline=ink, width=3)
+        draw.rectangle([x - 0.46 * w, y - 0.16 * h,
+                        x + 0.46 * w, y + 0.14 * h],
+                       fill=(168, 52, 44), outline=ink, width=2)
+        draw.line([(x - 0.46 * w, y + 0.10 * h),
+                   (x + 0.46 * w, y + 0.10 * h)],
+                  fill=(212, 168, 64), width=2)
+        for _dx in (-0.30, -0.10, 0.10, 0.30):
+            draw.ellipse([x + _dx * w - 0.05 * w, y - 0.38 * h,
+                          x + _dx * w + 0.05 * w, y - 0.28 * h],
+                         fill=(240, 236, 220), outline=ink, width=1)
+        for _lx in (-0.38, 0.38):
+            draw.rectangle([x + _lx * w - 0.03 * w, y + 0.14 * h,
+                            x + _lx * w + 0.03 * w, y + 0.50 * h],
+                           fill=(120, 88, 52), outline=ink, width=2)
+    elif kind == "spear":
+        # Long shaft, leaf blade, socket, red tassel. The shaft
+        # reaches the footprint bottom; the small head + tassel
+        # separate it from the sword's broad blade + guard.
+        draw.line([(x, y - 0.28 * h), (x, y + 0.50 * h)],
+                  fill=(150, 110, 60), width=5)
+        draw.polygon([(x, y - 0.50 * h),
+                      (x + 0.12 * w, y - 0.34 * h),
+                      (x, y - 0.26 * h),
+                      (x - 0.12 * w, y - 0.34 * h)],
+                     fill=(210, 216, 222), outline=ink, width=2)
+        draw.rectangle([x - 0.06 * w, y - 0.30 * h,
+                        x + 0.06 * w, y - 0.24 * h],
+                       fill=(160, 122, 72), outline=ink, width=2)
+        for _tx in (-0.10, 0.0, 0.10):
+            draw.line([(x + _tx * w, y - 0.24 * h),
+                       (x + _tx * 1.6 * w, y - 0.12 * h)],
+                      fill=(178, 48, 44), width=2)
+    elif kind == "horse":
+        # Celestial horse, side profile facing right: barrel
+        # body, rising neck + head, mane, four legs to the
+        # footprint bottom, sweeping tail. One coat fill, dark
+        # mane/tail/hooves -- the silhouette is the identity.
+        _coat = (150, 100, 60)
+        _dark = (70, 48, 30)
+        draw.polygon([(x - 0.28 * w, y - 0.06 * h),
+                      (x - 0.46 * w, y + 0.10 * h),
+                      (x - 0.42 * w, y + 0.36 * h),
+                      (x - 0.30 * w, y + 0.32 * h),
+                      (x - 0.30 * w, y + 0.08 * h)],
+                     fill=_dark, outline=ink, width=2)
+        _safe_rounded_rectangle(
+            draw, [x - 0.30 * w, y - 0.10 * h,
+                   x + 0.28 * w, y + 0.22 * h],
+            radius=10, fill=_coat, outline=ink, width=3)
+        draw.polygon([(x + 0.08 * w, y - 0.02 * h),
+                      (x + 0.32 * w, y - 0.44 * h),
+                      (x + 0.44 * w, y - 0.38 * h),
+                      (x + 0.30 * w, y + 0.12 * h)],
+                     fill=_coat, outline=ink, width=3)
+        draw.polygon([(x + 0.30 * w, y - 0.46 * h),
+                      (x + 0.48 * w, y - 0.40 * h),
+                      (x + 0.48 * w, y - 0.28 * h),
+                      (x + 0.34 * w, y - 0.26 * h)],
+                     fill=_coat, outline=ink, width=2)
+        draw.polygon([(x + 0.32 * w, y - 0.46 * h),
+                      (x + 0.36 * w, y - 0.50 * h),
+                      (x + 0.40 * w, y - 0.44 * h)],
+                     fill=_coat, outline=ink, width=1)
+        draw.line([(x + 0.30 * w, y - 0.44 * h),
+                   (x + 0.10 * w, y - 0.06 * h)],
+                  fill=_dark, width=4)
+        draw.ellipse([x + 0.40 * w, y - 0.40 * h,
+                      x + 0.44 * w, y - 0.36 * h], fill=ink)
+        for _lx in (-0.24, -0.10, 0.10, 0.24):
+            draw.line([(x + _lx * w, y + 0.18 * h),
+                       (x + _lx * w, y + 0.50 * h)],
+                      fill=_coat, width=5)
+            draw.line([(x + _lx * w, y + 0.44 * h),
+                       (x + _lx * w, y + 0.50 * h)],
+                      fill=_dark, width=5)
     else:  # generic
-        draw.rounded_rectangle(
-            [x - w / 3, y - h / 3, x + w / 3, y + h / 3],
+        _safe_rounded_rectangle(
+            draw, [x - w / 3, y - h / 3, x + w / 3, y + h / 3],
             radius=8, fill=(190, 185, 170), outline=ink, width=3)
         draw.line([(x - w / 3, y - h / 3), (x + w / 3, y + h / 3)],
                   fill=ink, width=2)
@@ -4258,10 +4774,17 @@ def _draw_prop(draw, x, y, kind="wallet", w=None, h=None, open_u=0.0,
 # Distance from a simple (legacy-shape) prop's transform origin to
 # its lowest drawn pixel, as a fraction of the footprint height --
 # read off the _draw_prop branches above. "key" is a fixed 12 px
-# (teeth); "umbrella" is the shaft + crook below the origin.
+# (teeth); "umbrella" is the shaft + crook below the origin. The
+# cycle-7 kinds all draw to the footprint bottom (0.5): the pill
+# orb is centred at +0.16h with radius 0.34h, so its bottom is
+# exactly 0.5h and the sparkles stay inside its bbox.
 _SIMPLE_PROP_BOTTOM = {
     "wallet": 0.5, "newspaper": 0.5, "letter": 0.5, "cup": 0.5,
     "bag": 0.5, "book": 0.5, "flower": 0.5,
+    "peach": 0.5, "raft": 0.5, "gourd": 0.5, "furnace": 0.5,
+    "cloud": 0.5, "plaque": 0.5, "pill": 0.5,
+    "broom": 0.5, "bottle": 0.5, "talisman": 0.5, "pillar": 0.5,
+    "palm": 0.5, "table": 0.5, "spear": 0.5, "horse": 0.5,
     "ticket": 1.0 / 3.0, "generic": 1.0 / 3.0, "pen": 1.0 / 3.0,
 }
 
@@ -4432,29 +4955,96 @@ def _wrap_text(draw, text: str, font, max_width: int) -> list[str]:
     return lines
 
 
-def _render_end_card_image(text: str, secondary: str) -> Image.Image:
-    """End-card frame (Stage 3): black frame + centred main text +
-    centred secondary text. No characters, no subtitles, no effects.
-    An empty text still yields a plain black frame (never a crash)."""
-    img = Image.new("RGB", (W, H), (0, 0, 0))
+def _end_card_background(value) -> tuple:
+    """An END_CARD BACKGROUND value -> an RGB triple. Named
+    colours + #RRGGBB; anything else (empty, unknown, a
+    non-string) falls back to black -- never a crash, never a
+    substituted picture: the card is a flat colour field."""
+    text = str(value or "").strip().lower()
+    _NAMED = {
+        "black": (0, 0, 0), "white": (255, 255, 255),
+        "red": (178, 48, 44), "dark red": (120, 30, 28),
+        "green": (60, 120, 70), "dark green": (30, 70, 40),
+        "blue": (50, 80, 160), "dark blue": (25, 40, 90),
+        "navy": (25, 40, 90), "gold": (212, 168, 64),
+        "yellow": (232, 196, 92), "grey": (128, 128, 128),
+        "gray": (128, 128, 128), "dark grey": (64, 64, 64),
+        "dark gray": (64, 64, 64), "light grey": (200, 200, 200),
+        "light gray": (200, 200, 200), "crimson": (150, 30, 45),
+        "purple": (100, 60, 140), "brown": (110, 75, 50),
+    }
+    if text in _NAMED:
+        return _NAMED[text]
+    if text.startswith("#") and len(text) == 7:
+        try:
+            return (int(text[1:3], 16), int(text[3:5], 16),
+                    int(text[5:7], 16))
+        except ValueError:
+            return (0, 0, 0)
+    return (0, 0, 0)
+
+
+def _render_end_card_image(text: str, secondary: str,
+                           disclaimer: str = "",
+                           background: str = "") -> Image.Image:
+    """End-card frame (Stage 3): flat background + centred main
+    text + centred secondary text + small-print disclaimer
+    pinned to the foot. No characters, no subtitles, no
+    effects. An empty text still yields a plain frame (never a
+    crash). Text colours follow the background luminance (dark
+    card -> light text, light card -> ink text), so a script
+    that names a light background stays readable. The main
+    block shrinks (56 -> 48 -> 40) while it would reach the
+    disclaimer zone, so long titles never overwrite the small
+    print. With no disclaimer and no background the output is
+    identical to the original two-line card."""
+    bg = _end_card_background(background)
+    img = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(img)
-    main_font = _font(56, bold=True)
-    lines = _wrap_text(d, text, main_font, W - 240)
-    line_h = 72
+    _lum = 0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2]
+    _light_bg = _lum > 128.0
+    main_fill = (30, 30, 30) if _light_bg else (255, 255, 255)
+    sec_fill = (90, 90, 90) if _light_bg else (200, 200, 200)
+    disc_fill = (110, 110, 110) if _light_bg else (160, 160, 160)
+    sec_font = _font(40)
+    sec_lines = _wrap_text(d, secondary, sec_font, W - 320) \
+        if (secondary or "").strip() else []
+    sec_h = len(sec_lines) * 52 + (24 if sec_lines else 0)
+    lines, main_font, line_h = [], _font(56, bold=True), 72
+    for _size in (56, 48, 40):
+        main_font = _font(_size, bold=True)
+        line_h = int(_size * 1.28)
+        lines = _wrap_text(d, text, main_font, W - 240)
+        total_h = len(lines) * line_h
+        if H // 2 + total_h // 2 + sec_h <= H - 180:
+            break
     total_h = len(lines) * line_h
     y = H // 2 - total_h // 2 - 20
     for line in lines:
-        d.text((W // 2, y), line, font=main_font, fill=(255, 255, 255),
+        d.text((W // 2, y), line, font=main_font, fill=main_fill,
                anchor="ma")
         y += line_h
-    if (secondary or "").strip():
-        sec_font = _font(40)
-        sec_lines = _wrap_text(d, secondary, sec_font, W - 320)
+    if sec_lines:
         y = H // 2 + total_h // 2 + 24
         for line in sec_lines:
             d.text((W // 2, y), line, font=sec_font,
-                   fill=(200, 200, 200), anchor="ma")
+                   fill=sec_fill, anchor="ma")
             y += 52
+    if (disclaimer or "").strip():
+        _disc_size = 28
+        disc_font = _font(_disc_size)
+        disc_lines = _wrap_text(d, disclaimer, disc_font, W - 320)
+        if len(disc_lines) > 3:
+            _disc_size = 24
+            disc_font = _font(_disc_size)
+            disc_lines = _wrap_text(d, disclaimer, disc_font,
+                                    W - 320)
+        disc_h = 36 if _disc_size == 28 else 30
+        y = H - 60 - len(disc_lines) * disc_h
+        for line in disc_lines:
+            d.text((W // 2, y), line, font=disc_font,
+                   fill=disc_fill, anchor="ma")
+            y += disc_h
     return img
 
 
@@ -4687,11 +5277,18 @@ def _furniture_anchors(env_pkg, cam, size, staging_x, ground_y, char_h,
     (legacy scenes without an environment package). Returns
     {"desk": {"x", "top_y"} | None, "paper": {"x","y","w","h"},
     "chair": {"x", "seat_y"}, "anvil": {"x", "top_y"},
-    "source": "environment"|"fallback"}.
+    "source": "environment"|"fallback",
+    "paper_source": "environment"|"fallback"}.
     The paper rect's "y" is its TOP edge (the hold_pen/write_on_paper
-    contract)."""
+    contract). "paper_source" tells the prop-rest assignment whether
+    the paper is a real drawn surface: a fallback paper is a contact
+    point for write poses only, never a visible rest surface -- a
+    pen resting on it floats in mid-air (job req_9e34a777e4a2 shot
+    48: the brush hovered 165 px above the desk-less floor).
+    """
     anchors = {"desk": None, "paper": None, "chair": None,
-               "anvil": None, "source": "fallback"}
+               "anvil": None, "source": "fallback",
+               "paper_source": "fallback"}
     if env_pkg is not None:
         elements = {e.get("kind"): e for e in
                     (env_pkg.get("elements") or [])
@@ -4753,6 +5350,7 @@ def _furniture_anchors(env_pkg, cam, size, staging_x, ground_y, char_h,
                                 "y": paper_xy[1] - ph / 2.0,
                                 "w": pw, "h": ph}
             anchors["source"] = "environment"
+            anchors["paper_source"] = "environment"
         if chair_xy is not None:
             anchors["chair"] = {"x": chair_xy[0],
                                 "seat_y": chair_xy[1]}
@@ -4897,6 +5495,21 @@ def _shot_action_events(package, shot, duration):
         if name and cid:
             id_to_name[str(cid)] = name
             name_to_id[name] = str(cid)
+    # Extras groups act in events (walk, march, carry) and must
+    # resolve as actors too -- previously their ids never mapped
+    # to a name, so their events animated nothing visible. The
+    # ensemble expansion stages their bodies in _render_shot.
+    for entry in package.get("v1_extras") or []:
+        if not isinstance(entry, dict):
+            continue
+        key = _extras_group_key(entry)
+        for cid in (entry.get("id"), entry.get("identity_id")):
+            if cid and str(cid) not in id_to_name:
+                id_to_name[str(cid)] = key
+        if key not in name_to_id:
+            cid = entry.get("id") or entry.get("identity_id")
+            if cid:
+                name_to_id[key] = str(cid)
     # Round-4 "hon" (ambient life, 2026-11-14): every declared
     # character blinks on a deterministic ambient schedule whether
     # or not the script writes a BLINK sentence. Before this, blinks
@@ -5193,8 +5806,12 @@ def _assign_prop_rests(pids, prop_dicts, first_actor_for_pid,
                        support_anchors=None, support_records=None):
     """Per-shot prop rest positions + rest kinds.
 
-    Rest kinds: "surface" (desk paper), "pocket" (hidden until
-    manipulated), "ground" (visible on the ground line),
+    Rest kinds: "surface" (desk paper -- only when the paper
+    anchor is a real environment surface; a fallback paper is a
+    write-pose contact point, never a visible rest, so a prop
+    with no real paper stays pocketed instead of floating),
+    "pocket" (hidden until manipulated), "ground" (visible on
+    the ground line),
     "support" (bottom on a support surface's top edge -- a
     pedestal, desk, workbench, anvil, altar, or cabinet the
     environment actually contains). A placement event naming a
@@ -5315,7 +5932,17 @@ def _assign_prop_rests(pids, prop_dicts, first_actor_for_pid,
                 support_records[str(pid)] = str(
                     support_for_pid[str(pid)].get("id"))
         elif kind in ("letter", "pen", "newspaper", "book", "ticket") \
-                and actor_name in anchors:
+                and actor_name in anchors \
+                and anchors[actor_name].get("paper") is not None \
+                and anchors[actor_name].get(
+                    "paper_source", "environment") != "fallback":
+            # Surface rest ONLY on a real (environment) paper: a
+            # fallback paper is a write-pose contact point, not a
+            # drawn surface, and resting here floats the prop in
+            # mid-air. Without a real paper the prop stays
+            # pocketed (hidden until manipulated). A missing
+            # paper_source (hand-built anchors with an explicit
+            # paper rect) counts as real.
             rest_kinds[pid] = "surface"
             paper = anchors[actor_name]["paper"]
             if kind == "pen":
@@ -6360,7 +6987,8 @@ def _insert_anchor_from_telemetry(telemetry: list[dict]):
     return (_mx, _my, _kind, _n)
 
 
-def _median_bystander_heads(telemetry: list[dict]):
+def _median_bystander_heads(telemetry: list[dict],
+                            include_holders: bool = False):
     """Median (name, head_x, head_y, head_r) for characters who
     never hold a drawn prop in ``telemetry``.
 
@@ -6369,6 +6997,18 @@ def _median_bystander_heads(telemetry: list[dict]):
     shot's subjects -- their faces are the insert's context, and
     the holder lean already handles them. Heads come from the
     telemetry "hands" entries, which carry all characters' joints.
+
+    DRAWN space: each entry's ``head_drawn`` (the elevation /
+    squash-projected centre the draw painted) wins over the rig
+    ``head`` joint whenever present -- framing math must test
+    the head where it is drawn. Entries without ``head_drawn``
+    (unit-built telemetry, joints maps that never went through
+    a draw) fall back to the rig joint.
+
+    ``include_holders`` (insert head-straddle guard): the guard
+    must judge EVERY head -- a holder's head cut by the crop
+    edge is the same defect as a bystander's -- so callers that
+    need the full cast pass True.
     """
     _holders = set()
     _heads: dict[str, list[tuple[float, float]]] = {}
@@ -6378,7 +7018,7 @@ def _median_bystander_heads(telemetry: list[dict]):
             if _draw.get("holder"):
                 _holders.add(_draw.get("holder"))
         for _nm, _jn in ((_entry.get("hands") or {}).items()):
-            _hp = _jn.get("head")
+            _hp = _jn.get("head_drawn") or _jn.get("head")
             if _hp is not None:
                 _heads.setdefault(_nm, []).append(
                     (float(_hp[0]), float(_hp[1])))
@@ -6397,7 +7037,7 @@ def _median_bystander_heads(telemetry: list[dict]):
 
     _out = []
     for _nm, _pts in _heads.items():
-        if _nm in _holders:
+        if _nm in _holders and not include_holders:
             continue
         _hx, _hy = _med(_pts)
         _hrs = sorted(_head_rs.get(_nm, []))
@@ -6469,6 +7109,103 @@ def _exclude_heads_from_crop(crop_rect, prop_xy, heads, margin,
                "crop_rect": [round(_x0, 1), round(_y0, 1),
                              round(_x1, 1), round(_y1, 1)]}
     return [_x0, _y0, _x1, _y1], _record
+
+
+def _head_disc_status(rect, hx, hy, hr):
+    """'out' | 'in' | 'straddle' for a head disc vs a crop rect.
+
+    'out': the disc does not touch the rect. 'in': the whole disc
+    sits inside the rect. 'straddle': the disc crosses a rect
+    edge -- the head would render CUT by the frame edge, the
+    defect no framing rule may ship (job req_9e34a777e4a2 shot
+    44: the holder's head sliced by the top of an insert crop).
+    """
+    l, t, r, b = (float(v) for v in rect)
+    hx, hy, hr = float(hx), float(hy), float(hr)
+    nx = min(max(hx, l), r)
+    ny = min(max(hy, t), b)
+    if math.hypot(hx - nx, hy - ny) >= hr:
+        return "out"
+    if hx - hr >= l and hx + hr <= r and hy - hr >= t and hy + hr <= b:
+        return "in"
+    return "straddle"
+
+
+def _straddling_heads(rect, heads):
+    """Heads (name, hx, hy, hr) whose disc straddles ``rect``."""
+    return [hd for hd in heads
+            if _head_disc_status(rect, hd[1], hd[2], hd[3])
+            == "straddle"]
+
+
+def _insert_head_straddle_guard(frozen, prop_xy, heads,
+                                frame_w, frame_h, keep_out=()):
+    """Shift an insert crop until no head disc straddles it.
+
+    An insert frames the OBJECT; a head may be fully in (holder
+    context) or fully out, never cut by the crop edge. Heads
+    straddling the frozen rect are pushed OUT by shifting the
+    rect (same size, prop kept inside with margin, via
+    _exclude_heads_from_crop). The guard NEVER steps the scale
+    down: zooming out to swallow a head destroys the insert's
+    tight framing (the hero-insert contract pins applied_scale
+    >= 3.4) and re-includes bystanders the Round-17 exclusion
+    cleared. A straddle the shift cannot clear is reported as
+    remaining, honestly, with the best-effort shift kept.
+
+    MONOTONICITY: ``keep_out`` heads (bystanders the exclusion
+    cleared) that are OUT of the input rect must stay OUT -- a
+    shift that pulls one in is reverted outright.
+
+    ``frozen`` is the (safe_shot, safe_focus, frozen_crop)
+    triple. Returns (frozen, record) with the record's shifts /
+    remaining heads for the shot report. The input triple is
+    never mutated.
+    """
+    _safe_shot, _safe_focus, _crop = frozen
+    _orig_crop = dict(_crop)
+    _orig_crop["crop_rect"] = list(_crop["crop_rect"])
+    _orig_rect = list(_orig_crop["crop_rect"])
+    _orig_scale = float(_orig_crop.get("scale") or 1.0)
+    _keep_out = [hd for hd in keep_out
+                 if _head_disc_status(_orig_rect, hd[1], hd[2],
+                                      hd[3]) == "out"]
+    _straddlers = _straddling_heads(_orig_rect, heads)
+    if not _straddlers:
+        _record = {"shifts": [], "steps": [],
+                   "remaining": [],
+                   "crop_rect": [round(float(v), 1)
+                                 for v in _orig_rect],
+                   "final_scale": _orig_scale}
+        return (_safe_shot, _safe_focus, _orig_crop), _record
+    _rect2, _excl = _exclude_heads_from_crop(
+        list(_orig_rect), prop_xy, _straddlers, 40.0,
+        frame_w, frame_h)
+    if _excl is None:
+        _record = {"shifts": [], "steps": [],
+                   "remaining": [h[0] for h in _straddlers],
+                   "crop_rect": [round(float(v), 1)
+                                 for v in _orig_rect],
+                   "final_scale": _orig_scale}
+        return (_safe_shot, _safe_focus, _orig_crop), _record
+    _keep_ok = all(_head_disc_status(_rect2, hd[1], hd[2], hd[3])
+                   == "out" for hd in _keep_out)
+    if not _keep_ok:
+        _record = {"shifts": [], "steps": [],
+                   "remaining": [h[0] for h in _straddlers],
+                   "reverted": True,
+                   "crop_rect": [round(float(v), 1)
+                                 for v in _orig_rect],
+                   "final_scale": _orig_scale}
+        return (_safe_shot, _safe_focus, _orig_crop), _record
+    _new_crop = dict(_orig_crop)
+    _new_crop["crop_rect"] = _rect2
+    _remaining = [h[0] for h in _straddling_heads(_rect2, heads)]
+    _record = {"shifts": _excl["shifts"], "steps": [],
+               "remaining": _remaining,
+               "crop_rect": [round(float(v), 1) for v in _rect2],
+               "final_scale": _orig_scale}
+    return (_safe_shot, _safe_focus, _new_crop), _record
 
 
 def _box_in_or_out(box, rect):
@@ -6907,6 +7644,156 @@ def _half_width_px(gh: float, char) -> float:
     return hw
 
 
+def _v1_entry_by_id(package: dict) -> dict[str, dict]:
+    """v1_characters entries keyed by id/identity_id (verbatim fields)."""
+    out: dict[str, dict] = {}
+    for entry in package.get("v1_characters") or []:
+        if not isinstance(entry, dict):
+            continue
+        for key in (entry.get("id"), entry.get("identity_id")):
+            if key:
+                out.setdefault(str(key), entry)
+    return out
+
+
+def _ensemble_staging(package: dict, shot: dict, names: list[str],
+                      world_xs: dict, world_zs: dict,
+                      char_by_name: dict, shot_events: list[dict],
+                      id_to_name: dict) -> dict:
+    """Ensemble expansion for one shot: satellites + extras-group leads.
+
+    Returns {"keys": [...], "positions": {key: (x, z)},
+    "char_dicts": {key: (index, char_dict)}, "parents": {key: lead},
+    "gaze_seeds": {key: seed}}. The caller appends the keys to
+    ``names`` and merges the dicts; every other shot system (metrics,
+    framing, idle fns, shadows, gaze) then treats the new bodies as
+    ordinary staged characters, and the lead keeps carrying the
+    group's compiled events.
+
+    Two sources, one mechanism:
+    * cast ensembles already in ``names`` (a declared troop/crowd/
+      pair character) gain satellites around the lead's slot;
+    * extras groups (v1_extras) named by this shot's compiled
+      events gain a lead body plus satellites -- previously their
+      events animated nothing visible at all.
+
+    Pure with respect to the shot: positions and art overrides are
+    deterministic functions of (character id, shot index, member).
+    """
+    v1_entries = _v1_entry_by_id(package)
+    shot_type = shot.get("shot_type", "")
+    shot_index = shot.get("index", "")
+    new_keys: list[str] = []
+    positions: dict[str, tuple] = {}
+    char_dicts: dict[str, tuple] = {}
+    parents: dict[str, str] = {}
+    gaze_seeds: dict[str, int] = {}
+
+    def _add_satellites(key: str, char: dict, index: int,
+                        x: float, z: float,
+                        v1_entry: dict | None) -> None:
+        for spec in _ensemble_member_specs(
+                char, v1_entry, shot_type, shot_index, x, z):
+            sat_key = _ensemble_satellite_key(key, spec["index"])
+            if sat_key in char_by_name or sat_key in char_dicts:
+                continue
+            varied = dict(char)
+            varied["template"] = spec["template"]
+            varied["stature"] = spec["stature"]
+            varied["body_variant"] = spec["body_variant"]
+            varied["jacket_color"] = spec["suit"]
+            if spec["hair_color"]:
+                varied["hair_color"] = spec["hair_color"]
+            new_keys.append(sat_key)
+            positions[sat_key] = (spec["x"], spec["z"])
+            char_dicts[sat_key] = (index, varied)
+            parents[sat_key] = key
+            gaze_seeds[sat_key] = spec["gaze_seed"]
+
+    # 1. Cast ensembles already staged in this shot.
+    for name in list(names):
+        entry = char_by_name.get(name)
+        if entry is None:
+            continue
+        index, char = entry
+        char_id = str(char.get("id") or char.get("identity_id") or "")
+        v1_entry = v1_entries.get(char_id)
+        if _ensemble_kind(char, v1_entry) is None:
+            continue
+        if _ensemble_count(char, v1_entry, shot_type) <= 1:
+            continue
+        _add_satellites(name, char, index, world_xs[name],
+                        world_zs[name], v1_entry)
+
+    # 2. Extras groups acting in this shot's compiled events.
+    extras_by_id: dict[str, dict] = {}
+    for entry in package.get("v1_extras") or []:
+        if not isinstance(entry, dict):
+            continue
+        for key in (entry.get("id"), entry.get("identity_id")):
+            if key:
+                extras_by_id.setdefault(str(key), entry)
+    staged_groups: set[str] = set()
+    group_slot = len(names) + len(new_keys)
+    for event in shot_events:
+        actor_id = event.get("actor_id")
+        entry = extras_by_id.get(str(actor_id)) if actor_id else None
+        if entry is None:
+            continue
+        key = _extras_group_key(entry)
+        if key in names or key in staged_groups or key in char_dicts:
+            continue
+        staged_groups.add(key)
+        group_char = _extras_group_char(entry)
+        x = STAGING_X[group_slot % len(STAGING_X)]
+        group_slot += 1
+        group_index = len(char_by_name) + len(staged_groups)
+        new_keys.append(key)
+        positions[key] = (float(x), WORLD_Z)
+        char_dicts[key] = (group_index, group_char)
+        parents[key] = key
+        gaze_seeds[key] = zlib.crc32(
+            f"ensemble-lead:{group_char.get('id') or key}:{shot_index}"
+            .encode("utf-8")) & 0x7FFFFFFF
+        _add_satellites(key, group_char, group_index, float(x),
+                        WORLD_Z, entry)
+    return {"keys": new_keys, "positions": positions,
+            "char_dicts": char_dicts, "parents": parents,
+            "gaze_seeds": gaze_seeds}
+
+
+def _prop_ink_fit(kind, w, h):
+    """Visible-shape fractions of a prop's footprint box.
+
+    Renders the kind once on a temp layer at (w, h) and measures
+    the ink bbox: returns (visible_width_fraction, centre_x_frac,
+    centre_y_frac), each relative to the box. An inscription
+    scaled to the VISIBLE shape reads as written ON the prop;
+    one scaled to the footprint box overflows kinds whose shape
+    fills only part of the box (the book draws inset). Falls
+    back to the full box, centred, when the kind draws no ink
+    or the render fails.
+    """
+    try:
+        width = max(1, int(round(w)))
+        height = max(1, int(round(h)))
+        layer = Image.new("RGBA", (width + 2, height + 2), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(layer)
+        _draw_prop(draw, width / 2.0 + 1, height / 2.0 + 1,
+                   kind=kind, w=float(width), h=float(height))
+        bbox = layer.getchannel("A").getbbox()
+        if bbox is None:
+            return (1.0, 0.5, 0.5)
+        x0, y0, x1, y1 = bbox
+        # Clamp: outlines may bleed a pixel past the box at
+        # degenerate sizes; fractions must stay usable.
+        return (min(1.0, (x1 - x0) / width),
+                min(1.0, max(0.0, (x0 + x1) / 2.0 / width)),
+                min(1.0, max(0.0, (y0 + y1) / 2.0 / height)))
+    except Exception:
+        return (1.0, 0.5, 0.5)
+
+
 def _render_shot(args: dict) -> dict:
     """One shot -> PNG frames (+ optional single still). Top-level so
     multiprocessing can pickle it. Pure in the shot: every boundary
@@ -6915,6 +7802,12 @@ def _render_shot(args: dict) -> dict:
     package = args["package"]
     out_dir = Path(args["out_dir"])
     still_only = args.get("still_only", False)
+    # Burned-in subtitles are OFF by default (Mai adds subtitles
+    # herself on YouTube): the renderer paints no subtitle text
+    # unless the job explicitly opts in. The timing-accurate SRT
+    # sidecar is produced by the subtitle stage regardless, and
+    # QA validates that file -- only the burn-in goes away.
+    burn_subtitles = bool(args.get("burn_subtitles", False))
     shot_dir = out_dir / f"shot_{shot['index']:03d}"
     shot_dir.mkdir(parents=True, exist_ok=True)
     duration = float(shot["duration"])
@@ -6928,11 +7821,21 @@ def _render_shot(args: dict) -> dict:
         card = package.get("v1_end_card") or package.get("end_card") \
             or {}
         main_text = shot.get("end_card_text") \
-            or (card.get("text", "") if isinstance(card, dict) else "")
-        secondary_text = shot.get("end_card_secondary") \
-            or (card.get("secondary_text") or card.get("secondary") or ""
+            or (card.get("text") or card.get("title") or ""
                 if isinstance(card, dict) else "")
-        card_img = _render_end_card_image(main_text, secondary_text)
+        secondary_text = shot.get("end_card_secondary") \
+            or (card.get("secondary_text") or card.get("secondary")
+                or card.get("subtitle") or ""
+                if isinstance(card, dict) else "")
+        disclaimer_text = shot.get("end_card_disclaimer") \
+            or (card.get("disclaimer", "")
+                if isinstance(card, dict) else "")
+        card_background = shot.get("end_card_background") \
+            or (card.get("background", "")
+                if isinstance(card, dict) else "")
+        card_img = _render_end_card_image(
+            main_text, secondary_text, disclaimer_text,
+            card_background)
         if still_only:
             still_path = shot_dir / "still.png"
             card_img.save(still_path, compress_level=1)
@@ -8369,6 +9272,33 @@ def _render_shot(args: dict) -> dict:
                     break
     _head_clearance["dressing_moves"] = _dressing_moves
     _head_clearance["unresolved_dressing"] = _unresolved_dressing
+    # ---- Ensemble expansion (crowd system): a declared troop /
+    # crowd / pair stages MANY varied bodies, and extras groups
+    # acting in this shot gain visible bodies. Runs AFTER all
+    # staging/clearance passes (satellite offsets are constructed
+    # non-overlapping) and BEFORE metrics/chars, so every later
+    # system treats the new bodies as ordinary staged characters.
+    # Map shots stage nobody (the D2 rule above); the expansion
+    # honours it by running only when names is non-empty... except
+    # a map shot's names list is already empty, and extras groups
+    # must not stage on a map either.
+    _ensemble = {"keys": [], "positions": {}, "char_dicts": {},
+                 "parents": {}, "gaze_seeds": {}}
+    if not _shot_is_map:
+        _ensemble = _ensemble_staging(
+            package, shot, names, world_xs, world_zs, _char_by_name,
+            _shot_events, _id_to_name)
+        for _key in _ensemble["keys"]:
+            names.append(_key)
+            world_xs[_key], world_zs[_key] = _ensemble["positions"][_key]
+            _char_by_name[_key] = _ensemble["char_dicts"][_key]
+            _parent = _ensemble["parents"][_key]
+            char_scales[_key] = char_scales.get(_parent, 1.0)
+            _gaze_seeds[_key] = _ensemble["gaze_seeds"][_key]
+            if _parent in _default_expr:
+                _default_expr[_key] = _default_expr[_parent]
+            _blink_times[_key] = blink_times_for(
+                float(duration), seed=_ensemble["gaze_seeds"][_key])
     metrics = {n: char_metrics(shot_cam, world_xs[n], world_zs[n],
                               base_scale=char_scales[n])
                for n in names}
@@ -8647,8 +9577,9 @@ def _render_shot(args: dict) -> dict:
                           shot["shot_type"],
                           SHOT_SCALE.get(shot["shot_type"], 1.6))},
                       "focus_target": actor}
-        return anchor_focus_for_shot(_shot_dict, _subjects, _others,
-                                     W, H, max_scale=_anchor_max_scale)
+        return anchor_focus_for_shot(
+            _shot_dict, _subjects, _others, W, H,
+            max_scale=_anchor_max_scale)
 
     _frozen = None
     _crop_notes: list = []
@@ -9028,10 +9959,11 @@ def _render_shot(args: dict) -> dict:
             _popup_for_shot = _pp
             break
     if _popup_for_shot is not None and speaker in joints0:
-        _popup_win = _popup_window(
-            str(shot.get("text") or ""),
-            float(shot.get("voice_duration", duration)),
-            str(_popup_for_shot.get("trigger") or ""), duration)
+        # The stored window wins (see record_window): it was
+        # computed with full line context, including triggers
+        # spanning a segment boundary, which no single segment's
+        # text contains. Recomputing here dropped those cards.
+        _popup_win = _popup_record_window(_popup_for_shot, shot)
     if _popup_for_shot is not None and _popup_win is not None:
         try:
             _photo = Image.open(
@@ -9051,34 +9983,137 @@ def _render_shot(args: dict) -> dict:
             _rw, _rh = _rect[2] - _rect[0], _rect[3] - _rect[1]
             _pad, _shadow, _radius = 14, 16, 18
             _photo = _photo.resize((_rw, _rh), Image.LANCZOS)
+            # Explicit script captions (CONSTRAINT CAPTION bullets)
+            # render as a text strip below the photo, inside the
+            # white frame. Derived captions (the location name on
+            # every deterministic decision) do NOT: the verified
+            # card look stays caption-free unless the script
+            # explicitly captioned the card. At most 2 lines, font
+            # 30 -> 20px, ellipsis-truncated at the floor.
+            _caption_lines: list = []
+            _cap_size = 30
+            _strip_h = 0
+            _caption_text = str(
+                _popup_for_shot.get("caption") or "").strip()
+            if _popup_for_shot.get("caption_explicit") and _caption_text:
+                for _size in (30, 26, 22, 20):
+                    _font = get_font(_size)
+                    _lines: list = []
+                    _cur = ""
+                    for _word in _caption_text.split():
+                        _trial = (_cur + " " + _word).strip()
+                        if _font.getlength(_trial) <= _rw - 8 or not _cur:
+                            _cur = _trial
+                        else:
+                            _lines.append(_cur)
+                            _cur = _word
+                    if _cur:
+                        _lines.append(_cur)
+                    _caption_lines, _cap_size = _lines, _size
+                    if len(_lines) <= 2:
+                        break
+                if len(_caption_lines) > 2:
+                    _font = get_font(_cap_size)
+                    _second = _caption_lines[1]
+                    while (_second
+                           and _font.getlength(_second + "…") > _rw - 8):
+                        _second = _second[:-1].rstrip()
+                    _caption_lines = [_caption_lines[0], _second + "…"]
+                _strip_h = (len(_caption_lines)
+                            * int(_cap_size * 1.3) + 12)
+            _card_h = _rh + _strip_h
             _card = Image.new(
                 "RGBA",
-                (_rw + 2 * _pad + _shadow, _rh + 2 * _pad + _shadow),
+                (_rw + 2 * _pad + _shadow, _card_h + 2 * _pad + _shadow),
                 (0, 0, 0, 0))
             _sh = Image.new("RGBA", _card.size, (0, 0, 0, 0))
             _sd = ImageDraw.Draw(_sh)
-            _sd.rounded_rectangle(
+            _safe_rounded_rectangle(
+                _sd,
                 [_pad + _shadow, _pad + _shadow,
-                 _pad + _shadow + _rw, _pad + _shadow + _rh],
+                 _pad + _shadow + _rw, _pad + _shadow + _card_h],
                 radius=_radius, fill=(0, 0, 0, 110))
             _card.alpha_composite(
                 _sh.filter(ImageFilter.GaussianBlur(8)))
             _cd = ImageDraw.Draw(_card)
-            _cd.rounded_rectangle(
-                [_pad, _pad, _pad + _rw, _pad + _rh],
+            _safe_rounded_rectangle(
+                _cd,
+                [_pad, _pad, _pad + _rw, _pad + _card_h],
                 radius=_radius, fill=(255, 255, 255, 255),
                 outline=(120, 120, 120, 255), width=2)
             _card.paste(_photo, (_pad, _pad))
+            if _caption_lines:
+                _font = get_font(_cap_size)
+                _ty = _pad + _rh + 6
+                for _line in _caption_lines:
+                    _tw = _font.getlength(_line)
+                    _cd.text((_pad + (_rw - _tw) / 2.0, _ty), _line,
+                             font=_font, fill=(40, 40, 40, 255))
+                    _ty += int(_cap_size * 1.3)
+            _card_cy = _rect[1] - _pad + _card.height / 2.0
+            # The caption strip extends the card below the photo
+            # rect: clamp the centre so the whole card stays
+            # in-frame (the photo rect's head-avoidance is
+            # unchanged; the aim point still targets the photo).
+            _card_cy = max(_card.height / 2.0 + 8,
+                           min(_card_cy, H - _card.height / 2.0 - 8))
             _popup_card = {
                 "image": _card,
                 "cx": _rect[0] - _pad + _card.width / 2.0,
-                "cy": _rect[1] - _pad + _card.height / 2.0,
+                "cy": _card_cy,
             }
             _popup_aim = _popup_aim_point(_rect, _speaker_cx)
         except Exception:
             _popup_card = None
             _popup_aim = None
             _popup_win = None
+    # ---- Visual meme overlay (meme_overlays feature) ----------------
+    # At most one overlay per shot, from package["meme_overlays"],
+    # matched by render index. Frames load ONCE per shot (a GIF
+    # keeps all its frames; the frame loop picks by elapsed time).
+    # Placement reuses the occlusion-aware card rect with the
+    # smaller meme cap, so a meme never hides a face. No frame,
+    # no shadow: a meme reads as a sticker, not a photograph. A
+    # corrupt image degrades to no overlay, never a failed shot.
+    _meme_overlay = None
+    _meme_for_shot = None
+    for _mm in package.get("meme_overlays") or []:
+        if _mm.get("shot_index") == shot.get("index") \
+                and _mm.get("image_path") and _mm.get("window"):
+            _meme_for_shot = _mm
+            break
+    if _meme_for_shot is not None:
+        try:
+            _meme_frames = _load_meme_frames(
+                _meme_for_shot["image_path"])
+            if _meme_frames:
+                _meme_win = (float(_meme_for_shot["window"][0]),
+                             float(_meme_for_shot["window"][1]))
+                _fw, _fh = _meme_frames[0][0].size
+                _meme_aspect = _fw / max(_fh, 1)
+                if speaker in joints0:
+                    _meme_cx = float(joints0[speaker]["hip"][0])
+                else:
+                    _meme_cx = W / 2.0
+                _meme_heads = []
+                for _n in names:
+                    _hj = joints0[_n]["head"]
+                    _meme_heads.append((float(_hj[0]), float(_hj[1]),
+                                        0.17 * float(chars[_n].H)))
+                _mrect = _popup_card_rect(
+                    W, H, _meme_cx, _meme_aspect,
+                    head_points=_meme_heads,
+                    max_w=OVERLAY_MAX_W, max_h=OVERLAY_MAX_H)
+                _meme_overlay = {
+                    "frames": _meme_frames,
+                    "window": _meme_win,
+                    "w": _mrect[2] - _mrect[0],
+                    "h": _mrect[3] - _mrect[1],
+                    "cx": (_mrect[0] + _mrect[2]) / 2.0,
+                    "cy": (_mrect[1] + _mrect[3]) / 2.0,
+                }
+        except Exception:
+            _meme_overlay = None
     _anchors = {n: _furniture_anchors(
         _env_pkg, shot_cam, (W, H), staging[n], ground_ys[n],
         chars[n].H, facings[n]) for n in names}
@@ -9124,6 +10159,18 @@ def _render_shot(args: dict) -> dict:
     # the ground line instead (ground rule, §7).
     _prop_dicts = {str(p["id"]): p for p in package.get("props") or []
                    if isinstance(p, dict) and p.get("id")}
+    # Declared initial scale (CYCLE_14): a prop whose INITIAL_STATE
+    # names a size ("Giant pillar", "Miniature") draws at that
+    # scale until an event resizes it. The factor multiplies the
+    # shrink scale in the draw loops; props without a size word
+    # keep the default path pixel-identically.
+    _prop_base_scale: dict[str, float] = {}
+    for _pid, _pd in _prop_dicts.items():
+        _initial, _ = declared_fields(_pd)
+        _factor = classify_initial_state(_initial)["scale"] \
+            if _initial else None
+        if _factor is not None:
+            _prop_base_scale[str(_pid)] = _factor
     # Round 17 (L02-D3): bag-kind props get the worn presentation
     # when no event stages them this frame (see _build_frame).
     _worn_bag_pids = [str(_pid) for _pid, _pd in _prop_dicts.items()
@@ -9252,6 +10299,60 @@ def _render_shot(args: dict) -> dict:
         # map. The machine object is nulled; diagnostics are kept.
         _prop_machine, _machine_pids, _machine_kinds = None, [], {}
         _machine_rest_kinds = {}
+    # ---- inscription (constraint_specs) ------------------------------
+    # The shot's resolved inscription spec (plan_shots attached it
+    # from the directive) renders as the shared texture pasted on
+    # the anchor prop: the first PROP id in the directive
+    # subject, falling back to the shot's first declared prop.
+    # The texture resolves once per shot (the module cache makes
+    # cross-shot identity structural); the per-frame paste in
+    # _build_frame anchors on the prop machine's draw for the
+    # anchor pid, in the matching depth pass. No text, no anchor,
+    # no texture, or no staged draw this frame means no
+    # inscription -- never an invented surface.
+    _inscription_tex = None
+    _inscription_anchor = None
+    _inscription_scaled: dict = {}
+    _inscription_fit_cache: dict = {}
+    _inscription_spec = shot.get("inscription")
+    if isinstance(_inscription_spec, dict) \
+            and str(_inscription_spec.get("text") or "").strip():
+        _anchor_match = re.search(
+            r"PROP_\d+", str(shot.get("directive_subject") or ""))
+        _anchor_pids: set = set()
+        if _anchor_match is not None:
+            # Directive subjects name PROP ids, but the prop
+            # machine keys by render-prop id (the slug form):
+            # resolve through v1_props by NAME so the anchor
+            # matches whichever form the machine uses. The raw
+            # PROP id stays a candidate (packages keying the
+            # machine by PROP id match directly).
+            _anchor_prop_id = _anchor_match.group(0)
+            _anchor_pids.add(_anchor_prop_id)
+            for _vp in package.get("v1_props") or []:
+                if str(_vp.get("id")) != _anchor_prop_id:
+                    continue
+                _vname = str(_vp.get("name") or "")
+                if _vname:
+                    _anchor_pids.add(_vname)
+                    for _pp in package.get("props") or []:
+                        if str(_pp.get("name")) == _vname \
+                                and _pp.get("id"):
+                            _anchor_pids.add(str(_pp["id"]))
+                break
+        else:
+            # No PROP id in the subject: the shot's first
+            # declared prop is already a machine pid.
+            for _candidate in shot.get("props") or []:
+                if str(_candidate):
+                    _anchor_pids.add(str(_candidate))
+                    break
+        if _anchor_pids:
+            _inscription_anchor = _anchor_pids
+            _inscription_tex = get_inscription_texture(
+                str(_inscription_spec["text"]))
+            if _inscription_tex is None:
+                _inscription_anchor = None
     # ---- pose functions for this shot -------------------------------
     fns: dict[str, object] = {}
     prop = {"x": 0, "y": 0}
@@ -10026,12 +11127,65 @@ def _render_shot(args: dict) -> dict:
                          if d[5] == "WORLD_STATIC"]
         _front_draws = [d for d in _machine_draws
                         if d[5] != "WORLD_STATIC"]
+        # Inscription paste for this frame: the anchor prop's
+        # machine draw gives centre + kind + state; the shared
+        # texture scales to the prop's VISIBLE shape (measured
+        # ink bbox, shrink-aware) and centres on it, so the text
+        # reads as written on the prop. The paste itself happens
+        # in the matching depth pass below (behind / front). A
+        # spinning anchor keeps an unrotated inscription
+        # (documented limit: the V5 anchors are at-rest
+        # surfaces).
+        _inscription_paste = None
+        _inscription_behind = False
+        if (_inscription_tex is not None
+                and _inscription_anchor is not None):
+            for (_pid, _dx, _dy, _dkind, _open_u, _st, _tip) \
+                    in _machine_draws:
+                if str(_pid) not in _inscription_anchor:
+                    continue
+                _fw, _fh = geometry_footprint(_dkind)
+                _scale = _prop_base_scale.get(str(_pid), 1.0) \
+                    * _shrink_scale_at(
+                        _prop_shrink_windows.get(str(_pid), ()),
+                        _t0 + t)
+                _fw *= _scale
+                _fh *= _scale
+                # Fit the VISIBLE shape, not the footprint box:
+                # the text must sit inside the drawn prop.
+                _fit = _inscription_fit_cache.get(_dkind)
+                if _fit is None:
+                    _fit = _prop_ink_fit(_dkind, _fw, _fh)
+                    _inscription_fit_cache[_dkind] = _fit
+                _frac_w, _frac_cx, _frac_cy = _fit
+                _target_w = max(1, int(_fw * _frac_w * 0.9))
+                _target_w = min(_target_w, max(1, int(_fw)))
+                _target_h = max(1, int(
+                    _inscription_tex.height * _target_w
+                    / _inscription_tex.width))
+                _key = (_target_w, _target_h)
+                _scaled = _inscription_scaled.get(_key)
+                if _scaled is None:
+                    _scaled = _inscription_tex.resize(
+                        _key, Image.LANCZOS)
+                    _inscription_scaled.clear()
+                    _inscription_scaled[_key] = _scaled
+                _centre_x = _dx + (_frac_cx - 0.5) * _fw
+                _centre_y = _dy + (_frac_cy - 0.5) * _fh
+                _inscription_paste = (
+                    _scaled, int(_centre_x - _target_w / 2.0),
+                    int(_centre_y - _target_h / 2.0))
+                _inscription_behind = (_st == "WORLD_STATIC")
+                break
         for (_pid, _dx, _dy, _dkind, _open_u, _st, _tip) \
                 in _behind_draws:
             # Round 27: a shrunk prop stays small at rest too.
-            _scale = _shrink_scale_at(
-                _prop_shrink_windows.get(str(_pid), ()), _t0 + t)
-            if _scale < 1.0:
+            # The declared initial scale (CYCLE_14) multiplies
+            # the shrink scale; 1.0 keeps the default path.
+            _scale = _prop_base_scale.get(str(_pid), 1.0) \
+                * _shrink_scale_at(
+                    _prop_shrink_windows.get(str(_pid), ()), _t0 + t)
+            if _scale != 1.0:
                 _fw, _fh = geometry_footprint(_dkind)
                 _draw_prop(d, _dx, _dy, kind=_dkind, open_u=_open_u,
                            tip=_tip, w=_fw * _scale, h=_fh * _scale)
@@ -10046,6 +11200,10 @@ def _render_shot(args: dict) -> dict:
                          _dx + _fw / 2.0, _dy + _fh / 2.0), _pid):
                     d.line(_line, fill=(30, 25, 20, _alpha), width=3,
                            joint="curve")
+        if _inscription_paste is not None and _inscription_behind:
+            _tex, _tx, _ty = _inscription_paste
+            img.paste(_tex, (_tx, _ty), _tex)
+            d = ImageDraw.Draw(img, "RGBA")
         # Energy glow (item 10): held energy-carrying props
         # emit a halo from the lighting stage, painted
         # BEFORE the characters (round 6, R2-F1): the halo
@@ -10377,18 +11535,21 @@ def _render_shot(args: dict) -> dict:
                             _pw = _ph = 0.34 * float(_m[2])
                     # Round 27: shrink scale + spin override. The
                     # scale multiplies the drawn size (the shield
-                    # override included); the spin draws the prop
-                    # on a temp layer and rotates it about its
-                    # centre (_draw_prop has no angle). The tip is
-                    # dropped for the spin draw: it is a screen-
-                    # space point, and the rotation IS the spin.
-                    _scale = _shrink_scale_at(
-                        _prop_shrink_windows.get(str(_pid), ()),
-                        _t0 + t)
+                    # override included); the declared initial
+                    # scale (CYCLE_14) multiplies it too. The spin
+                    # draws the prop on a temp layer and rotates
+                    # it about its centre (_draw_prop has no
+                    # angle). The tip is dropped for the spin
+                    # draw: it is a screen-space point, and the
+                    # rotation IS the spin.
+                    _scale = _prop_base_scale.get(str(_pid), 1.0) \
+                        * _shrink_scale_at(
+                            _prop_shrink_windows.get(str(_pid), ()),
+                            _t0 + t)
                     _spin = _spin_angle_at(
                         _prop_spin_windows.get(str(_pid), ()),
                         _t0 + t)
-                    if _scale < 1.0:
+                    if _scale != 1.0:
                         _fw, _fh = geometry_footprint(_dkind)
                         _pw = (_pw if _pw is not None else _fw) * _scale
                         _ph = (_ph if _ph is not None else _fh) * _scale
@@ -10424,6 +11585,11 @@ def _render_shot(args: dict) -> dict:
                                 _pid):
                             d.line(_line, fill=(30, 25, 20, _alpha),
                                    width=3, joint="curve")
+                if (_inscription_paste is not None
+                        and not _inscription_behind):
+                    _tex, _tx, _ty = _inscription_paste
+                    img.paste(_tex, (_tx, _ty), _tex)
+                    d = ImageDraw.Draw(img, "RGBA")
                 # Hands over props (finger wrap): the prop painted
                 # over the gripping fingers; repaint the grip fan
                 # from the prop's grip point along the forearm
@@ -10899,6 +12065,19 @@ def _render_shot(args: dict) -> dict:
                                 joints_now[n]["hip"]],
                         "head": [float(v) for v in
                                  joints_now[n]["head"]],
+                        # Drawn head centre: the elevation /
+                        # squash projection moves the painted
+                        # head away from the rig joint (at 32
+                        # deg, ~70 px for a 704 px figure), and
+                        # framing math must test the head where
+                        # it is drawn. draw_character_v4
+                        # attaches it; absent only for joints
+                        # maps that never went through a draw.
+                        "head_drawn": (
+                            [float(v) for v in
+                             joints_now[n]["head_drawn"]]
+                            if joints_now[n].get("head_drawn")
+                            is not None else None),
                         "shoulder": [float(v) for v in
                                      joints_now[n]["shoulder"]],
                         "knee_l": [float(v) for v in
@@ -11001,8 +12180,8 @@ def _render_shot(args: dict) -> dict:
                 # for other characters would drag the crop off
                 # the prop. The insert's composition rule is
                 # centered_object -- the object defines the
-                # frame; a holder's head at the crop edge is the
-                # lesser defect versus a missing object.
+                # frame; the head-straddle guard below keeps
+                # heads fully in or fully out instead of cut.
                 _others0 = []
             else:
                 _subjects0 = [_standing_box(n, "full") for n in names]
@@ -11011,6 +12190,47 @@ def _render_shot(args: dict) -> dict:
              _frozen_crop0) = _freeze_anchor(_subjects0, _others0)
             _frozen = (_safe_shot0, _safe_focus0, _frozen_crop0)
             if _insert_anchor is not None:
+                # Same head-straddle guard as pass 2, with head
+                # discs from the standing boxes (no telemetry
+                # exists on the first-frame path): a still must
+                # not ship a cut head either.
+                _heads0 = []
+                for _n0 in names:
+                    _hr0 = float(getattr(chars[_n0], "head_r", 0.0))
+                    if _hr0 <= 0:
+                        continue
+                    _box0 = _standing_box(_n0, "head")
+                    _acc0 = _top_accessory_frac(chars[_n0]) * _hr0
+                    _hc0 = (float(_box0["cx"]),
+                            float(_box0["head_y"]) + _hr0 + _acc0)
+                    # Drawn space: the standing box is rig-space
+                    # staging, but the painted head is elevation-
+                    # foreshortened toward the ground line (the
+                    # shot-44 cut: rig discs sat ~70 px above the
+                    # drawn heads at 32 deg). Project the centre
+                    # through the same projection the draw uses.
+                    _hd0 = project_drawn_point(
+                        _hc0, hip=_hc0,
+                        ground_ref=float(ground_ys[_n0]),
+                        elevation_deg=_char_elev_deg,
+                        view="profile", squash=0.0)
+                    _heads0.append((_n0, float(_hd0[0]),
+                                    float(_hd0[1]), _hr0))
+
+                (_safe_shot0, _safe_focus0,
+                 _frozen_crop0), _guard0 = (
+                    _insert_head_straddle_guard(
+                        (_safe_shot0, _safe_focus0, _frozen_crop0),
+                        (_insert_anchor["x"], _insert_anchor["y"]),
+                        _heads0, W, H))
+                _frozen = (_safe_shot0, _safe_focus0, _frozen_crop0)
+                _insert_anchor["head_straddle_guard"] = _guard0
+                if _guard0["shifts"] or _guard0["steps"]:
+                    _crop_notes.append(
+                        "insert head-straddle guard: "
+                        f"shifts={len(_guard0['shifts'])} "
+                        f"steps={_guard0['steps']} "
+                        f"remaining={_guard0['remaining']}")
                 _cw0 = float(_frozen_crop0["crop_rect"][2]
                              - _frozen_crop0["crop_rect"][0])
                 if _cw0 > 0 and _insert_anchor.get("prop_w"):
@@ -11096,8 +12316,33 @@ def _render_shot(args: dict) -> dict:
                 img.paste(_scaled, (
                     round(_popup_card["cx"] - _sw / 2.0),
                     round(_popup_card["cy"] - _sh2 / 2.0)), _scaled)
+        # ---- visual meme overlay --------------------------------------
+        # Same zoom envelope as the pop-up card, about its own
+        # center; GIFs advance by their own frame durations from
+        # the window start. Draws under the subtitles, like the
+        # card, and over the scene content.
+        if _meme_overlay is not None:
+            _mscale, _malpha = _popup_scale_alpha(
+                t, _meme_overlay["window"][0],
+                _meme_overlay["window"][1])
+            if _malpha > 0.0:
+                _mframe = _meme_frame_at(
+                    _meme_overlay["frames"],
+                    max(0.0, t - _meme_overlay["window"][0]))
+                _mw = max(1, round(_meme_overlay["w"] * _mscale))
+                _mh = max(1, round(_meme_overlay["h"] * _mscale))
+                _meme_img = _mframe.resize((_mw, _mh), Image.LANCZOS)
+                if _malpha < 1.0:
+                    _meme_img = _meme_img.copy()
+                    _meme_img.putalpha(_meme_img.getchannel(
+                        "A").point(lambda v: int(v * _malpha)))
+                img.paste(_meme_img, (
+                    round(_meme_overlay["cx"] - _mw / 2.0),
+                    round(_meme_overlay["cy"] - _mh / 2.0)), _meme_img)
         # ---- subtitles last, always at fixed 64 px --------------------
-        if windows and not _defer_framing:
+        # Burned in only when the job opts in (burn_subtitles);
+        # default OFF -- the SRT sidecar carries the timing.
+        if windows and not _defer_framing and burn_subtitles:
             d = ImageDraw.Draw(img, "RGBA")
             for w in windows:
                 if w["start"] <= t < w["end"] or (
@@ -11182,6 +12427,44 @@ def _render_shot(args: dict) -> dict:
                     "bystander crop exclusion: "
                     f"cleared={_excl2['cleared']} "
                     f"remaining={_excl2['remaining']}")
+            # Insert head-straddle guard: the bystander shift
+            # above never touches the HOLDER's head, and the
+            # holder lean only moves the subject box -- a head
+            # close to the prop still lands CUT by the crop edge
+            # (job req_9e34a777e4a2 shot 44). No head disc --
+            # holder or bystander -- may straddle the frozen
+            # rect: the guard shifts straddlers out (never a
+            # zoom-out: the insert stays tight) and reports any
+            # straddle the shift cannot clear.
+            _heads_all = _median_bystander_heads(
+                _grip_telemetry, include_holders=True)
+
+            (_safe_shot2, _safe_focus2, _frozen_crop2), _guard2 = (
+                _insert_head_straddle_guard(
+                    (_safe_shot2, _safe_focus2, _frozen_crop2),
+                    (_insert_anchor["x"], _insert_anchor["y"]),
+                    _heads_all, W, H, keep_out=_heads2))
+            _frozen = (_safe_shot2, _safe_focus2, _frozen_crop2)
+            safe_shot, safe_focus, _frozen_crop = _frozen
+            _insert_anchor["head_straddle_guard"] = _guard2
+            _insert_anchor["applied_scale"] = float(
+                _safe_shot2["camera"]["scale"])
+            _cw_guard = float(_frozen_crop2["crop_rect"][2]
+                              - _frozen_crop2["crop_rect"][0])
+            if _cw_guard > 0 and _insert_anchor.get("prop_w"):
+                _insert_anchor["screen_share_w"] = round(
+                    _insert_anchor["prop_w"] / _cw_guard, 4)
+            if _guard2["shifts"] or _guard2["steps"]:
+                _crop_notes.append(
+                    "insert head-straddle guard: "
+                    f"shifts={len(_guard2['shifts'])} "
+                    f"steps={_guard2['steps']} "
+                    f"remaining={_guard2['remaining']}")
+            if _guard2["remaining"]:
+                _crop_notes.append(
+                    "insert head-straddle guard UNRESOLVED"
+                    f"{' (reverted)' if _guard2.get('reverted') else ''}: "
+                    f"{_guard2['remaining']}")
         _crop_notes.extend(_notes2)
         _crop_notes.append(
             "insert two-pass: crop frozen from "
@@ -11254,7 +12537,7 @@ def _render_shot(args: dict) -> dict:
                         _eid2, 0) + 1
             if _occluder is not None:
                 _img2.paste(_occluder, (0, 0), _occluder)
-            if windows:
+            if windows and burn_subtitles:
                 _d2 = ImageDraw.Draw(_img2, "RGBA")
                 for _w2 in windows:
                     if _w2["start"] <= _t2 < _w2["end"] or (
@@ -11312,7 +12595,10 @@ def _render_shot(args: dict) -> dict:
                 "in_frame": bool(_x1 > 0 and _y1 > 0
                                  and _x0 < W and _y0 < H),
             })
-    for _cw in windows or []:
+    # Caption metrics describe what draw_phrase put ON the frames:
+    # with burn-in off nothing is painted, so the parity record
+    # stays empty (the sidecar, not the frames, carries subtitles).
+    for _cw in (windows or []) if burn_subtitles else []:
         if not isinstance(_cw, dict) or not _cw.get("phrase"):
             continue
         try:
@@ -11416,6 +12702,7 @@ def _render_shot(args: dict) -> dict:
         "characters_suppressed_for_map": bool(_map_suppressed),
         "subtitle_lift_px": (
             _MAP_SUBTITLE_LIFT_PX if _is_map else 0.0),
+        "burn_subtitles": burn_subtitles,
         "camera_movement": shot.get("camera_movement", "STATIC"),
         "camera_movement_requested": _movement_req,
         "camera_movement_executed": _executed_movement,
@@ -11530,12 +12817,14 @@ def _render_shot(args: dict) -> dict:
 
 def render_storyboard_stills(package: dict, timeline: list[dict],
                              out_dir: Path,
-                             shots: list[dict] | None = None) -> list[dict]:
+                             shots: list[dict] | None = None,
+                             *, burn_subtitles: bool = False) -> list[dict]:
     """One still per shot (mid-shot pose) for the storyboard preview
     step [4]. Same render path as the video, one frame per shot.
     ``shots``: the frozen plan -- see render_product_video. The
     stills must show the shots the video renders, never a divergent
-    re-plan."""
+    re-plan. ``burn_subtitles`` defaults OFF: stills carry no
+    subtitle text unless the caller opts in."""
     if shots is None:
         shots = plan_shots(package, timeline)
     else:
@@ -11543,7 +12832,8 @@ def render_storyboard_stills(package: dict, timeline: list[dict],
     for i, s in enumerate(shots):
         s["index"] = i
     jobs = [{"shot": s, "package": package, "out_dir": str(out_dir),
-             "still_only": True} for s in shots]
+             "still_only": True, "burn_subtitles": burn_subtitles}
+            for s in shots]
     results = [_render_shot(j) for j in jobs]
     return sorted(results, key=lambda r: r["index"])
 
@@ -11586,10 +12876,16 @@ def camera_accounting(package: dict, shots: list[dict],
 
 def render_product_video(package: dict, timeline: list[dict],
                          out_dir: Path, *, workers: int = 4,
-                         shots: list[dict] | None = None) -> dict:
+                         shots: list[dict] | None = None,
+                         burn_subtitles: bool = False) -> dict:
     """Render the full video frames from the package + timeline.
     Returns the frame list, shot reports and motion report. The MP4
     mux (frames + mixed audio) is the FFmpeg stage in product_flow.
+
+    ``burn_subtitles`` defaults OFF: frames carry no subtitle text
+    (the subtitle stage's SRT sidecar carries the timing, and QA
+    validates that file). Pass True only for jobs that explicitly
+    opt into burned-in subtitles.
 
     Frame counts come from a CUMULATIVE clock (shot i gets
     round(end*FPS) - round(start*FPS)), so the total is exactly
@@ -11620,7 +12916,8 @@ def render_product_video(package: dict, timeline: list[dict],
         _start = round(_cum * FPS)
         _cum += float(s["duration"])
         s["n_frames"] = max(1, round(_cum * FPS) - _start)
-    jobs = [{"shot": s, "package": package, "out_dir": str(out_dir)}
+    jobs = [{"shot": s, "package": package, "out_dir": str(out_dir),
+             "burn_subtitles": burn_subtitles}
             for s in shots]
     results: list[dict] = []
     pool_error = None
