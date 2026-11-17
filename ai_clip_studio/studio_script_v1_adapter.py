@@ -165,6 +165,11 @@ import copy
 import json
 import re
 
+from .costume_system import (
+    collect_costume_variants,
+    costume_id_from_fields,
+    costume_palette_from_fields,
+)
 from .gemini_client import (
     GeminiClient,
     GeminiError,
@@ -182,6 +187,7 @@ from .studio_script_v1 import (
     detect_format,
     parse_studio_script_v1,
 )
+from .voice_prosody import derive_line_emotion
 from .trait_derivation import (
     CAMERA_MOVEMENTS,
     HEAD_RATIO_LOCKED,
@@ -1031,6 +1037,21 @@ def _adapt_document(doc) -> tuple[dict, dict]:
             "traits": trait_list,
             "costume_text": costume_text,
             "costume_changes": list(char.get("costume_changes") or []),
+            # Costume-variant system: the script's structured variant
+            # declarations ride the package verbatim; the renderer
+            # resolves per-shot states from costume_changes and maps
+            # variants to art specs. Additive only: existing keys
+            # above are untouched.
+            "costume_variants": collect_costume_variants(fields),
+            "costume_id": costume_id_from_fields(fields),
+            "costume_palette": costume_palette_from_fields(fields),
+            # Voice casting: the script's declared GENDER/SPECIES
+            # ride the package verbatim so voice paths (the VieNeu
+            # plan route) can cast sex-matched Northern voices and
+            # story-flexible voices for non-human characters.
+            # Additive only: scripts without these fields get None.
+            "gender": _field_text(fields, "GENDER").strip() or None,
+            "species": _field_text(fields, "SPECIES").strip() or None,
             "head_ratio": char.get("head_ratio", HEAD_RATIO_LOCKED),
             "scale_ratio": scale_value,
             "identity_id": char.get("identity_id") or name,
@@ -1320,6 +1341,11 @@ def _adapt_document(doc) -> tuple[dict, dict]:
                 "kind": ln.get("kind", ""),
                 "text": ln.get("text", ""),
                 "line_id": line_id,
+                # Deterministic emotion heuristic for the voice
+                # paths (VM phrase prosody + the VieNeu plan on
+                # Mai's PC, which already carries an emotion field
+                # per line). Additive: no consumer requires it.
+                "emotion": derive_line_emotion(ln.get("text", "")),
                 "pause_after_sec": _line_pause(ln, shot, sc),
             }
             if ln.get("speaker_id"):
@@ -1664,6 +1690,9 @@ def _adapt_document(doc) -> tuple[dict, dict]:
             traits=char.get("traits") or [],
             costume=char.get("costume", "") or "",
             costume_changes=costume_changes,
+            costume_variants=collect_costume_variants(fields),
+            costume_id=costume_id_from_fields(fields),
+            costume_palette=costume_palette_from_fields(fields),
             voice=char.get("voice", "AUTO"),
             voice_style=char.get("voice_style", "") or "",
             voice_id=context["voice_id"],
@@ -1866,7 +1895,7 @@ def _v1_gemini_prompt(data: dict) -> str:
     for sc in (data.get("scenes") or []):
         for ln in (sc.get("spoken_lines") or []):
             lines.append(
-                f"{ln.get('line_id')}. [{ln.get('speaker')}|"
+                f"{len(lines) + 1}. [{ln.get('speaker')}|"
                 f"{ln.get('kind')}] {ln.get('text')}")
     cues = []
     for sc in (data.get("scenes") or []):
@@ -1911,11 +1940,20 @@ def _v1_gemini_prompt(data: dict) -> str:
         'hoặc "shrug" hoặc "cover_face" hoặc "nod" hoặc "sit_down" hoặc '
         '"stand_up" hoặc "idle" hoặc "bend_pick" hoặc "kneel_pick", '
         '"char": "identity_id của nhân vật", "scene": 1, '
-        '"note": "ngắn gọn"}]}.\n'
+        '"note": "ngắn gọn"}], '
+        '"reference_popups": [{"line_index": 1, '
+        '"trigger": "cụm từ trích nguyên văn từ câu thoại", '
+        '"query": "English search query, specific", '
+        '"caption": "nhãn tiếng Việt ngắn gọn"}]}.\n'
         "QUY TẮC: chỉ dùng nhân vật, địa điểm, cảnh và cue có trong tài liệu "
         "dưới đây, không bịa thêm. head_ratio luôn là 0.34, không bao giờ trả "
         "về giá trị khác. KHÔNG đưa thời gian ước tính. Nhạc KHÔNG dùng tên "
-        "sự kiện SFX. Hành động CHỈ dùng 16 tên nguyên thủy đã liệt kê.\n\n"
+        "sự kiện SFX. Hành động CHỈ dùng 16 tên nguyên thủy đã liệt kê. "
+        "reference_popups: CHỈ khi nhân vật nhắc tên một địa điểm, đồ vật "
+        "hoặc sự vật CÓ THẬT mà khán giả nhìn thấy hình sẽ hiểu và thích thú "
+        "hơn; tối đa 1 pop-up mỗi câu thoại, dùng tiết chế. trigger PHẢI là "
+        "cụm từ có thật trong câu thoại đó, trích nguyên văn. query bằng "
+        "tiếng Anh, cụ thể, mô tả đúng thứ được nhắc tới.\n\n"
         f"NHÂN VẬT:\n{chars}\n\nĐỊA ĐIỂM:\n{locs}\n\nCẢNH:\n{scenes}\n\n"
         f"LỜI THOẠI:\n" + "\n".join(lines) + "\n\nCUE ÂM THANH:\n"
         + "\n".join(cues) + "\n"
@@ -2134,6 +2172,45 @@ def _apply_enrichment(package: dict, cleaned: dict, model: str,
             block["actions"] = [
                 a for a in kept_actions
                 if a.get("char") == block["identity_id"]]
+
+    # Reference pop-ups: line-keyed decisions. Ground truth = the
+    # flattened spoken lines in document order (the same 1-based
+    # ordinals the prompt lists and plan_shots carries). A pop-up
+    # survives only when its line is real, its trigger words
+    # appear verbatim in that line, and no earlier pop-up claimed
+    # the line. The render stage resolves line_index -> shot and
+    # crawls the image; nothing here fetches or invents visuals.
+    flat_lines = [ln for scene in package["scenes"]
+                  for ln in scene["lines"]]
+    seen_lines = set()
+    popups = []
+    for entry in cleaned.get("reference_popups") or []:
+        line_index = entry["line_index"]
+        if not 1 <= line_index <= len(flat_lines):
+            dropped.append(
+                f"reference pop-up for line_index {line_index} is "
+                "not a real line; dropped")
+            continue
+        line_text = " ".join(
+            str(flat_lines[line_index - 1].get("text") or "").split())
+        trigger = " ".join(entry["trigger"].split())
+        if trigger.casefold() not in line_text.casefold():
+            dropped.append(
+                f"reference pop-up trigger {trigger!r} is not in "
+                f"line {line_index}; dropped")
+            continue
+        if line_index in seen_lines:
+            dropped.append(
+                f"second reference pop-up for line {line_index}; "
+                "dropped")
+            continue
+        seen_lines.add(line_index)
+        popups.append({"line_index": line_index,
+                       "trigger": trigger, "query": entry["query"],
+                       "caption": entry.get("caption", ""),
+                       "source": "gemini"})
+    if popups:
+        package["gemini_reference_popups"] = popups
 
     trait_blocks["planner"] = "gemini"
     trait_blocks["model"] = model

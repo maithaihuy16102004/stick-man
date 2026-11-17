@@ -315,7 +315,23 @@ _STICKMAN_KWARGS = (
     "beard_color", "hat_color", "scarf_color", "apron_color",
     "glasses", "cane", "costume", "gait", "lean_bias", "look_bias",
     "eye_count", "ears", "tail", "horns", "face_markings",
+    "costume_color", "costume_trim", "costume_inner", "sash_color",
+    "belt_color", "shoes", "shoes_color", "weathered",
 )
+
+# Costume-variant drawing vocabularies (2026-11-17): the garment /
+# headwear kinds costume_system.map_variant_to_art emits. Unknown
+# values fall back to the base torso / dome drawing, exactly as
+# ``costume`` / ``hat`` have always behaved.
+ARMOR_KINDS = ("armor_chainmail", "armor_lamellar", "armor_plate",
+               "armor_leather", "armor_generic")
+ROBE_KINDS = ("robe_kasaya", "robe_flowing", "robe_ceremonial",
+              "robe_judicial", "robe_imperial", "robe_taoist",
+              "robe_court", "robe_simple")
+GARMENT_KINDS = ARMOR_KINDS + ROBE_KINDS + ("sash_only",)
+HEADWEAR_KINDS = ("crown_phoenix", "crown_mian", "crown_plain",
+                  "hat_official", "hat_tall", "helmet", "topknot",
+                  "hair_buns", "hair_ribbons")
 
 
 def make_character(template="male", name=None, suit=None,
@@ -670,8 +686,10 @@ def _draw_face(draw, char, hx, hy, view, face_dx, params, ink, pal,
     in turned views). (0, 0) reproduces the previous drawing exactly.
     A character with ``eye_count == 1`` gets one wider eye on the
     forehead, centred on the face centre (SINGLE_EYE_W_SCALE /
-    SINGLE_EYE_H_SCALE / SINGLE_EYE_DY_FRAC); all other characters
-    are unchanged.
+    SINGLE_EYE_H_SCALE / SINGLE_EYE_DY_FRAC); a character with
+    ``eye_count == 3`` keeps the normal pair and gains a smaller
+    vertical eye on the forehead, centred on the face centre, with
+    no brow of its own. All other characters are unchanged.
     """
     H = float(char.H)
     r = char.head_r
@@ -695,23 +713,38 @@ def _draw_face(draw, char, hx, hy, view, face_dx, params, ink, pal,
     # eye_count == 2 reproduces the previous drawing exactly.
     # ``eye_scale`` feeds the mouth clearance so the open mouth never
     # touches the larger eye.
+    # Eye specs: (centre x, width scale, height scale, is_left,
+    # dy_frac, has_brow). dy_frac shifts the eye vertically from the
+    # eye line (the third eye sits on the forehead); has_brow False
+    # draws the eye with no brow of its own.
     if eye_count == 1:
         eye_specs = ((hx + _fc, SINGLE_EYE_W_SCALE,
-                      SINGLE_EYE_H_SCALE, False),)
+                      SINGLE_EYE_H_SCALE, False, 0.0, True),)
         eye_scale = SINGLE_EYE_H_SCALE
+    elif eye_count == 3:
+        # Third eye: a smaller vertical oval on the forehead,
+        # centred on the face centre so it turns with the face,
+        # above the brow line and below the hairline, no brow.
+        eye_specs = ((ex_near, 1.0, 1.0, ex_near < hx, 0.0, True),
+                     (ex_far, far_scale, far_scale, ex_far < hx,
+                      0.0, True),
+                     (hx + _fc, 0.5, 1.2, False, -0.58, False))
+        eye_scale = 1.0
     else:
-        eye_specs = ((ex_near, 1.0, 1.0, ex_near < hx),
-                     (ex_far, far_scale, far_scale, ex_far < hx))
+        eye_specs = ((ex_near, 1.0, 1.0, ex_near < hx, 0.0, True),
+                     (ex_far, far_scale, far_scale, ex_far < hx,
+                      0.0, True))
         eye_scale = 1.0
     # RicksClips loop round 1 (2026-11-14): brows are ALWAYS drawn,
     # short and THICK -- the reference's primary expression carrier.
     # Neutral brows sit flat; expressions move them. The F4 clamp
     # below still keeps every brow end on the forehead.
     brow_w = max(4.0, 0.014 * H)
-    for ex, w_scale, h_scale, is_left in eye_specs:
+    for ex, w_scale, h_scale, is_left, dy_frac, has_brow in eye_specs:
         ew = STYLE_LOCK["eye_half_w_frac_of_r"] * r * params["eye_w"] * w_scale
         eh = STYLE_LOCK["eye_half_h_frac_of_r"] * r * params["eye_h"] * h_scale
         ex = ex + f * params["eye_dx"] * r * face_dx + gaze[0] * r
+        ey = eye_y + dy_frac * r
         if params["eye_h"] <= 0.6:
             # Closed happy eyes: upper-half arcs, same ink. The
             # arc translates by ARC_GAZE_BOOST x the gaze (the lid
@@ -722,7 +755,7 @@ def _draw_face(draw, char, hx, hy, view, face_dx, params, ink, pal,
             # leans toward the look direction. At gaze 0 the
             # polyline is the same symmetric arc.
             _ax = ex + gaze[0] * r * (ARC_GAZE_BOOST - 1.0)
-            _ay = eye_y + gaze[1] * r * (ARC_GAZE_BOOST - 1.0)
+            _ay = ey + gaze[1] * r * (ARC_GAZE_BOOST - 1.0)
             _pts = []
             for _k in range(26):
                 _th = math.pi + math.pi * _k / 25.0
@@ -736,8 +769,10 @@ def _draw_face(draw, char, hx, hy, view, face_dx, params, ink, pal,
             draw.line(_pts, fill=ink,
                       width=max(3, int(0.008 * H)), joint="curve")
         else:
-            draw.ellipse([ex - ew, eye_y - eh, ex + ew, eye_y + eh],
+            draw.ellipse([ex - ew, ey - eh, ex + ew, ey + eh],
                          fill=ink)
+        if not has_brow:
+            continue
         # Brow: short thick line above the eye; inner end carries the
         # mood, brow_asym raises exactly one brow (thinking /
         # doubtful). Always drawn, including flat neutral brows.
@@ -1115,30 +1150,55 @@ def _draw_tail(draw, char, hip, f, ink, view, H, y_scale=1.0):
     def _w(*fractions):
         return [f * H for f in fractions]
 
+    def _smooth(pts, widths):
+        """One Chaikin pass: rounds the polyline corners so the
+        tail reads as a curl, not a bent limb (the sharp vertex
+        at the lowest point read as a broken leg on the Wukong
+        design sheet). Widths interpolate with the points."""
+        if len(pts) < 3:
+            return pts, widths
+        out_pts = [pts[0]]
+        out_w = [widths[0]]
+        for i in range(len(pts) - 1):
+            (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+            w0, w1 = widths[i], widths[i + 1]
+            out_pts.append((x0 * 0.75 + x1 * 0.25,
+                            y0 * 0.75 + y1 * 0.25))
+            out_w.append(w0 * 0.75 + w1 * 0.25)
+            out_pts.append((x0 * 0.25 + x1 * 0.75,
+                            y0 * 0.25 + y1 * 0.75))
+            out_w.append(w0 * 0.25 + w1 * 0.75)
+        out_pts.append(pts[-1])
+        out_w.append(widths[-1])
+        return out_pts, out_w
+
     if style == "monkey":
-        _tapered_stroke(draw, _S([
+        _pts, _widths = _smooth([
             root,
             (hx + back * 0.10 * H, hy + 0.10 * H),
             (hx + back * 0.20 * H, hy + 0.06 * H),
             (hx + back * 0.24 * H, hy - 0.05 * H),
             (hx + back * 0.18 * H, hy - 0.12 * H),
-        ]), _w(0.045, 0.040, 0.034, 0.026, 0.014), ink)
+        ], _w(0.045, 0.040, 0.034, 0.026, 0.014))
+        _tapered_stroke(draw, _S(_pts), _widths, ink)
     elif style == "curled":
-        _tapered_stroke(draw, _S([
+        _pts, _widths = _smooth([
             root,
             (hx + back * 0.10 * H, hy + 0.08 * H),
             (hx + back * 0.17 * H, hy + 0.02 * H),
             (hx + back * 0.19 * H, hy - 0.04 * H),
-        ]), _w(0.044, 0.036, 0.026, 0.014), ink)
+        ], _w(0.044, 0.036, 0.026, 0.014))
+        _tapered_stroke(draw, _S(_pts), _widths, ink)
     elif style == "bushy":
         # A plume: the ribbon widens toward the tip instead of ending in
         # a detached ball.
-        _tapered_stroke(draw, _S([
+        _pts, _widths = _smooth([
             root,
             (hx + back * 0.10 * H, hy + 0.07 * H),
             (hx + back * 0.17 * H, hy + 0.10 * H),
             (hx + back * 0.21 * H, hy + 0.07 * H),
-        ]), _w(0.044, 0.058, 0.070, 0.030), ink)
+        ], _w(0.044, 0.058, 0.070, 0.030))
+        _tapered_stroke(draw, _S(_pts), _widths, ink)
     elif style == "tuft":
         end = (hx + back * 0.13 * H, hy + 0.09 * H * y_scale)
         _tapered_stroke(draw, _S([root, end]), _w(0.044, 0.020), ink)
@@ -1322,9 +1382,24 @@ def _draw_head_top(draw, char, hx, hy, r, ink, elev_sin, out_w):
                       fill=_whorl,
                       width=max(3, int(0.006 * float(char.H))))
     # Hat from above: brim disc + dome, both foreshortened by
-    # sin(elevation). The hat hides the hair, as it should.
+    # sin(elevation). The hat hides the hair, as it should. Hair
+    # ornaments (topknot / hair buns) are not hats: the knot draws
+    # on the crown instead, and crowns keep the generic disc (a
+    # documented gap -- no top projection for crowns yet).
     _hat = getattr(char, "hat", None)
-    if _hat and _hat != "none":
+    if _hat == "topknot":
+        _br = 0.26 * r
+        draw.ellipse([hx - _br, hy - _br, hx + _br, hy + _br],
+                     fill=hair_c, outline=ink,
+                     width=max(2, int(0.02 * float(char.H))))
+    elif _hat == "hair_buns":
+        for _sgn in (+1, -1):
+            _br = 0.24 * r
+            _bx = hx + _sgn * 0.62 * r
+            draw.ellipse([_bx - _br, hy - _br, _bx + _br, hy + _br],
+                         fill=hair_c, outline=ink,
+                         width=max(2, int(0.02 * float(char.H))))
+    elif _hat and _hat != "none" and _hat != "hair_ribbons":
         _hat_c = _hex(getattr(char, "hat_color", None) or ink)
         _brx, _bry = 1.15 * r, 1.15 * r * elev_sin
         draw.ellipse([hx - _brx, hy - _bry, hx + _brx, hy + _bry],
@@ -1336,6 +1411,176 @@ def _draw_head_top(draw, char, hx, hy, r, ink, elev_sin, out_w):
         draw.ellipse([hx - _drx, hy - _dry, hx + _drx, hy + _dry],
                      fill=_shade(_hat_c, 0.78), outline=ink,
                      width=max(2, int(out_w * 0.6)))
+
+def _draw_headwear(draw, char, hx, hy, r, ink, out_w, f):
+    """Costume-variant headwear (2026-11-17): crowns, official and
+    tall hats, helmets, topknots and hair ornaments, in the same
+    flat-colour + ink-outline language as the bowler / straw hat.
+    ``char.hat`` holds the kind; ``hat_color`` the primary colour,
+    ``costume_trim`` the accent colour. Only called for kinds in
+    HEADWEAR_KINDS; bowler / cap / straw keep their existing
+    branches. All geometry is in head-radius units so the headwear
+    scales with the character. Ribbon trails flow away from the
+    facing direction (behind the character)."""
+    kind = getattr(char, "hat", None)
+    hat_c = _hex(getattr(char, "hat_color", None) or ink)
+    trim = getattr(char, "costume_trim", None)
+    trim_c = _hex(trim) if trim else _shade(hat_c, 0.7)
+    hair_c = _hex(getattr(char, "hair_color", None) or ink)
+    lw = max(2, int(out_w * 0.6))
+    if kind == "crown_phoenix":
+        # Gold band + two phoenix wings sweeping up and out + a
+        # centre jewel. The wings are the silhouette signature.
+        draw.rectangle([hx - 0.72 * r, hy - 1.02 * r,
+                        hx + 0.72 * r, hy - 0.78 * r],
+                       fill=hat_c, outline=ink, width=lw)
+        for sgn in (+1, -1):
+            draw.polygon([
+                (hx + sgn * 0.45 * r, hy - 1.00 * r),
+                (hx + sgn * 1.35 * r, hy - 1.75 * r),
+                (hx + sgn * 1.02 * r, hy - 1.82 * r),
+                (hx + sgn * 0.28 * r, hy - 1.08 * r),
+            ], fill=trim_c, outline=ink, width=lw)
+            draw.polygon([
+                (hx + sgn * 0.95 * r, hy - 1.48 * r),
+                (hx + sgn * 1.35 * r, hy - 1.75 * r),
+                (hx + sgn * 1.02 * r, hy - 1.82 * r),
+            ], fill=_shade(trim_c, 0.7), outline=ink, width=lw)
+        draw.ellipse([hx - 0.10 * r, hy - 1.00 * r,
+                      hx + 0.10 * r, hy - 0.80 * r],
+                     fill=trim_c, outline=ink, width=lw)
+    elif kind == "crown_mian":
+        # Flat board on a gold band + bead strings hanging beside
+        # the face (outside the eye zone, so the face stays clear).
+        draw.rectangle([hx - 0.72 * r, hy - 1.02 * r,
+                        hx + 0.72 * r, hy - 0.80 * r],
+                       fill=hat_c, outline=ink, width=lw)
+        draw.rectangle([hx - 0.88 * r, hy - 1.32 * r,
+                        hx + 0.88 * r, hy - 1.08 * r],
+                       fill=_shade(hat_c, 0.85), outline=ink, width=lw)
+        for bx in (-0.82, -0.60, 0.60, 0.82):
+            _bx = hx + bx * r
+            draw.line([(_bx, hy - 1.08 * r), (_bx, hy - 0.52 * r)],
+                      fill=ink, width=max(2, int(out_w * 0.35)))
+            for _k in range(3):
+                _by = hy - (0.92 - 0.14 * _k) * r
+                draw.ellipse([_bx - 0.05 * r, _by - 0.05 * r,
+                              _bx + 0.05 * r, _by + 0.05 * r],
+                             fill=trim_c, outline=ink, width=1)
+    elif kind == "crown_plain":
+        draw.rectangle([hx - 0.72 * r, hy - 1.00 * r,
+                        hx + 0.72 * r, hy - 0.78 * r],
+                       fill=hat_c, outline=ink, width=lw)
+        for _cx in (-0.45, 0.0, 0.45):
+            draw.polygon([
+                (hx + (_cx - 0.20) * r, hy - 0.98 * r),
+                (hx + (_cx + 0.20) * r, hy - 0.98 * r),
+                (hx + _cx * r, hy - 1.42 * r),
+            ], fill=hat_c, outline=ink, width=lw)
+    elif kind == "hat_official":
+        # Flat-topped black cap + the two side wings + a top button.
+        draw.polygon([
+            (hx - 0.55 * r, hy - 0.90 * r),
+            (hx + 0.55 * r, hy - 0.90 * r),
+            (hx + 0.42 * r, hy - 1.45 * r),
+            (hx - 0.42 * r, hy - 1.45 * r),
+        ], fill=hat_c, outline=ink, width=lw)
+        for sgn in (+1, -1):
+            _x0, _x1 = sorted((hx + sgn * 0.50 * r, hx + sgn * 1.25 * r))
+            draw.rectangle([_x0, hy - 1.12 * r,
+                            _x1, hy - 1.00 * r],
+                           fill=hat_c, outline=ink, width=lw)
+        draw.ellipse([hx - 0.09 * r, hy - 1.58 * r,
+                      hx + 0.09 * r, hy - 1.40 * r],
+                     fill=trim_c, outline=ink, width=lw)
+    elif kind == "hat_tall":
+        draw.rectangle([hx - 0.48 * r, hy - 1.90 * r,
+                        hx + 0.48 * r, hy - 0.88 * r],
+                       fill=hat_c, outline=ink, width=lw)
+        draw.rectangle([hx - 0.48 * r, hy - 1.10 * r,
+                        hx + 0.48 * r, hy - 0.96 * r],
+                       fill=trim_c, outline=ink, width=lw)
+    elif kind == "helmet":
+        draw.pieslice([hx - r * 0.62, hy - r * 1.75,
+                       hx + r * 0.62, hy - r * 0.15],
+                      180, 360, fill=hat_c, outline=ink, width=lw)
+        draw.polygon([
+            (hx - 0.06 * r, hy - 1.72 * r),
+            (hx + 0.06 * r, hy - 1.72 * r),
+            (hx + 0.10 * r, hy - 1.15 * r),
+            (hx - 0.10 * r, hy - 1.15 * r),
+        ], fill=trim_c, outline=ink, width=lw)
+        draw.rectangle([hx - 0.62 * r, hy - 0.98 * r,
+                        hx + 0.62 * r, hy - 0.84 * r],
+                       fill=_shade(hat_c, 0.75), outline=ink, width=lw)
+    elif kind == "topknot":
+        _br = 0.24 * r
+        draw.ellipse([hx - _br, hy - 1.08 * r - _br,
+                      hx + _br, hy - 1.08 * r + _br],
+                     fill=hair_c, outline=ink, width=lw)
+        draw.line([(hx - 0.35 * r, hy - 1.18 * r),
+                   (hx + 0.35 * r, hy - 0.98 * r)],
+                  fill=trim_c, width=max(3, int(out_w * 0.5)))
+        draw.ellipse([hx + 0.30 * r, hy - 1.03 * r,
+                      hx + 0.40 * r, hy - 0.93 * r],
+                     fill=trim_c, outline=ink, width=1)
+    elif kind in ("hair_buns", "hair_ribbons"):
+        if kind == "hair_buns":
+            for sgn in (+1, -1):
+                _bx, _by = hx + sgn * 0.82 * r, hy - 0.72 * r
+                _br = 0.26 * r
+                draw.ellipse([_bx - _br, _by - _br,
+                              _bx + _br, _by + _br],
+                             fill=hair_c, outline=ink, width=lw)
+                draw.ellipse([_bx - 0.06 * r, _by - 0.06 * r,
+                              _bx + 0.06 * r, _by + 0.06 * r],
+                             fill=trim_c, outline=ink, width=1)
+        # Ribbon trails flow behind the character (away from
+        # facing) and down, in the accent colour.
+        for sgn in (+1, -1):
+            _rx0 = hx + sgn * 0.80 * r
+            _ry0 = hy - 0.62 * r
+            draw.line([
+                (_rx0, _ry0),
+                (_rx0 - f * 0.25 * r, _ry0 + 0.35 * r),
+                (_rx0 - f * 0.42 * r, _ry0 + 0.75 * r),
+            ], fill=trim_c, width=max(3, int(0.05 * r)),
+                joint="curve")
+
+
+def project_drawn_point(pt, *, hip, ground_ref, elevation_deg=None,
+                        view="profile", squash=0.0):
+    """Drawn-space position of a rig-space point.
+
+    The exact projection :func:`draw_character_v4` applies to
+    every drawn point, in order: 3/4-view x compression toward
+    the hip (0.80), camera-elevation foreshortening toward the
+    ground line (cos), squash/stretch (widen around the hip,
+    compress toward the ground line). The renderer telemetry
+    and the insert head-straddle guard use this -- via the
+    ``head_drawn`` joint the draw returns -- so framing math
+    tests the head where it is DRAWN, not where the rig joint
+    sits: at 32 deg elevation the drawn head sits ~15% of the
+    figure height below the rig head, which cut heads a
+    rig-space guard believed were clear (job req_9e34a777e4a2
+    shot 44). ``hip`` is the rig hip point; ``ground_ref`` the
+    feet line (max foot y). Identity at elevation 0, profile
+    view, squash 0.
+    """
+    _elev = 0.0 if elevation_deg is None else float(elevation_deg)
+    _elev = max(-90.0, min(90.0, _elev))
+    _cos = math.cos(math.radians(_elev))
+    _sq = max(-0.25, min(0.35, float(squash or 0.0)))
+    x, y = float(pt[0]), float(pt[1])
+    if view == "three_quarter":
+        x = hip[0] + (x - hip[0]) * 0.80
+    if _cos < 1.0:
+        y = ground_ref + (y - ground_ref) * _cos
+    if _sq != 0.0:
+        x = hip[0] + (x - hip[0]) * (1.0 + 0.6 * _sq)
+        y = ground_ref + (y - ground_ref) * (1.0 - _sq)
+    return (x, y)
+
 
 def draw_character_v4(draw, char, expression="neutral", view="profile",
                       palette=None, expression_blend=None,
@@ -1441,12 +1686,8 @@ def draw_character_v4(draw, char, expression="neutral", view="profile",
     # -- it is a sphere -- only the face features shift, face_dx 0.5,
     # and the face itself turns: see _face_eye_xs). Profile keeps 1.0,
     # so the two angles can no longer be mistaken for each other
-    # (v3 drew the identical body for both).
-    def _squash(pt):
-        if view != "three_quarter":
-            return pt
-        return (hip[0] + (pt[0] - hip[0]) * 0.80, pt[1])
-
+    # (v3 drew the identical body for both). The compression lives
+    # in project_drawn_point now (single source of truth).
     def _elev_pt(pt):
         # Elevation only (no 3/4 squash): for points already
         # in drawn space (tuft tips, cane foot).
@@ -1463,14 +1704,11 @@ def draw_character_v4(draw, char, expression="neutral", view="profile",
     _sq = max(-0.25, min(0.35, float(
         char.pose.get("squash", 0.0) or 0.0)))
 
-    def _impact_pt(pt):
-        if _sq == 0.0:
-            return pt
-        return (hip[0] + (pt[0] - hip[0]) * (1.0 + 0.6 * _sq),
-                _ground_ref + (pt[1] - _ground_ref) * (1.0 - _sq))
-
     def _project(pt):
-        return _impact_pt(_elev_pt(_squash(pt)))
+        # Single source of truth: project_drawn_point.
+        return project_drawn_point(
+            pt, hip=hip, ground_ref=_ground_ref,
+            elevation_deg=_elev, view=view, squash=_sq)
 
     hip_d, shoulder_d, head_d = _project(hip), _project(shoulder), _project(head)
 
@@ -1579,8 +1817,25 @@ def draw_character_v4(draw, char, expression="neutral", view="profile",
         else:
             foot_dir = float(f)
         cx, cy = fx + foot_dir * fw * 0.18, fy - fh * 0.45
+        # Costume-variant shoes (2026-11-17): a declared shoe colour
+        # fills the foot; cloud-walking shoes add the curled-up toe
+        # hook; bare feet (shoes_none) use the skin tone. No shoe
+        # declaration keeps the ink foot exactly.
+        _shoes = getattr(char, "shoes", "none") or "none"
+        _foot_fill = ink
+        _shoe_c = getattr(char, "shoes_color", None)
+        if _shoes == "shoes_none":
+            _foot_fill = _hex(char.skin)
+        elif _shoes != "none" and _shoe_c:
+            _foot_fill = _hex(_shoe_c)
         draw.ellipse([cx - fw / 2, cy - fh / 2, cx + fw / 2, cy + fh / 2],
-                     fill=ink)
+                     fill=_foot_fill)
+        if _shoes == "shoes_cloud":
+            draw.polygon([
+                (cx + foot_dir * fw * 0.30, cy - fh * 0.10),
+                (cx + foot_dir * fw * 0.62, cy - fh * 0.62),
+                (cx + foot_dir * fw * 0.18, cy - fh * 0.42),
+            ], fill=_foot_fill)
 
     # --- torso: ONE slim tapered solid shape (no jacket assembly) ------
     # v4 taper follows the reference: NARROW at the shoulders, WIDER at
@@ -1614,12 +1869,24 @@ def draw_character_v4(draw, char, expression="neutral", view="profile",
         _bulk = 1.7 if getattr(char, "body_variant") == "massive" else 1.5
         w_top *= _bulk
         w_bot *= _bulk
+    # Costume-variant garment colour: a script-named costume
+    # colour fills the torso for the new garment kinds; dress /
+    # uniform / none keep the suit colour exactly. Weathered
+    # garments (aged armour) render dulled.
+    _costume_kind = getattr(char, "costume", "none")
+    _torso_fill = suit
+    if _costume_kind in GARMENT_KINDS:
+        _cc = getattr(char, "costume_color", None)
+        if _cc:
+            _torso_fill = _hex(_cc)
+            if getattr(char, "weathered", False):
+                _torso_fill = _shade(_torso_fill, 0.72)
     draw.polygon([
         (shoulder_d[0] + px * w_top, shoulder_d[1] + py * w_top),
         (shoulder_d[0] - px * w_top, shoulder_d[1] - py * w_top),
         (hip_d[0] - px * w_bot, hip_d[1] - py * w_bot),
         (hip_d[0] + px * w_bot, hip_d[1] + py * w_bot),
-    ], fill=suit)
+    ], fill=_torso_fill)
     # Costume "dress": the torso EXTENDS into an A-line to mid-shin --
     # same colour, continuous with the torso, never a glued block.
     if getattr(char, "costume", "none") == "dress":
@@ -1679,6 +1946,178 @@ def draw_character_v4(draw, char, expression="neutral", view="profile",
                 (_cx + px * _bl / 2 - ux * _bt / 2,
                  _cy + py * _bl / 2 - uy * _bt / 2),
             ], fill=ink)
+
+    # Costume-variant garments (2026-11-17): armour and robes from
+    # the script's COSTUME_* declarations, drawn in the same flat
+    # language. Armour gets shoulder plates + plate rows; robes get
+    # an A-line skirt + collar; a sash draws as a diagonal band;
+    # a belt band draws when a belt colour is declared. All detail
+    # follows the torso axis (ux/uy, px/py) so it leans with the
+    # body. Unknown kinds draw nothing extra.
+    _trim = getattr(char, "costume_trim", None)
+    _trim_c = _hex(_trim) if _trim else ink
+    _inner = getattr(char, "costume_inner", None)
+    _inner_c = _hex(_inner) if _inner else _trim_c
+    if _costume_kind in ARMOR_KINDS:
+        # Shoulder plates: wider tabs than the uniform boards, in
+        # the trim colour. They sit slightly BELOW the shoulder
+        # point and stick out past the torso: the head circle's
+        # bottom edge is at shoulder level, so plates centred on
+        # the shoulder would hide under the chin.
+        _bt, _bl = 0.030 * H, 0.036 * H
+        for _sgn in (+1, -1):
+            # NOTE: (ux, uy) points hip -> shoulder (UP), so DOWN
+            # the torso is -ux/-uy.
+            _cx = (shoulder_d[0] + px * _sgn * (w_top + _bl * 0.75)
+                   - ux * 0.018 * H)
+            _cy = (shoulder_d[1] + py * _sgn * (w_top + _bl * 0.75)
+                   - uy * 0.018 * H)
+            draw.polygon([
+                (_cx + px * _bl / 2 + ux * _bt / 2,
+                 _cy + py * _bl / 2 + uy * _bt / 2),
+                (_cx - px * _bl / 2 + ux * _bt / 2,
+                 _cy - py * _bl / 2 + uy * _bt / 2),
+                (_cx - px * _bl / 2 - ux * _bt / 2,
+                 _cy - py * _bl / 2 - uy * _bt / 2),
+                (_cx + px * _bl / 2 - ux * _bt / 2,
+                 _cy + py * _bl / 2 - uy * _bt / 2),
+            ], fill=_trim_c, outline=ink,
+                width=max(1, int(out_w * 0.35)))
+        # Plate rows across the torso, darker than the fill.
+        _row_c = _shade(_torso_fill, 0.68)
+        _rows = (0.28, 0.50, 0.72) if _costume_kind != "armor_plate" \
+            else (0.35, 0.65)
+        for _t in _rows:
+            _cx = shoulder_d[0] + (hip_d[0] - shoulder_d[0]) * _t
+            _cy = shoulder_d[1] + (hip_d[1] - shoulder_d[1]) * _t
+            _w = w_top + (w_bot - w_top) * _t
+            if _costume_kind == "armor_chainmail":
+                # Mail reads as a broken row: short segments.
+                _n = 5
+                for _k in range(_n):
+                    _a = -1.0 + 2.0 * _k / _n
+                    _b = -1.0 + 2.0 * (_k + 0.62) / _n
+                    draw.line([
+                        (_cx + px * _w * _a, _cy + py * _w * _a),
+                        (_cx + px * _w * _b, _cy + py * _w * _b),
+                    ], fill=_row_c, width=max(2, int(0.010 * H)))
+            else:
+                draw.line([
+                    (_cx + px * _w, _cy + py * _w),
+                    (_cx - px * _w, _cy - py * _w),
+                ], fill=_row_c, width=max(2, int(0.010 * H)))
+                if _costume_kind == "armor_lamellar":
+                    # Lamellar lacing: short ticks along the row.
+                    for _a in (-0.66, -0.33, 0.0, 0.33, 0.66):
+                        _tx = _cx + px * _w * _a
+                        _ty = _cy + py * _w * _a
+                        draw.line([
+                            (_tx - ux * 0.012 * H,
+                             _ty - uy * 0.012 * H),
+                            (_tx + ux * 0.012 * H,
+                             _ty + uy * 0.012 * H),
+                        ], fill=_row_c, width=max(2, int(0.008 * H)))
+        if getattr(char, "weathered", False):
+            # Smoke marks: small dark smudges on the armour.
+            _sm = _shade(_torso_fill, 0.55)
+            for _t, _a in ((0.30, -0.45), (0.52, 0.40), (0.70, -0.30)):
+                _cx = shoulder_d[0] + (hip_d[0] - shoulder_d[0]) * _t \
+                    + px * w_bot * _a
+                _cy = shoulder_d[1] + (hip_d[1] - shoulder_d[1]) * _t \
+                    + py * w_bot * _a
+                _sr = 0.018 * H
+                draw.ellipse([_cx - _sr, _cy - _sr * 0.7,
+                              _cx + _sr, _cy + _sr * 0.7], fill=_sm)
+    elif _costume_kind in ROBE_KINDS:
+        # A-line robe skirt, continuous with the torso: long robes
+        # to mid-shin, shorter robes to the knee.
+        _long = _costume_kind in ("robe_kasaya", "robe_flowing",
+                                  "robe_ceremonial", "robe_imperial")
+        _drop = 0.20 * H if _long else 0.13 * H
+        hem_y = _project((hip[0], hip[1] + _drop))[1]
+        hem_half = 0.085 * H * ws
+        draw.polygon([
+            (hip_d[0] - px * w_bot, hip_d[1] - py * w_bot),
+            (hip_d[0] + px * w_bot, hip_d[1] + py * w_bot),
+            (hip_d[0] + hem_half, hem_y),
+            (hip_d[0] - hem_half, hem_y),
+        ], fill=_torso_fill)
+        # Hem line in the trim colour.
+        draw.line([(hip_d[0] - hem_half, hem_y),
+                   (hip_d[0] + hem_half, hem_y)],
+                  fill=_trim_c, width=max(2, int(0.010 * H)))
+        # Collar: a V at the neck in the inner colour.
+        _neck = (shoulder_d[0] + (hip_d[0] - shoulder_d[0]) * 0.06,
+                 shoulder_d[1] + (hip_d[1] - shoulder_d[1]) * 0.06)
+        _vc = (shoulder_d[0] + (hip_d[0] - shoulder_d[0]) * 0.22,
+               shoulder_d[1] + (hip_d[1] - shoulder_d[1]) * 0.22)
+        draw.line([
+            (_neck[0] + px * w_top * 0.7, _neck[1] + py * w_top * 0.7),
+            _vc,
+            (_neck[0] - px * w_top * 0.7, _neck[1] - py * w_top * 0.7),
+        ], fill=_inner_c, width=max(2, int(0.012 * H)))
+        if _costume_kind == "robe_kasaya":
+            # Diagonal drape band, shoulder to opposite hip, in
+            # the inner colour, with two panel seams.
+            _s1 = (shoulder_d[0] + px * w_top,
+                   shoulder_d[1] + py * w_top)
+            _h1 = (hip_d[0] - px * w_bot, hip_d[1] - py * w_bot)
+            _dx, _dy = _h1[0] - _s1[0], _h1[1] - _s1[1]
+            _dl = math.hypot(_dx, _dy) or 1.0
+            _qx, _qy = -_dy / _dl, _dx / _dl
+            _bw = 0.028 * H
+            draw.polygon([
+                (_s1[0] + _qx * _bw, _s1[1] + _qy * _bw),
+                (_s1[0] - _qx * _bw, _s1[1] - _qy * _bw),
+                (_h1[0] - _qx * _bw, _h1[1] - _qy * _bw),
+                (_h1[0] + _qx * _bw, _h1[1] + _qy * _bw),
+            ], fill=_inner_c, outline=ink,
+                width=max(1, int(out_w * 0.35)))
+        elif _costume_kind == "robe_imperial":
+            # Chest medallion in the trim colour.
+            _mx = shoulder_d[0] + (hip_d[0] - shoulder_d[0]) * 0.42
+            _my = shoulder_d[1] + (hip_d[1] - shoulder_d[1]) * 0.42
+            _mr = 0.026 * H
+            draw.ellipse([_mx - _mr, _my - _mr,
+                          _mx + _mr, _my + _mr],
+                         fill=_trim_c, outline=ink,
+                         width=max(1, int(out_w * 0.35)))
+    # Sash: a diagonal band, shoulder to opposite hip, in the
+    # script-named sash colour. Drawn for sash_only garments and
+    # for any garment that declares a sash.
+    _sash = getattr(char, "sash_color", None)
+    if _sash and _costume_kind in GARMENT_KINDS:
+        _sc = _hex(_sash)
+        _s1 = (shoulder_d[0] + px * w_top,
+               shoulder_d[1] + py * w_top)
+        _h1 = (hip_d[0] - px * w_bot, hip_d[1] - py * w_bot)
+        _dx, _dy = _h1[0] - _s1[0], _h1[1] - _s1[1]
+        _dl = math.hypot(_dx, _dy) or 1.0
+        _qx, _qy = -_dy / _dl, _dx / _dl
+        _bw = 0.024 * H
+        draw.polygon([
+            (_s1[0] + _qx * _bw, _s1[1] + _qy * _bw),
+            (_s1[0] - _qx * _bw, _s1[1] - _qy * _bw),
+            (_h1[0] - _qx * _bw, _h1[1] - _qy * _bw),
+            (_h1[0] + _qx * _bw, _h1[1] + _qy * _bw),
+        ], fill=_sc, outline=ink, width=max(1, int(out_w * 0.35)))
+    # Belt band in the declared belt colour (the uniform keeps its
+    # own ink belt above).
+    _belt = getattr(char, "belt_color", None)
+    if _belt and _costume_kind != "uniform":
+        _bc = _hex(_belt)
+        _bh = 0.022 * H
+        _bw = w_bot + 0.008 * H
+        draw.polygon([
+            (hip_d[0] + px * _bw + ux * _bh / 2,
+             hip_d[1] + py * _bw + uy * _bh / 2),
+            (hip_d[0] - px * _bw + ux * _bh / 2,
+             hip_d[1] - py * _bw + uy * _bh / 2),
+            (hip_d[0] - px * _bw - ux * _bh / 2,
+             hip_d[1] - py * _bw - uy * _bh / 2),
+            (hip_d[0] + px * _bw - ux * _bh / 2,
+             hip_d[1] + py * _bw - uy * _bh / 2),
+        ], fill=_bc, outline=ink, width=max(1, int(out_w * 0.35)))
 
     # --- apron (round 5): a front panel in the script-named apron
     # colour, from the upper chest to mid-thigh, slightly inset from
@@ -1794,7 +2233,11 @@ def draw_character_v4(draw, char, expression="neutral", view="profile",
         _hat = getattr(char, "hat", None)
         if _hat and _hat != "none":
             _hat_c = _hex(getattr(char, "hat_color", None) or ink)
-            if _hat == "straw":
+            if _hat in HEADWEAR_KINDS:
+                # Costume-variant headwear: crowns, official /
+                # tall hats, helmets, topknots, hair ornaments.
+                _draw_headwear(draw, char, hx, hy, r, ink, out_w, f)
+            elif _hat == "straw":
                 # R17-D9: a wide-brim straw hat -- a flat brim
                 # slab far wider than the head plus a low
                 # flat-topped crown, distinct from the domed
@@ -1843,7 +2286,14 @@ def draw_character_v4(draw, char, expression="neutral", view="profile",
             _draw_face(draw, char, hx, hy, view, face_dx, params, ink, pal,
                        gaze=_gaze)
             _draw_beard(draw, char, hx, hy, r, view, ink, out_w)
-    return J
+    # The returned joint map is the rig map (untouched, as
+    # always) plus the DRAWN head centre: framing math must
+    # test the head where the circle was painted, which the
+    # elevation/squash projection moves away from the rig
+    # joint. A copy: the rig map itself is never mutated.
+    _out = dict(J)
+    _out["head_drawn"] = (float(head_d[0]), float(head_d[1]))
+    return _out
 
 
 # Backwards-compatible alias: the canonical renderer is v4.
