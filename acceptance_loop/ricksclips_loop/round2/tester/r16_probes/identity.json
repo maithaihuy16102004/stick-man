@@ -1,0 +1,2941 @@
+{
+ "L01_R16": {
+  "job": "req_91d34c59d0c3",
+  "draft_bytes": 41387662,
+  "script_md5": "27f731be7e7e60751f7e637b6eebae02",
+  "manifest_script_hash": "1fe762f022c14376b069066683481afb2772b6273d8309f1b91b32689556f21e",
+  "manifest_keys": [
+   "characters",
+   "config",
+   "drive",
+   "errors",
+   "job_id",
+   "known_limitations",
+   "loops",
+   "mp4",
+   "planner",
+   "planner_detail",
+   "qa",
+   "renderer",
+   "scenes",
+   "script_hash",
+   "shots",
+   "stages",
+   "status"
+  ],
+  "qa_first_lines": [
+   "# QA REPORT \u2014 draft req_91d34c59d0c3",
+   "- Script hash: `1fe762f022c14376b069066683481afb2772b6273d8309f1b91b32689556f21e`",
+   "- Planner: **v1** (STUDIO SCRIPT V1: 4 scenes, 3 characters, 7 spoken lines; deterministic V1 adapter, no Gemini enrichment)",
+   "- MP4: 41387662 bytes, 62.08s, 1920x1080 24fps",
+   "- Verdict: **CREATIVE_REVIEW_REQUIRED**",
+   "## Technical QA"
+  ],
+  "mp4_verification": {
+   "mp4": "/home/hatch/workspace/agent/jobs/req_91d34c59d0c3/draft.mp4",
+   "method": "FFT cross-correlation at 16 kHz mono; codec delay measured per job (MP4 vs mix.wav)",
+   "tolerances": {
+    "onset_sec": 0.1,
+    "subtitle_sec": 0.1,
+    "overlap_sec": 0.05,
+    "av_sec": 0.15
+   },
+   "failures": [],
+   "streams": {
+    "video_codec": "h264",
+    "video_duration_sec": 62.083008,
+    "video_start_time_sec": 0.0,
+    "audio_codec": "aac",
+    "audio_duration_sec": 62.08,
+    "audio_start_time_sec": 0.0,
+    "format_duration_sec": 62.083008
+   },
+   "lines": [
+    {
+     "planned_start_sec": 4.792,
+     "source_duration_sec": 6.432,
+     "measured_onset_sec": 4.805,
+     "onset_error_sec": 0.0133,
+     "coefficient": 0.9857,
+     "second_peak_ratio": 0.0671,
+     "status": "measured",
+     "source_speech_end_sec": 6.025,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9907,
+     "tail_control_coefficient": -0.0284,
+     "line_index": 1,
+     "planned_end_sec": 11.25,
+     "mix_onset_sec": 4.805,
+     "mix_onset_error_sec": 0.0133,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 16.375,
+     "source_duration_sec": 6.408,
+     "measured_onset_sec": 16.385,
+     "onset_error_sec": 0.01,
+     "coefficient": 0.9936,
+     "second_peak_ratio": 0.057,
+     "status": "measured",
+     "source_speech_end_sec": 5.94,
+     "tail_present": true,
+     "tail_error_sec": -0.0,
+     "tail_coefficient": 0.9889,
+     "tail_control_coefficient": 0.0012,
+     "line_index": 2,
+     "planned_end_sec": 22.792,
+     "mix_onset_sec": 16.385,
+     "mix_onset_error_sec": 0.01,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 25.958,
+     "source_duration_sec": 6.768,
+     "measured_onset_sec": 25.945,
+     "onset_error_sec": -0.0133,
+     "coefficient": 0.9912,
+     "second_peak_ratio": 0.0699,
+     "status": "measured",
+     "source_speech_end_sec": 6.38,
+     "tail_present": true,
+     "tail_error_sec": -0.0,
+     "tail_coefficient": 0.9893,
+     "tail_control_coefficient": -0.0126,
+     "line_index": 3,
+     "planned_end_sec": 32.708,
+     "mix_onset_sec": 25.945,
+     "mix_onset_error_sec": -0.0133,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 33.042,
+     "source_duration_sec": 3.96,
+     "measured_onset_sec": 33.065,
+     "onset_error_sec": 0.0233,
+     "coefficient": 0.9931,
+     "second_peak_ratio": 0.0716,
+     "status": "measured",
+     "source_speech_end_sec": 3.585,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9952,
+     "tail_control_coefficient": -0.0276,
+     "line_index": 4,
+     "planned_end_sec": 37.0,
+     "mix_onset_sec": 33.065,
+     "mix_onset_error_sec": 0.0233,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 41.583,
+     "source_duration_sec": 4.032,
+     "measured_onset_sec": 41.575,
+     "onset_error_sec": -0.0083,
+     "coefficient": 0.9932,
+     "second_peak_ratio": 0.0941,
+     "status": "measured",
+     "source_speech_end_sec": 3.635,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9948,
+     "tail_control_coefficient": 0.002,
+     "line_index": 5,
+     "planned_end_sec": 45.583,
+     "mix_onset_sec": 41.575,
+     "mix_onset_error_sec": -0.0083,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 45.958,
+     "source_duration_sec": 4.8,
+     "measured_onset_sec": 45.955,
+     "onset_error_sec": -0.0033,
+     "coefficient": 0.9915,
+     "second_peak_ratio": 0.0648,
+     "status": "measured",
+     "source_speech_end_sec": 4.44,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9947,
+     "tail_control_coefficient": 0.0023,
+     "line_index": 6,
+     "planned_end_sec": 50.75,
+     "mix_onset_sec": 45.955,
+     "mix_onset_error_sec": -0.0033,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 51.083,
+     "source_duration_sec": 7.152,
+     "measured_onset_sec": 51.105,
+     "onset_error_sec": 0.0217,
+     "coefficient": 0.9878,
+     "second_peak_ratio": 0.0466,
+     "status": "measured",
+     "source_speech_end_sec": 6.745,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9901,
+     "tail_control_coefficient": null,
+     "line_index": 7,
+     "planned_end_sec": 58.25,
+     "mix_onset_sec": 51.105,
+     "mix_onset_error_sec": 0.0217,
+     "codec_delay_sec": 0.0
+    }
+   ],
+   "codec_delay_estimate_sec": 0.0,
+   "codec_delay_note": "Median MP4-minus-mix onset shift across lines. AAC priming (~1024 samples) is absorbed by ffmpeg's decoder via container skip metadata; the residual is the true mux/decode offset for this file.",
+   "foley_floor_db": -70.0,
+   "sfx": [
+    {
+     "measured_onset_sec": 12.335,
+     "onset_error_sec": -0.005,
+     "present": true,
+     "peak_db": -14.4,
+     "threshold_db": -62.0,
+     "cue_id": "SFX_001",
+     "synth_kind": "metal_strike",
+     "planned_sec": 12.34,
+     "anchor_event_id": "SC02_SH02_ACT01"
+    },
+    {
+     "measured_onset_sec": 11.58,
+     "onset_error_sec": 0.0,
+     "present": true,
+     "peak_db": -18.4,
+     "threshold_db": -62.0,
+     "cue_id": "SFX_002",
+     "synth_kind": "stone_crack",
+     "planned_sec": 11.58,
+     "anchor_event_id": null
+    }
+   ],
+   "subtitles": [
+    {
+     "line_index": 1,
+     "planned_span": [
+      4.8,
+      11.232
+     ],
+     "measured_span": [
+      4.805,
+      11.237
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 2,
+     "planned_span": [
+      16.38,
+      22.788
+     ],
+     "measured_span": [
+      16.385,
+      22.793
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 3,
+     "planned_span": [
+      25.94,
+      32.708
+     ],
+     "measured_span": [
+      25.945,
+      32.713
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 4,
+     "planned_span": [
+      33.06,
+      37.02
+     ],
+     "measured_span": [
+      33.065,
+      37.025
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 5,
+     "planned_span": [
+      41.57,
+      45.602
+     ],
+     "measured_span": [
+      41.575,
+      45.607
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 6,
+     "planned_span": [
+      45.95,
+      50.75
+     ],
+     "measured_span": [
+      45.955,
+      50.755
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 7,
+     "planned_span": [
+      51.1,
+      58.252
+     ],
+     "measured_span": [
+      51.105,
+      58.257
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    }
+   ],
+   "frozen_total_sec": 62.083333333333336,
+   "frozen_total_frames": 1490,
+   "anchor_checks": [
+    {
+     "cue_id": "SFX_001",
+     "anchor_event_id": "SC02_SH02_ACT01",
+     "verb": "HAMMER_STRIKE",
+     "contact_moments_sec": [
+      12.333
+     ],
+     "planned_sec": 12.34,
+     "schedule_error_sec": 0.0067,
+     "measured_onset_sec": 12.335,
+     "onset_vs_contact_sec": 0.0017
+    }
+   ],
+   "av_diff_sec": 0.003,
+   "passed": true,
+   "summary": "7 lines, 7 measured, 2 SFX, 7 subtitle lines, 0 failure(s)",
+   "timeline_ref_check": {
+    "skipped": false,
+    "reason": "",
+    "failures": [],
+    "checked": [
+     "scene_package.json",
+     "timeline.json",
+     "action_events.json",
+     "scene_graph.json",
+     "audio_plan.json",
+     "world25d_spec.json",
+     "camera_accounting.json",
+     "renderer_info.json",
+     "frames/motion_report.json",
+     "foley_sync.json"
+    ]
+   },
+   "timeline_ref": {
+    "timeline_version": 1,
+    "timeline_checksum": "06b433717512e63608684f988852f77af75e3cf0bfcdf0091cb844415901fa9d"
+   }
+  },
+  "subtitle_md5": "360b17f561c1dfbcf146e0d32f2a98f6",
+  "subtitle_cues": 7,
+  "subtitle_phrases": 28,
+  "subtitle_max_chars": 30,
+  "subtitle_keys": [],
+  "voice_files": [
+   "line01_Linh.wav",
+   "line02_Linh.wav",
+   "line03_Linh.wav",
+   "line04_\u00d4ng Ba.wav",
+   "line05_Linh.wav",
+   "line06_B\u00e9 Nam.wav",
+   "line07_Linh.wav"
+  ],
+  "voice_md5": {
+   "line01_Linh.wav": "5ff5fc63651cace2048925f61d62ab59",
+   "line02_Linh.wav": "fc74a9aac116168022544d30db949214",
+   "line03_Linh.wav": "ce54d59dba576c189164b337117af13d",
+   "line04_\u00d4ng Ba.wav": "e6ec23b173eb85e78b9f4d9736efedea",
+   "line05_Linh.wav": "48f17b893aa4db5d5f396b9441e33b5e",
+   "line06_B\u00e9 Nam.wav": "4f3e06dad7381202c2268768da03da90",
+   "line07_Linh.wav": "6f60b0126516dded9356abc6780c6be4"
+  },
+  "audio_stems": [
+   "ambience.wav",
+   "dialogue.wav",
+   "foley.wav",
+   "footsteps.wav",
+   "mix.wav",
+   "mix_pre_foley.wav",
+   "mix_pre_foley_attenuated.wav",
+   "narration.wav"
+  ],
+  "audio_md5": {
+   "ambience.wav": "3e9d4caf623757372b099130ef748778",
+   "dialogue.wav": "1fe34f76b202fd41f19d747bd5f6e681",
+   "foley.wav": "2da5abefdb23fee0801dc4c5469f0554",
+   "footsteps.wav": "e6335e29b9da15f57764156879eb3a32",
+   "mix.wav": "9c2bbbd4bcec683bbc85793b210f3469",
+   "mix_pre_foley.wav": "6f2ae62ed4a4e4d8544763a60270c875",
+   "mix_pre_foley_attenuated.wav": "923f37b888656eebbb37345b10ffa09a",
+   "narration.wav": "20be246857bf6323d6e37696da9faa0a"
+  },
+  "audio_stats": {
+   "ambience.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -20.0,
+    "rms_db": -38.6
+   },
+   "dialogue.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.0,
+    "rms_db": -26.9
+   },
+   "foley.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -9.0,
+    "rms_db": -40.0
+   },
+   "footsteps.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -12.4,
+    "rms_db": -44.2
+   },
+   "mix.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.5,
+    "rms_db": -22.3
+   },
+   "mix_pre_foley.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.0,
+    "rms_db": -21.8
+   },
+   "mix_pre_foley_attenuated.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.5,
+    "rms_db": -22.3
+   },
+   "narration.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.8,
+    "rms_db": -23.6
+   }
+  },
+  "voices_manifest": {
+   "engine": "tts_cli (/opt/hatch/bin/tts, Meta Shortwave) \u2014 VM stand-in, NOT VieNeu-TTS",
+   "engine_note": "The VM stand-in synthesises Vietnamese via the shared TTS CLI. On Mai's Windows machine the VieNeu provider replaces this module and maps each script VOICE_ID to its VieNeu voice directly; the script_voice_id column is the key that mapping uses.",
+   "assignment": {
+    "Linh": {
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "gender": "female"
+    },
+    "\u00d4ng Ba": {
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "M\u1ea1nh D\u0169ng",
+     "voice_hint": "gi\u1ecdng nam",
+     "gender": "male"
+    },
+    "B\u00e9 Nam": {
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "Minh Qu\u00e2n",
+     "voice_hint": "gi\u1ecdng nam",
+     "gender": "male"
+    }
+   },
+   "reuse_warnings": [],
+   "distinct_voices_used": 3,
+   "speakers": [
+    "Linh",
+    "\u00d4ng Ba",
+    "B\u00e9 Nam"
+   ],
+   "lines": [
+    {
+     "line": 1,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_91d34c59d0c3/voices/line01_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -22.1,
+      "max_db_before": -5.0,
+      "gain_db": 2.1,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -2.9
+     }
+    },
+    {
+     "line": 2,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_91d34c59d0c3/voices/line02_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -23.2,
+      "max_db_before": -6.9,
+      "gain_db": 3.2,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.7
+     }
+    },
+    {
+     "line": 3,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_91d34c59d0c3/voices/line03_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -23.5,
+      "max_db_before": -5.3,
+      "gain_db": 3.5,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -1.8
+     }
+    },
+    {
+     "line": 4,
+     "speaker": "\u00d4ng Ba",
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "M\u1ea1nh D\u0169ng",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_91d34c59d0c3/voices/line04_\u00d4ng Ba.wav",
+     "normalisation": {
+      "mean_db_before": -24.7,
+      "max_db_before": -5.6,
+      "gain_db": 4.6,
+      "capped": true,
+      "target_db": -20.0,
+      "mean_db_after": -20.1,
+      "max_db_after": -1.0
+     }
+    },
+    {
+     "line": 5,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_91d34c59d0c3/voices/line05_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -22.8,
+      "max_db_before": -8.7,
+      "gain_db": 2.8,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -5.9
+     }
+    },
+    {
+     "line": 6,
+     "speaker": "B\u00e9 Nam",
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "Minh Qu\u00e2n",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_91d34c59d0c3/voices/line06_B\u00e9 Nam.wav",
+     "normalisation": {
+      "mean_db_before": -20.0,
+      "max_db_before": -1.5,
+      "gain_db": 0.0,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -1.5
+     }
+    },
+    {
+     "line": 7,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_91d34c59d0c3/voices/line07_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -23.1,
+      "max_db_before": -7.0,
+      "gain_db": 3.1,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.9
+     }
+    }
+   ],
+   "normalisation_target_db": -20.0
+  },
+  "unsupported_source": "action_events.json",
+  "unsupported_n": 3,
+  "unsupported_ids": [
+   "SC02_SH03_ACT02",
+   "SC03_SH01_ACT03",
+   "SC04_SH02_ACT01"
+  ],
+  "n_events": 28,
+  "event_types": {
+   "WALK": 2,
+   "RUN": 1,
+   "LOOK_AT": 4,
+   "EXPRESSION_HOLD": 3,
+   "KNEEL_PICK": 1,
+   "POINT": 1,
+   "ACTIVATE": 1,
+   "PICK_UP": 1,
+   "RELEASE": 3,
+   "HAMMER_STRIKE": 1,
+   "CRACK": 1,
+   "EMIT": 3,
+   "HOLD": 1,
+   "SHIELD": 1,
+   "NOD": 1,
+   "SIT_AT_DESK": 1,
+   "IDLE": 1,
+   "RAISE_HAND": 1
+  }
+ },
+ "L01_R15": {
+  "job": "req_fda6b9c59f7e",
+  "draft_bytes": 45005646,
+  "script_md5": "27f731be7e7e60751f7e637b6eebae02",
+  "manifest_script_hash": "1fe762f022c14376b069066683481afb2772b6273d8309f1b91b32689556f21e",
+  "manifest_keys": [
+   "characters",
+   "config",
+   "drive",
+   "errors",
+   "job_id",
+   "known_limitations",
+   "loops",
+   "mp4",
+   "planner",
+   "planner_detail",
+   "qa",
+   "renderer",
+   "scenes",
+   "script_hash",
+   "shots",
+   "stages",
+   "status"
+  ],
+  "qa_first_lines": [
+   "# QA REPORT \u2014 draft req_fda6b9c59f7e",
+   "- Script hash: `1fe762f022c14376b069066683481afb2772b6273d8309f1b91b32689556f21e`",
+   "- Planner: **v1** (STUDIO SCRIPT V1: 4 scenes, 3 characters, 7 spoken lines; deterministic V1 adapter, no Gemini enrichment)",
+   "- MP4: 45005646 bytes, 62.08s, 1920x1080 24fps",
+   "- Verdict: **CREATIVE_REVIEW_REQUIRED**",
+   "## Technical QA"
+  ],
+  "mp4_verification": {
+   "mp4": "/home/hatch/workspace/agent/jobs/req_fda6b9c59f7e/draft.mp4",
+   "method": "FFT cross-correlation at 16 kHz mono; codec delay measured per job (MP4 vs mix.wav)",
+   "tolerances": {
+    "onset_sec": 0.1,
+    "subtitle_sec": 0.1,
+    "overlap_sec": 0.05,
+    "av_sec": 0.15
+   },
+   "failures": [],
+   "streams": {
+    "video_codec": "h264",
+    "video_duration_sec": 62.083008,
+    "video_start_time_sec": 0.0,
+    "audio_codec": "aac",
+    "audio_duration_sec": 62.08,
+    "audio_start_time_sec": 0.0,
+    "format_duration_sec": 62.083008
+   },
+   "lines": [
+    {
+     "planned_start_sec": 4.792,
+     "source_duration_sec": 6.432,
+     "measured_onset_sec": 4.805,
+     "onset_error_sec": 0.0133,
+     "coefficient": 0.9856,
+     "second_peak_ratio": 0.0671,
+     "status": "measured",
+     "source_speech_end_sec": 6.025,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9909,
+     "tail_control_coefficient": -0.0229,
+     "line_index": 1,
+     "planned_end_sec": 11.25,
+     "mix_onset_sec": 4.805,
+     "mix_onset_error_sec": 0.0133,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 16.375,
+     "source_duration_sec": 6.408,
+     "measured_onset_sec": 16.385,
+     "onset_error_sec": 0.01,
+     "coefficient": 0.9936,
+     "second_peak_ratio": 0.0566,
+     "status": "measured",
+     "source_speech_end_sec": 5.94,
+     "tail_present": true,
+     "tail_error_sec": -0.0,
+     "tail_coefficient": 0.9894,
+     "tail_control_coefficient": 0.0068,
+     "line_index": 2,
+     "planned_end_sec": 22.792,
+     "mix_onset_sec": 16.385,
+     "mix_onset_error_sec": 0.01,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 25.958,
+     "source_duration_sec": 6.768,
+     "measured_onset_sec": 25.945,
+     "onset_error_sec": -0.0133,
+     "coefficient": 0.9912,
+     "second_peak_ratio": 0.0698,
+     "status": "measured",
+     "source_speech_end_sec": 6.38,
+     "tail_present": true,
+     "tail_error_sec": -0.0,
+     "tail_coefficient": 0.9893,
+     "tail_control_coefficient": -0.0126,
+     "line_index": 3,
+     "planned_end_sec": 32.708,
+     "mix_onset_sec": 25.945,
+     "mix_onset_error_sec": -0.0133,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 33.042,
+     "source_duration_sec": 3.96,
+     "measured_onset_sec": 33.065,
+     "onset_error_sec": 0.0233,
+     "coefficient": 0.9931,
+     "second_peak_ratio": 0.0719,
+     "status": "measured",
+     "source_speech_end_sec": 3.585,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9952,
+     "tail_control_coefficient": -0.0053,
+     "line_index": 4,
+     "planned_end_sec": 37.0,
+     "mix_onset_sec": 33.065,
+     "mix_onset_error_sec": 0.0233,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 41.583,
+     "source_duration_sec": 4.032,
+     "measured_onset_sec": 41.575,
+     "onset_error_sec": -0.0083,
+     "coefficient": 0.993,
+     "second_peak_ratio": 0.0941,
+     "status": "measured",
+     "source_speech_end_sec": 3.635,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9948,
+     "tail_control_coefficient": -0.0048,
+     "line_index": 5,
+     "planned_end_sec": 45.583,
+     "mix_onset_sec": 41.575,
+     "mix_onset_error_sec": -0.0083,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 45.958,
+     "source_duration_sec": 4.8,
+     "measured_onset_sec": 45.955,
+     "onset_error_sec": -0.0033,
+     "coefficient": 0.9914,
+     "second_peak_ratio": 0.0655,
+     "status": "measured",
+     "source_speech_end_sec": 4.44,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9942,
+     "tail_control_coefficient": 0.002,
+     "line_index": 6,
+     "planned_end_sec": 50.75,
+     "mix_onset_sec": 45.955,
+     "mix_onset_error_sec": -0.0033,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 51.083,
+     "source_duration_sec": 7.152,
+     "measured_onset_sec": 51.105,
+     "onset_error_sec": 0.0217,
+     "coefficient": 0.9879,
+     "second_peak_ratio": 0.0465,
+     "status": "measured",
+     "source_speech_end_sec": 6.745,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9907,
+     "tail_control_coefficient": null,
+     "line_index": 7,
+     "planned_end_sec": 58.25,
+     "mix_onset_sec": 51.105,
+     "mix_onset_error_sec": 0.0217,
+     "codec_delay_sec": 0.0
+    }
+   ],
+   "codec_delay_estimate_sec": 0.0,
+   "codec_delay_note": "Median MP4-minus-mix onset shift across lines. AAC priming (~1024 samples) is absorbed by ffmpeg's decoder via container skip metadata; the residual is the true mux/decode offset for this file.",
+   "foley_floor_db": -70.0,
+   "sfx": [
+    {
+     "measured_onset_sec": 12.335,
+     "onset_error_sec": -0.005,
+     "present": true,
+     "peak_db": -14.9,
+     "threshold_db": -62.0,
+     "cue_id": "SFX_001",
+     "synth_kind": "metal_strike",
+     "planned_sec": 12.34,
+     "anchor_event_id": "SC02_SH02_ACT01"
+    },
+    {
+     "measured_onset_sec": 11.58,
+     "onset_error_sec": 0.0,
+     "present": true,
+     "peak_db": -18.2,
+     "threshold_db": -62.0,
+     "cue_id": "SFX_002",
+     "synth_kind": "stone_crack",
+     "planned_sec": 11.58,
+     "anchor_event_id": null
+    }
+   ],
+   "subtitles": [
+    {
+     "line_index": 1,
+     "planned_span": [
+      4.8,
+      11.232
+     ],
+     "measured_span": [
+      4.805,
+      11.237
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 2,
+     "planned_span": [
+      16.38,
+      22.788
+     ],
+     "measured_span": [
+      16.385,
+      22.793
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 3,
+     "planned_span": [
+      25.94,
+      32.708
+     ],
+     "measured_span": [
+      25.945,
+      32.713
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 4,
+     "planned_span": [
+      33.06,
+      37.02
+     ],
+     "measured_span": [
+      33.065,
+      37.025
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 5,
+     "planned_span": [
+      41.57,
+      45.602
+     ],
+     "measured_span": [
+      41.575,
+      45.607
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 6,
+     "planned_span": [
+      45.95,
+      50.75
+     ],
+     "measured_span": [
+      45.955,
+      50.755
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 7,
+     "planned_span": [
+      51.1,
+      58.252
+     ],
+     "measured_span": [
+      51.105,
+      58.257
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    }
+   ],
+   "frozen_total_sec": 62.083333333333336,
+   "frozen_total_frames": 1490,
+   "anchor_checks": [
+    {
+     "cue_id": "SFX_001",
+     "anchor_event_id": "SC02_SH02_ACT01",
+     "verb": "HAMMER_STRIKE",
+     "contact_moments_sec": [
+      12.333
+     ],
+     "planned_sec": 12.34,
+     "schedule_error_sec": 0.0067,
+     "measured_onset_sec": 12.335,
+     "onset_vs_contact_sec": 0.0017
+    }
+   ],
+   "av_diff_sec": 0.003,
+   "passed": true,
+   "summary": "7 lines, 7 measured, 2 SFX, 7 subtitle lines, 0 failure(s)",
+   "timeline_ref_check": {
+    "skipped": false,
+    "reason": "",
+    "failures": [],
+    "checked": [
+     "scene_package.json",
+     "timeline.json",
+     "action_events.json",
+     "scene_graph.json",
+     "audio_plan.json",
+     "world25d_spec.json",
+     "camera_accounting.json",
+     "renderer_info.json",
+     "frames/motion_report.json",
+     "foley_sync.json"
+    ]
+   },
+   "timeline_ref": {
+    "timeline_version": 1,
+    "timeline_checksum": "06b433717512e63608684f988852f77af75e3cf0bfcdf0091cb844415901fa9d"
+   }
+  },
+  "subtitle_md5": "360b17f561c1dfbcf146e0d32f2a98f6",
+  "subtitle_cues": 7,
+  "subtitle_phrases": 28,
+  "subtitle_max_chars": 30,
+  "subtitle_keys": [],
+  "voice_files": [
+   "line01_Linh.wav",
+   "line02_Linh.wav",
+   "line03_Linh.wav",
+   "line04_\u00d4ng Ba.wav",
+   "line05_Linh.wav",
+   "line06_B\u00e9 Nam.wav",
+   "line07_Linh.wav"
+  ],
+  "voice_md5": {
+   "line01_Linh.wav": "5ff5fc63651cace2048925f61d62ab59",
+   "line02_Linh.wav": "fc74a9aac116168022544d30db949214",
+   "line03_Linh.wav": "ce54d59dba576c189164b337117af13d",
+   "line04_\u00d4ng Ba.wav": "e6ec23b173eb85e78b9f4d9736efedea",
+   "line05_Linh.wav": "48f17b893aa4db5d5f396b9441e33b5e",
+   "line06_B\u00e9 Nam.wav": "4f3e06dad7381202c2268768da03da90",
+   "line07_Linh.wav": "6f60b0126516dded9356abc6780c6be4"
+  },
+  "audio_stems": [
+   "ambience.wav",
+   "dialogue.wav",
+   "foley.wav",
+   "footsteps.wav",
+   "mix.wav",
+   "mix_pre_foley.wav",
+   "mix_pre_foley_attenuated.wav",
+   "narration.wav"
+  ],
+  "audio_md5": {
+   "ambience.wav": "f473252e176cb5ff4cef96f3e1ed6f30",
+   "dialogue.wav": "1fe34f76b202fd41f19d747bd5f6e681",
+   "foley.wav": "6f465e0310f5ba7d6f818434ebb0ac05",
+   "footsteps.wav": "e6335e29b9da15f57764156879eb3a32",
+   "mix.wav": "4487b3a77ec92bf5e01d0d1d4ab5f01f",
+   "mix_pre_foley.wav": "6edc5eccc0271f156bdee77766df46c9",
+   "mix_pre_foley_attenuated.wav": "425b70eb906e69bce1894b90e3ee457b",
+   "narration.wav": "20be246857bf6323d6e37696da9faa0a"
+  },
+  "audio_stats": {
+   "ambience.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -20.0,
+    "rms_db": -38.6
+   },
+   "dialogue.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.0,
+    "rms_db": -26.9
+   },
+   "foley.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -9.0,
+    "rms_db": -40.0
+   },
+   "footsteps.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -12.4,
+    "rms_db": -44.2
+   },
+   "mix.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.5,
+    "rms_db": -22.3
+   },
+   "mix_pre_foley.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.0,
+    "rms_db": -21.8
+   },
+   "mix_pre_foley_attenuated.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.5,
+    "rms_db": -22.3
+   },
+   "narration.wav": {
+    "n_frames": 2979840,
+    "rate": 48000,
+    "dur_s": 62.08,
+    "peak_db": -1.8,
+    "rms_db": -23.6
+   }
+  },
+  "voices_manifest": {
+   "engine": "tts_cli (/opt/hatch/bin/tts, Meta Shortwave) \u2014 VM stand-in, NOT VieNeu-TTS",
+   "engine_note": "The VM stand-in synthesises Vietnamese via the shared TTS CLI. On Mai's Windows machine the VieNeu provider replaces this module and maps each script VOICE_ID to its VieNeu voice directly; the script_voice_id column is the key that mapping uses.",
+   "assignment": {
+    "Linh": {
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "gender": "female"
+    },
+    "\u00d4ng Ba": {
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "M\u1ea1nh D\u0169ng",
+     "voice_hint": "gi\u1ecdng nam",
+     "gender": "male"
+    },
+    "B\u00e9 Nam": {
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "Minh Qu\u00e2n",
+     "voice_hint": "gi\u1ecdng nam",
+     "gender": "male"
+    }
+   },
+   "reuse_warnings": [],
+   "distinct_voices_used": 3,
+   "speakers": [
+    "Linh",
+    "\u00d4ng Ba",
+    "B\u00e9 Nam"
+   ],
+   "lines": [
+    {
+     "line": 1,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_fda6b9c59f7e/voices/line01_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -22.1,
+      "max_db_before": -5.0,
+      "gain_db": 2.1,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -2.9
+     }
+    },
+    {
+     "line": 2,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_fda6b9c59f7e/voices/line02_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -23.2,
+      "max_db_before": -6.9,
+      "gain_db": 3.2,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.7
+     }
+    },
+    {
+     "line": 3,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_fda6b9c59f7e/voices/line03_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -23.5,
+      "max_db_before": -5.3,
+      "gain_db": 3.5,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -1.8
+     }
+    },
+    {
+     "line": 4,
+     "speaker": "\u00d4ng Ba",
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "M\u1ea1nh D\u0169ng",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_fda6b9c59f7e/voices/line04_\u00d4ng Ba.wav",
+     "normalisation": {
+      "mean_db_before": -24.7,
+      "max_db_before": -5.6,
+      "gain_db": 4.6,
+      "capped": true,
+      "target_db": -20.0,
+      "mean_db_after": -20.1,
+      "max_db_after": -1.0
+     }
+    },
+    {
+     "line": 5,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_fda6b9c59f7e/voices/line05_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -22.8,
+      "max_db_before": -8.7,
+      "gain_db": 2.8,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -5.9
+     }
+    },
+    {
+     "line": 6,
+     "speaker": "B\u00e9 Nam",
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "Minh Qu\u00e2n",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_fda6b9c59f7e/voices/line06_B\u00e9 Nam.wav",
+     "normalisation": {
+      "mean_db_before": -20.0,
+      "max_db_before": -1.5,
+      "gain_db": 0.0,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -1.5
+     }
+    },
+    {
+     "line": 7,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_fda6b9c59f7e/voices/line07_Linh.wav",
+     "normalisation": {
+      "mean_db_before": -23.1,
+      "max_db_before": -7.0,
+      "gain_db": 3.1,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.9
+     }
+    }
+   ],
+   "normalisation_target_db": -20.0
+  },
+  "unsupported_source": "action_events.json",
+  "unsupported_n": 3,
+  "unsupported_ids": [
+   "SC02_SH03_ACT02",
+   "SC03_SH01_ACT03",
+   "SC04_SH02_ACT01"
+  ],
+  "n_events": 28,
+  "event_types": {
+   "WALK": 2,
+   "RUN": 1,
+   "LOOK_AT": 4,
+   "EXPRESSION_HOLD": 3,
+   "KNEEL_PICK": 1,
+   "POINT": 1,
+   "ACTIVATE": 1,
+   "PICK_UP": 1,
+   "RELEASE": 3,
+   "HAMMER_STRIKE": 1,
+   "CRACK": 1,
+   "EMIT": 3,
+   "HOLD": 1,
+   "SHIELD": 1,
+   "NOD": 1,
+   "SIT_AT_DESK": 1,
+   "IDLE": 1,
+   "RAISE_HAND": 1
+  }
+ },
+ "L02_R16": {
+  "job": "req_b0fe5da148b7",
+  "draft_bytes": 37246709,
+  "script_md5": "6ea4213a8c517a8c77501a978fb38e4d",
+  "manifest_script_hash": "88adfcc7f7c5287ecf69c11acd3b8f3ef21d2cecd2eb62dcc5cbff624074f133",
+  "manifest_keys": [
+   "characters",
+   "config",
+   "drive",
+   "errors",
+   "job_id",
+   "known_limitations",
+   "loops",
+   "mp4",
+   "planner",
+   "planner_detail",
+   "qa",
+   "renderer",
+   "scenes",
+   "script_hash",
+   "shots",
+   "stages",
+   "status"
+  ],
+  "qa_first_lines": [
+   "# QA REPORT \u2014 draft req_b0fe5da148b7",
+   "- Script hash: `88adfcc7f7c5287ecf69c11acd3b8f3ef21d2cecd2eb62dcc5cbff624074f133`",
+   "- Planner: **v1** (STUDIO SCRIPT V1: 6 scenes, 4 characters, 9 spoken lines; deterministic V1 adapter, no Gemini enrichment)",
+   "- MP4: 37246709 bytes, 88.25s, 1920x1080 24fps",
+   "- Verdict: **CREATIVE_REVIEW_REQUIRED**",
+   "## Technical QA"
+  ],
+  "mp4_verification": {
+   "mp4": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/draft.mp4",
+   "method": "FFT cross-correlation at 16 kHz mono; codec delay measured per job (MP4 vs mix.wav)",
+   "tolerances": {
+    "onset_sec": 0.1,
+    "subtitle_sec": 0.1,
+    "overlap_sec": 0.05,
+    "av_sec": 0.15
+   },
+   "failures": [],
+   "streams": {
+    "video_codec": "h264",
+    "video_duration_sec": 88.25,
+    "video_start_time_sec": 0.0,
+    "audio_codec": "aac",
+    "audio_duration_sec": 88.25,
+    "audio_start_time_sec": 0.0,
+    "format_duration_sec": 88.25
+   },
+   "lines": [
+    {
+     "planned_start_sec": 5.083,
+     "source_duration_sec": 7.248,
+     "measured_onset_sec": 5.105,
+     "onset_error_sec": 0.0217,
+     "coefficient": 0.9888,
+     "second_peak_ratio": 0.0745,
+     "status": "measured",
+     "source_speech_end_sec": 6.825,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.992,
+     "tail_control_coefficient": 0.005,
+     "line_index": 1,
+     "planned_end_sec": 12.333,
+     "mix_onset_sec": 5.105,
+     "mix_onset_error_sec": 0.0217,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 17.917,
+     "source_duration_sec": 6.912,
+     "measured_onset_sec": 17.905,
+     "onset_error_sec": -0.0117,
+     "coefficient": 0.9968,
+     "second_peak_ratio": 0.0616,
+     "status": "measured",
+     "source_speech_end_sec": 6.185,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9961,
+     "tail_control_coefficient": null,
+     "line_index": 2,
+     "planned_end_sec": 24.792,
+     "mix_onset_sec": 17.905,
+     "mix_onset_error_sec": -0.0117,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 29.167,
+     "source_duration_sec": 7.92,
+     "measured_onset_sec": 29.165,
+     "onset_error_sec": -0.0017,
+     "coefficient": 0.9742,
+     "second_peak_ratio": 0.0531,
+     "status": "measured",
+     "source_speech_end_sec": 7.225,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9959,
+     "tail_control_coefficient": 0.017,
+     "line_index": 3,
+     "planned_end_sec": 37.083,
+     "mix_onset_sec": 29.165,
+     "mix_onset_error_sec": -0.0017,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 41.417,
+     "source_duration_sec": 6.672,
+     "measured_onset_sec": 41.435,
+     "onset_error_sec": 0.0183,
+     "coefficient": 0.9922,
+     "second_peak_ratio": 0.0788,
+     "status": "measured",
+     "source_speech_end_sec": 6.22,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9848,
+     "tail_control_coefficient": 0.0372,
+     "line_index": 4,
+     "planned_end_sec": 48.083,
+     "mix_onset_sec": 41.435,
+     "mix_onset_error_sec": 0.0183,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 48.458,
+     "source_duration_sec": 5.04,
+     "measured_onset_sec": 48.455,
+     "onset_error_sec": -0.0033,
+     "coefficient": 0.9913,
+     "second_peak_ratio": 0.0685,
+     "status": "measured",
+     "source_speech_end_sec": 4.66,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9937,
+     "tail_control_coefficient": 0.0141,
+     "line_index": 5,
+     "planned_end_sec": 53.5,
+     "mix_onset_sec": 48.455,
+     "mix_onset_error_sec": -0.0033,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 58.958,
+     "source_duration_sec": 3.6,
+     "measured_onset_sec": 58.945,
+     "onset_error_sec": -0.0133,
+     "coefficient": 0.9939,
+     "second_peak_ratio": 0.1155,
+     "status": "measured",
+     "source_speech_end_sec": 3.215,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9945,
+     "tail_control_coefficient": -0.0014,
+     "line_index": 6,
+     "planned_end_sec": 62.542,
+     "mix_onset_sec": 58.945,
+     "mix_onset_error_sec": -0.0133,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 62.875,
+     "source_duration_sec": 7.032,
+     "measured_onset_sec": 62.895,
+     "onset_error_sec": 0.02,
+     "coefficient": 0.9911,
+     "second_peak_ratio": 0.0636,
+     "status": "measured",
+     "source_speech_end_sec": 6.68,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9961,
+     "tail_control_coefficient": 0.0447,
+     "line_index": 7,
+     "planned_end_sec": 69.917,
+     "mix_onset_sec": 62.895,
+     "mix_onset_error_sec": 0.02,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 71.458,
+     "source_duration_sec": 4.512,
+     "measured_onset_sec": 71.475,
+     "onset_error_sec": 0.0167,
+     "coefficient": 0.9855,
+     "second_peak_ratio": 0.0754,
+     "status": "measured",
+     "source_speech_end_sec": 4.27,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9845,
+     "tail_control_coefficient": -0.0211,
+     "line_index": 8,
+     "planned_end_sec": 76.0,
+     "mix_onset_sec": 71.475,
+     "mix_onset_error_sec": 0.0167,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 76.333,
+     "source_duration_sec": 8.088,
+     "measured_onset_sec": 76.335,
+     "onset_error_sec": 0.0017,
+     "coefficient": 0.9817,
+     "second_peak_ratio": 0.0561,
+     "status": "measured",
+     "source_speech_end_sec": 7.7,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.987,
+     "tail_control_coefficient": null,
+     "line_index": 9,
+     "planned_end_sec": 84.417,
+     "mix_onset_sec": 76.335,
+     "mix_onset_error_sec": 0.0017,
+     "codec_delay_sec": 0.0
+    }
+   ],
+   "codec_delay_estimate_sec": 0.0,
+   "codec_delay_note": "Median MP4-minus-mix onset shift across lines. AAC priming (~1024 samples) is absorbed by ffmpeg's decoder via container skip metadata; the residual is the true mux/decode offset for this file.",
+   "foley_floor_db": -70.0,
+   "sfx": [
+    {
+     "measured_onset_sec": 29.16,
+     "onset_error_sec": 0.0,
+     "present": true,
+     "peak_db": -17.8,
+     "threshold_db": -62.0,
+     "cue_id": "SFX_001",
+     "synth_kind": "door_open",
+     "planned_sec": 29.16,
+     "anchor_event_id": null
+    },
+    {
+     "measured_onset_sec": 70.265,
+     "onset_error_sec": -0.005,
+     "present": true,
+     "peak_db": -17.8,
+     "threshold_db": -62.0,
+     "cue_id": "SFX_002",
+     "synth_kind": "metal_strike",
+     "planned_sec": 70.27,
+     "anchor_event_id": null
+    }
+   ],
+   "subtitles": [
+    {
+     "line_index": 1,
+     "planned_span": [
+      5.1,
+      12.348
+     ],
+     "measured_span": [
+      5.105,
+      12.353
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 2,
+     "planned_span": [
+      17.9,
+      24.812
+     ],
+     "measured_span": [
+      17.905,
+      24.817
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 3,
+     "planned_span": [
+      29.16,
+      37.08
+     ],
+     "measured_span": [
+      29.165,
+      37.085
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 4,
+     "planned_span": [
+      41.43,
+      48.102
+     ],
+     "measured_span": [
+      41.435,
+      48.107
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 5,
+     "planned_span": [
+      48.45,
+      53.49
+     ],
+     "measured_span": [
+      48.455,
+      53.495
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 6,
+     "planned_span": [
+      58.94,
+      62.54
+     ],
+     "measured_span": [
+      58.945,
+      62.545
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 7,
+     "planned_span": [
+      62.89,
+      69.922
+     ],
+     "measured_span": [
+      62.895,
+      69.927
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 8,
+     "planned_span": [
+      71.47,
+      75.982
+     ],
+     "measured_span": [
+      71.475,
+      75.987
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 9,
+     "planned_span": [
+      76.33,
+      84.418
+     ],
+     "measured_span": [
+      76.335,
+      84.423
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    }
+   ],
+   "frozen_total_sec": 88.25,
+   "frozen_total_frames": 2118,
+   "anchor_checks": [],
+   "av_diff_sec": 0.0,
+   "passed": true,
+   "summary": "9 lines, 9 measured, 2 SFX, 9 subtitle lines, 0 failure(s)",
+   "timeline_ref_check": {
+    "skipped": false,
+    "reason": "",
+    "failures": [],
+    "checked": [
+     "scene_package.json",
+     "timeline.json",
+     "action_events.json",
+     "scene_graph.json",
+     "audio_plan.json",
+     "world25d_spec.json",
+     "camera_accounting.json",
+     "renderer_info.json",
+     "frames/motion_report.json",
+     "foley_sync.json"
+    ]
+   },
+   "timeline_ref": {
+    "timeline_version": 1,
+    "timeline_checksum": "1dfa864930e2fb511c91893b02c12c7477916ac939be89bbccfee113d688490c"
+   }
+  },
+  "subtitle_md5": "0c63bb9af8e26c4e9af768ddf7b53de9",
+  "subtitle_cues": 9,
+  "subtitle_phrases": 38,
+  "subtitle_max_chars": 30,
+  "subtitle_keys": [],
+  "voice_files": [
+   "line01_An.wav",
+   "line02_An.wav",
+   "line03_An.wav",
+   "line04_An.wav",
+   "line05_Ch\u00fa S\u00e1u.wav",
+   "line06_An.wav",
+   "line07_B\u00e0 T\u01b0.wav",
+   "line08_B\u00e9 T\u00ed.wav",
+   "line09_An.wav"
+  ],
+  "voice_md5": {
+   "line01_An.wav": "5fbfab6e482fe82fe7de82b25431b1c2",
+   "line02_An.wav": "7ddaa14175ac39b86ff4d87e6053bdd4",
+   "line03_An.wav": "aed1ea8f0fd558640b0658803a2a7f75",
+   "line04_An.wav": "0f42ea6ffb3989d8b226b4babf3bafbe",
+   "line05_Ch\u00fa S\u00e1u.wav": "2cd41129017f135ef6f3409ef4e2fb39",
+   "line06_An.wav": "8ec0107fb24d0d759f6a2b4e3a05cb30",
+   "line07_B\u00e0 T\u01b0.wav": "11806725059b619dc852fa599b5d2f5c",
+   "line08_B\u00e9 T\u00ed.wav": "9805b0b79b89e8f49e7b60c81bb40b86",
+   "line09_An.wav": "92d4143986494a89b9c55e5ee4845117"
+  },
+  "audio_stems": [
+   "ambience.wav",
+   "dialogue.wav",
+   "foley.wav",
+   "footsteps.wav",
+   "mix.wav",
+   "mix_pre_foley.wav",
+   "narration.wav"
+  ],
+  "audio_md5": {
+   "ambience.wav": "1cdc37880537dc46dc18634d157a1fe1",
+   "dialogue.wav": "f9f44cf126005c2e6f3090ead8b753d6",
+   "foley.wav": "36540a4b3966d945b640275e55dcf95e",
+   "footsteps.wav": "d54aeab5344bc73bc73a4e05432155f9",
+   "mix.wav": "635cc27796a9339e535812eb9d730a4e",
+   "mix_pre_foley.wav": "c98f46e8a9588f1effdbc8244ac2e84f",
+   "narration.wav": "e1eb937e98fd8ab5800b62022682aaa0"
+  },
+  "audio_stats": {
+   "ambience.wav": {
+    "n_frames": 4236000,
+    "rate": 48000,
+    "dur_s": 88.25,
+    "peak_db": -20.0,
+    "rms_db": -38.5
+   },
+   "dialogue.wav": {
+    "n_frames": 4236000,
+    "rate": 48000,
+    "dur_s": 88.25,
+    "peak_db": -1.0,
+    "rms_db": -26.4
+   },
+   "foley.wav": {
+    "n_frames": 4236000,
+    "rate": 48000,
+    "dur_s": 88.25,
+    "peak_db": -12.0,
+    "rms_db": -42.7
+   },
+   "footsteps.wav": {
+    "n_frames": 4236000,
+    "rate": 48000,
+    "dur_s": 88.25,
+    "peak_db": -12.4,
+    "rms_db": -44.9
+   },
+   "mix.wav": {
+    "n_frames": 4236000,
+    "rate": 48000,
+    "dur_s": 88.25,
+    "peak_db": -1.1,
+    "rms_db": -21.8
+   },
+   "mix_pre_foley.wav": {
+    "n_frames": 4236000,
+    "rate": 48000,
+    "dur_s": 88.25,
+    "peak_db": -1.1,
+    "rms_db": -21.8
+   },
+   "narration.wav": {
+    "n_frames": 4236000,
+    "rate": 48000,
+    "dur_s": 88.25,
+    "peak_db": -2.1,
+    "rms_db": -23.8
+   }
+  },
+  "voices_manifest": {
+   "engine": "tts_cli (/opt/hatch/bin/tts, Meta Shortwave) \u2014 VM stand-in, NOT VieNeu-TTS",
+   "engine_note": "The VM stand-in synthesises Vietnamese via the shared TTS CLI. On Mai's Windows machine the VieNeu provider replaces this module and maps each script VOICE_ID to its VieNeu voice directly; the script_voice_id column is the key that mapping uses.",
+   "assignment": {
+    "An": {
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "gender": "female"
+    },
+    "Ch\u00fa S\u00e1u": {
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "\u0110\u1ee9c Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "gender": "male"
+    },
+    "B\u00e0 T\u01b0": {
+     "voice": "avocado_v2:MAI_01",
+     "script_voice_id": "Kim Ng\u00e2n",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "gender": "female"
+    },
+    "B\u00e9 T\u00ed": {
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "B\u1ea3o Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "gender": "male"
+    }
+   },
+   "reuse_warnings": [],
+   "distinct_voices_used": 4,
+   "speakers": [
+    "An",
+    "Ch\u00fa S\u00e1u",
+    "B\u00e0 T\u01b0",
+    "B\u00e9 T\u00ed"
+   ],
+   "lines": [
+    {
+     "line": 1,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line01_An.wav",
+     "normalisation": {
+      "mean_db_before": -23.9,
+      "max_db_before": -7.0,
+      "gain_db": 3.9,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.1
+     }
+    },
+    {
+     "line": 2,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line02_An.wav",
+     "normalisation": {
+      "mean_db_before": -28.1,
+      "max_db_before": -11.3,
+      "gain_db": 8.1,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.2
+     }
+    },
+    {
+     "line": 3,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line03_An.wav",
+     "normalisation": {
+      "mean_db_before": -23.8,
+      "max_db_before": -7.5,
+      "gain_db": 3.8,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.7
+     }
+    },
+    {
+     "line": 4,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line04_An.wav",
+     "normalisation": {
+      "mean_db_before": -21.9,
+      "max_db_before": -6.6,
+      "gain_db": 1.9,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -4.7
+     }
+    },
+    {
+     "line": 5,
+     "speaker": "Ch\u00fa S\u00e1u",
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "\u0110\u1ee9c Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line05_Ch\u00fa S\u00e1u.wav",
+     "normalisation": {
+      "mean_db_before": -24.6,
+      "max_db_before": -7.2,
+      "gain_db": 4.6,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -2.6
+     }
+    },
+    {
+     "line": 6,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line06_An.wav",
+     "normalisation": {
+      "mean_db_before": -24.3,
+      "max_db_before": -7.3,
+      "gain_db": 4.3,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.0
+     }
+    },
+    {
+     "line": 7,
+     "speaker": "B\u00e0 T\u01b0",
+     "voice": "avocado_v2:MAI_01",
+     "script_voice_id": "Kim Ng\u00e2n",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line07_B\u00e0 T\u01b0.wav",
+     "normalisation": {
+      "mean_db_before": -16.3,
+      "max_db_before": -0.9,
+      "gain_db": -3.7,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -4.6
+     }
+    },
+    {
+     "line": 8,
+     "speaker": "B\u00e9 T\u00ed",
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "B\u1ea3o Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line08_B\u00e9 T\u00ed.wav",
+     "normalisation": {
+      "mean_db_before": -21.6,
+      "max_db_before": -2.4,
+      "gain_db": 1.4,
+      "capped": true,
+      "target_db": -20.0,
+      "mean_db_after": -20.2,
+      "max_db_after": -1.0
+     }
+    },
+    {
+     "line": 9,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_b0fe5da148b7/voices/line09_An.wav",
+     "normalisation": {
+      "mean_db_before": -23.5,
+      "max_db_before": -5.6,
+      "gain_db": 3.5,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -2.1
+     }
+    }
+   ],
+   "normalisation_target_db": -20.0
+  },
+  "unsupported_source": "action_events.json",
+  "unsupported_n": 6,
+  "unsupported_ids": [
+   "SC02_SH01_ACT03",
+   "SC03_SH01_ACT02",
+   "SC03_SH01_ACT03",
+   "SC03_SH02_ACT02",
+   "SC04_SH01_ACT02",
+   "SC06_SH01_ACT02"
+  ],
+  "n_events": 30,
+  "event_types": {
+   "CARRY": 1,
+   "KNEEL_PICK": 1,
+   "LOOK_AT": 5,
+   "EXPRESSION_HOLD": 3,
+   "HOLD": 1,
+   "RAISE_HAND": 1,
+   "RUN": 2,
+   "CROUCH": 1,
+   "STAND_UP": 1,
+   "WALK": 2,
+   "SIT_DOWN": 1,
+   "IDLE": 2,
+   "NOD": 3,
+   "HAND_OVER": 1,
+   "RECEIVE_PROP": 1,
+   "WAVE": 1,
+   "INSERT_KEY": 1,
+   "POINT": 1,
+   "SHRUG": 1
+  }
+ },
+ "L02_R15": {
+  "job": "req_80be4e5ca4dd",
+  "draft_bytes": 40720256,
+  "script_md5": "6ea4213a8c517a8c77501a978fb38e4d",
+  "manifest_script_hash": "88adfcc7f7c5287ecf69c11acd3b8f3ef21d2cecd2eb62dcc5cbff624074f133",
+  "manifest_keys": [
+   "characters",
+   "config",
+   "drive",
+   "errors",
+   "job_id",
+   "known_limitations",
+   "loops",
+   "mp4",
+   "planner",
+   "planner_detail",
+   "qa",
+   "renderer",
+   "scenes",
+   "script_hash",
+   "shots",
+   "stages",
+   "status"
+  ],
+  "qa_first_lines": [
+   "# QA REPORT \u2014 draft req_80be4e5ca4dd",
+   "- Script hash: `88adfcc7f7c5287ecf69c11acd3b8f3ef21d2cecd2eb62dcc5cbff624074f133`",
+   "- Planner: **v1** (STUDIO SCRIPT V1: 6 scenes, 4 characters, 9 spoken lines; deterministic V1 adapter, no Gemini enrichment)",
+   "- MP4: 40720256 bytes, 88.46s, 1920x1080 24fps",
+   "- Verdict: **CREATIVE_REVIEW_REQUIRED**",
+   "## Technical QA"
+  ],
+  "mp4_verification": {
+   "mp4": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/draft.mp4",
+   "method": "FFT cross-correlation at 16 kHz mono; codec delay measured per job (MP4 vs mix.wav)",
+   "tolerances": {
+    "onset_sec": 0.1,
+    "subtitle_sec": 0.1,
+    "overlap_sec": 0.05,
+    "av_sec": 0.15
+   },
+   "failures": [],
+   "streams": {
+    "video_codec": "h264",
+    "video_duration_sec": 88.458008,
+    "video_start_time_sec": 0.0,
+    "audio_codec": "aac",
+    "audio_duration_sec": 88.46,
+    "audio_start_time_sec": 0.0,
+    "format_duration_sec": 88.46
+   },
+   "lines": [
+    {
+     "planned_start_sec": 5.083,
+     "source_duration_sec": 7.248,
+     "measured_onset_sec": 5.105,
+     "onset_error_sec": 0.0217,
+     "coefficient": 0.9885,
+     "second_peak_ratio": 0.0743,
+     "status": "measured",
+     "source_speech_end_sec": 6.825,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9917,
+     "tail_control_coefficient": 0.0351,
+     "line_index": 1,
+     "planned_end_sec": 12.333,
+     "mix_onset_sec": 5.105,
+     "mix_onset_error_sec": 0.0217,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 17.917,
+     "source_duration_sec": 6.912,
+     "measured_onset_sec": 17.905,
+     "onset_error_sec": -0.0117,
+     "coefficient": 0.9967,
+     "second_peak_ratio": 0.0618,
+     "status": "measured",
+     "source_speech_end_sec": 6.185,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9959,
+     "tail_control_coefficient": null,
+     "line_index": 2,
+     "planned_end_sec": 24.792,
+     "mix_onset_sec": 17.905,
+     "mix_onset_error_sec": -0.0117,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 29.167,
+     "source_duration_sec": 7.92,
+     "measured_onset_sec": 29.165,
+     "onset_error_sec": -0.0017,
+     "coefficient": 0.9741,
+     "second_peak_ratio": 0.0517,
+     "status": "measured",
+     "source_speech_end_sec": 7.225,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9959,
+     "tail_control_coefficient": 0.017,
+     "line_index": 3,
+     "planned_end_sec": 37.083,
+     "mix_onset_sec": 29.165,
+     "mix_onset_error_sec": -0.0017,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 41.417,
+     "source_duration_sec": 6.672,
+     "measured_onset_sec": 41.435,
+     "onset_error_sec": 0.0183,
+     "coefficient": 0.9912,
+     "second_peak_ratio": 0.0767,
+     "status": "measured",
+     "source_speech_end_sec": 6.22,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9813,
+     "tail_control_coefficient": 0.0269,
+     "line_index": 4,
+     "planned_end_sec": 48.083,
+     "mix_onset_sec": 41.435,
+     "mix_onset_error_sec": 0.0183,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 48.458,
+     "source_duration_sec": 5.04,
+     "measured_onset_sec": 48.455,
+     "onset_error_sec": -0.0033,
+     "coefficient": 0.9911,
+     "second_peak_ratio": 0.0674,
+     "status": "measured",
+     "source_speech_end_sec": 4.66,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9929,
+     "tail_control_coefficient": 0.017,
+     "line_index": 5,
+     "planned_end_sec": 53.5,
+     "mix_onset_sec": 48.455,
+     "mix_onset_error_sec": -0.0033,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 58.958,
+     "source_duration_sec": 3.6,
+     "measured_onset_sec": 58.945,
+     "onset_error_sec": -0.0133,
+     "coefficient": 0.9939,
+     "second_peak_ratio": 0.1166,
+     "status": "measured",
+     "source_speech_end_sec": 3.215,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9939,
+     "tail_control_coefficient": 0.0013,
+     "line_index": 6,
+     "planned_end_sec": 62.542,
+     "mix_onset_sec": 58.945,
+     "mix_onset_error_sec": -0.0133,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 62.875,
+     "source_duration_sec": 7.032,
+     "measured_onset_sec": 62.895,
+     "onset_error_sec": 0.02,
+     "coefficient": 0.9908,
+     "second_peak_ratio": 0.0663,
+     "status": "measured",
+     "source_speech_end_sec": 6.68,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9963,
+     "tail_control_coefficient": -0.0084,
+     "line_index": 7,
+     "planned_end_sec": 69.917,
+     "mix_onset_sec": 62.895,
+     "mix_onset_error_sec": 0.02,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 71.667,
+     "source_duration_sec": 4.512,
+     "measured_onset_sec": 71.675,
+     "onset_error_sec": 0.0083,
+     "coefficient": 0.9854,
+     "second_peak_ratio": 0.0757,
+     "status": "measured",
+     "source_speech_end_sec": 4.27,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.9848,
+     "tail_control_coefficient": -0.0242,
+     "line_index": 8,
+     "planned_end_sec": 76.167,
+     "mix_onset_sec": 71.675,
+     "mix_onset_error_sec": 0.0083,
+     "codec_delay_sec": 0.0
+    },
+    {
+     "planned_start_sec": 76.542,
+     "source_duration_sec": 8.088,
+     "measured_onset_sec": 76.535,
+     "onset_error_sec": -0.0067,
+     "coefficient": 0.9812,
+     "second_peak_ratio": 0.055,
+     "status": "measured",
+     "source_speech_end_sec": 7.7,
+     "tail_present": true,
+     "tail_error_sec": 0.0,
+     "tail_coefficient": 0.987,
+     "tail_control_coefficient": null,
+     "line_index": 9,
+     "planned_end_sec": 84.625,
+     "mix_onset_sec": 76.535,
+     "mix_onset_error_sec": -0.0067,
+     "codec_delay_sec": 0.0
+    }
+   ],
+   "codec_delay_estimate_sec": 0.0,
+   "codec_delay_note": "Median MP4-minus-mix onset shift across lines. AAC priming (~1024 samples) is absorbed by ffmpeg's decoder via container skip metadata; the residual is the true mux/decode offset for this file.",
+   "foley_floor_db": -70.0,
+   "sfx": [
+    {
+     "measured_onset_sec": 29.16,
+     "onset_error_sec": 0.0,
+     "present": true,
+     "peak_db": -18.5,
+     "threshold_db": -62.0,
+     "cue_id": "SFX_001",
+     "synth_kind": "door_open",
+     "planned_sec": 29.16,
+     "anchor_event_id": null
+    },
+    {
+     "measured_onset_sec": 70.265,
+     "onset_error_sec": -0.005,
+     "present": true,
+     "peak_db": -17.4,
+     "threshold_db": -62.0,
+     "cue_id": "SFX_002",
+     "synth_kind": "metal_strike",
+     "planned_sec": 70.27,
+     "anchor_event_id": null
+    }
+   ],
+   "subtitles": [
+    {
+     "line_index": 1,
+     "planned_span": [
+      5.1,
+      12.348
+     ],
+     "measured_span": [
+      5.105,
+      12.353
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 2,
+     "planned_span": [
+      17.9,
+      24.812
+     ],
+     "measured_span": [
+      17.905,
+      24.817
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 3,
+     "planned_span": [
+      29.16,
+      37.08
+     ],
+     "measured_span": [
+      29.165,
+      37.085
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 4,
+     "planned_span": [
+      41.43,
+      48.102
+     ],
+     "measured_span": [
+      41.435,
+      48.107
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 5,
+     "planned_span": [
+      48.45,
+      53.49
+     ],
+     "measured_span": [
+      48.455,
+      53.495
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 6,
+     "planned_span": [
+      58.94,
+      62.54
+     ],
+     "measured_span": [
+      58.945,
+      62.545
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 7,
+     "planned_span": [
+      62.89,
+      69.922
+     ],
+     "measured_span": [
+      62.895,
+      69.927
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 8,
+     "planned_span": [
+      71.67,
+      76.182
+     ],
+     "measured_span": [
+      71.675,
+      76.187
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    },
+    {
+     "line_index": 9,
+     "planned_span": [
+      76.53,
+      84.618
+     ],
+     "measured_span": [
+      76.535,
+      84.623
+     ],
+     "start_error_sec": -0.005,
+     "end_error_sec": -0.005,
+     "status": "measured",
+     "phrase_gaps_sec": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "continuous": true
+    }
+   ],
+   "frozen_total_sec": 88.45833333333333,
+   "frozen_total_frames": 2123,
+   "anchor_checks": [],
+   "av_diff_sec": 0.002,
+   "passed": true,
+   "summary": "9 lines, 9 measured, 2 SFX, 9 subtitle lines, 0 failure(s)",
+   "timeline_ref_check": {
+    "skipped": false,
+    "reason": "",
+    "failures": [],
+    "checked": [
+     "scene_package.json",
+     "timeline.json",
+     "action_events.json",
+     "scene_graph.json",
+     "audio_plan.json",
+     "world25d_spec.json",
+     "camera_accounting.json",
+     "renderer_info.json",
+     "frames/motion_report.json",
+     "foley_sync.json"
+    ]
+   },
+   "timeline_ref": {
+    "timeline_version": 1,
+    "timeline_checksum": "b95fd6464eb5c8bd9a695b55c373bb62ef61f94ac90cc516f3724ac973a9b5a6"
+   }
+  },
+  "subtitle_md5": "b504d764ef5a69542cc7a5810ebb26b8",
+  "subtitle_cues": 9,
+  "subtitle_phrases": 38,
+  "subtitle_max_chars": 30,
+  "subtitle_keys": [],
+  "voice_files": [
+   "line01_An.wav",
+   "line02_An.wav",
+   "line03_An.wav",
+   "line04_An.wav",
+   "line05_Ch\u00fa S\u00e1u.wav",
+   "line06_An.wav",
+   "line07_B\u00e0 T\u01b0.wav",
+   "line08_B\u00e9 T\u00ed.wav",
+   "line09_An.wav"
+  ],
+  "voice_md5": {
+   "line01_An.wav": "5fbfab6e482fe82fe7de82b25431b1c2",
+   "line02_An.wav": "7ddaa14175ac39b86ff4d87e6053bdd4",
+   "line03_An.wav": "aed1ea8f0fd558640b0658803a2a7f75",
+   "line04_An.wav": "0f42ea6ffb3989d8b226b4babf3bafbe",
+   "line05_Ch\u00fa S\u00e1u.wav": "2cd41129017f135ef6f3409ef4e2fb39",
+   "line06_An.wav": "8ec0107fb24d0d759f6a2b4e3a05cb30",
+   "line07_B\u00e0 T\u01b0.wav": "11806725059b619dc852fa599b5d2f5c",
+   "line08_B\u00e9 T\u00ed.wav": "9805b0b79b89e8f49e7b60c81bb40b86",
+   "line09_An.wav": "92d4143986494a89b9c55e5ee4845117"
+  },
+  "audio_stems": [
+   "ambience.wav",
+   "dialogue.wav",
+   "foley.wav",
+   "footsteps.wav",
+   "mix.wav",
+   "mix_pre_foley.wav",
+   "mix_pre_foley_attenuated.wav",
+   "narration.wav"
+  ],
+  "audio_md5": {
+   "ambience.wav": "dcbef628ba50af390b3155f613648e39",
+   "dialogue.wav": "9848f900b4643f631a661c563393a6e5",
+   "foley.wav": "95449ece21704bfd330c9e001ef2ea89",
+   "footsteps.wav": "a905ec52964658ad373c403c92aee1b9",
+   "mix.wav": "0b61a1564de42640ea2ba16c7489a33c",
+   "mix_pre_foley.wav": "f88724e272a45c962e454e83077ad559",
+   "mix_pre_foley_attenuated.wav": "33babda40075c806e12b2d69a1d5b291",
+   "narration.wav": "6a597680eea567f115dcf1f178c16588"
+  },
+  "audio_stats": {
+   "ambience.wav": {
+    "n_frames": 4246080,
+    "rate": 48000,
+    "dur_s": 88.46,
+    "peak_db": -20.0,
+    "rms_db": -38.5
+   },
+   "dialogue.wav": {
+    "n_frames": 4246080,
+    "rate": 48000,
+    "dur_s": 88.46,
+    "peak_db": -1.0,
+    "rms_db": -26.5
+   },
+   "foley.wav": {
+    "n_frames": 4246080,
+    "rate": 48000,
+    "dur_s": 88.46,
+    "peak_db": -12.0,
+    "rms_db": -42.7
+   },
+   "footsteps.wav": {
+    "n_frames": 4246080,
+    "rate": 48000,
+    "dur_s": 88.46,
+    "peak_db": -12.4,
+    "rms_db": -44.7
+   },
+   "mix.wav": {
+    "n_frames": 4246080,
+    "rate": 48000,
+    "dur_s": 88.46,
+    "peak_db": -1.5,
+    "rms_db": -22.3
+   },
+   "mix_pre_foley.wav": {
+    "n_frames": 4246080,
+    "rate": 48000,
+    "dur_s": 88.46,
+    "peak_db": -1.0,
+    "rms_db": -21.8
+   },
+   "mix_pre_foley_attenuated.wav": {
+    "n_frames": 4246080,
+    "rate": 48000,
+    "dur_s": 88.46,
+    "peak_db": -1.5,
+    "rms_db": -22.3
+   },
+   "narration.wav": {
+    "n_frames": 4246080,
+    "rate": 48000,
+    "dur_s": 88.46,
+    "peak_db": -2.1,
+    "rms_db": -23.8
+   }
+  },
+  "voices_manifest": {
+   "engine": "tts_cli (/opt/hatch/bin/tts, Meta Shortwave) \u2014 VM stand-in, NOT VieNeu-TTS",
+   "engine_note": "The VM stand-in synthesises Vietnamese via the shared TTS CLI. On Mai's Windows machine the VieNeu provider replaces this module and maps each script VOICE_ID to its VieNeu voice directly; the script_voice_id column is the key that mapping uses.",
+   "assignment": {
+    "An": {
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "gender": "female"
+    },
+    "Ch\u00fa S\u00e1u": {
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "\u0110\u1ee9c Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "gender": "male"
+    },
+    "B\u00e0 T\u01b0": {
+     "voice": "avocado_v2:MAI_01",
+     "script_voice_id": "Kim Ng\u00e2n",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "gender": "female"
+    },
+    "B\u00e9 T\u00ed": {
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "B\u1ea3o Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "gender": "male"
+    }
+   },
+   "reuse_warnings": [],
+   "distinct_voices_used": 4,
+   "speakers": [
+    "An",
+    "Ch\u00fa S\u00e1u",
+    "B\u00e0 T\u01b0",
+    "B\u00e9 T\u00ed"
+   ],
+   "lines": [
+    {
+     "line": 1,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line01_An.wav",
+     "normalisation": {
+      "mean_db_before": -23.9,
+      "max_db_before": -7.0,
+      "gain_db": 3.9,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.1
+     }
+    },
+    {
+     "line": 2,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line02_An.wav",
+     "normalisation": {
+      "mean_db_before": -28.1,
+      "max_db_before": -11.3,
+      "gain_db": 8.1,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.2
+     }
+    },
+    {
+     "line": 3,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line03_An.wav",
+     "normalisation": {
+      "mean_db_before": -23.8,
+      "max_db_before": -7.5,
+      "gain_db": 3.8,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.7
+     }
+    },
+    {
+     "line": 4,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line04_An.wav",
+     "normalisation": {
+      "mean_db_before": -21.9,
+      "max_db_before": -6.6,
+      "gain_db": 1.9,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -4.7
+     }
+    },
+    {
+     "line": 5,
+     "speaker": "Ch\u00fa S\u00e1u",
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "\u0110\u1ee9c Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line05_Ch\u00fa S\u00e1u.wav",
+     "normalisation": {
+      "mean_db_before": -24.6,
+      "max_db_before": -7.2,
+      "gain_db": 4.6,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -2.6
+     }
+    },
+    {
+     "line": 6,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line06_An.wav",
+     "normalisation": {
+      "mean_db_before": -24.3,
+      "max_db_before": -7.3,
+      "gain_db": 4.3,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -3.0
+     }
+    },
+    {
+     "line": 7,
+     "speaker": "B\u00e0 T\u01b0",
+     "voice": "avocado_v2:MAI_01",
+     "script_voice_id": "Kim Ng\u00e2n",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line07_B\u00e0 T\u01b0.wav",
+     "normalisation": {
+      "mean_db_before": -16.3,
+      "max_db_before": -0.9,
+      "gain_db": -3.7,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -4.6
+     }
+    },
+    {
+     "line": 8,
+     "speaker": "B\u00e9 T\u00ed",
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "B\u1ea3o Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line08_B\u00e9 T\u00ed.wav",
+     "normalisation": {
+      "mean_db_before": -21.6,
+      "max_db_before": -2.4,
+      "gain_db": 1.4,
+      "capped": true,
+      "target_db": -20.0,
+      "mean_db_after": -20.2,
+      "max_db_after": -1.0
+     }
+    },
+    {
+     "line": 9,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_80be4e5ca4dd/voices/line09_An.wav",
+     "normalisation": {
+      "mean_db_before": -23.5,
+      "max_db_before": -5.6,
+      "gain_db": 3.5,
+      "capped": false,
+      "target_db": -20.0,
+      "mean_db_after": -20.0,
+      "max_db_after": -2.1
+     }
+    }
+   ],
+   "normalisation_target_db": -20.0
+  },
+  "unsupported_source": "action_events.json",
+  "unsupported_n": 7,
+  "unsupported_ids": [
+   "SC02_SH01_ACT03",
+   "SC03_SH01_ACT02",
+   "SC03_SH01_ACT03",
+   "SC03_SH02_ACT02",
+   "SC04_SH01_ACT02",
+   "SC06_SH01_ACT01",
+   "SC06_SH01_ACT02"
+  ],
+  "n_events": 29,
+  "event_types": {
+   "CARRY": 1,
+   "KNEEL_PICK": 1,
+   "LOOK_AT": 5,
+   "EXPRESSION_HOLD": 3,
+   "HOLD": 1,
+   "RAISE_HAND": 1,
+   "RUN": 2,
+   "CROUCH": 1,
+   "STAND_UP": 1,
+   "WALK": 2,
+   "SIT_DOWN": 1,
+   "IDLE": 2,
+   "NOD": 3,
+   "HAND_OVER": 1,
+   "RECEIVE_PROP": 1,
+   "WAVE": 1,
+   "POINT": 1,
+   "SHRUG": 1
+  }
+ }
+}

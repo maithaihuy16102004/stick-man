@@ -1,0 +1,3510 @@
+[
+ {
+  "scene": 1,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 5.1,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 5.1,
+   "total_sec": 5.1
+  },
+  "duration_source": "events",
+  "duration_justification": null,
+  "event_ids": [
+   "SC01_SH02_ACT01",
+   "SC01_SH02_ACT02",
+   "SC01_SH02_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "walk",
+   "bend_pick",
+   "search"
+  ],
+  "scene_cues": [
+   "walk",
+   "bend_pick",
+   "look",
+   "search"
+  ],
+  "actor": "An",
+  "action_text": "An đi bộ trên vỉa hè, mang túi thư. An cúi xuống nhặt chiếc chìa khóa lên. An nhìn chiếc chìa khóa trong tay. An đi bộ dọc phố, cầm chiếc chìa khóa. An nhìn quanh tìm chủ nhân của nó. An quay người lại.",
+  "visible": [
+   "An"
+  ],
+  "shot_type": "tracking",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC01_SH02",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": 1,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 0,
+  "lead_segment_count": 3,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": null,
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng",
+   "túi_thư"
+  ],
+  "prop_holders": {},
+  "directive_shot_id": "SC01_SH02",
+  "location_keyword": "street",
+  "setting": "Phố nhà ống buổi sáng",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_SHOPHOUSE_STREET",
+   "scene_numbers": [
+    1
+   ],
+   "name": "Phố nhà ống buổi sáng",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Phố nhà ống hẹp với nhà phố san sát.",
+    "Biển hiệu và mái hiên nhiều màu.",
+    "Vỉa hè lát gạch.",
+    "Quán cà phê nhỏ góc phố.",
+    "Xe máy dựng ven đường."
+   ],
+   "foreground": "Mép mái hiên.; Chậu cây ven vỉa hè.",
+   "midground": "An đi bộ đưa thư.; Người đi đường buổi sáng.",
+   "background": "Dãy nhà ống cao hẹp.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm ochre",
+    "teal awnings",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Tòa nhà cao tầng kính.",
+    "Đường nhựa cao tốc."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Phố nhà ống buổi sáng",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "voice_duration": 0.0,
+  "segment_index": 0,
+  "segment_count": 1,
+  "pacing_merge": [
+   1.29,
+   1.61
+  ],
+  "start_sec": 0.0,
+  "cut_before": false,
+  "is_hook_shot": true,
+  "hook_type": null,
+  "hook_warning": "opening shot has no hook framing; the first shot (tracking) was kept as planned — verify the opening hook",
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 1,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Tôi là An, người đưa thư của khu phố này. Sáng hôm đó,",
+  "line_index": 1,
+  "duration": 3.62,
+  "duration_breakdown": {
+   "voice_sec": 3.62,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.62
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC01_SH01_ACT01",
+   "SC01_SH01_EXPR_CHAR_AN",
+   "SC01_SH01_ACT02",
+   "SC01_SH01_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.62,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 2,
+  "action_cues": [
+   "walk",
+   "bend_pick",
+   "look",
+   "search"
+  ],
+  "scene_cues": [
+   "walk",
+   "bend_pick",
+   "look",
+   "search"
+  ],
+  "visible": [
+   "An"
+  ],
+  "shot_type": "establishing",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "high_angle",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC01_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng",
+   "túi_thư"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC01_SH01",
+  "location_keyword": "street",
+  "setting": "Phố nhà ống buổi sáng",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_SHOPHOUSE_STREET",
+   "scene_numbers": [
+    1
+   ],
+   "name": "Phố nhà ống buổi sáng",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Phố nhà ống hẹp với nhà phố san sát.",
+    "Biển hiệu và mái hiên nhiều màu.",
+    "Vỉa hè lát gạch.",
+    "Quán cà phê nhỏ góc phố.",
+    "Xe máy dựng ven đường."
+   ],
+   "foreground": "Mép mái hiên.; Chậu cây ven vỉa hè.",
+   "midground": "An đi bộ đưa thư.; Người đi đường buổi sáng.",
+   "background": "Dãy nhà ống cao hẹp.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm ochre",
+    "teal awnings",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Tòa nhà cao tầng kính.",
+    "Đường nhựa cao tốc."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Phố nhà ống buổi sáng",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 5.1,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null
+ },
+ {
+  "scene": 1,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "tôi nhặt được một chiếc chìa khóa đồng ngay giữa vỉa hè.",
+  "line_index": 1,
+  "duration": 3.98,
+  "duration_breakdown": {
+   "voice_sec": 3.63,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.98
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC01_SH01_ACT01",
+   "SC01_SH01_EXPR_CHAR_AN",
+   "SC01_SH01_ACT02",
+   "SC01_SH01_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.63,
+  "voice_offset_sec": 3.62,
+  "segment_index": 1,
+  "segment_count": 2,
+  "action_cues": [
+   "walk",
+   "bend_pick",
+   "look",
+   "search"
+  ],
+  "scene_cues": [
+   "walk",
+   "bend_pick",
+   "look",
+   "search"
+  ],
+  "visible": [
+   "An"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "progression",
+  "camera_movement": "STATIC",
+  "camera_angle": "high_angle",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC01_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng",
+   "túi_thư"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC01_SH01",
+  "location_keyword": "street",
+  "setting": "Phố nhà ống buổi sáng",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_SHOPHOUSE_STREET",
+   "scene_numbers": [
+    1
+   ],
+   "name": "Phố nhà ống buổi sáng",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Phố nhà ống hẹp với nhà phố san sát.",
+    "Biển hiệu và mái hiên nhiều màu.",
+    "Vỉa hè lát gạch.",
+    "Quán cà phê nhỏ góc phố.",
+    "Xe máy dựng ven đường."
+   ],
+   "foreground": "Mép mái hiên.; Chậu cây ven vỉa hè.",
+   "midground": "An đi bộ đưa thư.; Người đi đường buổi sáng.",
+   "background": "Dãy nhà ống cao hẹp.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm ochre",
+    "teal awnings",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Tòa nhà cao tầng kính.",
+    "Đường nhựa cao tốc."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Phố nhà ống buổi sáng",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 8.72,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": -1
+ },
+ {
+  "scene": 2,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 5.2,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 5.2,
+   "total_sec": 5.2
+  },
+  "duration_source": "events",
+  "duration_justification": null,
+  "event_ids": [
+   "SC02_SH02_ACT01",
+   "SC02_SH02_ACT02",
+   "SC02_SH02_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "run",
+   "sit",
+   "stand",
+   "walk"
+  ],
+  "scene_cues": [
+   "look",
+   "run",
+   "sit",
+   "stand",
+   "walk"
+  ],
+  "actor": "An",
+  "action_text": "An giơ chiếc chìa khóa lên nhìn. An nhìn về phía tán cây cổ thụ. Ánh nắng xuyên qua tán lá. An chạy qua trảng rừng. An ngồi xổm xuống, nhìn kỹ chiếc chìa khóa. An đứng dậy, tiếp tục đi.",
+  "visible": [
+   "An"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC02_SH02",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": 1,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 0,
+  "lead_segment_count": 4,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC02_SH02",
+  "location_keyword": "street",
+  "setting": "Trảng rừng buổi chiều",
+  "mood": "warm",
+  "time_of_day": "afternoon",
+  "v1_location": {
+   "location_id": "LOC_FOREST_CLEARING",
+   "scene_numbers": [
+    2
+   ],
+   "name": "Trảng rừng buổi chiều",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Khu rừng với cây cổ thụ cao.",
+    "Tán cây rậm che nắng.",
+    "Trảng trống giữa rừng.",
+    "Bụi rậm và dương xỉ.",
+    "Tia nắng xuyên qua tán lá."
+   ],
+   "foreground": "Bụi rậm mép trảng.; Thân cây cổ thụ.",
+   "midground": "An chạy qua trảng.; Bóng cây đổ dài.",
+   "background": "Rừng cây sâu hun hút.; Ánh nắng chiều vàng.",
+   "lighting": "Dappled afternoon forest light",
+   "weather": "Clear",
+   "palette": [
+    "Deep green",
+    "gold light",
+    "brown earth"
+   ],
+   "forbidden": [
+    "Đường nhựa trong rừng.",
+    "Nhà cửa giữa rừng."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Trảng rừng buổi chiều",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "afternoon"
+   }
+  },
+  "location_text": "",
+  "voice_duration": 0.0,
+  "segment_index": 0,
+  "segment_count": 1,
+  "pacing_merge": [
+   0.6,
+   0.6,
+   1.2
+  ],
+  "start_sec": 12.7,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 2,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Chiếc chìa khóa nặng và lạnh, khắc hình một con gà nhỏ.",
+  "line_index": 2,
+  "duration": 3.46,
+  "duration_breakdown": {
+   "voice_sec": 3.46,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.46
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC02_SH01_ACT01",
+   "SC02_SH01_ACT02"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.46,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 2,
+  "action_cues": [
+   "look",
+   "run",
+   "sit",
+   "stand",
+   "walk"
+  ],
+  "scene_cues": [
+   "look",
+   "run",
+   "sit",
+   "stand",
+   "walk"
+  ],
+  "visible": [
+   "An"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "low_angle",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC02_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC02_SH01",
+  "location_keyword": "street",
+  "setting": "Trảng rừng buổi chiều",
+  "mood": "warm",
+  "time_of_day": "afternoon",
+  "v1_location": {
+   "location_id": "LOC_FOREST_CLEARING",
+   "scene_numbers": [
+    2
+   ],
+   "name": "Trảng rừng buổi chiều",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Khu rừng với cây cổ thụ cao.",
+    "Tán cây rậm che nắng.",
+    "Trảng trống giữa rừng.",
+    "Bụi rậm và dương xỉ.",
+    "Tia nắng xuyên qua tán lá."
+   ],
+   "foreground": "Bụi rậm mép trảng.; Thân cây cổ thụ.",
+   "midground": "An chạy qua trảng.; Bóng cây đổ dài.",
+   "background": "Rừng cây sâu hun hút.; Ánh nắng chiều vàng.",
+   "lighting": "Dappled afternoon forest light",
+   "weather": "Clear",
+   "palette": [
+    "Deep green",
+    "gold light",
+    "brown earth"
+   ],
+   "forbidden": [
+    "Đường nhựa trong rừng.",
+    "Nhà cửa giữa rừng."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Trảng rừng buổi chiều",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "afternoon"
+   }
+  },
+  "location_text": "",
+  "start_sec": 17.9,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": -1
+ },
+ {
+  "scene": 2,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Tôi chắc nó mở được một cánh cửa quan trọng lắm.",
+  "line_index": 2,
+  "duration": 3.8,
+  "duration_breakdown": {
+   "voice_sec": 3.45,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.8
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC02_SH01_ACT01",
+   "SC02_SH01_ACT02"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.45,
+  "voice_offset_sec": 3.46,
+  "segment_index": 1,
+  "segment_count": 2,
+  "action_cues": [
+   "look",
+   "run",
+   "sit",
+   "stand",
+   "walk"
+  ],
+  "scene_cues": [
+   "look",
+   "run",
+   "sit",
+   "stand",
+   "walk"
+  ],
+  "visible": [
+   "An"
+  ],
+  "shot_type": "close_up",
+  "shot_type_source": "progression",
+  "camera_movement": "STATIC",
+  "camera_angle": "low_angle",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC02_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC02_SH01",
+  "location_keyword": "street",
+  "setting": "Trảng rừng buổi chiều",
+  "mood": "warm",
+  "time_of_day": "afternoon",
+  "v1_location": {
+   "location_id": "LOC_FOREST_CLEARING",
+   "scene_numbers": [
+    2
+   ],
+   "name": "Trảng rừng buổi chiều",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Khu rừng với cây cổ thụ cao.",
+    "Tán cây rậm che nắng.",
+    "Trảng trống giữa rừng.",
+    "Bụi rậm và dương xỉ.",
+    "Tia nắng xuyên qua tán lá."
+   ],
+   "foreground": "Bụi rậm mép trảng.; Thân cây cổ thụ.",
+   "midground": "An chạy qua trảng.; Bóng cây đổ dài.",
+   "background": "Rừng cây sâu hun hút.; Ánh nắng chiều vàng.",
+   "lighting": "Dappled afternoon forest light",
+   "weather": "Clear",
+   "palette": [
+    "Deep green",
+    "gold light",
+    "brown earth"
+   ],
+   "forbidden": [
+    "Đường nhựa trong rừng.",
+    "Nhà cửa giữa rừng."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Trảng rừng buổi chiều",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "afternoon"
+   }
+  },
+  "location_text": "",
+  "start_sec": 21.36,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": "same viewpoint as the previous shot (crop scale differs: a framing change by cut) — verify intent",
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 3,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 0.8,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.8,
+   "total_sec": 0.8
+  },
+  "duration_source": "events",
+  "duration_justification": null,
+  "event_ids": [
+   "SC03_SH02_ACT01"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "walk"
+  ],
+  "scene_cues": [
+   "walk",
+   "open",
+   "stand",
+   "look"
+  ],
+  "actor": "An",
+  "action_text": "An đi bộ dọc phố cổ. An thử mở từng cánh cửa. Mặt trời lặn sau mái nhà. An đứng giữa ngã ba phố, nhìn quanh. Bóng của An đổ dài trên đá lát.",
+  "visible": [
+   "An"
+  ],
+  "shot_type": "establishing",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "birds_eye",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC03_SH02",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": 1,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 0,
+  "lead_segment_count": 2,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": null,
+  "prop_kind": null,
+  "props": [],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC03_SH02",
+  "location_keyword": "street",
+  "setting": "Phố cổ lúc hoàng hôn",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_OLD_TOWN_DUSK",
+   "scene_numbers": [
+    3
+   ],
+   "name": "Phố cổ lúc hoàng hôn",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Phố cổ với mặt tiền trát vữa.",
+    "Cửa hàng hai bên phố.",
+    "Mái dốc ngói đỏ.",
+    "Cột đèn đường cổ.",
+    "Đá lát vỉa hè."
+   ],
+   "foreground": "Cột đèn đường.; Mép cửa hàng.",
+   "midground": "An thử mở từng cánh cửa.; Bóng người đi về nhà.",
+   "background": "Dãy phố cổ dưới nắng hoàng hôn.; Mặt trời lớn lặn sau mái nhà.",
+   "lighting": "Pink-orange sunset, long shadows",
+   "weather": "Clear",
+   "palette": [
+    "Terracotta",
+    "pink-orange sky",
+    "deep blue shadows"
+   ],
+   "forbidden": [
+    "Nhà cao tầng hiện đại.",
+    "Đèn neon."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Phố cổ lúc hoàng hôn",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 25.16,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null
+ },
+ {
+  "scene": 3,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 3.2,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 3.2,
+   "total_sec": 3.2
+  },
+  "duration_source": "cue_weight_fallback",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "stand"
+  ],
+  "scene_cues": [
+   "walk",
+   "open",
+   "stand",
+   "look"
+  ],
+  "actor": "An",
+  "action_text": "An đi bộ dọc phố cổ. An thử mở từng cánh cửa. Mặt trời lặn sau mái nhà. An đứng giữa ngã ba phố, nhìn quanh. Bóng của An đổ dài trên đá lát.",
+  "visible": [
+   "An"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "default",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 1,
+  "lead_segment_count": 2,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": null,
+  "prop_kind": null,
+  "props": [],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "location_keyword": "street",
+  "setting": "Phố cổ lúc hoàng hôn",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_OLD_TOWN_DUSK",
+   "scene_numbers": [
+    3
+   ],
+   "name": "Phố cổ lúc hoàng hôn",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Phố cổ với mặt tiền trát vữa.",
+    "Cửa hàng hai bên phố.",
+    "Mái dốc ngói đỏ.",
+    "Cột đèn đường cổ.",
+    "Đá lát vỉa hè."
+   ],
+   "foreground": "Cột đèn đường.; Mép cửa hàng.",
+   "midground": "An thử mở từng cánh cửa.; Bóng người đi về nhà.",
+   "background": "Dãy phố cổ dưới nắng hoàng hôn.; Mặt trời lớn lặn sau mái nhà.",
+   "lighting": "Pink-orange sunset, long shadows",
+   "weather": "Clear",
+   "palette": [
+    "Terracotta",
+    "pink-orange sky",
+    "deep blue shadows"
+   ],
+   "forbidden": [
+    "Nhà cao tầng hiện đại.",
+    "Đèn neon."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Phố cổ lúc hoàng hôn",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 25.96,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 3,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Tôi thử nó trên mọi cánh cửa trong phố cổ.",
+  "line_index": 3,
+  "duration": 2.64,
+  "duration_breakdown": {
+   "voice_sec": 2.64,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 2.64
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC03_SH01_ACT01"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 2.64,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 3,
+  "action_cues": [
+   "walk",
+   "open",
+   "stand",
+   "look"
+  ],
+  "scene_cues": [
+   "walk",
+   "open",
+   "stand",
+   "look"
+  ],
+  "visible": [
+   "An"
+  ],
+  "shot_type": "establishing",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "high_angle",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC03_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": null,
+  "prop_kind": null,
+  "props": [],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC03_SH01",
+  "location_keyword": "street",
+  "setting": "Phố cổ lúc hoàng hôn",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_OLD_TOWN_DUSK",
+   "scene_numbers": [
+    3
+   ],
+   "name": "Phố cổ lúc hoàng hôn",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Phố cổ với mặt tiền trát vữa.",
+    "Cửa hàng hai bên phố.",
+    "Mái dốc ngói đỏ.",
+    "Cột đèn đường cổ.",
+    "Đá lát vỉa hè."
+   ],
+   "foreground": "Cột đèn đường.; Mép cửa hàng.",
+   "midground": "An thử mở từng cánh cửa.; Bóng người đi về nhà.",
+   "background": "Dãy phố cổ dưới nắng hoàng hôn.; Mặt trời lớn lặn sau mái nhà.",
+   "lighting": "Pink-orange sunset, long shadows",
+   "weather": "Clear",
+   "palette": [
+    "Terracotta",
+    "pink-orange sky",
+    "deep blue shadows"
+   ],
+   "forbidden": [
+    "Nhà cao tầng hiện đại.",
+    "Đèn neon."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Phố cổ lúc hoàng hôn",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 29.16,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null
+ },
+ {
+  "scene": 3,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Cửa nào cũng lắc đầu. Hoàng hôn xuống,",
+  "line_index": 3,
+  "duration": 2.64,
+  "duration_breakdown": {
+   "voice_sec": 2.64,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 2.64
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC03_SH01_ACT01"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 2.64,
+  "voice_offset_sec": 2.64,
+  "segment_index": 1,
+  "segment_count": 3,
+  "action_cues": [
+   "walk",
+   "open",
+   "stand",
+   "look"
+  ],
+  "scene_cues": [
+   "walk",
+   "open",
+   "stand",
+   "look"
+  ],
+  "visible": [
+   "An"
+  ],
+  "shot_type": "tracking",
+  "shot_type_source": "progression",
+  "camera_movement": "STATIC",
+  "camera_angle": "high_angle",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC03_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": null,
+  "prop_kind": null,
+  "props": [],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC03_SH01",
+  "location_keyword": "street",
+  "setting": "Phố cổ lúc hoàng hôn",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_OLD_TOWN_DUSK",
+   "scene_numbers": [
+    3
+   ],
+   "name": "Phố cổ lúc hoàng hôn",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Phố cổ với mặt tiền trát vữa.",
+    "Cửa hàng hai bên phố.",
+    "Mái dốc ngói đỏ.",
+    "Cột đèn đường cổ.",
+    "Đá lát vỉa hè."
+   ],
+   "foreground": "Cột đèn đường.; Mép cửa hàng.",
+   "midground": "An thử mở từng cánh cửa.; Bóng người đi về nhà.",
+   "background": "Dãy phố cổ dưới nắng hoàng hôn.; Mặt trời lớn lặn sau mái nhà.",
+   "lighting": "Pink-orange sunset, long shadows",
+   "weather": "Clear",
+   "palette": [
+    "Terracotta",
+    "pink-orange sky",
+    "deep blue shadows"
+   ],
+   "forbidden": [
+    "Nhà cao tầng hiện đại.",
+    "Đèn neon."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Phố cổ lúc hoàng hôn",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 31.8,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": -1
+ },
+ {
+  "scene": 3,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "và tôi vẫn chưa biết nó mở cái gì.",
+  "line_index": 3,
+  "duration": 2.99,
+  "duration_breakdown": {
+   "voice_sec": 2.64,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 2.99
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC03_SH01_ACT01"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 2.64,
+  "voice_offset_sec": 5.28,
+  "segment_index": 2,
+  "segment_count": 3,
+  "action_cues": [
+   "walk",
+   "open",
+   "stand",
+   "look"
+  ],
+  "scene_cues": [
+   "walk",
+   "open",
+   "stand",
+   "look"
+  ],
+  "visible": [
+   "An"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "progression",
+  "camera_movement": "STATIC",
+  "camera_angle": "high_angle",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC03_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": null,
+  "prop_kind": null,
+  "props": [],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC03_SH01",
+  "location_keyword": "street",
+  "setting": "Phố cổ lúc hoàng hôn",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_OLD_TOWN_DUSK",
+   "scene_numbers": [
+    3
+   ],
+   "name": "Phố cổ lúc hoàng hôn",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Phố cổ với mặt tiền trát vữa.",
+    "Cửa hàng hai bên phố.",
+    "Mái dốc ngói đỏ.",
+    "Cột đèn đường cổ.",
+    "Đá lát vỉa hè."
+   ],
+   "foreground": "Cột đèn đường.; Mép cửa hàng.",
+   "midground": "An thử mở từng cánh cửa.; Bóng người đi về nhà.",
+   "background": "Dãy phố cổ dưới nắng hoàng hôn.; Mặt trời lớn lặn sau mái nhà.",
+   "lighting": "Pink-orange sunset, long shadows",
+   "weather": "Clear",
+   "palette": [
+    "Terracotta",
+    "pink-orange sky",
+    "deep blue shadows"
+   ],
+   "forbidden": [
+    "Nhà cao tầng hiện đại.",
+    "Đèn neon."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Phố cổ lúc hoàng hôn",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 34.44,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": "same viewpoint as the previous shot and the same crop scale: the cut changes nothing — verify intent",
+  "viewpoint_azimuth_side": 2
+ },
+ {
+  "scene": 4,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 4.0,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 4.0,
+   "total_sec": 4.0
+  },
+  "duration_source": "cue_weight_fallback",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "sit",
+   "walk",
+   "stand"
+  ],
+  "scene_cues": [
+   "sit",
+   "look",
+   "walk",
+   "stand"
+  ],
+  "actor": "An",
+  "action_text": "An ngồi xuống bậc đá, nhìn chiếc chìa khóa. Ánh trăng hắt lên chiếc chìa khóa đồng. Chú Sáu bước tới. Chú Sáu đứng cạnh An. An ngẩng lên nhìn Chú Sáu. Chú Sáu gật đầu về phía làng.",
+  "visible": [
+   "An",
+   "Chú Sáu"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "default",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 0,
+  "lead_segment_count": 3,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "location_keyword": "street",
+  "setting": "Bờ biển ban đêm",
+  "mood": "warm",
+  "time_of_day": "night",
+  "v1_location": {
+   "location_id": "LOC_SEASIDE_NIGHT",
+   "scene_numbers": [
+    4
+   ],
+   "name": "Bờ biển ban đêm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Bờ biển với nhà vôi trắng.",
+    "Mái vòm và tường trắng.",
+    "Bậc đá xuống bờ cát.",
+    "Thuyền đánh cá neo gần bờ.",
+    "Ánh trăng soi mặt biển."
+   ],
+   "foreground": "Bậc đá ven biển.; Lưới đánh cá phơi khô.",
+   "midground": "An ngồi trên bậc đá.; Chú Sáu đứng cạnh thuyền.",
+   "background": "Nhà vôi trắng dưới ánh trăng.; Biển đêm và mặt trăng lớn.",
+   "lighting": "Cold moonlight, warm lantern glow",
+   "weather": "Clear",
+   "palette": [
+    "Deep blue night",
+    "pale moon",
+    "warm lantern"
+   ],
+   "forbidden": [
+    "Đèn đường hiện đại.",
+    "Nhà cao tầng ven biển."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Bờ biển ban đêm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "night"
+   }
+  },
+  "location_text": "",
+  "voice_duration": 0.0,
+  "segment_index": 0,
+  "segment_count": 1,
+  "pacing_merge": [
+   2.0,
+   1.0
+  ],
+  "start_sec": 37.43,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 4,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Đêm đó, ngồi bên bờ biển, tôi gần như bỏ cuộc.",
+  "line_index": 4,
+  "duration": 3.33,
+  "duration_breakdown": {
+   "voice_sec": 3.33,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.33
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC04_SH01_ACT01",
+   "SC04_SH01_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.33,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 2,
+  "action_cues": [
+   "sit",
+   "look",
+   "walk",
+   "stand"
+  ],
+  "scene_cues": [
+   "sit",
+   "look",
+   "walk",
+   "stand"
+  ],
+  "visible": [
+   "An",
+   "Chú Sáu"
+  ],
+  "shot_type": "close_up",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC04_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "thinking",
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC04_SH01",
+  "location_keyword": "street",
+  "setting": "Bờ biển ban đêm",
+  "mood": "warm",
+  "time_of_day": "night",
+  "v1_location": {
+   "location_id": "LOC_SEASIDE_NIGHT",
+   "scene_numbers": [
+    4
+   ],
+   "name": "Bờ biển ban đêm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Bờ biển với nhà vôi trắng.",
+    "Mái vòm và tường trắng.",
+    "Bậc đá xuống bờ cát.",
+    "Thuyền đánh cá neo gần bờ.",
+    "Ánh trăng soi mặt biển."
+   ],
+   "foreground": "Bậc đá ven biển.; Lưới đánh cá phơi khô.",
+   "midground": "An ngồi trên bậc đá.; Chú Sáu đứng cạnh thuyền.",
+   "background": "Nhà vôi trắng dưới ánh trăng.; Biển đêm và mặt trăng lớn.",
+   "lighting": "Cold moonlight, warm lantern glow",
+   "weather": "Clear",
+   "palette": [
+    "Deep blue night",
+    "pale moon",
+    "warm lantern"
+   ],
+   "forbidden": [
+    "Đèn đường hiện đại.",
+    "Nhà cao tầng ven biển."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Bờ biển ban đêm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "night"
+   }
+  },
+  "location_text": "",
+  "start_sec": 41.43,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": -1
+ },
+ {
+  "scene": 4,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Rồi Chú Sáu nói một câu làm tôi tỉnh cả người.",
+  "line_index": 4,
+  "duration": 3.69,
+  "duration_breakdown": {
+   "voice_sec": 3.34,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.69
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC04_SH01_ACT01",
+   "SC04_SH01_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.34,
+  "voice_offset_sec": 3.33,
+  "segment_index": 1,
+  "segment_count": 2,
+  "action_cues": [
+   "sit",
+   "look",
+   "walk",
+   "stand"
+  ],
+  "scene_cues": [
+   "sit",
+   "look",
+   "walk",
+   "stand"
+  ],
+  "visible": [
+   "An",
+   "Chú Sáu"
+  ],
+  "shot_type": "reaction",
+  "shot_type_source": "progression",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC04_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "thinking",
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC04_SH01",
+  "location_keyword": "street",
+  "setting": "Bờ biển ban đêm",
+  "mood": "warm",
+  "time_of_day": "night",
+  "v1_location": {
+   "location_id": "LOC_SEASIDE_NIGHT",
+   "scene_numbers": [
+    4
+   ],
+   "name": "Bờ biển ban đêm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Bờ biển với nhà vôi trắng.",
+    "Mái vòm và tường trắng.",
+    "Bậc đá xuống bờ cát.",
+    "Thuyền đánh cá neo gần bờ.",
+    "Ánh trăng soi mặt biển."
+   ],
+   "foreground": "Bậc đá ven biển.; Lưới đánh cá phơi khô.",
+   "midground": "An ngồi trên bậc đá.; Chú Sáu đứng cạnh thuyền.",
+   "background": "Nhà vôi trắng dưới ánh trăng.; Biển đêm và mặt trăng lớn.",
+   "lighting": "Cold moonlight, warm lantern glow",
+   "weather": "Clear",
+   "palette": [
+    "Deep blue night",
+    "pale moon",
+    "warm lantern"
+   ],
+   "forbidden": [
+    "Đèn đường hiện đại.",
+    "Nhà cao tầng ven biển."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Bờ biển ban đêm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "night"
+   }
+  },
+  "location_text": "",
+  "start_sec": 44.76,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": "same viewpoint as the previous shot and the same crop scale: the cut changes nothing — verify intent",
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 4,
+  "kind": "dialogue",
+  "speaker": "Chú Sáu",
+  "text": "Chìa khóa khắc hình con gà thì chỉ có nhà Bà Tư thôi. Bà ấy tìm nó cả ngày nay rồi.",
+  "line_index": 5,
+  "duration": 5.39,
+  "duration_breakdown": {
+   "voice_sec": 5.04,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 5.39
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC04_SH02_ACT01",
+   "SC04_SH02_EXPR_CHAR_CHU_SAU",
+   "SC04_SH02_ACT02",
+   "SC04_SH02_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 5.04,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 1,
+  "action_cues": [
+   "sit",
+   "look",
+   "walk",
+   "stand"
+  ],
+  "scene_cues": [
+   "sit",
+   "look",
+   "walk",
+   "stand"
+  ],
+  "visible": [
+   "An",
+   "Chú Sáu"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC04_SH02",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "An",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "An"
+  },
+  "directive_shot_id": "SC04_SH02",
+  "location_keyword": "street",
+  "setting": "Bờ biển ban đêm",
+  "mood": "warm",
+  "time_of_day": "night",
+  "v1_location": {
+   "location_id": "LOC_SEASIDE_NIGHT",
+   "scene_numbers": [
+    4
+   ],
+   "name": "Bờ biển ban đêm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Bờ biển với nhà vôi trắng.",
+    "Mái vòm và tường trắng.",
+    "Bậc đá xuống bờ cát.",
+    "Thuyền đánh cá neo gần bờ.",
+    "Ánh trăng soi mặt biển."
+   ],
+   "foreground": "Bậc đá ven biển.; Lưới đánh cá phơi khô.",
+   "midground": "An ngồi trên bậc đá.; Chú Sáu đứng cạnh thuyền.",
+   "background": "Nhà vôi trắng dưới ánh trăng.; Biển đêm và mặt trăng lớn.",
+   "lighting": "Cold moonlight, warm lantern glow",
+   "weather": "Clear",
+   "palette": [
+    "Deep blue night",
+    "pale moon",
+    "warm lantern"
+   ],
+   "forbidden": [
+    "Đèn đường hiện đại.",
+    "Nhà cao tầng ven biển."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Bờ biển ban đêm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "night"
+   }
+  },
+  "location_text": "",
+  "start_sec": 48.45,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": -1
+ },
+ {
+  "scene": 5,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 1.7,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 1.7,
+   "total_sec": 1.7
+  },
+  "duration_source": "cue_weight_fallback",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "give"
+  ],
+  "scene_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "actor": "An",
+  "action_text": "An đưa chiếc chìa khóa cho Bà Tư. Bà Tư nhận lấy chiếc chìa khóa. Bé Tí đứng cạnh cửa, cười khúc khích. Bà Tư mỉm cười, gật đầu. Bà Tư vẫy tay gọi mọi người ra sân. Bé Tí chạy ra cửa.",
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "object_insert",
+  "shot_type_source": "default",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 0,
+  "lead_segment_count": 4,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "location_keyword": "street",
+  "setting": "Gian bếp nhà Bà Tư",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_BA_TU_KITCHEN",
+   "scene_numbers": [
+    5
+   ],
+   "name": "Gian bếp nhà Bà Tư",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Gian bếp trong nhà.",
+    "Bàn gỗ và ghế gỗ thấp.",
+    "Bếp củi góc phòng.",
+    "Nồi niêu treo trên tường.",
+    "Cửa sổ nhìn ra sân."
+   ],
+   "foreground": "Mép bàn gỗ.; Ấm nước trên bếp.",
+   "midground": "An và Bà Tư trò chuyện.; Bé Tí đứng cạnh cửa.",
+   "background": "Tường trong nhà.; Kệ gỗ với đồ dùng cũ.",
+   "lighting": "Warm lamp light",
+   "weather": "Calm",
+   "palette": [
+    "Warm wood",
+    "soft yellow"
+   ],
+   "forbidden": [
+    "Nội thất hiện đại.",
+    "Thiết bị điện tử."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Gian bếp nhà Bà Tư",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 53.84,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null
+ },
+ {
+  "scene": 5,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 1.13,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 1.13,
+   "total_sec": 1.13
+  },
+  "duration_source": "cue_weight_fallback",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "take"
+  ],
+  "scene_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "actor": "Bà Tư",
+  "action_text": "An đưa chiếc chìa khóa cho Bà Tư. Bà Tư nhận lấy chiếc chìa khóa. Bé Tí đứng cạnh cửa, cười khúc khích. Bà Tư mỉm cười, gật đầu. Bà Tư vẫy tay gọi mọi người ra sân. Bé Tí chạy ra cửa.",
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "object_insert",
+  "shot_type_source": "default",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 1,
+  "lead_segment_count": 4,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "location_keyword": "street",
+  "setting": "Gian bếp nhà Bà Tư",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_BA_TU_KITCHEN",
+   "scene_numbers": [
+    5
+   ],
+   "name": "Gian bếp nhà Bà Tư",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Gian bếp trong nhà.",
+    "Bàn gỗ và ghế gỗ thấp.",
+    "Bếp củi góc phòng.",
+    "Nồi niêu treo trên tường.",
+    "Cửa sổ nhìn ra sân."
+   ],
+   "foreground": "Mép bàn gỗ.; Ấm nước trên bếp.",
+   "midground": "An và Bà Tư trò chuyện.; Bé Tí đứng cạnh cửa.",
+   "background": "Tường trong nhà.; Kệ gỗ với đồ dùng cũ.",
+   "lighting": "Warm lamp light",
+   "weather": "Calm",
+   "palette": [
+    "Warm wood",
+    "soft yellow"
+   ],
+   "forbidden": [
+    "Nội thất hiện đại.",
+    "Thiết bị điện tử."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Gian bếp nhà Bà Tư",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 55.54,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null
+ },
+ {
+  "scene": 5,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 2.27,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 2.27,
+   "total_sec": 2.27
+  },
+  "duration_source": "cue_weight_fallback",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "stand",
+   "run"
+  ],
+  "scene_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "actor": "Bé Tí",
+  "action_text": "An đưa chiếc chìa khóa cho Bà Tư. Bà Tư nhận lấy chiếc chìa khóa. Bé Tí đứng cạnh cửa, cười khúc khích. Bà Tư mỉm cười, gật đầu. Bà Tư vẫy tay gọi mọi người ra sân. Bé Tí chạy ra cửa.",
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "default",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 2,
+  "lead_segment_count": 4,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "location_keyword": "street",
+  "setting": "Gian bếp nhà Bà Tư",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_BA_TU_KITCHEN",
+   "scene_numbers": [
+    5
+   ],
+   "name": "Gian bếp nhà Bà Tư",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Gian bếp trong nhà.",
+    "Bàn gỗ và ghế gỗ thấp.",
+    "Bếp củi góc phòng.",
+    "Nồi niêu treo trên tường.",
+    "Cửa sổ nhìn ra sân."
+   ],
+   "foreground": "Mép bàn gỗ.; Ấm nước trên bếp.",
+   "midground": "An và Bà Tư trò chuyện.; Bé Tí đứng cạnh cửa.",
+   "background": "Tường trong nhà.; Kệ gỗ với đồ dùng cũ.",
+   "lighting": "Warm lamp light",
+   "weather": "Calm",
+   "palette": [
+    "Warm wood",
+    "soft yellow"
+   ],
+   "forbidden": [
+    "Nội thất hiện đại.",
+    "Thiết bị điện tử."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Gian bếp nhà Bà Tư",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "voice_duration": 0.0,
+  "segment_index": 0,
+  "segment_count": 1,
+  "pacing_merge": [
+   1.36
+  ],
+  "start_sec": 56.67,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 5,
+  "kind": "dialogue",
+  "speaker": "An",
+  "text": "Bà Tư ơi, có phải chìa khóa này của bà không ạ?",
+  "line_index": 6,
+  "duration": 3.95,
+  "duration_breakdown": {
+   "voice_sec": 3.6,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.95
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC05_SH01_ACT01",
+   "SC05_SH01_EXPR_CHAR_AN",
+   "SC05_SH01_ACT02",
+   "SC05_SH01_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.6,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 1,
+  "action_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "scene_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "shot_reverse_shot",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC05_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "srs_side": 0,
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "directive_shot_id": "SC05_SH01",
+  "location_keyword": "street",
+  "setting": "Gian bếp nhà Bà Tư",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_BA_TU_KITCHEN",
+   "scene_numbers": [
+    5
+   ],
+   "name": "Gian bếp nhà Bà Tư",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Gian bếp trong nhà.",
+    "Bàn gỗ và ghế gỗ thấp.",
+    "Bếp củi góc phòng.",
+    "Nồi niêu treo trên tường.",
+    "Cửa sổ nhìn ra sân."
+   ],
+   "foreground": "Mép bàn gỗ.; Ấm nước trên bếp.",
+   "midground": "An và Bà Tư trò chuyện.; Bé Tí đứng cạnh cửa.",
+   "background": "Tường trong nhà.; Kệ gỗ với đồ dùng cũ.",
+   "lighting": "Warm lamp light",
+   "weather": "Calm",
+   "palette": [
+    "Warm wood",
+    "soft yellow"
+   ],
+   "forbidden": [
+    "Nội thất hiện đại.",
+    "Thiết bị điện tử."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Gian bếp nhà Bà Tư",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 58.94,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null
+ },
+ {
+  "scene": 5,
+  "kind": "dialogue",
+  "speaker": "Bà Tư",
+  "text": "Đúng nó rồi! Sáng nay bà khóa chuồng gà",
+  "line_index": 7,
+  "duration": 3.52,
+  "duration_breakdown": {
+   "voice_sec": 3.52,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.52
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC05_SH02_ACT01",
+   "SC05_SH02_ACT02",
+   "SC05_SH02_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.52,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 2,
+  "action_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "scene_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "shot_reverse_shot",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC05_SH02",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "happy",
+  "costume_overrides": {},
+  "srs_side": 1,
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "directive_shot_id": "SC05_SH02",
+  "location_keyword": "street",
+  "setting": "Gian bếp nhà Bà Tư",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_BA_TU_KITCHEN",
+   "scene_numbers": [
+    5
+   ],
+   "name": "Gian bếp nhà Bà Tư",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Gian bếp trong nhà.",
+    "Bàn gỗ và ghế gỗ thấp.",
+    "Bếp củi góc phòng.",
+    "Nồi niêu treo trên tường.",
+    "Cửa sổ nhìn ra sân."
+   ],
+   "foreground": "Mép bàn gỗ.; Ấm nước trên bếp.",
+   "midground": "An và Bà Tư trò chuyện.; Bé Tí đứng cạnh cửa.",
+   "background": "Tường trong nhà.; Kệ gỗ với đồ dùng cũ.",
+   "lighting": "Warm lamp light",
+   "weather": "Calm",
+   "palette": [
+    "Warm wood",
+    "soft yellow"
+   ],
+   "forbidden": [
+    "Nội thất hiện đại.",
+    "Thiết bị điện tử."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Gian bếp nhà Bà Tư",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 62.89,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null
+ },
+ {
+  "scene": 5,
+  "kind": "dialogue",
+  "speaker": "Bà Tư",
+  "text": "xong, đánh rơi đâu mất. Mấy con gà đói meo cả ngày rồi!",
+  "line_index": 7,
+  "duration": 3.86,
+  "duration_breakdown": {
+   "voice_sec": 3.51,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.86
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC05_SH02_ACT01",
+   "SC05_SH02_ACT02",
+   "SC05_SH02_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 3.51,
+  "voice_offset_sec": 3.52,
+  "segment_index": 1,
+  "segment_count": 2,
+  "action_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "scene_cues": [
+   "give",
+   "take",
+   "stand",
+   "smile",
+   "run"
+  ],
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "reaction",
+  "shot_type_source": "progression",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC05_SH02",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "happy",
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "directive_shot_id": "SC05_SH02",
+  "location_keyword": "street",
+  "setting": "Gian bếp nhà Bà Tư",
+  "mood": "warm",
+  "time_of_day": "dusk",
+  "v1_location": {
+   "location_id": "LOC_BA_TU_KITCHEN",
+   "scene_numbers": [
+    5
+   ],
+   "name": "Gian bếp nhà Bà Tư",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Gian bếp trong nhà.",
+    "Bàn gỗ và ghế gỗ thấp.",
+    "Bếp củi góc phòng.",
+    "Nồi niêu treo trên tường.",
+    "Cửa sổ nhìn ra sân."
+   ],
+   "foreground": "Mép bàn gỗ.; Ấm nước trên bếp.",
+   "midground": "An và Bà Tư trò chuyện.; Bé Tí đứng cạnh cửa.",
+   "background": "Tường trong nhà.; Kệ gỗ với đồ dùng cũ.",
+   "lighting": "Warm lamp light",
+   "weather": "Calm",
+   "palette": [
+    "Warm wood",
+    "soft yellow"
+   ],
+   "forbidden": [
+    "Nội thất hiện đại.",
+    "Thiết bị điện tử."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Gian bếp nhà Bà Tư",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "dusk"
+   }
+  },
+  "location_text": "",
+  "start_sec": 66.41,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": -1
+ },
+ {
+  "scene": 6,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 1.2,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 1.2,
+   "total_sec": 1.2
+  },
+  "duration_source": "events",
+  "duration_justification": null,
+  "event_ids": [
+   "SC06_SH01_ACT01"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "stand"
+  ],
+  "scene_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "actor": "Chú Sáu",
+  "action_text": "Chiếc chìa khóa đồng tra vào ổ khóa chuồng gà. Ổ khóa bật mở. Bé Tí chỉ vào chuồng gà, cười lớn. An nhún vai, bật cười. Bà Tư gật đầu hài lòng. Chú Sáu đứng yên và mỉm cười. Chú Sáu vẫy tay chào và cười lớn.",
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "extreme_close_up",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC06_SH01",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 0,
+  "lead_segment_count": 2,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "directive_shot_id": "SC06_SH01",
+  "location_keyword": "street",
+  "setting": "Sân nhà buổi sáng sớm",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_FARMYARD_MORNING",
+   "scene_numbers": [
+    6
+   ],
+   "name": "Sân nhà buổi sáng sớm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Sân đất nông thôn.",
+    "Chuồng gà bằng gỗ.",
+    "Hàng rào gỗ thấp.",
+    "Cây trụi lá ven sân.",
+    "Đồng ruộng phía xa."
+   ],
+   "foreground": "Hàng rào gỗ.; Máng ăn của gà.",
+   "midground": "An mở khóa chuồng gà.; Bà Tư và Bé Tí đứng xem.",
+   "background": "Dãy nhà làng quê.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm earth",
+    "green",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Đường nhựa hiện đại.",
+    "Xe hơi."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Sân nhà buổi sáng sớm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 70.27,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 6,
+  "kind": "action",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 2.2,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 2.2,
+   "total_sec": 2.2
+  },
+  "duration_source": "cue_weight_fallback",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "action_cues": [
+   "wave"
+  ],
+  "scene_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "actor": "Chú Sáu",
+  "action_text": "Chiếc chìa khóa đồng tra vào ổ khóa chuồng gà. Ổ khóa bật mở. Bé Tí chỉ vào chuồng gà, cười lớn. An nhún vai, bật cười. Bà Tư gật đầu hài lòng. Chú Sáu đứng yên và mỉm cười. Chú Sáu vẫy tay chào và cười lớn.",
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí",
+   "Chú Sáu"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "default",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "lead_segment_index": 1,
+  "lead_segment_count": 2,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "location_keyword": "street",
+  "setting": "Sân nhà buổi sáng sớm",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_FARMYARD_MORNING",
+   "scene_numbers": [
+    6
+   ],
+   "name": "Sân nhà buổi sáng sớm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Sân đất nông thôn.",
+    "Chuồng gà bằng gỗ.",
+    "Hàng rào gỗ thấp.",
+    "Cây trụi lá ven sân.",
+    "Đồng ruộng phía xa."
+   ],
+   "foreground": "Hàng rào gỗ.; Máng ăn của gà.",
+   "midground": "An mở khóa chuồng gà.; Bà Tư và Bé Tí đứng xem.",
+   "background": "Dãy nhà làng quê.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm earth",
+    "green",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Đường nhựa hiện đại.",
+    "Xe hơi."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Sân nhà buổi sáng sớm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 71.47,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": -1
+ },
+ {
+  "scene": 6,
+  "kind": "dialogue",
+  "speaker": "Bé Tí",
+  "text": "Chị An tìm kho báu cả ngày, hóa ra là kho báu của mấy con gà!",
+  "line_index": 8,
+  "duration": 4.86,
+  "duration_breakdown": {
+   "voice_sec": 4.51,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 4.86
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC06_SH02_ACT01",
+   "SC06_SH02_ACT02",
+   "SC06_SH02_ACT03"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 4.51,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 1,
+  "action_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "scene_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "reaction",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC06_SH02",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "happy",
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "directive_shot_id": "SC06_SH02",
+  "location_keyword": "street",
+  "setting": "Sân nhà buổi sáng sớm",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_FARMYARD_MORNING",
+   "scene_numbers": [
+    6
+   ],
+   "name": "Sân nhà buổi sáng sớm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Sân đất nông thôn.",
+    "Chuồng gà bằng gỗ.",
+    "Hàng rào gỗ thấp.",
+    "Cây trụi lá ven sân.",
+    "Đồng ruộng phía xa."
+   ],
+   "foreground": "Hàng rào gỗ.; Máng ăn của gà.",
+   "midground": "An mở khóa chuồng gà.; Bà Tư và Bé Tí đứng xem.",
+   "background": "Dãy nhà làng quê.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm earth",
+    "green",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Đường nhựa hiện đại.",
+    "Xe hơi."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Sân nhà buổi sáng sớm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 73.67,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 6,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Chiếc chìa khóa bí mật… chỉ mở chuồng gà của Bà Tư.",
+  "line_index": 9,
+  "duration": 2.7,
+  "duration_breakdown": {
+   "voice_sec": 2.7,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 2.7
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 2.7,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 3,
+  "action_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "scene_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "reaction",
+  "shot_type_source": "gemini",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "happy",
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "location_keyword": "street",
+  "setting": "Sân nhà buổi sáng sớm",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_FARMYARD_MORNING",
+   "scene_numbers": [
+    6
+   ],
+   "name": "Sân nhà buổi sáng sớm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Sân đất nông thôn.",
+    "Chuồng gà bằng gỗ.",
+    "Hàng rào gỗ thấp.",
+    "Cây trụi lá ven sân.",
+    "Đồng ruộng phía xa."
+   ],
+   "foreground": "Hàng rào gỗ.; Máng ăn của gà.",
+   "midground": "An mở khóa chuồng gà.; Bà Tư và Bé Tí đứng xem.",
+   "background": "Dãy nhà làng quê.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm earth",
+    "green",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Đường nhựa hiện đại.",
+    "Xe hơi."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Sân nhà buổi sáng sớm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 78.53,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": -1
+ },
+ {
+  "scene": 6,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Nhưng đó là ngày tôi hiểu ra:",
+  "line_index": 9,
+  "duration": 2.7,
+  "duration_breakdown": {
+   "voice_sec": 2.7,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 2.7
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 2.7,
+  "voice_offset_sec": 2.7,
+  "segment_index": 1,
+  "segment_count": 3,
+  "action_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "scene_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "progression",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "happy",
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "location_keyword": "street",
+  "setting": "Sân nhà buổi sáng sớm",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_FARMYARD_MORNING",
+   "scene_numbers": [
+    6
+   ],
+   "name": "Sân nhà buổi sáng sớm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Sân đất nông thôn.",
+    "Chuồng gà bằng gỗ.",
+    "Hàng rào gỗ thấp.",
+    "Cây trụi lá ven sân.",
+    "Đồng ruộng phía xa."
+   ],
+   "foreground": "Hàng rào gỗ.; Máng ăn của gà.",
+   "midground": "An mở khóa chuồng gà.; Bà Tư và Bé Tí đứng xem.",
+   "background": "Dãy nhà làng quê.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm earth",
+    "green",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Đường nhựa hiện đại.",
+    "Xe hơi."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Sân nhà buổi sáng sớm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 81.23,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": "same viewpoint as the previous shot (crop scale differs: a framing change by cut) — verify intent",
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 6,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "không phải cánh cửa nào cũng cần phải quan trọng.",
+  "line_index": 9,
+  "duration": 3.04,
+  "duration_breakdown": {
+   "voice_sec": 2.69,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.04
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 2.69,
+  "voice_offset_sec": 5.4,
+  "segment_index": 2,
+  "segment_count": 3,
+  "action_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "scene_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí"
+  ],
+  "shot_type": "reaction",
+  "shot_type_source": "progression",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": null,
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "happy",
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "location_keyword": "street",
+  "setting": "Sân nhà buổi sáng sớm",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_FARMYARD_MORNING",
+   "scene_numbers": [
+    6
+   ],
+   "name": "Sân nhà buổi sáng sớm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Sân đất nông thôn.",
+    "Chuồng gà bằng gỗ.",
+    "Hàng rào gỗ thấp.",
+    "Cây trụi lá ven sân.",
+    "Đồng ruộng phía xa."
+   ],
+   "foreground": "Hàng rào gỗ.; Máng ăn của gà.",
+   "midground": "An mở khóa chuồng gà.; Bà Tư và Bé Tí đứng xem.",
+   "background": "Dãy nhà làng quê.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm earth",
+    "green",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Đường nhựa hiện đại.",
+    "Xe hơi."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Sân nhà buổi sáng sớm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 83.93,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": "same viewpoint as the previous shot (crop scale differs: a framing change by cut) — verify intent",
+  "viewpoint_azimuth_side": 2
+ },
+ {
+  "scene": 6,
+  "kind": "narration",
+  "speaker": "An",
+  "text": "Tôi nhìn Chú Sáu cười, và hiểu ra: kho báu lớn nhất là cả nhà ngồi ăn cùng nhau.",
+  "line_index": 10,
+  "duration": 5.87,
+  "duration_breakdown": {
+   "voice_sec": 5.52,
+   "beat_sec": 0.35,
+   "action_lead_sec": 0.0,
+   "total_sec": 5.87
+  },
+  "duration_source": "voice",
+  "duration_justification": null,
+  "event_ids": [
+   "SC06_SH03_ACT01",
+   "SC06_SH03_ACT02"
+  ],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 5.52,
+  "voice_offset_sec": 0.0,
+  "segment_index": 0,
+  "segment_count": 1,
+  "action_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "scene_cues": [
+   "open",
+   "smile",
+   "stand",
+   "wave"
+  ],
+  "visible": [
+   "An",
+   "Bà Tư",
+   "Bé Tí",
+   "Chú Sáu"
+  ],
+  "shot_type": "medium",
+  "shot_type_source": "directive",
+  "camera_movement": "STATIC",
+  "camera_angle": "eye_level",
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "directive:SC06_SH03",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": true,
+  "reveal_type": "twist",
+  "ots_subject": "",
+  "ots_counterpart": null,
+  "staging_mode": null,
+  "occluder_side": null,
+  "occluder_style": null,
+  "character_view": "front",
+  "split_screen": null,
+  "insert_card": null,
+  "expression": "happy",
+  "costume_overrides": {},
+  "prop_holder": "Bà Tư",
+  "prop_kind": "key",
+  "props": [
+   "chiếc_chìa_khóa_đồng"
+  ],
+  "prop_holders": {
+   "chiếc_chìa_khóa_đồng": "Bà Tư"
+  },
+  "directive_shot_id": "SC06_SH03",
+  "location_keyword": "street",
+  "setting": "Sân nhà buổi sáng sớm",
+  "mood": "warm",
+  "time_of_day": "morning",
+  "v1_location": {
+   "location_id": "LOC_FARMYARD_MORNING",
+   "scene_numbers": [
+    6
+   ],
+   "name": "Sân nhà buổi sáng sớm",
+   "period": "",
+   "geography": "",
+   "architecture": "",
+   "features": [
+    "Sân đất nông thôn.",
+    "Chuồng gà bằng gỗ.",
+    "Hàng rào gỗ thấp.",
+    "Cây trụi lá ven sân.",
+    "Đồng ruộng phía xa."
+   ],
+   "foreground": "Hàng rào gỗ.; Máng ăn của gà.",
+   "midground": "An mở khóa chuồng gà.; Bà Tư và Bé Tí đứng xem.",
+   "background": "Dãy nhà làng quê.; Bầu trời trong.",
+   "lighting": "Bright morning daylight",
+   "weather": "Clear",
+   "palette": [
+    "Warm earth",
+    "green",
+    "blue sky"
+   ],
+   "forbidden": [
+    "Đường nhựa hiện đại.",
+    "Xe hơi."
+   ],
+   "landmarks": [],
+   "render_traits": {
+    "setting": "Sân nhà buổi sáng sớm",
+    "location_keyword": "street",
+    "mood": "warm",
+    "time_of_day": "morning"
+   }
+  },
+  "location_text": "",
+  "start_sec": 86.97,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null,
+  "viewpoint_azimuth_side": 1
+ },
+ {
+  "scene": 6,
+  "kind": "end_card",
+  "speaker": null,
+  "text": "",
+  "line_index": null,
+  "duration": 3.0,
+  "duration_breakdown": {
+   "voice_sec": 0.0,
+   "beat_sec": 0.0,
+   "action_lead_sec": 0.0,
+   "total_sec": 3.0
+  },
+  "duration_source": "end_card",
+  "duration_justification": null,
+  "event_ids": [],
+  "cue_validation": "graph",
+  "dropped_cues": [],
+  "voice_duration": 0.0,
+  "action_cues": [],
+  "scene_cues": [],
+  "actor": null,
+  "action_text": "",
+  "visible": [],
+  "shot_type": "establishing",
+  "shot_type_source": "default",
+  "camera_movement": "STATIC",
+  "camera_angle": null,
+  "camera_mode": "static_anchored",
+  "camera_mode_source": "planner:default",
+  "camera_mode_execution": "static",
+  "camera_mode_note": null,
+  "locomotion_direction": null,
+  "pairing_warning": null,
+  "duration_warning": null,
+  "is_reveal_shot": false,
+  "reveal_type": null,
+  "ots_subject": null,
+  "ots_counterpart": null,
+  "expression": null,
+  "costume_overrides": {},
+  "prop_holder": null,
+  "prop_kind": null,
+  "props": [],
+  "prop_holders": {},
+  "location_keyword": "",
+  "setting": "",
+  "mood": "warm",
+  "time_of_day": "day",
+  "v1_location": null,
+  "location_text": "",
+  "end_card_text": "“Kịch bản kiểm tra do ATLAS viết để thử độ đa dạng khung hình.”",
+  "end_card_secondary": "“Loop Test 02 — Chiếc chìa khóa đồng”",
+  "start_sec": 92.84,
+  "cut_before": true,
+  "is_hook_shot": false,
+  "hook_type": null,
+  "hook_warning": null,
+  "repeated_framing_warning": null
+ }
+]

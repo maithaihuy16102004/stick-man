@@ -1,0 +1,3307 @@
+{
+  "location": "LOC_DIVINE_FORGE",
+  "archetype": "FORGE",
+  "n_elements": 31,
+  "layers": {
+    "FG": 2,
+    "MG": 15,
+    "BG": 14
+  },
+  "element_kinds": [
+    "anvil",
+    "barrel",
+    "bellows",
+    "chimney",
+    "coal",
+    "crate",
+    "fire",
+    "furnace",
+    "hammer",
+    "hanging_tool",
+    "ingot",
+    "smoke",
+    "sparks",
+    "steam",
+    "stone_wall",
+    "tongs",
+    "tool_rack",
+    "water_surface",
+    "workbench"
+  ],
+  "point_lights": [
+    {
+      "id": "forge_mouth_glow",
+      "position": [
+        -3.2,
+        1.0,
+        -5.75
+      ],
+      "intensity": 1.2,
+      "falloff_k": 0.08,
+      "color": [
+        255,
+        140,
+        40
+      ]
+    }
+  ],
+  "validation": [],
+  "distinctness": {
+    "forge_only_kinds": [
+      "anvil",
+      "barrel",
+      "bellows",
+      "coal",
+      "crate",
+      "fire",
+      "furnace",
+      "hammer",
+      "hanging_tool",
+      "ingot",
+      "smoke",
+      "sparks",
+      "steam",
+      "stone_wall",
+      "tongs",
+      "tool_rack",
+      "water_surface",
+      "workbench"
+    ],
+    "street_kinds_absent_from_forge": [
+      "awning",
+      "bench",
+      "bush",
+      "cornice",
+      "distant_roofline",
+      "door",
+      "door_hood",
+      "door_step",
+      "facade_wall",
+      "gable_roof",
+      "kerb",
+      "lamp_head",
+      "lamp_post",
+      "motorbike",
+      "plinth",
+      "railing",
+      "railing_post",
+      "vertical_sign",
+      "window",
+      "window_lintel",
+      "window_sill"
+    ],
+    "shared_kinds": [
+      "chimney"
+    ],
+    "forge_n_kinds": 19
+  },
+  "viewpoints": {
+    "establishing": {
+      "camera_position": [
+        0.0,
+        2.733,
+        7.398
+      ],
+      "camera_target": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "frustum_kept": 31,
+      "frustum_culled": 0,
+      "fg_ok": true,
+      "fg_errors": [],
+      "mean_luminance": 53.45
+    },
+    "medium": {
+      "camera_position": [
+        0.0,
+        2.3,
+        4.8
+      ],
+      "camera_target": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "frustum_kept": 31,
+      "frustum_culled": 0,
+      "fg_ok": true,
+      "fg_errors": [],
+      "mean_luminance": 55.5
+    }
+  },
+  "pulse_clip_v2": {
+    "frames": 84,
+    "fps": 24,
+    "duration_s": 3.5,
+    "camera": "fixed medium viewpoint, no camera movement",
+    "record_shape": "Agent A exact producer shape (prop_id/state/holder, pixel position, intensity-scaled pixel radius)",
+    "bridge": {
+      "pixel_record": {
+        "prop_id": "PROP_LIGHTNING",
+        "intensity": 1.0,
+        "color": [
+          120,
+          180,
+          255
+        ],
+        "radius": 260.0,
+        "source_position": [
+          1063.406443680848,
+          520.1667662743569
+        ],
+        "state": "GRASPED",
+        "holder": "CHAR_ZEUS"
+      },
+      "world_record": {
+        "intensity": 1.0,
+        "color": [
+          120,
+          180,
+          255
+        ],
+        "radius": 1.5086100483396954,
+        "source_position": [
+          0.6000000000000006,
+          1.1999999999999997,
+          -2.5
+        ],
+        "position_space": "world",
+        "prop_id": "PROP_LIGHTNING",
+        "state": "GRASPED",
+        "holder": "CHAR_ZEUS"
+      },
+      "plane_depth": 7.381514530010542
+    },
+    "patch_centers_px": {
+      "anvil_top": [
+        1053.9,
+        556.5
+      ],
+      "floor_forge_pool": [
+        498.0,
+        664.6
+      ],
+      "floor_anvil": [
+        1067.7,
+        746.6
+      ]
+    },
+    "phase_summary": {
+      "anvil_top": {
+        "luminance": {
+          "before": 74.86,
+          "peak": 87.63,
+          "after": 74.86,
+          "peak_minus_before": 12.77,
+          "after_minus_before": 0.0
+        },
+        "blue_minus_red": {
+          "before": -47.03,
+          "peak": -45.03,
+          "after": -47.03,
+          "peak_minus_before": 2.0,
+          "after_minus_before": 0.0
+        }
+      },
+      "floor_forge_pool": {
+        "luminance": {
+          "before": 60.7,
+          "peak": 61.0,
+          "after": 60.7,
+          "peak_minus_before": 0.3,
+          "after_minus_before": 0.0
+        },
+        "blue_minus_red": {
+          "before": -28.23,
+          "peak": -27.96,
+          "after": -28.23,
+          "peak_minus_before": 0.27,
+          "after_minus_before": 0.0
+        }
+      },
+      "floor_anvil": {
+        "luminance": {
+          "before": 47.43,
+          "peak": 48.45,
+          "after": 47.43,
+          "peak_minus_before": 1.02,
+          "after_minus_before": 0.0
+        },
+        "blue_minus_red": {
+          "before": -13.05,
+          "peak": -12.22,
+          "after": -13.05,
+          "peak_minus_before": 0.83,
+          "after_minus_before": 0.0
+        }
+      }
+    },
+    "frames_measured": [
+      {
+        "frame": 0,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 1,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 2,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 3,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 4,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 5,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 6,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 7,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 8,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 9,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 10,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 11,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 12,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 13,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 14,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 15,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 16,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 17,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 18,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 19,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 20,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 21,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 22,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 23,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 24,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 25,
+        "intensity": 0.0833,
+        "world_radius": 0.1257,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 26,
+        "intensity": 0.1667,
+        "world_radius": 0.2514,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.53,
+              53.1
+            ],
+            "luminance": 74.92,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 27,
+        "intensity": 0.25,
+        "world_radius": 0.3772,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.3,
+              71.53,
+              53.51
+            ],
+            "luminance": 75.11,
+            "blue_minus_red": -46.8
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.69,
+              41.33
+            ],
+            "luminance": 47.46,
+            "blue_minus_red": -13.02
+          }
+        }
+      },
+      {
+        "frame": 28,
+        "intensity": 0.3333,
+        "world_radius": 0.5029,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.44,
+              71.67,
+              53.54
+            ],
+            "luminance": 75.21,
+            "blue_minus_red": -46.9
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.69,
+              41.34
+            ],
+            "luminance": 47.46,
+            "blue_minus_red": -13.01
+          }
+        }
+      },
+      {
+        "frame": 29,
+        "intensity": 0.4167,
+        "world_radius": 0.6286,
+        "mean_luminance": 55.51,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              101.17,
+              72.23,
+              54.49
+            ],
+            "luminance": 75.96,
+            "blue_minus_red": -46.68
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.13,
+              47.41
+            ],
+            "luminance": 60.72,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.38,
+              46.69,
+              41.4
+            ],
+            "luminance": 47.49,
+            "blue_minus_red": -12.98
+          }
+        }
+      },
+      {
+        "frame": 30,
+        "intensity": 0.5,
+        "world_radius": 0.7543,
+        "mean_luminance": 55.53,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              101.89,
+              73.23,
+              54.92
+            ],
+            "luminance": 76.68,
+            "blue_minus_red": -46.96
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.13,
+              47.41
+            ],
+            "luminance": 60.72,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.38,
+              46.69,
+              41.74
+            ],
+            "luminance": 47.6,
+            "blue_minus_red": -12.64
+          }
+        }
+      },
+      {
+        "frame": 31,
+        "intensity": 0.5833,
+        "world_radius": 0.88,
+        "mean_luminance": 55.56,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              102.89,
+              74.14,
+              56.34
+            ],
+            "luminance": 77.79,
+            "blue_minus_red": -46.55
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.67,
+              59.13,
+              47.41
+            ],
+            "luminance": 60.73,
+            "blue_minus_red": -28.26
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.38,
+              46.81,
+              41.84
+            ],
+            "luminance": 47.68,
+            "blue_minus_red": -12.54
+          }
+        }
+      },
+      {
+        "frame": 32,
+        "intensity": 0.6667,
+        "world_radius": 1.0057,
+        "mean_luminance": 55.61,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              103.92,
+              75.32,
+              57.7
+            ],
+            "luminance": 78.98,
+            "blue_minus_red": -46.22
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.67,
+              59.13,
+              47.48
+            ],
+            "luminance": 60.76,
+            "blue_minus_red": -28.18
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.43,
+              47.06,
+              42.05
+            ],
+            "luminance": 47.85,
+            "blue_minus_red": -12.38
+          }
+        }
+      },
+      {
+        "frame": 33,
+        "intensity": 0.75,
+        "world_radius": 1.1315,
+        "mean_luminance": 55.63,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              105.5,
+              77.2,
+              59.54
+            ],
+            "luminance": 80.75,
+            "blue_minus_red": -45.97
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.71,
+              59.14,
+              47.55
+            ],
+            "luminance": 60.8,
+            "blue_minus_red": -28.16
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.5,
+              47.15,
+              42.26
+            ],
+            "luminance": 47.97,
+            "blue_minus_red": -12.24
+          }
+        }
+      },
+      {
+        "frame": 34,
+        "intensity": 0.8333,
+        "world_radius": 1.2572,
+        "mean_luminance": 55.67,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              107.42,
+              79.1,
+              61.71
+            ],
+            "luminance": 82.74,
+            "blue_minus_red": -45.71
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.77,
+              59.29,
+              47.7
+            ],
+            "luminance": 60.92,
+            "blue_minus_red": -28.07
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.53,
+              47.15,
+              42.3
+            ],
+            "luminance": 47.99,
+            "blue_minus_red": -12.23
+          }
+        }
+      },
+      {
+        "frame": 35,
+        "intensity": 0.9167,
+        "world_radius": 1.3829,
+        "mean_luminance": 55.71,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              109.3,
+              81.56,
+              64.14
+            ],
+            "luminance": 85.0,
+            "blue_minus_red": -45.17
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.81,
+              59.32,
+              47.79
+            ],
+            "luminance": 60.97,
+            "blue_minus_red": -28.02
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.81,
+              47.43,
+              42.58
+            ],
+            "luminance": 48.27,
+            "blue_minus_red": -12.23
+          }
+        }
+      },
+      {
+        "frame": 36,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 37,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 38,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 39,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 40,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 41,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 42,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 43,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 44,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 45,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 46,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 47,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 48,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 49,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 50,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 51,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 52,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 53,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 54,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 55,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 56,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 57,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 58,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 59,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 60,
+        "intensity": 1.0,
+        "world_radius": 1.5086,
+        "mean_luminance": 55.79,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              111.92,
+              84.08,
+              66.89
+            ],
+            "luminance": 87.63,
+            "blue_minus_red": -45.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.82,
+              59.32,
+              47.85
+            ],
+            "luminance": 61.0,
+            "blue_minus_red": -27.96
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.98,
+              47.59,
+              42.77
+            ],
+            "luminance": 48.45,
+            "blue_minus_red": -12.22
+          }
+        }
+      },
+      {
+        "frame": 61,
+        "intensity": 0.9167,
+        "world_radius": 1.3829,
+        "mean_luminance": 55.71,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              109.3,
+              81.56,
+              64.14
+            ],
+            "luminance": 85.0,
+            "blue_minus_red": -45.17
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.81,
+              59.32,
+              47.79
+            ],
+            "luminance": 60.97,
+            "blue_minus_red": -28.02
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.81,
+              47.43,
+              42.58
+            ],
+            "luminance": 48.27,
+            "blue_minus_red": -12.23
+          }
+        }
+      },
+      {
+        "frame": 62,
+        "intensity": 0.8333,
+        "world_radius": 1.2572,
+        "mean_luminance": 55.67,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              107.42,
+              79.1,
+              61.71
+            ],
+            "luminance": 82.74,
+            "blue_minus_red": -45.71
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.77,
+              59.29,
+              47.7
+            ],
+            "luminance": 60.92,
+            "blue_minus_red": -28.07
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.53,
+              47.15,
+              42.3
+            ],
+            "luminance": 47.99,
+            "blue_minus_red": -12.23
+          }
+        }
+      },
+      {
+        "frame": 63,
+        "intensity": 0.75,
+        "world_radius": 1.1315,
+        "mean_luminance": 55.63,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              105.5,
+              77.2,
+              59.54
+            ],
+            "luminance": 80.75,
+            "blue_minus_red": -45.97
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.71,
+              59.14,
+              47.55
+            ],
+            "luminance": 60.8,
+            "blue_minus_red": -28.16
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.5,
+              47.15,
+              42.26
+            ],
+            "luminance": 47.97,
+            "blue_minus_red": -12.24
+          }
+        }
+      },
+      {
+        "frame": 64,
+        "intensity": 0.6667,
+        "world_radius": 1.0057,
+        "mean_luminance": 55.61,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              103.92,
+              75.32,
+              57.7
+            ],
+            "luminance": 78.98,
+            "blue_minus_red": -46.22
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.67,
+              59.13,
+              47.48
+            ],
+            "luminance": 60.76,
+            "blue_minus_red": -28.18
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.43,
+              47.06,
+              42.05
+            ],
+            "luminance": 47.85,
+            "blue_minus_red": -12.38
+          }
+        }
+      },
+      {
+        "frame": 65,
+        "intensity": 0.5833,
+        "world_radius": 0.88,
+        "mean_luminance": 55.56,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              102.89,
+              74.14,
+              56.34
+            ],
+            "luminance": 77.79,
+            "blue_minus_red": -46.55
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.67,
+              59.13,
+              47.41
+            ],
+            "luminance": 60.73,
+            "blue_minus_red": -28.26
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.38,
+              46.81,
+              41.84
+            ],
+            "luminance": 47.68,
+            "blue_minus_red": -12.54
+          }
+        }
+      },
+      {
+        "frame": 66,
+        "intensity": 0.5,
+        "world_radius": 0.7543,
+        "mean_luminance": 55.53,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              101.89,
+              73.23,
+              54.92
+            ],
+            "luminance": 76.68,
+            "blue_minus_red": -46.96
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.13,
+              47.41
+            ],
+            "luminance": 60.72,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.38,
+              46.69,
+              41.74
+            ],
+            "luminance": 47.6,
+            "blue_minus_red": -12.64
+          }
+        }
+      },
+      {
+        "frame": 67,
+        "intensity": 0.4167,
+        "world_radius": 0.6286,
+        "mean_luminance": 55.51,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              101.17,
+              72.23,
+              54.49
+            ],
+            "luminance": 75.96,
+            "blue_minus_red": -46.68
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.13,
+              47.41
+            ],
+            "luminance": 60.72,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.38,
+              46.69,
+              41.4
+            ],
+            "luminance": 47.49,
+            "blue_minus_red": -12.98
+          }
+        }
+      },
+      {
+        "frame": 68,
+        "intensity": 0.3333,
+        "world_radius": 0.5029,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.44,
+              71.67,
+              53.54
+            ],
+            "luminance": 75.21,
+            "blue_minus_red": -46.9
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.69,
+              41.34
+            ],
+            "luminance": 47.46,
+            "blue_minus_red": -13.01
+          }
+        }
+      },
+      {
+        "frame": 69,
+        "intensity": 0.25,
+        "world_radius": 0.3772,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.3,
+              71.53,
+              53.51
+            ],
+            "luminance": 75.11,
+            "blue_minus_red": -46.8
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.69,
+              41.33
+            ],
+            "luminance": 47.46,
+            "blue_minus_red": -13.02
+          }
+        }
+      },
+      {
+        "frame": 70,
+        "intensity": 0.1667,
+        "world_radius": 0.2514,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.53,
+              53.1
+            ],
+            "luminance": 74.92,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 71,
+        "intensity": 0.0833,
+        "world_radius": 0.1257,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 72,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 73,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 74,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 75,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 76,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 77,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 78,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 79,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 80,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 81,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 82,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      },
+      {
+        "frame": 83,
+        "intensity": 0.0,
+        "world_radius": 0.0,
+        "mean_luminance": 55.5,
+        "patches": {
+          "anvil_top": {
+            "mean_rgb": [
+              100.14,
+              71.34,
+              53.1
+            ],
+            "luminance": 74.86,
+            "blue_minus_red": -47.03
+          },
+          "floor_forge_pool": {
+            "mean_rgb": [
+              75.63,
+              59.07,
+              47.41
+            ],
+            "luminance": 60.7,
+            "blue_minus_red": -28.23
+          },
+          "floor_anvil": {
+            "mean_rgb": [
+              54.35,
+              46.63,
+              41.3
+            ],
+            "luminance": 47.43,
+            "blue_minus_red": -13.05
+          }
+        }
+      }
+    ],
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_frames": "84"
+        }
+      ],
+      "format": {
+        "duration": "3.500000"
+      }
+    }
+  },
+  "sparks_clip": {
+    "frames": 48,
+    "fps": 24,
+    "duration_s": 2.0,
+    "differing_px_vs_frame0": [
+      0,
+      754,
+      858,
+      919,
+      917,
+      935,
+      953,
+      967,
+      957,
+      943,
+      960,
+      954,
+      969,
+      958,
+      916,
+      921,
+      856,
+      697,
+      0,
+      754,
+      858,
+      919,
+      917,
+      935,
+      953,
+      967,
+      957,
+      943,
+      960,
+      954,
+      969,
+      958,
+      916,
+      921,
+      856,
+      697,
+      0,
+      754,
+      858,
+      919,
+      917,
+      935,
+      953,
+      967,
+      957,
+      943,
+      960,
+      954
+    ],
+    "determinism_frame9_bytes_equal": true,
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_frames": "48"
+        }
+      ],
+      "format": {
+        "duration": "2.000000"
+      }
+    }
+  },
+  "staging_composites": {
+    "cyclops_world_pos": [
+      1.7,
+      0.0,
+      -3.2
+    ],
+    "handover_world_pos": {
+      "cyclops": [
+        1.6,
+        0.0,
+        -3.0
+      ],
+      "zeus": [
+        -0.5,
+        0.0,
+        -2.8
+      ]
+    },
+    "cyclops_scale_note": "1.35x staging (A's staging value; no canonical Cyclops scale declared)",
+    "bolt_grip_px": [
+      1045.6,
+      582.9
+    ],
+    "glow_center_px": [
+      1046.0,
+      564.9
+    ],
+    "glow_world_position": [
+      0.526,
+      0.872,
+      -2.845
+    ],
+    "glow_world_radius": 1.589,
+    "character_glow_tint": "NOT APPLIED (ATLAS product_renderer wiring pending)"
+  }
+}

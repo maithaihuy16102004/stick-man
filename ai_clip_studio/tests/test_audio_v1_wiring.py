@@ -1710,9 +1710,14 @@ class TestRound6Audio(unittest.TestCase):
         kinds = sorted(s["synth_kind"] for s in rep["segments"])
         self.assertEqual(kinds, ["metal_strike", "stone_crack"])
         bed_kinds = sorted(b["synth_kind"] for b in rep["beds"])
+        # Round 28: comma lists split into layers, so "Birds,
+        # distant village sounds" renders BOTH beds; before, the
+        # whole-string match rendered street_bed only and silently
+        # dropped the birds the script names.
         self.assertEqual(
             bed_kinds,
-            ["crackle_bed", "drip_bed", "room_tone", "street_bed"])
+            ["birds_bed", "crackle_bed", "drip_bed", "room_tone",
+             "street_bed"])
         self.assertEqual(rep["unmapped_cues"], [])
 
     def test_location_ambience_requires_location_based_mode(self):
