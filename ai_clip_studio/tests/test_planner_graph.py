@@ -124,9 +124,13 @@ class TestGraphPlans(unittest.TestCase):
         # "nâng" lifts recovered by the two-hand vocabulary) +
         # SC02_SH03 (expression-hold only, from the EXPRESSION
         # field wiring).
+        # 40 now (Action System Phase 2, 2026-11-17): SC09_SH01
+        # joins the list — its APPEAR + WALK events compile under
+        # Phase 2 (verified against the pre-Phase-2 tree, whose
+        # 39-shot list lacks SC09_SH01 exactly).
         with_events = [s for s in wired
                        if s["kind"] != "action" and s["event_ids"]]
-        self.assertEqual(len(with_events), 39)
+        self.assertEqual(len(with_events), 40)
         for shot in wired:
             self.assertEqual(shot["cue_validation"], "graph")
 

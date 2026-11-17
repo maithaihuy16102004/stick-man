@@ -1,0 +1,375 @@
+{
+  "analysis": {
+    "analysis_id": "analysis-06192a10c4",
+    "script_hash": "cbca96d522c8049b103f9e7f19ca14062c3a25256b89125b9d36668fcd133216",
+    "planner": "gemini",
+    "planner_detail": "Gemini gemini-3.1-flash-lite analysed the script (7 lines, 2 characters)",
+    "package": {
+      "characters": [
+        {
+          "name": "An",
+          "description": "thanh niên trẻ, mặc áo xanh dương",
+          "voice_hint": "giọng nam",
+          "jacket_color": "#0000FF",
+          "height_px": 560,
+          "template": "male",
+          "body_variant": "slim",
+          "costume": "none",
+          "hair_style": "short",
+          "hat": "none",
+          "moustache_style": "none",
+          "glasses": false
+        },
+        {
+          "name": "Bà Cụ",
+          "description": "bà lão tóc bạc, mặc áo nâu",
+          "voice_hint": "giọng nữ",
+          "jacket_color": "#8B4513",
+          "height_px": 540,
+          "template": "elderly",
+          "body_variant": "slim",
+          "costume": "none",
+          "hair_style": "none",
+          "hat": "none",
+          "moustache_style": "none",
+          "glasses": false
+        }
+      ],
+      "locations": [
+        "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+        "Trạm xe buýt, mưa nhẹ dần."
+      ],
+      "scenes": [
+        {
+          "number": 1,
+          "title": "TRẠM XE BUÝT ĐÊM MƯA",
+          "setting": "Trạm xe buýt đêm mưa, đèn vàng, đường ướt.",
+          "action_text": "An chạy vào trạm, tay ôm chặt chiếc ô đỏ. Bên cạnh, một bà cụ run run, không có ô.",
+          "audio_text": "Mưa rơi nhẹ, tiếng xe buýt xa xa.",
+          "animation_reqs": "An chạy vào, đưa ô cho bà cụ, bà cụ cười.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "action_lead_sec": 1.8,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Đêm mưa, An chạy vào trạm xe buýt, tay ôm chặt chiếc ô đỏ."
+            },
+            {
+              "speaker": "An",
+              "kind": "dialogue",
+              "text": "May quá, còn kịp chuyến cuối."
+            },
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Bên cạnh, một bà cụ run run, không có ô."
+            },
+            {
+              "speaker": "An",
+              "kind": "dialogue",
+              "text": "Bà ơi, bà cầm ô của cháu đi."
+            }
+          ],
+          "location": {
+            "setting": "Trạm xe buýt đêm mưa, đèn vàng",
+            "location_keyword": "rainy_street",
+            "mood": "cold",
+            "time_of_day": "night"
+          }
+        },
+        {
+          "number": 2,
+          "title": "TẤM VÉ SỐ",
+          "setting": "Trạm xe buýt, mưa nhẹ dần.",
+          "action_text": "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước.",
+          "audio_text": "Mưa nhẹ dần, tiếng cười ấm áp.",
+          "animation_reqs": "Bà Cụ đưa vé số cho An, An ngạc nhiên rồi cười.",
+          "action_cues": [
+            "smile"
+          ],
+          "action_lead_sec": 0.6,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước."
+            },
+            {
+              "speaker": "Bà Cụ",
+              "kind": "dialogue",
+              "text": "Cảm ơn cháu, chiếc ô này đổi lấy may mắn nhé."
+            },
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "An sững người — tấm vé số trúng giải, chỉ vì một chiếc ô đỏ."
+            }
+          ],
+          "location": {
+            "setting": "Trạm xe buýt, mưa nhẹ dần",
+            "location_keyword": "rainy_street",
+            "mood": "warm",
+            "time_of_day": "night"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S1A",
+          "scene": 1,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 1.8
+        },
+        {
+          "shot_id": "S1L1",
+          "scene": 1,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Đêm mưa, An chạy vào trạm xe buýt, tay ôm chặt chiếc ô đỏ.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S1L2",
+          "scene": 1,
+          "kind": "dialogue",
+          "speaker": "An",
+          "text": "May quá, còn kịp chuyến cuối.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S1L3",
+          "scene": 1,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Bên cạnh, một bà cụ run run, không có ô.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S1L4",
+          "scene": 1,
+          "kind": "dialogue",
+          "speaker": "An",
+          "text": "Bà ơi, bà cầm ô của cháu đi.",
+          "action_cues": [
+            "run",
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S2A",
+          "scene": 2,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "smile"
+          ],
+          "estimated_sec": 0.6
+        },
+        {
+          "shot_id": "S2L6",
+          "scene": 2,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Bà Cụ cười, đưa An tấm vé số trúng giải tuần trước.",
+          "action_cues": [
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S2L7",
+          "scene": 2,
+          "kind": "dialogue",
+          "speaker": "Bà Cụ",
+          "text": "Cảm ơn cháu, chiếc ô này đổi lấy may mắn nhé.",
+          "action_cues": [
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S2L8",
+          "scene": 2,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "An sững người — tấm vé số trúng giải, chỉ vì một chiếc ô đỏ.",
+          "action_cues": [
+            "smile"
+          ],
+          "estimated_sec": 4.0
+        }
+      ],
+      "audio_events": [
+        {
+          "event": "run",
+          "scene": 1,
+          "at_seconds": 17.8
+        },
+        {
+          "event": "smile",
+          "scene": 1,
+          "at_seconds": 17.8
+        },
+        {
+          "event": "smile",
+          "scene": 2,
+          "at_seconds": 30.4
+        }
+      ],
+      "gemini_shots": [
+        {
+          "scene": 1,
+          "line_index": 1,
+          "shot_type": "establishing",
+          "purpose": "Giới thiệu An chạy vào trạm xe buýt"
+        },
+        {
+          "scene": 1,
+          "line_index": 2,
+          "shot_type": "medium",
+          "purpose": "An nói chuyện"
+        },
+        {
+          "scene": 1,
+          "line_index": 3,
+          "shot_type": "medium",
+          "purpose": "Giới thiệu bà cụ"
+        },
+        {
+          "scene": 1,
+          "line_index": 4,
+          "shot_type": "close_up",
+          "purpose": "An đưa ô cho bà cụ"
+        },
+        {
+          "scene": 2,
+          "line_index": 5,
+          "shot_type": "medium",
+          "purpose": "Bà cụ đưa vé số"
+        },
+        {
+          "scene": 2,
+          "line_index": 6,
+          "shot_type": "medium",
+          "purpose": "Bà cụ nói lời cảm ơn"
+        },
+        {
+          "scene": 2,
+          "line_index": 7,
+          "shot_type": "reaction",
+          "purpose": "An sững người vì tấm vé số"
+        }
+      ],
+      "gemini_sfx": [
+        {
+          "event": "rain_start",
+          "scene": 1,
+          "note": "Tiếng mưa rơi"
+        },
+        {
+          "event": "foot_contact",
+          "scene": 1,
+          "note": "Tiếng bước chân An"
+        },
+        {
+          "event": "character_reaction",
+          "scene": 2,
+          "note": "Tiếng cười ấm áp"
+        }
+      ],
+      "hook": "Đêm mưa, An chạy vào trạm xe buýt, tay ôm chặt chiếc ô đỏ.",
+      "twist": "An sững người — tấm vé số trúng giải, chỉ vì một chiếc ô đỏ."
+    },
+    "note": "planner is 'gemini' only when a real Gemini call produced the plan; 'fallback' is the labelled local planner."
+  },
+  "preflight": {
+    "passed": false,
+    "planner": "gemini",
+    "checks": [
+      {
+        "name": "script_hash",
+        "passed": true,
+        "detail": "hash matches the ProductionRequest"
+      },
+      {
+        "name": "language",
+        "passed": true,
+        "detail": "language=vi-VN (must be vi-VN for publishing)"
+      },
+      {
+        "name": "output_config",
+        "passed": true,
+        "detail": "1920x1080@24fps (must be 1920x1080@24)"
+      },
+      {
+        "name": "loudness",
+        "passed": true,
+        "detail": "loudness -14.0 LUFS (target -14)"
+      },
+      {
+        "name": "assets",
+        "passed": true,
+        "detail": "all assets present"
+      },
+      {
+        "name": "voices",
+        "passed": false,
+        "detail": "voices not in registry: ['An', 'Bà Cụ', 'narrator']"
+      },
+      {
+        "name": "timeline_duration",
+        "passed": true,
+        "detail": "total 32.27s"
+      },
+      {
+        "name": "timeline_measured",
+        "passed": true,
+        "detail": "durations are ESTIMATED — allowed only for planning, measure real TTS before rendering"
+      },
+      {
+        "name": "plan_has_scenes",
+        "passed": true,
+        "detail": "2 scene(s)"
+      },
+      {
+        "name": "plan_has_characters",
+        "passed": true,
+        "detail": "2 character(s): An, Bà Cụ"
+      },
+      {
+        "name": "plan_has_shots",
+        "passed": true,
+        "detail": "9 shot(s) planned"
+      },
+      {
+        "name": "plan_has_hook_and_twist",
+        "passed": true,
+        "detail": "hook + twist identified by the planner"
+      }
+    ]
+  }
+}

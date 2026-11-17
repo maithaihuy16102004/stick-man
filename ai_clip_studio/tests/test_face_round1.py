@@ -103,7 +103,11 @@ class TestEyeCountDerivation(unittest.TestCase):
         self.assertEqual(_traits(name="Zeus", role="thần")["eye_count"], 2)
         self.assertEqual(_traits()["eye_count"], 2)
 
-    def test_validator_accepts_one_or_two_only(self):
+    def test_validator_accepts_one_two_or_three(self):
+        # 2026-11-17: three eyes became a supported general face
+        # trait (a smaller vertical eye on the forehead above the
+        # normal pair); the validator accepts 1, 2 and 3, and drops
+        # anything else.
         blocks, dropped = validate_trait_blocks({"characters": [{
             "name": "A", "identity_id": "A",
             "render_traits": {"template": "male", "eye_count": 1}}]})
@@ -113,6 +117,12 @@ class TestEyeCountDerivation(unittest.TestCase):
         blocks, dropped = validate_trait_blocks({"characters": [{
             "name": "B", "identity_id": "B",
             "render_traits": {"template": "male", "eye_count": 3}}]})
+        self.assertEqual(
+            blocks["characters"][0]["render_traits"]["eye_count"], 3)
+        self.assertEqual(dropped, [])
+        blocks, dropped = validate_trait_blocks({"characters": [{
+            "name": "C", "identity_id": "C",
+            "render_traits": {"template": "male", "eye_count": 4}}]})
         self.assertNotIn(
             "eye_count", blocks["characters"][0]["render_traits"])
         self.assertTrue(any("eye_count" in d for d in dropped))
@@ -144,9 +154,13 @@ class TestEyeCountWiring(unittest.TestCase):
         self.assertEqual(one.eye_count, 1)
         two = map_character({"name": "Y", "template": "male"}, 1)
         self.assertEqual(two.eye_count, 2)
+        # 2026-11-17: three eyes is a supported general trait.
+        three = map_character(
+            {"name": "Z", "template": "male", "eye_count": 3}, 2)
+        self.assertEqual(three.eye_count, 3)
         with self.assertRaises(ValueError):
             map_character(
-                {"name": "Z", "template": "male", "eye_count": 3}, 2)
+                {"name": "W", "template": "male", "eye_count": 4}, 3)
 
     def test_zeus_cyclops_is_one_eyed(self):
         path = os.path.join(
