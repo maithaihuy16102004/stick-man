@@ -1,0 +1,365 @@
+{
+  "diversity": {
+    "total_shots": 14,
+    "num_shot_types": 5,
+    "shot_types": [
+      "establishing",
+      "medium",
+      "object_insert",
+      "reaction",
+      "tracking"
+    ],
+    "counts": {
+      "tracking": 4,
+      "medium": 3,
+      "establishing": 2,
+      "object_insert": 1,
+      "reaction": 4
+    },
+    "has_close_up": true,
+    "has_insert": true,
+    "has_reaction": true,
+    "has_tracking": true,
+    "has_establishing": true
+  },
+  "shots": [
+    {
+      "narrative_purpose": "camera tracks alongside the moving character, keeping them in the same third of frame",
+      "subject": "speaker",
+      "shot_type": "tracking",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "subject_left_third",
+        "headroom",
+        "motion_continuity"
+      ],
+      "transition": "cut",
+      "duration": 3.42,
+      "scene_number": 1,
+      "speaker": "lustig",
+      "start": 0.0,
+      "end": 3.42,
+      "focus_char": "lustig",
+      "frame_mid": 41
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.332,
+      "scene_number": 1,
+      "speaker": "lustig",
+      "start": 3.42,
+      "end": 4.752,
+      "focus_char": "lustig",
+      "frame_mid": 98
+    },
+    {
+      "narrative_purpose": "camera tracks alongside the moving character, keeping them in the same third of frame",
+      "subject": "speaker",
+      "shot_type": "tracking",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "subject_left_third",
+        "headroom",
+        "motion_continuity"
+      ],
+      "transition": "cut",
+      "duration": 1.0,
+      "scene_number": 2,
+      "speaker": "lustig",
+      "start": 4.752,
+      "end": 5.752,
+      "focus_char": "lustig",
+      "frame_mid": 126
+    },
+    {
+      "narrative_purpose": "establish both characters and the space between them before the exchange",
+      "subject": "two_shot",
+      "shot_type": "establishing",
+      "camera": {
+        "scale": 1.0,
+        "focus_target": "two_shot_center",
+        "center_rule": "center"
+      },
+      "focus_target": "two_shot_center",
+      "composition_rules": [
+        "wide_frame",
+        "horizon_upper_third",
+        "depth_layers"
+      ],
+      "transition": "cut",
+      "duration": 0.4,
+      "scene_number": 2,
+      "speaker": "lustig",
+      "start": 5.752,
+      "end": 6.152,
+      "focus_char": "lustig",
+      "frame_mid": 142
+    },
+    {
+      "narrative_purpose": "show the exchanged object clearly in the hands",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 0.4,
+      "scene_number": 2,
+      "speaker": "lustig",
+      "start": 6.152,
+      "end": 6.552,
+      "focus_char": "lustig",
+      "frame_mid": 152
+    },
+    {
+      "narrative_purpose": "close-up reaction of the receiver as the object changes hands",
+      "subject": "receiver",
+      "shot_type": "reaction",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "eye_line",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 0.4,
+      "scene_number": 2,
+      "speaker": "lustig",
+      "start": 6.552,
+      "end": 6.952,
+      "focus_char": "lustig",
+      "frame_mid": 162
+    },
+    {
+      "narrative_purpose": "close-up reaction to what was seen, found, or felt",
+      "subject": "speaker",
+      "shot_type": "reaction",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "eye_line",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.968,
+      "scene_number": 2,
+      "speaker": "dealer",
+      "start": 6.952,
+      "end": 8.92,
+      "focus_char": "dealer",
+      "frame_mid": 190
+    },
+    {
+      "narrative_purpose": "camera tracks alongside the moving character, keeping them in the same third of frame",
+      "subject": "speaker",
+      "shot_type": "tracking",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "subject_left_third",
+        "headroom",
+        "motion_continuity"
+      ],
+      "transition": "cut",
+      "duration": 2.6,
+      "scene_number": 3,
+      "speaker": "lustig",
+      "start": 8.92,
+      "end": 11.52,
+      "focus_char": "lustig",
+      "frame_mid": 245
+    },
+    {
+      "narrative_purpose": "wide shot of the arrival place and the vehicle entering the frame",
+      "subject": "scene",
+      "shot_type": "establishing",
+      "camera": {
+        "scale": 1.0,
+        "focus_target": "two_shot_center",
+        "center_rule": "center"
+      },
+      "focus_target": "two_shot_center",
+      "composition_rules": [
+        "wide_frame",
+        "horizon_upper_third",
+        "depth_layers"
+      ],
+      "transition": "cut",
+      "duration": 0.7,
+      "scene_number": 3,
+      "speaker": "lustig",
+      "start": 11.52,
+      "end": 12.22,
+      "focus_char": "lustig",
+      "frame_mid": 284
+    },
+    {
+      "narrative_purpose": "medium shot of the character as the vehicle arrives / the character boards",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 0.7,
+      "scene_number": 3,
+      "speaker": "lustig",
+      "start": 12.22,
+      "end": 12.92,
+      "focus_char": "lustig",
+      "frame_mid": 301
+    },
+    {
+      "narrative_purpose": "medium shot of the character looking / searching",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 2.096,
+      "scene_number": 4,
+      "speaker": "dealer",
+      "start": 12.92,
+      "end": 15.016,
+      "focus_char": "dealer",
+      "frame_mid": 335
+    },
+    {
+      "narrative_purpose": "close-up reaction to what was seen, found, or felt",
+      "subject": "speaker",
+      "shot_type": "reaction",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "eye_line",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 2.096,
+      "scene_number": 4,
+      "speaker": "dealer",
+      "start": 15.016,
+      "end": 17.112,
+      "focus_char": "dealer",
+      "frame_mid": 385
+    },
+    {
+      "narrative_purpose": "camera tracks alongside the moving character, keeping them in the same third of frame",
+      "subject": "speaker",
+      "shot_type": "tracking",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "subject_left_third",
+        "headroom",
+        "motion_continuity"
+      ],
+      "transition": "cut",
+      "duration": 2.4,
+      "scene_number": 5,
+      "speaker": "lustig",
+      "start": 17.112,
+      "end": 19.512,
+      "focus_char": "lustig",
+      "frame_mid": 439
+    },
+    {
+      "narrative_purpose": "close-up reaction to what was seen, found, or felt",
+      "subject": "speaker",
+      "shot_type": "reaction",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "eye_line",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.892,
+      "scene_number": 5,
+      "speaker": "dealer",
+      "start": 19.512,
+      "end": 21.404,
+      "focus_char": "dealer2",
+      "frame_mid": 490
+    }
+  ],
+  "font_px": 64,
+  "font_uniform": true
+}

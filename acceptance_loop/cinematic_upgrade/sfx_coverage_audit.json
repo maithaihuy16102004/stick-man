@@ -1,0 +1,262 @@
+{
+  "job_id": "req_b741afd59822",
+  "question": "Script declares 7 explicit SFX events; production reported 18 SFX events. Explain.",
+  "answer": "The stage message counted CUES, not SFX. 18 V1 cues = 7 SFX + 5 AMBIENCE + 6 BGM. Exactly the 7 explicit script SFX were rendered as sound events; no SFX was invented. The 11 non-SFX cues render as continuous beds (12 bed segments: beds split by scene), not as events.",
+  "counts": {
+    "SFX": {
+      "total": 7,
+      "rendered": 7,
+      "unrendered": 0
+    },
+    "AMBIENCE": {
+      "total": 5,
+      "rendered": 5,
+      "unrendered": 0
+    },
+    "BGM": {
+      "total": 6,
+      "rendered": 6,
+      "unrendered": 0
+    }
+  },
+  "total_cues": 18,
+  "rendered_cues": 18,
+  "bed_segments": 12,
+  "beds": [
+    {
+      "stem": "ambience",
+      "synth_kind": "march_bed",
+      "start": 0.0,
+      "end": 17.14,
+      "gain_db": -20.0
+    },
+    {
+      "stem": "ambience",
+      "synth_kind": "street_bed",
+      "start": 0.0,
+      "end": 17.14,
+      "gain_db": -20.0
+    },
+    {
+      "stem": "music",
+      "synth_kind": "music_pad",
+      "start": 0.0,
+      "end": 17.14,
+      "gain_db": -18.0
+    },
+    {
+      "stem": "music",
+      "synth_kind": "music_pad",
+      "start": 17.14,
+      "end": 27.41,
+      "gain_db": -18.0
+    },
+    {
+      "stem": "ambience",
+      "synth_kind": "room_tone",
+      "start": 27.41,
+      "end": 40.71,
+      "gain_db": -26.0
+    },
+    {
+      "stem": "music",
+      "synth_kind": "music_pad",
+      "start": 27.41,
+      "end": 40.71,
+      "gain_db": -18.0
+    },
+    {
+      "stem": "ambience",
+      "synth_kind": "street_bed",
+      "start": 40.71,
+      "end": 52.86,
+      "gain_db": -20.0
+    },
+    {
+      "stem": "music",
+      "synth_kind": "music_pad",
+      "start": 40.71,
+      "end": 52.86,
+      "gain_db": -24.0
+    },
+    {
+      "stem": "ambience",
+      "synth_kind": "wind_bed",
+      "start": 52.86,
+      "end": 65.49,
+      "gain_db": -22.0
+    },
+    {
+      "stem": "music",
+      "synth_kind": "music_pad",
+      "start": 52.86,
+      "end": 65.49,
+      "gain_db": -18.0
+    },
+    {
+      "stem": "ambience",
+      "synth_kind": "artillery_rumble",
+      "start": 65.49,
+      "end": 80.07,
+      "gain_db": -16.0
+    },
+    {
+      "stem": "music",
+      "synth_kind": "music_pad",
+      "start": 65.49,
+      "end": 80.07,
+      "gain_db": -24.0
+    }
+  ],
+  "explicit_sfx_events": [
+    {
+      "cue_id": "SFX_001",
+      "cue_name": "Wallet opening",
+      "at_seconds": 1.165,
+      "end_seconds": 1.565,
+      "sfx": "SOFT_RUSTLE",
+      "category": "foley",
+      "gain_db": -22.0,
+      "source": "synthesised",
+      "anchor_method": "action_event",
+      "anchor_event_id": "SC01_SH02_ACT03",
+      "synthesis": "synthesised: soft cloth/leather rustle (bandpass 2500 Hz noise, ffmpeg lavfi)"
+    },
+    {
+      "cue_id": "SFX_002",
+      "cue_name": "Map reveal",
+      "at_seconds": 24.02,
+      "end_seconds": 24.62,
+      "sfx": "PAPER_RUSTLE",
+      "category": "foley",
+      "gain_db": -20.0,
+      "source": "synthesised",
+      "anchor_method": "owning_shot_line_anchor",
+      "anchor_event_id": null,
+      "synthesis": "synthesised: white-noise rustle (highpass 1800 Hz, bandpass 4500 Hz, ffmpeg lavfi)"
+    },
+    {
+      "cue_id": "SFX_004",
+      "cue_name": "Document pickup",
+      "at_seconds": 27.41,
+      "end_seconds": 27.91,
+      "sfx": "PAPER_RUSTLE",
+      "category": "foley",
+      "gain_db": -20.0,
+      "source": "synthesised",
+      "anchor_method": "scene_start_fallback",
+      "anchor_event_id": null,
+      "synthesis": "synthesised: white-noise rustle (highpass 1800 Hz, bandpass 4500 Hz, ffmpeg lavfi)"
+    },
+    {
+      "cue_id": "SFX_003",
+      "cue_name": "Pen writing",
+      "at_seconds": 37.17,
+      "end_seconds": 38.17,
+      "sfx": "WRITING_SCRATCH",
+      "category": "foley",
+      "gain_db": -24.0,
+      "source": "synthesised",
+      "anchor_method": "owning_shot_line_anchor",
+      "anchor_event_id": null,
+      "synthesis": "synthesised: soft writing scratch (highpassed noise with 6 Hz tremolo, ffmpeg lavfi)"
+    },
+    {
+      "cue_id": "SFX_005",
+      "cue_name": "Group marching",
+      "at_seconds": 62.47,
+      "end_seconds": 64.47,
+      "sfx": "MARCH_BED",
+      "category": "foley",
+      "gain_db": -26.0,
+      "source": "synthesised",
+      "anchor_method": "owning_shot_line_anchor",
+      "anchor_event_id": null,
+      "synthesis": "synthesised: soft collective footsteps (lowpassed noise + 70 Hz pulse at 1.8 Hz march cadence, ffmpeg lavfi)"
+    },
+    {
+      "cue_id": "SFX_006",
+      "cue_name": "Foot enters mud",
+      "at_seconds": 77.07,
+      "end_seconds": 77.57,
+      "sfx": "MUD_SQUELCH",
+      "category": "foley",
+      "gain_db": -20.0,
+      "source": "synthesised",
+      "anchor_method": "owning_shot_line_anchor",
+      "anchor_event_id": null,
+      "synthesis": "synthesised: wet foot-in-mud impact approximation (lowpassed noise burst with slow attack + 70 Hz thump, ffmpeg lavfi) — not a recorded squelch"
+    },
+    {
+      "cue_id": "SFX_007",
+      "cue_name": "Distant artillery",
+      "at_seconds": 77.07,
+      "end_seconds": 78.57,
+      "sfx": "ARTILLERY_RUMBLE",
+      "category": "foley",
+      "gain_db": -16.0,
+      "source": "synthesised",
+      "anchor_method": "owning_shot_line_anchor",
+      "anchor_event_id": null,
+      "synthesis": "synthesised: muffled distant rumble (brown noise, lowpass 180 Hz + 45 Hz tone, ffmpeg lavfi)"
+    }
+  ],
+  "duplicates": "None. Each cue renders once; the 7 SFX segments are deduplicated by cue_id. The two SFX at 77.07s (SFX_006 mud step, SFX_007 artillery) are distinct scripted cues sharing a shot anchor, not duplicates.",
+  "foley_footsteps": "Not present in this job: the foley_sync stage runs after the renderer, and this job failed at the renderer (map scene). No footstep foley was added; no SFX was invented from animation primitives.",
+  "blocked_no_invention": [
+    {
+      "event": "open",
+      "reason": "unknown visual event — no SFX invented"
+    },
+    {
+      "event": "take",
+      "reason": "unknown visual event — no SFX invented"
+    },
+    {
+      "event": "look",
+      "reason": "unknown visual event — no SFX invented"
+    },
+    {
+      "event": "sit",
+      "reason": "unknown visual event — no SFX invented"
+    },
+    {
+      "event": "stand",
+      "reason": "unknown visual event — no SFX invented"
+    },
+    {
+      "event": "walk",
+      "reason": "unknown visual event — no SFX invented"
+    }
+  ],
+  "wallet_sync_verification": {
+    "cue": "SFX_001 Wallet opening",
+    "planned_at_seconds": 1.165,
+    "planned_end_seconds": 1.565,
+    "anchor": "action_event SC01_SH02_ACT03 (semantic anchor, Phase G fix)",
+    "old_v2_placement_seconds": 7.0,
+    "measured": "Bandpass 2-3kHz energy profile of the RENDERED audio: foley stem silent until 1.1s, onset 1.1-1.2s (-47.5 dB), peak 1.2-1.4s (-35.9 dB), decay by 1.5-1.6s (-50.5 dB), silent after; the same bump is visible in mix.wav above the bed floor (-43 to -35.3 dB). Placement matches the plan within the 100ms measurement window. NOT the old 7.0s placement.",
+    "mp4_level": "PENDING: no MP4 exists for this job (renderer failed at the map scene). MP4-level verification runs on the resumed Ep1 render.",
+    "method": "ffmpeg bandpass + RMS per 100ms window, job audio/foley.wav and audio/mix.wav"
+  },
+  "restraint_evidence": {
+    "sfx_density": "LOW_TO_MODERATE per script header; 7 events over 83.8s",
+    "gains_db": [
+      -26.0,
+      -24.0,
+      -22.0,
+      -20.0,
+      -16.0
+    ],
+    "bed_gains_db": [
+      -26.0,
+      -24.0,
+      -22.0,
+      -20.0,
+      -18.0,
+      -16.0
+    ],
+    "ducking": "music/ambience duck under speech per mix_gains; voice never raised",
+    "note": "BGM pads are honestly labelled 'NOT the scripted piece' in their synthesis method (generic synth pad placeholder)."
+  }
+}

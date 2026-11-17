@@ -1,0 +1,490 @@
+{
+ "loop01": {
+  "label": "L01 R24->R25",
+  "old": "req_81a9776af221",
+  "new": "req_9022781f3e99",
+  "old_count": 1426,
+  "new_count": 1426,
+  "differing": [],
+  "identical": 1426,
+  "shots": {
+   "shot_000": {
+    "old_frames": 115,
+    "new_frames": 115,
+    "differing": 0
+   },
+   "shot_001": {
+    "old_frames": 81,
+    "new_frames": 81,
+    "differing": 0
+   },
+   "shot_002": {
+    "old_frames": 89,
+    "new_frames": 89,
+    "differing": 0
+   },
+   "shot_003": {
+    "old_frames": 91,
+    "new_frames": 91,
+    "differing": 0
+   },
+   "shot_004": {
+    "old_frames": 24,
+    "new_frames": 24,
+    "differing": 0
+   },
+   "shot_005": {
+    "old_frames": 141,
+    "new_frames": 141,
+    "differing": 0
+   },
+   "shot_006": {
+    "old_frames": 67,
+    "new_frames": 67,
+    "differing": 0
+   },
+   "shot_007": {
+    "old_frames": 146,
+    "new_frames": 146,
+    "differing": 0
+   },
+   "shot_008": {
+    "old_frames": 102,
+    "new_frames": 102,
+    "differing": 0
+   },
+   "shot_009": {
+    "old_frames": 101,
+    "new_frames": 101,
+    "differing": 0
+   },
+   "shot_010": {
+    "old_frames": 96,
+    "new_frames": 96,
+    "differing": 0
+   },
+   "shot_011": {
+    "old_frames": 129,
+    "new_frames": 129,
+    "differing": 0
+   },
+   "shot_012": {
+    "old_frames": 76,
+    "new_frames": 76,
+    "differing": 0
+   },
+   "shot_013": {
+    "old_frames": 84,
+    "new_frames": 84,
+    "differing": 0
+   },
+   "shot_014": {
+    "old_frames": 72,
+    "new_frames": 72,
+    "differing": 0
+   }
+  }
+ },
+ "loop02": {
+  "label": "L02 R24->R25",
+  "old": "req_7a5ef702f385",
+  "new": "req_e6108a8a5c70",
+  "old_count": 2312,
+  "new_count": 2312,
+  "differing": [
+   "f1553.png",
+   "f1554.png",
+   "f1555.png",
+   "f1556.png",
+   "f1557.png",
+   "f1558.png",
+   "f1559.png",
+   "f1560.png",
+   "f1561.png",
+   "f1562.png",
+   "f1563.png",
+   "f1564.png",
+   "f1565.png",
+   "f1566.png",
+   "f1567.png",
+   "f1568.png",
+   "f1569.png",
+   "f1570.png",
+   "f1571.png",
+   "f1572.png",
+   "f1573.png",
+   "f1574.png",
+   "f1575.png",
+   "f1576.png",
+   "f1577.png",
+   "f1578.png",
+   "f1579.png",
+   "f1580.png",
+   "f1581.png",
+   "f1582.png",
+   "f1583.png",
+   "f1584.png",
+   "f1585.png",
+   "f1586.png",
+   "f1587.png",
+   "f1588.png",
+   "f1589.png",
+   "f1590.png",
+   "f1591.png",
+   "f1592.png",
+   "f1593.png",
+   "f1768.png",
+   "f1769.png",
+   "f1770.png",
+   "f1771.png",
+   "f1772.png",
+   "f1773.png",
+   "f1774.png",
+   "f1775.png",
+   "f1776.png",
+   "f1777.png",
+   "f1778.png",
+   "f1779.png",
+   "f1780.png",
+   "f1781.png",
+   "f1782.png",
+   "f1783.png",
+   "f1784.png",
+   "f1785.png",
+   "f1786.png",
+   "f1787.png",
+   "f1788.png",
+   "f1789.png",
+   "f1790.png",
+   "f1791.png",
+   "f1792.png",
+   "f1793.png",
+   "f1794.png",
+   "f1795.png",
+   "f1796.png",
+   "f1797.png",
+   "f1798.png",
+   "f1799.png",
+   "f1800.png",
+   "f1801.png",
+   "f1802.png",
+   "f1803.png",
+   "f1804.png",
+   "f1805.png",
+   "f1806.png",
+   "f1807.png",
+   "f1808.png",
+   "f1809.png",
+   "f1810.png",
+   "f1811.png",
+   "f1812.png",
+   "f1813.png",
+   "f1814.png",
+   "f1815.png",
+   "f1816.png",
+   "f1817.png",
+   "f1818.png",
+   "f1819.png",
+   "f1820.png",
+   "f1821.png",
+   "f1822.png",
+   "f1823.png",
+   "f1824.png",
+   "f1825.png",
+   "f1826.png",
+   "f1827.png",
+   "f1828.png",
+   "f1829.png",
+   "f1830.png",
+   "f1831.png",
+   "f1832.png",
+   "f1833.png",
+   "f1834.png",
+   "f1835.png",
+   "f1836.png",
+   "f1837.png",
+   "f1838.png",
+   "f1839.png",
+   "f1840.png",
+   "f1841.png",
+   "f1842.png",
+   "f1843.png",
+   "f1844.png",
+   "f1845.png",
+   "f1846.png",
+   "f1847.png",
+   "f1848.png",
+   "f1849.png",
+   "f1850.png",
+   "f1851.png",
+   "f1852.png",
+   "f1853.png",
+   "f1854.png",
+   "f1855.png",
+   "f1856.png",
+   "f1857.png",
+   "f1858.png",
+   "f1859.png",
+   "f1860.png",
+   "f1861.png",
+   "f1862.png",
+   "f1863.png",
+   "f1864.png",
+   "f1865.png",
+   "f1866.png",
+   "f1867.png",
+   "f1868.png",
+   "f1869.png",
+   "f1870.png",
+   "f1871.png",
+   "f1872.png",
+   "f1873.png",
+   "f1874.png",
+   "f1875.png",
+   "f1876.png",
+   "f1877.png",
+   "f1878.png",
+   "f1879.png",
+   "f1880.png",
+   "f1881.png",
+   "f1882.png",
+   "f1883.png",
+   "f1884.png",
+   "f2141.png",
+   "f2142.png",
+   "f2143.png",
+   "f2144.png",
+   "f2145.png",
+   "f2146.png",
+   "f2147.png",
+   "f2148.png",
+   "f2149.png",
+   "f2150.png",
+   "f2151.png",
+   "f2152.png",
+   "f2153.png",
+   "f2154.png",
+   "f2155.png",
+   "f2156.png",
+   "f2157.png",
+   "f2158.png",
+   "f2159.png",
+   "f2160.png",
+   "f2161.png",
+   "f2162.png",
+   "f2163.png",
+   "f2164.png",
+   "f2165.png",
+   "f2166.png",
+   "f2167.png",
+   "f2168.png",
+   "f2169.png",
+   "f2170.png",
+   "f2171.png",
+   "f2172.png",
+   "f2173.png",
+   "f2174.png",
+   "f2175.png",
+   "f2176.png",
+   "f2177.png",
+   "f2178.png",
+   "f2179.png",
+   "f2180.png",
+   "f2181.png",
+   "f2182.png",
+   "f2183.png",
+   "f2184.png",
+   "f2185.png",
+   "f2186.png",
+   "f2187.png",
+   "f2188.png",
+   "f2189.png",
+   "f2190.png",
+   "f2191.png",
+   "f2192.png",
+   "f2193.png",
+   "f2194.png",
+   "f2195.png",
+   "f2196.png",
+   "f2197.png",
+   "f2198.png",
+   "f2199.png",
+   "f2200.png",
+   "f2201.png",
+   "f2202.png",
+   "f2203.png",
+   "f2204.png",
+   "f2205.png",
+   "f2206.png",
+   "f2207.png",
+   "f2208.png",
+   "f2209.png",
+   "f2210.png",
+   "f2211.png",
+   "f2212.png",
+   "f2213.png",
+   "f2214.png",
+   "f2215.png",
+   "f2216.png",
+   "f2217.png",
+   "f2218.png",
+   "f2219.png",
+   "f2220.png",
+   "f2221.png",
+   "f2222.png",
+   "f2223.png",
+   "f2224.png",
+   "f2225.png",
+   "f2226.png",
+   "f2227.png"
+  ],
+  "identical": 2067,
+  "shots": {
+   "shot_000": {
+    "old_frames": 122,
+    "new_frames": 122,
+    "differing": 0
+   },
+   "shot_001": {
+    "old_frames": 87,
+    "new_frames": 87,
+    "differing": 0
+   },
+   "shot_002": {
+    "old_frames": 96,
+    "new_frames": 96,
+    "differing": 0
+   },
+   "shot_003": {
+    "old_frames": 125,
+    "new_frames": 125,
+    "differing": 0
+   },
+   "shot_004": {
+    "old_frames": 83,
+    "new_frames": 83,
+    "differing": 0
+   },
+   "shot_005": {
+    "old_frames": 91,
+    "new_frames": 91,
+    "differing": 0
+   },
+   "shot_006": {
+    "old_frames": 19,
+    "new_frames": 19,
+    "differing": 0
+   },
+   "shot_007": {
+    "old_frames": 77,
+    "new_frames": 77,
+    "differing": 0
+   },
+   "shot_008": {
+    "old_frames": 63,
+    "new_frames": 63,
+    "differing": 0
+   },
+   "shot_009": {
+    "old_frames": 64,
+    "new_frames": 64,
+    "differing": 0
+   },
+   "shot_010": {
+    "old_frames": 71,
+    "new_frames": 71,
+    "differing": 0
+   },
+   "shot_011": {
+    "old_frames": 96,
+    "new_frames": 96,
+    "differing": 0
+   },
+   "shot_012": {
+    "old_frames": 80,
+    "new_frames": 80,
+    "differing": 0
+   },
+   "shot_013": {
+    "old_frames": 89,
+    "new_frames": 89,
+    "differing": 0
+   },
+   "shot_014": {
+    "old_frames": 129,
+    "new_frames": 129,
+    "differing": 0
+   },
+   "shot_015": {
+    "old_frames": 41,
+    "new_frames": 41,
+    "differing": 0
+   },
+   "shot_016": {
+    "old_frames": 27,
+    "new_frames": 27,
+    "differing": 0
+   },
+   "shot_017": {
+    "old_frames": 55,
+    "new_frames": 55,
+    "differing": 0
+   },
+   "shot_018": {
+    "old_frames": 94,
+    "new_frames": 94,
+    "differing": 0
+   },
+   "shot_019": {
+    "old_frames": 85,
+    "new_frames": 85,
+    "differing": 41
+   },
+   "shot_020": {
+    "old_frames": 92,
+    "new_frames": 92,
+    "differing": 0
+   },
+   "shot_021": {
+    "old_frames": 29,
+    "new_frames": 29,
+    "differing": 0
+   },
+   "shot_022": {
+    "old_frames": 53,
+    "new_frames": 53,
+    "differing": 0
+   },
+   "shot_023": {
+    "old_frames": 117,
+    "new_frames": 117,
+    "differing": 117
+   },
+   "shot_024": {
+    "old_frames": 65,
+    "new_frames": 65,
+    "differing": 0
+   },
+   "shot_025": {
+    "old_frames": 64,
+    "new_frames": 64,
+    "differing": 0
+   },
+   "shot_026": {
+    "old_frames": 73,
+    "new_frames": 73,
+    "differing": 0
+   },
+   "shot_027": {
+    "old_frames": 141,
+    "new_frames": 141,
+    "differing": 87
+   },
+   "shot_028": {
+    "old_frames": 72,
+    "new_frames": 72,
+    "differing": 0
+   }
+  }
+ }
+}

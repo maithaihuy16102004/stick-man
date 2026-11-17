@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ai_clip_studio.subtitles import (
     FONT_PX, MAX_CHARS, _wrap_lines, check_phone_legibility,
-    draw_phrase, get_font, phrase_windows, split_subtitle,
+    draw_phrase, format_srt_timestamp, get_font, phrase_windows,
+    split_subtitle, subs_to_srt, windows_to_srt,
 )
 
 # Exactly 132 characters -- the length of the old renderer's failing
@@ -132,6 +133,66 @@ class TestSubtitles(unittest.TestCase):
         res = check_phone_legibility(1280, font_px=20)
         self.assertFalse(res["passes"])
         self.assertLess(res["ratio"], 0.03)
+
+
+class TestSrtExport(unittest.TestCase):
+    def test_format_srt_timestamp(self):
+        self.assertEqual(format_srt_timestamp(0.0), "00:00:00,000")
+        self.assertEqual(format_srt_timestamp(1.5), "00:00:01,500")
+        self.assertEqual(format_srt_timestamp(61.234), "00:01:01,234")
+        self.assertEqual(format_srt_timestamp(3661.999), "01:01:01,999")
+        self.assertEqual(format_srt_timestamp(-3.0), "00:00:00,000")
+
+    def test_windows_to_srt_shape(self):
+        windows = [{"phrase": "Ta tưởng thế là xong",
+                    "start": 0.0, "end": 2.5},
+                   {"phrase": "nhưng không phải vậy",
+                    "start": 2.5, "end": 5.0}]
+        srt = windows_to_srt(windows)
+        self.assertEqual(srt,
+                         "1\n00:00:00,000 --> 00:00:02,500\n"
+                         "Ta tưởng thế là xong\n\n"
+                         "2\n00:00:02,500 --> 00:00:05,000\n"
+                         "nhưng không phải vậy\n")
+
+    def test_windows_to_srt_empty_and_start_index(self):
+        self.assertEqual(windows_to_srt([]), "")
+        srt = windows_to_srt(
+            [{"phrase": "Một", "start": 10.0, "end": 11.0}],
+            start_index=7)
+        self.assertTrue(srt.startswith("7\n00:00:10,000 --> 00:00:11,000\n"))
+
+    def test_windows_to_srt_stretches_zero_duration(self):
+        srt = windows_to_srt(
+            [{"phrase": "Chớp", "start": 3.0, "end": 3.0}])
+        self.assertIn("00:00:03,000 --> 00:00:03,041", srt)
+
+    def test_subs_to_srt_numbers_continuously(self):
+        subs = [
+            {"line_index": 1, "phrases": ["A", "B"], "windows": [
+                {"phrase": "A", "start": 0.0, "end": 1.0},
+                {"phrase": "B", "start": 1.0, "end": 2.0}],
+             "font_px": 64},
+            {"line_index": 2, "phrases": ["C"], "windows": [
+                {"phrase": "C", "start": 2.0, "end": 3.5}],
+             "font_px": 64},
+        ]
+        srt = subs_to_srt(subs)
+        self.assertIn("\n3\n00:00:02,000 --> 00:00:03,500\nC\n", srt)
+        self.assertEqual(srt.count("-->"), 3)
+
+    def test_subs_to_srt_round_trips_split_windows(self):
+        # The sidecar carries the renderer's own windows verbatim:
+        # splitting a line and exporting must reproduce every
+        # phrase exactly once, in order.
+        phrases = split_subtitle("Ta tưởng thế là giải quyết xong rồi, "
+                                 "nhưng hóa ra chưa.")
+        windows = phrase_windows(12.0, 18.0, phrases)
+        srt = subs_to_srt([{"line_index": 1, "phrases": phrases,
+                            "windows": windows, "font_px": 64}])
+        for p in phrases:
+            self.assertIn(f"\n{p}\n", "\n" + srt)
+        self.assertEqual(srt.count("-->"), len(phrases))
 
 
 if __name__ == "__main__":

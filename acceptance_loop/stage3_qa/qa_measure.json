@@ -1,0 +1,454 @@
+{
+  "spans": [
+    {
+      "index": 0,
+      "scene": 1,
+      "kind": "action",
+      "shot_type": "close_up",
+      "camera_angle": "eye_level",
+      "start": 0.0,
+      "end": 2.33,
+      "duration": 2.33
+    },
+    {
+      "index": 1,
+      "scene": 1,
+      "kind": "action",
+      "shot_type": "close_up",
+      "camera_angle": "eye_level",
+      "start": 2.33,
+      "end": 4.08,
+      "duration": 1.75
+    },
+    {
+      "index": 2,
+      "scene": 1,
+      "kind": "action",
+      "shot_type": "close_up",
+      "camera_angle": "eye_level",
+      "start": 4.08,
+      "end": 5.54,
+      "duration": 1.46
+    },
+    {
+      "index": 3,
+      "scene": 1,
+      "kind": "action",
+      "shot_type": "close_up",
+      "camera_angle": "eye_level",
+      "start": 5.54,
+      "end": 7.0,
+      "duration": 1.46
+    },
+    {
+      "index": 4,
+      "scene": 1,
+      "kind": "narration",
+      "shot_type": "establishing",
+      "camera_angle": "high_angle",
+      "start": 7.0,
+      "end": 17.14,
+      "duration": 10.14
+    },
+    {
+      "index": 5,
+      "scene": 2,
+      "kind": "action",
+      "shot_type": "medium",
+      "camera_angle": null,
+      "start": 17.14,
+      "end": 17.94,
+      "duration": 0.8
+    },
+    {
+      "index": 6,
+      "scene": 2,
+      "kind": "narration",
+      "shot_type": "establishing",
+      "camera_angle": "birds_eye",
+      "start": 17.94,
+      "end": 27.41,
+      "duration": 9.47
+    },
+    {
+      "index": 7,
+      "scene": 3,
+      "kind": "action",
+      "shot_type": "object_insert",
+      "camera_angle": "high_angle",
+      "start": 27.41,
+      "end": 28.72,
+      "duration": 1.31
+    },
+    {
+      "index": 8,
+      "scene": 3,
+      "kind": "action",
+      "shot_type": "object_insert",
+      "camera_angle": "high_angle",
+      "start": 28.72,
+      "end": 29.77,
+      "duration": 1.05
+    },
+    {
+      "index": 9,
+      "scene": 3,
+      "kind": "action",
+      "shot_type": "object_insert",
+      "camera_angle": "high_angle",
+      "start": 29.77,
+      "end": 30.81,
+      "duration": 1.04
+    },
+    {
+      "index": 10,
+      "scene": 3,
+      "kind": "narration",
+      "shot_type": "medium",
+      "camera_angle": "eye_level",
+      "start": 30.81,
+      "end": 40.71,
+      "duration": 9.9
+    },
+    {
+      "index": 11,
+      "scene": 4,
+      "kind": "action",
+      "shot_type": "tracking",
+      "camera_angle": null,
+      "start": 40.71,
+      "end": 43.71,
+      "duration": 3.0
+    },
+    {
+      "index": 12,
+      "scene": 4,
+      "kind": "dialogue",
+      "shot_type": "medium",
+      "camera_angle": "eye_level",
+      "start": 43.71,
+      "end": 45.98,
+      "duration": 2.27
+    },
+    {
+      "index": 13,
+      "scene": 4,
+      "kind": "dialogue",
+      "shot_type": "shot_reverse_shot",
+      "camera_angle": "eye_level",
+      "start": 45.98,
+      "end": 47.72,
+      "duration": 1.74
+    },
+    {
+      "index": 14,
+      "scene": 4,
+      "kind": "dialogue",
+      "shot_type": "over_the_shoulder",
+      "camera_angle": "over_shoulder",
+      "start": 47.72,
+      "end": 50.54,
+      "duration": 2.82
+    },
+    {
+      "index": 15,
+      "scene": 4,
+      "kind": "dialogue",
+      "shot_type": "reaction",
+      "camera_angle": "eye_level",
+      "start": 50.54,
+      "end": 52.64,
+      "duration": 2.1
+    },
+    {
+      "index": 16,
+      "scene": 5,
+      "kind": "action",
+      "shot_type": "tracking",
+      "camera_angle": "eye_level",
+      "start": 52.64,
+      "end": 54.24,
+      "duration": 1.6
+    },
+    {
+      "index": 17,
+      "scene": 5,
+      "kind": "narration",
+      "shot_type": "establishing",
+      "camera_angle": "birds_eye",
+      "start": 54.24,
+      "end": 65.27,
+      "duration": 11.03
+    },
+    {
+      "index": 18,
+      "scene": 6,
+      "kind": "action",
+      "shot_type": "tracking",
+      "camera_angle": "eye_level",
+      "start": 65.27,
+      "end": 67.33,
+      "duration": 2.06
+    },
+    {
+      "index": 19,
+      "scene": 6,
+      "kind": "action",
+      "shot_type": "tracking",
+      "camera_angle": "eye_level",
+      "start": 67.33,
+      "end": 68.87,
+      "duration": 1.54
+    },
+    {
+      "index": 20,
+      "scene": 6,
+      "kind": "narration",
+      "shot_type": "establishing",
+      "camera_angle": "high_angle",
+      "start": 68.87,
+      "end": 79.85,
+      "duration": 10.98
+    },
+    {
+      "index": 21,
+      "scene": 6,
+      "kind": "end_card",
+      "shot_type": "establishing",
+      "camera_angle": null,
+      "start": 79.85,
+      "end": 82.85,
+      "duration": 3.0
+    }
+  ],
+  "within_shot": [
+    {
+      "shot": 0,
+      "shot_type": "close_up",
+      "bg_strip_mad": 29.274,
+      "lower_frame_mad": 36.122
+    },
+    {
+      "shot": 12,
+      "shot_type": "medium",
+      "bg_strip_mad": 3.77,
+      "lower_frame_mad": 5.095
+    },
+    {
+      "shot": 20,
+      "shot_type": "establishing",
+      "bg_strip_mad": 0.278,
+      "lower_frame_mad": 6.994
+    }
+  ],
+  "cuts": [
+    {
+      "from_shot": 0,
+      "to_shot": 1,
+      "from_type": "close_up",
+      "to_type": "close_up",
+      "bg_strip_mad": 12.285
+    },
+    {
+      "from_shot": 1,
+      "to_shot": 2,
+      "from_type": "close_up",
+      "to_type": "close_up",
+      "bg_strip_mad": 19.684
+    },
+    {
+      "from_shot": 2,
+      "to_shot": 3,
+      "from_type": "close_up",
+      "to_type": "close_up",
+      "bg_strip_mad": 0.004
+    },
+    {
+      "from_shot": 3,
+      "to_shot": 4,
+      "from_type": "close_up",
+      "to_type": "establishing",
+      "bg_strip_mad": 83.726
+    },
+    {
+      "from_shot": 4,
+      "to_shot": 5,
+      "from_type": "establishing",
+      "to_type": "medium",
+      "bg_strip_mad": 53.898
+    },
+    {
+      "from_shot": 5,
+      "to_shot": 6,
+      "from_type": "medium",
+      "to_type": "establishing",
+      "bg_strip_mad": 55.397
+    },
+    {
+      "from_shot": 6,
+      "to_shot": 7,
+      "from_type": "establishing",
+      "to_type": "object_insert",
+      "bg_strip_mad": 122.537
+    },
+    {
+      "from_shot": 7,
+      "to_shot": 8,
+      "from_type": "object_insert",
+      "to_type": "object_insert",
+      "bg_strip_mad": 42.217
+    },
+    {
+      "from_shot": 8,
+      "to_shot": 9,
+      "from_type": "object_insert",
+      "to_type": "object_insert",
+      "bg_strip_mad": 0.163
+    },
+    {
+      "from_shot": 9,
+      "to_shot": 10,
+      "from_type": "object_insert",
+      "to_type": "medium",
+      "bg_strip_mad": 50.652
+    },
+    {
+      "from_shot": 10,
+      "to_shot": 11,
+      "from_type": "medium",
+      "to_type": "tracking",
+      "bg_strip_mad": 83.979
+    },
+    {
+      "from_shot": 11,
+      "to_shot": 12,
+      "from_type": "tracking",
+      "to_type": "medium",
+      "bg_strip_mad": 3.485
+    },
+    {
+      "from_shot": 12,
+      "to_shot": 13,
+      "from_type": "medium",
+      "to_type": "shot_reverse_shot",
+      "bg_strip_mad": 11.346
+    },
+    {
+      "from_shot": 13,
+      "to_shot": 14,
+      "from_type": "shot_reverse_shot",
+      "to_type": "over_the_shoulder",
+      "bg_strip_mad": 6.56
+    },
+    {
+      "from_shot": 14,
+      "to_shot": 15,
+      "from_type": "over_the_shoulder",
+      "to_type": "reaction",
+      "bg_strip_mad": 6.56
+    },
+    {
+      "from_shot": 15,
+      "to_shot": 16,
+      "from_type": "reaction",
+      "to_type": "tracking",
+      "bg_strip_mad": 34.537
+    },
+    {
+      "from_shot": 16,
+      "to_shot": 17,
+      "from_type": "tracking",
+      "to_type": "establishing",
+      "bg_strip_mad": 66.877
+    },
+    {
+      "from_shot": 17,
+      "to_shot": 18,
+      "from_type": "establishing",
+      "to_type": "tracking",
+      "bg_strip_mad": 104.291
+    },
+    {
+      "from_shot": 18,
+      "to_shot": 19,
+      "from_type": "tracking",
+      "to_type": "tracking",
+      "bg_strip_mad": 2.475
+    },
+    {
+      "from_shot": 19,
+      "to_shot": 20,
+      "from_type": "tracking",
+      "to_type": "establishing",
+      "bg_strip_mad": 32.335
+    }
+  ],
+  "head_sizes": [
+    {
+      "shot": 4,
+      "shot_type": "establishing",
+      "head_w_px": 136,
+      "head_h_px": 727
+    },
+    {
+      "shot": 10,
+      "shot_type": "medium",
+      "head_w_px": 222,
+      "head_h_px": 883
+    },
+    {
+      "shot": 11,
+      "shot_type": "tracking",
+      "head_w_px": 221,
+      "head_h_px": 223
+    },
+    {
+      "shot": 11,
+      "shot_type": "tracking",
+      "head_w_px": 221,
+      "head_h_px": 223
+    },
+    {
+      "shot": 12,
+      "shot_type": "medium",
+      "head_w_px": 222,
+      "head_h_px": 883
+    },
+    {
+      "shot": 12,
+      "shot_type": "medium",
+      "head_w_px": 223,
+      "head_h_px": 871
+    },
+    {
+      "shot": 16,
+      "shot_type": "tracking",
+      "head_w_px": 221,
+      "head_h_px": 222
+    },
+    {
+      "shot": 17,
+      "shot_type": "establishing",
+      "head_w_px": 138,
+      "head_h_px": 719
+    },
+    {
+      "shot": 18,
+      "shot_type": "tracking",
+      "head_w_px": 222,
+      "head_h_px": 222
+    },
+    {
+      "shot": 19,
+      "shot_type": "tracking",
+      "head_w_px": 222,
+      "head_h_px": 222
+    },
+    {
+      "shot": 20,
+      "shot_type": "establishing",
+      "head_w_px": 134,
+      "head_h_px": 726
+    }
+  ]
+}

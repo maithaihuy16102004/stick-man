@@ -1,0 +1,195 @@
+{
+  "job_id": "req_925a2ed11ce8",
+  "request_id": "req_925a2ed11ce8",
+  "script_hash": "d906c135454fcaaa96818b3a5e15ac0bef65a88833d1dd660fe309ab77adac38",
+  "status": "END_TO_END_DRAFT_READY_FOR_REVIEW",
+  "blocked_reason": "",
+  "stages": [
+    {
+      "stage": "RECEIVE_SCRIPT",
+      "status": "passed",
+      "detail": "received 4031 chars, language=vi-VN",
+      "artifacts": [],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "FREEZE_SCRIPT_SNAPSHOT",
+      "status": "passed",
+      "detail": "script_hash=d906c135454fcaaa…",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/script_snapshot.txt",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/production_request.json"
+      ],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "PARSE_SCRIPT",
+      "status": "passed",
+      "detail": "StudioScriptV1Parser: 0 scene(s); generic segmentation: 10 lines, 2 character(s), 32 visual event(s)",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/parsed_script.json"
+      ],
+      "data": {},
+      "duration_sec": 0.015
+    },
+    {
+      "stage": "GEMINI_STORY_PLANNING",
+      "status": "passed",
+      "detail": "fallback planner (injected): package built from real segmentation",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/scene_package.json"
+      ],
+      "data": {},
+      "duration_sec": 0.002
+    },
+    {
+      "stage": "BUILD_PRODUCTION_SCENE_PACKAGE",
+      "status": "passed",
+      "detail": "package: 4 scenes, 14 shots",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/production_scene_package.json"
+      ],
+      "data": {},
+      "duration_sec": 0.001
+    },
+    {
+      "stage": "RESOLVE_CHARACTERS",
+      "status": "passed",
+      "detail": "characters: {'name': 'Minh', 'description': 'Nam thanh niên khoảng 25 tuổi, áo khoác xanh đậm, quần đen, tính cách tốt bụng, giọng nam trẻ.', 'voice_hint': 'giọng nam', 'jacket_color': '#1d3a5f', 'height_px': 560}, {'name': 'Lan', 'description': 'Nữ thanh niên khoảng 24 tuổi, áo khoác màu be, mang túi đeo vai, giọng nữ trẻ.', 'voice_hint': 'giọng nữ', 'jacket_color': '#c9b18c', 'height_px': 540}",
+      "artifacts": [],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "RESOLVE_ENVIRONMENTS",
+      "status": "passed",
+      "detail": "locations: ['Đường phố ban đêm, trời mưa nhẹ, ánh đèn đường phản chiếu trên mặt đường ướt.', 'Trạm xe buýt có mái che, cách vị trí ban đầu một đoạn ngắn.', 'Dưới mái che trạm xe buýt.', 'Trạm xe buýt, mưa bắt đầu nhẹ dần.']",
+      "artifacts": [],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "COMPILE_ACTION_ANIMATIONS",
+      "status": "passed",
+      "detail": "compiled 32 action/animation cues from visual events: ['bend_pick', 'board', 'bus', 'character_reaction', 'foot_contact', 'give', 'look', 'object_impact', 'open', 'put_away', 'rain_start', 'run', 'search', 'smile', 'stop', 'take', 'take_out', 'turn_back', 'walk', 'walk_fast', 'wave']",
+      "artifacts": [],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "GENERATE_VIETNAMESE_TTS",
+      "status": "passed",
+      "detail": "generated 10 voice file(s) (injected provider)",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line01_narrator.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line02_Minh.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line03_narrator.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line04_Lan.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line05_Minh.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line06_Lan.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line07_narrator.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line08_Lan.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line09_Minh.wav",
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/voices/line10_narrator.wav"
+      ],
+      "data": {},
+      "duration_sec": 4.842
+    },
+    {
+      "stage": "MEASURE_REAL_AUDIO_DURATION",
+      "status": "passed",
+      "detail": "measured 10 voice file(s): total 46.18s",
+      "artifacts": [],
+      "data": {},
+      "duration_sec": 0.001
+    },
+    {
+      "stage": "BUILD_DYNAMIC_TIMELINE",
+      "status": "passed",
+      "detail": "dynamic timeline: 51.68s (measured=True, no cap, speed 1.00x)",
+      "artifacts": [],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "RESOLVE_SFX_MUSIC_MEMES",
+      "status": "passed",
+      "detail": "7 SFX events, 25 blocked",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/audio_event_plan.json"
+      ],
+      "data": {},
+      "duration_sec": 0.001
+    },
+    {
+      "stage": "RUN_PREFLIGHT",
+      "status": "passed",
+      "detail": "preflight PASS",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/preflight.json"
+      ],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "RENDER_MOTION_CANVAS_THREEJS",
+      "status": "passed",
+      "detail": "rendered /home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/render/chiec_vi_trong_mua_draft.mp4",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/render/chiec_vi_trong_mua_draft.mp4"
+      ],
+      "data": {},
+      "duration_sec": 639.594
+    },
+    {
+      "stage": "MIX_AUDIO_AND_SUBTITLES",
+      "status": "passed",
+      "detail": "stems dialogue/narration/foley/ambience/music/memes mixed at -14 LUFS, subtitles synced to timeline",
+      "artifacts": [],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "ENCODE_MP4",
+      "status": "passed",
+      "detail": "encoded /home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/render/chiec_vi_trong_mua_draft.mp4 (ffprobe OK)",
+      "artifacts": [],
+      "data": {},
+      "duration_sec": 0.086
+    },
+    {
+      "stage": "VALIDATE_RENDERED_OUTPUT",
+      "status": "passed",
+      "detail": "1920x1080, audio present, no hard fail",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/validation.json"
+      ],
+      "data": {},
+      "duration_sec": 0.0
+    },
+    {
+      "stage": "UPLOAD_ARTIFACTS_TO_GOOGLE_DRIVE",
+      "status": "passed",
+      "detail": "uploaded 1 artifact(s) to Drive",
+      "artifacts": [
+        "/home/hatch/workspace/acceptance_loop/test_chiec_vi_trong_mua/jobs/req_925a2ed11ce8/drive_uploads.json"
+      ],
+      "data": {},
+      "duration_sec": 12.47
+    },
+    {
+      "stage": "RETURN_DRIVE_LINKS",
+      "status": "passed",
+      "detail": "Drive links: ['https://drive.google.com/file/d/1zr3eqgqnVP8xR7bBCyV73Xxcpimezc3I/view']",
+      "artifacts": [],
+      "data": {
+        "drive_links": [
+          "https://drive.google.com/file/d/1zr3eqgqnVP8xR7bBCyV73Xxcpimezc3I/view"
+        ]
+      },
+      "duration_sec": 0.005
+    }
+  ]
+}

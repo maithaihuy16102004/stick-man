@@ -1,0 +1,374 @@
+{
+  "within_shot": [
+    {
+      "shot": 0,
+      "scene": 1,
+      "shot_type": "close_up",
+      "sky_first_mid": 5.349,
+      "sky_first_last": 0.087,
+      "lower_first_mid": 45.628,
+      "lower_first_last": 38.622
+    },
+    {
+      "shot": 1,
+      "scene": 1,
+      "shot_type": "close_up",
+      "sky_first_mid": 86.913,
+      "sky_first_last": 1.322,
+      "lower_first_mid": 36.1,
+      "lower_first_last": 7.317
+    },
+    {
+      "shot": 2,
+      "scene": 1,
+      "shot_type": "close_up",
+      "sky_first_mid": 0.087,
+      "sky_first_last": 0.087,
+      "lower_first_mid": 7.514,
+      "lower_first_last": 11.594
+    },
+    {
+      "shot": 3,
+      "scene": 1,
+      "shot_type": "close_up",
+      "sky_first_mid": 0.087,
+      "sky_first_last": 0.087,
+      "lower_first_mid": 7.514,
+      "lower_first_last": 11.594
+    },
+    {
+      "shot": 4,
+      "scene": 1,
+      "shot_type": "establishing",
+      "sky_first_mid": 0.0,
+      "sky_first_last": 0.0,
+      "lower_first_mid": 7.104,
+      "lower_first_last": 5.302
+    },
+    {
+      "shot": 5,
+      "scene": 2,
+      "shot_type": "medium",
+      "sky_first_mid": 0.0,
+      "sky_first_last": 0.0,
+      "lower_first_mid": 0.0,
+      "lower_first_last": 0.0
+    },
+    {
+      "shot": 6,
+      "scene": 2,
+      "shot_type": "establishing",
+      "sky_first_mid": 0.0,
+      "sky_first_last": 0.0,
+      "lower_first_mid": 7.976,
+      "lower_first_last": 6.554
+    },
+    {
+      "shot": 7,
+      "scene": 3,
+      "shot_type": "object_insert",
+      "sky_first_mid": 0.217,
+      "sky_first_last": 0.331,
+      "lower_first_mid": 0.044,
+      "lower_first_last": 0.045
+    },
+    {
+      "shot": 8,
+      "scene": 3,
+      "shot_type": "object_insert",
+      "sky_first_mid": 0.376,
+      "sky_first_last": 0.726,
+      "lower_first_mid": 0.039,
+      "lower_first_last": 0.082
+    },
+    {
+      "shot": 9,
+      "scene": 3,
+      "shot_type": "object_insert",
+      "sky_first_mid": 0.376,
+      "sky_first_last": 0.726,
+      "lower_first_mid": 0.039,
+      "lower_first_last": 0.082
+    },
+    {
+      "shot": 10,
+      "scene": 3,
+      "shot_type": "medium",
+      "sky_first_mid": 0.1,
+      "sky_first_last": 0.156,
+      "lower_first_mid": 5.808,
+      "lower_first_last": 5.576
+    },
+    {
+      "shot": 11,
+      "scene": 4,
+      "shot_type": "tracking",
+      "sky_first_mid": 1.395,
+      "sky_first_last": 2.107,
+      "lower_first_mid": 2.46,
+      "lower_first_last": 3.252
+    },
+    {
+      "shot": 12,
+      "scene": 4,
+      "shot_type": "medium",
+      "sky_first_mid": 0.581,
+      "sky_first_last": 0.655,
+      "lower_first_mid": 0.434,
+      "lower_first_last": 1.033
+    },
+    {
+      "shot": 13,
+      "scene": 4,
+      "shot_type": "shot_reverse_shot",
+      "sky_first_mid": 0.0,
+      "sky_first_last": 0.0,
+      "lower_first_mid": 1.514,
+      "lower_first_last": 4.173
+    },
+    {
+      "shot": 14,
+      "scene": 4,
+      "shot_type": "over_the_shoulder",
+      "sky_first_mid": 0.0,
+      "sky_first_last": 0.0,
+      "lower_first_mid": 0.755,
+      "lower_first_last": 7.899
+    },
+    {
+      "shot": 15,
+      "scene": 4,
+      "shot_type": "reaction",
+      "sky_first_mid": 0.0,
+      "sky_first_last": 0.0,
+      "lower_first_mid": 4.822,
+      "lower_first_last": 9.047
+    },
+    {
+      "shot": 16,
+      "scene": 5,
+      "shot_type": "tracking",
+      "sky_first_mid": 1.008,
+      "sky_first_last": 1.549,
+      "lower_first_mid": 2.184,
+      "lower_first_last": 2.712
+    },
+    {
+      "shot": 17,
+      "scene": 5,
+      "shot_type": "establishing",
+      "sky_first_mid": 0.0,
+      "sky_first_last": 0.0,
+      "lower_first_mid": 3.783,
+      "lower_first_last": 3.21
+    },
+    {
+      "shot": 18,
+      "scene": 6,
+      "shot_type": "tracking",
+      "sky_first_mid": 0.522,
+      "sky_first_last": 0.653,
+      "lower_first_mid": 1.18,
+      "lower_first_last": 1.237
+    },
+    {
+      "shot": 19,
+      "scene": 6,
+      "shot_type": "tracking",
+      "sky_first_mid": 0.41,
+      "sky_first_last": 0.322,
+      "lower_first_mid": 7.784,
+      "lower_first_last": 0.814
+    },
+    {
+      "shot": 20,
+      "scene": 6,
+      "shot_type": "establishing",
+      "sky_first_mid": 0.273,
+      "sky_first_last": 0.249,
+      "lower_first_mid": 12.436,
+      "lower_first_last": 8.16
+    },
+    {
+      "shot": 21,
+      "scene": 6,
+      "shot_type": "establishing",
+      "sky_first_mid": 0.0,
+      "sky_first_last": 0.0,
+      "lower_first_mid": 0.0,
+      "lower_first_last": 0.0
+    }
+  ],
+  "cuts": [
+    {
+      "boundary": "0->1",
+      "scenes": "1->1",
+      "types": "close_up->close_up",
+      "cut_mad": 35.932
+    },
+    {
+      "boundary": "1->2",
+      "scenes": "1->1",
+      "types": "close_up->close_up",
+      "cut_mad": 16.414
+    },
+    {
+      "boundary": "2->3",
+      "scenes": "1->1",
+      "types": "close_up->close_up",
+      "cut_mad": 8.988
+    },
+    {
+      "boundary": "3->4",
+      "scenes": "1->1",
+      "types": "close_up->establishing",
+      "cut_mad": 63.797
+    },
+    {
+      "boundary": "4->5",
+      "scenes": "1->2",
+      "types": "establishing->medium",
+      "cut_mad": 43.292
+    },
+    {
+      "boundary": "5->6",
+      "scenes": "2->2",
+      "types": "medium->establishing",
+      "cut_mad": 35.906
+    },
+    {
+      "boundary": "6->7",
+      "scenes": "2->3",
+      "types": "establishing->object_insert",
+      "cut_mad": 64.846
+    },
+    {
+      "boundary": "7->8",
+      "scenes": "3->3",
+      "types": "object_insert->object_insert",
+      "cut_mad": 29.516
+    },
+    {
+      "boundary": "8->9",
+      "scenes": "3->3",
+      "types": "object_insert->object_insert",
+      "cut_mad": 0.74
+    },
+    {
+      "boundary": "9->10",
+      "scenes": "3->3",
+      "types": "object_insert->medium",
+      "cut_mad": 37.597
+    },
+    {
+      "boundary": "10->11",
+      "scenes": "3->4",
+      "types": "medium->tracking",
+      "cut_mad": 58.771
+    },
+    {
+      "boundary": "11->12",
+      "scenes": "4->4",
+      "types": "tracking->medium",
+      "cut_mad": 11.439
+    },
+    {
+      "boundary": "12->13",
+      "scenes": "4->4",
+      "types": "medium->shot_reverse_shot",
+      "cut_mad": 45.139
+    },
+    {
+      "boundary": "13->14",
+      "scenes": "4->4",
+      "types": "shot_reverse_shot->over_the_shoulder",
+      "cut_mad": 43.303
+    },
+    {
+      "boundary": "14->15",
+      "scenes": "4->4",
+      "types": "over_the_shoulder->reaction",
+      "cut_mad": 44.632
+    },
+    {
+      "boundary": "15->16",
+      "scenes": "4->5",
+      "types": "reaction->tracking",
+      "cut_mad": 51.496
+    },
+    {
+      "boundary": "16->17",
+      "scenes": "5->5",
+      "types": "tracking->establishing",
+      "cut_mad": 54.972
+    },
+    {
+      "boundary": "17->18",
+      "scenes": "5->6",
+      "types": "establishing->tracking",
+      "cut_mad": 64.84
+    },
+    {
+      "boundary": "18->19",
+      "scenes": "6->6",
+      "types": "tracking->tracking",
+      "cut_mad": 7.443
+    },
+    {
+      "boundary": "19->20",
+      "scenes": "6->6",
+      "types": "tracking->establishing",
+      "cut_mad": 35.915
+    },
+    {
+      "boundary": "20->21",
+      "scenes": "6->6",
+      "types": "establishing->establishing",
+      "cut_mad": 65.78
+    }
+  ],
+  "identical_pairs": [
+    {
+      "shots": [
+        0,
+        2
+      ],
+      "mad": 1.936
+    },
+    {
+      "shots": [
+        0,
+        3
+      ],
+      "mad": 1.936
+    },
+    {
+      "shots": [
+        2,
+        3
+      ],
+      "mad": 0.0
+    },
+    {
+      "shots": [
+        8,
+        9
+      ],
+      "mad": 0.0
+    },
+    {
+      "shots": [
+        11,
+        12
+      ],
+      "mad": 2.881
+    },
+    {
+      "shots": [
+        18,
+        19
+      ],
+      "mad": 1.979
+    }
+  ]
+}
