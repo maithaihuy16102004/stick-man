@@ -46,7 +46,13 @@ Hard rules (enforced in code, not just documented)
     ``pronunciation_verified: False, method: timing+RMS only`` and a
     10.0 is never given without verification.
 (d) subtitle_readability must measure the real font size of each
-    phrase (uniform or not) and the number of lines.
+    phrase (uniform or not) and the number of lines -- when
+    subtitles are burned in. When burn-in is OFF (the default:
+    Mai adds subtitles herself on YouTube), no font is painted
+    and the evidence is instead the sidecar contract: phrase
+    count + max lines + the SRT file name + the MP4 verifier's
+    subtitle-timing validation. A sidecar claim without
+    timing validation is insufficient evidence.
 
 faster-whisper experiment (run 2026-11-11 on this VM, real results)
 --------------------------------------------------------------------
@@ -830,6 +836,35 @@ def _validate_evidence(criterion: str, evidence: Any) -> tuple[bool, str]:
             return False, "no sfx_events or voice_lines supplied"
         return True, "audio evidence present"
     if criterion == "subtitle_readability":
+        if evidence.get("type") == "sidecar_only":
+            # Burn-in OFF: no font was painted, so readability is
+            # judged on the sidecar's phrase structure + the MP4
+            # verifier's timing validation of subtitles.json
+            # (the SRT carries the same windows). A sidecar claim
+            # without timing validation is not evidence.
+            if evidence.get("burn_subtitles") is not False:
+                return False, (
+                    "sidecar_only evidence requires "
+                    "burn_subtitles: False"
+                )
+            phrases = evidence.get("phrases")
+            if not isinstance(phrases, int) or phrases <= 0:
+                return False, (
+                    "no phrase count supplied — sidecar readability "
+                    "must state how many phrases the SRT carries"
+                )
+            if "max_lines" not in evidence \
+                    and "lines_per_phrase" not in evidence:
+                return False, "no max_lines / lines_per_phrase supplied"
+            if not evidence.get("sidecar"):
+                return False, "no sidecar file supplied"
+            if evidence.get("timing_validated") is not True:
+                return False, (
+                    "subtitle timing not validated — the sidecar "
+                    "must pass the MP4 verifier's subtitle-timing "
+                    "checks (rule d)"
+                )
+            return True, "sidecar phrases + validated timing present"
         sizes = evidence.get("font_sizes_px")
         if not isinstance(sizes, list) or not sizes:
             return False, (

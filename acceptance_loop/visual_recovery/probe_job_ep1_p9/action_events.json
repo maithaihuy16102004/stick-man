@@ -1,0 +1,2228 @@
+{
+  "events": [
+    {
+      "action_id": "SC01_SH01_ACT01",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WALK",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 7.0,
+      "end_time": 7.957,
+      "required_pose": {
+        "primitive": "walk_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_to completion pose; POSITION_REACHED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC01_SH01",
+      "scene_number": 1,
+      "directive_text": "Hitler đi bộ trên vỉa hè",
+      "expression": "thinking",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 624
+    },
+    {
+      "action_id": "SC01_SH01_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WALK",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 7.957,
+      "end_time": 8.914,
+      "required_pose": {
+        "primitive": "walk_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_to completion pose; POSITION_REACHED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC01_SH01_ACT01"
+      ],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC01_SH01",
+      "scene_number": 1,
+      "directive_text": "Hai tay chuyển động theo bước chân",
+      "expression": "thinking",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "gait/quality note for the surrounding locomotion",
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 624
+    },
+    {
+      "action_id": "SC01_SH01_ACT03",
+      "actor_id": "CHAR_BACKGROUND_CIVILIANS",
+      "action_type": "WALK",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 8.914,
+      "end_time": 9.871,
+      "required_pose": {
+        "primitive": "walk_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_to completion pose; POSITION_REACHED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC01_SH01",
+      "scene_number": 1,
+      "directive_text": "Người dân đi ngang tự nhiên",
+      "expression": "thinking",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 624
+    },
+    {
+      "action_id": "SC01_SH01_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "HEAD_TILT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 9.871,
+      "end_time": 10.35,
+      "required_pose": {
+        "primitive": "head_tilt",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "head_tilt completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC01_SH01_ACT02"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC01_SH01",
+      "scene_number": 1,
+      "directive_text": "Hitler hơi cúi đầu",
+      "expression": "thinking",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 624
+    },
+    {
+      "action_id": "SC01_SH02_ACT01",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "STOP",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 0.0,
+      "end_time": 0.8,
+      "required_pose": {
+        "primitive": "idle",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "idle completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC01_SH02",
+      "scene_number": 1,
+      "directive_text": "Hitler dừng bước",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 649
+    },
+    {
+      "action_id": "SC01_SH02_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "TAKE_OUT",
+      "target_id": null,
+      "prop_id": "prop_wallet",
+      "start_time": 0.8,
+      "end_time": 1.8,
+      "required_pose": {
+        "primitive": "pick_up",
+        "params": {
+          "hand": "r",
+          "pocket": true
+        },
+        "completion": "pick_up completion pose; PROP_GRASPED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_wallet",
+          "tolerance_px": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC01_SH02_ACT01"
+      ],
+      "completion_state": {
+        "state": "PROP_GRASPED",
+        "details": {
+          "prop_id": "prop_wallet",
+          "pocket": true
+        }
+      },
+      "shot_id": "SC01_SH02",
+      "scene_number": 1,
+      "directive_text": "Lấy ví từ túi áo",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 649
+    },
+    {
+      "action_id": "SC01_SH02_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "OPEN_WALLET",
+      "target_id": null,
+      "prop_id": "prop_wallet",
+      "start_time": 1.8,
+      "end_time": 2.8,
+      "required_pose": {
+        "primitive": "open_wallet",
+        "params": {
+          "hand": "both"
+        },
+        "completion": "open_wallet completion pose; OBJECT_STATE_CHANGED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC01_SH02_ACT02"
+      ],
+      "completion_state": {
+        "state": "OBJECT_STATE_CHANGED",
+        "details": {
+          "prop_id": "prop_wallet",
+          "open_u": 1.0
+        }
+      },
+      "shot_id": "SC01_SH02",
+      "scene_number": 1,
+      "directive_text": "Mở ví bằng hai tay",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 649
+    },
+    {
+      "action_id": "SC01_SH02_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "LOOK_AT",
+      "target_id": null,
+      "prop_id": "prop_wallet",
+      "start_time": 2.8,
+      "end_time": 3.6,
+      "required_pose": {
+        "primitive": "look_at_point",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "look_at_point completion pose; GAZE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "head",
+          "target_kind": "gaze_target",
+          "target_id": "prop_wallet",
+          "tolerance_px": null,
+          "tolerance_deg": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC01_SH02_ACT03"
+      ],
+      "completion_state": {
+        "state": "GAZE_HELD",
+        "details": {
+          "prop_id": "prop_wallet"
+        }
+      },
+      "shot_id": "SC01_SH02",
+      "scene_number": 1,
+      "directive_text": "Nhìn vào chiếc ví gần như trống rỗng",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 649
+    },
+    {
+      "action_id": "SC01_SH03_ACT01",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "CLOSE_WALLET",
+      "target_id": null,
+      "prop_id": "prop_wallet",
+      "start_time": 0.0,
+      "end_time": 0.8,
+      "required_pose": {
+        "primitive": "close_wallet",
+        "params": {
+          "hand": "both"
+        },
+        "completion": "close_wallet completion pose; OBJECT_STATE_CHANGED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "OBJECT_STATE_CHANGED",
+        "details": {
+          "prop_id": "prop_wallet",
+          "open_u": 0.0
+        }
+      },
+      "shot_id": "SC01_SH03",
+      "scene_number": 1,
+      "directive_text": "Hitler đóng ví",
+      "expression": "doubtful",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [],
+      "overflow": false,
+      "source_line": 673
+    },
+    {
+      "action_id": "SC01_SH03_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "PUT_AWAY",
+      "target_id": null,
+      "prop_id": "prop_wallet",
+      "start_time": 0.8,
+      "end_time": 1.8,
+      "required_pose": {
+        "primitive": "put_away",
+        "params": {
+          "hand": "r",
+          "pocket": true
+        },
+        "completion": "put_away completion pose; OBJECT_STATE_CHANGED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "anchor",
+          "target_id": "pocket",
+          "tolerance_px": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC01_SH03_ACT01"
+      ],
+      "completion_state": {
+        "state": "OBJECT_STATE_CHANGED",
+        "details": {
+          "prop_id": "prop_wallet",
+          "pocket": true
+        }
+      },
+      "shot_id": "SC01_SH03",
+      "scene_number": 1,
+      "directive_text": "Cất ví vào túi",
+      "expression": "doubtful",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 673
+    },
+    {
+      "action_id": "SC01_SH03_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "LOOK_AT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 1.8,
+      "end_time": 2.6,
+      "required_pose": {
+        "primitive": "look_at_point",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "look_at_point completion pose; GAZE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "head",
+          "target_kind": "gaze_target",
+          "target_id": null,
+          "tolerance_px": null,
+          "tolerance_deg": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC01_SH03_ACT02"
+      ],
+      "completion_state": {
+        "state": "GAZE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC01_SH03",
+      "scene_number": 1,
+      "directive_text": "Nhìn về phía cuối con phố",
+      "expression": "doubtful",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 673
+    },
+    {
+      "action_id": "SC01_SH03_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "BREATHE",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 2.6,
+      "end_time": 4.1,
+      "required_pose": {
+        "primitive": "breathe",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "breathe completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC01_SH03_ACT03"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC01_SH03",
+      "scene_number": 1,
+      "directive_text": "Thở nhẹ",
+      "expression": "doubtful",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 673
+    },
+    {
+      "action_id": "SC03_SH01_ACT01",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "SIT_AT_DESK",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 17.9,
+      "end_time": 18.704,
+      "required_pose": {
+        "primitive": "sit_at_desk",
+        "params": {
+          "hand": "r",
+          "furniture": "desk"
+        },
+        "completion": "sit_at_desk completion pose; POSE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "foot_l",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 4.0
+        },
+        {
+          "joint": "foot_r",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 4.0
+        },
+        {
+          "joint": "hip",
+          "target_kind": "furniture",
+          "target_id": "chair",
+          "tolerance_px": 10.0
+        }
+      ],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC03_SH01",
+      "scene_number": 3,
+      "directive_text": "Hitler ngồi trước bàn gỗ",
+      "expression": "thinking",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 769
+    },
+    {
+      "action_id": "SC03_SH01_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "LOOK_AT",
+      "target_id": null,
+      "prop_id": "prop_letter",
+      "start_time": 18.704,
+      "end_time": 19.24,
+      "required_pose": {
+        "primitive": "look_at_point",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "look_at_point completion pose; GAZE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "head",
+          "target_kind": "gaze_target",
+          "target_id": "prop_letter",
+          "tolerance_px": null,
+          "tolerance_deg": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC03_SH01_ACT01"
+      ],
+      "completion_state": {
+        "state": "GAZE_HELD",
+        "details": {
+          "prop_id": "prop_letter"
+        }
+      },
+      "shot_id": "SC03_SH01",
+      "scene_number": 3,
+      "directive_text": "Nhìn tờ đơn",
+      "expression": "thinking",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 769
+    },
+    {
+      "action_id": "SC03_SH01_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "HOLD_PEN",
+      "target_id": null,
+      "prop_id": "prop_pen",
+      "start_time": 19.24,
+      "end_time": 19.91,
+      "required_pose": {
+        "primitive": "hold_pen",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "hold_pen completion pose; PROP_GRASPED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_pen",
+          "tolerance_px": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC03_SH01_ACT02"
+      ],
+      "completion_state": {
+        "state": "PROP_GRASPED",
+        "details": {
+          "prop_id": "prop_pen"
+        }
+      },
+      "shot_id": "SC03_SH01",
+      "scene_number": 3,
+      "directive_text": "Cầm bút",
+      "expression": "thinking",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 769
+    },
+    {
+      "action_id": "SC03_SH01_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WRITE",
+      "target_id": null,
+      "prop_id": "prop_pen",
+      "start_time": 19.91,
+      "end_time": 21.25,
+      "required_pose": {
+        "primitive": "write_on_paper",
+        "params": {
+          "hand": "r",
+          "paper_id": "prop_letter"
+        },
+        "completion": "write_on_paper completion pose; OBJECT_STATE_CHANGED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_pen",
+          "tolerance_px": 8.0
+        },
+        {
+          "joint": "hand_r",
+          "target_kind": "prop_surface",
+          "target_id": "prop_letter",
+          "tolerance_px": 12.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC03_SH01_ACT03",
+        "SC03_SH01_ACT01"
+      ],
+      "completion_state": {
+        "state": "OBJECT_STATE_CHANGED",
+        "details": {
+          "prop_id": "prop_pen",
+          "paper_id": "prop_letter"
+        }
+      },
+      "shot_id": "SC03_SH01",
+      "scene_number": 3,
+      "directive_text": "Bắt đầu viết",
+      "expression": "thinking",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 769
+    },
+    {
+      "action_id": "SC03_SH02_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WRITE",
+      "target_id": null,
+      "prop_id": "prop_pen",
+      "start_time": 14.5,
+      "end_time": 15.808,
+      "required_pose": {
+        "primitive": "write_on_paper",
+        "params": {
+          "hand": "r",
+          "paper_id": "prop_letter"
+        },
+        "completion": "write_on_paper completion pose; OBJECT_STATE_CHANGED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_pen",
+          "tolerance_px": 8.0
+        },
+        {
+          "joint": "hand_r",
+          "target_kind": "prop_surface",
+          "target_id": "prop_letter",
+          "tolerance_px": 12.0
+        }
+      ],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "OBJECT_STATE_CHANGED",
+        "details": {
+          "prop_id": "prop_pen",
+          "paper_id": "prop_letter"
+        }
+      },
+      "shot_id": "SC03_SH02",
+      "scene_number": 3,
+      "directive_text": "Ngòi bút tiếp xúc mặt giấy",
+      "expression": null,
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 792
+    },
+    {
+      "action_id": "SC03_SH02_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WRITE",
+      "target_id": null,
+      "prop_id": "prop_pen",
+      "start_time": 15.808,
+      "end_time": 17.115,
+      "required_pose": {
+        "primitive": "write_on_paper",
+        "params": {
+          "hand": "r",
+          "paper_id": "prop_letter"
+        },
+        "completion": "write_on_paper completion pose; OBJECT_STATE_CHANGED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_pen",
+          "tolerance_px": 8.0
+        },
+        {
+          "joint": "hand_r",
+          "target_kind": "prop_surface",
+          "target_id": "prop_letter",
+          "tolerance_px": 12.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC03_SH02_ACT02"
+      ],
+      "completion_state": {
+        "state": "OBJECT_STATE_CHANGED",
+        "details": {
+          "prop_id": "prop_pen",
+          "paper_id": "prop_letter"
+        }
+      },
+      "shot_id": "SC03_SH02",
+      "scene_number": 3,
+      "directive_text": "Cổ tay chuyển động tự nhiên",
+      "expression": null,
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 792
+    },
+    {
+      "action_id": "SC03_SH02_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "SIGN",
+      "target_id": null,
+      "prop_id": "prop_pen",
+      "start_time": 17.115,
+      "end_time": 17.9,
+      "required_pose": {
+        "primitive": "sign_document",
+        "params": {
+          "hand": "r",
+          "paper_id": "prop_letter"
+        },
+        "completion": "sign_document completion pose; OBJECT_STATE_CHANGED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_pen",
+          "tolerance_px": 8.0
+        },
+        {
+          "joint": "hand_r",
+          "target_kind": "prop_surface",
+          "target_id": "prop_letter",
+          "tolerance_px": 12.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC03_SH02_ACT03"
+      ],
+      "completion_state": {
+        "state": "OBJECT_STATE_CHANGED",
+        "details": {
+          "prop_id": "prop_pen",
+          "signed": true,
+          "paper_id": "prop_letter"
+        }
+      },
+      "shot_id": "SC03_SH02",
+      "scene_number": 3,
+      "directive_text": "Hitler ký tên",
+      "expression": null,
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 792
+    },
+    {
+      "action_id": "SC03_SH03_ACT01",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "RELEASE",
+      "target_id": null,
+      "prop_id": "prop_pen",
+      "start_time": 0.0,
+      "end_time": 0.8,
+      "required_pose": {
+        "primitive": "put_away",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "put_away completion pose; OBJECT_STATE_CHANGED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_pen",
+          "tolerance_px": 15.0
+        }
+      ],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "OBJECT_STATE_CHANGED",
+        "details": {
+          "prop_id": "prop_pen",
+          "released": true,
+          "rest": "surface"
+        }
+      },
+      "shot_id": "SC03_SH03",
+      "scene_number": 3,
+      "directive_text": "Hitler đặt bút xuống",
+      "expression": "angry",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [],
+      "overflow": false,
+      "source_line": 814
+    },
+    {
+      "action_id": "SC03_SH03_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "PICK_UP",
+      "target_id": null,
+      "prop_id": "prop_letter",
+      "start_time": 0.8,
+      "end_time": 1.8,
+      "required_pose": {
+        "primitive": "pick_up",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "pick_up completion pose; PROP_GRASPED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_letter",
+          "tolerance_px": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC03_SH03_ACT01"
+      ],
+      "completion_state": {
+        "state": "PROP_GRASPED",
+        "details": {
+          "prop_id": "prop_letter"
+        }
+      },
+      "shot_id": "SC03_SH03",
+      "scene_number": 3,
+      "directive_text": "Cầm tờ đơn lên",
+      "expression": "angry",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 814
+    },
+    {
+      "action_id": "SC03_SH03_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "STAND_FROM_CHAIR",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 1.8,
+      "end_time": 2.8,
+      "required_pose": {
+        "primitive": "stand_from_chair",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "stand_from_chair completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC03_SH03_ACT02"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC03_SH03",
+      "scene_number": 3,
+      "directive_text": "Đứng dậy",
+      "expression": "angry",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 814
+    },
+    {
+      "action_id": "SC03_SH03_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "HAND_OVER",
+      "target_id": null,
+      "prop_id": "prop_letter",
+      "start_time": 2.8,
+      "end_time": 4.3,
+      "required_pose": {
+        "primitive": "hand_over",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "hand_over completion pose; PROP_TRANSFERRED"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "character_hand",
+          "target_id": null,
+          "tolerance_px": 20.0
+        },
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_letter",
+          "tolerance_px": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC03_SH03_ACT03",
+        "SC03_SH03_ACT02"
+      ],
+      "completion_state": {
+        "state": "PROP_TRANSFERRED",
+        "details": {
+          "prop_id": "prop_letter",
+          "holder": null
+        }
+      },
+      "shot_id": "SC03_SH03",
+      "scene_number": 3,
+      "directive_text": "Đưa đơn về phía người tiếp nhận ngoài khung hình",
+      "expression": "angry",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 814
+    },
+    {
+      "action_id": "SC04_SH01_ACT01",
+      "actor_id": "CHAR_SOLDIER",
+      "action_type": "WALK",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 24.25,
+      "end_time": 25.76,
+      "required_pose": {
+        "primitive": "walk_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_to completion pose; POSITION_REACHED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC04_SH01",
+      "scene_number": 4,
+      "directive_text": "Hitler bước đến gần người lính",
+      "expression": "surprised",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 860
+    },
+    {
+      "action_id": "SC04_SH01_ACT02",
+      "actor_id": "CHAR_SOLDIER",
+      "action_type": "STOP",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 25.76,
+      "end_time": 26.515,
+      "required_pose": {
+        "primitive": "idle",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "idle completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC04_SH01_ACT01"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH01",
+      "scene_number": 4,
+      "directive_text": "Dừng lại ở khoảng cách trò chuyện tự nhiên",
+      "expression": "surprised",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 860
+    },
+    {
+      "action_id": "SC04_SH01_ACT03",
+      "actor_id": "CHAR_BACKGROUND_SOLDIERS",
+      "action_type": "LOOK_AT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 26.515,
+      "end_time": 27.27,
+      "required_pose": {
+        "primitive": "look_at_point",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "look_at_point completion pose; GAZE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "head",
+          "target_kind": "gaze_target",
+          "target_id": null,
+          "tolerance_px": null,
+          "tolerance_deg": 15.0
+        }
+      ],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "GAZE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH01",
+      "scene_number": 4,
+      "directive_text": "Nhìn hàng tân binh",
+      "expression": "surprised",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 860
+    },
+    {
+      "action_id": "SC04_SH01_ACT04",
+      "actor_id": "CHAR_SOLDIER",
+      "action_type": "TURN",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 27.27,
+      "end_time": 27.67,
+      "required_pose": {
+        "primitive": "turn_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "turn_to completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC04_SH01_ACT02"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH01",
+      "scene_number": 4,
+      "directive_text": "Quay sang người lính",
+      "expression": "surprised",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 860
+    },
+    {
+      "action_id": "SC04_SH02_ACT01",
+      "actor_id": "CHAR_SOLDIER",
+      "action_type": "LOOK_AT",
+      "target_id": "CHAR_HITLER",
+      "prop_id": null,
+      "start_time": 27.6,
+      "end_time": 28.4,
+      "required_pose": {
+        "primitive": "look_at_point",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "look_at_point completion pose; GAZE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "head",
+          "target_kind": "gaze_target",
+          "target_id": "CHAR_HITLER",
+          "tolerance_px": null,
+          "tolerance_deg": 15.0
+        }
+      ],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "GAZE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH02",
+      "scene_number": 4,
+      "directive_text": "Người lính nhìn Hitler",
+      "expression": "neutral",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 885
+    },
+    {
+      "action_id": "SC04_SH02_ACT02",
+      "actor_id": "CHAR_SOLDIER",
+      "action_type": "SHRUG",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 28.4,
+      "end_time": 29.2,
+      "required_pose": {
+        "primitive": "shrug",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "shrug completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC04_SH02_ACT01"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH02",
+      "scene_number": 4,
+      "directive_text": "Nhún vai nhẹ",
+      "expression": "neutral",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 885
+    },
+    {
+      "action_id": "SC04_SH03_ACT01",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "HEAD_TILT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 30.95,
+      "end_time": 31.75,
+      "required_pose": {
+        "primitive": "head_tilt",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "head_tilt completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH03",
+      "scene_number": 4,
+      "directive_text": "Hitler nghiêng đầu",
+      "expression": "happy",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 909
+    },
+    {
+      "action_id": "SC04_SH03_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "BROW_RAISE",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 31.75,
+      "end_time": 32.35,
+      "required_pose": {
+        "primitive": "face_only",
+        "params": {
+          "hand": "r",
+          "expression": "happy"
+        },
+        "completion": "face_only completion pose; EXPRESSION_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC04_SH03_ACT01"
+      ],
+      "completion_state": {
+        "state": "EXPRESSION_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH03",
+      "scene_number": 4,
+      "directive_text": "Nhướng mày",
+      "expression": "happy",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 909
+    },
+    {
+      "action_id": "SC04_SH03_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "RAISE_HAND",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 32.35,
+      "end_time": 33.15,
+      "required_pose": {
+        "primitive": "raise_hand",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "raise_hand completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC04_SH03_ACT02"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH03",
+      "scene_number": 4,
+      "directive_text": "Đưa một tay lên khi đặt câu hỏi",
+      "expression": "happy",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 909
+    },
+    {
+      "action_id": "SC04_SH04_ACT01",
+      "actor_id": "CHAR_SOLDIER",
+      "action_type": "WAIT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 34.3,
+      "end_time": 35.3,
+      "required_pose": {
+        "primitive": "idle",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "idle completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH04",
+      "scene_number": 4,
+      "directive_text": "Người lính im lặng một nhịp",
+      "expression": "doubtful",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 933
+    },
+    {
+      "action_id": "SC04_SH04_ACT02",
+      "actor_id": "CHAR_SOLDIER",
+      "action_type": "LOOK_AT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 35.3,
+      "end_time": 36.1,
+      "required_pose": {
+        "primitive": "look_at_point",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "look_at_point completion pose; GAZE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "head",
+          "target_kind": "gaze_target",
+          "target_id": null,
+          "tolerance_px": null,
+          "tolerance_deg": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC04_SH04_ACT01"
+      ],
+      "completion_state": {
+        "state": "GAZE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH04",
+      "scene_number": 4,
+      "directive_text": "Nhìn sang bên",
+      "expression": "doubtful",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 933
+    },
+    {
+      "action_id": "SC04_SH04_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "TURN",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 36.1,
+      "end_time": 36.5,
+      "required_pose": {
+        "primitive": "turn_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "turn_to completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC04_SH04",
+      "scene_number": 4,
+      "directive_text": "Quay mắt lại phía Hitler",
+      "expression": "doubtful",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 933
+    },
+    {
+      "action_id": "SC05_SH02_ACT01",
+      "actor_id": "CHAR_BACKGROUND_SOLDIERS",
+      "action_type": "MARCH",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 37.65,
+      "end_time": 39.25,
+      "required_pose": {
+        "primitive": "walk_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_to completion pose; POSITION_REACHED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC05_SH02",
+      "scene_number": 5,
+      "directive_text": "Đoàn binh lính hành quân trên đường đất",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": true,
+      "source_line": 1005
+    },
+    {
+      "action_id": "SC05_SH02_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "MARCH",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 39.25,
+      "end_time": 40.85,
+      "required_pose": {
+        "primitive": "walk_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_to completion pose; POSITION_REACHED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC05_SH02",
+      "scene_number": 5,
+      "directive_text": "Hitler đi giữa đội hình",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": true,
+      "source_line": 1005
+    },
+    {
+      "action_id": "SC05_SH02_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "MARCH",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 40.85,
+      "end_time": 42.45,
+      "required_pose": {
+        "primitive": "walk_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_to completion pose; POSITION_REACHED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC05_SH02_ACT02"
+      ],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC05_SH02",
+      "scene_number": 5,
+      "directive_text": "Tay và chân chuyển động đúng chu kỳ",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "gait/quality note for the surrounding locomotion",
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": true,
+      "source_line": 1005
+    },
+    {
+      "action_id": "SC05_SH02_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "CARRY",
+      "target_id": null,
+      "prop_id": "prop_military_bag",
+      "start_time": 42.45,
+      "end_time": 43.45,
+      "required_pose": {
+        "primitive": "carry_bag",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "carry_bag completion pose; POSE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "hand_r",
+          "target_kind": "prop",
+          "target_id": "prop_military_bag",
+          "tolerance_px": 10.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC05_SH02_ACT03"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {
+          "prop_id": "prop_military_bag"
+        }
+      },
+      "shot_id": "SC05_SH02",
+      "scene_number": 5,
+      "directive_text": "Túi hành quân dao động nhẹ",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "secondary prop motion (sway), not locomotion",
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": true,
+      "source_line": 1005
+    },
+    {
+      "action_id": "SC05_SH02_ACT05",
+      "actor_id": "CHAR_BACKGROUND_SOLDIERS",
+      "action_type": "MARCH",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 43.45,
+      "end_time": 45.05,
+      "required_pose": {
+        "primitive": "walk_to",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_to completion pose; POSITION_REACHED"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC05_SH02_ACT01"
+      ],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC05_SH02",
+      "scene_number": 5,
+      "directive_text": "Các binh lính bước lệch pha tự nhiên",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "gait/quality note for the surrounding locomotion"
+      ],
+      "overflow": true,
+      "source_line": 1005
+    },
+    {
+      "action_id": "SC06_SH01_ACT02",
+      "actor_id": "CHAR_BACKGROUND_SOLDIERS",
+      "action_type": "WALK_MUD",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 46.2,
+      "end_time": 48.6,
+      "required_pose": {
+        "primitive": "walk_mud",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_mud completion pose; POSITION_REACHED"
+      },
+      "contact_points": [
+        {
+          "joint": "foot_l",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        },
+        {
+          "joint": "foot_r",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        }
+      ],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC06_SH01",
+      "scene_number": 6,
+      "directive_text": "Binh lính di chuyển khó khăn",
+      "expression": null,
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 1054
+    },
+    {
+      "action_id": "SC06_SH02_ACT01",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WALK_MUD",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 42.6,
+      "end_time": 43.5,
+      "required_pose": {
+        "primitive": "walk_mud",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_mud completion pose; POSITION_REACHED"
+      },
+      "contact_points": [
+        {
+          "joint": "foot_l",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        },
+        {
+          "joint": "foot_r",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        }
+      ],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC06_SH02",
+      "scene_number": 6,
+      "directive_text": "Hitler bước qua lối đi đầy bùn",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [],
+      "overflow": false,
+      "source_line": 1081
+    },
+    {
+      "action_id": "SC06_SH02_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WALK_MUD",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 43.5,
+      "end_time": 44.4,
+      "required_pose": {
+        "primitive": "walk_mud",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_mud completion pose; POSITION_REACHED"
+      },
+      "contact_points": [
+        {
+          "joint": "foot_l",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        },
+        {
+          "joint": "foot_r",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC06_SH02_ACT01"
+      ],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC06_SH02",
+      "scene_number": 6,
+      "directive_text": "Giày lún nhẹ khi tiếp xúc mặt đất",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 1081
+    },
+    {
+      "action_id": "SC06_SH02_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WALK_MUD",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 44.4,
+      "end_time": 45.3,
+      "required_pose": {
+        "primitive": "walk_mud",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_mud completion pose; POSITION_REACHED"
+      },
+      "contact_points": [
+        {
+          "joint": "foot_l",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        },
+        {
+          "joint": "foot_r",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC06_SH02_ACT02"
+      ],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC06_SH02",
+      "scene_number": 6,
+      "directive_text": "Cơ thể nghiêng để giữ thăng bằng",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "gait/quality note for the surrounding locomotion",
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 1081
+    },
+    {
+      "action_id": "SC06_SH02_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "WALK_MUD",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 45.3,
+      "end_time": 46.2,
+      "required_pose": {
+        "primitive": "walk_mud",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "walk_mud completion pose; POSITION_REACHED"
+      },
+      "contact_points": [
+        {
+          "joint": "foot_l",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        },
+        {
+          "joint": "foot_r",
+          "target_kind": "ground",
+          "target_id": null,
+          "tolerance_px": 20.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC06_SH02_ACT03"
+      ],
+      "completion_state": {
+        "state": "POSITION_REACHED",
+        "details": {}
+      },
+      "shot_id": "SC06_SH02",
+      "scene_number": 6,
+      "directive_text": "Tay chuyển động tự nhiên",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "supplied",
+      "notes": [
+        "gait/quality note for the surrounding locomotion",
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 1081
+    },
+    {
+      "action_id": "SC06_SH03_ACT02",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "REACT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 0.0,
+      "end_time": 1.2,
+      "required_pose": {
+        "primitive": "react_event",
+        "params": {
+          "hand": "r",
+          "kind": "startle"
+        },
+        "completion": "react_event completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC06_SH03",
+      "scene_number": 6,
+      "directive_text": "Hitler giật mình",
+      "expression": "worried",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [],
+      "overflow": false,
+      "source_line": 1106
+    },
+    {
+      "action_id": "SC06_SH03_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "REACT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 1.2,
+      "end_time": 2.4,
+      "required_pose": {
+        "primitive": "react_event",
+        "params": {
+          "hand": "r",
+          "kind": "flinch"
+        },
+        "completion": "react_event completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC06_SH03_ACT02"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC06_SH03",
+      "scene_number": 6,
+      "directive_text": "Vai co lại",
+      "expression": "worried",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 1106
+    },
+    {
+      "action_id": "SC06_SH03_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "REACT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 2.4,
+      "end_time": 3.6,
+      "required_pose": {
+        "primitive": "react_event",
+        "params": {
+          "hand": "r",
+          "kind": "duck"
+        },
+        "completion": "react_event completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC06_SH03_ACT03"
+      ],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC06_SH03",
+      "scene_number": 6,
+      "directive_text": "Nhân vật cúi người theo phản xạ",
+      "expression": "worried",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "first-person pronoun/subject resolved to the primary character"
+      ],
+      "overflow": false,
+      "source_line": 1106
+    },
+    {
+      "action_id": "SC06_SH04_ACT01",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "HEAD_TILT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 0.0,
+      "end_time": 0.8,
+      "required_pose": {
+        "primitive": "head_tilt",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "head_tilt completion pose; POSE_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [],
+      "completion_state": {
+        "state": "POSE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC06_SH04",
+      "scene_number": 6,
+      "directive_text": "Hitler từ từ ngẩng đầu",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [],
+      "overflow": false,
+      "source_line": 1137
+    },
+    {
+      "action_id": "SC06_SH04_ACT03",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "LOOK_AT",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 0.8,
+      "end_time": 1.6,
+      "required_pose": {
+        "primitive": "look_at_point",
+        "params": {
+          "hand": "r"
+        },
+        "completion": "look_at_point completion pose; GAZE_HELD"
+      },
+      "contact_points": [
+        {
+          "joint": "head",
+          "target_kind": "gaze_target",
+          "target_id": null,
+          "tolerance_px": null,
+          "tolerance_deg": 15.0
+        }
+      ],
+      "animation_dependencies": [
+        "SC06_SH04_ACT01"
+      ],
+      "completion_state": {
+        "state": "GAZE_HELD",
+        "details": {}
+      },
+      "shot_id": "SC06_SH04",
+      "scene_number": 6,
+      "directive_text": "Nhân vật nhìn về phía xa",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "first-person pronoun/subject resolved to the primary character"
+      ],
+      "overflow": false,
+      "source_line": 1137
+    },
+    {
+      "action_id": "SC06_SH04_ACT04",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "BLINK",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 1.6,
+      "end_time": 2.0,
+      "required_pose": {
+        "primitive": "face_only",
+        "params": {
+          "hand": "r",
+          "expression": "sad"
+        },
+        "completion": "face_only completion pose; EXPRESSION_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC06_SH04_ACT03"
+      ],
+      "completion_state": {
+        "state": "EXPRESSION_HELD",
+        "details": {}
+      },
+      "shot_id": "SC06_SH04",
+      "scene_number": 6,
+      "directive_text": "Chớp mắt nhẹ",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 1137
+    },
+    {
+      "action_id": "SC06_SH04_ACT05",
+      "actor_id": "CHAR_HITLER",
+      "action_type": "EXPRESSION_HOLD",
+      "target_id": null,
+      "prop_id": null,
+      "start_time": 2.0,
+      "end_time": 3.0,
+      "required_pose": {
+        "primitive": "face_only",
+        "params": {
+          "hand": "r",
+          "expression": "sad"
+        },
+        "completion": "face_only completion pose; EXPRESSION_HELD"
+      },
+      "contact_points": [],
+      "animation_dependencies": [
+        "SC06_SH04_ACT04"
+      ],
+      "completion_state": {
+        "state": "EXPRESSION_HELD",
+        "details": {}
+      },
+      "shot_id": "SC06_SH04",
+      "scene_number": 6,
+      "directive_text": "Giữ biểu cảm mệt mỏi",
+      "expression": "sad",
+      "time_source": "timeline",
+      "span_source": "estimated",
+      "notes": [
+        "actor carried over from the previous sentence in this shot"
+      ],
+      "overflow": false,
+      "source_line": 1137
+    }
+  ],
+  "unsupported": [
+    {
+      "action_id": "SC02_SH01_ACT01",
+      "reason": "map/geography directive: handled by the map renderer, not a character action",
+      "directive_text": "Hiển thị bản đồ châu Âu năm 1914",
+      "category": "MAP",
+      "shot_id": "SC02_SH01",
+      "scene_number": 2,
+      "source_line": 712
+    },
+    {
+      "action_id": "SC02_SH01_ACT02",
+      "reason": "map/geography directive: handled by the map renderer, not a character action",
+      "directive_text": "Làm nổi bật các quốc gia liên quan theo diễn biến lịch sử",
+      "category": "MAP",
+      "shot_id": "SC02_SH01",
+      "scene_number": 2,
+      "source_line": 712
+    },
+    {
+      "action_id": "SC02_SH01_ACT03",
+      "reason": "map/geography directive: handled by the map renderer, not a character action",
+      "directive_text": "Hiển thị các đường kết nối có kiểm chứng",
+      "category": "MAP",
+      "shot_id": "SC02_SH01",
+      "scene_number": 2,
+      "source_line": 712
+    },
+    {
+      "action_id": "SC02_SH01_ACT04",
+      "reason": "camera/framing directive: handled by the camera stage, not a character action",
+      "directive_text": "Camera mở rộng để thể hiện quy mô cuộc chiến",
+      "category": "CAMERA",
+      "shot_id": "SC02_SH01",
+      "scene_number": 2,
+      "source_line": 712
+    },
+    {
+      "action_id": "SC02_SH01_ACT05",
+      "reason": "map/geography directive: handled by the map renderer, not a character action",
+      "directive_text": "Giữ bản đồ dễ đọc",
+      "category": "MAP",
+      "shot_id": "SC02_SH01",
+      "scene_number": 2,
+      "source_line": 712
+    },
+    {
+      "action_id": "SC03_SH02_ACT01",
+      "reason": "camera/framing directive: handled by the camera stage, not a character action",
+      "directive_text": "Cận cảnh bàn tay",
+      "category": "CAMERA",
+      "shot_id": "SC03_SH02",
+      "scene_number": 3,
+      "source_line": 792
+    },
+    {
+      "action_id": "SC04_SH02_ACT03",
+      "reason": "dialogue-delivery note: expression is carried by the spoken line's EXPRESSION field",
+      "directive_text": "Trả lời với vẻ thờ ơ",
+      "category": "DIALOGUE",
+      "shot_id": "SC04_SH02",
+      "scene_number": 4,
+      "source_line": 885
+    },
+    {
+      "action_id": "SC04_SH04_ACT04",
+      "reason": "dialogue-delivery note: expression is carried by the spoken line's EXPRESSION field",
+      "directive_text": "Trả lời ngắn gọn",
+      "category": "DIALOGUE",
+      "shot_id": "SC04_SH04",
+      "scene_number": 4,
+      "source_line": 933
+    },
+    {
+      "action_id": "SC05_SH01_ACT01",
+      "reason": "map/geography directive: handled by the map renderer, not a character action",
+      "directive_text": "Hiển thị vị trí Bavaria",
+      "category": "MAP",
+      "shot_id": "SC05_SH01",
+      "scene_number": 5,
+      "source_line": 984
+    },
+    {
+      "action_id": "SC05_SH01_ACT02",
+      "reason": "map/geography directive: handled by the map renderer, not a character action",
+      "directive_text": "Làm nổi bật khu vực Tây Flanders",
+      "category": "MAP",
+      "shot_id": "SC05_SH01",
+      "scene_number": 5,
+      "source_line": 984
+    },
+    {
+      "action_id": "SC05_SH01_ACT03",
+      "reason": "map/geography directive: handled by the map renderer, not a character action",
+      "directive_text": "Hiển thị tuyến di chuyển minh họa",
+      "category": "MAP",
+      "shot_id": "SC05_SH01",
+      "scene_number": 5,
+      "source_line": 984
+    },
+    {
+      "action_id": "SC05_SH01_ACT04",
+      "reason": "map/geography directive: handled by the map renderer, not a character action",
+      "directive_text": "Không khẳng định tuyến đường chính xác khi chưa có tư liệu",
+      "category": "MAP",
+      "shot_id": "SC05_SH01",
+      "scene_number": 5,
+      "source_line": 984
+    },
+    {
+      "action_id": "SC06_SH01_ACT01",
+      "reason": "environment/weather directive: handled by the environment engine, not a character action",
+      "directive_text": "Hiển thị chiến hào trong mưa",
+      "category": "ENVIRONMENT",
+      "shot_id": "SC06_SH01",
+      "scene_number": 6,
+      "source_line": 1054
+    },
+    {
+      "action_id": "SC06_SH01_ACT03",
+      "reason": "environment/weather directive: handled by the environment engine, not a character action",
+      "directive_text": "Nước đọng trong các vũng bùn",
+      "category": "ENVIRONMENT",
+      "shot_id": "SC06_SH01",
+      "scene_number": 6,
+      "source_line": 1054
+    },
+    {
+      "action_id": "SC06_SH01_ACT04",
+      "reason": "environment/weather directive: handled by the environment engine, not a character action",
+      "directive_text": "Khói xuất hiện ở xa",
+      "category": "ENVIRONMENT",
+      "shot_id": "SC06_SH01",
+      "scene_number": 6,
+      "source_line": 1054
+    },
+    {
+      "action_id": "SC06_SH02_ACT05",
+      "reason": "costume/state description: no animation primitive changes costume state",
+      "directive_text": "Quần áo bám bùn",
+      "category": "COSTUME_STATE",
+      "shot_id": "SC06_SH02",
+      "scene_number": 6,
+      "source_line": 1081
+    },
+    {
+      "action_id": "SC06_SH03_ACT01",
+      "reason": "audio directive: handled by the audio stage, not a character action",
+      "directive_text": "Tiếng pháo vọng từ xa",
+      "category": "AUDIO",
+      "shot_id": "SC06_SH03",
+      "scene_number": 6,
+      "source_line": 1106
+    },
+    {
+      "action_id": "SC06_SH03_ACT05",
+      "reason": "environment/weather directive: handled by the environment engine, not a character action",
+      "directive_text": "Khói xuất hiện ở hậu cảnh",
+      "category": "ENVIRONMENT",
+      "shot_id": "SC06_SH03",
+      "scene_number": 6,
+      "source_line": 1106
+    },
+    {
+      "action_id": "SC06_SH04_ACT02",
+      "reason": "environment/weather directive: handled by the environment engine, not a character action",
+      "directive_text": "Mưa rơi trên khuôn mặt",
+      "category": "ENVIRONMENT",
+      "shot_id": "SC06_SH04",
+      "scene_number": 6,
+      "source_line": 1137
+    }
+  ],
+  "spans_supplied": true,
+  "compile_error": null
+}
