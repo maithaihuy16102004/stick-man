@@ -315,5 +315,49 @@
   "frame_evidence": [
    "acceptance_loop/primary_probe/sc01_sh01/shot_000/f0030.png"
   ]
+ },
+ {
+  "change_set": "CYCLE_18 V5 gap (f) part 2: verb gaps, weak role-title map, prop-head routing, document-evidenced proper names (carry-break)",
+  "date": "2026-11-17",
+  "description": "Weak role-title/kind-word actor map; verb-gap rules (attack/restrained/return-to-form/pose/explain/cross-out/accept/lowers-eyes/feed/tests-weight/follow); display->CAMERA, phenomenon/transition routing; prop-head veto; English prop-term hygiene + 15 kind nouns; shot-boundary carry reset; document-evidenced proper-name rule fixes 28 wrong-actor V5 events (23 Wukong-initial + 5 poisoned-carry continuations) with zero deltas on V4/Zeus/Ep1. V5: UNCLEAR 46->9, 177 events / 34 unsupported.",
+  "files": [
+   "ai_clip_studio/action_compiler.py",
+   "ai_clip_studio/tests/test_cycle18_action_gaps.py",
+   "ai_clip_studio/tests/test_semantic_regression_matrix.py",
+   "acceptance_loop/probe_cycle18.py",
+   "acceptance_loop/cycle18_diff.py",
+   "acceptance_loop/cycle18_census.py",
+   "acceptance_loop/cinematic_cycles/CYCLE_18.md"
+  ],
+  "tests": "355 OK across 18 modules in 1422s (test_cycle18_action_gaps 36 incl. 13 new proper-name tests + action_compiler/locomotion/round27/trace/first_person_primary/semantic_* /preflight/prop/give/shield slices); 4-script diff: V4/Zeus/Ep1 0 deltas, V5 28 actor-only deltas to CHAR_001",
+  "frame_evidence": [
+   "acceptance_loop/cycle18_probe/sc03_sh02/shot_005/f0030.png",
+   "acceptance_loop/cycle18_probe/sc08_sh01/shot_016/f0030.png"
+  ]
+ },
+ {
+  "change_set": "CYCLE_19 BLOCK_DRAFT gate (V5 gap f part 3) + CLOSE/OPEN state-verb fix",
+  "date": "2026-11-17",
+  "description": "QA capture: 16 QA keys (incl. MANDATORY_UNSUPPORTED_ACTION + SEMANTIC_ACTION_COVERAGE) now reach doc.qa.fields (V5: 26/26 keys, 0 dropped). New block_draft_gate verdict module (pure function, fail-closed, no bypass flag); enforcement in production_errors + preflight unsupported_action_gate check (6->7 checks) + dual pipeline enforcement at stages 2b/7a. V5 preflight: 6/7 pass, gate fails with exactly the 9 UNCLEAR. E2E: mandated job FAILED at action_compile with BLOCK_DRAFT_UNSUPPORTED_ACTION, 0 frames, no MP4; control completed. CLOSE/OPEN fix: generic open/close are state verbs (furnace-lid CLOSE no longer requires held prop); wallet verbs keep the requirement. V4 declares the same mandate so the gate applies to V4 drafts too. CONSEQUENCE: V5/V4 drafts refuse until action gaps close.",
+  "files": [
+   "ai_clip_studio/block_draft_gate.py",
+   "ai_clip_studio/studio_script_v1.py",
+   "ai_clip_studio/production_errors.py",
+   "ai_clip_studio/preflight.py",
+   "ai_clip_studio/product_flow.py",
+   "ai_clip_studio/prop_system.py",
+   "ai_clip_studio/tests/test_block_draft_gate.py",
+   "ai_clip_studio/tests/test_preflight_semantic.py",
+   "ai_clip_studio/tests/test_semantic_regression_matrix.py",
+   "ai_clip_studio/tests/test_semantic_props.py",
+   "ai_clip_studio/tests/test_error_propagation.py",
+   "acceptance_loop/probe_block_draft.py",
+   "acceptance_loop/cinematic_cycles/CYCLE_19.md"
+  ],
+  "tests": "test_block_draft_gate 16 OK (113s); test_semantic_props 47 OK; 12-module slice 421 tests with 2 stale Cycle-18 Zeus pins found+fixed in test_error_propagation (re-run 15 OK); V5 preflight 6/7 with gate failing on exactly 9 UNCLEAR",
+  "frame_evidence": [
+   "acceptance_loop/probe_block_draft.log",
+   "agent/jobs/block_draft_gate_control_01/frames/shot_000/f0000.png"
+  ]
  }
 ]
