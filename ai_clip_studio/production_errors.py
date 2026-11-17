@@ -43,18 +43,34 @@ mandatory-stop reading for vocabulary gaps is a pending decision
 for Mai, recorded in the integration report -- this module makes
 the gap list exact so she can decide on evidence.
 
+Cycle 19 evolution: a script may now DECIDE the strict reading
+itself, in its QA block (MANDATORY_UNSUPPORTED_ACTION:
+BLOCK_DRAFT, or SEMANTIC_ACTION_COVERAGE:
+100_PERCENT_MANDATORY). For such scripts
+enforce_block_draft_gate() fails the job on uncovered actions
+(UNCLEAR / NO_ACTOR / unrecognised categories); scripts without
+the mandate keep the warn-and-list behaviour above. The gate
+reads the script's own declaration -- it is never imposed on a
+script that does not ask for it, and there is no bypass flag.
+
 This module maps exception types BY NAME (no imports of the
 raising modules) so it can be imported anywhere without cycles.
+The one package import below (block_draft_gate) is a stdlib-only
+leaf with no package imports of its own, so no cycle is possible.
 """
 
 from __future__ import annotations
 
 import re
 
+from .block_draft_gate import (
+    evaluate_block_draft_gate, format_block_message, qa_fields_of)
+
 # --- Error codes ---------------------------------------------------------
 
 COMPILER_EXCEPTION = "COMPILER_EXCEPTION"
 ACTOR_RESOLUTION_FAILED = "ACTOR_RESOLUTION_FAILED"
+BLOCK_DRAFT_UNSUPPORTED_ACTION = "BLOCK_DRAFT_UNSUPPORTED_ACTION"
 MANDATORY_PROP_UNSUPPORTED = "MANDATORY_PROP_UNSUPPORTED"
 TIMELINE_CONFLICT = "TIMELINE_CONFLICT"
 HISTORICAL_DATASET_UNAVAILABLE = "HISTORICAL_DATASET_UNAVAILABLE"
@@ -364,10 +380,46 @@ def check_compile_outcome(events, unsupported, *, stage,
     return classification
 
 
+def enforce_block_draft_gate(package, unsupported, *, stage) -> dict:
+    """Raise when the script's QA block mandates BLOCK_DRAFT and
+    uncovered actions remain; else return the gate verdict.
+
+    The verdict comes from block_draft_gate (one shared function
+    with preflight, so the two can never disagree). Without the
+    mandate this is a no-op returning an inactive verdict --
+    unmandated scripts keep warn-and-list. With the mandate and
+    uncovered entries it raises ProductionError
+    (BLOCK_DRAFT_UNSUPPORTED_ACTION, fatal, fix_script): the
+    caller fails the job before staging/TTS/rendering, with the
+    uncovered list in the diagnostic. There is no bypass flag.
+    """
+    verdict = evaluate_block_draft_gate(
+        qa_fields_of(package), unsupported)
+    if not verdict["blocked"]:
+        return verdict
+    first = verdict["uncovered"][0]
+    raise ProductionError(
+        BLOCK_DRAFT_UNSUPPORTED_ACTION, stage=stage,
+        diagnostic_message=format_block_message(verdict),
+        affected_entity=first.get("action_id"),
+        severity="fatal", recoverability="fix_script",
+        suggested_resolution=(
+            "Close the action gaps (compiler rules + primitives + "
+            "renderer movers) so every ACTION sentence compiles or "
+            "routes to a declared stage, or relax the script's QA "
+            "block if the mandate no longer applies. The gate "
+            "reads the script's own declaration and has no "
+            "bypass flag."),
+        source_scene_id=None,
+        source_shot_id=first.get("shot_id"),
+        source_directive_id=first.get("action_id"))
+
+
 __all__ = [
     "ProductionError", "wrap_exception", "classify_unsupported",
-    "check_compile_outcome",
+    "check_compile_outcome", "enforce_block_draft_gate",
     "COMPILER_EXCEPTION", "ACTOR_RESOLUTION_FAILED",
+    "BLOCK_DRAFT_UNSUPPORTED_ACTION",
     "MANDATORY_PROP_UNSUPPORTED", "TIMELINE_CONFLICT",
     "HISTORICAL_DATASET_UNAVAILABLE", "RENDERER_UNAVAILABLE",
     "GRAPH_VALIDATION_FAILED", "PROP_STATE_CONTRADICTION",

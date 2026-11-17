@@ -113,6 +113,14 @@ CAMERA_MOVEMENTS = (
 
 ASPECT_RATIOS = ("16:9", "9:16")
 MEME_POLICIES = ("CONTEXTUAL", "NONE", "ALWAYS")
+# MEME_MODE is NOT MEME_POLICY. The mode gates AUTOMATIC meme
+# insertion (the beat-selection producers): NONE means the
+# pipeline invents no placements; only script-marked
+# OPTIONAL_MEME slots may appear, and they still pass the full
+# policy validation. The policy gates VALIDATION of whatever
+# decisions exist (NONE there prohibits everything). Standing
+# default CONTEXT_AWARE (MEME_AND_CRAWL_POLICY v1).
+MEME_MODES = ("CONTEXT_AWARE", "NONE")
 PRIORITIES = ("REQUIRED", "OPTIONAL")
 AMBIENCE_MODES = ("LOOP", "ONCE")
 INTENSITIES = ("LOW", "MEDIUM", "HIGH")
@@ -153,6 +161,9 @@ HEADER_KEYS = (
     "TONE",
     "MEME_POLICY",
     "MEME_MAX_PER_MINUTE",
+    "MEME_MODE",
+    "PROTAGONIST",
+    "STORY_MODE",
 )
 
 # Key aliases accepted at the parser boundary: a documented synonym is
@@ -189,6 +200,7 @@ CHARACTER_KEYS = (
     "SKIN_TONE",
     "DEFAULT_EXPRESSION",
     "PERSONALITY_PRESENTATION",
+    "NARRATION_ROLE",
     "FACIAL_FEATURES",
     "COSTUME_CIVILIAN",
     "COSTUME_MILITARY",
@@ -222,6 +234,10 @@ CHARACTER_KEYS = (
     "NARRATION_VOICE",
     "PROPS",
     "DISTINCTIVE_FEATURES",
+    # Production constraints on the character (meme vetoes, body
+    # requirements, ...): bullet lists like COSTUME, captured in
+    # fields["CONSTRAINT"] for the adapter's consumers.
+    "CONSTRAINT",
 )
 
 LOCATION_KEYS = (
@@ -275,6 +291,13 @@ PROP_KEYS = (
     "COLOR",
     "MATERIAL",
     "VFX",
+    # Declared prop states (V5 QA: PROP_STATE_VALIDATION). The
+    # values ride in prop.fields to the adapter/tracker/
+    # renderer; membership validation lives in preflight (the
+    # parser stays import-free).
+    "INITIAL_STATE",
+    "SUPPORTED_STATES",
+    "INITIAL_LOCATION",
 )
 
 SHOT_KEYS = (
@@ -389,6 +412,31 @@ QA_KEYS = (
     "VOICE_LISTENING_REVIEW",
     "MP4_VALIDATION",
     "UNSUPPORTED_ANIMATION_POLICY",
+    # V5-era QA vocabulary (SPEC §5.8 extension, Cycle 19): the
+    # mandate keys (MANDATORY_UNSUPPORTED_ACTION,
+    # SEMANTIC_ACTION_COVERAGE) drive the BLOCK_DRAFT gate, and
+    # the rest are the script's QA contract -- all captured
+    # verbatim in doc.qa.fields, never dropped to
+    # unsupported_fields. MASTER_APPROVAL is dual-homed: it is
+    # also an OUTPUT key, and scripts declare it in either
+    # block. Explicit enumeration, not a pattern: a typo'd gate
+    # key must surface as unsupported, never silently match.
+    "SCRIPT_INTEGRITY",
+    "SEMANTIC_ACTION_COVERAGE",
+    "HISTORICAL_MAP_VERIFICATION",
+    "CHARACTER_IDENTITY_CONSISTENCY",
+    "PROP_STATE_VALIDATION",
+    "SCENE_LOCAL_WEATHER",
+    "SCENE_LOCAL_AUDIO",
+    "VIETNAMESE_LANGUAGE_VALIDATION",
+    "SUBTITLE_SYNCHRONIZATION",
+    "NARRATION_COMPLETENESS",
+    "MAX_SPEECH_ONSET_ERROR",
+    "SFX_EVENT_SYNCHRONIZATION",
+    "PLACEHOLDER_GEOMETRY",
+    "UNAUTHORIZED_STORY_CHANGES",
+    "MANDATORY_UNSUPPORTED_ACTION",
+    "MASTER_APPROVAL",
 )
 
 OUTPUT_KEYS = (
@@ -420,6 +468,13 @@ END_CARD_KEYS = (
     "TEXT_LANGUAGE",
     "BGM",
     "SFX",
+    # Title block: TITLE/SUBTITLE/DISCLAIMER render on the
+    # card (cycle 16). AUDIO/NARRATION stay unsupported: the
+    # mix already fades out over the end-card span and end
+    # cards carry no spoken line by construction.
+    "TITLE",
+    "SUBTITLE",
+    "DISCLAIMER",
 )
 
 # New-dialect PROJECT block vocabulary (SPEC §4.1). Header keys
@@ -431,7 +486,9 @@ PROJECT_KEYS = (
     "GENRE",
     "LANGUAGE",
     "STORYTELLING_MODE",
+    "STORY_MODE",
     "PRIMARY_CHARACTER",
+    "PROTAGONIST",
     "EXTERNAL_NARRATOR",
     "PLATFORM",
     "ASPECT_RATIO",
@@ -450,6 +507,7 @@ PROJECT_KEYS = (
     "VISUAL_STYLE",
     "MEME_POLICY",
     "MEME_MAX_PER_MINUTE",
+    "MEME_MODE",
     "PROJECT",
 )
 
@@ -533,6 +591,13 @@ _COSTUME_CHANGE_RE = re.compile(r"^SCENE\s+(\d+)\s*:\s*(.+)$", re.IGNORECASE)
 # parser records the entry and validates that the shot exists.
 _COSTUME_CHANGE_SHOT_RE = re.compile(
     r"^SHOT\s+([A-Za-z0-9_]+)\s*:\s*(.+)$", re.IGNORECASE)
+# CONSTRAINT-bullet location override (V5 form): "Shot location
+# override: LOC_004." -- a bullet under a shot's CONSTRAINT that
+# sets shot.location_override. The value may be a declared
+# LOCATION id or NAME (validated by the V1E018 check); one
+# trailing period is stripped.
+_SHOT_LOCATION_OVERRIDE_RE = re.compile(
+    r"^\s*shot location override\s*:\s*(.+?)\s*$", re.IGNORECASE)
 # Plain decimal seconds only: no unit suffix is defined, so "12s" /
 # "30s" are invalid (SPEC §4, V1E012).
 _DURATION_RE = re.compile(r"^(\d+(?:\.\d+)?)$")
@@ -782,6 +847,14 @@ class EndCard:
     text_language: str = ""
     bgm: str = ""
     sfx: str = ""
+    # New-dialect title block (SPEC §5.10): TITLE is the main
+    # card text, SUBTITLE the line beneath it, DISCLAIMER the
+    # small print at the foot. TITLE/SUBTITLE are the modern
+    # spellings of TEXT/SECONDARY_TEXT; the renderer prefers
+    # TEXT/SECONDARY_TEXT when both are present.
+    title: str = ""
+    subtitle: str = ""
+    disclaimer: str = ""
     duration_raw: str = ""
     duration_sec: float = 3.0  # parsed seconds; kept in sync with duration
     fields: Dict[str, Any] = field(default_factory=dict)
@@ -802,10 +875,12 @@ class StudioScriptV1Document:
     tone: Optional[str] = None
     meme_policy: str = "CONTEXTUAL"
     meme_max_per_minute: int = 2
+    meme_mode: str = "CONTEXT_AWARE"
     # First-person prerequisite rule (SPEC §1.2 principle 10, §16):
     # None when the document does not declare them (legacy dialect).
     storytelling_mode: Optional[str] = None
     primary_character: Optional[str] = None
+    protagonist: Optional[str] = None
     external_narrator: Optional[str] = None
     project_id: Optional[str] = None
     title: Optional[str] = None
@@ -815,6 +890,7 @@ class StudioScriptV1Document:
     target_duration_max: Optional[float] = None
     # Source lines of the first-person declarations (for V1E018/V1E025).
     primary_character_line: int = 0
+    protagonist_line: int = 0
     external_narrator_line: int = 0
     characters: List[ScriptCharacter] = field(default_factory=list)
     locations: List[ScriptLocation] = field(default_factory=list)
@@ -889,8 +965,10 @@ class StudioScriptV1Document:
                 "tone": self.tone,
                 "meme_policy": self.meme_policy,
                 "meme_max_per_minute": self.meme_max_per_minute,
+                "meme_mode": self.meme_mode,
                 "storytelling_mode": self.storytelling_mode,
                 "primary_character": self.primary_character,
+                "protagonist": self.protagonist,
                 "external_narrator": self.external_narrator,
                 "project_id": self.project_id,
                 "title": self.title,
@@ -923,6 +1001,34 @@ class StudioScriptV1Document:
 
 def _normalize_name(name: str) -> str:
     return " ".join(name.strip().casefold().split())
+
+
+def _constraint_location_override(constraint) -> Optional[str]:
+    """Location override named by a CONSTRAINT bullet, or None.
+
+    ``constraint`` is the shot's fields["CONSTRAINT"] value: a
+    bullet list, or a single inline string. The first bullet
+    matching "Shot location override: <id-or-name>" wins; one
+    trailing period is stripped. Other bullets (including the
+    "If unsupported, split..." fallback notes) are ignored here
+    -- the override IS supported, so no split is needed. The
+    returned value is validated against declared LOCATIONs by
+    the V1E018 check; this helper never invents an id.
+    """
+    if constraint is None:
+        return None
+    bullets = constraint if isinstance(constraint, list) else [constraint]
+    for bullet in bullets:
+        if not isinstance(bullet, str):
+            continue
+        match = _SHOT_LOCATION_OVERRIDE_RE.match(bullet)
+        if match:
+            value = match.group(1).strip()
+            if value.endswith("."):
+                value = value[:-1].strip()
+            if value:
+                return value
+    return None
 
 
 def _is_narrator_label(label: str) -> bool:
@@ -2103,7 +2209,7 @@ class StudioScriptV1Parser:
 
             # Header keys (only outside any block/scene).
             m_header = re.match(
-                r"^(PROJECT|LANGUAGE|GENRE|STYLE|VISUAL_STYLE|ASPECT_RATIO|TARGET_DURATION|TONE|MEME_POLICY|MEME_MAX_PER_MINUTE)\s*:\s*(.*)$",
+                r"^(PROJECT|LANGUAGE|GENRE|STYLE|VISUAL_STYLE|ASPECT_RATIO|TARGET_DURATION|TONE|MEME_POLICY|MEME_MAX_PER_MINUTE|MEME_MODE|PROTAGONIST|STORY_MODE)\s*:\s*(.*)$",
                 line, re.IGNORECASE)
             if m_header and context is None:
                 key = m_header.group(1).upper()
@@ -2148,6 +2254,12 @@ class StudioScriptV1Parser:
                          value, lineno, errors)
                 elif key == "TONE":
                     doc.tone = value
+                elif key == "PROTAGONIST":
+                    doc.protagonist = value
+                    doc.protagonist_line = lineno
+                elif key == "STORY_MODE":
+                    # Alias of STORYTELLING_MODE (same field).
+                    doc.storytelling_mode = value
                 elif key == "MEME_POLICY":
                     policy = value.upper()
                     if policy not in MEME_POLICIES:
@@ -2155,6 +2267,13 @@ class StudioScriptV1Parser:
                               f"MEME_POLICY must be one of {', '.join(MEME_POLICIES)}, got {value!r}.")
                     else:
                         doc.meme_policy = policy
+                elif key == "MEME_MODE":
+                    mode = value.upper()
+                    if mode not in MEME_MODES:
+                        error(lineno, "V1E007",
+                              f"MEME_MODE must be one of {', '.join(MEME_MODES)}, got {value!r}.")
+                    else:
+                        doc.meme_mode = mode
                 elif key == "MEME_MAX_PER_MINUTE":
                     try:
                         parsed = int(value)
@@ -2455,9 +2574,15 @@ class StudioScriptV1Parser:
                         doc.tone = value
                     elif key == "STORYTELLING_MODE":
                         doc.storytelling_mode = value
+                    elif key == "STORY_MODE":
+                        # Alias of STORYTELLING_MODE (same field).
+                        doc.storytelling_mode = value
                     elif key == "PRIMARY_CHARACTER":
                         doc.primary_character = value
                         doc.primary_character_line = lineno
+                    elif key == "PROTAGONIST":
+                        doc.protagonist = value
+                        doc.protagonist_line = lineno
                     elif key == "EXTERNAL_NARRATOR":
                         doc.external_narrator = value
                         doc.external_narrator_line = lineno
@@ -2480,6 +2605,13 @@ class StudioScriptV1Parser:
                                   f"MEME_POLICY must be one of {', '.join(MEME_POLICIES)}, got {value!r}.")
                         else:
                             doc.meme_policy = policy
+                    elif key == "MEME_MODE":
+                        mode = value.upper()
+                        if mode not in MEME_MODES:
+                            error(lineno, "V1E007",
+                                  f"MEME_MODE must be one of {', '.join(MEME_MODES)}, got {value!r}.")
+                        else:
+                            doc.meme_mode = mode
                     elif key == "MEME_MAX_PER_MINUTE":
                         try:
                             parsed = int(value)
@@ -2675,6 +2807,12 @@ class StudioScriptV1Parser:
                         card.bgm = value
                     elif key == "SFX":
                         card.sfx = value
+                    elif key == "TITLE":
+                        card.title = value
+                    elif key == "SUBTITLE":
+                        card.subtitle = value
+                    elif key == "DISCLAIMER":
+                        card.disclaimer = value
                     elif key == "DURATION":
                         # END_CARD DURATION rejects AUTO and requires a
                         # positive number of seconds (SPEC §5.10). The
@@ -3302,6 +3440,12 @@ class StudioScriptV1Parser:
                 error(doc.primary_character_line, "V1E018",
                       f"PRIMARY_CHARACTER {primary!r} does not match a "
                       f"declared CHARACTER.")
+        protagonist = (doc.protagonist or "").strip()
+        if protagonist and protagonist.upper() != "NONE":
+            if doc.get_character(protagonist) is None:
+                error(doc.protagonist_line, "V1E018",
+                      f"PROTAGONIST {protagonist!r} does not match a "
+                      f"declared CHARACTER.")
 
         # Scene LOCATION references: a value matching a declared LOCATION
         # id under §2.4 normalisation is a reference (stored as the
@@ -3382,6 +3526,15 @@ class StudioScriptV1Parser:
         prop_ids = {_normalize_name(p.id) for p in doc.props if p.id}
         for scene in doc.scenes:
             for shot in scene.shots:
+                # CONSTRAINT-bullet location override: an explicit
+                # LOCATION_OVERRIDE key wins; otherwise a "Shot
+                # location override:" bullet sets the override,
+                # validated by the check below.
+                if not shot.location_override:
+                    bullet_override = _constraint_location_override(
+                        shot.fields.get("CONSTRAINT"))
+                    if bullet_override is not None:
+                        shot.location_override = bullet_override
                 if not shot.type and not shot.type_raw:
                     if not (is_new_dialect and shot.camera):
                         error(shot.line, "V1E013",
@@ -3392,15 +3545,25 @@ class StudioScriptV1Parser:
                     invalid = []
                     for subject in subjects:
                         subject_norm = _normalize_name(subject)
+                        # SUBJECT may name a CHARACTER, a PROP, or
+                        # a LOCATION (V5: an establishing shot
+                        # names the mountain it reveals). A
+                        # location subject is a reference only:
+                        # it never joins the cast -- the adapter
+                        # carries it separately as
+                        # subject_locations and stages no
+                        # character for it.
                         if not (_is_narrator_label(subject)
                                 or doc.get_character(subject) is not None
                                 or subject_norm in prop_names
-                                or subject_norm in prop_ids):
+                                or subject_norm in prop_ids
+                                or subject_norm in location_ids
+                                or subject_norm in location_names):
                             invalid.append(subject)
                     if invalid:
                         error(shot.line, "V1E018",
                               f"SHOT {shot.id} SUBJECT {', '.join(invalid)!r} does not match "
-                              f"a declared CHARACTER or PROP.")
+                              f"a declared CHARACTER, PROP, or LOCATION.")
                 if shot.location_override:
                     override_norm = _normalize_name(shot.location_override)
                     if (override_norm not in location_ids

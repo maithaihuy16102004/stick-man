@@ -680,6 +680,49 @@ class PropStateMachine:
                           {"event": event, "hand": hand, "actor": actor})
                 self._add(pid, end, "ATTACHED_TO_HAND",
                           {"event": event, "hand": hand, "actor": actor})
+            elif action == "REMOVE_WORN":
+                # Cycle 20: doffing a worn item. The prop has no
+                # wear anchor (CYCLE_14 honest limit: worn is
+                # recorded, not depicted), so before the grasp it
+                # sits at its rest; the grasp-family markers make
+                # the hand meet it at the head (the mover's hand
+                # reaches the head at u 0.30), lift it clear
+                # (u 0.55) and carry it at the side after. From
+                # the lift the prop is held, like any pick-up.
+                grasp_t = start + 0.30 * dur
+                lift_t = start + 0.55 * dur
+                self._add(pid, start, "APPROACHING",
+                          {"event": event, "hand": hand, "actor": actor})
+                self._add(pid, grasp_t, "GRASPED",
+                          {"event": event, "hand": hand, "actor": actor})
+                self._add(pid, lift_t, "ATTACHED_TO_HAND",
+                          {"event": event, "hand": hand, "actor": actor})
+                held[pid] = {"holder": actor, "hand": hand}
+            elif action in ("PROP_TRAVEL", "PROP_STRIKE"):
+                # Cycle 20: prop-driven flight. The event is
+                # actorless -- no character carries the prop -- so
+                # the flight is staged here, from the prop's rest
+                # to the target's head joint over the event
+                # window (see transform_at), hovering at the
+                # target afterwards: no trailing WORLD_STATIC
+                # marker, because a flown prop does not teleport
+                # back to its rest. The flight never touches
+                # `held`: the prop is neither held nor released
+                # by a character. Without a target the prop
+                # holds its rest (diagnosed, never invented).
+                target = event.get("target_id")
+                if not target:
+                    self.diagnostics.append({
+                        "prop_id": pid,
+                        "issue": f"{action} without a target_id "
+                                 f"(event {event.get('action_id')}); "
+                                 "the prop holds its rest",
+                        "action_id": event.get("action_id"),
+                    })
+                self._add(pid, start, "IN_FLIGHT",
+                          {"event": event, "hand": None,
+                           "actor": None, "target": target,
+                           "end": end})
         for pid in self._markers:
             self._markers[pid].sort(key=lambda m: (m[0], m[1]))
 
@@ -703,6 +746,27 @@ class PropStateMachine:
             if marker[0] > t:
                 return marker
         return None
+
+    def _marker_pair_at(self, pid: str, t: float):
+        """(current, previous) markers at t, in list order.
+
+        Current is the last marker at or before t (the same one
+        _marker_at returns); previous is the marker before it in
+        the sorted timeline, or None. Cycle 20 uses it to detect
+        chained flights (a strike following a travel to the same
+        target starts at the target, not at the rest).
+        """
+        markers = self._markers.get(pid, [])
+        idx = -1
+        for i, marker in enumerate(markers):
+            if marker[0] <= t:
+                idx = i
+            else:
+                break
+        if idx < 0:
+            return None, None
+        prev = markers[idx - 1] if idx > 0 else None
+        return markers[idx], prev
 
     def state_at(self, pid: str, t: float) -> str:
         if pid not in self._props:
@@ -835,6 +899,36 @@ class PropStateMachine:
             return (_lerp(gx, rx, u), _lerp(gy, ry, u),
                     self._hold_angle(pid, joints, meta.get("actor")),
                     state, active_hand)
+        if state == "IN_FLIGHT":
+            # Cycle 20: straight eased flight from the origin to
+            # the target's head joint over the event window, then
+            # hover at the target (_smooth clamps past the end).
+            # The window end is the next marker when one exists
+            # (a following strike extends the travel's arrival
+            # into a continuous flight) else the event end in
+            # meta. A chained flight -- the previous marker flew
+            # to the same target -- starts AT the target: the
+            # prop is already there, so a strike following a
+            # travel holds at the target instead of re-flying
+            # from its rest. No target joints: hold the rest.
+            target_joints = _resolve_joints(joints, meta.get("target"))
+            if target_joints is None:
+                return (rest_x, rest_y, rest_angle, state, hand)
+            tx, ty = target_joints["head"]
+            _cur, prev = self._marker_pair_at(pid, t)
+            if (prev is not None and prev[1] == "IN_FLIGHT"
+                    and prev[2].get("target") == meta.get("target")):
+                ox, oy = tx, ty
+            else:
+                ox, oy = rest_x, rest_y
+            nxt = self._next_marker(pid, t)
+            if nxt is not None:
+                end_t = nxt[0]
+            else:
+                end_t = meta.get("end", t)
+            u = _smooth((t - marker[0]) / max(end_t - marker[0], 1e-9))
+            return (_lerp(ox, tx, u), _lerp(oy, ty, u), rest_angle,
+                    state, hand)
         # GRASPED / ATTACHED_TO_HAND / IN_USE: follow the named hand.
         actor_joints = _resolve_joints(joints, meta.get("actor"))
         if actor_joints is None:
@@ -1465,8 +1559,18 @@ _CONTAINER_CLOSE_VERBS = ("CLOSE_WALLET", "CLOSE")
 _CONTAINER_KINDS = ("wallet", "bag", "cup")
 _HOLD_VERBS = ("HOLD", "HOLD_PEN", "WRITE", "SIGN", "HAMMER_STRIKE",
                "CARRY")
-_NO_LOCATION_VERBS = _HOLD_VERBS + _CONTAINER_OPEN_VERBS \
-    + _CONTAINER_CLOSE_VERBS
+# Container open/close verbs are STATE verbs, not location
+# verbs: opening or closing a lid, door, or chest does not
+# presuppose holding the object -- a furnace lid is closed
+# while the furnace rests on the floor (Cycle 19: "Lão Quân
+# closes furnace lid" on a world-resting furnace must not
+# raise "requires a held prop"). The module's own
+# PROP_TRANSITIONS fallthrough already says so ("OPEN as a
+# state verb"). Only the wallet verbs presuppose a hand-held
+# container, and only the HOLD verbs genuinely require
+# holding. Container-state recording (cont_changes) is
+# independent of this set and is unaffected.
+_NO_LOCATION_VERBS = _HOLD_VERBS + ("OPEN_WALLET", "CLOSE_WALLET")
 
 # Declared initial-state rest classes -> semantic locations for
 # tracker seeding (CYCLE_14). A declaration is script truth

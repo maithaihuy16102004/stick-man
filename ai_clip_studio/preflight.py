@@ -23,6 +23,8 @@ from typing import Iterable
 
 from .action_compiler import (
     UnauthorizedStoryChange, compile_actions, detect_conflicts)
+from .block_draft_gate import (
+    evaluate_block_draft_gate, qa_fields_of)
 from .production_errors import ACTOR_RESOLUTION_FAILED
 from .production_request import ProductionRequest
 from .prop_state_specs import declared_fields, initial_state_matches
@@ -318,4 +320,35 @@ def _semantic_preflight_checks_inner(package: dict
             "actor_resolution", True,
             f"{len(events)} event(s), every classified action "
             f"resolved to an actor"))
+    # BLOCK_DRAFT gate (QA block: MANDATORY_UNSUPPORTED_ACTION /
+    # SEMANTIC_ACTION_COVERAGE): when the script mandates it, any
+    # uncovered action (UNCLEAR / NO_ACTOR / unrecognised
+    # category) fails preflight with the list -- the same verdict
+    # function the pipeline enforces, so preflight and the draft
+    # can never disagree. Without the mandate the check passes
+    # and reports the uncovered count without blocking.
+    verdict = evaluate_block_draft_gate(
+        qa_fields_of(package), unsupported)
+    if verdict["blocked"]:
+        first = verdict["uncovered"][0]
+        checks.append(PreflightCheck(
+            "unsupported_action_gate", False,
+            (f"[BLOCK_DRAFT_UNSUPPORTED_ACTION] mandate "
+             f"{verdict['trigger']}: {verdict['n_uncovered']} "
+             f"uncovered action(s) of "
+             f"{len(events) + verdict['n_unsupported']} directive "
+             f"outcomes; first: {first.get('action_id')}: "
+             f"{first.get('directive_text')!r}")[:400]))
+    elif verdict["active"]:
+        checks.append(PreflightCheck(
+            "unsupported_action_gate", True,
+            f"mandate {verdict['trigger']}: 0 uncovered of "
+            f"{len(events) + verdict['n_unsupported']} directive "
+            f"outcomes ({verdict['n_routed']} routed)"))
+    else:
+        checks.append(PreflightCheck(
+            "unsupported_action_gate", True,
+            f"no BLOCK_DRAFT mandate declared; "
+            f"{verdict['n_uncovered']} uncovered action(s) "
+            f"listed, not blocking"))
     return checks

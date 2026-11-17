@@ -73,7 +73,7 @@ from .language_gate import check_production_language
 from .motioncanvas_spec import MotionCanvasSpecError, emit_job_spec
 from .production_errors import (
     ProductionError, check_compile_outcome, classify_unsupported,
-    wrap_exception)
+    enforce_block_draft_gate, wrap_exception)
 from .prop_system import ForbiddenPropTransition, SemanticPropTracker
 from .reference_crawl import fetch_reference
 from .meme_overlays import validate_meme_overlays, vetoed_shot_indices
@@ -1733,6 +1733,13 @@ def run_product_job(script_text: str, job_dir: Path, *,
                     check_compile_outcome(
                         _early_events, _early_unsupported,
                         stage="semantic_conflicts", package=package)
+                    # BLOCK_DRAFT gate (QA block mandate): fails
+                    # fast here too, before TTS/rendering. The
+                    # authoritative compile at 7a re-enforces it;
+                    # both call the same verdict function.
+                    enforce_block_draft_gate(
+                        package, _early_unsupported,
+                        stage="semantic_conflicts")
                 except ProductionError as exc:
                     stage("semantic_conflicts", "failed",
                           str(exc)[:300])
@@ -2109,10 +2116,15 @@ def run_product_job(script_text: str, job_dir: Path, *,
             # Mandatory failures (actor resolution) fail the job;
             # the check runs BEFORE the record below is written so
             # action_events.json carries the failure consistently.
+            # The BLOCK_DRAFT gate rides the same pattern: a
+            # mandated script with uncovered actions fails here,
+            # before any rendering, with the list in the record.
             try:
                 check_compile_outcome(
                     _events, _unsupported, stage="action_compile",
                     package=package)
+                enforce_block_draft_gate(
+                    package, _unsupported, stage="action_compile")
             except ProductionError as exc:
                 _compile_error = str(exc)
                 _compile_exc = exc
