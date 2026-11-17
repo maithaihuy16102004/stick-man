@@ -1,0 +1,1141 @@
+{
+ "job": "req_c4f037b79499",
+ "script_hash": "709ef2f065b6d813575299ccff0034304675fa96aee34d3c0a9bdf04cdddb3bc",
+ "events": 52,
+ "unsupported": 19,
+ "total": 71,
+ "shot_expressions": {
+  "SC01_SH01": {
+   "raw": "Thoughtful",
+   "expression": "thinking",
+   "negated": false,
+   "label": "thinking"
+  },
+  "SC01_SH02": {
+   "raw": "Disappointed",
+   "expression": "sad",
+   "negated": false,
+   "label": "sad"
+  },
+  "SC01_SH03": {
+   "raw": "Uncertain",
+   "expression": "doubtful",
+   "negated": false,
+   "label": "doubtful"
+  },
+  "SC03_SH01": {
+   "raw": "Focused",
+   "expression": "thinking",
+   "negated": false,
+   "label": "focused"
+  },
+  "SC03_SH03": {
+   "raw": "Determined",
+   "expression": "angry",
+   "negated": false,
+   "label": "determined"
+  },
+  "SC04_SH01": {
+   "raw": "Curious",
+   "expression": "surprised",
+   "negated": false,
+   "label": "curious"
+  },
+  "SC04_SH02": {
+   "raw": "Deadpan",
+   "expression": "neutral",
+   "negated": false,
+   "label": "deadpan"
+  },
+  "SC04_SH03": {
+   "raw": "Hopeful, naive",
+   "expression": "happy",
+   "negated": false,
+   "label": "hopeful"
+  },
+  "SC04_SH04": {
+   "raw": "Skeptical",
+   "expression": "doubtful",
+   "negated": false,
+   "label": "doubtful"
+  },
+  "SC05_SH02": {
+   "raw": "Tired, serious",
+   "expression": "sad",
+   "negated": false,
+   "label": "sad"
+  },
+  "SC06_SH02": {
+   "raw": "Exhausted",
+   "expression": "sad",
+   "negated": false,
+   "label": "sad"
+  },
+  "SC06_SH03": {
+   "raw": "Fear, exhaustion",
+   "expression": "worried",
+   "negated": false,
+   "label": "worried"
+  },
+  "SC06_SH04": {
+   "raw": "Grim, reflective",
+   "expression": "sad",
+   "negated": false,
+   "label": "sad"
+  }
+ },
+ "rows": [
+  {
+   "action_id": "SC01_SH01_ACT01",
+   "shot_id": "SC01_SH01",
+   "status": "EVENT",
+   "action_type": "WALK",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 0.0,
+   "end_time": 1.6,
+   "time_source": "estimated",
+   "primitive": "walk_to",
+   "completion": "POSITION_REACHED",
+   "deps": [],
+   "directive_text": "Hitler đi bộ trên vỉa hè"
+  },
+  {
+   "action_id": "SC01_SH01_ACT02",
+   "shot_id": "SC01_SH01",
+   "status": "EVENT",
+   "action_type": "WALK",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 1.6,
+   "end_time": 3.2,
+   "time_source": "estimated",
+   "primitive": "walk_to",
+   "completion": "POSITION_REACHED",
+   "deps": [
+    "SC01_SH01_ACT01"
+   ],
+   "directive_text": "Hai tay chuyển động theo bước chân"
+  },
+  {
+   "action_id": "SC01_SH01_ACT03",
+   "shot_id": "SC01_SH01",
+   "status": "EVENT",
+   "action_type": "WALK",
+   "actor_id": "CHAR_BACKGROUND_CIVILIANS",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 3.2,
+   "end_time": 4.8,
+   "time_source": "estimated",
+   "primitive": "walk_to",
+   "completion": "POSITION_REACHED",
+   "deps": [],
+   "directive_text": "Người dân đi ngang tự nhiên"
+  },
+  {
+   "action_id": "SC01_SH01_ACT04",
+   "shot_id": "SC01_SH01",
+   "status": "EVENT",
+   "action_type": "HEAD_TILT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 4.8,
+   "end_time": 5.6,
+   "time_source": "estimated",
+   "primitive": "head_tilt",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC01_SH01_ACT02"
+   ],
+   "directive_text": "Hitler hơi cúi đầu"
+  },
+  {
+   "action_id": "SC01_SH02_ACT01",
+   "shot_id": "SC01_SH02",
+   "status": "EVENT",
+   "action_type": "STOP",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 9.79,
+   "end_time": 10.57,
+   "time_source": "estimated",
+   "primitive": "idle",
+   "completion": "POSE_HELD",
+   "deps": [],
+   "directive_text": "Hitler dừng bước"
+  },
+  {
+   "action_id": "SC01_SH02_ACT02",
+   "shot_id": "SC01_SH02",
+   "status": "EVENT",
+   "action_type": "TAKE_OUT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_wallet",
+   "start_time": 10.57,
+   "end_time": 11.54,
+   "time_source": "estimated",
+   "primitive": "pick_up",
+   "completion": "PROP_GRASPED",
+   "deps": [
+    "SC01_SH02_ACT01"
+   ],
+   "directive_text": "Lấy ví từ túi áo"
+  },
+  {
+   "action_id": "SC01_SH02_ACT03",
+   "shot_id": "SC01_SH02",
+   "status": "EVENT",
+   "action_type": "OPEN_WALLET",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_wallet",
+   "start_time": 11.54,
+   "end_time": 12.51,
+   "time_source": "estimated",
+   "primitive": "open_wallet",
+   "completion": "OBJECT_STATE_CHANGED",
+   "deps": [
+    "SC01_SH02_ACT02"
+   ],
+   "directive_text": "Mở ví bằng hai tay"
+  },
+  {
+   "action_id": "SC01_SH02_ACT04",
+   "shot_id": "SC01_SH02",
+   "status": "EVENT",
+   "action_type": "LOOK_AT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_wallet",
+   "start_time": 12.51,
+   "end_time": 13.29,
+   "time_source": "estimated",
+   "primitive": "look_at_point",
+   "completion": "GAZE_HELD",
+   "deps": [
+    "SC01_SH02_ACT03"
+   ],
+   "directive_text": "Nhìn vào chiếc ví gần như trống rỗng"
+  },
+  {
+   "action_id": "SC01_SH03_ACT01",
+   "shot_id": "SC01_SH03",
+   "status": "EVENT",
+   "action_type": "CLOSE_WALLET",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_wallet",
+   "start_time": 13.29,
+   "end_time": 13.97,
+   "time_source": "estimated",
+   "primitive": "close_wallet",
+   "completion": "OBJECT_STATE_CHANGED",
+   "deps": [],
+   "directive_text": "Hitler đóng ví"
+  },
+  {
+   "action_id": "SC01_SH03_ACT02",
+   "shot_id": "SC01_SH03",
+   "status": "EVENT",
+   "action_type": "PUT_AWAY",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_wallet",
+   "start_time": 13.97,
+   "end_time": 14.83,
+   "time_source": "estimated",
+   "primitive": "put_away",
+   "completion": "OBJECT_STATE_CHANGED",
+   "deps": [
+    "SC01_SH03_ACT01"
+   ],
+   "directive_text": "Cất ví vào túi"
+  },
+  {
+   "action_id": "SC01_SH03_ACT03",
+   "shot_id": "SC01_SH03",
+   "status": "EVENT",
+   "action_type": "LOOK_AT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 14.83,
+   "end_time": 15.51,
+   "time_source": "estimated",
+   "primitive": "look_at_point",
+   "completion": "GAZE_HELD",
+   "deps": [
+    "SC01_SH03_ACT02"
+   ],
+   "directive_text": "Nhìn về phía cuối con phố"
+  },
+  {
+   "action_id": "SC01_SH03_ACT04",
+   "shot_id": "SC01_SH03",
+   "status": "EVENT",
+   "action_type": "BREATHE",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 15.51,
+   "end_time": 16.79,
+   "time_source": "estimated",
+   "primitive": "breathe",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC01_SH03_ACT03"
+   ],
+   "directive_text": "Thở nhẹ"
+  },
+  {
+   "action_id": "SC02_SH01_ACT01",
+   "shot_id": "SC02_SH01",
+   "status": "UNSUPPORTED",
+   "category": "MAP",
+   "reason": "map/geography directive: handled by the map renderer, not a character action",
+   "directive_text": "Hiển thị bản đồ châu Âu năm 1914"
+  },
+  {
+   "action_id": "SC02_SH01_ACT02",
+   "shot_id": "SC02_SH01",
+   "status": "UNSUPPORTED",
+   "category": "MAP",
+   "reason": "map/geography directive: handled by the map renderer, not a character action",
+   "directive_text": "Làm nổi bật các quốc gia liên quan theo diễn biến lịch sử"
+  },
+  {
+   "action_id": "SC02_SH01_ACT03",
+   "shot_id": "SC02_SH01",
+   "status": "UNSUPPORTED",
+   "category": "MAP",
+   "reason": "map/geography directive: handled by the map renderer, not a character action",
+   "directive_text": "Hiển thị các đường kết nối có kiểm chứng"
+  },
+  {
+   "action_id": "SC02_SH01_ACT04",
+   "shot_id": "SC02_SH01",
+   "status": "UNSUPPORTED",
+   "category": "CAMERA",
+   "reason": "camera/framing directive: handled by the camera stage, not a character action",
+   "directive_text": "Camera mở rộng để thể hiện quy mô cuộc chiến"
+  },
+  {
+   "action_id": "SC02_SH01_ACT05",
+   "shot_id": "SC02_SH01",
+   "status": "UNSUPPORTED",
+   "category": "MAP",
+   "reason": "map/geography directive: handled by the map renderer, not a character action",
+   "directive_text": "Giữ bản đồ dễ đọc"
+  },
+  {
+   "action_id": "SC03_SH01_ACT01",
+   "shot_id": "SC03_SH01",
+   "status": "EVENT",
+   "action_type": "SIT_AT_DESK",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 26.71,
+   "end_time": 27.91,
+   "time_source": "estimated",
+   "primitive": "sit_at_desk",
+   "completion": "POSE_HELD",
+   "deps": [],
+   "directive_text": "Hitler ngồi trước bàn gỗ"
+  },
+  {
+   "action_id": "SC03_SH01_ACT02",
+   "shot_id": "SC03_SH01",
+   "status": "EVENT",
+   "action_type": "LOOK_AT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_letter",
+   "start_time": 27.91,
+   "end_time": 28.71,
+   "time_source": "estimated",
+   "primitive": "look_at_point",
+   "completion": "GAZE_HELD",
+   "deps": [
+    "SC03_SH01_ACT01"
+   ],
+   "directive_text": "Nhìn tờ đơn"
+  },
+  {
+   "action_id": "SC03_SH01_ACT03",
+   "shot_id": "SC03_SH01",
+   "status": "EVENT",
+   "action_type": "HOLD_PEN",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_pen",
+   "start_time": 28.71,
+   "end_time": 29.71,
+   "time_source": "estimated",
+   "primitive": "hold_pen",
+   "completion": "PROP_GRASPED",
+   "deps": [
+    "SC03_SH01_ACT02"
+   ],
+   "directive_text": "Cầm bút"
+  },
+  {
+   "action_id": "SC03_SH01_ACT04",
+   "shot_id": "SC03_SH01",
+   "status": "EVENT",
+   "action_type": "WRITE",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_pen",
+   "start_time": 29.71,
+   "end_time": 31.71,
+   "time_source": "estimated",
+   "primitive": "write_on_paper",
+   "completion": "OBJECT_STATE_CHANGED",
+   "deps": [
+    "SC03_SH01_ACT03",
+    "SC03_SH01_ACT01"
+   ],
+   "directive_text": "Bắt đầu viết"
+  },
+  {
+   "action_id": "SC03_SH02_ACT01",
+   "shot_id": "SC03_SH02",
+   "status": "UNSUPPORTED",
+   "category": "CAMERA",
+   "reason": "camera/framing directive: handled by the camera stage, not a character action",
+   "directive_text": "Cận cảnh bàn tay"
+  },
+  {
+   "action_id": "SC03_SH02_ACT02",
+   "shot_id": "SC03_SH02",
+   "status": "EVENT",
+   "action_type": "WRITE",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_pen",
+   "start_time": 36.26,
+   "end_time": 36.92,
+   "time_source": "estimated",
+   "primitive": "write_on_paper",
+   "completion": "OBJECT_STATE_CHANGED",
+   "deps": [],
+   "directive_text": "Ngòi bút tiếp xúc mặt giấy"
+  },
+  {
+   "action_id": "SC03_SH02_ACT03",
+   "shot_id": "SC03_SH02",
+   "status": "EVENT",
+   "action_type": "WRITE",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_pen",
+   "start_time": 36.92,
+   "end_time": 37.57,
+   "time_source": "estimated",
+   "primitive": "write_on_paper",
+   "completion": "OBJECT_STATE_CHANGED",
+   "deps": [
+    "SC03_SH02_ACT02"
+   ],
+   "directive_text": "Cổ tay chuyển động tự nhiên"
+  },
+  {
+   "action_id": "SC03_SH02_ACT04",
+   "shot_id": "SC03_SH02",
+   "status": "EVENT",
+   "action_type": "SIGN",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_pen",
+   "start_time": 37.57,
+   "end_time": 37.97,
+   "time_source": "estimated",
+   "primitive": "sign_document",
+   "completion": "OBJECT_STATE_CHANGED",
+   "deps": [
+    "SC03_SH02_ACT03"
+   ],
+   "directive_text": "Hitler ký tên"
+  },
+  {
+   "action_id": "SC03_SH03_ACT01",
+   "shot_id": "SC03_SH03",
+   "status": "EVENT",
+   "action_type": "RELEASE",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_pen",
+   "start_time": 37.96,
+   "end_time": 38.36,
+   "time_source": "estimated",
+   "primitive": "put_away",
+   "completion": "OBJECT_STATE_CHANGED",
+   "deps": [],
+   "directive_text": "Hitler đặt bút xuống"
+  },
+  {
+   "action_id": "SC03_SH03_ACT02",
+   "shot_id": "SC03_SH03",
+   "status": "EVENT",
+   "action_type": "PICK_UP",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_letter",
+   "start_time": 38.36,
+   "end_time": 38.76,
+   "time_source": "estimated",
+   "primitive": "pick_up",
+   "completion": "PROP_GRASPED",
+   "deps": [
+    "SC03_SH03_ACT01"
+   ],
+   "directive_text": "Cầm tờ đơn lên"
+  },
+  {
+   "action_id": "SC03_SH03_ACT03",
+   "shot_id": "SC03_SH03",
+   "status": "EVENT",
+   "action_type": "STAND_FROM_CHAIR",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 38.76,
+   "end_time": 39.16,
+   "time_source": "estimated",
+   "primitive": "stand_from_chair",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC03_SH03_ACT02"
+   ],
+   "directive_text": "Đứng dậy"
+  },
+  {
+   "action_id": "SC03_SH03_ACT04",
+   "shot_id": "SC03_SH03",
+   "status": "EVENT",
+   "action_type": "HAND_OVER",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_letter",
+   "start_time": 39.16,
+   "end_time": 39.76,
+   "time_source": "estimated",
+   "primitive": "hand_over",
+   "completion": "PROP_TRANSFERRED",
+   "deps": [
+    "SC03_SH03_ACT03",
+    "SC03_SH03_ACT02"
+   ],
+   "directive_text": "Đưa đơn về phía người tiếp nhận ngoài khung hình"
+  },
+  {
+   "action_id": "SC04_SH01_ACT01",
+   "shot_id": "SC04_SH01",
+   "status": "EVENT",
+   "action_type": "WALK",
+   "actor_id": "CHAR_SOLDIER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 39.66,
+   "end_time": 40.87,
+   "time_source": "estimated",
+   "primitive": "walk_to",
+   "completion": "POSITION_REACHED",
+   "deps": [],
+   "directive_text": "Hitler bước đến gần người lính"
+  },
+  {
+   "action_id": "SC04_SH01_ACT02",
+   "shot_id": "SC04_SH01",
+   "status": "EVENT",
+   "action_type": "STOP",
+   "actor_id": "CHAR_SOLDIER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 40.87,
+   "end_time": 41.48,
+   "time_source": "estimated",
+   "primitive": "idle",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC04_SH01_ACT01"
+   ],
+   "directive_text": "Dừng lại ở khoảng cách trò chuyện tự nhiên"
+  },
+  {
+   "action_id": "SC04_SH01_ACT03",
+   "shot_id": "SC04_SH01",
+   "status": "EVENT",
+   "action_type": "LOOK_AT",
+   "actor_id": "CHAR_BACKGROUND_SOLDIERS",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 41.48,
+   "end_time": 42.08,
+   "time_source": "estimated",
+   "primitive": "look_at_point",
+   "completion": "GAZE_HELD",
+   "deps": [],
+   "directive_text": "Nhìn hàng tân binh"
+  },
+  {
+   "action_id": "SC04_SH01_ACT04",
+   "shot_id": "SC04_SH01",
+   "status": "EVENT",
+   "action_type": "TURN",
+   "actor_id": "CHAR_SOLDIER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 42.08,
+   "end_time": 42.48,
+   "time_source": "estimated",
+   "primitive": "turn_to",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC04_SH01_ACT02"
+   ],
+   "directive_text": "Quay sang người lính"
+  },
+  {
+   "action_id": "SC04_SH02_ACT01",
+   "shot_id": "SC04_SH02",
+   "status": "EVENT",
+   "action_type": "LOOK_AT",
+   "actor_id": "CHAR_SOLDIER",
+   "target_id": "CHAR_HITLER",
+   "prop_id": null,
+   "start_time": 42.35,
+   "end_time": 43.15,
+   "time_source": "estimated",
+   "primitive": "look_at_point",
+   "completion": "GAZE_HELD",
+   "deps": [],
+   "directive_text": "Người lính nhìn Hitler"
+  },
+  {
+   "action_id": "SC04_SH02_ACT02",
+   "shot_id": "SC04_SH02",
+   "status": "EVENT",
+   "action_type": "SHRUG",
+   "actor_id": "CHAR_SOLDIER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 43.15,
+   "end_time": 43.95,
+   "time_source": "estimated",
+   "primitive": "shrug",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC04_SH02_ACT01"
+   ],
+   "directive_text": "Nhún vai nhẹ"
+  },
+  {
+   "action_id": "SC04_SH02_ACT03",
+   "shot_id": "SC04_SH02",
+   "status": "UNSUPPORTED",
+   "category": "DIALOGUE",
+   "reason": "dialogue-delivery note: expression is carried by the spoken line's EXPRESSION field",
+   "directive_text": "Trả lời với vẻ thờ ơ"
+  },
+  {
+   "action_id": "SC04_SH03_ACT01",
+   "shot_id": "SC04_SH03",
+   "status": "EVENT",
+   "action_type": "HEAD_TILT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 44.29,
+   "end_time": 45.09,
+   "time_source": "estimated",
+   "primitive": "head_tilt",
+   "completion": "POSE_HELD",
+   "deps": [],
+   "directive_text": "Hitler nghiêng đầu"
+  },
+  {
+   "action_id": "SC04_SH03_ACT02",
+   "shot_id": "SC04_SH03",
+   "status": "EVENT",
+   "action_type": "BROW_RAISE",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 45.09,
+   "end_time": 45.69,
+   "time_source": "estimated",
+   "primitive": "face_only",
+   "completion": "EXPRESSION_HELD",
+   "deps": [
+    "SC04_SH03_ACT01"
+   ],
+   "directive_text": "Nhướng mày"
+  },
+  {
+   "action_id": "SC04_SH03_ACT03",
+   "shot_id": "SC04_SH03",
+   "status": "EVENT",
+   "action_type": "RAISE_HAND",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 45.69,
+   "end_time": 46.49,
+   "time_source": "estimated",
+   "primitive": "raise_hand",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC04_SH03_ACT02"
+   ],
+   "directive_text": "Đưa một tay lên khi đặt câu hỏi"
+  },
+  {
+   "action_id": "SC04_SH04_ACT01",
+   "shot_id": "SC04_SH04",
+   "status": "EVENT",
+   "action_type": "WAIT",
+   "actor_id": "CHAR_SOLDIER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 47.75,
+   "end_time": 48.75,
+   "time_source": "estimated",
+   "primitive": "idle",
+   "completion": "POSE_HELD",
+   "deps": [],
+   "directive_text": "Người lính im lặng một nhịp"
+  },
+  {
+   "action_id": "SC04_SH04_ACT02",
+   "shot_id": "SC04_SH04",
+   "status": "EVENT",
+   "action_type": "LOOK_AT",
+   "actor_id": "CHAR_SOLDIER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 48.75,
+   "end_time": 49.55,
+   "time_source": "estimated",
+   "primitive": "look_at_point",
+   "completion": "GAZE_HELD",
+   "deps": [
+    "SC04_SH04_ACT01"
+   ],
+   "directive_text": "Nhìn sang bên"
+  },
+  {
+   "action_id": "SC04_SH04_ACT03",
+   "shot_id": "SC04_SH04",
+   "status": "EVENT",
+   "action_type": "TURN",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 49.55,
+   "end_time": 49.95,
+   "time_source": "estimated",
+   "primitive": "turn_to",
+   "completion": "POSE_HELD",
+   "deps": [],
+   "directive_text": "Quay mắt lại phía Hitler"
+  },
+  {
+   "action_id": "SC04_SH04_ACT04",
+   "shot_id": "SC04_SH04",
+   "status": "UNSUPPORTED",
+   "category": "DIALOGUE",
+   "reason": "dialogue-delivery note: expression is carried by the spoken line's EXPRESSION field",
+   "directive_text": "Trả lời ngắn gọn"
+  },
+  {
+   "action_id": "SC05_SH01_ACT01",
+   "shot_id": "SC05_SH01",
+   "status": "UNSUPPORTED",
+   "category": "MAP",
+   "reason": "map/geography directive: handled by the map renderer, not a character action",
+   "directive_text": "Hiển thị vị trí Bavaria"
+  },
+  {
+   "action_id": "SC05_SH01_ACT02",
+   "shot_id": "SC05_SH01",
+   "status": "UNSUPPORTED",
+   "category": "MAP",
+   "reason": "map/geography directive: handled by the map renderer, not a character action",
+   "directive_text": "Làm nổi bật khu vực Tây Flanders"
+  },
+  {
+   "action_id": "SC05_SH01_ACT03",
+   "shot_id": "SC05_SH01",
+   "status": "UNSUPPORTED",
+   "category": "MAP",
+   "reason": "map/geography directive: handled by the map renderer, not a character action",
+   "directive_text": "Hiển thị tuyến di chuyển minh họa"
+  },
+  {
+   "action_id": "SC05_SH01_ACT04",
+   "shot_id": "SC05_SH01",
+   "status": "UNSUPPORTED",
+   "category": "MAP",
+   "reason": "map/geography directive: handled by the map renderer, not a character action",
+   "directive_text": "Không khẳng định tuyến đường chính xác khi chưa có tư liệu"
+  },
+  {
+   "action_id": "SC05_SH02_ACT01",
+   "shot_id": "SC05_SH02",
+   "status": "EVENT",
+   "action_type": "MARCH",
+   "actor_id": "CHAR_BACKGROUND_SOLDIERS",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 60.88,
+   "end_time": 62.48,
+   "time_source": "estimated",
+   "primitive": "walk_to",
+   "completion": "POSITION_REACHED",
+   "deps": [],
+   "directive_text": "Đoàn binh lính hành quân trên đường đất"
+  },
+  {
+   "action_id": "SC05_SH02_ACT02",
+   "shot_id": "SC05_SH02",
+   "status": "EVENT",
+   "action_type": "MARCH",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 62.48,
+   "end_time": 64.08,
+   "time_source": "estimated",
+   "primitive": "walk_to",
+   "completion": "POSITION_REACHED",
+   "deps": [],
+   "directive_text": "Hitler đi giữa đội hình"
+  },
+  {
+   "action_id": "SC05_SH02_ACT03",
+   "shot_id": "SC05_SH02",
+   "status": "EVENT",
+   "action_type": "MARCH",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 64.08,
+   "end_time": 65.68,
+   "time_source": "estimated",
+   "primitive": "walk_to",
+   "completion": "POSITION_REACHED",
+   "deps": [
+    "SC05_SH02_ACT02"
+   ],
+   "directive_text": "Tay và chân chuyển động đúng chu kỳ"
+  },
+  {
+   "action_id": "SC05_SH02_ACT04",
+   "shot_id": "SC05_SH02",
+   "status": "EVENT",
+   "action_type": "CARRY",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": "prop_military_bag",
+   "start_time": 65.68,
+   "end_time": 66.68,
+   "time_source": "estimated",
+   "primitive": "carry_bag",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC05_SH02_ACT03"
+   ],
+   "directive_text": "Túi hành quân dao động nhẹ"
+  },
+  {
+   "action_id": "SC05_SH02_ACT05",
+   "shot_id": "SC05_SH02",
+   "status": "EVENT",
+   "action_type": "MARCH",
+   "actor_id": "CHAR_BACKGROUND_SOLDIERS",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 66.68,
+   "end_time": 68.28,
+   "time_source": "estimated",
+   "primitive": "walk_to",
+   "completion": "POSITION_REACHED",
+   "deps": [
+    "SC05_SH02_ACT01"
+   ],
+   "directive_text": "Các binh lính bước lệch pha tự nhiên"
+  },
+  {
+   "action_id": "SC06_SH01_ACT01",
+   "shot_id": "SC06_SH01",
+   "status": "UNSUPPORTED",
+   "category": "ENVIRONMENT",
+   "reason": "environment/weather directive: handled by the environment engine, not a character action",
+   "directive_text": "Hiển thị chiến hào trong mưa"
+  },
+  {
+   "action_id": "SC06_SH01_ACT02",
+   "shot_id": "SC06_SH01",
+   "status": "EVENT",
+   "action_type": "WALK_MUD",
+   "actor_id": "CHAR_BACKGROUND_SOLDIERS",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 62.48,
+   "end_time": 64.88,
+   "time_source": "estimated",
+   "primitive": "walk_mud",
+   "completion": "POSITION_REACHED",
+   "deps": [],
+   "directive_text": "Binh lính di chuyển khó khăn"
+  },
+  {
+   "action_id": "SC06_SH01_ACT03",
+   "shot_id": "SC06_SH01",
+   "status": "UNSUPPORTED",
+   "category": "ENVIRONMENT",
+   "reason": "environment/weather directive: handled by the environment engine, not a character action",
+   "directive_text": "Nước đọng trong các vũng bùn"
+  },
+  {
+   "action_id": "SC06_SH01_ACT04",
+   "shot_id": "SC06_SH01",
+   "status": "UNSUPPORTED",
+   "category": "ENVIRONMENT",
+   "reason": "environment/weather directive: handled by the environment engine, not a character action",
+   "directive_text": "Khói xuất hiện ở xa"
+  },
+  {
+   "action_id": "SC06_SH02_ACT01",
+   "shot_id": "SC06_SH02",
+   "status": "EVENT",
+   "action_type": "WALK_MUD",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 73.11,
+   "end_time": 75.51,
+   "time_source": "estimated",
+   "primitive": "walk_mud",
+   "completion": "POSITION_REACHED",
+   "deps": [],
+   "directive_text": "Hitler bước qua lối đi đầy bùn"
+  },
+  {
+   "action_id": "SC06_SH02_ACT02",
+   "shot_id": "SC06_SH02",
+   "status": "EVENT",
+   "action_type": "WALK_MUD",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 75.51,
+   "end_time": 77.91,
+   "time_source": "estimated",
+   "primitive": "walk_mud",
+   "completion": "POSITION_REACHED",
+   "deps": [
+    "SC06_SH02_ACT01"
+   ],
+   "directive_text": "Giày lún nhẹ khi tiếp xúc mặt đất"
+  },
+  {
+   "action_id": "SC06_SH02_ACT03",
+   "shot_id": "SC06_SH02",
+   "status": "EVENT",
+   "action_type": "WALK_MUD",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 77.91,
+   "end_time": 80.31,
+   "time_source": "estimated",
+   "primitive": "walk_mud",
+   "completion": "POSITION_REACHED",
+   "deps": [
+    "SC06_SH02_ACT02"
+   ],
+   "directive_text": "Cơ thể nghiêng để giữ thăng bằng"
+  },
+  {
+   "action_id": "SC06_SH02_ACT04",
+   "shot_id": "SC06_SH02",
+   "status": "EVENT",
+   "action_type": "WALK_MUD",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 80.31,
+   "end_time": 82.71,
+   "time_source": "estimated",
+   "primitive": "walk_mud",
+   "completion": "POSITION_REACHED",
+   "deps": [
+    "SC06_SH02_ACT03"
+   ],
+   "directive_text": "Tay chuyển động tự nhiên"
+  },
+  {
+   "action_id": "SC06_SH02_ACT05",
+   "shot_id": "SC06_SH02",
+   "status": "UNSUPPORTED",
+   "category": "COSTUME_STATE",
+   "reason": "costume/state description: no animation primitive changes costume state",
+   "directive_text": "Quần áo bám bùn"
+  },
+  {
+   "action_id": "SC06_SH03_ACT01",
+   "shot_id": "SC06_SH03",
+   "status": "UNSUPPORTED",
+   "category": "AUDIO",
+   "reason": "audio directive: handled by the audio stage, not a character action",
+   "directive_text": "Tiếng pháo vọng từ xa"
+  },
+  {
+   "action_id": "SC06_SH03_ACT02",
+   "shot_id": "SC06_SH03",
+   "status": "EVENT",
+   "action_type": "REACT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 74.31,
+   "end_time": 74.71,
+   "time_source": "estimated",
+   "primitive": "react_event",
+   "completion": "POSE_HELD",
+   "deps": [],
+   "directive_text": "Hitler giật mình"
+  },
+  {
+   "action_id": "SC06_SH03_ACT03",
+   "shot_id": "SC06_SH03",
+   "status": "EVENT",
+   "action_type": "REACT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 74.71,
+   "end_time": 75.11,
+   "time_source": "estimated",
+   "primitive": "react_event",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC06_SH03_ACT02"
+   ],
+   "directive_text": "Vai co lại"
+  },
+  {
+   "action_id": "SC06_SH03_ACT04",
+   "shot_id": "SC06_SH03",
+   "status": "EVENT",
+   "action_type": "REACT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 75.11,
+   "end_time": 75.51,
+   "time_source": "estimated",
+   "primitive": "react_event",
+   "completion": "POSE_HELD",
+   "deps": [
+    "SC06_SH03_ACT03"
+   ],
+   "directive_text": "Nhân vật cúi người theo phản xạ"
+  },
+  {
+   "action_id": "SC06_SH03_ACT05",
+   "shot_id": "SC06_SH03",
+   "status": "UNSUPPORTED",
+   "category": "ENVIRONMENT",
+   "reason": "environment/weather directive: handled by the environment engine, not a character action",
+   "directive_text": "Khói xuất hiện ở hậu cảnh"
+  },
+  {
+   "action_id": "SC06_SH04_ACT01",
+   "shot_id": "SC06_SH04",
+   "status": "EVENT",
+   "action_type": "HEAD_TILT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 75.51,
+   "end_time": 76.31,
+   "time_source": "estimated",
+   "primitive": "head_tilt",
+   "completion": "POSE_HELD",
+   "deps": [],
+   "directive_text": "Hitler từ từ ngẩng đầu"
+  },
+  {
+   "action_id": "SC06_SH04_ACT02",
+   "shot_id": "SC06_SH04",
+   "status": "UNSUPPORTED",
+   "category": "ENVIRONMENT",
+   "reason": "environment/weather directive: handled by the environment engine, not a character action",
+   "directive_text": "Mưa rơi trên khuôn mặt"
+  },
+  {
+   "action_id": "SC06_SH04_ACT03",
+   "shot_id": "SC06_SH04",
+   "status": "EVENT",
+   "action_type": "LOOK_AT",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 76.31,
+   "end_time": 77.11,
+   "time_source": "estimated",
+   "primitive": "look_at_point",
+   "completion": "GAZE_HELD",
+   "deps": [
+    "SC06_SH04_ACT01"
+   ],
+   "directive_text": "Nhân vật nhìn về phía xa"
+  },
+  {
+   "action_id": "SC06_SH04_ACT04",
+   "shot_id": "SC06_SH04",
+   "status": "EVENT",
+   "action_type": "BLINK",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 77.11,
+   "end_time": 77.51,
+   "time_source": "estimated",
+   "primitive": "face_only",
+   "completion": "EXPRESSION_HELD",
+   "deps": [
+    "SC06_SH04_ACT03"
+   ],
+   "directive_text": "Chớp mắt nhẹ"
+  },
+  {
+   "action_id": "SC06_SH04_ACT05",
+   "shot_id": "SC06_SH04",
+   "status": "EVENT",
+   "action_type": "EXPRESSION_HOLD",
+   "actor_id": "CHAR_HITLER",
+   "target_id": null,
+   "prop_id": null,
+   "start_time": 77.51,
+   "end_time": 78.51,
+   "time_source": "estimated",
+   "primitive": "face_only",
+   "completion": "EXPRESSION_HELD",
+   "deps": [
+    "SC06_SH04_ACT04"
+   ],
+   "directive_text": "Giữ biểu cảm mệt mỏi"
+  }
+ ]
+}

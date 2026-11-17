@@ -1,0 +1,1152 @@
+{
+  "segments": [
+    {
+      "action_cues": [
+        "narration"
+      ],
+      "speaker": "narrator",
+      "text": "1. ESTABLISHING - pho mua, dem",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "establishing"
+    },
+    {
+      "action_cues": [
+        "walk"
+      ],
+      "speaker": "minh",
+      "text": "2. TRACKING - Minh di bo trong mua",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "tracking"
+    },
+    {
+      "action_cues": [
+        "pick"
+      ],
+      "speaker": "narrator",
+      "text": "3. INSERT - chiec vi tren dat",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "object_insert",
+      "kind": "line"
+    },
+    {
+      "action_cues": [
+        "bend_pick"
+      ],
+      "speaker": "minh",
+      "text": "4. MEDIUM - Minh quy goi nhat vi",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "medium"
+    },
+    {
+      "action_cues": [
+        "walk"
+      ],
+      "speaker": "minh",
+      "text": "5. CLOSE-UP - Minh cam vi di ve phia Lan",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "close_up"
+    },
+    {
+      "action_cues": [
+        "give"
+      ],
+      "speaker": "minh",
+      "text": "6. OVER-THE-SHOULDER - trao vi (qua vai Lan)",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "over_the_shoulder",
+      "kind": "line",
+      "listener": "lan"
+    },
+    {
+      "action_cues": [
+        "surprise"
+      ],
+      "speaker": "lan",
+      "text": "7. REACTION - Lan ngac nhien",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "reaction",
+      "kind": "line"
+    },
+    {
+      "action_cues": [
+        "reverse_shot"
+      ],
+      "speaker": "minh",
+      "text": "8. SHOT-REVERSE-SHOT A - Minh",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "shot_reverse_shot"
+    },
+    {
+      "action_cues": [
+        "reverse_shot"
+      ],
+      "speaker": "lan",
+      "text": "9. SHOT-REVERSE-SHOT B - Lan",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "shot_reverse_shot"
+    },
+    {
+      "action_cues": [
+        "wave",
+        "happy"
+      ],
+      "speaker": "lan",
+      "text": "10. EXTREME CLOSE-UP - Lan vay tay cuoi",
+      "duration": 1.5,
+      "scene_number": 1,
+      "requested_shot": "extreme_close_up",
+      "kind": "line"
+    }
+  ],
+  "shots": [
+    {
+      "narrative_purpose": "wide establishing shot of the place",
+      "subject": "scene",
+      "shot_type": "establishing",
+      "camera": {
+        "scale": 1.0,
+        "focus_target": "two_shot_center",
+        "center_rule": "center"
+      },
+      "focus_target": "two_shot_center",
+      "composition_rules": [
+        "wide_frame",
+        "horizon_upper_third",
+        "depth_layers"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "narrator"
+    },
+    {
+      "narrative_purpose": "camera tracks alongside the moving character",
+      "subject": "speaker",
+      "shot_type": "tracking",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "subject_left_third",
+        "headroom",
+        "motion_continuity"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh"
+    },
+    {
+      "narrative_purpose": "close-up insert of the object",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "narrator"
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh"
+    },
+    {
+      "narrative_purpose": "close-up on the speaking character",
+      "subject": "speaker",
+      "shot_type": "close_up",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "rule_of_thirds",
+        "eye_line"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh"
+    },
+    {
+      "narrative_purpose": "over the listener's shoulder onto the speaker",
+      "subject": "speaker",
+      "shot_type": "over_the_shoulder",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "foreground_shoulder_soft",
+        "subject_in_focus",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh"
+    },
+    {
+      "narrative_purpose": "close-up reaction shot",
+      "subject": "speaker",
+      "shot_type": "reaction",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "eye_line",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "lan"
+    },
+    {
+      "narrative_purpose": "reverse angle on the other character",
+      "subject": "receiver",
+      "shot_type": "shot_reverse_shot",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "eye_line_match",
+        "rule_of_thirds",
+        "headroom"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh"
+    },
+    {
+      "narrative_purpose": "reverse angle on the other character",
+      "subject": "receiver",
+      "shot_type": "shot_reverse_shot",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "eye_line_match",
+        "rule_of_thirds",
+        "headroom"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "lan"
+    },
+    {
+      "narrative_purpose": "extreme close-up on the face",
+      "subject": "speaker",
+      "shot_type": "extreme_close_up",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "fill_frame_with_face",
+        "eye_line"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "lan"
+    }
+  ],
+  "directed": [
+    {
+      "narrative_purpose": "wide establishing shot of the place",
+      "subject": "scene",
+      "shot_type": "establishing",
+      "camera": {
+        "scale": 1.0,
+        "focus_target": "two_shot_center",
+        "center_rule": "center"
+      },
+      "focus_target": "two_shot_center",
+      "composition_rules": [
+        "wide_frame",
+        "horizon_upper_third",
+        "depth_layers"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "narrator",
+      "direction": {
+        "attention_target": {
+          "target": "two_shot",
+          "why": "the space between the two characters is the story of this shot"
+        },
+        "main_action": "narration",
+        "emotion": "neutral",
+        "angle": "high_angle",
+        "shot_size": "wide",
+        "character_positions": {
+          "scene": "full_frame"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "dolly_in",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.265,
+              10.2
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "line_end",
+          "reason": "cut at the end of the spoken line"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "camera tracks alongside the moving character",
+      "subject": "speaker",
+      "shot_type": "tracking",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "subject_left_third",
+        "headroom",
+        "motion_continuity"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh",
+      "direction": {
+        "attention_target": {
+          "target": "speaker",
+          "why": "the speaking character in their environment"
+        },
+        "main_action": "walk",
+        "emotion": "neutral",
+        "angle": "eye_level",
+        "shot_size": "medium",
+        "character_positions": {
+          "speaker": "rule_of_thirds_side"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "tracking",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              1.5,
+              2.4,
+              12.0
+            ],
+            "target": [
+              1.5,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "action_peak",
+          "reason": "cut mid-movement, on the strongest stride"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "close-up insert of the object",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "narrator",
+      "direction": {
+        "attention_target": {
+          "target": "object",
+          "why": "the object is what the line is about — the audience must see it, not the speaker"
+        },
+        "main_action": "pick",
+        "emotion": "neutral",
+        "angle": "high_angle",
+        "shot_size": "close_up",
+        "character_positions": {
+          "object": "centre_frame",
+          "speaker": "soft_background"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "tilt",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "action_peak",
+          "reason": "cut as the hand closes on the object"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh",
+      "direction": {
+        "attention_target": {
+          "target": "speaker",
+          "why": "the speaking character in their environment"
+        },
+        "main_action": "bend pick",
+        "emotion": "neutral",
+        "angle": "eye_level",
+        "shot_size": "medium",
+        "character_positions": {
+          "speaker": "rule_of_thirds_side"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "static",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "action_peak",
+          "reason": "cut as the hand closes on the object"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "close-up on the speaking character",
+      "subject": "speaker",
+      "shot_type": "close_up",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "rule_of_thirds",
+        "eye_line"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh",
+      "direction": {
+        "attention_target": {
+          "target": "speaker",
+          "why": "the face carries the beat — emotion is read from the eyes, not the words"
+        },
+        "main_action": "walk",
+        "emotion": "neutral",
+        "angle": "eye_level",
+        "shot_size": "close_up",
+        "character_positions": {
+          "speaker": "rule_of_thirds_side",
+          "headroom": "small"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "dolly_in",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.265,
+              10.2
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "action_peak",
+          "reason": "cut mid-movement, on the strongest stride"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "over the listener's shoulder onto the speaker",
+      "subject": "speaker",
+      "shot_type": "over_the_shoulder",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "foreground_shoulder_soft",
+        "subject_in_focus",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh",
+      "direction": {
+        "attention_target": {
+          "target": "speaker",
+          "why": "the face carries the beat — emotion is read from the eyes, not the words"
+        },
+        "main_action": "give",
+        "emotion": "neutral",
+        "angle": "over_shoulder",
+        "shot_size": "medium",
+        "character_positions": {
+          "speaker": "rule_of_thirds_side"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "static",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "line_end",
+          "reason": "cut at the end of the spoken line"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "close-up reaction shot",
+      "subject": "speaker",
+      "shot_type": "reaction",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "eye_line",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "lan",
+      "direction": {
+        "attention_target": {
+          "target": "speaker",
+          "why": "the face carries the beat — emotion is read from the eyes, not the words"
+        },
+        "main_action": "surprise",
+        "emotion": "surprise",
+        "angle": "eye_level",
+        "shot_size": "close_up",
+        "character_positions": {
+          "speaker": "rule_of_thirds_side",
+          "headroom": "small"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "dolly_in",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.265,
+              10.2
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "reaction_beat",
+          "reason": "cut after the face has registered the emotion"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "reverse angle on the other character",
+      "subject": "receiver",
+      "shot_type": "shot_reverse_shot",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "eye_line_match",
+        "rule_of_thirds",
+        "headroom"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "minh",
+      "direction": {
+        "attention_target": {
+          "target": "receiver",
+          "why": "the face carries the beat — emotion is read from the eyes, not the words"
+        },
+        "main_action": "reverse shot",
+        "emotion": "neutral",
+        "angle": "eye_level",
+        "shot_size": "medium",
+        "character_positions": {
+          "speaker": "left_third",
+          "receiver": "right_third",
+          "gap": "visible space between them"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "static",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "line_end",
+          "reason": "cut at the end of the spoken line"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "reverse angle on the other character",
+      "subject": "receiver",
+      "shot_type": "shot_reverse_shot",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "eye_line_match",
+        "rule_of_thirds",
+        "headroom"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "lan",
+      "direction": {
+        "attention_target": {
+          "target": "receiver",
+          "why": "the face carries the beat — emotion is read from the eyes, not the words"
+        },
+        "main_action": "reverse shot",
+        "emotion": "neutral",
+        "angle": "eye_level",
+        "shot_size": "medium",
+        "character_positions": {
+          "speaker": "left_third",
+          "receiver": "right_third",
+          "gap": "visible space between them"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "static",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "line_end",
+          "reason": "cut at the end of the spoken line"
+        }
+      }
+    },
+    {
+      "narrative_purpose": "extreme close-up on the face",
+      "subject": "speaker",
+      "shot_type": "extreme_close_up",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "fill_frame_with_face",
+        "eye_line"
+      ],
+      "transition": "cut",
+      "duration": 1.5,
+      "scene_number": 1,
+      "speaker": "lan",
+      "direction": {
+        "attention_target": {
+          "target": "speaker",
+          "why": "the face carries the beat — emotion is read from the eyes, not the words"
+        },
+        "main_action": "wave",
+        "emotion": "relief",
+        "angle": "eye_level",
+        "shot_size": "extreme_close_up",
+        "character_positions": {
+          "speaker": "rule_of_thirds_side",
+          "headroom": "small"
+        },
+        "lighting": {
+          "key": "warm_sun",
+          "fill": "cool_sky",
+          "source": "low warm sun",
+          "mood": "warm daylight, long shadows"
+        },
+        "camera_move": {
+          "move": "static",
+          "from": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          },
+          "to": {
+            "position": [
+              0.0,
+              2.4,
+              12.0
+            ],
+            "target": [
+              0.0,
+              1.5,
+              0.0
+            ]
+          }
+        },
+        "cut_point": {
+          "at": "line_end",
+          "reason": "cut at the end of the spoken line"
+        }
+      }
+    }
+  ],
+  "diversity": {
+    "total_shots": 10,
+    "num_shot_types": 9,
+    "shot_types": [
+      "close_up",
+      "establishing",
+      "extreme_close_up",
+      "medium",
+      "object_insert",
+      "over_the_shoulder",
+      "reaction",
+      "shot_reverse_shot",
+      "tracking"
+    ],
+    "counts": {
+      "establishing": 1,
+      "tracking": 1,
+      "object_insert": 1,
+      "medium": 1,
+      "close_up": 1,
+      "over_the_shoulder": 1,
+      "reaction": 1,
+      "shot_reverse_shot": 2,
+      "extreme_close_up": 1
+    },
+    "has_close_up": true,
+    "has_insert": true,
+    "has_reaction": true,
+    "has_tracking": true,
+    "has_establishing": true
+  },
+  "safe_notes": {
+    "0": {
+      "scales": [],
+      "notes": [],
+      "issues": []
+    },
+    "1": {
+      "scales": [],
+      "notes": [],
+      "issues": []
+    },
+    "2": {
+      "scales": [
+        1.0
+      ],
+      "notes": [
+        "scale 1.6: 1 partial other(s) remain -- zoom out",
+        "scale 2.6: 1 partial other(s) remain -- zoom out",
+        "scale 3.4: 1 partial other(s) remain -- zoom out"
+      ],
+      "issues": []
+    },
+    "3": {
+      "scales": [],
+      "notes": [],
+      "issues": []
+    },
+    "4": {
+      "scales": [
+        1.0
+      ],
+      "notes": [
+        "scale 1.6: subjects do not fit -- zoom out",
+        "scale 2.6: subjects do not fit -- zoom out"
+      ],
+      "issues": []
+    },
+    "5": {
+      "scales": [],
+      "notes": [],
+      "issues": []
+    },
+    "6": {
+      "scales": [
+        1.0
+      ],
+      "notes": [
+        "scale 1.6: subjects do not fit -- zoom out",
+        "scale 2.6: subjects do not fit -- zoom out"
+      ],
+      "issues": []
+    },
+    "7": {
+      "scales": [
+        1.0
+      ],
+      "notes": [
+        "scale 1.6: subjects do not fit -- zoom out"
+      ],
+      "issues": []
+    },
+    "8": {
+      "scales": [
+        1.0
+      ],
+      "notes": [
+        "scale 1.6: subjects do not fit -- zoom out"
+      ],
+      "issues": []
+    },
+    "9": {
+      "scales": [
+        1.0
+      ],
+      "notes": [
+        "scale 1.6: subjects do not fit -- zoom out",
+        "scale 2.6: subjects do not fit -- zoom out",
+        "scale 3.4: subjects do not fit -- zoom out"
+      ],
+      "issues": []
+    }
+  },
+  "violations": [],
+  "world": {
+    "minh_start": 167,
+    "minh_walk_to": 612,
+    "lan_x": 1252,
+    "wallet": [
+      695,
+      886
+    ],
+    "handover_x": 974,
+    "ground_y": 892,
+    "char_h": 783
+  },
+  "status": "CHARACTER_ART_REVIEW_REQUIRED",
+  "mp4": {
+    "file": "camera_test_v9.mp4",
+    "size_bytes": 12607194,
+    "duration_sec": 15.0
+  }
+}

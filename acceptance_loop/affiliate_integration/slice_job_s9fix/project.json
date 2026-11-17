@@ -1,0 +1,1020 @@
+{
+  "project_id": "slice_synthetic_fixture_v1",
+  "schema_version": "AFFILIATE_PROJECT_V1",
+  "project_name": "Vertical slice — synthetic fixture",
+  "created_at": "",
+  "source_video": {
+    "file_name": "fixture.mp4",
+    "file_size_bytes": 252625,
+    "resolution": "1280x720",
+    "fps": 30.0,
+    "duration_sec": 9.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "aspect_ratio": "16:9",
+    "orientation": "horizontal",
+    "has_audio": true,
+    "container": "mp4",
+    "sha256": "711d40478673ad44eb49937355223acac3c4a30f7d16977a646b0a0e5b8edb89",
+    "stored_path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/source/fixture.mp4",
+    "source_url": ""
+  },
+  "authorization": {
+    "authorization_type": "USER_OWNED",
+    "commercial_rights_confirmed": true,
+    "rights_note": "Synthetic fixture generated locally by generate_fixture.py; no real product, brand, or downloaded video. Engine label SYNTHETIC_FIXTURE maps to schema USER_OWNED (self-generated).",
+    "confirmed_by": "slice human reviewer (vertical-slice job)",
+    "confirmed_at": ""
+  },
+  "product": {
+    "product_name": "[THÔNG TIN SẢN PHẨM CHƯA CUNG CẤP]",
+    "product_category": "",
+    "shopee_product_url": "",
+    "affiliate_url": "",
+    "product_price": null,
+    "price_currency": "VND",
+    "product_features": [],
+    "product_benefits": [],
+    "target_audience": "",
+    "call_to_action": "",
+    "brand_name": "",
+    "brand_color": "",
+    "product_images": [],
+    "seller_information": "",
+    "disclosure_text": "",
+    "personally_tested_confirmed": false
+  },
+  "video_analysis": {
+    "scenes": [
+      {
+        "scene_id": "scene-01",
+        "start_time": 0.0,
+        "end_time": 3.0,
+        "visual_description": "",
+        "product_visibility": "absent",
+        "detected_text": [],
+        "speech_transcript": "",
+        "important_regions": [],
+        "suggested_edit": "",
+        "confidence": 0.6
+      },
+      {
+        "scene_id": "scene-02",
+        "start_time": 3.0,
+        "end_time": 6.0,
+        "visual_description": "",
+        "product_visibility": "absent",
+        "detected_text": [],
+        "speech_transcript": "",
+        "important_regions": [],
+        "suggested_edit": "no audio in this range — narration can be placed freely",
+        "confidence": 0.6
+      },
+      {
+        "scene_id": "scene-03",
+        "start_time": 6.0,
+        "end_time": 9.0,
+        "visual_description": "",
+        "product_visibility": "absent",
+        "detected_text": [],
+        "speech_transcript": "",
+        "important_regions": [],
+        "suggested_edit": "",
+        "confidence": 0.6
+      }
+    ],
+    "faces_detected": false,
+    "hands_detected": false,
+    "motion_intensity": "medium",
+    "has_speech": false,
+    "silence_segments": [
+      {
+        "start_time": 3.0,
+        "end_time": 6.0
+      }
+    ],
+    "engine": "ffmpeg+numpy",
+    "engine_detail": "scene cuts: ffmpeg select/showinfo; motion: numpy differencing; silence: silencedetect; faces: unavailable; text candidates: edge heuristic; watermarks: temporal-persistence heuristic"
+  },
+  "ocr_tracks": [
+    {
+      "text_id": "txt-001",
+      "original_text": "这款收纳盒非常实用",
+      "translated_text": "Chiếc hộp đựng đồ này rất tiện dụng",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "bounding_box": [
+        0.3445,
+        0.8792,
+        0.3063,
+        0.0625
+      ],
+      "polygon": [
+        [
+          0.3445,
+          0.8792
+        ],
+        [
+          0.6508,
+          0.8792
+        ],
+        [
+          0.6508,
+          0.9417
+        ],
+        [
+          0.3445,
+          0.9417
+        ]
+      ],
+      "track_id": "track-001",
+      "ocr_confidence": 0.9968,
+      "text_classification": "SUBTITLE"
+    },
+    {
+      "text_id": "txt-002",
+      "original_text": "SYNTHETICFIXTURE-SCENE2",
+      "translated_text": "",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.0187,
+        0.0306,
+        0.2766,
+        0.0306
+      ],
+      "polygon": [
+        [
+          0.0187,
+          0.0306
+        ],
+        [
+          0.2953,
+          0.0306
+        ],
+        [
+          0.2953,
+          0.0611
+        ],
+        [
+          0.0187,
+          0.0611
+        ]
+      ],
+      "track_id": "track-002",
+      "ocr_confidence": 0.9838,
+      "text_classification": "WATERMARK"
+    },
+    {
+      "text_id": "txt-003",
+      "original_text": "SYNTHETIC样品",
+      "translated_text": "",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.8359,
+        0.0361,
+        0.1422,
+        0.0375
+      ],
+      "polygon": [
+        [
+          0.8359,
+          0.0361
+        ],
+        [
+          0.9781,
+          0.0361
+        ],
+        [
+          0.9781,
+          0.0736
+        ],
+        [
+          0.8359,
+          0.0736
+        ]
+      ],
+      "track_id": "track-003",
+      "ocr_confidence": 0.9953,
+      "text_classification": "WATERMARK"
+    },
+    {
+      "text_id": "txt-004",
+      "original_text": "限时优惠",
+      "translated_text": "Ưu đãi có thời hạn",
+      "start_time": 3.0,
+      "end_time": 6.0,
+      "bounding_box": [
+        0.0484,
+        0.1694,
+        0.1977,
+        0.0931
+      ],
+      "polygon": [
+        [
+          0.0484,
+          0.1694
+        ],
+        [
+          0.2461,
+          0.1694
+        ],
+        [
+          0.2461,
+          0.2625
+        ],
+        [
+          0.0484,
+          0.2625
+        ]
+      ],
+      "track_id": "track-004",
+      "ocr_confidence": 0.9959,
+      "text_classification": "PROMOTIONAL_OVERLAY"
+    },
+    {
+      "text_id": "txt-005",
+      "original_text": "净含量：500ml",
+      "translated_text": "",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.4242,
+        0.6153,
+        0.1461,
+        0.0444
+      ],
+      "polygon": [
+        [
+          0.4242,
+          0.6153
+        ],
+        [
+          0.5703,
+          0.6153
+        ],
+        [
+          0.5703,
+          0.6597
+        ],
+        [
+          0.4242,
+          0.6597
+        ]
+      ],
+      "track_id": "track-005",
+      "ocr_confidence": 0.9966,
+      "text_classification": "PRODUCT_LABEL"
+    },
+    {
+      "text_id": "txt-006",
+      "original_text": "质量很好，值得购买",
+      "translated_text": "Chất lượng rất tốt, đáng mua",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.3461,
+        0.8778,
+        0.307,
+        0.0667
+      ],
+      "polygon": [
+        [
+          0.3461,
+          0.8778
+        ],
+        [
+          0.6531,
+          0.8778
+        ],
+        [
+          0.6531,
+          0.9444
+        ],
+        [
+          0.3461,
+          0.9444
+        ]
+      ],
+      "track_id": "track-006",
+      "ocr_confidence": 0.9973,
+      "text_classification": "SUBTITLE"
+    }
+  ],
+  "translation": {
+    "mode": "NATURAL_LOCALIZATION",
+    "engine": "human_review",
+    "engine_detail": "Human reviewer (vertical-slice job) translated the fixture's known on-screen Chinese lines faithfully; NOT Gemini output (no Gemini key in this environment).",
+    "style": "humorous_viral_review",
+    "original_segments": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "speaker_id": "",
+        "text": "这款收纳盒非常实用"
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "speaker_id": "",
+        "text": "限时优惠"
+      },
+      {
+        "start": 6.0,
+        "end": 9.0,
+        "speaker_id": "",
+        "text": "质量很好，值得购买"
+      }
+    ],
+    "translated_segments": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "speaker_id": "",
+        "text": "Chiếc hộp đựng đồ này rất tiện dụng"
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "speaker_id": "",
+        "text": "Ưu đãi có thời hạn"
+      },
+      {
+        "start": 6.0,
+        "end": 9.0,
+        "speaker_id": "",
+        "text": "Chất lượng rất tốt, đáng mua"
+      }
+    ],
+    "rewritten_segments": [],
+    "needs_human_review": false,
+    "review_notes": [
+      "Wording is the faithful human translation supplied for this slice; no humorous embellishment was added and no facts changed. Style records the Douyin target voice for the Gemini stage.",
+      "Product-label track (净含量：500ml) is preserved, not dubbed; no display translation was supplied for it."
+    ]
+  },
+  "script": {
+    "variant": "dubbed_translation",
+    "target_seconds": 7.37,
+    "segments": [
+      {
+        "segment_id": "SEG01",
+        "section": "HOOK",
+        "text": "Chiếc hộp đựng đồ này rất tiện dụng",
+        "speaker_id": "",
+        "start_time": 0.0,
+        "end_time": 3.0,
+        "estimated_sec": 3.18,
+        "voice_wav": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/audio/voices/SEG01.wav",
+        "measured_sec": 2.232
+      },
+      {
+        "segment_id": "SEG02",
+        "section": "DEMONSTRATION",
+        "text": "Ưu đãi có thời hạn",
+        "speaker_id": "",
+        "start_time": 3.0,
+        "end_time": 6.0,
+        "estimated_sec": 1.64,
+        "voice_wav": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/audio/voices/SEG02.wav",
+        "measured_sec": 1.44
+      },
+      {
+        "segment_id": "SEG03",
+        "section": "CALL_TO_ACTION",
+        "text": "Chất lượng rất tốt, đáng mua",
+        "speaker_id": "",
+        "start_time": 6.0,
+        "end_time": 9.0,
+        "estimated_sec": 2.55,
+        "voice_wav": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/audio/voices/SEG03.wav",
+        "measured_sec": 2.088
+      }
+    ],
+    "engine": "human_review",
+    "engine_detail": "dub script from 3 translated segment(s), style=humorous_viral_review",
+    "approved": true,
+    "approved_by": "slice human reviewer (vertical-slice job)",
+    "approved_at": "2026-11-12T03:34:39.514171+00:00",
+    "approval_note": "Human-reviewed faithful dub script for the synthetic fixture; approved for TTS in this slice."
+  },
+  "voice": {
+    "voice_id": "avocado_v2:paloma",
+    "voice_gender": "female",
+    "voice_region": "",
+    "voice_speed": 100,
+    "voice_style": "female product review",
+    "preset": "female_review",
+    "pause_after_sec": 0.5,
+    "pronunciation_dictionary": {},
+    "speaker_voices": {}
+  },
+  "edit_operations": [
+    {
+      "operation": "text_blur",
+      "parameters": {
+        "mode": "LOCAL_BLUR",
+        "vietnamese_text": "",
+        "product_fully_visible": true
+      },
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "target_track_id": "txt-001",
+      "approved": true,
+      "approval_note": "blur-and-subtitle: human-reviewed OCR track; Vietnamese subtitle overlays separately"
+    },
+    {
+      "operation": "text_blur",
+      "parameters": {
+        "mode": "LOCAL_BLUR",
+        "vietnamese_text": "",
+        "product_fully_visible": true
+      },
+      "start_time": 3.0,
+      "end_time": 6.0,
+      "target_track_id": "txt-004",
+      "approved": true,
+      "approval_note": "blur-and-subtitle: human-reviewed OCR track; Vietnamese subtitle overlays separately"
+    },
+    {
+      "operation": "text_blur",
+      "parameters": {
+        "mode": "LOCAL_BLUR",
+        "vietnamese_text": "",
+        "product_fully_visible": true
+      },
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "target_track_id": "txt-006",
+      "approved": true,
+      "approval_note": "blur-and-subtitle: human-reviewed OCR track; Vietnamese subtitle overlays separately"
+    }
+  ],
+  "subtitle_style": {
+    "font_family": "DejaVu Sans",
+    "font_size": 64,
+    "font_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline_width": 3,
+    "background_color": "#000000",
+    "background_opacity": 0.0,
+    "position_x": "center",
+    "position_y": 0,
+    "max_lines": 2,
+    "max_chars_per_line": 42,
+    "highlight_color": "#FFE135",
+    "safe_zone_profile": "TIKTOK_VERTICAL",
+    "dynamic_captions": true,
+    "word_highlight": false
+  },
+  "audio_mix": {
+    "mode": "REPLACE_ALL",
+    "bus_gains_db": {
+      "voice": 0.0,
+      "original": -30.0,
+      "music": -20.0,
+      "sfx": -14.0
+    },
+    "ducking_db": 14.0,
+    "fade_in_sec": 0.3,
+    "fade_out_sec": 0.5,
+    "music_path": "",
+    "music_authorized": false
+  },
+  "export_profile": {
+    "profile": "TIKTOK_REELS",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "crf": 18,
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_bitrate_kbps": 192,
+    "faststart": true,
+    "color_space": "bt709"
+  },
+  "qa": {
+    "affiliate": {
+      "sections": {
+        "translation": {
+          "checks": [
+            {
+              "name": "engine_labelled",
+              "passed": true,
+              "detail": "engine=human_review (Human reviewer (vertical-slice job) translated the fixture's known on-screen Chi)",
+              "evidence": "human_review"
+            },
+            {
+              "name": "segment_count_match",
+              "passed": true,
+              "detail": "3 translated vs 3 source segments",
+              "evidence": null
+            },
+            {
+              "name": "numbers_preserved",
+              "passed": true,
+              "detail": "all digit sequences preserved",
+              "evidence": []
+            },
+            {
+              "name": "no_invented_urgency",
+              "passed": true,
+              "detail": "no discount/urgency wording added",
+              "evidence": null
+            },
+            {
+              "name": "vietnamese_text",
+              "passed": true,
+              "detail": "3 line(s) checked; 0 English-looking",
+              "evidence": []
+            }
+          ],
+          "status": "PASS"
+        },
+        "voice": {
+          "checks": [
+            {
+              "name": "all_segments_have_audio",
+              "passed": true,
+              "detail": "3/3 segments have WAVs",
+              "evidence": []
+            },
+            {
+              "name": "no_clipping",
+              "passed": true,
+              "detail": "no segment peaks at/above -0.5 dB",
+              "evidence": []
+            },
+            {
+              "name": "no_missing_narration",
+              "passed": true,
+              "detail": "every segment has audible speech",
+              "evidence": []
+            },
+            {
+              "name": "narration_vietnamese",
+              "passed": true,
+              "detail": "3 narration line(s) checked",
+              "evidence": []
+            },
+            {
+              "name": "pronunciation_ear_check_pending",
+              "passed": true,
+              "detail": "PENDING — pronunciation must be checked by listening; no automated score is claimed",
+              "evidence": "human_review_required"
+            }
+          ],
+          "status": "PASS"
+        },
+        "subtitle": {
+          "checks": [
+            {
+              "name": "ass_file_exists",
+              "passed": true,
+              "detail": "ASS: /home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/captions/captions.ass",
+              "evidence": null
+            },
+            {
+              "name": "srt_file_exists",
+              "passed": true,
+              "detail": "SRT: /home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/captions/captions.srt",
+              "evidence": null
+            },
+            {
+              "name": "cue_length",
+              "passed": true,
+              "detail": "3/3 cues within 42 chars",
+              "evidence": null
+            },
+            {
+              "name": "cue_timing",
+              "passed": true,
+              "detail": "all cues inside the video duration",
+              "evidence": null
+            },
+            {
+              "name": "no_cue_overlap",
+              "passed": true,
+              "detail": "no overlapping cue windows",
+              "evidence": null
+            },
+            {
+              "name": "vietnamese_font_coverage",
+              "passed": true,
+              "detail": "34 char(s) checked",
+              "evidence": {
+                "ok": true,
+                "missing": [],
+                "checked_chars": 34
+              }
+            },
+            {
+              "name": "mobile_legibility",
+              "passed": true,
+              "detail": "font 64px = 3.3% of frame height (min 3%)",
+              "evidence": {
+                "font_px": 64,
+                "frame_height": 1920,
+                "ratio": 0.0333,
+                "min_ratio": 0.03,
+                "passes": true
+              }
+            },
+            {
+              "name": "safe_zone",
+              "passed": true,
+              "detail": "profile TIKTOK_VERTICAL: caption area clear",
+              "evidence": {
+                "profile": "TIKTOK_VERTICAL",
+                "caption_box": [
+                  0.06,
+                  0.6,
+                  0.8,
+                  0.78
+                ],
+                "ok": true,
+                "violations": []
+              }
+            }
+          ],
+          "status": "PASS"
+        },
+        "audio": {
+          "checks": [
+            {
+              "name": "mix_duration",
+              "passed": true,
+              "detail": "mix duration 9.0s (timeline 9.0s)",
+              "evidence": 9.0
+            },
+            {
+              "name": "mix_no_clipping",
+              "passed": true,
+              "detail": "mix max volume -10.7 dB",
+              "evidence": {
+                "max_volume_db": -10.7,
+                "mean_volume_db": -27.9
+              }
+            },
+            {
+              "name": "smooth_fades",
+              "passed": true,
+              "detail": "fade-in -28.2 dB < -24.1 dB; fade-out unmeasurable (both windows at the silence floor: -91.0/-91.0 dB); no hard-cut evidence",
+              "evidence": {
+                "head": -28.2,
+                "head_ref": -24.1,
+                "tail_ref": -91.0,
+                "tail": -91.0
+              }
+            }
+          ],
+          "status": "PASS"
+        },
+        "commercial": {
+          "checks": [
+            {
+              "name": "export_gate",
+              "passed": true,
+              "detail": "authorization + rights + approvals all satisfied",
+              "evidence": []
+            },
+            {
+              "name": "no_unsupported_claims",
+              "passed": true,
+              "detail": "no claim-like wording in product fields",
+              "evidence": []
+            },
+            {
+              "name": "disclosure_present",
+              "passed": true,
+              "detail": "disclosure present or no affiliate link",
+              "evidence": null
+            },
+            {
+              "name": "no_fabricated_testimonials",
+              "passed": true,
+              "detail": "no first-person testing claims",
+              "evidence": []
+            },
+            {
+              "name": "script_approved",
+              "passed": true,
+              "detail": "approved=True by slice human reviewer (vertical-slice job)",
+              "evidence": null
+            },
+            {
+              "name": "no_unauthorized_removal",
+              "passed": true,
+              "detail": "no protected track targeted without approval",
+              "evidence": []
+            },
+            {
+              "name": "mirror_reviewed",
+              "passed": true,
+              "detail": "no mirror op, or all mirror ops approved",
+              "evidence": null
+            }
+          ],
+          "status": "PASS"
+        },
+        "video": {
+          "checks": [],
+          "status": "NOT_RUN"
+        },
+        "ocr": {
+          "checks": [],
+          "status": "NOT_RUN"
+        },
+        "export": {
+          "checks": [],
+          "status": "NOT_RUN"
+        }
+      },
+      "verdict": "PASS",
+      "creative_status": "REVIEW_REQUIRED",
+      "creative_note": "Creative quality and pronunciation need human review; no automated Creative PASS is claimed.",
+      "failed_checks": [],
+      "total_checks": 28
+    },
+    "video": {
+      "target_path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/export/affiliate_slice_tiktok.mp4",
+      "profile_name": "TIKTOK_REELS",
+      "status": "PENDING",
+      "hard_fail_count": 0,
+      "checks": [
+        {
+          "name": "valid_mp4",
+          "status": "PASS",
+          "measured": {
+            "duration_sec": 9.0,
+            "video_codec": "h264",
+            "has_audio": true
+          },
+          "threshold": "ffprobe parses + video stream + duration > 0",
+          "evidence": "1080x1920 h264 9.00s",
+          "method": "ffprobe"
+        },
+        {
+          "name": "resolution",
+          "status": "PASS",
+          "measured": "1080x1920",
+          "threshold": "1080x1920",
+          "evidence": "measured 1080x1920",
+          "method": "ffprobe"
+        },
+        {
+          "name": "aspect_ratio",
+          "status": "PASS",
+          "measured": "9:16",
+          "threshold": "9:16",
+          "evidence": "measured 9:16",
+          "method": "ffprobe"
+        },
+        {
+          "name": "fps",
+          "status": "PASS",
+          "measured": 30.0,
+          "threshold": "30.0 ± 0.5",
+          "evidence": "measured 30.000",
+          "method": "ffprobe"
+        },
+        {
+          "name": "audio_specs",
+          "status": "PASS",
+          "measured": {
+            "codec": "aac",
+            "sample_rate": 48000,
+            "bitrate_kbps": 124
+          },
+          "threshold": "aac, 48000 Hz, 96..320 kbps",
+          "evidence": "measured aac 48000Hz ~124kbps",
+          "method": "ffprobe"
+        },
+        {
+          "name": "black_frames",
+          "status": "PASS",
+          "measured": {
+            "segments": 0,
+            "total_sec": 0
+          },
+          "threshold": "total black <= 0.5s",
+          "evidence": "0 black segment(s), 0.000s total",
+          "method": "ffmpeg blackdetect d=0.1 pix_th=0.10"
+        },
+        {
+          "name": "frozen_frames",
+          "status": "PENDING",
+          "measured": {
+            "segments": 3,
+            "total_sec": 3.767
+          },
+          "threshold": "frozen fraction <= 50%",
+          "evidence": "3 freeze segment(s), 3.77s — intentional stills look identical to freezes; human review",
+          "method": "ffmpeg freezedetect n=-50dB d=0.5"
+        },
+        {
+          "name": "faststart",
+          "status": "PASS",
+          "measured": true,
+          "threshold": "moov box precedes mdat",
+          "evidence": "moov at byte 36, mdat at byte 11332",
+          "method": "MP4 box scan"
+        },
+        {
+          "name": "content_retention",
+          "status": "PASS",
+          "measured": 0.0086,
+          "threshold": "mean abs diff <= 0.15",
+          "evidence": "per-sample diffs [0.0097, 0.0063, 0.0061, 0.0123]",
+          "method": "center/foreground comparison, 4 samples, strategy=blur_fill"
+        },
+        {
+          "name": "sharpness",
+          "status": "PENDING",
+          "measured": 640.55,
+          "threshold": "no absolute threshold — compare against the source",
+          "evidence": "mean Laplacian variance 640.55 over 6 frames",
+          "method": "numpy Laplacian variance"
+        },
+        {
+          "name": "compression_blockiness",
+          "status": "PENDING",
+          "measured": 0.08,
+          "threshold": "provisional: values >> 0 suggest visible blocking",
+          "evidence": "mean 8x8 boundary discontinuity 0.080 over 6 frames",
+          "method": "numpy block-boundary metric"
+        }
+      ],
+      "measured_specs": {
+        "path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/export/affiliate_slice_tiktok.mp4",
+        "file_name": "affiliate_slice_tiktok.mp4",
+        "file_size_bytes": 416877,
+        "sha256": "086155b5017835535c7418deeab803e578a2310bbb9a85cf5cf6e6ec903fe5c5",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "duration_sec": 9.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "pix_fmt": "yuvj420p",
+        "bitrate": 370557,
+        "container": "mp4",
+        "rotation_deg": 0.0,
+        "probe_raw": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "mime_codec_string": "avc1.640028",
+              "width": 1080,
+              "height": 1920,
+              "coded_width": 1080,
+              "coded_height": 1920,
+              "has_b_frames": 2,
+              "sample_aspect_ratio": "256:81",
+              "display_aspect_ratio": "16:9",
+              "pix_fmt": "yuvj420p",
+              "level": 40,
+              "color_range": "pc",
+              "color_space": "bt709",
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "30/1",
+              "avg_frame_rate": "30/1",
+              "time_base": "1/15360",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 138240,
+              "duration": "9.000000",
+              "bit_rate": "236057",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "270",
+              "extradata_size": 54,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "encoder": "Lavc62.28.102 libx264"
+              }
+            },
+            {
+              "index": 1,
+              "codec_name": "aac",
+              "codec_long_name": "AAC (Advanced Audio Coding)",
+              "profile": "LC",
+              "codec_type": "audio",
+              "codec_tag_string": "mp4a",
+              "codec_tag": "0x6134706d",
+              "mime_codec_string": "mp4a.40.2",
+              "sample_fmt": "fltp",
+              "sample_rate": "48000",
+              "channels": 2,
+              "channel_layout": "stereo",
+              "bits_per_sample": 0,
+              "initial_padding": 0,
+              "id": "0x2",
+              "r_frame_rate": "0/0",
+              "avg_frame_rate": "0/0",
+              "time_base": "1/48000",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 432000,
+              "duration": "9.000000",
+              "bit_rate": "124128",
+              "nb_frames": "423",
+              "extradata_size": 5,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "SoundHandler"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/export/affiliate_slice_tiktok.mp4",
+            "nb_streams": 2,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "9.000000",
+            "size": "416877",
+            "bit_rate": "370557",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf62.12.102"
+            }
+          }
+        },
+        "has_audio": true,
+        "orientation": "vertical",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920"
+      },
+      "notes": [
+        "sharpness/blockiness are measured proxies reported as PENDING: no absolute pass threshold is claimed"
+      ]
+    }
+  },
+  "output": {
+    "export_path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/export/affiliate_slice_tiktok.mp4",
+    "profile": "TIKTOK_REELS",
+    "sha256": "086155b5017835535c7418deeab803e578a2310bbb9a85cf5cf6e6ec903fe5c5"
+  },
+  "stages": []
+}

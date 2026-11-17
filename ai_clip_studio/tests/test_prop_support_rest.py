@@ -91,6 +91,37 @@ class TestDestinationSupport(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(_home(text, sem_type), expected)
 
+    def test_article_less_english_take_sources(self):
+        # Script text omits the article as often as it keeps it:
+        # "takes PROP_006 from desk" named no home, so the brush
+        # rested hidden in a pocket instead of on the desk.
+        cases = [
+            ("He takes the pen from desk.", "TAKE", "table"),
+            ("She takes the key off table.", "TAKE", "table"),
+            ("He takes the box from cabinet.", "TAKE", "cabinet"),
+            ("She lifts the hammer from anvil.", "TAKE", "anvil"),
+            ("He takes the cup from shelf.", "TAKE", "shelf"),
+            ("She takes the offering from altar.", "TAKE", "altar"),
+            ("He takes the stone from pedestal.", "TAKE", "pedestal"),
+            ("He takes the pen from a desk.", "TAKE", "table"),
+        ]
+        for text, sem_type, expected in cases:
+            with self.subTest(text=text):
+                self.assertEqual(_home(text, sem_type), expected)
+
+    def test_article_less_english_placements_and_rests(self):
+        self.assertEqual(
+            _support("He puts the stone on desk.",
+                     "PLACE_ON_SURFACE"), "table")
+        self.assertEqual(
+            _support("She sets the cup onto table.",
+                     "PLACE_ON_SURFACE"), "table")
+        self.assertEqual(
+            _home("The stone rests on desk, glowing.",
+                  "EMIT"), "table")
+        self.assertEqual(
+            _home("The key lies on table.", "IDLE"), "table")
+
     def test_pocket_and_ground_takes_name_nothing(self):
         self.assertIsNone(
             _home("Tôi lấy ví từ túi áo.", "TAKE_FROM_POCKET"))
@@ -415,6 +446,29 @@ class TestSupportRestAssignment(unittest.TestCase):
         _rests, kinds, _rec = self._assign(
             ["PROP_PEN"], prop_dicts, [], self._pedestal())
         self.assertEqual(kinds["PROP_PEN"], "surface")
+
+    def test_fallback_paper_never_hosts_a_visible_rest(self):
+        # A fallback paper is a write-pose contact point, not a
+        # drawn surface: a pen with no real paper stays
+        # pocketed (hidden) instead of floating mid-air (job
+        # req_9e34a777e4a2 shot 48: the brush hovered 165 px
+        # above the desk-less floor).
+        from ai_clip_studio.prop_system import SemanticPropTracker
+        prop_dicts = {"PROP_PEN": {"id": "PROP_PEN", "kind": "pen"}}
+        tracker = SemanticPropTracker([prop_dicts["PROP_PEN"]], [])
+        _rests, kinds, _pa = _assign_prop_rests(
+            ["PROP_PEN"], prop_dicts, {}, "Bà Tư",
+            {"Bà Tư": {"paper": {"x": 100.0, "y": 200.0,
+                                 "w": 80.0, "h": 60.0},
+                       "paper_source": "fallback"}},
+            {"Bà Tư": {"hip": (500.0, 600.0)}},
+            {"Bà Tư": 900.0},
+            {"Bà Tư": 400.0},
+            {"Bà Tư": "CHAR_GARDENER"},
+            tracker=tracker, fallback_ground_y=900.0,
+            events=[], support_anchors=[],
+            support_records={})
+        self.assertEqual(kinds["PROP_PEN"], "pocket")
 
     def test_two_props_spread_across_one_support(self):
         prop_dicts = {"PROP_A": {"id": "PROP_A", "kind": "stone"},

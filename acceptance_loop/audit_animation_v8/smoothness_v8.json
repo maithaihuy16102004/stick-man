@@ -1,0 +1,1235 @@
+{
+  "version": 8,
+  "segments": {
+    "walk": {
+      "minh": {
+        "head": {
+          "max_v": 14.3,
+          "mean_v": 10.59,
+          "max_jerk": 11.4,
+          "mean_jerk": 1.3,
+          "v_first3": 8.8,
+          "v_last3": 10.9
+        },
+        "shoulder": {
+          "max_v": 13.3,
+          "mean_v": 9.94,
+          "max_jerk": 4.9,
+          "mean_jerk": 0.95,
+          "v_first3": 7.2,
+          "v_last3": 4.5
+        },
+        "hip": {
+          "max_v": 13.3,
+          "mean_v": 9.39,
+          "max_jerk": 5.3,
+          "mean_jerk": 0.8,
+          "v_first3": 4.6,
+          "v_last3": 1.2
+        },
+        "knee_l": {
+          "max_v": 42.9,
+          "mean_v": 10.7,
+          "max_jerk": 19.4,
+          "mean_jerk": 2.9,
+          "v_first3": 8.3,
+          "v_last3": 5.8
+        },
+        "knee_r": {
+          "max_v": 42.9,
+          "mean_v": 10.98,
+          "max_jerk": 16.3,
+          "mean_jerk": 3.09,
+          "v_first3": 6.9,
+          "v_last3": 9.3
+        },
+        "foot_l": {
+          "max_v": 49.4,
+          "mean_v": 9.6,
+          "max_jerk": 14.9,
+          "mean_jerk": 2.47,
+          "v_first3": 0.0,
+          "v_last3": 11.4
+        },
+        "foot_r": {
+          "max_v": 49.5,
+          "mean_v": 9.51,
+          "max_jerk": 13.7,
+          "mean_jerk": 2.46,
+          "v_first3": 0.0,
+          "v_last3": 12.5
+        },
+        "elbow_l": {
+          "max_v": 18.6,
+          "mean_v": 10.2,
+          "max_jerk": 6.6,
+          "mean_jerk": 1.37,
+          "v_first3": 10.1,
+          "v_last3": 6.0
+        },
+        "elbow_r": {
+          "max_v": 18.6,
+          "mean_v": 9.68,
+          "max_jerk": 4.3,
+          "mean_jerk": 1.26,
+          "v_first3": 5.6,
+          "v_last3": 1.5
+        },
+        "hand_l": {
+          "max_v": 24.6,
+          "mean_v": 9.47,
+          "max_jerk": 6.0,
+          "mean_jerk": 1.54,
+          "v_first3": 5.9,
+          "v_last3": 1.8
+        },
+        "hand_r": {
+          "max_v": 24.7,
+          "mean_v": 11.5,
+          "max_jerk": 11.4,
+          "mean_jerk": 2.34,
+          "v_first3": 14.8,
+          "v_last3": 8.5
+        }
+      },
+      "lan": {
+        "head": {
+          "max_v": 0.4,
+          "mean_v": 0.35,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.4,
+          "v_last3": 0.3
+        },
+        "shoulder": {
+          "max_v": 0.4,
+          "mean_v": 0.23,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.06,
+          "v_first3": 0.3,
+          "v_last3": 0.2
+        },
+        "hip": {
+          "max_v": 0.3,
+          "mean_v": 0.18,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.07,
+          "v_first3": 0.2,
+          "v_last3": 0.2
+        },
+        "knee_l": {
+          "max_v": 0.2,
+          "mean_v": 0.13,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.04,
+          "v_first3": 0.2,
+          "v_last3": 0.1
+        },
+        "knee_r": {
+          "max_v": 0.4,
+          "mean_v": 0.17,
+          "max_jerk": 0.2,
+          "mean_jerk": 0.06,
+          "v_first3": 0.2,
+          "v_last3": 0.3
+        },
+        "foot_l": {
+          "max_v": 0.2,
+          "mean_v": 0.1,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.2,
+          "v_last3": 0.1
+        },
+        "foot_r": {
+          "max_v": 0.1,
+          "mean_v": 0.05,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.04,
+          "v_first3": 0.1,
+          "v_last3": 0.0
+        },
+        "elbow_l": {
+          "max_v": 0.5,
+          "mean_v": 0.26,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.06,
+          "v_first3": 0.5,
+          "v_last3": 0.2
+        },
+        "elbow_r": {
+          "max_v": 0.4,
+          "mean_v": 0.25,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.07,
+          "v_first3": 0.2,
+          "v_last3": 0.4
+        },
+        "hand_l": {
+          "max_v": 0.7,
+          "mean_v": 0.36,
+          "max_jerk": 0.2,
+          "mean_jerk": 0.05,
+          "v_first3": 0.7,
+          "v_last3": 0.3
+        },
+        "hand_r": {
+          "max_v": 0.6,
+          "mean_v": 0.34,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.3,
+          "v_last3": 0.6
+        }
+      }
+    },
+    "run": {
+      "minh": {
+        "head": {
+          "max_v": 31.6,
+          "mean_v": 19.78,
+          "max_jerk": 19.1,
+          "mean_jerk": 5.28,
+          "v_first3": 22.4,
+          "v_last3": 18.7
+        },
+        "shoulder": {
+          "max_v": 31.5,
+          "mean_v": 17.6,
+          "max_jerk": 9.4,
+          "mean_jerk": 4.12,
+          "v_first3": 13.4,
+          "v_last3": 10.0
+        },
+        "hip": {
+          "max_v": 31.5,
+          "mean_v": 15.24,
+          "max_jerk": 9.3,
+          "mean_jerk": 3.42,
+          "v_first3": 4.9,
+          "v_last3": 0.9
+        },
+        "knee_l": {
+          "max_v": 59.4,
+          "mean_v": 22.06,
+          "max_jerk": 29.6,
+          "mean_jerk": 10.65,
+          "v_first3": 11.8,
+          "v_last3": 24.1
+        },
+        "knee_r": {
+          "max_v": 58.4,
+          "mean_v": 19.52,
+          "max_jerk": 27.1,
+          "mean_jerk": 7.91,
+          "v_first3": 11.1,
+          "v_last3": 16.2
+        },
+        "foot_l": {
+          "max_v": 71.1,
+          "mean_v": 23.28,
+          "max_jerk": 22.5,
+          "mean_jerk": 7.49,
+          "v_first3": 5.7,
+          "v_last3": 26.4
+        },
+        "foot_r": {
+          "max_v": 54.6,
+          "mean_v": 16.08,
+          "max_jerk": 21.3,
+          "mean_jerk": 5.3,
+          "v_first3": 6.0,
+          "v_last3": 11.4
+        },
+        "elbow_l": {
+          "max_v": 38.5,
+          "mean_v": 17.97,
+          "max_jerk": 15.7,
+          "mean_jerk": 6.32,
+          "v_first3": 23.7,
+          "v_last3": 11.0
+        },
+        "elbow_r": {
+          "max_v": 41.0,
+          "mean_v": 17.36,
+          "max_jerk": 12.4,
+          "mean_jerk": 4.4,
+          "v_first3": 7.2,
+          "v_last3": 5.1
+        },
+        "hand_l": {
+          "max_v": 55.2,
+          "mean_v": 18.71,
+          "max_jerk": 22.9,
+          "mean_jerk": 8.42,
+          "v_first3": 24.4,
+          "v_last3": 7.3
+        },
+        "hand_r": {
+          "max_v": 55.9,
+          "mean_v": 21.7,
+          "max_jerk": 22.9,
+          "mean_jerk": 6.57,
+          "v_first3": 27.9,
+          "v_last3": 4.1
+        }
+      },
+      "lan": {
+        "head": {
+          "max_v": 0.3,
+          "mean_v": 0.16,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.2,
+          "v_last3": 0.1
+        },
+        "shoulder": {
+          "max_v": 0.2,
+          "mean_v": 0.11,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.04,
+          "v_first3": 0.2,
+          "v_last3": 0.0
+        },
+        "hip": {
+          "max_v": 0.2,
+          "mean_v": 0.09,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.2,
+          "v_last3": 0.0
+        },
+        "knee_l": {
+          "max_v": 0.1,
+          "mean_v": 0.07,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.04,
+          "v_first3": 0.1,
+          "v_last3": 0.1
+        },
+        "knee_r": {
+          "max_v": 0.4,
+          "mean_v": 0.16,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.08,
+          "v_first3": 0.3,
+          "v_last3": 0.0
+        },
+        "foot_l": {
+          "max_v": 0.1,
+          "mean_v": 0.06,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.07,
+          "v_first3": 0.1,
+          "v_last3": 0.0
+        },
+        "foot_r": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "elbow_l": {
+          "max_v": 0.2,
+          "mean_v": 0.09,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.03,
+          "v_first3": 0.2,
+          "v_last3": 0.0
+        },
+        "elbow_r": {
+          "max_v": 0.4,
+          "mean_v": 0.18,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.3,
+          "v_last3": 0.0
+        },
+        "hand_l": {
+          "max_v": 0.4,
+          "mean_v": 0.19,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.3,
+          "v_last3": 0.1
+        },
+        "hand_r": {
+          "max_v": 0.6,
+          "mean_v": 0.3,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.6,
+          "v_last3": 0.1
+        }
+      }
+    },
+    "kneel_pick": {
+      "minh": {
+        "head": {
+          "max_v": 56.0,
+          "mean_v": 26.96,
+          "max_jerk": 17.7,
+          "mean_jerk": 7.1,
+          "v_first3": 14.1,
+          "v_last3": 25.8
+        },
+        "shoulder": {
+          "max_v": 42.0,
+          "mean_v": 19.77,
+          "max_jerk": 12.0,
+          "mean_jerk": 5.24,
+          "v_first3": 7.2,
+          "v_last3": 19.1
+        },
+        "hip": {
+          "max_v": 28.0,
+          "mean_v": 13.31,
+          "max_jerk": 8.4,
+          "mean_jerk": 3.5,
+          "v_first3": 5.7,
+          "v_last3": 14.6
+        },
+        "knee_l": {
+          "max_v": 28.3,
+          "mean_v": 13.48,
+          "max_jerk": 19.1,
+          "mean_jerk": 3.59,
+          "v_first3": 16.2,
+          "v_last3": 25.9
+        },
+        "knee_r": {
+          "max_v": 23.9,
+          "mean_v": 8.26,
+          "max_jerk": 13.1,
+          "mean_jerk": 3.73,
+          "v_first3": 12.0,
+          "v_last3": 21.4
+        },
+        "foot_l": {
+          "max_v": 12.5,
+          "mean_v": 6.84,
+          "max_jerk": 6.5,
+          "mean_jerk": 1.95,
+          "v_first3": 5.7,
+          "v_last3": 9.0
+        },
+        "foot_r": {
+          "max_v": 13.6,
+          "mean_v": 7.21,
+          "max_jerk": 4.8,
+          "mean_jerk": 1.87,
+          "v_first3": 3.5,
+          "v_last3": 9.6
+        },
+        "elbow_l": {
+          "max_v": 42.1,
+          "mean_v": 19.77,
+          "max_jerk": 11.9,
+          "mean_jerk": 5.26,
+          "v_first3": 7.2,
+          "v_last3": 19.1
+        },
+        "elbow_r": {
+          "max_v": 44.9,
+          "mean_v": 18.66,
+          "max_jerk": 13.2,
+          "mean_jerk": 5.22,
+          "v_first3": 6.8,
+          "v_last3": 13.5
+        },
+        "hand_l": {
+          "max_v": 42.0,
+          "mean_v": 19.77,
+          "max_jerk": 11.9,
+          "mean_jerk": 5.25,
+          "v_first3": 7.2,
+          "v_last3": 19.1
+        },
+        "hand_r": {
+          "max_v": 49.8,
+          "mean_v": 20.54,
+          "max_jerk": 12.9,
+          "mean_jerk": 5.09,
+          "v_first3": 6.6,
+          "v_last3": 26.0
+        }
+      },
+      "lan": {
+        "head": {
+          "max_v": 0.3,
+          "mean_v": 0.15,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.06,
+          "v_first3": 0.1,
+          "v_last3": 0.2
+        },
+        "shoulder": {
+          "max_v": 0.2,
+          "mean_v": 0.16,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.07,
+          "v_first3": 0.1,
+          "v_last3": 0.2
+        },
+        "hip": {
+          "max_v": 0.2,
+          "mean_v": 0.14,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.06,
+          "v_first3": 0.1,
+          "v_last3": 0.2
+        },
+        "knee_l": {
+          "max_v": 0.2,
+          "mean_v": 0.1,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.06,
+          "v_first3": 0.1,
+          "v_last3": 0.1
+        },
+        "knee_r": {
+          "max_v": 0.4,
+          "mean_v": 0.27,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.07,
+          "v_first3": 0.1,
+          "v_last3": 0.3
+        },
+        "foot_l": {
+          "max_v": 0.1,
+          "mean_v": 0.09,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.1,
+          "v_last3": 0.1
+        },
+        "foot_r": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "elbow_l": {
+          "max_v": 0.2,
+          "mean_v": 0.15,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.1,
+          "v_last3": 0.1
+        },
+        "elbow_r": {
+          "max_v": 0.4,
+          "mean_v": 0.28,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.1,
+          "v_last3": 0.3
+        },
+        "hand_l": {
+          "max_v": 0.4,
+          "mean_v": 0.28,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.2,
+          "v_last3": 0.2
+        },
+        "hand_r": {
+          "max_v": 0.6,
+          "mean_v": 0.47,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.2,
+          "v_last3": 0.5
+        }
+      }
+    },
+    "walk_hold": {
+      "minh": {
+        "head": {
+          "max_v": 14.2,
+          "mean_v": 10.38,
+          "max_jerk": 8.9,
+          "mean_jerk": 2.18,
+          "v_first3": 7.8,
+          "v_last3": 11.3
+        },
+        "shoulder": {
+          "max_v": 13.4,
+          "mean_v": 9.71,
+          "max_jerk": 5.5,
+          "mean_jerk": 1.7,
+          "v_first3": 7.2,
+          "v_last3": 6.1
+        },
+        "hip": {
+          "max_v": 13.4,
+          "mean_v": 8.56,
+          "max_jerk": 5.2,
+          "mean_jerk": 1.51,
+          "v_first3": 3.1,
+          "v_last3": 2.5
+        },
+        "knee_l": {
+          "max_v": 43.4,
+          "mean_v": 14.4,
+          "max_jerk": 15.8,
+          "mean_jerk": 4.35,
+          "v_first3": 6.0,
+          "v_last3": 4.2
+        },
+        "knee_r": {
+          "max_v": 10.1,
+          "mean_v": 5.55,
+          "max_jerk": 7.2,
+          "mean_jerk": 1.47,
+          "v_first3": 5.0,
+          "v_last3": 5.0
+        },
+        "foot_l": {
+          "max_v": 50.0,
+          "mean_v": 16.42,
+          "max_jerk": 14.1,
+          "mean_jerk": 4.17,
+          "v_first3": 0.0,
+          "v_last3": 0.3
+        },
+        "foot_r": {
+          "max_v": 0.2,
+          "mean_v": 0.03,
+          "max_jerk": 0.2,
+          "mean_jerk": 0.01,
+          "v_first3": 0.0,
+          "v_last3": 0.2
+        },
+        "elbow_l": {
+          "max_v": 16.6,
+          "mean_v": 7.95,
+          "max_jerk": 10.1,
+          "mean_jerk": 2.07,
+          "v_first3": 11.7,
+          "v_last3": 3.7
+        },
+        "elbow_r": {
+          "max_v": 13.6,
+          "mean_v": 8.49,
+          "max_jerk": 5.8,
+          "mean_jerk": 1.48,
+          "v_first3": 2.6,
+          "v_last3": 1.8
+        },
+        "hand_l": {
+          "max_v": 17.0,
+          "mean_v": 7.9,
+          "max_jerk": 7.9,
+          "mean_jerk": 2.32,
+          "v_first3": 5.7,
+          "v_last3": 15.4
+        },
+        "hand_r": {
+          "max_v": 13.4,
+          "mean_v": 8.54,
+          "max_jerk": 5.2,
+          "mean_jerk": 1.37,
+          "v_first3": 2.8,
+          "v_last3": 2.5
+        }
+      },
+      "lan": {
+        "head": {
+          "max_v": 0.4,
+          "mean_v": 0.27,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.2,
+          "v_last3": 0.3
+        },
+        "shoulder": {
+          "max_v": 0.3,
+          "mean_v": 0.22,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.2,
+          "v_last3": 0.3
+        },
+        "hip": {
+          "max_v": 0.3,
+          "mean_v": 0.17,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.07,
+          "v_first3": 0.2,
+          "v_last3": 0.2
+        },
+        "knee_l": {
+          "max_v": 0.3,
+          "mean_v": 0.12,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.1,
+          "v_last3": 0.2
+        },
+        "knee_r": {
+          "max_v": 0.1,
+          "mean_v": 0.1,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.04,
+          "v_first3": 0.1,
+          "v_last3": 0.1
+        },
+        "foot_l": {
+          "max_v": 0.2,
+          "mean_v": 0.08,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.07,
+          "v_first3": 0.0,
+          "v_last3": 0.2
+        },
+        "foot_r": {
+          "max_v": 0.1,
+          "mean_v": 0.05,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.1,
+          "v_last3": 0.0
+        },
+        "elbow_l": {
+          "max_v": 0.4,
+          "mean_v": 0.27,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.1,
+          "v_last3": 0.4
+        },
+        "elbow_r": {
+          "max_v": 0.3,
+          "mean_v": 0.2,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.04,
+          "v_first3": 0.3,
+          "v_last3": 0.2
+        },
+        "hand_l": {
+          "max_v": 0.6,
+          "mean_v": 0.32,
+          "max_jerk": 0.2,
+          "mean_jerk": 0.07,
+          "v_first3": 0.1,
+          "v_last3": 0.6
+        },
+        "hand_r": {
+          "max_v": 0.4,
+          "mean_v": 0.21,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.05,
+          "v_first3": 0.4,
+          "v_last3": 0.2
+        }
+      }
+    },
+    "handover": {
+      "minh": {
+        "head": {
+          "max_v": 2.1,
+          "mean_v": 1.38,
+          "max_jerk": 0.4,
+          "mean_jerk": 0.16,
+          "v_first3": 0.3,
+          "v_last3": 0.5
+        },
+        "shoulder": {
+          "max_v": 0.6,
+          "mean_v": 0.39,
+          "max_jerk": 0.1,
+          "mean_jerk": 0.06,
+          "v_first3": 0.1,
+          "v_last3": 0.1
+        },
+        "hip": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "knee_l": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "knee_r": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "foot_l": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "foot_r": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "elbow_l": {
+          "max_v": 0.6,
+          "mean_v": 0.39,
+          "max_jerk": 0.2,
+          "mean_jerk": 0.08,
+          "v_first3": 0.1,
+          "v_last3": 0.2
+        },
+        "elbow_r": {
+          "max_v": 16.6,
+          "mean_v": 7.85,
+          "max_jerk": 2.1,
+          "mean_jerk": 1.2,
+          "v_first3": 1.1,
+          "v_last3": 1.5
+        },
+        "hand_l": {
+          "max_v": 0.6,
+          "mean_v": 0.39,
+          "max_jerk": 0.2,
+          "mean_jerk": 0.09,
+          "v_first3": 0.1,
+          "v_last3": 0.2
+        },
+        "hand_r": {
+          "max_v": 14.3,
+          "mean_v": 8.05,
+          "max_jerk": 2.7,
+          "mean_jerk": 1.02,
+          "v_first3": 1.9,
+          "v_last3": 1.9
+        }
+      },
+      "lan": {
+        "head": {
+          "max_v": 3.8,
+          "mean_v": 1.75,
+          "max_jerk": 1.7,
+          "mean_jerk": 0.28,
+          "v_first3": 3.0,
+          "v_last3": 0.5
+        },
+        "shoulder": {
+          "max_v": 1.4,
+          "mean_v": 0.54,
+          "max_jerk": 0.7,
+          "mean_jerk": 0.09,
+          "v_first3": 1.2,
+          "v_last3": 0.1
+        },
+        "hip": {
+          "max_v": 1.1,
+          "mean_v": 0.13,
+          "max_jerk": 0.6,
+          "mean_jerk": 0.05,
+          "v_first3": 1.0,
+          "v_last3": 0.0
+        },
+        "knee_l": {
+          "max_v": 2.6,
+          "mean_v": 0.23,
+          "max_jerk": 1.5,
+          "mean_jerk": 0.17,
+          "v_first3": 1.5,
+          "v_last3": 0.0
+        },
+        "knee_r": {
+          "max_v": 2.1,
+          "mean_v": 0.22,
+          "max_jerk": 1.5,
+          "mean_jerk": 0.13,
+          "v_first3": 1.5,
+          "v_last3": 0.0
+        },
+        "foot_l": {
+          "max_v": 1.0,
+          "mean_v": 0.06,
+          "max_jerk": 1.0,
+          "mean_jerk": 0.05,
+          "v_first3": 0.6,
+          "v_last3": 0.0
+        },
+        "foot_r": {
+          "max_v": 0.4,
+          "mean_v": 0.01,
+          "max_jerk": 0.4,
+          "mean_jerk": 0.02,
+          "v_first3": 0.1,
+          "v_last3": 0.0
+        },
+        "elbow_l": {
+          "max_v": 21.9,
+          "mean_v": 9.17,
+          "max_jerk": 6.9,
+          "mean_jerk": 2.21,
+          "v_first3": 2.6,
+          "v_last3": 3.5
+        },
+        "elbow_r": {
+          "max_v": 3.4,
+          "mean_v": 0.74,
+          "max_jerk": 1.9,
+          "mean_jerk": 0.24,
+          "v_first3": 2.8,
+          "v_last3": 0.2
+        },
+        "hand_l": {
+          "max_v": 21.2,
+          "mean_v": 12.7,
+          "max_jerk": 5.5,
+          "mean_jerk": 1.43,
+          "v_first3": 3.6,
+          "v_last3": 3.2
+        },
+        "hand_r": {
+          "max_v": 6.7,
+          "mean_v": 1.13,
+          "max_jerk": 3.8,
+          "mean_jerk": 0.4,
+          "v_first3": 5.6,
+          "v_last3": 0.2
+        }
+      }
+    },
+    "wave": {
+      "minh": {
+        "head": {
+          "max_v": 12.7,
+          "mean_v": 2.47,
+          "max_jerk": 6.6,
+          "mean_jerk": 0.77,
+          "v_first3": 10.7,
+          "v_last3": 0.0
+        },
+        "shoulder": {
+          "max_v": 3.7,
+          "mean_v": 0.79,
+          "max_jerk": 1.9,
+          "mean_jerk": 0.23,
+          "v_first3": 3.0,
+          "v_last3": 0.0
+        },
+        "hip": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "knee_l": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "knee_r": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "foot_l": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "foot_r": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "elbow_l": {
+          "max_v": 3.7,
+          "mean_v": 0.79,
+          "max_jerk": 1.9,
+          "mean_jerk": 0.23,
+          "v_first3": 3.1,
+          "v_last3": 0.0
+        },
+        "elbow_r": {
+          "max_v": 7.3,
+          "mean_v": 2.33,
+          "max_jerk": 3.7,
+          "mean_jerk": 1.14,
+          "v_first3": 5.1,
+          "v_last3": 0.9
+        },
+        "hand_l": {
+          "max_v": 3.7,
+          "mean_v": 0.79,
+          "max_jerk": 1.8,
+          "mean_jerk": 0.23,
+          "v_first3": 3.1,
+          "v_last3": 0.0
+        },
+        "hand_r": {
+          "max_v": 12.5,
+          "mean_v": 6.8,
+          "max_jerk": 7.9,
+          "mean_jerk": 2.49,
+          "v_first3": 2.6,
+          "v_last3": 4.1
+        }
+      },
+      "lan": {
+        "head": {
+          "max_v": 10.8,
+          "mean_v": 2.09,
+          "max_jerk": 4.7,
+          "mean_jerk": 0.69,
+          "v_first3": 9.3,
+          "v_last3": 0.0
+        },
+        "shoulder": {
+          "max_v": 3.0,
+          "mean_v": 0.65,
+          "max_jerk": 1.4,
+          "mean_jerk": 0.2,
+          "v_first3": 2.5,
+          "v_last3": 0.0
+        },
+        "hip": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "knee_l": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "knee_r": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "foot_l": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "foot_r": {
+          "max_v": 0.0,
+          "mean_v": 0.0,
+          "max_jerk": 0.0,
+          "mean_jerk": 0.0,
+          "v_first3": 0.0,
+          "v_last3": 0.0
+        },
+        "elbow_l": {
+          "max_v": 64.5,
+          "mean_v": 8.86,
+          "max_jerk": 24.6,
+          "mean_jerk": 5.11,
+          "v_first3": 28.3,
+          "v_last3": 0.0
+        },
+        "elbow_r": {
+          "max_v": 44.0,
+          "mean_v": 12.52,
+          "max_jerk": 18.9,
+          "mean_jerk": 5.69,
+          "v_first3": 13.3,
+          "v_last3": 0.1
+        },
+        "hand_l": {
+          "max_v": 61.4,
+          "mean_v": 8.72,
+          "max_jerk": 25.8,
+          "mean_jerk": 4.85,
+          "v_first3": 28.0,
+          "v_last3": 0.0
+        },
+        "hand_r": {
+          "max_v": 33.5,
+          "mean_v": 17.28,
+          "max_jerk": 11.2,
+          "mean_jerk": 4.1,
+          "v_first3": 12.1,
+          "v_last3": 4.1
+        }
+      }
+    }
+  },
+  "hands": {
+    "kneel_reach_minh_hand_r": {
+      "max_dev_px": 20.0,
+      "reversals": 0
+    },
+    "handover_minh_hand_r": {
+      "max_dev_px": 20.5,
+      "reversals": 0
+    },
+    "handover_lan_hand_l": {
+      "max_dev_px": 15.6,
+      "reversals": 0
+    },
+    "wave_rise_minh_hand_r": {
+      "max_dev_px": 13.9,
+      "reversals": 0
+    },
+    "wave_sway_minh_hand_r": {
+      "max_dev_px": 0.0,
+      "reversals": 2
+    }
+  },
+  "overall": {
+    "head_vs_hip_lag_frames_walk": 0,
+    "head_vs_hip_corr_walk": 0.82,
+    "worst_jerk_per_joint": {
+      "head": {
+        "max_jerk": 19.1,
+        "seg": "run",
+        "who": "minh",
+        "max_v": 31.6
+      },
+      "shoulder": {
+        "max_jerk": 12.0,
+        "seg": "kneel_pick",
+        "who": "minh",
+        "max_v": 42.0
+      },
+      "hip": {
+        "max_jerk": 9.3,
+        "seg": "run",
+        "who": "minh",
+        "max_v": 31.5
+      },
+      "knee_l": {
+        "max_jerk": 29.6,
+        "seg": "run",
+        "who": "minh",
+        "max_v": 59.4
+      },
+      "knee_r": {
+        "max_jerk": 27.1,
+        "seg": "run",
+        "who": "minh",
+        "max_v": 58.4
+      },
+      "foot_l": {
+        "max_jerk": 22.5,
+        "seg": "run",
+        "who": "minh",
+        "max_v": 71.1
+      },
+      "foot_r": {
+        "max_jerk": 21.3,
+        "seg": "run",
+        "who": "minh",
+        "max_v": 54.6
+      },
+      "elbow_l": {
+        "max_jerk": 24.6,
+        "seg": "wave",
+        "who": "lan",
+        "max_v": 64.5
+      },
+      "elbow_r": {
+        "max_jerk": 18.9,
+        "seg": "wave",
+        "who": "lan",
+        "max_v": 44.0
+      },
+      "hand_l": {
+        "max_jerk": 25.8,
+        "seg": "wave",
+        "who": "lan",
+        "max_v": 61.4
+      },
+      "hand_r": {
+        "max_jerk": 22.9,
+        "seg": "run",
+        "who": "minh",
+        "max_v": 55.9
+      }
+    },
+    "ease_in_out": {
+      "walk": {
+        "peak_v": 49.5,
+        "first3_v": 14.8,
+        "last3_v": 12.5,
+        "start_ratio": 0.3,
+        "end_ratio": 0.25
+      },
+      "run": {
+        "peak_v": 71.1,
+        "first3_v": 27.9,
+        "last3_v": 26.4,
+        "start_ratio": 0.39,
+        "end_ratio": 0.37
+      },
+      "kneel_pick": {
+        "peak_v": 56.0,
+        "first3_v": 16.2,
+        "last3_v": 26.0,
+        "start_ratio": 0.29,
+        "end_ratio": 0.46
+      },
+      "walk_hold": {
+        "peak_v": 50.0,
+        "first3_v": 11.7,
+        "last3_v": 15.4,
+        "start_ratio": 0.23,
+        "end_ratio": 0.31
+      },
+      "handover": {
+        "peak_v": 16.6,
+        "first3_v": 1.9,
+        "last3_v": 1.9,
+        "start_ratio": 0.11,
+        "end_ratio": 0.11
+      },
+      "wave": {
+        "peak_v": 12.7,
+        "first3_v": 10.7,
+        "last3_v": 4.1,
+        "start_ratio": 0.84,
+        "end_ratio": 0.32
+      }
+    }
+  }
+}
