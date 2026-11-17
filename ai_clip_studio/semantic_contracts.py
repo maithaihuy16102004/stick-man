@@ -81,6 +81,22 @@ SEMANTIC_ACTION_TYPES = frozenset({
     # has a compiler mapping (PRIMITIVE_MAP) and a primitive.
     "PUNCH", "KICK", "SLASH", "THRUST", "THROW",
     "BLOCK", "DODGE", "CHARGE", "FIRE", "HIT_REACT",
+    # Action-system phase 2 (Round 27): acrobatics, locomotion,
+    # grappling, magic, manipulation, poses, attention. Each has a
+    # compiler mapping and a primitive. GESTURE / FACE_SHIFT are
+    # deliberately absent (no story state change, like POINT).
+    "JUMP", "SOMERSAULT", "ROLL", "CLIMB", "FLY", "RIDE",
+    "STEP_BACK", "RETREAT", "TRIP", "FALL", "STAGGER", "LEAD",
+    "HEADBUTT", "PUSH", "GRAB", "GRAPPLE", "GRAPPLED",
+    "IMMOBILIZE", "FREEZE",
+    "TRANSFORM", "VANISH", "APPEAR", "SHRINK_PROP",
+    "EAT", "DRINK", "POUR", "SWEEP", "SLIDE", "TAP",
+    "GENTLE_TOUCH", "TRACE", "GRIND", "STIR", "SPIN_PROP",
+    "SCRATCH", "WIPE", "BRUSH_OFF",
+    "BOW", "KNEEL", "FOLD_ARMS", "HANDS_ON_HIPS", "LAUGH", "CRY",
+    "LIE_DOWN", "CHEER",
+    "EXAMINE", "READ", "PRESENT", "COUNT", "SURROUND",
+    "ADJUST", "BALANCE", "SWALLOW", "FLIP_HAND",
 })
 
 

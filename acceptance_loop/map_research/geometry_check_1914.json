@@ -1,0 +1,1048 @@
+{
+ "file": "/home/hatch/workspace/external/historical-basemaps-study/geojson/world_1914.geojson",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "feature_count": 177,
+ "polygon_count": 483,
+ "ring_count": 485,
+ "vertex_count": 35608,
+ "lon_range": [
+  -180.0,
+  180.0
+ ],
+ "lat_range": [
+  -90.0,
+  83.5791
+ ],
+ "unclosed_rings": 0,
+ "degenerate_rings_lt4": 0,
+ "duplicate_consecutive_points": 1,
+ "self_intersection_check": "UNCHECKED — no shapely/fiona/geopandas on this VM",
+ "names_present": [
+  "<NULL>",
+  "Abyssinia",
+  "Afghanistan",
+  "Albania",
+  "Algeria",
+  "American Samoa",
+  "Anglo-Egyptian Sudan",
+  "Angola",
+  "Anguilla",
+  "Antigua and Barbuda",
+  "Arabia (Nejd)",
+  "Argentina",
+  "Armenia",
+  "Australia",
+  "Austro-Hungarian Empire",
+  "Azerbaijan",
+  "Barbados",
+  "Belgian Congo",
+  "Belgium",
+  "Belize",
+  "Bhutan",
+  "Bolivia",
+  "Botswana",
+  "Brazil",
+  "British East Africa",
+  "British Protectorate",
+  "British Raj",
+  "British Somaliland",
+  "Brunei",
+  "Bulgaria",
+  "Canada",
+  "Ceylon",
+  "Chile",
+  "Colombia",
+  "Costa Rica",
+  "Cuba",
+  "Denmark",
+  "Djibouti",
+  "Dominica",
+  "Dominican Republic",
+  "Ecuador",
+  "Egypt",
+  "El Salvador",
+  "Empire of Japan",
+  "Equatorial Guinea",
+  "Eritrea",
+  "Fiji",
+  "France",
+  "French Equatorial Africa",
+  "French Guiana",
+  "French Indochina",
+  "French West Africa",
+  "Gambia, The",
+  "Georgia",
+  "German E. Africa (Tanganyika)",
+  "German Empire",
+  "German South-West Africa",
+  "Gold Coast",
+  "Grand Duchy of Finland",
+  "Greece",
+  "Grenada",
+  "Guadeloupe",
+  "Guatemala",
+  "Guyana",
+  "Haiti",
+  "Honduras",
+  "Hong Kong",
+  "Iceland",
+  "Italian Somaliland",
+  "Kamerun",
+  "Kingdom of Italy",
+  "Kuwait",
+  "Lesotho",
+  "Liberia",
+  "Libya",
+  "Luxembourg",
+  "Madagascar (France)",
+  "Malawi",
+  "Malaya",
+  "Malta",
+  "Manchu Empire",
+  "Martinique",
+  "Mexico",
+  "Mongolia",
+  "Montenegro",
+  "Montserrat",
+  "Morocco",
+  "Mozambique",
+  "Nepal",
+  "Netherlands",
+  "Netherlands Antilles",
+  "Netherlands Indies",
+  "New Zealand",
+  "Nicaragua",
+  "Nigeria",
+  "Niue",
+  "Norway",
+  "Ottoman Empire",
+  "Panama",
+  "Papua New Guinea",
+  "Paraguay",
+  "Persia",
+  "Peru",
+  "Philippines",
+  "Portugal",
+  "Portuguese Guinea",
+  "Puerto Rico",
+  "Qatar",
+  "Rapa Nui",
+  "Rattanakosin Kingdom",
+  "Rhodesia",
+  "Rio De Oro",
+  "Romania",
+  "Russian Empire",
+  "Saint Barthelemy",
+  "Saint Kitts and Nevis",
+  "Saint Lucia",
+  "Saint Martin",
+  "Saint Vincent and the Grenadines",
+  "Sakhalin (RU)",
+  "Samoa",
+  "Serbia",
+  "Sierra Leone",
+  "South Africa",
+  "Spain",
+  "Spanish Morocco",
+  "Spanish Sahara",
+  "Suriname",
+  "Swaziland",
+  "Sweden",
+  "Switzerland",
+  "Tibet",
+  "Togoland",
+  "Tonga",
+  "Tunisia",
+  "Uganda",
+  "United Kingdom of Great Britain and Ireland",
+  "United States",
+  "United States Virgin Islands",
+  "Uruguay",
+  "Venezuela",
+  "Wallis and Futuna Islands",
+  "Xinjiang"
+ ],
+ "required_present": {
+  "German Empire": true,
+  "Austro-Hungarian Empire": true,
+  "Russian Empire": true,
+  "France": true,
+  "Belgium": true,
+  "Netherlands": true,
+  "Luxembourg": true,
+  "Switzerland": true,
+  "Kingdom of Italy": true,
+  "Serbia": true,
+  "Montenegro": true,
+  "Romania": true,
+  "Bulgaria": true,
+  "Greece": true,
+  "Ottoman Empire": true,
+  "United Kingdom of Great Britain and Ireland": true
+ },
+ "modern_only_absent": {
+  "Poland": true,
+  "Germany": true,
+  "Austria": true,
+  "Czechoslovakia": true,
+  "Yugoslavia": true,
+  "Republic of Turkey": true,
+  "Turkey": true,
+  "Czech Republic": true,
+  "Slovakia": true,
+  "Hungary": true
+ },
+ "null_name_features": [
+  {
+   "subjecto": null,
+   "bbox": [
+    -180.0,
+    -90.0,
+    180.0,
+    -63.24528542904492
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    26.768330000000105,
+    35.890274,
+    28.238049,
+    37.190819
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -4.569167,
+    53.124443,
+    -4.04639,
+    53.424995
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -5.400834,
+    55.429443,
+    -5.074445,
+    55.71721600000012
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -6.51,
+    55.572777,
+    -6.024723,
+    55.934441
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -6.088056,
+    55.78833,
+    -5.684445,
+    56.150833
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -7.560556,
+    56.940826,
+    -7.376112,
+    57.05555
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -7.425,
+    57.09471900000011,
+    -7.214723,
+    57.401382
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -7.410001,
+    57.397499,
+    -7.202223,
+    57.489441
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -7.543334,
+    57.503609,
+    -7.065834,
+    57.68721800000014
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -7.077778,
+    57.877777,
+    -6.993611,
+    57.919998000000135
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -6.89,
+    58.201942,
+    -6.791389,
+    58.254166
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -7.128334,
+    57.724716,
+    -6.146945,
+    58.512772
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -3.036945,
+    58.729996,
+    -2.876667,
+    58.838882
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -3.433056,
+    58.775551,
+    -3.134722,
+    58.927498
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -3.368056,
+    58.878883,
+    -2.755834,
+    59.148605
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -2.693611,
+    59.18416600000012,
+    -2.39,
+    59.313889
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -3.076389,
+    59.228607000000125,
+    -2.849722,
+    59.331383
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -1.693056,
+    59.851105,
+    -1.037222,
+    60.63666500000011
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -1.183611,
+    60.48555,
+    -0.9825,
+    60.731667
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -0.965556,
+    60.67333200000013,
+    -0.757222,
+    60.844444
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -7.435,
+    61.388329,
+    -6.388612,
+    62.396942
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    -4.788611,
+    54.05555,
+    -4.307501,
+    54.416664
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    23.52,
+    34.931,
+    26.301,
+    35.688
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    22.895,
+    36.136,
+    23.108,
+    36.386
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    25.975,
+    37.507,
+    26.362,
+    37.687
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    20.62,
+    37.646,
+    20.999,
+    37.93
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    20.34,
+    38.059,
+    20.814,
+    38.472
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    26.572,
+    37.637,
+    27.069,
+    37.811
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    25.825,
+    38.149,
+    26.163,
+    38.601
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    20.542,
+    38.564,
+    20.73,
+    38.836
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    19.64,
+    39.363,
+    20.122,
+    39.818
+   ]
+  },
+  {
+   "subjecto": null,
+   "bbox": [
+    25.832,
+    38.968,
+    26.619,
+    39.383
+   ]
+  }
+ ],
+ "polity_properties": {
+  "German Empire": [
+   [
+    "German Empire",
+    "German Empire",
+    3
+   ]
+  ],
+  "Austro-Hungarian Empire": [
+   [
+    "Austro-Hungarian Empire",
+    "Austro-Hungarian Empire",
+    3
+   ]
+  ],
+  "Russian Empire": [
+   [
+    "Russia",
+    "Russian Empire",
+    3
+   ],
+   [
+    "Russia",
+    "Russian Empire",
+    3
+   ]
+  ],
+  "France": [
+   [
+    "France",
+    "France",
+    3
+   ]
+  ],
+  "Belgium": [
+   [
+    "Belgium",
+    "Belgium",
+    3
+   ]
+  ],
+  "Netherlands": [
+   [
+    "Netherlands",
+    "Netherlands",
+    3
+   ]
+  ],
+  "Luxembourg": [
+   [
+    "Luxembourg",
+    "Luxembourg",
+    3
+   ]
+  ],
+  "Switzerland": [
+   [
+    "Switzerland",
+    "Switzerland",
+    3
+   ]
+  ],
+  "Kingdom of Italy": [
+   [
+    "Italy",
+    "Italy",
+    3
+   ]
+  ],
+  "Serbia": [
+   [
+    "Serbia",
+    "Serbia",
+    3
+   ]
+  ],
+  "Montenegro": [
+   [
+    "Montenegro",
+    "Montenegro",
+    3
+   ]
+  ],
+  "Romania": [
+   [
+    "Romania",
+    "Romania",
+    3
+   ]
+  ],
+  "Bulgaria": [
+   [
+    "Bulgaria",
+    "Bulgaria",
+    3
+   ]
+  ],
+  "Greece": [
+   [
+    "Greece",
+    "Greece",
+    3
+   ]
+  ],
+  "Ottoman Empire": [
+   [
+    "Ottoman Empire",
+    "Ottoman Empire",
+    3
+   ]
+  ],
+  "United Kingdom of Great Britain and Ireland": [
+   [
+    "United Kingdom of Great Britain and Ireland",
+    "United Kingdom of Great Britain and Ireland",
+    3
+   ]
+  ],
+  "Grand Duchy of Finland": [
+   [
+    "Russia",
+    "Finland",
+    3
+   ]
+  ],
+  "Armenia": [
+   [
+    "Armenia",
+    "Armenia",
+    3
+   ]
+  ],
+  "Georgia": [
+   [
+    "Georgia",
+    "Georgia",
+    3
+   ]
+  ],
+  "Azerbaijan": [
+   [
+    "Azerbaijan",
+    "Azerbaijan",
+    3
+   ]
+  ],
+  "Albania": [
+   [
+    "Albania",
+    "Albania",
+    3
+   ]
+  ],
+  "Denmark": [
+   [
+    "Denmark",
+    "Denmark",
+    3
+   ]
+  ],
+  "Norway": [
+   [
+    "Norway",
+    "Norway",
+    3
+   ]
+  ],
+  "Sweden": [
+   [
+    "Sweden",
+    "Sweden",
+    3
+   ]
+  ],
+  "Spain": [
+   [
+    "Spain",
+    "Spain",
+    3
+   ]
+  ],
+  "Portugal": [
+   [
+    "Portugal",
+    "Portugal",
+    3
+   ]
+  ]
+ },
+ "point_tests": [
+  {
+   "point": "Berlin",
+   "lon": 13.405,
+   "lat": 52.52,
+   "expected": "German Empire",
+   "hits": [
+    "German Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Munich (script location)",
+   "lon": 11.58,
+   "lat": 48.14,
+   "expected": "German Empire",
+   "hits": [
+    "German Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Strasbourg (Alsace-Lorraine)",
+   "lon": 7.75,
+   "lat": 48.58,
+   "expected": "German Empire",
+   "hits": [
+    "German Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Konigsberg (East Prussia)",
+   "lon": 20.45,
+   "lat": 54.71,
+   "expected": "German Empire",
+   "hits": [
+    "German Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Poznan (Prussian Poland)",
+   "lon": 16.93,
+   "lat": 52.41,
+   "expected": "German Empire",
+   "hits": [
+    "German Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Vienna",
+   "lon": 16.37,
+   "lat": 48.21,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Austro-Hungarian Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Budapest",
+   "lon": 19.04,
+   "lat": 47.5,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Austro-Hungarian Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Prague",
+   "lon": 14.42,
+   "lat": 50.08,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Austro-Hungarian Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Krakow (Galicia)",
+   "lon": 19.94,
+   "lat": 50.06,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Austro-Hungarian Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Sarajevo (Bosnia)",
+   "lon": 18.41,
+   "lat": 43.86,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Austro-Hungarian Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "St. Petersburg",
+   "lon": 30.31,
+   "lat": 59.94,
+   "expected": "Russian Empire",
+   "hits": [
+    "Russian Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Moscow",
+   "lon": 37.62,
+   "lat": 55.76,
+   "expected": "Russian Empire",
+   "hits": [
+    "Russian Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Warsaw (Congress Poland)",
+   "lon": 21.01,
+   "lat": 52.23,
+   "expected": "Russian Empire",
+   "hits": [
+    "Russian Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Helsinki",
+   "lon": 24.94,
+   "lat": 60.17,
+   "expected": "Grand Duchy of Finland",
+   "hits": [
+    "Grand Duchy of Finland"
+   ],
+   "match": true
+  },
+  {
+   "point": "Paris",
+   "lon": 2.35,
+   "lat": 48.86,
+   "expected": "France",
+   "hits": [
+    "France"
+   ],
+   "match": true
+  },
+  {
+   "point": "Brussels",
+   "lon": 4.35,
+   "lat": 50.85,
+   "expected": "Belgium",
+   "hits": [
+    "Belgium"
+   ],
+   "match": true
+  },
+  {
+   "point": "Amsterdam",
+   "lon": 4.9,
+   "lat": 52.37,
+   "expected": "Netherlands",
+   "hits": [
+    "Netherlands"
+   ],
+   "match": true
+  },
+  {
+   "point": "Luxembourg City",
+   "lon": 6.13,
+   "lat": 49.61,
+   "expected": "Luxembourg",
+   "hits": [
+    "Luxembourg"
+   ],
+   "match": true
+  },
+  {
+   "point": "Bern",
+   "lon": 7.45,
+   "lat": 46.95,
+   "expected": "Switzerland",
+   "hits": [
+    "Switzerland"
+   ],
+   "match": true
+  },
+  {
+   "point": "Rome",
+   "lon": 12.5,
+   "lat": 41.9,
+   "expected": "Kingdom of Italy",
+   "hits": [
+    "Kingdom of Italy"
+   ],
+   "match": true
+  },
+  {
+   "point": "Belgrade",
+   "lon": 20.5,
+   "lat": 44.79,
+   "expected": "Serbia",
+   "hits": [
+    "Serbia"
+   ],
+   "match": true
+  },
+  {
+   "point": "Cetinje",
+   "lon": 18.92,
+   "lat": 42.39,
+   "expected": "Montenegro",
+   "hits": [
+    "Montenegro"
+   ],
+   "match": true
+  },
+  {
+   "point": "Bucharest",
+   "lon": 26.1,
+   "lat": 44.43,
+   "expected": "Romania",
+   "hits": [
+    "Romania"
+   ],
+   "match": true
+  },
+  {
+   "point": "Sofia",
+   "lon": 23.32,
+   "lat": 42.7,
+   "expected": "Bulgaria",
+   "hits": [
+    "Bulgaria"
+   ],
+   "match": true
+  },
+  {
+   "point": "Athens",
+   "lon": 23.73,
+   "lat": 37.98,
+   "expected": "Greece",
+   "hits": [
+    "Greece"
+   ],
+   "match": true
+  },
+  {
+   "point": "Thessaloniki (Greek since 1913)",
+   "lon": 22.94,
+   "lat": 40.64,
+   "expected": "Greece",
+   "hits": [
+    "Greece"
+   ],
+   "match": true
+  },
+  {
+   "point": "Istanbul/Constantinople",
+   "lon": 28.98,
+   "lat": 41.01,
+   "expected": "Ottoman Empire",
+   "hits": [],
+   "match": false
+  },
+  {
+   "point": "Edirne/Adrianople",
+   "lon": 26.55,
+   "lat": 41.68,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Bulgaria"
+   ],
+   "match": false
+  },
+  {
+   "point": "London",
+   "lon": 0.13,
+   "lat": 51.51,
+   "expected": "United Kingdom of Great Britain and Ireland",
+   "hits": [
+    "United Kingdom of Great Britain and Ireland"
+   ],
+   "match": true
+  },
+  {
+   "point": "Dublin",
+   "lon": -6.26,
+   "lat": 53.35,
+   "expected": "United Kingdom of Great Britain and Ireland",
+   "hits": [
+    "United Kingdom of Great Britain and Ireland"
+   ],
+   "match": true
+  },
+  {
+   "point": "Copenhagen",
+   "lon": 12.57,
+   "lat": 55.68,
+   "expected": "Denmark",
+   "hits": [],
+   "match": false
+  },
+  {
+   "point": "Oslo",
+   "lon": 10.75,
+   "lat": 59.91,
+   "expected": "Norway",
+   "hits": [
+    "Norway"
+   ],
+   "match": true
+  },
+  {
+   "point": "Stockholm",
+   "lon": 18.07,
+   "lat": 59.33,
+   "expected": "Sweden",
+   "hits": [],
+   "match": false
+  },
+  {
+   "point": "Madrid",
+   "lon": -3.7,
+   "lat": 40.42,
+   "expected": "Spain",
+   "hits": [
+    "Spain"
+   ],
+   "match": true
+  },
+  {
+   "point": "Lisbon",
+   "lon": -9.14,
+   "lat": 38.72,
+   "expected": "Portugal",
+   "hits": [],
+   "match": false
+  },
+  {
+   "point": "Tirana",
+   "lon": 19.82,
+   "lat": 41.33,
+   "expected": "Albania",
+   "hits": [
+    "Albania"
+   ],
+   "match": true
+  }
+ ],
+ "point_tests_passed": 31,
+ "point_tests_total": 36,
+ "geometry_types": [
+  "MultiPolygon"
+ ],
+ "route_or_line_features": 0
+}

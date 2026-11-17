@@ -1,0 +1,586 @@
+[
+  {
+    "line_id": "L001",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:ronan",
+    "prosody": true,
+    "emotion": "curious",
+    "plan": [
+      {
+        "text": "Ta thua đúng một ván cược.",
+        "speed": 102,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Cái giá?",
+        "speed": 104,
+        "gap_before_s": 0.32,
+        "ends_with": "?",
+        "emotion": "curious"
+      },
+      {
+        "text": "Năm trăm năm dưới cục đá này.",
+        "speed": 98,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "curious"
+      }
+    ],
+    "text": "Ta thua đúng một ván cược. Cái giá? Năm trăm năm dưới cục đá này.",
+    "duration_s": 5.85,
+    "file": "L001_ronan_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L001",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "prosody": true,
+    "emotion": "curious",
+    "plan": [
+      {
+        "text": "Ta thua đúng một ván cược.",
+        "speed": 102,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Cái giá?",
+        "speed": 104,
+        "gap_before_s": 0.32,
+        "ends_with": "?",
+        "emotion": "curious"
+      },
+      {
+        "text": "Năm trăm năm dưới cục đá này.",
+        "speed": 98,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "curious"
+      }
+    ],
+    "text": "Ta thua đúng một ván cược. Cái giá? Năm trăm năm dưới cục đá này.",
+    "duration_s": 5.56,
+    "file": "L001_MAI_03_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L001",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:paloma",
+    "prosody": true,
+    "emotion": "curious",
+    "plan": [
+      {
+        "text": "Ta thua đúng một ván cược.",
+        "speed": 102,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Cái giá?",
+        "speed": 104,
+        "gap_before_s": 0.32,
+        "ends_with": "?",
+        "emotion": "curious"
+      },
+      {
+        "text": "Năm trăm năm dưới cục đá này.",
+        "speed": 98,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "curious"
+      }
+    ],
+    "text": "Ta thua đúng một ván cược. Cái giá? Năm trăm năm dưới cục đá này.",
+    "duration_s": 9.26,
+    "file": "L001_paloma_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L001",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_01",
+    "prosody": true,
+    "emotion": "curious",
+    "plan": [
+      {
+        "text": "Ta thua đúng một ván cược.",
+        "speed": 102,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Cái giá?",
+        "speed": 104,
+        "gap_before_s": 0.32,
+        "ends_with": "?",
+        "emotion": "curious"
+      },
+      {
+        "text": "Năm trăm năm dưới cục đá này.",
+        "speed": 98,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "curious"
+      }
+    ],
+    "text": "Ta thua đúng một ván cược. Cái giá? Năm trăm năm dưới cục đá này.",
+    "duration_s": 5.39,
+    "file": "L001_MAI_01_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L002",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:ronan",
+    "prosody": true,
+    "emotion": "curious",
+    "plan": [
+      {
+        "text": "Đánh cả Thiên Đình thì không sao.",
+        "speed": 102,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Cuối cùng lại thua một bàn tay.",
+        "speed": 102,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Nghe cay không?",
+        "speed": 100,
+        "gap_before_s": 0.32,
+        "ends_with": "?",
+        "emotion": "curious"
+      }
+    ],
+    "text": "Đánh cả Thiên Đình thì không sao. Cuối cùng lại thua một bàn tay. Nghe cay không?",
+    "duration_s": 6.5,
+    "file": "L002_ronan_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L002",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "prosody": true,
+    "emotion": "curious",
+    "plan": [
+      {
+        "text": "Đánh cả Thiên Đình thì không sao.",
+        "speed": 102,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Cuối cùng lại thua một bàn tay.",
+        "speed": 102,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Nghe cay không?",
+        "speed": 100,
+        "gap_before_s": 0.32,
+        "ends_with": "?",
+        "emotion": "curious"
+      }
+    ],
+    "text": "Đánh cả Thiên Đình thì không sao. Cuối cùng lại thua một bàn tay. Nghe cay không?",
+    "duration_s": 6.57,
+    "file": "L002_MAI_03_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L002",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:paloma",
+    "prosody": true,
+    "emotion": "curious",
+    "plan": [
+      {
+        "text": "Đánh cả Thiên Đình thì không sao.",
+        "speed": 102,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Cuối cùng lại thua một bàn tay.",
+        "speed": 102,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Nghe cay không?",
+        "speed": 100,
+        "gap_before_s": 0.32,
+        "ends_with": "?",
+        "emotion": "curious"
+      }
+    ],
+    "text": "Đánh cả Thiên Đình thì không sao. Cuối cùng lại thua một bàn tay. Nghe cay không?",
+    "duration_s": 6.23,
+    "file": "L002_paloma_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L002",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_01",
+    "prosody": true,
+    "emotion": "curious",
+    "plan": [
+      {
+        "text": "Đánh cả Thiên Đình thì không sao.",
+        "speed": 102,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Cuối cùng lại thua một bàn tay.",
+        "speed": 102,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "curious"
+      },
+      {
+        "text": "Nghe cay không?",
+        "speed": 100,
+        "gap_before_s": 0.32,
+        "ends_with": "?",
+        "emotion": "curious"
+      }
+    ],
+    "text": "Đánh cả Thiên Đình thì không sao. Cuối cùng lại thua một bàn tay. Nghe cay không?",
+    "duration_s": 6.28,
+    "file": "L002_MAI_01_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L019",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:ronan",
+    "prosody": true,
+    "emotion": "playful",
+    "plan": [
+      {
+        "text": "Nặng một vạn ba nghìn năm trăm cân mà cất vừa bên tai!",
+        "speed": 109,
+        "gap_before_s": 0.0,
+        "ends_with": "!",
+        "emotion": "playful"
+      },
+      {
+        "text": "Mấy vị Long Vương còn tặng ta cả giáp vàng,",
+        "speed": 105,
+        "gap_before_s": 0.32,
+        "ends_with": ",",
+        "emotion": "playful"
+      },
+      {
+        "text": "mũ phượng và hài đi mây.",
+        "speed": 105,
+        "gap_before_s": 0.18,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Full đồ rồi!",
+        "speed": 105,
+        "gap_before_s": 0.32,
+        "ends_with": "!",
+        "emotion": "playful"
+      }
+    ],
+    "text": "Nặng một vạn ba nghìn năm trăm cân mà cất vừa bên tai! Mấy vị Long Vương còn tặng ta cả giáp vàng, mũ phượng và hài đi mây. Full đồ rồi!",
+    "duration_s": 10.25,
+    "file": "L019_ronan_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L019",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "prosody": true,
+    "emotion": "playful",
+    "plan": [
+      {
+        "text": "Nặng một vạn ba nghìn năm trăm cân mà cất vừa bên tai!",
+        "speed": 109,
+        "gap_before_s": 0.0,
+        "ends_with": "!",
+        "emotion": "playful"
+      },
+      {
+        "text": "Mấy vị Long Vương còn tặng ta cả giáp vàng,",
+        "speed": 105,
+        "gap_before_s": 0.32,
+        "ends_with": ",",
+        "emotion": "playful"
+      },
+      {
+        "text": "mũ phượng và hài đi mây.",
+        "speed": 105,
+        "gap_before_s": 0.18,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Full đồ rồi!",
+        "speed": 105,
+        "gap_before_s": 0.32,
+        "ends_with": "!",
+        "emotion": "playful"
+      }
+    ],
+    "text": "Nặng một vạn ba nghìn năm trăm cân mà cất vừa bên tai! Mấy vị Long Vương còn tặng ta cả giáp vàng, mũ phượng và hài đi mây. Full đồ rồi!",
+    "duration_s": 11.19,
+    "file": "L019_MAI_03_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L019",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:paloma",
+    "prosody": true,
+    "emotion": "playful",
+    "plan": [
+      {
+        "text": "Nặng một vạn ba nghìn năm trăm cân mà cất vừa bên tai!",
+        "speed": 109,
+        "gap_before_s": 0.0,
+        "ends_with": "!",
+        "emotion": "playful"
+      },
+      {
+        "text": "Mấy vị Long Vương còn tặng ta cả giáp vàng,",
+        "speed": 105,
+        "gap_before_s": 0.32,
+        "ends_with": ",",
+        "emotion": "playful"
+      },
+      {
+        "text": "mũ phượng và hài đi mây.",
+        "speed": 105,
+        "gap_before_s": 0.18,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Full đồ rồi!",
+        "speed": 105,
+        "gap_before_s": 0.32,
+        "ends_with": "!",
+        "emotion": "playful"
+      }
+    ],
+    "text": "Nặng một vạn ba nghìn năm trăm cân mà cất vừa bên tai! Mấy vị Long Vương còn tặng ta cả giáp vàng, mũ phượng và hài đi mây. Full đồ rồi!",
+    "duration_s": 11.07,
+    "file": "L019_paloma_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L019",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_01",
+    "prosody": true,
+    "emotion": "playful",
+    "plan": [
+      {
+        "text": "Nặng một vạn ba nghìn năm trăm cân mà cất vừa bên tai!",
+        "speed": 109,
+        "gap_before_s": 0.0,
+        "ends_with": "!",
+        "emotion": "playful"
+      },
+      {
+        "text": "Mấy vị Long Vương còn tặng ta cả giáp vàng,",
+        "speed": 105,
+        "gap_before_s": 0.32,
+        "ends_with": ",",
+        "emotion": "playful"
+      },
+      {
+        "text": "mũ phượng và hài đi mây.",
+        "speed": 105,
+        "gap_before_s": 0.18,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Full đồ rồi!",
+        "speed": 105,
+        "gap_before_s": 0.32,
+        "ends_with": "!",
+        "emotion": "playful"
+      }
+    ],
+    "text": "Nặng một vạn ba nghìn năm trăm cân mà cất vừa bên tai! Mấy vị Long Vương còn tặng ta cả giáp vàng, mũ phượng và hài đi mây. Full đồ rồi!",
+    "duration_s": 11.31,
+    "file": "L019_MAI_01_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L051",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:ronan",
+    "prosody": true,
+    "emotion": "playful",
+    "plan": [
+      {
+        "text": "Ta đi tìm sự bất tử để không phải chết.",
+        "speed": 105,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Ai ngờ lại dùng nó để chịu phạt suốt năm trăm năm.",
+        "speed": 105,
+        "gap_before_s": 0.45,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Kèo này lỗ hơi sâu.",
+        "speed": 101,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "playful"
+      }
+    ],
+    "text": "Ta đi tìm sự bất tử để không phải chết. Ai ngờ lại dùng nó để chịu phạt suốt năm trăm năm. Kèo này lỗ hơi sâu.",
+    "duration_s": 7.75,
+    "file": "L051_ronan_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L051",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "prosody": true,
+    "emotion": "playful",
+    "plan": [
+      {
+        "text": "Ta đi tìm sự bất tử để không phải chết.",
+        "speed": 105,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Ai ngờ lại dùng nó để chịu phạt suốt năm trăm năm.",
+        "speed": 105,
+        "gap_before_s": 0.45,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Kèo này lỗ hơi sâu.",
+        "speed": 101,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "playful"
+      }
+    ],
+    "text": "Ta đi tìm sự bất tử để không phải chết. Ai ngờ lại dùng nó để chịu phạt suốt năm trăm năm. Kèo này lỗ hơi sâu.",
+    "duration_s": 9.0,
+    "file": "L051_MAI_03_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L051",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:paloma",
+    "prosody": true,
+    "emotion": "playful",
+    "plan": [
+      {
+        "text": "Ta đi tìm sự bất tử để không phải chết.",
+        "speed": 105,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Ai ngờ lại dùng nó để chịu phạt suốt năm trăm năm.",
+        "speed": 105,
+        "gap_before_s": 0.45,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Kèo này lỗ hơi sâu.",
+        "speed": 101,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "playful"
+      }
+    ],
+    "text": "Ta đi tìm sự bất tử để không phải chết. Ai ngờ lại dùng nó để chịu phạt suốt năm trăm năm. Kèo này lỗ hơi sâu.",
+    "duration_s": 7.71,
+    "file": "L051_paloma_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L051",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_01",
+    "prosody": true,
+    "emotion": "playful",
+    "plan": [
+      {
+        "text": "Ta đi tìm sự bất tử để không phải chết.",
+        "speed": 105,
+        "gap_before_s": 0.0,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Ai ngờ lại dùng nó để chịu phạt suốt năm trăm năm.",
+        "speed": 105,
+        "gap_before_s": 0.45,
+        "ends_with": ".",
+        "emotion": "playful"
+      },
+      {
+        "text": "Kèo này lỗ hơi sâu.",
+        "speed": 101,
+        "gap_before_s": 0.32,
+        "ends_with": ".",
+        "emotion": "playful"
+      }
+    ],
+    "text": "Ta đi tìm sự bất tử để không phải chết. Ai ngờ lại dùng nó để chịu phạt suốt năm trăm năm. Kèo này lỗ hơi sâu.",
+    "duration_s": 9.41,
+    "file": "L051_MAI_01_prosody.mp3",
+    "cache_hit": true
+  },
+  {
+    "line_id": "L001",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "prosody": false,
+    "emotion": null,
+    "plan": null,
+    "text": "Ta thua đúng một ván cược. Cái giá? Năm trăm năm dưới cục đá này.",
+    "duration_s": 4.49,
+    "file": "L001_MAI_03_flat.mp3",
+    "cache_hit": true
+  }
+]

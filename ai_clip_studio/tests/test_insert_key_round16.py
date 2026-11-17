@@ -348,11 +348,17 @@ class TestEcuStill(unittest.TestCase):
             "tolerance_px": 15.0}])
         # 7 -> 6 unsupported: only ACT02 (the lock popping open,
         # an object-state sentence with no actor) stays UNCLEAR.
+        # Round 27: the clause splitter adds one faithful event in
+        # SC03_SH02 (IDLE "đứng giữa ngã ba phố" + LOOK_AT "nhìn
+        # quanh") and SC04_SH01 (SIT_DOWN + LOOK_AT), shifting
+        # those shots' unsupported entries ACT02 -> ACT03. The
+        # count stays 6 and the unsupported texts are unchanged
+        # (shadow / moonlight -- non-character sentences).
         self.assertEqual(len(self.unsupported), 6)
         self.assertEqual(
             {u["action_id"] for u in self.unsupported},
             {"SC02_SH01_ACT03", "SC03_SH01_ACT02", "SC03_SH01_ACT03",
-             "SC03_SH02_ACT02", "SC04_SH01_ACT02",
+             "SC03_SH02_ACT03", "SC04_SH01_ACT03",
              "SC06_SH01_ACT02"})
 
     def _render_still(self, shot, out_dir):

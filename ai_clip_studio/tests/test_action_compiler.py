@@ -132,8 +132,13 @@ class TestPronounResolution(unittest.TestCase):
             [_scene("SC01_SH01", ["Ben đi tới cửa.",
                                   "Mở cửa và bước ra ngoài."])])
         events, _ = compile_actions(pkg, {})
-        self.assertEqual(len(events), 2)
+        # Round 27: the clause splitter turns "Mở cửa và bước ra
+        # ngoài" into OPEN + WALK, so the scene yields 3 events; the
+        # carry-over assertion is that BOTH trailing events inherit
+        # Ben as the actor.
+        self.assertEqual(len(events), 3)
         self.assertEqual(events[1]["actor_id"], "CHAR_BEN")
+        self.assertEqual(events[2]["actor_id"], "CHAR_BEN")
 
 
 class TestClassification(unittest.TestCase):
@@ -158,6 +163,13 @@ class TestClassification(unittest.TestCase):
             ("Ana quay đầu lại.", "TURN"),
             ("Ana gật đầu.", "NOD"),
             ("Ana vẫy tay chào.", "WAVE"),
+            # Steal fix (Phase-2 regression, 2026-11-17): the bare
+            # "gõ" in the TAP rule stole hammer work from
+            # HAMMER_STRIKE and broke the hammer-shot bystander
+            # clearance. Hammer/anvil sentences stay strikes;
+            # a door knock stays a TAP.
+            ("Ana gõ búa xuống đe.", "HAMMER_STRIKE"),
+            ("Ana gõ cửa.", "TAP"),
             ("Ana nhún vai.", "SHRUG"),
             ("Ana nhìn ra cửa sổ.", "LOOK_AT"),
             ("Ana giật mình.", "REACT"),

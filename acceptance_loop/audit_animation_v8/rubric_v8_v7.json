@@ -1,0 +1,488 @@
+{
+  "version": 7,
+  "categories": {
+    "A": {
+      "score": 100.0,
+      "passed": 10,
+      "measured": 10,
+      "total": 10,
+      "checks": [
+        {
+          "id": "A1 shot-type diversity >= 4 types",
+          "passed": true,
+          "detail": "5 types: ['establishing', 'medium', 'object_insert', 'reaction', 'tracking']"
+        },
+        {
+          "id": "A2 establishing + medium + head close-up present",
+          "passed": true,
+          "detail": "counts={'tracking': 6, 'medium': 13, 'establishing': 5, 'object_insert': 7, 'reaction': 5}"
+        },
+        {
+          "id": "A3 fixed camera per shot (motion test: static CAM)",
+          "passed": true,
+          "detail": "single static PerspectiveCamera for the whole take"
+        },
+        {
+          "id": "A4 motion-test framing: 0 issues in all 6 segments",
+          "passed": true,
+          "detail": "0 defective of 6"
+        },
+        {
+          "id": "A5 Chiec Vi v4 re-framed: 0 head-cut defects",
+          "passed": true,
+          "detail": "0 defective shots of 22"
+        },
+        {
+          "id": "A6 Eiffel v5 re-framed: 0 head-cut defects",
+          "passed": true,
+          "detail": "0 defective shots of 14"
+        },
+        {
+          "id": "A7 inserts: 0 partially-overlapped characters",
+          "passed": true,
+          "detail": "0 inserts with a partial overlap"
+        },
+        {
+          "id": "A8 reactions fit after re-frame (0 'do not fit')",
+          "passed": true,
+          "detail": "0 shots do not fit"
+        },
+        {
+          "id": "A9 close-up headroom >= 5% of crop height",
+          "passed": true,
+          "detail": "min headroom 0.05"
+        },
+        {
+          "id": "A10 every planned shot has a complete direction",
+          "passed": true,
+          "detail": "0 problems"
+        }
+      ]
+    },
+    "B": {
+      "score": 100.0,
+      "passed": 12,
+      "measured": 12,
+      "total": 12,
+      "checks": [
+        {
+          "id": "B1 minh headRatio 0.33-0.35 (drawn)",
+          "passed": true,
+          "detail": "drawn 0.332"
+        },
+        {
+          "id": "B1 lan headRatio 0.33-0.35 (drawn)",
+          "passed": true,
+          "detail": "drawn 0.332"
+        },
+        {
+          "id": "B1 lustig headRatio 0.33-0.35 (drawn)",
+          "passed": true,
+          "detail": "drawn 0.332"
+        },
+        {
+          "id": "B2 limb thickness 0.026H x variant +/-15% (H=560)",
+          "passed": true,
+          "detail": "limb widths px: [16, 12, 13] (targets minh ~16.7 sturdy, lan ~13.1 slim, lustig ~14.6 standard)"
+        },
+        {
+          "id": "B3 torso is a filled block (>= 2.5x limb width)",
+          "passed": true,
+          "detail": "torso widths px: [56, 44, 50]"
+        },
+        {
+          "id": "B4 eyes are solid ovals (dark pixels in eye band)",
+          "passed": true,
+          "detail": "eye-band dark px: [2960, 2970, 3058]"
+        },
+        {
+          "id": "B5 neutral face has no brows",
+          "passed": true,
+          "detail": "neutral brow-band dark px: [0, 0, 0]"
+        },
+        {
+          "id": "B6 silhouette IoU Minh-Lan <= 0.78",
+          "passed": true,
+          "detail": "IoU whole=0.673 head=0.779 body=0.612"
+        },
+        {
+          "id": "B7 silhouette IoU Minh-Lustig <= 0.78",
+          "passed": true,
+          "detail": "IoU whole=0.747 head=0.615 body=0.879"
+        },
+        {
+          "id": "B8 silhouette IoU Lan-Lustig <= 0.78",
+          "passed": true,
+          "detail": "IoU whole=0.588 head=0.524 body=0.649"
+        },
+        {
+          "id": "B9 identity markers present (bowler / long hair + dress / cap)",
+          "passed": true,
+          "detail": "bowler=4158 lan_hair=3699 lan_dress=5951 minh_cap=2468"
+        },
+        {
+          "id": "B10 small-size readability (H=280): surprised != neutral, headRatio holds",
+          "passed": true,
+          "detail": "delta=309 px, headRatio@280=0.328 (band 0.32-0.36: +-0.02 quantization tolerance at half size; full-size band is 0.33-0.35)"
+        }
+      ]
+    },
+    "C": {
+      "score": 100.0,
+      "passed": 17,
+      "measured": 17,
+      "total": 17,
+      "checks": [
+        {
+          "id": "C1 facing-vs-travel: 0 backwards frames",
+          "passed": true,
+          "detail": "walk dx=445 run dx=348 (eyes +20..+31px in v6; re-checked on PNGs)"
+        },
+        {
+          "id": "C2 walk knees: 0 frames behind line",
+          "passed": true,
+          "detail": "worst offset 0.0 px"
+        },
+        {
+          "id": "C2 run knees: 0 frames behind line",
+          "passed": true,
+          "detail": "worst offset 0.0 px"
+        },
+        {
+          "id": "C2 walk_hold knees: 0 frames behind line",
+          "passed": true,
+          "detail": "worst offset 0.0 px"
+        },
+        {
+          "id": "C3 walk arms contralateral (ipsi <= 10% decidable)",
+          "passed": true,
+          "detail": "contra/ipsi/und=41/0/10"
+        },
+        {
+          "id": "C3 run arms contralateral (ipsi <= 15% decidable)",
+          "passed": true,
+          "detail": "contra/ipsi/und=21/1/4"
+        },
+        {
+          "id": "C4 foot slide walk <= 1px per foot",
+          "passed": true,
+          "detail": "L=0.2 R=0.0 px"
+        },
+        {
+          "id": "C5 run slip <= 5px (walk->run transition)",
+          "passed": true,
+          "detail": "L=0.0 R=0.0 px"
+        },
+        {
+          "id": "C6 cadence 70-90 steps/min (travel time)",
+          "passed": true,
+          "detail": "81.0/min (lift-count 58.0/min is a short-segment artifact)"
+        },
+        {
+          "id": "C7 bob amplitude 2-8px (head nearly level)",
+          "passed": true,
+          "detail": "3.6 px"
+        },
+        {
+          "id": "C8 run flight >= 2 frames",
+          "passed": true,
+          "detail": "10/26"
+        },
+        {
+          "id": "C9 kneel: lean <= 55 deg, back knee on ground, hand holds, head >= 40%",
+          "passed": true,
+          "detail": "lean=52.7 deg, back-knee gap=1.2 px, hold=9 frames, head=0.424 of standing"
+        },
+        {
+          "id": "C10 wave: x-axis, elbow max step <= 70px/frame",
+          "passed": true,
+          "detail": "minh elbow 4.4 px, lan elbow 52.5 px"
+        },
+        {
+          "id": "C11 Lan idle alive (>= 10px over walk+run)",
+          "passed": true,
+          "detail": "30.5 px"
+        },
+        {
+          "id": "C12 largest within-shot jump <= 70px",
+          "passed": true,
+          "detail": "minh 66.1 px (2.5, 2.54, 'foot_l'), lan 64.5 px (7.04, 7.08, 'elbow_l')"
+        },
+        {
+          "id": "C13 kneel foot slip <= 5px per foot (lift arcs, not slides)",
+          "passed": true,
+          "detail": "L=0.2 px, R=0.2 px"
+        },
+        {
+          "id": "C14 cut continuity: max joint jump across a cut <= 70px",
+          "passed": true,
+          "detail": "minh 17.9px walk->run @2.08s; lan 0.5px walk->run @2.08s"
+        }
+      ]
+    },
+    "D": {
+      "score": 100.0,
+      "passed": 9,
+      "measured": 9,
+      "total": 10,
+      "checks": [
+        {
+          "id": "D1 contact shadow under character",
+          "passed": true,
+          "detail": "2160 dark px under Minh"
+        },
+        {
+          "id": "D2 contact shadows under props/boxes",
+          "passed": null,
+          "detail": "unmeasured -- needs a prop-shadow pixel check (see report)"
+        },
+        {
+          "id": "D3 light falloff: faces shaded by normal",
+          "passed": true,
+          "detail": "irradiance front=0.522 top=1.158 side=0.25 ratio=4.63"
+        },
+        {
+          "id": "D4 parallax ratio >= 2.0 (near vs far shift)",
+          "passed": true,
+          "detail": "near 532.4 px vs far 127.9 px, ratio 4.16"
+        },
+        {
+          "id": "D5 visible ground lines (grid / kerb / path)",
+          "passed": true,
+          "detail": "24083 bright px in ground band"
+        },
+        {
+          "id": "D6 FG / MG / BG layers all present",
+          "passed": true,
+          "detail": "FG=5 MG=7 BG=9 boxes (z>0 / -6..0 / <-6)"
+        },
+        {
+          "id": "D7 no fake-depth vignette (sky corners ~= centre)",
+          "passed": true,
+          "detail": "corner=9.0 centre=9.0 rel.diff=0.0"
+        },
+        {
+          "id": "D8 location signatures >= 3 identifying items",
+          "passed": true,
+          "detail": "8/8 present: ['building', 'window', 'lamp', 'bench', 'sign', 'kerb/path', 'awning', 'foreground']"
+        },
+        {
+          "id": "D9 readable sign text (yellow text px on sign)",
+          "passed": true,
+          "detail": "943 yellow px in sign band"
+        },
+        {
+          "id": "D10 atmosphere: rain streaks and lamp glow pool",
+          "passed": true,
+          "detail": "rain px=122 (need >20), lamp-glow warm px=21147 (need >200)"
+        }
+      ]
+    },
+    "E": {
+      "score": 10.0,
+      "passed": 1,
+      "measured": 10,
+      "total": 10,
+      "checks": [
+        {
+          "id": "E1 run anticipation foot lift <= 10px (both feet on ground)",
+          "passed": false,
+          "detail": "max lift 44.1px (v7: 44)"
+        },
+        {
+          "id": "E2 run anticipation max knee jerk <= 20 px/frame^2",
+          "passed": false,
+          "detail": "max knee jerk 37.8 (v7: ~30)"
+        },
+        {
+          "id": "E3 walk_hold hand handoff max velocity <= 30 px/frame",
+          "passed": false,
+          "detail": "hand_r max v 65.9 (v7: 65.9)"
+        },
+        {
+          "id": "E4 walk_hold max elbow jerk <= 25 px/frame^2",
+          "passed": false,
+          "detail": "max elbow jerk 58.9 (v7: 58.9)"
+        },
+        {
+          "id": "E5 blend-end elbow velocity <= 30 px/frame (kneel->walk_hold)",
+          "passed": false,
+          "detail": "L=59.5 R=4.9 (v7: 60.0)"
+        },
+        {
+          "id": "E6 handover foot swap max velocity <= 25 px/frame",
+          "passed": false,
+          "detail": "max foot v 59.3 (v7: 59.3)"
+        },
+        {
+          "id": "E7 run settle max foot velocity <= 30 px/frame",
+          "passed": false,
+          "detail": "max foot v 43.7 (v7: 42.5)"
+        },
+        {
+          "id": "E8 wave rise arc deviation >= 10px (not a straight line)",
+          "passed": false,
+          "detail": "arc dev 0.1px, reversals 0 (v7: 0.1)"
+        },
+        {
+          "id": "E9 head whip in the run settle: head max velocity <= travel head velocity (no snap-back faster than the run)",
+          "passed": true,
+          "detail": "settle head 25.1 vs travel head 27.0 (v7: 25.1 vs ~22 -- the lean snaps back 61px in 3 frames)"
+        },
+        {
+          "id": "E10 ease-in/out: every segment start/end ratio <= 0.60",
+          "passed": false,
+          "detail": "worst 0.81 (handover) (v7 worst: 0.81 handover)"
+        }
+      ]
+    },
+    "F": {
+      "score": 30.0,
+      "passed": 3,
+      "measured": 10,
+      "total": 10,
+      "checks": [
+        {
+          "id": "F1 Great Wall: >=5 segments + >=2 watchtowers, still span >=60%",
+          "passed": false,
+          "detail": "0 segments, 0 towers, span 0% of frame"
+        },
+        {
+          "id": "F2 Eiffel: >=3 tiers + lattice, base >=2x top, height >=50%",
+          "passed": false,
+          "detail": "0 tiers, 0 boxes, base/top 0.0x, height 0%"
+        },
+        {
+          "id": "F3 rainy street: >=5 features + rain streaks >=20 in still",
+          "passed": false,
+          "detail": "0 features, rain px 0"
+        },
+        {
+          "id": "F4 motion-test scene: >=5 Vietnamese street details + >=2 shop signs visible in frame 0",
+          "passed": false,
+          "detail": "0 features []..., signs visible 0/3 {'PHO': 0, 'CA_PHE': 0, 'BANH_MI': 0}"
+        },
+        {
+          "id": "F5 FG/MG/BG layers in the motion-test frame",
+          "passed": true,
+          "detail": "FG=5 MG=7 BG=9"
+        },
+        {
+          "id": "F6 visible ground lines in the motion-test frame",
+          "passed": true,
+          "detail": "24083 bright px in ground band"
+        },
+        {
+          "id": "F7 silhouette-only identity: every pair IoU <= 0.78",
+          "passed": true,
+          "detail": "3 pairs, worst minh-lustig=0.747 (v7 set: minh/lan/lustig only; v8 adds the officer)"
+        },
+        {
+          "id": "F8 toothbrush moustache present (centre dark px >30, narrow)",
+          "passed": false,
+          "detail": "centre 0px side 0px (v7: no moustache system)"
+        },
+        {
+          "id": "F9 >=3 moustache styles in the accessory system",
+          "passed": false,
+          "detail": "[] (v7: none)"
+        },
+        {
+          "id": "F10 landmark library >=3 landmarks, parametric",
+          "passed": false,
+          "detail": "[] (v7: none)"
+        }
+      ]
+    }
+  },
+  "smoothness": {
+    "run_anticipation_max_foot_lift_px": 44.1,
+    "run_anticipation_max_knee_jerk": 37.8,
+    "run_settle_frames": [
+      73,
+      74,
+      75,
+      76
+    ],
+    "run_travel_head_max_v": 27.0,
+    "walk_hold_hand_r_max_v": 65.9,
+    "walk_hold_max_elbow_jerk": 58.9,
+    "blend_end_elbow_l_v": 59.5,
+    "blend_end_elbow_r_v": 4.9,
+    "blend_end_max_elbow_v": 59.5,
+    "handover_max_foot_v": 59.3,
+    "run_settle_max_foot_v": 43.7,
+    "wave_rise_arc_dev_px": 0.1,
+    "wave_rise_reversals": 0,
+    "run_settle_head_max_v": 25.1,
+    "run_settle_hip_max_v": 1.3,
+    "ease_in_out": {
+      "walk": [
+        0.31,
+        0.47
+      ],
+      "run": [
+        0.48,
+        0.57
+      ],
+      "kneel_pick": [
+        0.29,
+        0.46
+      ],
+      "walk_hold": [
+        0.43,
+        0.28
+      ],
+      "handover": [
+        0.81,
+        0.03
+      ],
+      "wave": [
+        0.36,
+        0.44
+      ]
+    },
+    "ease_max_ratio": 0.81,
+    "ease_worst_segment": "handover"
+  },
+  "distinctiveness": {
+    "great_wall_wall_segments": 0,
+    "great_wall_watchtowers": 0,
+    "great_wall_boxes": 0,
+    "great_wall_pixel_span_frac": 0.0,
+    "eiffel_boxes": 0,
+    "eiffel_base_top_ratio": 0.0,
+    "eiffel_height_frac": 0.0,
+    "eiffel_tiers": 0,
+    "rainy_street_features": 0,
+    "rainy_street_rain_px_top_band": 0,
+    "motion_test_street_features": [],
+    "motion_test_sign_px_frame0": {
+      "PHO": 0,
+      "CA_PHE": 0,
+      "BANH_MI": 0
+    },
+    "layers": {
+      "boxes": 21,
+      "z_range": [
+        -14.0,
+        1.5
+      ],
+      "foreground_boxes_z_gt_0": 5,
+      "midground_boxes": 7,
+      "background_boxes_z_lt_-6": 9
+    },
+    "ground_line_bright_px": 24083,
+    "silhouette_pairs": {
+      "minh-lan": 0.673,
+      "minh-lustig": 0.747,
+      "lan-lustig": 0.588
+    },
+    "officer_moustache_centre_px": 0,
+    "officer_moustache_side_px": 0,
+    "moustache_styles": [],
+    "landmark_names": []
+  },
+  "overall": 73.3,
+  "target_met": false
+}

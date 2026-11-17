@@ -1,0 +1,1040 @@
+{
+ "stoop_R21_s17_f0": [
+  {
+   "disc_cx": 385.3,
+   "disc_cy": 301.9,
+   "diam": 182,
+   "legs_cx": 384.5,
+   "head_minus_legs": 0.8,
+   "torso_cx": 345.4,
+   "head_minus_torso": 39.9
+  },
+  {
+   "disc_cx": 734.1,
+   "disc_cy": 399.5,
+   "diam": 165,
+   "legs_cx": 733.5,
+   "head_minus_legs": 0.6,
+   "torso_cx": 727.3,
+   "head_minus_torso": 6.8
+  },
+  {
+   "disc_cx": 1682.4,
+   "disc_cy": 471.1,
+   "diam": 190,
+   "legs_cx": 1687.5,
+   "head_minus_legs": -5.1,
+   "torso_cx": 1678.9,
+   "head_minus_torso": 3.5
+  }
+ ],
+ "stoop_R21_s17_f27": [
+  {
+   "disc_cx": 398.9,
+   "disc_cy": 295.7,
+   "diam": 182,
+   "legs_cx": 397.5,
+   "head_minus_legs": 1.4,
+   "torso_cx": 355.9,
+   "head_minus_torso": 43.0
+  },
+  {
+   "disc_cx": 744.8,
+   "disc_cy": 396.7,
+   "diam": 165,
+   "legs_cx": 743.5,
+   "head_minus_legs": 1.3,
+   "torso_cx": 736.9,
+   "head_minus_torso": 7.9
+  },
+  {
+   "disc_cx": 1387.5,
+   "disc_cy": 500.1,
+   "diam": 189,
+   "legs_cx": 1379.6,
+   "head_minus_legs": 7.9,
+   "torso_cx": 1399.9,
+   "head_minus_torso": -12.4
+  }
+ ],
+ "stoop_R21_s17_f53": [
+  {
+   "disc_cx": 411.8,
+   "disc_cy": 301.6,
+   "diam": 182,
+   "legs_cx": 410.5,
+   "head_minus_legs": 1.3,
+   "torso_cx": 370.1,
+   "head_minus_torso": 41.7
+  },
+  {
+   "disc_cx": 752.9,
+   "disc_cy": 399.4,
+   "diam": 165,
+   "legs_cx": 751.5,
+   "head_minus_legs": 1.4,
+   "torso_cx": 744.4,
+   "head_minus_torso": 8.6
+  },
+  {
+   "disc_cx": 1281.1,
+   "disc_cy": 471.4,
+   "diam": 189,
+   "legs_cx": 1276.6,
+   "head_minus_legs": 4.5,
+   "torso_cx": 1294.2,
+   "head_minus_torso": -13.2
+  }
+ ],
+ "stoop_R21_s18_f0": [
+  {
+   "disc_cx": 295.6,
+   "disc_cy": 479.0,
+   "diam": 313,
+   "legs_cx": 249.1,
+   "head_minus_legs": 46.6,
+   "torso_cx": 314.5,
+   "head_minus_torso": -18.9
+  },
+  {
+   "disc_cx": 1273.1,
+   "disc_cy": 623.1,
+   "diam": 217,
+   "legs_cx": 1330.0,
+   "head_minus_legs": -56.9,
+   "torso_cx": 1260.7,
+   "head_minus_torso": 12.3
+  },
+  {
+   "disc_cx": 1702.1,
+   "disc_cy": 670.2,
+   "diam": 179,
+   "legs_cx": 1702.4,
+   "head_minus_legs": -0.3,
+   "torso_cx": 1626.2,
+   "head_minus_torso": 75.9
+  }
+ ],
+ "stoop_R21_s18_f47": [
+  {
+   "disc_cx": 315.7,
+   "disc_cy": 477.7,
+   "diam": 313,
+   "legs_cx": 273.4,
+   "head_minus_legs": 42.3,
+   "torso_cx": 355.2,
+   "head_minus_torso": -39.5
+  },
+  {
+   "disc_cx": 1302.4,
+   "disc_cy": 624.2,
+   "diam": 216,
+   "legs_cx": 1348.2,
+   "head_minus_legs": -45.8,
+   "torso_cx": 1267.4,
+   "head_minus_torso": 35.0
+  },
+  {
+   "disc_cx": 1697.0,
+   "disc_cy": 670.5,
+   "diam": 179,
+   "legs_cx": 1696.6,
+   "head_minus_legs": 0.4,
+   "torso_cx": 1622.2,
+   "head_minus_torso": 74.8
+  }
+ ],
+ "stoop_R21_s18_f94": [
+  {
+   "disc_cx": 321.4,
+   "disc_cy": 479.8,
+   "diam": 315,
+   "legs_cx": 280.3,
+   "head_minus_legs": 41.1,
+   "torso_cx": 359.5,
+   "head_minus_torso": -38.1
+  },
+  {
+   "disc_cx": 1310.2,
+   "disc_cy": 624.8,
+   "diam": 218,
+   "legs_cx": 1353.3,
+   "head_minus_legs": -43.0,
+   "torso_cx": 1283.3,
+   "head_minus_torso": 27.0
+  },
+  {
+   "disc_cx": 1711.4,
+   "disc_cy": 668.5,
+   "diam": 180,
+   "legs_cx": 1711.1,
+   "head_minus_legs": 0.3,
+   "torso_cx": 1632.8,
+   "head_minus_torso": 78.7
+  }
+ ],
+ "stoop_R21_s19_f0": [
+  {
+   "disc_cx": 268.0,
+   "disc_cy": 632.6,
+   "diam": 235,
+   "legs_cx": 246.2,
+   "head_minus_legs": 21.8,
+   "torso_cx": 266.9,
+   "head_minus_torso": 1.1
+  },
+  {
+   "disc_cx": 1635.7,
+   "disc_cy": 727.9,
+   "diam": 265,
+   "legs_cx": 1633.4,
+   "head_minus_legs": 2.4,
+   "torso_cx": 1633.4,
+   "head_minus_torso": 2.4
+  }
+ ],
+ "stoop_R21_s19_f42": [
+  {
+   "disc_cx": 248.3,
+   "disc_cy": 634.5,
+   "diam": 235,
+   "legs_cx": 220.4,
+   "head_minus_legs": 27.9,
+   "torso_cx": 241.9,
+   "head_minus_torso": 6.5
+  },
+  {
+   "disc_cx": 1636.0,
+   "disc_cy": 728.2,
+   "diam": 265,
+   "legs_cx": 1634.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 1636.7,
+   "head_minus_torso": -0.7
+  }
+ ],
+ "stoop_R21_s19_f83": [
+  {
+   "disc_cx": 251.3,
+   "disc_cy": 633.0,
+   "diam": 235,
+   "legs_cx": 223.7,
+   "head_minus_legs": 27.6,
+   "torso_cx": 245.2,
+   "head_minus_torso": 6.1
+  },
+  {
+   "disc_cx": 1032.0,
+   "disc_cy": 726.7,
+   "diam": 265,
+   "legs_cx": 1045.7,
+   "head_minus_legs": -13.7,
+   "torso_cx": 1034.6,
+   "head_minus_torso": -2.6
+  }
+ ],
+ "stoop_R21_s20_f0": [
+  {
+   "disc_cx": 236.0,
+   "disc_cy": 287.4,
+   "diam": 229,
+   "legs_cx": 234.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 199.5,
+   "head_minus_torso": 36.5
+  },
+  {
+   "disc_cx": 935.0,
+   "disc_cy": 396.9,
+   "diam": 158,
+   "legs_cx": 934.5,
+   "head_minus_legs": 0.5,
+   "torso_cx": 945.9,
+   "head_minus_torso": -10.8
+  },
+  {
+   "disc_cx": 1259.4,
+   "disc_cy": 432.0,
+   "diam": 132,
+   "legs_cx": 1258.5,
+   "head_minus_legs": 0.9,
+   "torso_cx": 1248.6,
+   "head_minus_torso": 10.8
+  }
+ ],
+ "stoop_R21_s20_f46": [
+  {
+   "disc_cx": 265.0,
+   "disc_cy": 285.9,
+   "diam": 229,
+   "legs_cx": 263.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 236.7,
+   "head_minus_torso": 28.3
+  },
+  {
+   "disc_cx": 947.4,
+   "disc_cy": 394.8,
+   "diam": 159,
+   "legs_cx": 946.5,
+   "head_minus_legs": 0.9,
+   "torso_cx": 958.1,
+   "head_minus_torso": -10.7
+  },
+  {
+   "disc_cx": 1270.5,
+   "disc_cy": 430.7,
+   "diam": 132,
+   "legs_cx": 1269.5,
+   "head_minus_legs": 1.0,
+   "torso_cx": 1257.7,
+   "head_minus_torso": 12.8
+  }
+ ],
+ "stoop_R21_s20_f92": [
+  {
+   "disc_cx": 264.8,
+   "disc_cy": 290.3,
+   "diam": 229,
+   "legs_cx": 263.5,
+   "head_minus_legs": 1.3,
+   "torso_cx": 239.0,
+   "head_minus_torso": 25.8
+  },
+  {
+   "disc_cx": 953.0,
+   "disc_cy": 397.5,
+   "diam": 158,
+   "legs_cx": 951.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 963.2,
+   "head_minus_torso": -10.3
+  },
+  {
+   "disc_cx": 1277.0,
+   "disc_cy": 432.8,
+   "diam": 132,
+   "legs_cx": 1275.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 1263.9,
+   "head_minus_torso": 13.1
+  }
+ ],
+ "dome_R21_f0": null,
+ "dome_R21_f40": null,
+ "dome_R21_f79": null,
+ "pots_R21_s17_f0": {
+  "pots": [
+   {
+    "area": 993,
+    "cx": 390.6,
+    "cy": 210.7,
+    "bbox": [
+     315,
+     465,
+     206,
+     222
+    ]
+   },
+   {
+    "area": 3878,
+    "cx": 1440.6,
+    "cy": 192.8,
+    "bbox": [
+     1403,
+     1476,
+     159,
+     227
+    ]
+   },
+   {
+    "area": 2055,
+    "cx": 1682.0,
+    "cy": 370.5,
+    "bbox": [
+     1604,
+     1759,
+     357,
+     388
+    ]
+   }
+  ],
+  "overlaps": [
+   [
+    390.6,
+    385.3,
+    1650
+   ],
+   [
+    1682.0,
+    1682.4,
+    1860
+   ]
+  ]
+ },
+ "pots_R21_s17_f27": {
+  "pots": [
+   {
+    "area": 969,
+    "cx": 405.0,
+    "cy": 206.7,
+    "bbox": [
+     330,
+     480,
+     202,
+     218
+    ]
+   },
+   {
+    "area": 2073,
+    "cx": 1385.3,
+    "cy": 399.1,
+    "bbox": [
+     1308,
+     1463,
+     385,
+     416
+    ]
+   },
+   {
+    "area": 3878,
+    "cx": 1440.6,
+    "cy": 192.8,
+    "bbox": [
+     1403,
+     1476,
+     159,
+     227
+    ]
+   }
+  ],
+  "overlaps": [
+   [
+    405.0,
+    398.9,
+    1650
+   ],
+   [
+    1385.3,
+    1387.5,
+    1705
+   ]
+  ]
+ },
+ "pots_R21_s17_f53": {
+  "pots": [
+   {
+    "area": 998,
+    "cx": 414.0,
+    "cy": 210.7,
+    "bbox": [
+     339,
+     489,
+     206,
+     222
+    ]
+   },
+   {
+    "area": 2071,
+    "cx": 1280.5,
+    "cy": 372.1,
+    "bbox": [
+     1203,
+     1358,
+     358,
+     389
+    ]
+   },
+   {
+    "area": 3878,
+    "cx": 1440.6,
+    "cy": 192.8,
+    "bbox": [
+     1403,
+     1476,
+     159,
+     227
+    ]
+   }
+  ],
+  "overlaps": [
+   [
+    414.0,
+    411.8,
+    1650
+   ],
+   [
+    1280.5,
+    1281.1,
+    1705
+   ]
+  ]
+ },
+ "pots_R21_s19_f0": {
+  "pots": [
+   {
+    "area": 8547,
+    "cx": 1328.5,
+    "cy": 321.7,
+    "bbox": [
+     1272,
+     1381,
+     270,
+     373
+    ]
+   }
+  ],
+  "overlaps": []
+ },
+ "pots_R21_s19_f42": {
+  "pots": [
+   {
+    "area": 8547,
+    "cx": 1328.5,
+    "cy": 321.7,
+    "bbox": [
+     1272,
+     1381,
+     270,
+     373
+    ]
+   }
+  ],
+  "overlaps": []
+ },
+ "pots_R21_s19_f83": {
+  "pots": [
+   {
+    "area": 8547,
+    "cx": 1328.5,
+    "cy": 321.7,
+    "bbox": [
+     1272,
+     1381,
+     270,
+     373
+    ]
+   }
+  ],
+  "overlaps": []
+ },
+ "stoop_R22_s17_f0": [
+  {
+   "disc_cx": 385.3,
+   "disc_cy": 301.9,
+   "diam": 182,
+   "legs_cx": 384.5,
+   "head_minus_legs": 0.8,
+   "torso_cx": 345.4,
+   "head_minus_torso": 39.9
+  },
+  {
+   "disc_cx": 762.1,
+   "disc_cy": 401.9,
+   "diam": 164,
+   "legs_cx": 761.5,
+   "head_minus_legs": 0.6,
+   "torso_cx": 754.7,
+   "head_minus_torso": 7.3
+  },
+  {
+   "disc_cx": 1682.4,
+   "disc_cy": 471.1,
+   "diam": 190,
+   "legs_cx": 1687.5,
+   "head_minus_legs": -5.1,
+   "torso_cx": 1678.9,
+   "head_minus_torso": 3.5
+  }
+ ],
+ "stoop_R22_s17_f27": [
+  {
+   "disc_cx": 398.9,
+   "disc_cy": 295.7,
+   "diam": 182,
+   "legs_cx": 397.5,
+   "head_minus_legs": 1.4,
+   "torso_cx": 355.9,
+   "head_minus_torso": 43.0
+  },
+  {
+   "disc_cx": 771.8,
+   "disc_cy": 399.7,
+   "diam": 165,
+   "legs_cx": 770.5,
+   "head_minus_legs": 1.3,
+   "torso_cx": 763.1,
+   "head_minus_torso": 8.7
+  },
+  {
+   "disc_cx": 1387.5,
+   "disc_cy": 500.1,
+   "diam": 189,
+   "legs_cx": 1379.6,
+   "head_minus_legs": 7.9,
+   "torso_cx": 1399.9,
+   "head_minus_torso": -12.4
+  }
+ ],
+ "stoop_R22_s17_f53": [
+  {
+   "disc_cx": 411.8,
+   "disc_cy": 301.6,
+   "diam": 182,
+   "legs_cx": 410.5,
+   "head_minus_legs": 1.3,
+   "torso_cx": 370.1,
+   "head_minus_torso": 41.7
+  },
+  {
+   "disc_cx": 780.9,
+   "disc_cy": 402.4,
+   "diam": 165,
+   "legs_cx": 779.5,
+   "head_minus_legs": 1.4,
+   "torso_cx": 771.7,
+   "head_minus_torso": 9.2
+  },
+  {
+   "disc_cx": 1281.1,
+   "disc_cy": 471.4,
+   "diam": 189,
+   "legs_cx": 1276.6,
+   "head_minus_legs": 4.5,
+   "torso_cx": 1294.2,
+   "head_minus_torso": -13.2
+  }
+ ],
+ "stoop_R22_s18_f0": [
+  {
+   "disc_cx": 295.6,
+   "disc_cy": 479.0,
+   "diam": 313,
+   "legs_cx": 249.1,
+   "head_minus_legs": 46.6,
+   "torso_cx": 314.5,
+   "head_minus_torso": -18.9
+  },
+  {
+   "disc_cx": 1310.0,
+   "disc_cy": 625.5,
+   "diam": 216,
+   "legs_cx": 1354.0,
+   "head_minus_legs": -44.0,
+   "torso_cx": 1287.9,
+   "head_minus_torso": 22.1
+  },
+  {
+   "disc_cx": 1702.1,
+   "disc_cy": 670.2,
+   "diam": 179,
+   "legs_cx": 1702.4,
+   "head_minus_legs": -0.3,
+   "torso_cx": 1626.2,
+   "head_minus_torso": 75.9
+  }
+ ],
+ "stoop_R22_s18_f47": [
+  {
+   "disc_cx": 315.7,
+   "disc_cy": 477.7,
+   "diam": 313,
+   "legs_cx": 273.4,
+   "head_minus_legs": 42.3,
+   "torso_cx": 355.1,
+   "head_minus_torso": -39.4
+  },
+  {
+   "disc_cx": 1338.3,
+   "disc_cy": 630.2,
+   "diam": 218,
+   "legs_cx": 1371.7,
+   "head_minus_legs": -33.4,
+   "torso_cx": 1299.2,
+   "head_minus_torso": 39.1
+  },
+  {
+   "disc_cx": 1697.0,
+   "disc_cy": 670.5,
+   "diam": 179,
+   "legs_cx": 1696.6,
+   "head_minus_legs": 0.4,
+   "torso_cx": 1622.2,
+   "head_minus_torso": 74.8
+  }
+ ],
+ "stoop_R22_s18_f94": [
+  {
+   "disc_cx": 321.4,
+   "disc_cy": 479.8,
+   "diam": 315,
+   "legs_cx": 280.3,
+   "head_minus_legs": 41.1,
+   "torso_cx": 359.5,
+   "head_minus_torso": -38.0
+  },
+  {
+   "disc_cx": 1346.2,
+   "disc_cy": 631.1,
+   "diam": 217,
+   "legs_cx": 1377.0,
+   "head_minus_legs": -30.7,
+   "torso_cx": 1315.9,
+   "head_minus_torso": 30.3
+  },
+  {
+   "disc_cx": 1711.4,
+   "disc_cy": 668.5,
+   "diam": 180,
+   "legs_cx": 1711.1,
+   "head_minus_legs": 0.3,
+   "torso_cx": 1632.8,
+   "head_minus_torso": 78.7
+  }
+ ],
+ "stoop_R22_s19_f0": [
+  {
+   "disc_cx": 307.2,
+   "disc_cy": 635.8,
+   "diam": 235,
+   "legs_cx": 296.8,
+   "head_minus_legs": 10.4,
+   "torso_cx": 306.7,
+   "head_minus_torso": 0.4
+  },
+  {
+   "disc_cx": 1635.7,
+   "disc_cy": 727.9,
+   "diam": 265,
+   "legs_cx": 1633.4,
+   "head_minus_legs": 2.4,
+   "torso_cx": 1633.4,
+   "head_minus_torso": 2.4
+  }
+ ],
+ "stoop_R22_s19_f42": [
+  {
+   "disc_cx": 285.5,
+   "disc_cy": 634.7,
+   "diam": 235,
+   "legs_cx": 264.3,
+   "head_minus_legs": 21.2,
+   "torso_cx": 277.2,
+   "head_minus_torso": 8.3
+  },
+  {
+   "disc_cx": 1636.0,
+   "disc_cy": 728.2,
+   "diam": 265,
+   "legs_cx": 1634.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 1636.7,
+   "head_minus_torso": -0.7
+  }
+ ],
+ "stoop_R22_s19_f83": [
+  {
+   "disc_cx": 288.8,
+   "disc_cy": 633.8,
+   "diam": 237,
+   "legs_cx": 267.8,
+   "head_minus_legs": 20.9,
+   "torso_cx": 280.4,
+   "head_minus_torso": 8.3
+  },
+  {
+   "disc_cx": 1032.0,
+   "disc_cy": 726.7,
+   "diam": 265,
+   "legs_cx": 1044.7,
+   "head_minus_legs": -12.7,
+   "torso_cx": 1033.4,
+   "head_minus_torso": -1.4
+  }
+ ],
+ "stoop_R22_s20_f0": [
+  {
+   "disc_cx": 334.0,
+   "disc_cy": 289.4,
+   "diam": 223,
+   "legs_cx": 333.5,
+   "head_minus_legs": 0.5,
+   "torso_cx": 369.9,
+   "head_minus_torso": -35.9
+  },
+  {
+   "disc_cx": 961.0,
+   "disc_cy": 399.5,
+   "diam": 159,
+   "legs_cx": 959.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 972.2,
+   "head_minus_torso": -11.3
+  },
+  {
+   "disc_cx": 1259.3,
+   "disc_cy": 432.0,
+   "diam": 132,
+   "legs_cx": 1258.5,
+   "head_minus_legs": 0.8,
+   "torso_cx": 1248.6,
+   "head_minus_torso": 10.8
+  }
+ ],
+ "stoop_R22_s20_f46": [
+  {
+   "disc_cx": 361.9,
+   "disc_cy": 287.9,
+   "diam": 223,
+   "legs_cx": 360.5,
+   "head_minus_legs": 1.4,
+   "torso_cx": 392.3,
+   "head_minus_torso": -30.4
+  },
+  {
+   "disc_cx": 973.4,
+   "disc_cy": 397.2,
+   "diam": 158,
+   "legs_cx": 972.5,
+   "head_minus_legs": 0.9,
+   "torso_cx": 985.7,
+   "head_minus_torso": -12.3
+  },
+  {
+   "disc_cx": 1270.5,
+   "disc_cy": 430.7,
+   "diam": 132,
+   "legs_cx": 1269.5,
+   "head_minus_legs": 1.0,
+   "torso_cx": 1257.7,
+   "head_minus_torso": 12.8
+  }
+ ],
+ "stoop_R22_s20_f92": [
+  {
+   "disc_cx": 363.0,
+   "disc_cy": 292.2,
+   "diam": 223,
+   "legs_cx": 362.5,
+   "head_minus_legs": 0.5,
+   "torso_cx": 392.9,
+   "head_minus_torso": -29.9
+  },
+  {
+   "disc_cx": 979.0,
+   "disc_cy": 400.5,
+   "diam": 158,
+   "legs_cx": 977.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 990.8,
+   "head_minus_torso": -11.8
+  },
+  {
+   "disc_cx": 1277.0,
+   "disc_cy": 432.8,
+   "diam": 132,
+   "legs_cx": 1275.5,
+   "head_minus_legs": 1.5,
+   "torso_cx": 1263.9,
+   "head_minus_torso": 13.1
+  }
+ ],
+ "dome_R22_f0": null,
+ "dome_R22_f40": null,
+ "dome_R22_f79": null,
+ "pots_R22_s17_f0": {
+  "pots": [
+   {
+    "area": 993,
+    "cx": 390.6,
+    "cy": 210.7,
+    "bbox": [
+     315,
+     465,
+     206,
+     222
+    ]
+   },
+   {
+    "area": 3878,
+    "cx": 1440.6,
+    "cy": 192.8,
+    "bbox": [
+     1403,
+     1476,
+     159,
+     227
+    ]
+   },
+   {
+    "area": 2055,
+    "cx": 1682.0,
+    "cy": 370.5,
+    "bbox": [
+     1604,
+     1759,
+     357,
+     388
+    ]
+   }
+  ],
+  "overlaps": [
+   [
+    390.6,
+    385.3,
+    1650
+   ],
+   [
+    1682.0,
+    1682.4,
+    1860
+   ]
+  ]
+ },
+ "pots_R22_s17_f27": {
+  "pots": [
+   {
+    "area": 969,
+    "cx": 405.0,
+    "cy": 206.7,
+    "bbox": [
+     330,
+     480,
+     202,
+     218
+    ]
+   },
+   {
+    "area": 2073,
+    "cx": 1385.3,
+    "cy": 399.1,
+    "bbox": [
+     1308,
+     1463,
+     385,
+     416
+    ]
+   },
+   {
+    "area": 3878,
+    "cx": 1440.6,
+    "cy": 192.8,
+    "bbox": [
+     1403,
+     1476,
+     159,
+     227
+    ]
+   }
+  ],
+  "overlaps": [
+   [
+    405.0,
+    398.9,
+    1650
+   ],
+   [
+    1385.3,
+    1387.5,
+    1705
+   ]
+  ]
+ },
+ "pots_R22_s17_f53": {
+  "pots": [
+   {
+    "area": 998,
+    "cx": 414.0,
+    "cy": 210.7,
+    "bbox": [
+     339,
+     489,
+     206,
+     222
+    ]
+   },
+   {
+    "area": 2071,
+    "cx": 1280.5,
+    "cy": 372.1,
+    "bbox": [
+     1203,
+     1358,
+     358,
+     389
+    ]
+   },
+   {
+    "area": 3878,
+    "cx": 1440.6,
+    "cy": 192.8,
+    "bbox": [
+     1403,
+     1476,
+     159,
+     227
+    ]
+   }
+  ],
+  "overlaps": [
+   [
+    414.0,
+    411.8,
+    1650
+   ],
+   [
+    1280.5,
+    1281.1,
+    1705
+   ]
+  ]
+ },
+ "pots_R22_s19_f0": {
+  "pots": [
+   {
+    "area": 8547,
+    "cx": 1328.5,
+    "cy": 321.7,
+    "bbox": [
+     1272,
+     1381,
+     270,
+     373
+    ]
+   }
+  ],
+  "overlaps": []
+ },
+ "pots_R22_s19_f42": {
+  "pots": [
+   {
+    "area": 8547,
+    "cx": 1328.5,
+    "cy": 321.7,
+    "bbox": [
+     1272,
+     1381,
+     270,
+     373
+    ]
+   }
+  ],
+  "overlaps": []
+ },
+ "pots_R22_s19_f83": {
+  "pots": [
+   {
+    "area": 8547,
+    "cx": 1328.5,
+    "cy": 321.7,
+    "bbox": [
+     1272,
+     1381,
+     270,
+     373
+    ]
+   }
+  ],
+  "overlaps": []
+ }
+}

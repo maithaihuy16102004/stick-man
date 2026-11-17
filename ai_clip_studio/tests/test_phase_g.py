@@ -227,7 +227,10 @@ class TestFoleySync(unittest.TestCase):
                       "locomotion_direction": 1}]
             reports = [{"index": 0, "footfalls": [
                 {"t": 0.2 + 0.4 * i, "foot": "l" if i % 2 == 0 else "r",
-                 "x": 100.0, "character": "A"} for i in range(5)]}]
+                 # R24 travel gate: a walk's feet travel; constant
+                 # x would describe idle sway and stay silent.
+                 "x": 100.0 + 60.0 * i, "character": "A"}
+                for i in range(5)]}]
             before = mix.read_bytes()
             report = sync_foley_footsteps(
                 job_dir, reports, shots, mix, 10.0, [],
@@ -263,7 +266,8 @@ class TestFoleySync(unittest.TestCase):
             reports = [
                 {"index": 0, "footfalls": [
                     {"t": 0.2 + 0.4 * i, "foot": "l" if i % 2 == 0
-                     else "r", "x": 100.0, "character": "A"}
+                     else "r", "x": 100.0 + 60.0 * i,
+                     "character": "A"}
                     for i in range(5)]},
                 {"index": 1, "footfalls": [
                     {"t": 0.1, "foot": "l", "x": 100.0,
