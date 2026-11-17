@@ -82,22 +82,40 @@ PROP_KINDS = frozenset({
     "bolt", "hammer", "trident", "helmet", "sword", "staff",
     "shield", "crown", "ring", "hat", "chain", "stone", "boulder",
     "lock",
+    "peach", "raft", "gourd", "furnace", "cloud", "plaque", "pill",
+    "broom", "bottle", "talisman", "pillar", "palm", "table",
+    "spear", "horse",
 })
 
-# The sixteen keys of animation/primitives.PRIMITIVES (authoritative
-# list; functions that exist but are NOT in the registry, such as
+# The keys of animation/primitives.PRIMITIVES (authoritative list;
+# functions that exist but are NOT in the registry, such as
 # detour_walk and board_vehicle, are deliberately absent). A sync
-# test asserts this stays identical to PRIMITIVES.
+# test asserts this stays identical to PRIMITIVES. 91 keys: the
+# original 40 + the 51 Phase-2 action primitives (2026-11-16),
+# which were added to the registry without updating this list --
+# the sync test failed until this list caught up (cycle 7).
 PRIMITIVE_NAMES = frozenset({
-    "walk_to", "run_to", "turn_to", "look_at", "point_at", "wave",
-    "reach_to", "give_to", "shrug", "cover_face", "nod", "sit_down",
-    "stand_up", "idle", "bend_pick", "kneel_pick", "hammer_strike",
-    "breathe", "carry_bag", "close_wallet", "hand_over", "head_tilt",
-    "hold_pen", "look_at_point", "open_wallet", "pick_up", "put_away",
-    "raise_hand", "react_event", "sign_document", "sit_at_desk",
-    "stand_from_chair", "walk_mud", "write_on_paper", "seated_idle",
-    "crouch", "receive_prop", "shield", "present_prop",
-    "insert_key",
+    "adjust_clothing", "appear_fade", "bend_pick", "bow_pose",
+    "breathe", "carry_bag", "cheer_jump", "climb_steps", "close_wallet",
+    "count_fingers", "cover_face", "crouch", "cry_shake", "drink_cycle",
+    "eat_cycle", "examine_lean", "fall_down", "flip_hand", "fly_hover",
+    "fold_arms", "freeze_hold", "gentle_touch", "gesture_hand",
+    "give_to", "grab_hold", "grapple_clinch", "grappled_hold",
+    "grind_mortar", "groom_self", "hammer_strike", "hand_over",
+    "hands_on_hips", "head_tilt", "headbutt", "hold_pen", "idle",
+    "immobilize_cast", "insert_key", "jump_leap", "kneel_pick",
+    "kneel_pose", "laugh_shake", "lead_walk", "lie_down", "look_at",
+    "look_at_point", "nod", "open_wallet", "pick_up", "point_at",
+    "pour_liquid", "present_prop", "push_shove", "put_away",
+    "raise_hand", "reach_to", "react_event", "read_pose",
+    "receive_prop", "regain_balance", "ride_prop", "roll_tumble",
+    "run_to", "seated_idle", "shield", "shrink_prop", "shrug",
+    "sign_document", "sit_at_desk", "sit_down", "slide_prop",
+    "somersault", "spin_prop", "stagger_walk", "stand_from_chair",
+    "stand_up", "step_back", "stir_pot", "surround_stance", "swallow",
+    "sweep_floor", "tap_target", "trace_mark", "transform_flash",
+    "trip_stumble", "turn_to", "vanish_fade", "walk_mud", "walk_to",
+    "wave", "write_on_paper"
 })
 
 # Face-system expression names (animation/character_art.EXPRESSIONS).
@@ -366,6 +384,9 @@ _ONE_EYE_MARKERS = ("một mắt", "mot mat", "một con mắt", "mot con mat",
                     "chỉ có một mắt", "chi co mot mat", "độc nhãn",
                     "doc nhan", "one eye", "one eyed", "single eye",
                     "cyclops", "cyclopes")
+_THREE_EYE_MARKERS = ("ba mắt", "ba mat", "three eyes", "third eye",
+                      "three-eyed", "three eyed", "tam nhãn",
+                      "tam nhan")
 
 
 # --- Character visual profile (generic species contract) -------------
@@ -399,7 +420,11 @@ SPECIES_DEFAULTS: dict[str, dict[str, str]] = {
     "bovine": {"ears": "round", "horns": "curved"},
     "bird": {"tail": "tuft"},
     "deity": {},
-    "mythic": {"horns": "small"},
+    # "mythic" carries NO feature defaults: a dragon robe does not
+    # make horns, and defaulting horns from the species invented
+    # them on the humanoid Jade Emperor. Horns come only from an
+    # explicit declaration or the character's own text.
+    "mythic": {},
     "other": {},
 }
 
@@ -450,7 +475,13 @@ _HORN_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
     ("crown", ("sừng vương miện", "crown of horns")),
     ("curved", ("sừng cong", "curved horn", "curved horns",
                 "ram horns")),
-    ("small", ("sừng nhỏ", "small horn", "small horns")),
+    # Generic fallback LAST: specific shapes win first, but a bare
+    # "horns" / "dragon horns" declaration must not vanish -- the
+    # Wukong Dragon King (HORNS: "Dragon horns") derived "none"
+    # and rendered hornless until this row existed.
+    ("small", ("sừng nhỏ", "small horn", "small horns",
+               "dragon horn", "dragon horns", "sừng", "horn",
+               "horns")),
 ]
 
 _FACE_MARKING_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
@@ -522,6 +553,12 @@ def derive_visual_profile(*, fields=None, scan_text: str = "",
              _FACE_MARKING_KEYWORDS)):
         raw = _field_text(fields, field_key).strip()
         value = _enum_field(fields, field_key, allowed) if raw else None
+        if value is None and raw:
+            # The field's own words are the character's own text:
+            # "Dragon horns" is not a vocabulary value, but it
+            # still declares horns. Scan the field text before
+            # falling back to the wider scan / species default.
+            value = _scan_enum(_norm(raw), keywords)
         if raw and value is None:
             notes.append(
                 f"{who}: {key} {raw!r} is not in {list(allowed)}; "
@@ -925,14 +962,19 @@ def derive_render_traits(name: str, role: str, appearance: str,
     else:
         glasses = _has_any_word(scan, _GLASSES_MARKERS)
     # Eye count (general face trait): an explicit EYES field wins --
-    # a field that says nothing about one eye means two eyes, even
-    # when the scan would match (e.g. EYES: "Large expressive eyes").
-    # Otherwise a lexical one-eye cue in the character's own text.
+    # a field that says nothing about one/three eyes means two eyes,
+    # even when the scan would match (e.g. EYES: "Large expressive
+    # eyes"). Otherwise a lexical eye-count cue in the character's
+    # own text. Three-eye markers win over one-eye markers.
     eyes_field = _norm(_field_text(fields, "EYES"))
     if eyes_field:
-        eye_count = 1 if _has_any_word(eyes_field, _ONE_EYE_MARKERS) else 2
+        eye_count = (3 if _has_any_word(eyes_field, _THREE_EYE_MARKERS)
+                     else 1 if _has_any_word(eyes_field, _ONE_EYE_MARKERS)
+                     else 2)
     else:
-        eye_count = 1 if _has_any_word(scan, _ONE_EYE_MARKERS) else 2
+        eye_count = (3 if _has_any_word(scan, _THREE_EYE_MARKERS)
+                     else 1 if _has_any_word(scan, _ONE_EYE_MARKERS)
+                     else 2)
     if _has_any_word(scan, _UNIFORM_MARKERS):
         costume = "uniform"
     elif _has_any_word(scan, _DRESS_MARKERS):
@@ -1069,7 +1111,7 @@ PROP_KEYWORDS: dict[str, tuple[str, ...]] = {
     "hammer": ("búa", "hammer", "mallet"),
     "trident": ("đinh ba", "trident"),
     "helmet": ("mũ tàng hình", "mũ sắt", "mũ giáp", "helmet"),
-    "sword": ("kiếm", "sword"),
+    "sword": ("kiếm", "sword", "đao", "blade", "sabre", "saber"),
     "shield": ("khiên", "shield"),
     "crown": ("vương miện", "crown"),
     "ring": ("nhẫn", "ring"),
@@ -1090,8 +1132,61 @@ PROP_KEYWORDS: dict[str, tuple[str, ...]] = {
     "flower": ("flower", "bó hoa", "bouquet", "hoa"),
     "bag": ("backpack", "ba lô", "túi xách", "túi thư", "mail bag",
             "túi", "cặp", "giỏ", "bag"),
-    "book": ("quyển sách", "book", "novel", "sách", "truyện"),
+    "book": ("quyển sách", "book", "novel", "sách", "truyện",
+             "sổ sinh tử", "sổ", "ledger", "notebook", "register"),
     "pen": ("fountain pen", "bút chì", "pencil", "pen", "bút"),
+    # Cinematic cycle 7: fruit/vessel/furnace/cloud/plaque/pill
+    # kinds, appended AFTER the everyday kinds. derive_prop_kind
+    # breaks equal-length ties by dict order, so a container word
+    # ("giỏ", bag) keeps beating a content word ("đào", peach) in
+    # "Giỏ đào" -- the basket is the drawable identity. Gourd
+    # before pill for the same reason in the renderer's
+    # first-match table: "hồ lô tiên đan" is a gourd that holds
+    # pills, and its 3-word compound beats the 2-word "tiên đan"
+    # here regardless of order. Exact orthography, no folding:
+    # "đào" (peach) never matches "đao" (blade).
+    "peach": ("quả đào", "đào tiên", "đào", "peach", "fruit"),
+    "raft": ("bè gỗ", "bè", "raft", "log raft"),
+    "gourd": ("hồ lô tiên đan", "hồ lô", "gourd", "calabash"),
+    "furnace": ("lò bát quái", "lò rèn", "lò", "furnace", "kiln"),
+    "cloud": ("cân đẩu vân", "đẩu vân", "mây", "cloud",
+              "somersault cloud"),
+    "plaque": ("bảng chức quan", "bảng", "plaque", "nameplate",
+               "tablet"),
+    "pill": ("tiên đan", "kim đan", "đan dược", "elixir", "pill",
+             "pills", "pellet"),
+    # Cinematic cycle 15: broom/bottle/talisman/pillar/palm/table/
+    # spear/horse kinds, appended AFTER the cycle-7 kinds. Palm
+    # BEFORE table: "bàn tay" (2 words) beats "bàn" (1 word) in
+    # the longest-match rule here, and must claim first in the
+    # renderer's first-match table, or every hand becomes
+    # furniture. Pillar compounds ("cột thần", "cột đá") beat the
+    # 1-word "stone"/"đá" the same way; a bare "Cột" with a stone
+    # TYPE still resolves to stone (the name must carry the
+    # pillar compound). "giáo" appears only in spear compounds:
+    # bare "giáo" would claim lesson plans ("giáo án"). "palm"
+    # matches a hand, not a palm tree (no tree kind exists);
+    # "seal" matches a talisman stamp, not the animal (animals
+    # are characters, not props). "bàn" claims brushes named
+    # "bàn chải" -- a future brush kind must add that compound
+    # ahead of the table row, the palm/table pattern.
+    "broom": ("chổi quét sân", "chổi", "straw broom",
+              "sweeping broom", "broom"),
+    "bottle": ("bình rượu", "wine vessel", "bình", "bottle",
+               "flask", "vase"),
+    "talisman": ("pháp thiếp", "sacred seal", "thiếp", "talisman",
+                 "bùa", "seal", "charm"),
+    "pillar": ("cột thần", "cột đá", "stone pillar",
+               "marble pillar", "cột", "pillar", "column", "trụ"),
+    "palm": ("bàn tay", "open palm", "buddha palm", "divine hand",
+             "palm"),
+    "table": ("bàn tiệc", "banquet table", "bàn", "table", "desk",
+              "altar"),
+    "spear": ("binh khí", "celestial spear", "giáo mác",
+              "cây giáo", "ngọn giáo", "trường mâu", "spear",
+              "mâu", "lance", "pike", "halberd"),
+    "horse": ("ngựa trời", "celestial horse", "ngựa", "horse",
+              "steed", "stallion", "mare", "pony"),
 }
 
 
@@ -1603,6 +1698,9 @@ def build_character_trait_block(*, identity_id: str, name: str,
                                 head_ratio=HEAD_RATIO_LOCKED,
                                 render_traits: dict | None = None,
                                 actions=None,
+                                costume_variants=None,
+                                costume_id: str | None = None,
+                                costume_palette=None,
                                 dropped_notes=None) -> dict:
     """One section 15.2 character block.
 
@@ -1629,6 +1727,9 @@ def build_character_trait_block(*, identity_id: str, name: str,
         "traits": list(traits or []),
         "costume": costume,
         "costume_changes": [dict(c) for c in (costume_changes or [])],
+        "costume_variants": dict(costume_variants or {}),
+        "costume_id": costume_id,
+        "costume_palette": dict(costume_palette or {}),
         "voice": voice,
         "voice_style": voice_style,
         "voice_id": voice_id,
@@ -1914,11 +2015,11 @@ def _clean_render_traits(raw: dict, who: str, dropped: list) -> dict:
                 f"{who}: glasses {glasses!r} is not a boolean; dropped")
     eye_count = raw.get("eye_count")
     if eye_count is not None:
-        if eye_count in (1, 2) and not isinstance(eye_count, bool):
+        if eye_count in (1, 2, 3) and not isinstance(eye_count, bool):
             cleaned["eye_count"] = int(eye_count)
         else:
             dropped.append(
-                f"{who}: eye_count {eye_count!r} is not 1 or 2; dropped")
+                f"{who}: eye_count {eye_count!r} is not 1, 2 or 3; dropped")
     color = raw.get("jacket_color")
     if color is not None:
         if isinstance(color, str) and _JACKET_COLOR_RE.match(color.strip()):
@@ -2083,6 +2184,7 @@ def validate_trait_blocks(blocks) -> tuple[dict, list[str]]:
     cleaned: dict[str, Any] = {
         "characters": [], "locations": [], "shots": [], "sfx": [],
         "music": [], "actions": [], "hook": None, "twist": None,
+        "reference_popups": [],
     }
     if not isinstance(blocks, dict):
         dropped.append(
@@ -2095,6 +2197,7 @@ def validate_trait_blocks(blocks) -> tuple[dict, list[str]]:
         _validate_sfx(blocks, cleaned, dropped)
         _validate_music(blocks, cleaned, dropped)
         _validate_actions(blocks, cleaned, dropped)
+        _validate_reference_popups(blocks, cleaned, dropped)
         for key in ("hook", "twist"):
             value = blocks.get(key)
             if value is not None:
@@ -2187,6 +2290,46 @@ def _validate_locations(blocks, cleaned, dropped):
             dropped.append(f"{who} names no scene or location_id; dropped")
             continue
         cleaned["locations"].append(out)
+
+
+def _validate_reference_popups(blocks, cleaned, dropped):
+    """Validate reference pop-up decisions (shape only).
+
+    Each entry: line_index (1-based spoken-line ordinal),
+    trigger (words quoted from that line), query (English
+    search query), optional caption (short Vietnamese label).
+    Ground-truth filtering (real line, trigger in the line) is
+    the caller's job -- this only validates shapes.
+    """
+    raw_list = blocks.get("reference_popups")
+    if raw_list is None:
+        return
+    if not isinstance(raw_list, list):
+        dropped.append("reference_popups was not a list; dropped")
+        return
+    for i, entry in enumerate(raw_list):
+        who = f"reference_popups[{i}]"
+        if not isinstance(entry, dict):
+            dropped.append(f"{who} was not an object; dropped")
+            continue
+        try:
+            line_index = int(entry.get("line_index"))
+        except (TypeError, ValueError):
+            dropped.append(f"{who}: line_index is not an integer; "
+                           "dropped")
+            continue
+        trigger = _clean_text(entry.get("trigger"), 120)
+        query = _clean_text(entry.get("query"), 120)
+        if trigger is None or query is None:
+            dropped.append(f"{who}: trigger/query must be non-empty "
+                           "strings; dropped")
+            continue
+        popup = {"line_index": line_index, "trigger": trigger,
+                 "query": query}
+        caption = _clean_text(entry.get("caption"), 40)
+        if caption is not None:
+            popup["caption"] = caption
+        cleaned["reference_popups"].append(popup)
 
 
 def _validate_shots(blocks, cleaned, dropped):

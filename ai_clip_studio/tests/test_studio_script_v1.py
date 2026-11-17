@@ -705,6 +705,37 @@ class TestUnsupportedFields(unittest.TestCase):
         self.assertIn("SFX.SPARKLE", keys)
 
 
+class TestPropStateKeys(unittest.TestCase):
+    """INITIAL_STATE / SUPPORTED_STATES / INITIAL_LOCATION are
+    captured PROP vocabulary (CYCLE_14), not unsupported fields."""
+
+    def test_state_keys_captured_in_fields(self):
+        text = "\n".join([
+            "PROJECT: Test",
+            "CHARACTER: Khoa",
+            "PROP: Chiếc Ô",
+            "INITIAL_STATE: Closed",
+            "SUPPORTED_STATES: Closed, open",
+            "INITIAL_LOCATION: LOC_001",
+            "SCENE 1: Mở đầu",
+            "DIALOGUE: Khoa: Chào.",
+        ])
+        doc = parse_studio_script_v1(text)
+        self.assertEqual(len(doc.props), 1)
+        fields = doc.props[0].fields
+        self.assertEqual(fields["INITIAL_STATE"], "Closed")
+        self.assertEqual(fields["SUPPORTED_STATES"], "Closed, open")
+        self.assertEqual(fields["INITIAL_LOCATION"], "LOC_001")
+        keys = [u.key for u in doc.unsupported_fields]
+        self.assertNotIn("INITIAL_STATE", keys)
+        self.assertNotIn("SUPPORTED_STATES", keys)
+        self.assertNotIn("INITIAL_LOCATION", keys)
+        # The adapter input shape carries the fields verbatim.
+        prop_dict = doc.to_dict()["props"][0]
+        self.assertEqual(
+            prop_dict["fields"]["INITIAL_STATE"], "Closed")
+
+
 class TestUnicodeAndAliases(unittest.TestCase):
     def test_vietnamese_preserved_verbatim(self):
         text = "\n".join([
@@ -834,6 +865,29 @@ class TestUnicodeAndAliases(unittest.TestCase):
         self.assertEqual(_codes(doc), ["V1E018"])
         self.assertEqual(doc.warnings, [])
 
+    def test_shot_subject_may_name_location(self):
+        # V5 unblocker: an establishing shot names the location it
+        # reveals (SUBJECT: CHAR_001, LOC_015). Locations resolve
+        # by block id or by NAME; they never join the cast (the
+        # adapter carries them as subject_locations).
+        for subject in ("Khoa, LOC_015", "Núi Ngũ Hành",
+                        "LOC_015, Khoa"):
+            text = "\n".join([
+                "PROJECT: Test",
+                "CHARACTER: Khoa",
+                "LOCATION: LOC_015",
+                "NAME: Núi Ngũ Hành",
+                "SCENE 1: Mở đầu",
+                "SHOT SH01:",
+                "TYPE: medium",
+                f"SUBJECT: {subject}",
+                "DIALOGUE: Khoa: Chào.",
+            ])
+            with self.subTest(subject=subject):
+                doc = parse_studio_script_v1(text)
+                self.assertTrue(doc.is_valid, doc.validation_errors)
+                self.assertEqual(_codes(doc), [])
+
     def test_global_audio_defaults(self):
         text = "\n".join([
             "PROJECT: Test",
@@ -882,11 +936,12 @@ class TestSchemaStructuralCheck(unittest.TestCase):
         meta = data["meta"]
         for key in ["project", "language", "genre", "visual_style",
                     "aspect_ratio", "target_duration", "tone", "meme_policy",
-                    "meme_max_per_minute"]:
+                    "meme_max_per_minute", "meme_mode"]:
             self.assertIn(key, meta)
         self.assertNotIn("style", meta)
         self.assertIn(meta["aspect_ratio"], defs["aspectRatio"]["enum"])
         self.assertIn(meta["meme_policy"], defs["memePolicy"]["enum"])
+        self.assertIn(meta["meme_mode"], defs["memeMode"]["enum"])
         self.assertIsInstance(meta["meme_max_per_minute"], int)
 
         for char in data["characters"]:
@@ -959,12 +1014,151 @@ class TestHeaderDefaultsAndStyleAlias(unittest.TestCase):
         self.assertEqual(doc.target_duration, "AUTO")
         self.assertEqual(doc.meme_policy, "CONTEXTUAL")
         self.assertEqual(doc.meme_max_per_minute, 2)
+        self.assertEqual(doc.meme_mode, "CONTEXT_AWARE")
         meta = doc.to_dict()["meta"]
         self.assertIsNone(meta["project"])
         self.assertIsNone(meta["genre"])
         self.assertIsNone(meta["visual_style"])
         self.assertIsNone(meta["tone"])
         self.assertNotIn("style", meta)
+
+    def test_meme_mode_none_parsed(self):
+        # V5 declares MEME_MODE: NONE in its PROJECT block; the
+        # parser used to ignore the key and default to CONTEXTUAL
+        # policy behavior. Mode and policy are independent knobs.
+        text = "\n".join([
+            "PROJECT: Test",
+            "MEME_MODE: NONE",
+            "SCENE 1: Mở đầu",
+            "NARRATION: Chào.",
+        ])
+        doc = parse_studio_script_v1(text)
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        self.assertEqual(doc.meme_mode, "NONE")
+        self.assertEqual(doc.meme_policy, "CONTEXTUAL")
+        self.assertEqual(doc.to_dict()["meta"]["meme_mode"], "NONE")
+
+    def test_meme_mode_new_dialect_project_block(self):
+        text = "\n".join([
+            "# STUDIO SCRIPT V1",
+            "## PROJECT",
+            "PROJECT_ID: T",
+            "MEME_MODE: NONE",
+            "## SCENE: SC01",
+            "LOCATION: LOC_001",
+            "### SHOT: SC01_SH01",
+            "CAMERA: MEDIUM",
+            "NARRATION:",
+            "LINE_ID: L001",
+            "SPEAKER: CHAR_001",
+            'TEXT: "Chào."',
+        ])
+        doc = parse_studio_script_v1(text)
+        self.assertEqual(doc.meme_mode, "NONE")
+
+    def test_meme_mode_bad_value_errors(self):
+        text = "\n".join([
+            "PROJECT: Test",
+            "MEME_MODE: ALWAYS",
+            "SCENE 1: Mở đầu",
+            "NARRATION: Chào.",
+        ])
+        doc = parse_studio_script_v1(text)
+        self.assertIn("V1E007", _codes(doc))
+
+    def _override_doc(self, shot_lines):
+        text = "\n".join([
+            "# STUDIO SCRIPT V1",
+            "## PROJECT",
+            "PROJECT_ID: T",
+            "## LOCATION: LOC_001",
+            "NAME: Núi Ngũ Hành",
+            "## LOCATION: LOC_004",
+            "NAME: Hoa Quả Sơn",
+            "## CHARACTER: CHAR_001",
+            "NAME: Tôn Ngộ Không",
+            "## SCENE: SC01",
+            "LOCATION: LOC_001",
+            "### SHOT: SC01_SH01",
+            "CAMERA: MEDIUM",
+        ] + shot_lines + [
+            "NARRATION:",
+            "LINE_ID: L001",
+            "SPEAKER: CHAR_001",
+            'TEXT: "Chào."',
+        ])
+        return parse_studio_script_v1(text)
+
+    def test_constraint_bullet_location_override(self):
+        doc = self._override_doc([
+            "CONSTRAINT:",
+            "- Shot location override: LOC_004.",
+        ])
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        shot = doc.scenes[0].shots[0]
+        self.assertEqual(shot.location_override, "LOC_004")
+
+    def test_constraint_bullet_override_by_name(self):
+        doc = self._override_doc([
+            "CONSTRAINT:",
+            "- Shot location override: Hoa Quả Sơn.",
+        ])
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        shot = doc.scenes[0].shots[0]
+        self.assertEqual(shot.location_override, "Hoa Quả Sơn")
+
+    def test_explicit_location_override_key_wins(self):
+        doc = self._override_doc([
+            "LOCATION_OVERRIDE: LOC_001",
+            "CONSTRAINT:",
+            "- Shot location override: LOC_004.",
+        ])
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        shot = doc.scenes[0].shots[0]
+        self.assertEqual(shot.location_override, "LOC_001")
+
+    def test_constraint_bullet_override_unknown_id_errors(self):
+        doc = self._override_doc([
+            "CONSTRAINT:",
+            "- Shot location override: LOC_999.",
+        ])
+        self.assertIn("V1E018", _codes(doc))
+
+    def test_other_constraint_bullets_do_not_override(self):
+        doc = self._override_doc([
+            "CONSTRAINT:",
+            "- If unsupported, split location into separate scene.",
+            "- No unrelated meme.",
+        ])
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        shot = doc.scenes[0].shots[0]
+        self.assertIsNone(shot.location_override)
+
+    def test_character_constraint_bullets_captured(self):
+        text = "\n".join([
+            "# STUDIO SCRIPT V1",
+            "## PROJECT",
+            "PROJECT_ID: T",
+            "## CHARACTER: CHAR_011",
+            "NAME: Như Lai",
+            "CONSTRAINT:",
+            "- Respectful religious representation.",
+            "- No meme distortion.",
+            "## SCENE: SC01",
+            "### SHOT: SC01_SH01",
+            "CAMERA: MEDIUM",
+            "NARRATION:",
+            "LINE_ID: L001",
+            "SPEAKER: CHAR_011",
+            'TEXT: "Chào."',
+        ])
+        doc = parse_studio_script_v1(text)
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        char = [c for c in doc.characters if c.id == "CHAR_011"][0]
+        self.assertEqual(char.fields["CONSTRAINT"], [
+            "Respectful religious representation.",
+            "No meme distortion.",
+        ])
 
     def test_visual_style_only(self):
         text = "\n".join([

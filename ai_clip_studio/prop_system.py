@@ -81,6 +81,10 @@ from .animation.primitives import (
     hammer_head_position,
     pen_tip_position,
 )
+from .prop_state_specs import (
+    classify_initial_state,
+    declared_fields,
+)
 from .semantic_contracts import (
     PROP_TRANSITIONS,
     PropContainer,
@@ -1464,6 +1468,19 @@ _HOLD_VERBS = ("HOLD", "HOLD_PEN", "WRITE", "SIGN", "HAMMER_STRIKE",
 _NO_LOCATION_VERBS = _HOLD_VERBS + _CONTAINER_OPEN_VERBS \
     + _CONTAINER_CLOSE_VERBS
 
+# Declared initial-state rest classes -> semantic locations for
+# tracker seeding (CYCLE_14). A declaration is script truth
+# about the STORY start, so it seeds the initial location only
+# when the events say nothing -- and the first event-driven
+# revision is silent (time passing, not a contradiction), with
+# the gap recorded on the transition. "held" maps to HELD_BOTH:
+# the declaration names no hand, so no hand is claimed.
+_DECLARED_REST_LOCATIONS = {
+    "world": PropLocation.ON_GROUND.value,
+    "held": PropLocation.HELD_BOTH.value,
+    "hidden": PropLocation.IN_POCKET.value,
+}
+
 
 class SemanticPropTracker:
     """Per-prop semantic state timelines from compiler events."""
@@ -1482,6 +1499,7 @@ class SemanticPropTracker:
         self.transitions: list[dict] = []
         self._initial: dict = {}
         self._initial_inferred: dict = {}
+        self._initial_declared: dict = {}
         self._initial_container: dict = {}
         self._loc_changes: dict = {}
         self._holder_changes: dict = {}
@@ -1500,6 +1518,11 @@ class SemanticPropTracker:
 
     def initial_inferred(self, pid) -> bool:
         return bool(self._initial_inferred.get(pid))
+
+    def initial_declared(self, pid) -> bool:
+        """True when the initial location came from the script's
+        declared INITIAL_STATE rather than event inference."""
+        return bool(self._initial_declared.get(pid))
 
     def location_at(self, pid, t):
         if pid not in self._props:
@@ -1572,6 +1595,23 @@ class SemanticPropTracker:
         return sorted(froms)[0]
 
     def _build(self, events):
+        # Declared initials seed FIRST, for every prop -- including
+        # props with no events in this tracker (a per-shot tracker
+        # sees one shot's events; a prop resting unstaged in that
+        # shot still starts where the script put it). _set_initial
+        # is first-writer-wins, so event inference can never
+        # overwrite a declaration; the running location in
+        # _build_prop still revises from events, silently on the
+        # first revision (see loc_declared there).
+        for pid, prop in self._props.items():
+            initial, _supported = declared_fields(prop)
+            if not initial:
+                continue
+            rest = classify_initial_state(initial)["rest"]
+            loc = _DECLARED_REST_LOCATIONS.get(rest)
+            if loc is not None:
+                self._set_initial(pid, loc, inferred=False)
+                self._initial_declared[pid] = True
         ordered = sorted(
             (e for e in events if isinstance(e, dict)),
             key=lambda e: (float(e.get("start_time", 0.0)),
@@ -1592,7 +1632,15 @@ class SemanticPropTracker:
                      else PropContainer.NOT_APPLICABLE.value)
         self._initial_container[pid] = container
         cont_changes: list = []
-        loc = None
+        # The running location starts at the declared initial
+        # when one was seeded: a TAKE's from-state is then the
+        # script's stated rest, not an alphabetical guess. The
+        # declaration describes the STORY start, so the first
+        # event-driven revision is silent (loc_declared): the
+        # prop legitimately moved since the story began. Later
+        # revisions warn exactly as before.
+        loc = self._initial.get(pid)
+        loc_declared = bool(self._initial_declared.get(pid))
         definitive = False
         holder = None
         loc_changes: list = []
@@ -1634,10 +1682,12 @@ class SemanticPropTracker:
                              PropLocation.IN_TRANSIT.value):
                     pass
                 elif not definitive:
-                    self._warn(pid, aid,
-                               f"revised inferred location {loc} to "
-                               f"{held_loc} for {action}")
+                    if not loc_declared:
+                        self._warn(pid, aid,
+                                   f"revised inferred location {loc} to "
+                                   f"{held_loc} for {action}")
                     loc = held_loc
+                    loc_declared = False
                 elif has_sem:
                     raise ForbiddenPropTransition(
                         f"prop {pid!r}: {action} requires a held prop "
@@ -1671,7 +1721,8 @@ class SemanticPropTracker:
                          PropLocation.ON_GROUND.value)
                 from_loc, gap = self._resolve(
                     pid, aid, sem, loc, definitive, froms, held_loc,
-                    has_sem, prev_sem, prev_shot, shot)
+                    has_sem, prev_sem, prev_shot, shot,
+                    declared=loc_declared)
                 if from_loc is None:
                     continue
                 _grasp_u = 0.30 if sem == "SHIELD" \
@@ -1685,6 +1736,7 @@ class SemanticPropTracker:
                      "from": from_loc, "to": held_loc, "gap": gap})
                 loc = held_loc
                 definitive = True
+                loc_declared = False
                 prev_sem, prev_shot = sem, shot
                 continue
             froms = tuple(f for (f, a) in PROP_TRANSITIONS
@@ -1697,7 +1749,8 @@ class SemanticPropTracker:
                 continue
             resolved, gap = self._resolve(
                 pid, aid, sem, loc, definitive, froms, held_loc,
-                has_sem, prev_sem, prev_shot, shot)
+                has_sem, prev_sem, prev_shot, shot,
+                declared=loc_declared)
             if resolved is None:
                 continue
             loc = resolved
@@ -1761,6 +1814,7 @@ class SemanticPropTracker:
                  "from": loc, "to": to, "gap": gap})
             loc = to
             definitive = True
+            loc_declared = False
             prev_sem, prev_shot = sem, shot
         self._loc_changes[pid] = sorted(loc_changes,
                                         key=lambda c: c[0])
@@ -1770,11 +1824,17 @@ class SemanticPropTracker:
                                               key=lambda c: c[0])
 
     def _resolve(self, pid, aid, sem, loc, definitive, froms,
-                 held_loc, has_sem, prev_sem, prev_shot, shot):
+                 held_loc, has_sem, prev_sem, prev_shot, shot,
+                 declared=False):
         """Resolve the current location against a transition's
         from-states. Returns (location, gap) or (None, False) for a
         tolerated redundant completion. Raises on definitive
-        contradictions in semantic-typed events."""
+        contradictions in semantic-typed events. ``declared``
+        marks a location seeded from the script's INITIAL_STATE:
+        the first revision from it is silent (the gap flag on
+        the transition records the assumption) because a
+        declaration describes the story start, not this scene.
+        """
         if loc is None:
             resolved = self._infer_from(froms, held_loc)
             self._set_initial(pid, resolved, inferred=True)
@@ -1783,9 +1843,10 @@ class SemanticPropTracker:
             return loc, False
         if not definitive:
             resolved = self._infer_from(froms, held_loc)
-            self._warn(pid, aid,
-                       f"location gap: assumed {resolved} for {sem} "
-                       f"after inferred {loc}")
+            if not declared:
+                self._warn(pid, aid,
+                           f"location gap: assumed {resolved} for {sem} "
+                           f"after inferred {loc}")
             return resolved, True
         if (sem == "RECEIVE_PROP" and prev_sem in ("HAND_OVER", "GIVE")
                 and prev_shot == shot):
@@ -2588,6 +2649,16 @@ GEOMETRY_FOOTPRINTS = {
     "chain": (30.0, 170.0),
     "stone": (76.0, 76.0),
     "boulder": (96.0, 100.0),
+    # Cycle 15 legacy kinds: footprints sized to the shape, not
+    # the 76x50 default -- tall props draw tall, wide props wide.
+    "broom": (76.0, 170.0),
+    "bottle": (56.0, 96.0),
+    "talisman": (48.0, 96.0),
+    "pillar": (96.0, 180.0),
+    "palm": (110.0, 96.0),
+    "table": (150.0, 70.0),
+    "spear": (76.0, 170.0),
+    "horse": (170.0, 120.0),
 }
 
 
