@@ -87,14 +87,21 @@ class TestClassifyUnsupported(unittest.TestCase):
         # hình thành" (storm clouds form) is a weather phenomenon
         # and now vetoes to ENVIRONMENT via the "mây" phenomenon
         # subject instead of falling through as a vocabulary gap.
-        # Verified by old-vs-new entry diff: exactly this one
-        # entry changed class; events stay 120, total stays 49.
+        # VOCABULARY_GAP 28 -> 27, ROUTED 15 -> 18, CONSTRAINT
+        # 6 -> 4 (Cycle 18, 2026-11-17; caught by the Cycle-19
+        # slice -- Cycle 18's slice did not include this module):
+        # the two "Match cut sang Zeus..." transition notes now
+        # route to CAMERA via the transition-phrase rules instead
+        # of counting as CONSTRAINT staging notes, and one more
+        # phenomenon sentence routes to ENVIRONMENT. Events stay
+        # 120, total stays 49; the CONSTRAINT class now holds
+        # only the 4 genuine negative/composition notes.
         _pkg, _events, unsupported = _compile(
             "zeus_ep01_fall_of_cronus")
         result = classify_unsupported(
             unsupported, _package("zeus_ep01_fall_of_cronus"))
         self.assertEqual(result["counts"], {
-            "VOCABULARY_GAP": 28, "CONSTRAINT": 6, "ROUTED": 15})
+            "VOCABULARY_GAP": 27, "CONSTRAINT": 4, "ROUTED": 18})
         self.assertEqual(len(result["entries"]), 49)
         self.assertTrue(result["warnings"])
 
@@ -123,7 +130,12 @@ class TestClassifyUnsupported(unittest.TestCase):
                 entry)
         constraints = [e["directive_text"]
                        for e in by_class["CONSTRAINT"]]
-        self.assertTrue(any("Match cut" in t for t in constraints))
+        routed = [e["directive_text"]
+                  for e in by_class["ROUTED"]]
+        # Cycle 18: match cuts route to the camera stage (ROUTED),
+        # not CONSTRAINT -- a transition note is a camera
+        # instruction, not a non-staging note.
+        self.assertTrue(any("Match cut" in t for t in routed))
         self.assertTrue(any(t.strip().startswith("Không")
                             for t in constraints))
         # Phase 2 (2026-11-17): no staged expressions remain — the

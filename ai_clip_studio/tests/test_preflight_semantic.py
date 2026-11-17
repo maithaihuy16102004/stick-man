@@ -34,10 +34,11 @@ class TestSemanticPreflightRealScripts(unittest.TestCase):
                 set(by_name),
                 {"semantic_conflicts", "scene_graph", "prop_states",
                  "prop_state_validation", "prop_kinds",
-                 "actor_resolution"})
-            # actor_resolution is the 5th check (sprint section 6):
-            # a classified action with no resolvable actor fails
-            # preflight; both real scripts resolve every actor.
+                 "actor_resolution", "unsupported_action_gate"})
+            # actor_resolution fails preflight on a classified
+            # action with no resolvable actor; both real scripts
+            # resolve every actor. unsupported_action_gate (Cycle
+            # 19) passes without a QA-block mandate.
             for check in checks:
                 self.assertTrue(check.passed, check.detail)
             # Zeus 77/53: 62/50 (regression matrix 2026-11-12) +3

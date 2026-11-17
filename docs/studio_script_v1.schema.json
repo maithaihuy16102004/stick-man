@@ -275,6 +275,9 @@
           "description": "Parsed DURATION in seconds; same value as duration.",
           "type": "number"
         },
+        "disclaimer": {
+          "type": "string"
+        },
         "fields": {
           "$ref": "#/$defs/verbatimFields"
         },
@@ -291,10 +294,16 @@
         "style": {
           "type": "string"
         },
+        "subtitle": {
+          "type": "string"
+        },
         "text": {
           "type": "string"
         },
         "text_language": {
+          "type": "string"
+        },
+        "title": {
           "type": "string"
         }
       },
@@ -310,6 +319,9 @@
         "duration_sec",
         "bgm",
         "sfx",
+        "title",
+        "subtitle",
+        "disclaimer",
         "fields"
       ],
       "type": "object"
@@ -555,6 +567,13 @@
       ],
       "type": "string"
     },
+    "memeMode": {
+      "enum": [
+        "CONTEXT_AWARE",
+        "NONE"
+      ],
+      "type": "string"
+    },
     "meta": {
       "additionalProperties": false,
       "properties": {
@@ -594,6 +613,9 @@
         "meme_policy": {
           "$ref": "#/$defs/memePolicy"
         },
+        "meme_mode": {
+          "$ref": "#/$defs/memeMode"
+        },
         "primary_character": {
           "anyOf": [
             {
@@ -615,6 +637,17 @@
             }
           ],
           "description": "Null when the PROJECT header is absent (unspecified, SPEC §4); no upstream default is inherited."
+        },
+        "protagonist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "PROTAGONIST block id; must reference a declared CHARACTER (SPEC §16), null when absent. Supplies the first-person primary identity when no PRIMARY_CHARACTER / NARRATION_ROLE declares it."
         },
         "project_fields": {
           "$ref": "#/$defs/verbatimFields"
@@ -714,8 +747,10 @@
         "tone",
         "meme_policy",
         "meme_max_per_minute",
+        "meme_mode",
         "storytelling_mode",
         "primary_character",
+        "protagonist",
         "external_narrator",
         "project_id",
         "title",

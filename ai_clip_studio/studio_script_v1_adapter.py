@@ -170,6 +170,13 @@ from .costume_system import (
     costume_id_from_fields,
     costume_palette_from_fields,
 )
+from .constraint_specs import (
+    character_meme_veto,
+    inscription_spec,
+    meme_slot,
+    meme_vetoed,
+    popup_spec,
+)
 from .gemini_client import (
     GeminiClient,
     GeminiError,
@@ -521,24 +528,47 @@ def _detect_first_person(data: dict) -> dict:
     Checks the top-level keys and the meta dict (both placements are
     tolerated while the parser contract settles). Enabled when the
     storytelling mode starts with FIRST_PERSON, when the external
-    narrator is explicitly NONE, or when a primary character is
-    declared.
+    narrator is explicitly NONE, when a primary character is
+    declared, or when a character declares NARRATION_ROLE
+    FIRST_PERSON. The primary identity resolves in precedence
+    order: explicit PRIMARY_CHARACTER, then the NARRATION_ROLE
+    character (the narrator -- first-person pronouns refer to
+    the narrator, never to a non-narrating protagonist), then
+    the PROTAGONIST id. PROTAGONIST alone never enables
+    first-person mode: a third-person story may name its lead.
+    The returned primary is the declared id/name; adapt_document
+    resolves it to the character identity form below.
     """
     meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
     mode = str(data.get("storytelling_mode") or meta.get("storytelling_mode")
                or "")
     primary = str(data.get("primary_character")
                   or meta.get("primary_character") or "")
+    protagonist = str(data.get("protagonist")
+                      or meta.get("protagonist") or "")
     external = data.get("external_narrator", meta.get("external_narrator"))
     external_text = "" if external is None else str(external)
+    narrator_id = ""
+    for char in data.get("characters") or []:
+        if not isinstance(char, dict):
+            continue
+        fields = char.get("fields")
+        role = ""
+        if isinstance(fields, dict):
+            role = str(fields.get("NARRATION_ROLE") or "")
+        if role.strip().upper().startswith("FIRST_PERSON"):
+            narrator_id = str(char.get("id") or char.get("name") or "")
+            break
     enabled = (mode.strip().upper().startswith("FIRST_PERSON")
                or external_text.strip().upper() == "NONE"
-               or bool(primary.strip()))
+               or bool(primary.strip())
+               or bool(narrator_id))
     return {
         "enabled": enabled,
         "storytelling_mode": mode or None,
-        "primary_character": primary or None,
+        "primary_character": primary or narrator_id or protagonist or None,
         "external_narrator": external_text or None,
+        "protagonist": protagonist or None,
     }
 
 
@@ -663,6 +693,26 @@ def _effective_camera_movement(shot: dict) -> tuple[str, str | None]:
 
 _SUBJECT_SPLIT_RE = re.compile(
     r"\s*(?:[,;+&]|\band\b|\bvà\b)\s*", re.IGNORECASE)
+
+
+def _subject_locations(raw_subject: str, loc_display: dict
+                       ) -> list[str]:
+    """Declared LOCATION ids named in a shot's SUBJECT field.
+
+    Order-preserving, deduplicated. A location subject is an
+    establishing-shot reference only: it never joins the cast
+    (``_subject_counterpart`` ignores non-character tokens) and
+    no character is staged for it.
+    """
+    found: list[str] = []
+    for token in _SUBJECT_SPLIT_RE.split(raw_subject or ""):
+        token = token.strip()
+        if not token:
+            continue
+        loc_id = loc_display.get(_normalize_name(token))
+        if loc_id is not None and loc_id not in found:
+            found.append(loc_id)
+    return found
 
 
 def _subject_counterpart(shot: dict, shot_speakers: list[str],
@@ -906,6 +956,16 @@ def _adapt_document(doc) -> tuple[dict, dict]:
     locations = data.get("locations") or []
     props_data = data.get("props") or []
 
+    # Per-character meme vetoes (CONSTRAINT bullets, e.g. "No meme
+    # distortion"): annotated onto the declared entries so the
+    # package carries them in v1_characters for the producers.
+    for _char in declared:
+        if isinstance(_char, dict):
+            _fields = _char.get("fields")
+            _char["meme_veto"] = character_meme_veto(
+                _fields.get("CONSTRAINT") if isinstance(_fields, dict)
+                else None)
+
     # Character lookup: normalised name / identity_id / block id ->
     # display name. Built before the cast loop (primary resolution).
     char_display: dict[str, str] = {}
@@ -918,9 +978,26 @@ def _adapt_document(doc) -> tuple[dict, dict]:
             if key:
                 char_display[_normalize_name(str(key))] = display
                 char_identity[_normalize_name(str(key))] = identity
+
+    # Location lookup: normalised name / block id -> declared id.
+    # SUBJECT may name locations (establishing-shot reference);
+    # the directive carries them as subject_locations, never as
+    # cast members.
+    loc_display: dict[str, str] = {}
+    for loc in locations:
+        for key in (loc.get("name"), loc.get("id")):
+            if key:
+                loc_display[_normalize_name(str(key))] = loc.get("id")
     primary_display = ""
     if first_person["primary_character"]:
         primary_display = char_display.get(
+            _normalize_name(first_person["primary_character"]),
+            first_person["primary_character"])
+        # The compiler uses primary_character as an event actor_id,
+        # so it must be in identity form (char_map values), not
+        # the declared id/name form: resolve through the same
+        # lookup, keeping the raw string when nothing matches.
+        first_person["primary_character"] = char_identity.get(
             _normalize_name(first_person["primary_character"]),
             first_person["primary_character"])
 
@@ -1521,6 +1598,8 @@ def _adapt_document(doc) -> tuple[dict, dict]:
                              if lid in speaker_by_id]
             subject, counterpart, subject_note = _subject_counterpart(
                 sh, shot_speakers, eff_type, char_display)
+            subject_locations = _subject_locations(
+                _text_value(sh.get("subject")), loc_display)
             if subject_note:
                 shot_notes.append(
                     f"scene {number} shot {shot_id}: {subject_note}")
@@ -1556,6 +1635,14 @@ def _adapt_document(doc) -> tuple[dict, dict]:
             first_ordinal = line_index.get(shot_line_ids[0]) \
                 if shot_line_ids else None
             camera_text = _text_value(sh.get("camera"))
+            # CONSTRAINT-bullet specs (crawl pop-up, meme slot/veto,
+            # inscription): interpreted generally from the shot's
+            # CONSTRAINT bullets; None/False when the shot declares
+            # nothing. Inscription same_as links resolve after all
+            # directives exist (see the resolution pass below).
+            _shot_fields = sh.get("fields") \
+                if isinstance(sh.get("fields"), dict) else {}
+            _shot_constraints = _shot_fields.get("CONSTRAINT")
             shot_directives.append({
                 "scene": number,
                 "line_index": first_ordinal,
@@ -1564,6 +1651,7 @@ def _adapt_document(doc) -> tuple[dict, dict]:
                 "camera_movement": eff_move,
                 "subject": subject,
                 "counterpart": counterpart,
+                "subject_locations": subject_locations,
                 "srs_side": srs_side,
                 "shot_id": shot_id,
                 "camera": camera_text,
@@ -1572,6 +1660,10 @@ def _adapt_document(doc) -> tuple[dict, dict]:
                 "location_override": sh.get("location_override"),
                 "trigger": sh.get("trigger") or None,
                 "character_view": _shot_character_view(sh),
+                "popup_spec": popup_spec(_shot_constraints),
+                "meme_slot": meme_slot(_shot_constraints, shot_id),
+                "meme_veto": meme_vetoed(_shot_constraints),
+                "inscription": inscription_spec(_shot_constraints),
             })
         # Scene-default directive (only with explicit camera info).
         scene_camera = _text_value(sc.get("camera"))
@@ -1596,7 +1688,41 @@ def _adapt_document(doc) -> tuple[dict, dict]:
                 "location_override": None,
                 "trigger": None,
                 "character_view": None,
+                "popup_spec": None,
+                "meme_slot": None,
+                "meme_veto": False,
+                "inscription": None,
             })
+
+    # Inscription same_as resolution: a shot whose CONSTRAINT says
+    # "same inscription as <shot>" inherits that shot's inscription
+    # text VERBATIM (the renderer then draws byte-identical
+    # textures). Chained links resolve by bounded fixpoint; a link
+    # that never resolves (missing source, cycle) is flagged on
+    # the spec, never invented: the renderer skips a text-less
+    # inscription.
+    _by_shot_id = {d.get("shot_id"): d for d in shot_directives
+                   if d.get("shot_id")}
+    for _ in range(len(shot_directives) + 1):
+        _progress = False
+        for _directive in shot_directives:
+            _spec = _directive.get("inscription")
+            if not isinstance(_spec, dict) or _spec.get("text"):
+                continue
+            _source_id = _spec.get("same_as")
+            _source = _by_shot_id.get(_source_id) if _source_id else None
+            _source_spec = (_source or {}).get("inscription")
+            if isinstance(_source_spec, dict) and _source_spec.get("text"):
+                _spec["text"] = _source_spec["text"]
+                _spec["resolved_from"] = _source_id
+                _progress = True
+        if not _progress:
+            break
+    for _directive in shot_directives:
+        _spec = _directive.get("inscription")
+        if (isinstance(_spec, dict) and not _spec.get("text")
+                and _spec.get("same_as")):
+            _spec["unresolved_same_as"] = True
 
     # --- Props -------------------------------------------------------
     taken_ids: set[str] = set()

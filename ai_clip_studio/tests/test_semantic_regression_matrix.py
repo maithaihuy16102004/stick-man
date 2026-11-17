@@ -843,15 +843,17 @@ class TestETestUnseenScriptEndToEnd(unittest.TestCase):
             unsupported=cls.unsupported)
         cls.shots, cls.timed, _ = _plan_with_spans(cls.pkg, 5)
 
-    def test_preflight_passes_all_five_checks(self):
-        # Five checks since the integration sprint (section 6,
-        # 2026-11-13): actor_resolution joins the original four.
-        # The fixture resolves every classified actor.
+    def test_preflight_passes_all_seven_checks(self):
+        # Seven checks since Cycle 19 (2026-11-17):
+        # unsupported_action_gate joins the six from Cycle 14.
+        # The fixture resolves every classified actor and
+        # declares no BLOCK_DRAFT mandate, so the gate passes.
         by_name = {c.name: c for c in self.checks}
         self.assertEqual(
             set(by_name),
             {"semantic_conflicts", "scene_graph", "prop_states",
-             "prop_kinds", "actor_resolution"})
+             "prop_state_validation", "prop_kinds",
+             "actor_resolution", "unsupported_action_gate"})
         for check in self.checks:
             self.assertTrue(check.passed, check.detail)
 

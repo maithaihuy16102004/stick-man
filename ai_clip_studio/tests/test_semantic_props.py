@@ -508,6 +508,53 @@ class DeclaredInitialTest(unittest.TestCase):
              for t in tracker.transitions],
             [("BEND_PICK", "ON_GROUND", "HELD_RIGHT", False)])
 
+    def test_close_on_declared_surface_prop_is_legal(self):
+        # Cycle 19: generic CLOSE is a state verb, not a hold
+        # verb -- closing a furnace lid while the furnace rests
+        # on the floor must not raise "requires a held prop".
+        # The location stays put; no transition is recorded.
+        tracker = SemanticPropTracker(
+            [self._prop("p1", "Resting")],
+            [self._event("CLOSE", "CLOSE")])
+        self.assertEqual(tracker.initial_location("p1"), "ON_GROUND")
+        self.assertEqual(tracker.location_at("p1", 5.0), "ON_GROUND")
+        self.assertEqual(tracker.transitions, [])
+        self.assertEqual(tracker.warnings, [])
+
+    def test_open_on_declared_surface_prop_is_legal(self):
+        tracker = SemanticPropTracker(
+            [self._prop("p1", "Resting")],
+            [self._event("OPEN", "OPEN")])
+        self.assertEqual(tracker.location_at("p1", 5.0), "ON_GROUND")
+        self.assertEqual(tracker.transitions, [])
+
+    def test_close_after_definitive_surface_move_is_legal(self):
+        # The exact V5 shape: a prior event makes the surface
+        # location definitive (RELEASE), then CLOSE still must
+        # not raise -- the held requirement never applied to
+        # generic CLOSE, definitive or not.
+        tracker = SemanticPropTracker(
+            [self._prop("p1", "Resting")],
+            [self._event("RELEASE", "RELEASE_PROP", aid="A1"),
+             self._event("CLOSE", "CLOSE", start=1.0, end=2.0,
+                         aid="A2")])
+        self.assertEqual(tracker.location_at("p1", 5.0), "ON_GROUND")
+        self.assertNotIn("CLOSE", [t["action"]
+                                   for t in tracker.transitions])
+
+    def test_wallet_close_still_requires_held(self):
+        # The wallet verbs keep the held requirement: a wallet
+        # is inherently hand-held, and Ep1's take-open sequence
+        # relies on it. The raise needs a definitive non-held
+        # location, so a prior RELEASE arms it (the V5 shape).
+        with self.assertRaises(ForbiddenPropTransition) as ctx:
+            SemanticPropTracker(
+                [self._prop("p1", "Resting")],
+                [self._event("RELEASE", "RELEASE_PROP", aid="A1"),
+                 self._event("CLOSE_WALLET", "CLOSE_WALLET",
+                             start=1.0, end=2.0, aid="A2")])
+        self.assertIn("requires a held prop", str(ctx.exception))
+
     def test_first_revision_from_declaration_is_silent(self):
         # A HOLD verb with no take: the running state revises to
         # held without a warning (the declaration is the story
