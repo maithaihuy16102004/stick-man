@@ -126,9 +126,23 @@ class AudioEventPlan:
         }
 
 
+def _serious_keyword_patterns() -> list["re.Pattern[str]"]:
+    # Word-boundary matching (Round 26 fix): the old substring test
+    # matched "mộ" inside "một", so the guard fired on virtually
+    # every Vietnamese script and no meme could ever be inserted.
+    # Lookarounds (not \b) keep multi-word phrases ("tử vong")
+    # matching as whole phrases while "một", "chết" inside a longer
+    # word, etc. do not fire. Unicode \w covers Vietnamese letters.
+    return [re.compile(r"(?<!\w)" + re.escape(k) + r"(?!\w)")
+            for k in SERIOUS_KEYWORDS]
+
+
+_SERIOUS_PATTERNS = _serious_keyword_patterns()
+
+
 def is_serious_scene(script_text: str) -> bool:
-    text = script_text.lower()
-    return any(k in text for k in SERIOUS_KEYWORDS)
+    text = (script_text or "").lower()
+    return any(p.search(text) for p in _SERIOUS_PATTERNS)
 
 
 def resolve_meme(
@@ -150,8 +164,15 @@ def resolve_meme(
     if catalog is None:
         return {"inserted": False, "reason": "no meme catalog available"}
     memes = catalog.get("memes", [])
+    wanted = tag.strip().lower()
+    wanted_slug = wanted.replace(" ", "_").replace("-", "_")
     for meme in memes:
-        if tag.lower() in (meme.get("slug", ""), meme.get("id", ""), meme.get("title", "").lower()):
+        slug = str(meme.get("slug", "")).lower()
+        tags = [str(t).lower()
+                for t in (meme.get("tags") or [])]
+        if wanted in (slug, str(meme.get("id", "")).lower(),
+                      str(meme.get("title", "")).lower(), *tags) \
+                or wanted_slug == slug.replace("-", "_"):
             return {"inserted": True, "meme_id": meme.get("id"),
                     "filename": meme.get("filename"), "gain_db": -12.0}
     return {"inserted": False, "reason": f"meme {tag!r} not in catalog — no substitute"}
@@ -274,8 +295,12 @@ def intensity_offset(intensity: str | None) -> float:
 #: in audio_plan.json for every rendered segment. There are no SFX
 #: asset files in this pipeline: everything here is synthesised
 #: noise/tones, and the label says so. Sounds with no honest
-#: synthesis (bells, fanfare, crowd roar, bugle, shouting, ...) have
-#: NO entry here and are reported unmapped, never substituted.
+#: synthesis (fanfare, bugle, shouting, ...) have NO entry here and
+#: are reported unmapped, never substituted. Chimes, cheers,
+#: neighs and similar hard sounds DO have entries since Round 28,
+#: as labelled approximations — the script's cues must sound, and
+#: a labelled approximation the director can hear and judge beats
+#: silence.
 SYNTHESIS_MAP: dict[str, dict[str, Any]] = {
     "knock": {
         "duration_default": 0.4, "category": "foley",
@@ -400,6 +425,18 @@ SYNTHESIS_MAP: dict[str, dict[str, Any]] = {
                   "[1:a]afade=t=out:st=0:d={fade_d},volume=0.8[t];"
                   "[n][t]amix=inputs=2:normalize=0[out]",
     },
+    "pop": {
+        "duration_default": 0.25, "category": "foley",
+        "base_gain_db": -10.0,
+        "method": "synthesised: pop (700 Hz sine pip, fast decay) "
+                  "+ 30 ms bandpassed noise click (ffmpeg lavfi)",
+        "inputs": ["sine=frequency=700:duration={dur}",
+                   "anoisesrc=color=white:duration={dur}:seed={seed}"],
+        "filter": "[0:a]afade=t=out:st=0:d=0.12,volume=0.9[p];"
+                  "[1:a]bandpass=f=2500:width_type=h:width=1500,"
+                  "afade=t=out:st=0:d=0.03,volume=0.5[n];"
+                  "[p][n]amix=inputs=2:normalize=0[out]",
+    },
     "footstep": {
         "duration_default": 0.18, "category": "foley",
         "base_gain_db": -18.0,
@@ -513,6 +550,281 @@ SYNTHESIS_MAP: dict[str, dict[str, Any]] = {
                   "[a][b][c]amix=inputs=3:normalize=0,"
                   "afade=t=out:st={fade_st}:d={fade_d}[out]",
     },
+    # --- Round 28 (professional-studio bar): the script's SFX and
+    # ambience kinds that used to report unmapped. Every recipe is
+    # an honest lavfi approximation and its method label says so;
+    # nothing here claims to be a recording.
+    "sigh": {
+        "duration_default": 0.9, "category": "foley",
+        "base_gain_db": -16.0,
+        "method": "synthesised: soft sigh approximation (breathy "
+                  "pink-noise exhale, bandpass 900 Hz, slow attack "
+                  "and decay, ffmpeg lavfi) — not a recorded sigh",
+        "inputs": ["anoisesrc=color=pink:duration={dur}:seed={seed}"],
+        "filter": "[0:a]bandpass=f=900:width_type=h:width=1200,"
+                  "afade=t=in:st=0:d=0.25,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.5[out]",
+    },
+    "fruit_bite": {
+        "duration_default": 0.3, "category": "foley",
+        "base_gain_db": -12.0,
+        "method": "synthesised: fruit-bite crunch approximation "
+                  "(gated bandpassed noise burst at 14 Hz + a 120 Hz "
+                  "thump, ffmpeg lavfi) — not a recorded bite",
+        "inputs": ["anoisesrc=color=white:duration={dur}:seed={seed}",
+                   "sine=frequency=120:duration={dur}"],
+        "filter": "[0:a]bandpass=f=3000:width_type=h:width=2500,"
+                  "tremolo=f=14:d=0.85,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.8[n];"
+                  "[1:a]afade=t=out:st=0:d={fade_d},volume=0.5[t];"
+                  "[n][t]amix=inputs=2:normalize=0[out]",
+    },
+    "water_splash": {
+        "duration_default": 0.7, "category": "foley",
+        "base_gain_db": -14.0,
+        "method": "synthesised: water-splash approximation "
+                  "(lowpassed noise burst + 100 Hz thump, ffmpeg "
+                  "lavfi) — not a recorded splash",
+        "inputs": ["anoisesrc=color=white:duration={dur}:seed={seed}",
+                   "sine=frequency=100:duration={dur}"],
+        "filter": "[0:a]lowpass=f=3000,afade=t=in:st=0:d=0.03,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.7[n];"
+                  "[1:a]afade=t=out:st=0:d={fade_d},volume=0.5[t];"
+                  "[n][t]amix=inputs=2:normalize=0[out]",
+    },
+    "water_lap": {
+        "duration_default": 1.2, "category": "foley",
+        "base_gain_db": -18.0,
+        "method": "synthesised: water-lapping approximation (lowpassed "
+                  "pink noise with a slow 1.1 Hz swell, ffmpeg lavfi) "
+                  "— not recorded water",
+        "inputs": ["anoisesrc=color=pink:duration={dur}:seed={seed}"],
+        "filter": "[0:a]lowpass=f=600,tremolo=f=1.1:d=0.6,"
+                  "afade=t=in:st=0:d=0.2,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.5[out]",
+    },
+    "chime": {
+        "duration_default": 1.4, "category": "foley",
+        "base_gain_db": -14.0,
+        "method": "synthesised: magical-chime approximation (three "
+                  "bell partials 1568/2093/2637 Hz decaying across "
+                  "the strike, ffmpeg lavfi) — not a recorded bell",
+        "inputs": ["sine=frequency=1567.98:duration={dur}",
+                   "sine=frequency=2093.0:duration={dur}",
+                   "sine=frequency=2637.0:duration={dur}"],
+        "filter": "[0:a]afade=t=out:st=0:d={dur},volume=0.5[p0];"
+                  "[1:a]afade=t=out:st=0:d={dur},volume=0.35[p1];"
+                  "[2:a]afade=t=out:st=0:d={dur},volume=0.25[p2];"
+                  "[p0][p1][p2]amix=inputs=3:normalize=0[out]",
+    },
+    "cloud_rush": {
+        "duration_default": 1.0, "category": "foley",
+        "base_gain_db": -16.0,
+        "method": "synthesised: airy cloud-rush swell (bandpass "
+                  "1400 Hz pink noise swelling in and out, ffmpeg "
+                  "lavfi)",
+        "inputs": ["anoisesrc=color=pink:duration={dur}:seed={seed}"],
+        "filter": "[0:a]bandpass=f=1400:width_type=h:width=1600,"
+                  "afade=t=in:st=0:d=0.35,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.55[out]",
+    },
+    "metallic_resonance": {
+        "duration_default": 1.6, "category": "foley",
+        "base_gain_db": -14.0,
+        "method": "synthesised: metallic-resonance ring (four "
+                  "inharmonic partials 740/1479/2213/2959 Hz decaying "
+                  "across the ring, no strike transient, ffmpeg "
+                  "lavfi) — not a recorded ring",
+        "inputs": ["sine=frequency=740:duration={dur}",
+                   "sine=frequency=1479:duration={dur}",
+                   "sine=frequency=2213:duration={dur}",
+                   "sine=frequency=2959:duration={dur}"],
+        "filter": "[0:a]afade=t=out:st=0:d={dur},volume=0.7[p0];"
+                  "[1:a]afade=t=out:st=0:d={dur},volume=0.45[p1];"
+                  "[2:a]afade=t=out:st=0:d={dur},volume=0.3[p2];"
+                  "[3:a]afade=t=out:st=0:d={dur},volume=0.2[p3];"
+                  "[p0][p1][p2][p3]amix=inputs=4:normalize=0[out]",
+    },
+    "horse_neigh": {
+        "duration_default": 1.1, "category": "foley",
+        "base_gain_db": -14.0,
+        "method": "synthesised: horse-neigh approximation (620 Hz "
+                  "tone with 5.5 Hz vibrato + bandpassed breath "
+                  "noise, ffmpeg lavfi) — not a recorded neigh",
+        "inputs": ["sine=frequency=620:duration={dur}",
+                   "anoisesrc=color=white:duration={dur}:seed={seed}"],
+        "filter": "[0:a]vibrato=f=5.5:d=0.6,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.5[t];"
+                  "[1:a]bandpass=f=900:width_type=h:width=800,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.35[n];"
+                  "[t][n]amix=inputs=2:normalize=0[out]",
+    },
+    "horse_snort": {
+        "duration_default": 0.45, "category": "foley",
+        "base_gain_db": -12.0,
+        "method": "synthesised: horse-snort approximation (short "
+                  "bandpassed noise burst + 110 Hz pulse, ffmpeg "
+                  "lavfi) — not a recorded snort",
+        "inputs": ["anoisesrc=color=white:duration={dur}:seed={seed}",
+                   "sine=frequency=110:duration={dur}"],
+        "filter": "[0:a]bandpass=f=500:width_type=h:width=600,"
+                  "afade=t=out:st=0:d={fade_d},volume=0.8[n];"
+                  "[1:a]afade=t=out:st=0:d={fade_d},volume=0.5[t];"
+                  "[n][t]amix=inputs=2:normalize=0[out]",
+    },
+    "basket_creak": {
+        "duration_default": 0.8, "category": "foley",
+        "base_gain_db": -16.0,
+        "method": "synthesised: basket-creak approximation (170 Hz "
+                  "tone with slow vibrato and 3 Hz tremolo, ffmpeg "
+                  "lavfi) — not a recorded creak",
+        "inputs": ["sine=frequency=170:duration={dur}"],
+        "filter": "[0:a]vibrato=f=2.2:d=0.8,tremolo=f=3:d=0.5,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.5[out]",
+    },
+    "cup_clink": {
+        "duration_default": 0.45, "category": "foley",
+        "base_gain_db": -14.0,
+        "method": "synthesised: ceramic-cup clink (high partials "
+                  "3150/4720 Hz decaying fast + a 30 ms noise click, "
+                  "ffmpeg lavfi) — not a recorded clink",
+        "inputs": ["sine=frequency=3150:duration={dur}",
+                   "sine=frequency=4720:duration={dur}",
+                   "anoisesrc=color=white:duration={dur}:seed={seed}"],
+        "filter": "[0:a]afade=t=out:st=0:d={fade_d},volume=0.6[p0];"
+                  "[1:a]afade=t=out:st=0:d={fade_d},volume=0.4[p1];"
+                  "[2:a]bandpass=f=4000:width_type=h:width=2000,"
+                  "afade=t=out:st=0:d=0.03,volume=0.4[n];"
+                  "[p0][p1][n]amix=inputs=3:normalize=0[out]",
+    },
+    "gourd_rattle": {
+        "duration_default": 0.6, "category": "foley",
+        "base_gain_db": -14.0,
+        "method": "synthesised: gourd-rattle approximation (noise "
+                  "gated at 13 Hz, bandpass 1800 Hz, ffmpeg lavfi) "
+                  "— not a recorded rattle",
+        "inputs": ["anoisesrc=color=white:duration={dur}:seed={seed}"],
+        "filter": "[0:a]bandpass=f=1800:width_type=h:width=1200,"
+                  "tremolo=f=13:d=0.9,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.6[out]",
+    },
+    "thunder": {
+        "duration_default": 2.8, "category": "foley",
+        "base_gain_db": -16.0,
+        "method": "synthesised: distant-thunder approximation (brown "
+                  "noise, lowpass 120 Hz + 38 Hz tone, slow swell "
+                  "and long decay, ffmpeg lavfi) — not recorded "
+                  "thunder",
+        "inputs": ["anoisesrc=color=brown:duration={dur}:seed={seed}",
+                   "sine=frequency=38:duration={dur}"],
+        "filter": "[0:a]lowpass=f=120,afade=t=in:st=0:d=0.5,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.7[n];"
+                  "[1:a]afade=t=in:st=0:d=0.5,"
+                  "afade=t=out:st=0:d={fade_d},volume=0.5[t];"
+                  "[n][t]amix=inputs=2:normalize=0[out]",
+    },
+    "furnace_resonance": {
+        "duration_default": 1.8, "category": "foley",
+        "base_gain_db": -14.0,
+        "method": "synthesised: furnace-resonance drone (55/110 Hz "
+                  "tones + a faint 2200 Hz shimmer, ffmpeg lavfi) — "
+                  "not a recorded furnace",
+        "inputs": ["sine=frequency=55:duration={dur}",
+                   "sine=frequency=110:duration={dur}",
+                   "sine=frequency=2200:duration={dur}"],
+        "filter": "[0:a]afade=t=out:st={fade_st}:d={fade_d},"
+                  "volume=0.5[p0];"
+                  "[1:a]afade=t=out:st={fade_st}:d={fade_d},"
+                  "volume=0.3[p1];"
+                  "[2:a]tremolo=f=0.8:d=0.3,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.08[p2];"
+                  "[p0][p1][p2]amix=inputs=3:normalize=0[out]",
+    },
+    "crowd_cheer": {
+        "duration_default": 1.6, "category": "foley",
+        "base_gain_db": -12.0,
+        "method": "synthesised: crowd-cheer approximation (two "
+                  "bandpassed noise layers swelling up with "
+                  "clap-like tremolo pulsing, ffmpeg lavfi) — not a "
+                  "recorded crowd",
+        "inputs": ["anoisesrc=color=pink:duration={dur}:seed={seed}",
+                   "anoisesrc=color=pink:duration={dur}:seed={seed}"],
+        "filter": "[0:a]bandpass=f=500:width_type=h:width=700,"
+                  "tremolo=f=3.5:d=0.5,afade=t=in:st=0:d=0.3,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.6[n];"
+                  "[1:a]bandpass=f=900:width_type=h:width=900,"
+                  "tremolo=f=4.5:d=0.5,afade=t=in:st=0:d=0.3,"
+                  "afade=t=out:st={fade_st}:d={fade_d},volume=0.4[m];"
+                  "[n][m]amix=inputs=2:normalize=0[out]",
+    },
+    "commotion_bed": {
+        "duration_default": 10.0, "category": "ambience",
+        "base_gain_db": -20.0,
+        "method": "synthesised: agitated-crowd commotion bed "
+                  "(bandpass 500 Hz noise with fast tremolo, ffmpeg "
+                  "lavfi) — not a recorded crowd",
+        "inputs": ["anoisesrc=color=pink:duration={dur}:seed={seed}"],
+        "filter": "[0:a]bandpass=f=500:width_type=h:width=700,"
+                  "tremolo=f=1.3:d=0.5,volume=0.22[out]",
+    },
+    "birds_bed": {
+        "duration_default": 10.0, "category": "ambience",
+        "base_gain_db": -24.0,
+        "method": "synthesised: birdsong bed (sparse sine chirps at "
+                  "three incommensurate rates, 2.3/1.7/3.1 Hz, "
+                  "ffmpeg lavfi) — not recorded birds",
+        "inputs": ["sine=frequency=2900:duration={dur}",
+                   "sine=frequency=3400:duration={dur}",
+                   "sine=frequency=2600:duration={dur}"],
+        "filter": "[0:a]tremolo=f=2.3:d=0.9,volume=0.05[a];"
+                  "[1:a]tremolo=f=1.7:d=0.9,volume=0.04[b];"
+                  "[2:a]tremolo=f=3.1:d=0.9,volume=0.04[c];"
+                  "[a][b][c]amix=inputs=3:normalize=0[out]",
+    },
+    "leaves_bed": {
+        "duration_default": 10.0, "category": "ambience",
+        "base_gain_db": -22.0,
+        "method": "synthesised: rustling-leaves bed (bandpass 3500 "
+                  "Hz noise with 1.8 Hz tremolo, ffmpeg lavfi)",
+        "inputs": ["anoisesrc=color=pink:duration={dur}:seed={seed}"],
+        "filter": "[0:a]bandpass=f=3500:width_type=h:width=2500,"
+                  "tremolo=f=1.8:d=0.45,volume=0.12[out]",
+    },
+    "waterfall_bed": {
+        "duration_default": 10.0, "category": "ambience",
+        "base_gain_db": -20.0,
+        "method": "synthesised: waterfall/river bed (lowpassed "
+                  "broadband noise + a 60 Hz rumble tone, ffmpeg "
+                  "lavfi) — not recorded water",
+        "inputs": ["anoisesrc=color=white:duration={dur}:seed={seed}",
+                   "sine=frequency=60:duration={dur}"],
+        "filter": "[0:a]lowpass=f=2000,volume=0.14[n];"
+                  "[1:a]volume=0.08[t];"
+                  "[n][t]amix=inputs=2:normalize=0[out]",
+    },
+    "waves_bed": {
+        "duration_default": 10.0, "category": "ambience",
+        "base_gain_db": -20.0,
+        "method": "synthesised: ocean-waves bed (lowpassed pink "
+                  "noise with a very slow 0.15 Hz swell, ffmpeg "
+                  "lavfi) — not recorded waves",
+        "inputs": ["anoisesrc=color=pink:duration={dur}:seed={seed}"],
+        "filter": "[0:a]lowpass=f=500,tremolo=f=0.15:d=0.6,"
+                  "volume=0.18[out]",
+    },
+    "stable_bed": {
+        "duration_default": 10.0, "category": "ambience",
+        "base_gain_db": -22.0,
+        "method": "synthesised: quiet-stable bed (lowpassed movement "
+                  "noise + sparse soft 75 Hz thumps, ffmpeg lavfi) "
+                  "— not a recorded stable",
+        "inputs": ["anoisesrc=color=pink:duration={dur}:seed={seed}",
+                   "sine=frequency=75:duration={dur}"],
+        "filter": "[0:a]lowpass=f=300,tremolo=f=0.5:d=0.4,"
+                  "volume=0.12[n];"
+                  "[1:a]tremolo=f=0.5:d=0.7,volume=0.08[t];"
+                  "[n][t]amix=inputs=2:normalize=0[out]",
+    },
 }
 
 #: Engine event -> synthesis kind. character_reaction is deliberately
@@ -533,13 +845,16 @@ ENGINE_EVENT_SYNTH: dict[str, str] = {
 #: bed from its trigger time to the end of its scene.
 BED_KINDS = frozenset(
     {"rain_bed", "crowd_bed", "street_bed", "wind_bed", "room_tone",
-     "crackle_bed", "drip_bed"})
+     "crackle_bed", "drip_bed", "commotion_bed", "birds_bed",
+     "leaves_bed", "waterfall_bed", "waves_bed", "stable_bed"})
 
 #: Kinds an AMBIENCE cue part may fill a scene span with: the bed
 #: kinds, plus span-capable textures (collective footsteps, distant
-#: rumble). Point-only kinds (knock, impact, paper, ...) cannot fill
-#: an ambience span and are reported as unrendered parts.
-_AMBIENCE_SPAN_KINDS = BED_KINDS | {"march_bed", "artillery_rumble"}
+#: rumble, furnace drone). Point-only kinds (knock, impact, paper,
+#: ...) cannot fill an ambience span and are reported as unrendered
+#: parts.
+_AMBIENCE_SPAN_KINDS = BED_KINDS | {"march_bed", "artillery_rumble",
+                                    "furnace_resonance"}
 
 #: Bus short name -> GLOBAL_AUDIO gain key.
 _BUS_GAIN_KEY = {
@@ -570,13 +885,37 @@ def _keyword_hit(norm_text: str, tokens: set[str], keyword: str) -> bool:
     return keyword in tokens
 
 
+#: Exact-part keywords: (synthesis kind, engine event, phrases).
+#: Checked BEFORE _CUE_KEYWORDS, against the WHOLE normalized
+#: part. A bare noun ("crowd", "song", "can") names the sound
+#: itself, but the same token inside a longer phrase must not
+#: steal it: "Massive crowd roar" is a roar, not a murmur; "Tin
+#: can rattle" is a rattle, not a bite; "Temple song" is not a
+#: river. Longer phrases naming these sounds live in the main
+#: table ("crowd movement", "stable ambience", ...).
+_CUE_EXACT_KEYWORDS: tuple[tuple[str, str | None, tuple[str, ...]], ...] = (
+    ("crowd_bed", "crowd murmur", ("crowd",)),
+    ("waterfall_bed", None, ("song",)),
+    ("fruit_bite", None, ("can",)),
+    ("waves_bed", None, ("wave",)),
+    ("birds_bed", None, ("bird",)),
+    ("cloud_rush", None, ("rush",)),
+    ("stable_bed", None, ("stable",)),
+)
 #: Cue-name/TYPE keyword table: (synthesis kind, engine event,
 #: keywords). First match wins, in order — specific rules (paper,
 #: writing, march) precede generic ones (rustle, impact). Matching
 #: runs on accent-stripped text with word boundaries, so "paper"
 #: never matches "paperboy". Anything matching nothing here is
-#: UNMAPPED (bells, fanfare, sirens, bugle, shouting, cheering,
-#: crowd roar, carriage, ...): no entry, no substitute sound.
+#: UNMAPPED (fanfare, sirens, bugle, shouting, carriage, ...): no
+#: entry, no substitute sound. Chimes, cheers, neighs and the other
+#: Round-28 kinds map to honest lavfi approximations whose method
+#: labels say so. Order matters: the Round-28 block precedes
+#: crowd_bed/room_tone (so "Crowd cheers" is a cheer, not a
+#: murmur, and "Court commotion" is a commotion, not room tone),
+#: while furnace/metallic resonance sit AFTER metal_strike (a
+#: hammer strike that rings is a strike, not a free ring) with
+#: furnace before metallic (both share "resonance").
 _CUE_KEYWORDS: tuple[tuple[str, str | None, tuple[str, ...]], ...] = (
     ("knock", "door_contact",
      ("door knock", "knock", "knocking", "go cua")),
@@ -605,9 +944,62 @@ _CUE_KEYWORDS: tuple[tuple[str, str | None, tuple[str, ...]], ...] = (
     ("artillery_rumble", None,
      ("artillery", "rumble", "phao", "distant boom", "boom")),
     ("rain_bed", "rain_start", ("rain", "mua")),
-    ("crowd_bed", "crowd murmur", ("murmur", "murmuring")),
-    ("wind_bed", None, ("wind", "gio")),
-    ("room_tone", None, ("room tone", "room", "indoor", "attic")),
+    # --- Round-28 kinds (see header note on ordering) ---
+    ("sigh", None,
+     ("soft sigh", "sigh", "sighing", "tho dai", "tho dai nhe")),
+    ("fruit_bite", None,
+     ("fruit bite", "bite", "biting", "can trai", "can dao")),
+    ("water_splash", None,
+     ("water splash", "splash", "splashing", "vung nuoc", "nuoc ban")),
+    ("water_lap", None,
+     ("water lapping", "lapping", "lapping against wood", "lap against",
+      "song vo", "nuoc vo")),
+    ("chime", None,
+     ("magical chime", "marking chime", "chime", "chiming",
+      "chuong ngan", "tieng chuong")),
+    ("cloud_rush", None,
+     ("cloud rush", "magical cloud rush", "whoosh",
+      "vuot may", "luot qua")),
+    ("horse_neigh", None,
+     ("horse neigh", "neigh", "neighing", "ngua hi")),
+    ("horse_snort", None,
+     ("horse snort", "snort", "snorting", "phi mui", "khit mui")),
+    ("basket_creak", None,
+     ("basket creak", "creak", "creaking", "cot ket", "keo ket")),
+    ("cup_clink", None,
+     ("cup clink", "ceramic clink", "clink", "clinking",
+      "chen cham", "ly cham")),
+    ("gourd_rattle", None,
+     ("gourd rattle", "rattle", "rattling", "bau lac", "luc lac")),
+    ("thunder", None,
+     ("distant thunder", "thunder", "thunderstorm", "tieng sam")),
+    ("crowd_cheer", None,
+     ("crowd cheers", "crowd cheer", "cheers", "cheering", "cheer",
+      "reo ho", "ho reo")),
+    ("commotion_bed", None,
+     ("court commotion", "commotion", "hubbub", "nao loan", "on ao",
+      "huyen nao")),
+    ("birds_bed", None,
+     ("birds", "birdsong", "bird song", "chim", "tieng chim",
+      "chim hot")),
+    ("leaves_bed", None,
+     ("leaves", "leaf rustle", "rustling leaves", "la cay", "la rung",
+      "la xao")),
+    ("waterfall_bed", None,
+     ("waterfall", "waterfalls", "river", "thac nuoc",
+      "nuoc chay")),
+    ("waves_bed", None,
+     ("waves", "surf", "song bien", "song vo bo")),
+    ("stable_bed", None,
+     ("stable ambience", "horses", "horse stable", "chuong ngua",
+      "tau ngua")),
+    ("crowd_bed", "crowd murmur",
+     ("murmur", "murmuring", "crowd movement", "crowd ambience",
+      "crowd murmur", "dam dong")),
+    ("wind_bed", None, ("wind", "gio", "breeze", "gio nhe", "gio heo")),
+    ("room_tone", None,
+     ("room tone", "room", "indoor", "attic", "court hush",
+      "court ambience", "distant court", "hall", "banquet")),
     ("street_bed", None, ("street", "city", "activity", "soldiers",
                           "village", "distant village")),
     ("soft_rustle", None, ("rustle", "leather")),
@@ -616,6 +1008,11 @@ _CUE_KEYWORDS: tuple[tuple[str, str | None, tuple[str, ...]], ...] = (
       "hammering", "anvil", "clang", "clanging", "metal clang",
       "forge strike", "cai de", "bua", "dap bua", "go bua",
       "tieng bua", "kim loai", "metal")),
+    ("furnace_resonance", None,
+     ("furnace resonance", "furnace", "lo luyen", "lo bat quai")),
+    ("metallic_resonance", None,
+     ("metallic resonance", "metallic ring", "metallic", "resonance",
+      "cong huong kim loai")),
     ("impact", "object_impact",
      ("set down", "dropping", "drop", "drops", "roi", "dat xuong",
       "pickup", "pick up", "impact", "thud")),
@@ -624,8 +1021,13 @@ _CUE_KEYWORDS: tuple[tuple[str, str | None, tuple[str, ...]], ...] = (
 
 def _match_part(part_text: str) -> tuple[str, str | None] | None:
     """Match one (compound-split) cue-name part to a synthesis kind,
-    or None when no honest synthesis exists for it."""
+    or None when no honest synthesis exists for it. Exact-part
+    keywords win first (a bare "crowd" is a murmur bed, but
+    "crowd roar" must not become one); then the main table."""
     norm = _normalize_text(part_text)
+    for kind, engine_event, phrases in _CUE_EXACT_KEYWORDS:
+        if norm in phrases:
+            return (kind, engine_event)
     tokens = set(norm.split())
     for kind, engine_event, keywords in _CUE_KEYWORDS:
         if any(_keyword_hit(norm, tokens, kw) for kw in keywords):
@@ -634,13 +1036,15 @@ def _match_part(part_text: str) -> tuple[str, str | None] | None:
 
 
 _COMPOUND_SPLIT_RE = re.compile(
-    r"\s+(?:and|và)\s+|\s*;\s*|\s*&\s*", re.IGNORECASE)
+    r"\s+(?:and|và)\s+|\s*;\s*|\s*&\s*|,\s*", re.IGNORECASE)
 
 
 def _split_compound(text: str) -> list[str]:
-    """Split a compound cue name ("X and Y") into parts. Each part is
-    mapped independently: mapped parts render, unmapped parts are
-    reported (partial mapping), never substituted."""
+    """Split a compound cue name ("X and Y", "X, Y") into parts. Each
+    part is mapped independently: mapped parts render, unmapped
+    parts are reported (partial mapping), never substituted. Comma
+    lists split too: "Birds, distant village sounds" names two
+    layers, and the old whole-string match silently dropped one."""
     parts = [p.strip() for p in _COMPOUND_SPLIT_RE.split(text or "")]
     return [p for p in parts if p]
 
@@ -1221,7 +1625,9 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
                     timeline_entries: list[dict] | None,
                     rainy_scenes: Any = None,
                     script_text: str = "",
-                    compiled_events: list[dict] | None = None
+                    compiled_events: list[dict] | None = None,
+                    meme_catalog: dict | None = None,
+                    meme_dir: str | Path | None = None,
                     ) -> dict[str, Any]:
     """Resolve V1 audio cues against the measured timeline clock.
 
@@ -1256,7 +1662,12 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
     SFX event in the planner's vocabulary") and never vetoes
     audio-stage mapping. BGM cues always render as a
     clearly-labelled generic sine pad (never reusing SFX event
-    names). MEME cues and VFX cues never render audio. Explicit
+    names). VFX cues never render audio. MEME cues render only
+    through an explicit catalog (``meme_catalog`` + ``meme_dir``):
+    the cue's name resolves via ``resolve_meme`` with every guard
+    in place (serious scene, dialogue overlap, no substitute, scene
+    NONE, MEME_POLICY NONE); without a catalog a MEME cue stays
+    unrendered with the historical reason. Explicit
     NONE suppresses that kind only when the scene carries no real
     cues of the kind (scene-wide NONE); a scene flag coexisting
     with real cues is shot-scoped NONE collapsed to scene level by
@@ -1274,10 +1685,12 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
     cue fields, mapping, trigger, render status, reasons), timed
     ``segments`` (foley) and ``beds`` (ambience/music) for the
     mixer (every job carries ``cue_id``/``shot_id``/``scene``
-    provenance so NONE-shot attribution is auditable), unmapped/unresolved/NONE lists, scene NONE spans, and
-    the resolved mix gains. ``script_text`` is accepted for the
-    meme-guard context and recorded in the report header; meme
-    decisions do not depend on it (memes never render here).
+    provenance so NONE-shot attribution is auditable), timed
+    ``meme_segments`` (catalog meme placements, empty without a
+    catalog), unmapped/unresolved/NONE lists, scene NONE spans, and
+    the resolved mix gains. ``script_text`` feeds the meme-guard
+    context (serious-scene detection) and is recorded in the
+    report header.
     """
     package = package or {}
     cues = list(cues or [])
@@ -1517,6 +1930,7 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
     reports: list[dict[str, Any]] = []
     segments: list[dict[str, Any]] = []
     beds: list[dict[str, Any]] = []
+    meme_segments: list[dict[str, Any]] = []
     unmapped: list[dict[str, Any]] = []
     unresolved: list[dict[str, Any]] = []
     none_suppressed: list[dict[str, Any]] = []
@@ -1527,6 +1941,7 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
                         "recomputed from the measured clock")
     seen_segments: set[tuple[str, float]] = set()
     seen_beds: set[tuple[str, str, Any, float, float]] = set()
+    seen_memes: set[tuple[str, float]] = set()
     counts: dict[str, dict[str, int]] = {}
 
     # Kinds actually cued per scene. The parser collapses shot-level
@@ -1658,14 +2073,116 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
             none_suppressed.append({"cue": verbatim, "reason": reason})
             _finish("unrendered", [reason])
             continue
-        # Memes are never auto-rendered (existing guards stay).
+        # MEME cues (Round 26): an EXPLICIT script cue renders
+        # through the catalog when one is wired in. Every guard
+        # stays: scene NONE (above), MEME_POLICY NONE, the
+        # serious-scene and dialogue-overlap guards inside
+        # resolve_meme, no substitute for a missing tag, and no
+        # render when the meme file itself is absent. Without a
+        # catalog the historical never-rendered outcome is kept.
         if cue_type == "MEME":
-            reason = ("meme cue — never auto-rendered in this "
-                      "pipeline (no catalog insertion; MEME_NOTE "
-                      "cues are data only)")
-            report["mapping"] = {"status": "never_rendered",
-                                 "reason": reason}
-            _finish("unrendered", [reason])
+            if str(meme_policy or "").strip().upper() == "NONE":
+                reason = ("MEME_POLICY NONE — explicit prohibition, "
+                          "no meme renders")
+                report["mapping"] = {"status": "suppressed",
+                                     "reason": reason}
+                _finish("unrendered", [reason])
+                continue
+            if meme_catalog is None:
+                reason = ("meme cue — never auto-rendered in this "
+                          "pipeline (no catalog insertion; MEME_NOTE "
+                          "cues are data only)")
+                report["mapping"] = {"status": "never_rendered",
+                                     "reason": reason}
+                _finish("unrendered", [reason])
+                continue
+            meme_timing = _resolve_sfx_trigger(trigger, scene_no,
+                                               shot_id, structured)
+            report["trigger"] = meme_timing
+            if meme_timing["status"] == "unresolved":
+                reason = meme_timing.get("reason", "unresolvable "
+                                         "trigger (V1E022)")
+                unresolved.append({"cue": verbatim, "reason": reason})
+                _finish("unrendered", [reason])
+                continue
+            at = float(meme_timing["start"])
+            dialogue_windows = list(entry_starts.values())
+            dialogue_active = any(a <= at <= b
+                                  for a, b in dialogue_windows)
+            result = resolve_meme(
+                name, script_text=script_text,
+                dialogue_active=dialogue_active,
+                catalog=meme_catalog)
+            if not result.get("inserted"):
+                reason = str(result.get("reason", "meme refused"))
+                report["mapping"] = {"status": "refused",
+                                     "reason": reason}
+                _finish("unrendered", [reason])
+                continue
+            meme_entry = next(
+                (m for m in meme_catalog.get("memes", [])
+                 if m.get("id") == result.get("meme_id")), None)
+            meme_file: Path | None = None
+            candidates: list[Path] = []
+            if meme_dir is not None and result.get("filename"):
+                candidates.append(Path(meme_dir) / result["filename"])
+            if meme_entry is not None and meme_entry.get("path"):
+                candidates.append(Path(str(meme_entry["path"])))
+            for _cand in candidates:
+                if _cand.is_file():
+                    meme_file = _cand
+                    break
+            if meme_file is None:
+                reason = (f"meme {result.get('meme_id')} file "
+                          f"{result.get('filename')!r} not found — "
+                          "no substitute")
+                report["mapping"] = {"status": "refused",
+                                     "reason": reason}
+                _finish("unrendered", [reason])
+                continue
+            meme_key = (str(result.get("meme_id")),
+                        round(at, 1))
+            meme_gain = result.get("gain_db", -12.0)
+            cue_gain = _cue_get(cue, "gain_db", "GAIN_DB",
+                                default=None)
+            if cue_gain is not None:
+                try:
+                    meme_gain = float(cue_gain)
+                except (TypeError, ValueError):
+                    pass
+            report["mapping"] = {"status": "mapped",
+                                 "source": "meme_catalog",
+                                 "meme_id": result.get("meme_id"),
+                                 "filename": result.get("filename")}
+            meme_reasons = [
+                f"meme {result.get('meme_id')} placed at {at:.2f}s "
+                f"(gain {meme_gain} dB)"]
+            if meme_timing["status"] == "fallback":
+                meme_reasons.append("recorded fallback: "
+                                    + str(meme_timing.get(
+                                        "note", "scene start used")))
+            if meme_key in seen_memes:
+                meme_reasons.append(
+                    "duplicate of an already-placed meme; "
+                    "not doubled")
+                _finish("rendered", meme_reasons)
+                continue
+            seen_memes.add(meme_key)
+            meme_segments.append({
+                "meme_id": result.get("meme_id"),
+                "filename": result.get("filename"),
+                "path": str(meme_file),
+                "at_seconds": at,
+                "duration": (float(meme_entry["duration_s"])
+                             if meme_entry is not None
+                             and meme_entry.get("duration_s")
+                             is not None else None),
+                "gain_db": meme_gain,
+                "cue_id": cue_id, "shot_id": shot_id,
+                "scene": scene_no, "cue_name": name,
+                "event_type": "meme",
+            })
+            _finish("rendered", meme_reasons)
             continue
 
         # ---- mapping ---------------------------------------------
@@ -1694,6 +2211,13 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
         mapping: dict[str, Any] = {"status": "unmapped", "parts": [],
                                    "unmapped_parts": [],
                                    "source": None}
+        # A trait routing that cannot render (character_reaction /
+        # meme, or an engine event with no synthesis) must NOT veto
+        # the audio stage's own keyword mapping: a soft sigh is a
+        # synthesisable breath, not a meme. The block is recorded
+        # and keyword matching runs as the fallback; only when both
+        # fail is the cue unmapped.
+        trait_blocked_reason: str | None = None
         if kind_key == "bgm":
             mapping = {"status": "mapped",
                        "source": ("trait_blocks" if trait_item
@@ -1705,11 +2229,9 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
         elif trait_item is not None and trait_item.get("event"):
             engine_event = str(trait_item["event"])
             if engine_event == "character_reaction":
-                mapping["status"] = "unmapped"
-                mapping["source"] = "trait_blocks"
-                mapping["reason"] = ("trait maps to "
-                                     "character_reaction (meme); "
-                                     "memes are never auto-rendered")
+                trait_blocked_reason = (
+                    "trait maps to character_reaction (meme); "
+                    "memes are never auto-rendered")
             elif engine_event in ENGINE_EVENT_SYNTH:
                 mapping = {"status": "mapped",
                            "source": "trait_blocks",
@@ -1719,12 +2241,10 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
                                       "part_text": name}],
                            "unmapped_parts": []}
             else:
-                mapping["status"] = "unmapped"
-                mapping["source"] = "trait_blocks"
-                mapping["reason"] = (f"trait engine event "
-                                     f"{engine_event!r} has no "
-                                     "synthesis mapping")
-        else:
+                trait_blocked_reason = (
+                    f"trait engine event {engine_event!r} has no "
+                    "synthesis mapping")
+        if mapping["status"] == "unmapped" and kind_key != "bgm":
             match_text = (name + " " + type_text).strip()
             parts = _split_compound(match_text)
             mapped_parts: list[dict[str, Any]] = []
@@ -1747,10 +2267,13 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
                 mapping["status"] = "unmapped"
                 mapping["source"] = "keyword"
                 mapping["unmapped_parts"] = unmapped_parts
-                mapping["reason"] = (
+                reason = (
                     "no honest synthesis mapping for cue name/TYPE "
                     f"{match_text!r} — recorded unmapped, no "
                     "substitute sound")
+                if trait_blocked_reason is not None:
+                    reason = trait_blocked_reason + "; " + reason
+                mapping["reason"] = reason
         report["mapping"] = mapping
 
         # ---- timing ----------------------------------------------
@@ -1785,6 +2308,11 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
                                "cue as unmapped (no engine SFX event "
                                "mapping); audio-stage mapping found "
                                "nothing either")
+        if trait_blocked_reason is not None \
+                and mapping["status"] == "mapped":
+            reasons.append("trait routing blocked this cue "
+                           f"({trait_blocked_reason}); audio-stage "
+                           "keyword mapping applied instead")
         if mapping["status"] != "mapped":
             reasons.append(mapping.get(
                 "reason", "cue is unmapped"))
@@ -2032,6 +2560,7 @@ def resolve_v1_cues(cues: list[Any] | None, *, package: dict | None,
         "cues": reports,
         "segments": segments,
         "beds": beds,
+        "meme_segments": meme_segments,
         "unmapped_cues": unmapped,
         "unresolved_triggers": unresolved,
         "none_suppressed": none_suppressed,

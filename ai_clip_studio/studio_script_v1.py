@@ -257,6 +257,11 @@ LOCATION_KEYS = (
     # Markdown-dialect LOCATION vocabulary: ENVIRONMENT opens a
     # bullet list of layered scene descriptions (SPEC §2.3b).
     "ENVIRONMENT",
+    # Alternate spoken forms of the place name (semicolon-
+    # separated), matched by the deterministic pop-up pass: the
+    # speaker may say "núi Ngũ Hành" where the registry name is
+    # "Ngũ Hành Sơn". Declared, never guessed.
+    "ALIASES",
 )
 
 PROP_KEYS = (
@@ -609,6 +614,7 @@ class ScriptLocation:
     palette: List[str] = field(default_factory=list)
     forbidden: List[str] = field(default_factory=list)
     landmarks: List[str] = field(default_factory=list)
+    aliases: List[str] = field(default_factory=list)
     line: int = 0
     type: str = ""
     fields: Dict[str, Any] = field(default_factory=dict)
@@ -1553,6 +1559,16 @@ class StudioScriptV1Parser:
                 elif kind == "prop_interactions":
                     target["prop"].interactions.extend(
                         _split_csv(bullet_text))
+                elif kind == "scene_ambience":
+                    # Bullets under an AMBIENCE: line name the layered
+                    # ambience ("Mountain wind", "distant birds").
+                    # They join the cue name with " and " so the audio
+                    # resolver's compound splitter maps each layer
+                    # independently; without this the bullets were
+                    # silently dropped and the cue rendered nothing.
+                    cue = target["cue"]
+                    cue.name = (cue.name + " and " + bullet_text
+                                if cue.name else bullet_text)
                 return
             if context == "constraints":
                 doc.constraints.append(bullet_text)
@@ -1626,7 +1642,7 @@ class StudioScriptV1Parser:
                     note_unsupported(f"SFX.{key}", params[key], line)
             current_scene.audio_cues.append(cue)
 
-        def add_ambience(value: str, line: int) -> None:
+        def add_ambience(value: str, line: int) -> Any:
             assert current_scene is not None
             name, params, raw_keys, duplicates = _parse_pipe_params(value)
             check_dup_subkeys("AMBIENCE", duplicates, line)
@@ -1635,7 +1651,7 @@ class StudioScriptV1Parser:
                 none_records.append((current_scene.number,
                                      current_shot.id if current_shot else None,
                                      "AMBIENCE", line))
-                return
+                return None
             check_single_cue("AMBIENCE", current_scene, line)
             mode = _normalize_enum_token(params.get("MODE", "LOOP"))
             if mode not in AMBIENCE_MODES:
@@ -1651,6 +1667,7 @@ class StudioScriptV1Parser:
                 if key != "MODE":
                     note_unsupported(f"AMBIENCE.{key}", params[key], line)
             current_scene.audio_cues.append(cue)
+            return cue
 
         def add_bgm(value: str, line: int, source_key: str) -> None:
             assert current_scene is not None
@@ -2275,6 +2292,9 @@ class StudioScriptV1Parser:
                     elif key == "DISTINCTIVE_FEATURES":
                         if value:
                             loc.features = _split_list(value)
+                    elif key == "ALIASES":
+                        if value:
+                            loc.aliases = _split_list(value)
                     elif key == "FOREGROUND":
                         if value:
                             loc.foreground = value
@@ -3114,7 +3134,13 @@ class StudioScriptV1Parser:
             add_sfx(value, lineno)
             return True
         if key == "AMBIENCE":
-            add_ambience(value, lineno)
+            cue = add_ambience(value, lineno)
+            if cue is not None:
+                # Bullets following the AMBIENCE: line name the
+                # layers; route them into the cue (see the
+                # scene_ambience branch in attach_bullet).
+                _set_pending("scene_ambience", "AMBIENCE",
+                             scene.fields, cue=cue)
             return True
         if key in ("BGM", "MUSIC"):
             add_bgm(value, lineno, key)

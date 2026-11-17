@@ -443,7 +443,11 @@ class PropStateMachine:
                 self._add(pid, lift_t, "ATTACHED_TO_HAND",
                           {"event": event, "hand": hand, "actor": actor})
                 held[pid] = {"holder": actor, "hand": hand}
-            elif action in ("PICK_UP", "TAKE_OUT", "HOLD"):
+            elif action in ("PICK_UP", "TAKE_OUT", "HOLD", "GRAB"):
+                # Round 27: GRAB joins the grasp family -- a prop
+                # grab ("grabs the rope") takes the prop into the
+                # hand exactly like a pick-up. Character-target
+                # grabs carry no prop_id and never reach this loop.
                 grasp_t = start + PICK_UP_GRASP_U * dur
                 lift_t = start + PICK_UP_LIFT_U * dur
                 self._add(pid, start, "APPROACHING",
@@ -538,7 +542,12 @@ class PropStateMachine:
                           {"event": event, "hand": hand,
                            "actor": actor})
             elif action in ("WRITE", "SIGN", "HAMMER_STRIKE",
-                            "SLASH", "THRUST", "FIRE"):
+                            "SLASH", "THRUST", "FIRE",
+                            # Round 27: spinning / shrinking a prop
+                            # operates it in the hand -- without
+                            # this the staff never left its rest
+                            # and the spin read as waving at air.
+                            "SPIN_PROP", "SHRINK_PROP"):
                 # HAMMER_STRIKE: the tool stays gripped and IN_USE for
                 # the whole striking run (the hammer never leaves the
                 # hand between strikes); the strike contact itself is
