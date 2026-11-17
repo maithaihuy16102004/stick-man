@@ -1,0 +1,982 @@
+{
+  "engine_status": {
+    "engine": "rapidocr_onnxruntime",
+    "available": true,
+    "attempts": [
+      {
+        "backend": "paddleocr",
+        "ok": false,
+        "reason": "not installed"
+      },
+      {
+        "backend": "rapidocr_onnxruntime",
+        "ok": true
+      }
+    ]
+  },
+  "sample_times": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0
+  ],
+  "detection_counts": {
+    "0.0": 3,
+    "1.0": 3,
+    "2.0": 3,
+    "3.0": 3,
+    "4.0": 3,
+    "5.0": 3,
+    "6.0": 4,
+    "7.0": 4,
+    "8.0": 4
+  },
+  "regions": [
+    {
+      "text_id": "txt-001",
+      "track_id": "track-001",
+      "original_text": "这款收纳盒非常实用",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "bbox": {
+        "x": 441.0,
+        "y": 633.0,
+        "w": 392.0,
+        "h": 45.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          441.0,
+          633.0
+        ],
+        [
+          833.0,
+          633.0
+        ],
+        [
+          833.0,
+          678.0
+        ],
+        [
+          441.0,
+          678.0
+        ]
+      ],
+      "ocr_confidence": 0.9968,
+      "classification": "SUBTITLE",
+      "classification_reason": "bottom-band text present for 3.0s — subtitle-like",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": false,
+      "review_reasons": [
+        "bottom-band text present for 3.0s — subtitle-like"
+      ],
+      "removal_approved": false,
+      "removal_approval": null
+    },
+    {
+      "text_id": "txt-002",
+      "track_id": "track-002",
+      "original_text": "SYNTHETICFIXTURE-SCENE2",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 24.0,
+        "y": 22.0,
+        "w": 354.0,
+        "h": 22.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          24.0,
+          22.0
+        ],
+        [
+          378.0,
+          22.0
+        ],
+        [
+          378.0,
+          44.0
+        ],
+        [
+          24.0,
+          44.0
+        ]
+      ],
+      "ocr_confidence": 0.9836,
+      "classification": "WATERMARK",
+      "classification_reason": "persistent corner graphic across 100% of the video — possible watermark/logo; verify before any edit",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "persistent corner graphic across 100% of the video — possible watermark/logo; verify before any edit"
+      ],
+      "removal_approved": false,
+      "removal_approval": null
+    },
+    {
+      "text_id": "txt-003",
+      "track_id": "track-003",
+      "original_text": "SYNTHETIC样品",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 1070.0,
+        "y": 26.0,
+        "w": 182.0,
+        "h": 27.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          1070.0,
+          26.0
+        ],
+        [
+          1252.0,
+          26.0
+        ],
+        [
+          1252.0,
+          53.0
+        ],
+        [
+          1070.0,
+          53.0
+        ]
+      ],
+      "ocr_confidence": 0.9954,
+      "classification": "WATERMARK",
+      "classification_reason": "persistent corner graphic across 100% of the video — possible watermark/logo; verify before any edit",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "persistent corner graphic across 100% of the video — possible watermark/logo; verify before any edit"
+      ],
+      "removal_approved": false,
+      "removal_approval": null
+    },
+    {
+      "text_id": "txt-004",
+      "track_id": "track-004",
+      "original_text": "限时优惠",
+      "start_time": 3.0,
+      "end_time": 4.0,
+      "bbox": {
+        "x": 1020.0,
+        "y": 121.0,
+        "w": 254.0,
+        "h": 67.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          1020.0,
+          121.0
+        ],
+        [
+          1274.0,
+          121.0
+        ],
+        [
+          1274.0,
+          188.0
+        ],
+        [
+          1020.0,
+          188.0
+        ]
+      ],
+      "ocr_confidence": 0.9966,
+      "classification": "PROMOTIONAL_OVERLAY",
+      "classification_reason": "large short-lived upper text — promotional overlay-like",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "large short-lived upper text — promotional overlay-like"
+      ],
+      "removal_approved": false,
+      "removal_approval": null
+    },
+    {
+      "text_id": "txt-005",
+      "track_id": "track-005",
+      "original_text": "限时优惠",
+      "start_time": 4.0,
+      "end_time": 5.0,
+      "bbox": {
+        "x": 221.0,
+        "y": 122.0,
+        "w": 254.0,
+        "h": 67.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          221.0,
+          122.0
+        ],
+        [
+          475.0,
+          122.0
+        ],
+        [
+          475.0,
+          189.0
+        ],
+        [
+          221.0,
+          189.0
+        ]
+      ],
+      "ocr_confidence": 0.9965,
+      "classification": "PROMOTIONAL_OVERLAY",
+      "classification_reason": "large short-lived upper text — promotional overlay-like",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "large short-lived upper text — promotional overlay-like"
+      ],
+      "removal_approved": false,
+      "removal_approval": null
+    },
+    {
+      "text_id": "txt-006",
+      "track_id": "track-006",
+      "original_text": "限时优惠",
+      "start_time": 5.0,
+      "end_time": 6.0,
+      "bbox": {
+        "x": 62.0,
+        "y": 122.0,
+        "w": 253.0,
+        "h": 67.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          62.0,
+          122.0
+        ],
+        [
+          315.0,
+          122.0
+        ],
+        [
+          315.0,
+          189.0
+        ],
+        [
+          62.0,
+          189.0
+        ]
+      ],
+      "ocr_confidence": 0.9956,
+      "classification": "PROMOTIONAL_OVERLAY",
+      "classification_reason": "large short-lived upper text — promotional overlay-like",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "large short-lived upper text — promotional overlay-like"
+      ],
+      "removal_approved": false,
+      "removal_approval": null
+    },
+    {
+      "text_id": "txt-007",
+      "track_id": "track-007",
+      "original_text": "净含量：500ml",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 543.0,
+        "y": 443.0,
+        "w": 187.0,
+        "h": 32.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          543.0,
+          443.0
+        ],
+        [
+          730.0,
+          443.0
+        ],
+        [
+          730.0,
+          475.0
+        ],
+        [
+          543.0,
+          475.0
+        ]
+      ],
+      "ocr_confidence": 0.9969,
+      "classification": "PRODUCT_LABEL",
+      "classification_reason": "small text inside the central product area — possible product label; verify before any edit",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "small text inside the central product area — possible product label; verify before any edit"
+      ],
+      "removal_approved": false,
+      "removal_approval": null
+    },
+    {
+      "text_id": "txt-008",
+      "track_id": "track-008",
+      "original_text": "质量很好，值得购买",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 443.0,
+        "y": 632.0,
+        "w": 393.0,
+        "h": 48.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          443.0,
+          632.0
+        ],
+        [
+          836.0,
+          632.0
+        ],
+        [
+          836.0,
+          680.0
+        ],
+        [
+          443.0,
+          680.0
+        ]
+      ],
+      "ocr_confidence": 0.9973,
+      "classification": "SUBTITLE",
+      "classification_reason": "bottom-band text present for 3.0s — subtitle-like",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": false,
+      "review_reasons": [
+        "bottom-band text present for 3.0s — subtitle-like"
+      ],
+      "removal_approved": false,
+      "removal_approval": null
+    }
+  ],
+  "tracks": [
+    {
+      "text_id": "txt-001",
+      "original_text": "这款收纳盒非常实用",
+      "translated_text": "",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "bounding_box": [
+        0.3445,
+        0.8792,
+        0.3063,
+        0.0625
+      ],
+      "polygon": [
+        [
+          0.3445,
+          0.8792
+        ],
+        [
+          0.6508,
+          0.8792
+        ],
+        [
+          0.6508,
+          0.9417
+        ],
+        [
+          0.3445,
+          0.9417
+        ]
+      ],
+      "track_id": "track-001",
+      "ocr_confidence": 0.9968,
+      "text_classification": "SUBTITLE"
+    },
+    {
+      "text_id": "txt-002",
+      "original_text": "SYNTHETICFIXTURE-SCENE2",
+      "translated_text": "",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.0187,
+        0.0306,
+        0.2766,
+        0.0306
+      ],
+      "polygon": [
+        [
+          0.0187,
+          0.0306
+        ],
+        [
+          0.2953,
+          0.0306
+        ],
+        [
+          0.2953,
+          0.0611
+        ],
+        [
+          0.0187,
+          0.0611
+        ]
+      ],
+      "track_id": "track-002",
+      "ocr_confidence": 0.9836,
+      "text_classification": "WATERMARK"
+    },
+    {
+      "text_id": "txt-003",
+      "original_text": "SYNTHETIC样品",
+      "translated_text": "",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.8359,
+        0.0361,
+        0.1422,
+        0.0375
+      ],
+      "polygon": [
+        [
+          0.8359,
+          0.0361
+        ],
+        [
+          0.9781,
+          0.0361
+        ],
+        [
+          0.9781,
+          0.0736
+        ],
+        [
+          0.8359,
+          0.0736
+        ]
+      ],
+      "track_id": "track-003",
+      "ocr_confidence": 0.9954,
+      "text_classification": "WATERMARK"
+    },
+    {
+      "text_id": "txt-004",
+      "original_text": "限时优惠",
+      "translated_text": "",
+      "start_time": 3.0,
+      "end_time": 4.0,
+      "bounding_box": [
+        0.7969,
+        0.1681,
+        0.1984,
+        0.0931
+      ],
+      "polygon": [
+        [
+          0.7969,
+          0.1681
+        ],
+        [
+          0.9953,
+          0.1681
+        ],
+        [
+          0.9953,
+          0.2611
+        ],
+        [
+          0.7969,
+          0.2611
+        ]
+      ],
+      "track_id": "track-004",
+      "ocr_confidence": 0.9966,
+      "text_classification": "PROMOTIONAL_OVERLAY"
+    },
+    {
+      "text_id": "txt-005",
+      "original_text": "限时优惠",
+      "translated_text": "",
+      "start_time": 4.0,
+      "end_time": 5.0,
+      "bounding_box": [
+        0.1727,
+        0.1694,
+        0.1984,
+        0.0931
+      ],
+      "polygon": [
+        [
+          0.1727,
+          0.1694
+        ],
+        [
+          0.3711,
+          0.1694
+        ],
+        [
+          0.3711,
+          0.2625
+        ],
+        [
+          0.1727,
+          0.2625
+        ]
+      ],
+      "track_id": "track-005",
+      "ocr_confidence": 0.9965,
+      "text_classification": "PROMOTIONAL_OVERLAY"
+    },
+    {
+      "text_id": "txt-006",
+      "original_text": "限时优惠",
+      "translated_text": "",
+      "start_time": 5.0,
+      "end_time": 6.0,
+      "bounding_box": [
+        0.0484,
+        0.1694,
+        0.1977,
+        0.0931
+      ],
+      "polygon": [
+        [
+          0.0484,
+          0.1694
+        ],
+        [
+          0.2461,
+          0.1694
+        ],
+        [
+          0.2461,
+          0.2625
+        ],
+        [
+          0.0484,
+          0.2625
+        ]
+      ],
+      "track_id": "track-006",
+      "ocr_confidence": 0.9956,
+      "text_classification": "PROMOTIONAL_OVERLAY"
+    },
+    {
+      "text_id": "txt-007",
+      "original_text": "净含量：500ml",
+      "translated_text": "",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.4242,
+        0.6153,
+        0.1461,
+        0.0444
+      ],
+      "polygon": [
+        [
+          0.4242,
+          0.6153
+        ],
+        [
+          0.5703,
+          0.6153
+        ],
+        [
+          0.5703,
+          0.6597
+        ],
+        [
+          0.4242,
+          0.6597
+        ]
+      ],
+      "track_id": "track-007",
+      "ocr_confidence": 0.9969,
+      "text_classification": "PRODUCT_LABEL"
+    },
+    {
+      "text_id": "txt-008",
+      "original_text": "质量很好，值得购买",
+      "translated_text": "",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.3461,
+        0.8778,
+        0.307,
+        0.0667
+      ],
+      "polygon": [
+        [
+          0.3461,
+          0.8778
+        ],
+        [
+          0.6531,
+          0.8778
+        ],
+        [
+          0.6531,
+          0.9444
+        ],
+        [
+          0.3461,
+          0.9444
+        ]
+      ],
+      "track_id": "track-008",
+      "ocr_confidence": 0.9973,
+      "text_classification": "SUBTITLE"
+    }
+  ],
+  "dropped_flicker": [],
+  "review_queue": [
+    {
+      "text_id": "txt-002",
+      "track_id": "track-002",
+      "original_text": "SYNTHETICFIXTURE-SCENE2",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 24.0,
+        "y": 22.0,
+        "w": 354.0,
+        "h": 22.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          24.0,
+          22.0
+        ],
+        [
+          378.0,
+          22.0
+        ],
+        [
+          378.0,
+          44.0
+        ],
+        [
+          24.0,
+          44.0
+        ]
+      ],
+      "ocr_confidence": 0.9836,
+      "classification": "WATERMARK",
+      "classification_reason": "persistent corner graphic across 100% of the video — possible watermark/logo; verify before any edit",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "persistent corner graphic across 100% of the video — possible watermark/logo; verify before any edit"
+      ],
+      "removal_approved": false,
+      "removal_approval": null,
+      "review_priority": "high"
+    },
+    {
+      "text_id": "txt-003",
+      "track_id": "track-003",
+      "original_text": "SYNTHETIC样品",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 1070.0,
+        "y": 26.0,
+        "w": 182.0,
+        "h": 27.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          1070.0,
+          26.0
+        ],
+        [
+          1252.0,
+          26.0
+        ],
+        [
+          1252.0,
+          53.0
+        ],
+        [
+          1070.0,
+          53.0
+        ]
+      ],
+      "ocr_confidence": 0.9954,
+      "classification": "WATERMARK",
+      "classification_reason": "persistent corner graphic across 100% of the video — possible watermark/logo; verify before any edit",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "persistent corner graphic across 100% of the video — possible watermark/logo; verify before any edit"
+      ],
+      "removal_approved": false,
+      "removal_approval": null,
+      "review_priority": "high"
+    },
+    {
+      "text_id": "txt-004",
+      "track_id": "track-004",
+      "original_text": "限时优惠",
+      "start_time": 3.0,
+      "end_time": 4.0,
+      "bbox": {
+        "x": 1020.0,
+        "y": 121.0,
+        "w": 254.0,
+        "h": 67.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          1020.0,
+          121.0
+        ],
+        [
+          1274.0,
+          121.0
+        ],
+        [
+          1274.0,
+          188.0
+        ],
+        [
+          1020.0,
+          188.0
+        ]
+      ],
+      "ocr_confidence": 0.9966,
+      "classification": "PROMOTIONAL_OVERLAY",
+      "classification_reason": "large short-lived upper text — promotional overlay-like",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "large short-lived upper text — promotional overlay-like"
+      ],
+      "removal_approved": false,
+      "removal_approval": null,
+      "review_priority": "normal"
+    },
+    {
+      "text_id": "txt-005",
+      "track_id": "track-005",
+      "original_text": "限时优惠",
+      "start_time": 4.0,
+      "end_time": 5.0,
+      "bbox": {
+        "x": 221.0,
+        "y": 122.0,
+        "w": 254.0,
+        "h": 67.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          221.0,
+          122.0
+        ],
+        [
+          475.0,
+          122.0
+        ],
+        [
+          475.0,
+          189.0
+        ],
+        [
+          221.0,
+          189.0
+        ]
+      ],
+      "ocr_confidence": 0.9965,
+      "classification": "PROMOTIONAL_OVERLAY",
+      "classification_reason": "large short-lived upper text — promotional overlay-like",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "large short-lived upper text — promotional overlay-like"
+      ],
+      "removal_approved": false,
+      "removal_approval": null,
+      "review_priority": "normal"
+    },
+    {
+      "text_id": "txt-006",
+      "track_id": "track-006",
+      "original_text": "限时优惠",
+      "start_time": 5.0,
+      "end_time": 6.0,
+      "bbox": {
+        "x": 62.0,
+        "y": 122.0,
+        "w": 253.0,
+        "h": 67.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          62.0,
+          122.0
+        ],
+        [
+          315.0,
+          122.0
+        ],
+        [
+          315.0,
+          189.0
+        ],
+        [
+          62.0,
+          189.0
+        ]
+      ],
+      "ocr_confidence": 0.9956,
+      "classification": "PROMOTIONAL_OVERLAY",
+      "classification_reason": "large short-lived upper text — promotional overlay-like",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "large short-lived upper text — promotional overlay-like"
+      ],
+      "removal_approved": false,
+      "removal_approval": null,
+      "review_priority": "normal"
+    },
+    {
+      "text_id": "txt-007",
+      "track_id": "track-007",
+      "original_text": "净含量：500ml",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 543.0,
+        "y": 443.0,
+        "w": 187.0,
+        "h": 32.0
+      },
+      "frame_size": [
+        1280,
+        720
+      ],
+      "polygon": [
+        [
+          543.0,
+          443.0
+        ],
+        [
+          730.0,
+          443.0
+        ],
+        [
+          730.0,
+          475.0
+        ],
+        [
+          543.0,
+          475.0
+        ]
+      ],
+      "ocr_confidence": 0.9969,
+      "classification": "PRODUCT_LABEL",
+      "classification_reason": "small text inside the central product area — possible product label; verify before any edit",
+      "source": "ocr",
+      "detection_method": "ocr+tracking",
+      "translated_text": "",
+      "needs_review": true,
+      "review_reasons": [
+        "small text inside the central product area — possible product label; verify before any edit"
+      ],
+      "removal_approved": false,
+      "removal_approval": null,
+      "review_priority": "normal"
+    }
+  ]
+}

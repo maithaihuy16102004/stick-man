@@ -1,0 +1,1278 @@
+{
+ "query_file": "ohm_1914_query.overpassql",
+ "response_file": "ohm_1914_europe_response.json",
+ "osm_base_timestamp": "2026-11-12T14:19:31Z",
+ "copyright_notice": "The data included in this document is from www.openhistoricalmap.org. The data is made available under CC0.",
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "relation_count": 35,
+ "relations": [
+  {
+   "id": 2739874,
+   "name": "Andorra",
+   "name_en": "Andorra",
+   "start_date": "1278",
+   "end_date": null,
+   "license": null,
+   "source": null,
+   "wikidata": "Q228"
+  },
+  {
+   "id": 2797729,
+   "name": "Belgique",
+   "name_en": "Belgium",
+   "start_date": "1839-06-08",
+   "end_date": "1920-01-10",
+   "license": null,
+   "source": null,
+   "wikidata": "Q31"
+  },
+  {
+   "id": 2848135,
+   "name": "British Occupation of Cyprus",
+   "name_en": null,
+   "start_date": "1914",
+   "end_date": "1925-05-01",
+   "license": null,
+   "source": null,
+   "wikidata": "Q15240466"
+  },
+  {
+   "id": 2801185,
+   "name": "Colony of Malta",
+   "name_en": "Crown Colony of Malta",
+   "start_date": "1814-05-30",
+   "end_date": "1964-09-21",
+   "license": null,
+   "source": null,
+   "wikidata": "Q6744657"
+  },
+  {
+   "id": 2869935,
+   "name": "Danmark",
+   "name_en": "Denmark",
+   "start_date": "1874",
+   "end_date": "1920",
+   "license": null,
+   "source": null,
+   "wikidata": "Q35"
+  },
+  {
+   "id": 2692425,
+   "name": "Deutsches Reich",
+   "name_en": "German Reich",
+   "start_date": "1890-07-01",
+   "end_date": "1918-11-11",
+   "license": null,
+   "source": null,
+   "wikidata": "Q43287"
+  },
+  {
+   "id": 2860486,
+   "name": "España",
+   "name_en": "Spain",
+   "start_date": "1912-11-27",
+   "end_date": "1921-06",
+   "license": "CC0-1.0",
+   "source": null,
+   "wikidata": "Q29"
+  },
+  {
+   "id": 2692855,
+   "name": "Gibraltar",
+   "name_en": "Gibraltar",
+   "start_date": "1713",
+   "end_date": null,
+   "license": null,
+   "source": null,
+   "wikidata": "Q1410"
+  },
+  {
+   "id": 2828270,
+   "name": "Guernsey",
+   "name_en": "Guernsey",
+   "start_date": "1290",
+   "end_date": "1987-05-14",
+   "license": null,
+   "source": "https://data.humdata.org/dataset/global-lsib-polygons-detailed?",
+   "wikidata": "Q25230"
+  },
+  {
+   "id": 2693293,
+   "name": "Isle of Man",
+   "name_en": "Isle of Man",
+   "start_date": "1333-08-09",
+   "end_date": "1987-05-15",
+   "license": null,
+   "source": null,
+   "wikidata": "Q9676"
+  },
+  {
+   "id": 2830316,
+   "name": "Isole italiane dell'Egeo",
+   "name_en": "Italian Islands of the Aegean",
+   "start_date": "1912-04-27",
+   "end_date": "1921",
+   "license": null,
+   "source": null,
+   "wikidata": "Q555185"
+  },
+  {
+   "id": 2696424,
+   "name": "Italia",
+   "name_en": "Italy",
+   "start_date": "1870-09-20",
+   "end_date": "1920-07-16",
+   "license": null,
+   "source": null,
+   "wikidata": "Q172579"
+  },
+  {
+   "id": 2828299,
+   "name": "Jersey",
+   "name_en": "Jersey",
+   "start_date": "1290",
+   "end_date": "1987-05-14",
+   "license": null,
+   "source": "https://data.humdata.org/dataset/global-lsib-polygons-detailed",
+   "wikidata": "Q785"
+  },
+  {
+   "id": 2883430,
+   "name": "Koninkrijk der Nederlanden",
+   "name_en": "Kingdom of the Netherlands",
+   "start_date": "1848-10-14",
+   "end_date": "1949-04-23",
+   "license": null,
+   "source": null,
+   "wikidata": "Q29999"
+  },
+  {
+   "id": 2746467,
+   "name": "Liechtenstein",
+   "name_en": null,
+   "start_date": "1806-07-12",
+   "end_date": "1960-03-17",
+   "license": null,
+   "source": null,
+   "wikidata": "Q347"
+  },
+  {
+   "id": 2748545,
+   "name": "Lëtzebuerg",
+   "name_en": "Luxembourg",
+   "start_date": "1840-09-12",
+   "end_date": "1940-07-29",
+   "license": null,
+   "source": null,
+   "wikidata": "Q32"
+  },
+  {
+   "id": 2693418,
+   "name": "Monaco",
+   "name_en": "Monaco",
+   "start_date": "1861-02-02",
+   "end_date": "1942-11-11",
+   "license": null,
+   "source": null,
+   "wikidata": "Q235"
+  },
+  {
+   "id": 2692537,
+   "name": "Norge",
+   "name_en": "Norway",
+   "start_date": "1905-10-26",
+   "end_date": "1921",
+   "license": null,
+   "source": null,
+   "wikidata": "Q20"
+  },
+  {
+   "id": 2807009,
+   "name": "Portugal",
+   "name_en": "Portugal",
+   "start_date": "1910",
+   "end_date": "1951-06-11",
+   "license": null,
+   "source": null,
+   "wikidata": "Q45"
+  },
+  {
+   "id": 2855613,
+   "name": "Principata e Shqipërisë",
+   "name_en": "Principality of Albania",
+   "start_date": "1914-02-21",
+   "end_date": "1925-01-31",
+   "license": null,
+   "source": "Carta corografica dell'Albania e regioni contermini del Montenegro, Serbia e Grecia (1916)",
+   "wikidata": "Q187035"
+  },
+  {
+   "id": 2866016,
+   "name": "Protectorat français au Maroc",
+   "name_en": "French protectorate in Morocco",
+   "start_date": "1912-03-30",
+   "end_date": "1921",
+   "license": null,
+   "source": null,
+   "wikidata": "Q907234"
+  },
+  {
+   "id": 2690947,
+   "name": "Protectorat français de Tunisie",
+   "name_en": "French protectorate of Tunisia",
+   "start_date": "1881-05-12",
+   "end_date": "1956-03-20",
+   "license": null,
+   "source": null,
+   "wikidata": "Q2017684"
+  },
+  {
+   "id": 2693260,
+   "name": "Regatul României",
+   "name_en": "Kingdom of Romania",
+   "start_date": "1913-08-30",
+   "end_date": "1918",
+   "license": null,
+   "source": null,
+   "wikidata": "Q218"
+  },
+  {
+   "id": 2866012,
+   "name": "République française",
+   "name_en": "French Republic",
+   "start_date": "1890",
+   "end_date": "1918-11-22",
+   "license": null,
+   "source": null,
+   "wikidata": "Q70802"
+  },
+  {
+   "id": 2853735,
+   "name": "San Marino",
+   "name_en": "San Marino",
+   "start_date": "1740-02-05",
+   "end_date": null,
+   "license": null,
+   "source": null,
+   "wikidata": "Q238"
+  },
+  {
+   "id": 2798802,
+   "name": "Schweiz",
+   "name_en": "Switzerland",
+   "start_date": "1874-09-23",
+   "end_date": "1967-10-03",
+   "license": null,
+   "source": null,
+   "wikidata": "Q39"
+  },
+  {
+   "id": 2692524,
+   "name": "Sverige",
+   "name_en": "Sweden",
+   "start_date": "1905",
+   "end_date": "1932-01-30",
+   "license": null,
+   "source": null,
+   "wikidata": "Q34"
+  },
+  {
+   "id": 2828388,
+   "name": "United Kingdom of Great Britain and Ireland",
+   "name_en": "United Kingdom of Great Britain and Ireland",
+   "start_date": "1801-01-01",
+   "end_date": "1922-12-04",
+   "license": null,
+   "source": null,
+   "wikidata": "Q174193"
+  },
+  {
+   "id": 2692361,
+   "name": "Österreich-Ungarn / Ausztria-Magyarország",
+   "name_en": "Austria-Hungary",
+   "start_date": "1908-10-06",
+   "end_date": "1918-10-31",
+   "license": null,
+   "source": null,
+   "wikidata": "Q28513"
+  },
+  {
+   "id": 2692585,
+   "name": "Βασίλειον τῆς Ἑλλάδος",
+   "name_en": "Kingdom of Greece",
+   "start_date": "1913-08-10",
+   "end_date": "1919",
+   "license": null,
+   "source": null,
+   "wikidata": "Q209065"
+  },
+  {
+   "id": 2746681,
+   "name": "Краљевина Србија",
+   "name_en": "Kingdom of Serbia",
+   "start_date": "1913-08-10",
+   "end_date": "1918-11-24",
+   "license": null,
+   "source": null,
+   "wikidata": "Q241748"
+  },
+  {
+   "id": 2739656,
+   "name": "Краљевина Црна Горa",
+   "name_en": "Kingdom of Montenegro",
+   "start_date": "1913-05-30",
+   "end_date": "1918-11-28",
+   "license": null,
+   "source": null,
+   "wikidata": "Q386496"
+  },
+  {
+   "id": 2851294,
+   "name": "Российская империя",
+   "name_en": "Russian Empire",
+   "start_date": "1914-04-17",
+   "end_date": "1916-09-20",
+   "license": null,
+   "source": null,
+   "wikidata": "Q34266"
+  },
+  {
+   "id": 2746680,
+   "name": "Царство България",
+   "name_en": "Tsardom of Bulgaria",
+   "start_date": "1913-08-10",
+   "end_date": "1919-11-27",
+   "license": null,
+   "source": null,
+   "wikidata": "Q147909"
+  },
+  {
+   "id": 2849728,
+   "name": "دولتْ علیّه عثمانیّه",
+   "name_en": "Ottoman Empire",
+   "start_date": "1913-05-30",
+   "end_date": "1918-10-30",
+   "license": null,
+   "source": null,
+   "wikidata": "Q12560"
+  }
+ ],
+ "licensed_relations": [
+  {
+   "id": 2860486,
+   "name": "España",
+   "name_en": "Spain",
+   "start_date": "1912-11-27",
+   "end_date": "1921-06",
+   "license": "CC0-1.0",
+   "source": null,
+   "wikidata": "Q29"
+  }
+ ],
+ "undated_relations_no_start_date": [],
+ "incomplete_relations": [],
+ "coverage_16_required": {
+  "German Empire": [
+   "German Reich"
+  ],
+  "Austro-Hungarian Empire": [
+   "Austria-Hungary"
+  ],
+  "Russian Empire": [
+   "Russian Empire"
+  ],
+  "France": [
+   "French Republic"
+  ],
+  "Belgium": [
+   "Belgium"
+  ],
+  "Netherlands": [
+   "Kingdom of the Netherlands"
+  ],
+  "Luxembourg": [
+   "Luxembourg"
+  ],
+  "Switzerland": [
+   "Switzerland"
+  ],
+  "Kingdom of Italy": [
+   "Italian Islands of the Aegean",
+   "Italy"
+  ],
+  "Serbia": [
+   "Kingdom of Serbia"
+  ],
+  "Montenegro": [
+   "Kingdom of Montenegro"
+  ],
+  "Romania": [
+   "Kingdom of Romania"
+  ],
+  "Bulgaria": [
+   "Tsardom of Bulgaria"
+  ],
+  "Greece": [
+   "Kingdom of Greece"
+  ],
+  "Ottoman Empire": [
+   "Ottoman Empire"
+  ],
+  "United Kingdom of Great Britain and Ireland": [
+   "United Kingdom of Great Britain and Ireland"
+  ]
+ },
+ "coverage_present_count": 16,
+ "probe_results": [
+  {
+   "point": "Berlin",
+   "lon": 13.405,
+   "lat": 52.52,
+   "expected": "German Empire",
+   "hits": [
+    "Deutsches Reich"
+   ],
+   "hits_en": [
+    "German Reich"
+   ],
+   "hit_ids": [
+    2692425
+   ],
+   "match": true
+  },
+  {
+   "point": "Munich (script location)",
+   "lon": 11.58,
+   "lat": 48.14,
+   "expected": "German Empire",
+   "hits": [
+    "Deutsches Reich"
+   ],
+   "hits_en": [
+    "German Reich"
+   ],
+   "hit_ids": [
+    2692425
+   ],
+   "match": true
+  },
+  {
+   "point": "Strasbourg (Alsace-Lorraine)",
+   "lon": 7.75,
+   "lat": 48.58,
+   "expected": "German Empire",
+   "hits": [
+    "Deutsches Reich"
+   ],
+   "hits_en": [
+    "German Reich"
+   ],
+   "hit_ids": [
+    2692425
+   ],
+   "match": true
+  },
+  {
+   "point": "Konigsberg (East Prussia)",
+   "lon": 20.45,
+   "lat": 54.71,
+   "expected": "German Empire",
+   "hits": [
+    "Deutsches Reich"
+   ],
+   "hits_en": [
+    "German Reich"
+   ],
+   "hit_ids": [
+    2692425
+   ],
+   "match": true
+  },
+  {
+   "point": "Poznan (Prussian Poland)",
+   "lon": 16.93,
+   "lat": 52.41,
+   "expected": "German Empire",
+   "hits": [
+    "Deutsches Reich"
+   ],
+   "hits_en": [
+    "German Reich"
+   ],
+   "hit_ids": [
+    2692425
+   ],
+   "match": true
+  },
+  {
+   "point": "Vienna",
+   "lon": 16.37,
+   "lat": 48.21,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Österreich-Ungarn / Ausztria-Magyarország"
+   ],
+   "hits_en": [
+    "Austria-Hungary"
+   ],
+   "hit_ids": [
+    2692361
+   ],
+   "match": true
+  },
+  {
+   "point": "Budapest",
+   "lon": 19.04,
+   "lat": 47.5,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Österreich-Ungarn / Ausztria-Magyarország"
+   ],
+   "hits_en": [
+    "Austria-Hungary"
+   ],
+   "hit_ids": [
+    2692361
+   ],
+   "match": true
+  },
+  {
+   "point": "Prague",
+   "lon": 14.42,
+   "lat": 50.08,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Österreich-Ungarn / Ausztria-Magyarország"
+   ],
+   "hits_en": [
+    "Austria-Hungary"
+   ],
+   "hit_ids": [
+    2692361
+   ],
+   "match": true
+  },
+  {
+   "point": "Krakow (Galicia)",
+   "lon": 19.94,
+   "lat": 50.06,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Österreich-Ungarn / Ausztria-Magyarország"
+   ],
+   "hits_en": [
+    "Austria-Hungary"
+   ],
+   "hit_ids": [
+    2692361
+   ],
+   "match": true
+  },
+  {
+   "point": "Sarajevo (Bosnia)",
+   "lon": 18.41,
+   "lat": 43.86,
+   "expected": "Austro-Hungarian Empire",
+   "hits": [
+    "Österreich-Ungarn / Ausztria-Magyarország"
+   ],
+   "hits_en": [
+    "Austria-Hungary"
+   ],
+   "hit_ids": [
+    2692361
+   ],
+   "match": true
+  },
+  {
+   "point": "St. Petersburg",
+   "lon": 30.31,
+   "lat": 59.94,
+   "expected": "Russian Empire",
+   "hits": [
+    "Российская империя"
+   ],
+   "hits_en": [
+    "Russian Empire"
+   ],
+   "hit_ids": [
+    2851294
+   ],
+   "match": true
+  },
+  {
+   "point": "Moscow",
+   "lon": 37.62,
+   "lat": 55.76,
+   "expected": "Russian Empire",
+   "hits": [
+    "Российская империя"
+   ],
+   "hits_en": [
+    "Russian Empire"
+   ],
+   "hit_ids": [
+    2851294
+   ],
+   "match": true
+  },
+  {
+   "point": "Warsaw (Congress Poland)",
+   "lon": 21.01,
+   "lat": 52.23,
+   "expected": "Russian Empire",
+   "hits": [
+    "Российская империя"
+   ],
+   "hits_en": [
+    "Russian Empire"
+   ],
+   "hit_ids": [
+    2851294
+   ],
+   "match": true
+  },
+  {
+   "point": "Helsinki",
+   "lon": 24.94,
+   "lat": 60.17,
+   "expected": "Grand Duchy of Finland",
+   "hits": [
+    "Российская империя"
+   ],
+   "hits_en": [
+    "Russian Empire"
+   ],
+   "hit_ids": [
+    2851294
+   ],
+   "match": false
+  },
+  {
+   "point": "Paris",
+   "lon": 2.35,
+   "lat": 48.86,
+   "expected": "France",
+   "hits": [
+    "République française"
+   ],
+   "hits_en": [
+    "French Republic"
+   ],
+   "hit_ids": [
+    2866012
+   ],
+   "match": true
+  },
+  {
+   "point": "Brussels",
+   "lon": 4.35,
+   "lat": 50.85,
+   "expected": "Belgium",
+   "hits": [
+    "Belgique"
+   ],
+   "hits_en": [
+    "Belgium"
+   ],
+   "hit_ids": [
+    2797729
+   ],
+   "match": true
+  },
+  {
+   "point": "Amsterdam",
+   "lon": 4.9,
+   "lat": 52.37,
+   "expected": "Netherlands",
+   "hits": [
+    "Koninkrijk der Nederlanden"
+   ],
+   "hits_en": [
+    "Kingdom of the Netherlands"
+   ],
+   "hit_ids": [
+    2883430
+   ],
+   "match": true
+  },
+  {
+   "point": "Luxembourg City",
+   "lon": 6.13,
+   "lat": 49.61,
+   "expected": "Luxembourg",
+   "hits": [
+    "Lëtzebuerg"
+   ],
+   "hits_en": [
+    "Luxembourg"
+   ],
+   "hit_ids": [
+    2748545
+   ],
+   "match": true
+  },
+  {
+   "point": "Bern",
+   "lon": 7.45,
+   "lat": 46.95,
+   "expected": "Switzerland",
+   "hits": [
+    "Schweiz"
+   ],
+   "hits_en": [
+    "Switzerland"
+   ],
+   "hit_ids": [
+    2798802
+   ],
+   "match": true
+  },
+  {
+   "point": "Rome",
+   "lon": 12.5,
+   "lat": 41.9,
+   "expected": "Kingdom of Italy",
+   "hits": [
+    "Italia"
+   ],
+   "hits_en": [
+    "Italy"
+   ],
+   "hit_ids": [
+    2696424
+   ],
+   "match": true
+  },
+  {
+   "point": "Belgrade",
+   "lon": 20.5,
+   "lat": 44.79,
+   "expected": "Serbia",
+   "hits": [
+    "Краљевина Србија"
+   ],
+   "hits_en": [
+    "Kingdom of Serbia"
+   ],
+   "hit_ids": [
+    2746681
+   ],
+   "match": true
+  },
+  {
+   "point": "Cetinje",
+   "lon": 18.92,
+   "lat": 42.39,
+   "expected": "Montenegro",
+   "hits": [
+    "Краљевина Црна Горa"
+   ],
+   "hits_en": [
+    "Kingdom of Montenegro"
+   ],
+   "hit_ids": [
+    2739656
+   ],
+   "match": true
+  },
+  {
+   "point": "Bucharest",
+   "lon": 26.1,
+   "lat": 44.43,
+   "expected": "Romania",
+   "hits": [
+    "Regatul României"
+   ],
+   "hits_en": [
+    "Kingdom of Romania"
+   ],
+   "hit_ids": [
+    2693260
+   ],
+   "match": true
+  },
+  {
+   "point": "Sofia",
+   "lon": 23.32,
+   "lat": 42.7,
+   "expected": "Bulgaria",
+   "hits": [
+    "Царство България"
+   ],
+   "hits_en": [
+    "Tsardom of Bulgaria"
+   ],
+   "hit_ids": [
+    2746680
+   ],
+   "match": true
+  },
+  {
+   "point": "Athens",
+   "lon": 23.73,
+   "lat": 37.98,
+   "expected": "Greece",
+   "hits": [
+    "Βασίλειον τῆς Ἑλλάδος"
+   ],
+   "hits_en": [
+    "Kingdom of Greece"
+   ],
+   "hit_ids": [
+    2692585
+   ],
+   "match": true
+  },
+  {
+   "point": "Thessaloniki (Greek since 1913)",
+   "lon": 22.94,
+   "lat": 40.64,
+   "expected": "Greece",
+   "hits": [
+    "Βασίλειον τῆς Ἑλλάδος"
+   ],
+   "hits_en": [
+    "Kingdom of Greece"
+   ],
+   "hit_ids": [
+    2692585
+   ],
+   "match": true
+  },
+  {
+   "point": "Istanbul/Constantinople",
+   "lon": 28.98,
+   "lat": 41.01,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "Edirne/Adrianople",
+   "lon": 26.55,
+   "lat": 41.68,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "London",
+   "lon": 0.13,
+   "lat": 51.51,
+   "expected": "United Kingdom of Great Britain and Ireland",
+   "hits": [
+    "United Kingdom of Great Britain and Ireland"
+   ],
+   "hits_en": [
+    "United Kingdom of Great Britain and Ireland"
+   ],
+   "hit_ids": [
+    2828388
+   ],
+   "match": true
+  },
+  {
+   "point": "Dublin",
+   "lon": -6.26,
+   "lat": 53.35,
+   "expected": "United Kingdom of Great Britain and Ireland",
+   "hits": [
+    "United Kingdom of Great Britain and Ireland"
+   ],
+   "hits_en": [
+    "United Kingdom of Great Britain and Ireland"
+   ],
+   "hit_ids": [
+    2828388
+   ],
+   "match": true
+  },
+  {
+   "point": "Copenhagen",
+   "lon": 12.57,
+   "lat": 55.68,
+   "expected": "Denmark",
+   "hits": [
+    "Danmark"
+   ],
+   "hits_en": [
+    "Denmark"
+   ],
+   "hit_ids": [
+    2869935
+   ],
+   "match": true
+  },
+  {
+   "point": "Oslo",
+   "lon": 10.75,
+   "lat": 59.91,
+   "expected": "Norway",
+   "hits": [
+    "Norge"
+   ],
+   "hits_en": [
+    "Norway"
+   ],
+   "hit_ids": [
+    2692537
+   ],
+   "match": true
+  },
+  {
+   "point": "Stockholm",
+   "lon": 18.07,
+   "lat": 59.33,
+   "expected": "Sweden",
+   "hits": [
+    "Sverige"
+   ],
+   "hits_en": [
+    "Sweden"
+   ],
+   "hit_ids": [
+    2692524
+   ],
+   "match": true
+  },
+  {
+   "point": "Madrid",
+   "lon": -3.7,
+   "lat": 40.42,
+   "expected": "Spain",
+   "hits": [
+    "España"
+   ],
+   "hits_en": [
+    "Spain"
+   ],
+   "hit_ids": [
+    2860486
+   ],
+   "match": true
+  },
+  {
+   "point": "Lisbon",
+   "lon": -9.14,
+   "lat": 38.72,
+   "expected": "Portugal",
+   "hits": [
+    "Portugal"
+   ],
+   "hits_en": [
+    "Portugal"
+   ],
+   "hit_ids": [
+    2807009
+   ],
+   "match": true
+  },
+  {
+   "point": "Tirana",
+   "lon": 19.82,
+   "lat": 41.33,
+   "expected": "Albania",
+   "hits": [
+    "Principata e Shqipërisë"
+   ],
+   "hits_en": [
+    "Principality of Albania"
+   ],
+   "hit_ids": [
+    2855613
+   ],
+   "match": true
+  },
+  {
+   "point": "Zealand inland (Denmark re-probe)",
+   "lon": 11.9,
+   "lat": 55.5,
+   "expected": "Denmark",
+   "hits": [
+    "Danmark"
+   ],
+   "hits_en": [
+    "Denmark"
+   ],
+   "hit_ids": [
+    2869935
+   ],
+   "match": true
+  },
+  {
+   "point": "Jutland inland (Denmark re-probe)",
+   "lon": 9.5,
+   "lat": 56.0,
+   "expected": "Denmark",
+   "hits": [
+    "Danmark"
+   ],
+   "hits_en": [
+    "Denmark"
+   ],
+   "hit_ids": [
+    2869935
+   ],
+   "match": true
+  },
+  {
+   "point": "Sweden inland (re-probe)",
+   "lon": 16.5,
+   "lat": 59.0,
+   "expected": "Sweden",
+   "hits": [
+    "Sverige"
+   ],
+   "hits_en": [
+    "Sweden"
+   ],
+   "hit_ids": [
+    2692524
+   ],
+   "match": true
+  },
+  {
+   "point": "Uppsala (Sweden re-probe)",
+   "lon": 17.64,
+   "lat": 59.86,
+   "expected": "Sweden",
+   "hits": [
+    "Sverige"
+   ],
+   "hits_en": [
+    "Sweden"
+   ],
+   "hit_ids": [
+    2692524
+   ],
+   "match": true
+  },
+  {
+   "point": "Portugal inland (re-probe)",
+   "lon": -8.0,
+   "lat": 39.0,
+   "expected": "Portugal",
+   "hits": [
+    "Portugal"
+   ],
+   "hits_en": [
+    "Portugal"
+   ],
+   "hit_ids": [
+    2807009
+   ],
+   "match": true
+  },
+  {
+   "point": "Coimbra (Portugal re-probe)",
+   "lon": -8.43,
+   "lat": 40.21,
+   "expected": "Portugal",
+   "hits": [
+    "Portugal"
+   ],
+   "hits_en": [
+    "Portugal"
+   ],
+   "hit_ids": [
+    2807009
+   ],
+   "match": true
+  },
+  {
+   "point": "Edirne",
+   "lon": 26.55,
+   "lat": 41.68,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "Edirne-east",
+   "lon": 26.8,
+   "lat": 41.7,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "Edirne-west",
+   "lon": 26.2,
+   "lat": 41.7,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Царство България"
+   ],
+   "hits_en": [
+    "Tsardom of Bulgaria"
+   ],
+   "hit_ids": [
+    2746680
+   ],
+   "match": false
+  },
+  {
+   "point": "Thrace interior",
+   "lon": 27.5,
+   "lat": 41.3,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "Bosphorus west bank",
+   "lon": 28.9,
+   "lat": 41.05,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "Bosphorus east bank",
+   "lon": 29.1,
+   "lat": 41.05,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "Bursa",
+   "lon": 29.06,
+   "lat": 40.19,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "Ankara",
+   "lon": 32.86,
+   "lat": 39.93,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "دولتْ علیّه عثمانیّه"
+   ],
+   "hits_en": [
+    "Ottoman Empire"
+   ],
+   "hit_ids": [
+    2849728
+   ],
+   "match": true
+  },
+  {
+   "point": "Tbilisi",
+   "lon": 44.79,
+   "lat": 41.72,
+   "expected": "Russian Empire (Tiflis Governorate)",
+   "hits": [
+    "Российская империя"
+   ],
+   "hits_en": [
+    "Russian Empire"
+   ],
+   "hit_ids": [
+    2851294
+   ],
+   "match": true
+  },
+  {
+   "point": "Yerevan",
+   "lon": 44.37,
+   "lat": 40.18,
+   "expected": "Russian Empire (Erivan Governorate)",
+   "hits": [
+    "Российская империя"
+   ],
+   "hits_en": [
+    "Russian Empire"
+   ],
+   "hit_ids": [
+    2851294
+   ],
+   "match": true
+  },
+  {
+   "point": "Baku",
+   "lon": 49.87,
+   "lat": 40.41,
+   "expected": "Russian Empire (Baku Governorate)",
+   "hits": [
+    "Российская империя"
+   ],
+   "hits_en": [
+    "Russian Empire"
+   ],
+   "hit_ids": [
+    2851294
+   ],
+   "match": true
+  }
+ ],
+ "probes_passed": 51,
+ "probes_total": 53
+}
