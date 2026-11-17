@@ -1465,21 +1465,28 @@ def build_v5_package(payload: dict, director) -> dict:
     voices, scene IDs and durations.  Raw-script re-parsing is retained only
     for legacy requests that genuinely have no structured plan.
     """
-    plan = payload.get("plan") or {}
-    scenes = plan.get("scenes") or []
-    cast = plan.get("cast") or []
+    def as_dict(value):
+        return value if isinstance(value, dict) else {}
+
+    def as_list(value):
+        return value if isinstance(value, list) else ([] if value is None else [value])
+
+    plan = as_dict(payload.get("plan"))
+    scenes = [as_dict(item) for item in as_list(plan.get("scenes")) if isinstance(item, dict)]
+    cast = [as_dict(item) for item in as_list(plan.get("cast")) if isinstance(item, dict)]
     script = str(payload.get("script") or "")
     if not scenes:
         return director.analyze_script(script)
 
-    production = plan.get("productionData") or {}
-    source_characters = production.get("characters") or plan.get("characters") or []
-    source_locations = production.get("locations") or plan.get("locations") or []
-    source_props = production.get("props") or plan.get("props") or []
-    trait_blocks = production.get("traitBlocks") or []
+    production = as_dict(plan.get("productionData"))
+    source_characters = [as_dict(item) for item in as_list(production.get("characters") or plan.get("characters")) if isinstance(item, dict)]
+    source_locations = [as_dict(item) for item in as_list(production.get("locations") or plan.get("locations")) if isinstance(item, dict)]
+    source_props = [as_dict(item) for item in as_list(production.get("props") or plan.get("props")) if isinstance(item, dict)]
+    trait_blocks = [as_dict(item) for item in as_list(production.get("traitBlocks")) if isinstance(item, dict)]
     trait_characters = {}
     for block in trait_blocks:
-        for item in block.get("characters") or []:
+        for item in as_list(block.get("characters")):
+            item = as_dict(item)
             cid = str(item.get("identity_id") or item.get("id") or "")
             if cid:
                 trait_characters[cid] = item
@@ -1490,14 +1497,23 @@ def build_v5_package(payload: dict, director) -> dict:
     for index, source in enumerate(source_characters):
         cid = str(source.get("identity_id") or source.get("id") or f"CHAR_{index + 1:03d}")
         name = str(source.get("name") or f"Actor {index + 1}")
-        fields = source.get("fields") or {}
+        fields = as_dict(source.get("fields"))
         trait = trait_characters.get(cid) or {}
-        render_traits = trait.get("render_traits") or source.get("render_traits") or {}
-        visual_profile = render_traits.get("visual_profile") or {}
+        render_traits = as_dict(trait.get("render_traits") or source.get("render_traits"))
+        visual_profile = as_dict(render_traits.get("visual_profile"))
         cast_member = cast_by_id.get(cid) or cast_by_name.get(name) or {}
-        costumes = fields.get("COSTUME") or source.get("costume_changes") or []
-        if isinstance(costumes, str):
-            costumes = [costumes]
+        costumes = as_list(fields.get("COSTUME") or source.get("costume_changes"))
+        costume_variants = []
+        for variant_index, costume in enumerate(costumes):
+            if isinstance(costume, dict):
+                costume_variants.append(costume)
+            else:
+                raw_costume = str(costume).strip()
+                state_id, _, description = raw_costume.partition(":")
+                costume_variants.append({
+                    "id": state_id.strip() or f"COSTUME_{variant_index + 1:02d}",
+                    "description": description.strip() or raw_costume,
+                })
         characters.append({
             "characterId": cid,
             "canonicalName": name,
@@ -1515,8 +1531,8 @@ def build_v5_package(payload: dict, director) -> dict:
             "eyebrows": str(fields.get("EYEBROWS") or ""),
             "facialHair": str(fields.get("FACIAL_HAIR") or render_traits.get("beard_style") or "none"),
             "costumePrimaryColor": str(render_traits.get("jacket_color") or "#3A4A5F"),
-            "costumeVariants": list(costumes),
-            "animationCapabilities": fields.get("ANIMATION_CAPABILITIES") or [],
+            "costumeVariants": costume_variants,
+            "animationCapabilities": as_list(fields.get("ANIMATION_CAPABILITIES")),
             "renderTraits": render_traits,
             "v1Fields": fields,
             "heldProp": "none",
@@ -1537,14 +1553,14 @@ def build_v5_package(payload: dict, director) -> dict:
     def location_category(loc):
         # Category is derived from author-declared environment TYPE only;
         # never route on an episode title, proper noun, person or franchise.
-        fields = loc.get("fields") or {}
+        fields = as_dict(loc.get("fields"))
         declared_type = str(loc.get("type") or fields.get("TYPE") or "ENVIRONMENT")
         token = re.sub(r"[^A-Z0-9]+", "_", declared_type.upper()).strip("_")
         return f"SCRIPTED_{token or 'ENVIRONMENT'}"
 
     locations = []
     for i, loc in enumerate(source_locations):
-        fields = loc.get("fields") or {}
+        fields = as_dict(loc.get("fields"))
         locations.append({
             "locationId": str(loc.get("id") or loc.get("location_id") or loc.get("locationId") or f"LOC_{i+1:03d}"),
             "name": str(loc.get("name") or loc.get("canonical_name") or "Scene"),
@@ -2263,14 +2279,15 @@ def _attach_scene_timeline(runner_pkg: dict, v5_pkg: dict) -> dict:
                 costume = actor.setdefault("dna", {}).setdefault("costume", {})
                 costume["stateId"] = state
                 variants = costume.get("variants") or []
-                selected = next((item for item in variants if str(item.get("id") or item.get("stateId") or "") == state), None)
+                selected = next((item for item in variants if (
+                    str(item.get("id") or item.get("stateId") or "") if isinstance(item, dict) else str(item).split(":", 1)[0].strip()
+                ) == state), None)
                 if selected:
-                    costume["description"] = str(
-                        selected.get("description")
-                        or selected.get("value")
-                        or selected.get("name")
-                        or state
-                    )
+                    if isinstance(selected, dict):
+                        description = selected.get("description") or selected.get("value") or selected.get("name") or state
+                    else:
+                        description = str(selected).split(":", 1)[1].strip() if ":" in str(selected) else str(selected)
+                    costume["description"] = str(description)
         world = {
             **base_world,
             "location_id": loc_id or base_world.get("location_id", "LOC_SCRIPTED"),

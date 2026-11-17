@@ -55,7 +55,9 @@ class UniversalV1WiringTests(unittest.TestCase):
         pkg = build_v5_package(self.payload, _Director())
         runner = {
             "scene_world": {"location_id": "OLD", "canonical_name": "Old"},
-            "actors": [{"actor_id": "CHAR_A", "dna": {"costume": {}}}],
+            "actors": [{"actor_id": "CHAR_A", "dna": {"costume": {
+                "variants": ["COSTUME_1: Blue", "COSTUME_2: Red"]
+            }}}],
         }
         result = _attach_scene_timeline(runner, pkg)
         self.assertEqual(len(result["scene_timeline"]), 2)
@@ -63,6 +65,7 @@ class UniversalV1WiringTests(unittest.TestCase):
         self.assertEqual(result["scene_timeline"][1]["scene_world"]["location_id"], "LOC_B")
         self.assertEqual(result["scene_timeline"][0]["actors"][0]["dna"]["costume"]["stateId"], "COSTUME_1")
         self.assertEqual(result["scene_timeline"][1]["actors"][0]["dna"]["costume"]["stateId"], "COSTUME_2")
+        self.assertEqual(result["scene_timeline"][0]["actors"][0]["dna"]["costume"]["description"], "Blue")
 
 
 if __name__ == "__main__":
