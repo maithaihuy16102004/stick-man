@@ -1,0 +1,2700 @@
+{
+  "analysis": {
+    "analysis_id": "analysis-c36ce66a21",
+    "script_hash": "a4d542336adfc289d6d7d7adb3cb25baa63be5b06953c915d79a44736c7de8c9",
+    "planner": "v1",
+    "planner_detail": "STUDIO SCRIPT V1: 8 scenes, 3 characters, 10 spoken lines; deterministic V1 adapter, no Gemini enrichment",
+    "package": {
+      "characters": [
+        {
+          "name": "Adolf Hitler",
+          "description": "Nhân vật chính (Chàng trai thất bại tại Munich, họa sĩ tranh màu nước 25 tuổi) Blob-Head đầu tròn 42%, áo khoác nâu sờn vai, túi đựng tranh màu nước",
+          "voice_hint": "giọng nam",
+          "jacket_color": "#7a4a2b",
+          "height_px": 560,
+          "voice": "vieneu-Thiện Minh",
+          "voice_style": "Tự sự, cay đắng, có phần mỉa mai và cuồng nhiệt ở cuối",
+          "appearance": "Blob-Head đầu tròn 42%, áo khoác nâu sờn vai, túi đựng tranh màu nước",
+          "role": "Nhân vật chính (Chàng trai thất bại tại Munich, họa sĩ tranh màu nước 25 tuổi)",
+          "traits": [],
+          "costume_text": "",
+          "costume_changes": [],
+          "head_ratio": 0.34,
+          "identity_id": "Adolf Hitler"
+        },
+        {
+          "name": "Bà Chủ Nhà",
+          "description": "Bà chủ nhà trọ tại số 34 Schleißheimer Straße, Munich Blob-Head váy dài hoa văn cũ, khăn quàng cổ xám, tạp dề Bavarian, tay chống nạnh",
+          "voice_hint": "giọng nữ",
+          "jacket_color": "#6b7280",
+          "height_px": 540,
+          "voice": "vieneu-Trúc Ly",
+          "voice_style": "Đanh đá, gắt gỏng, giục nợ tiền phòng",
+          "appearance": "Blob-Head váy dài hoa văn cũ, khăn quàng cổ xám, tạp dề Bavarian, tay chống nạnh",
+          "role": "Bà chủ nhà trọ tại số 34 Schleißheimer Straße, Munich",
+          "traits": [],
+          "costume_text": "",
+          "costume_changes": [],
+          "head_ratio": 0.34,
+          "identity_id": "Bà Chủ Nhà"
+        },
+        {
+          "name": "Người Bán Báo",
+          "description": "Người bán báo dạo và người đi đường tại Munich Blob-Head mũ vải mềm, áo gi-lê len, cầm xấp báo phụ trương chiến tranh",
+          "voice_hint": "",
+          "jacket_color": "#3a4a5f",
+          "height_px": 560,
+          "voice": "vieneu-Phạm Tuyên",
+          "voice_style": "Hối hả, hô hào, dò xét người lạ",
+          "appearance": "Blob-Head mũ vải mềm, áo gi-lê len, cầm xấp báo phụ trương chiến tranh",
+          "role": "Người bán báo dạo và người đi đường tại Munich",
+          "traits": [],
+          "costume_text": "",
+          "costume_changes": [],
+          "head_ratio": 0.34,
+          "identity_id": "Người Bán Báo"
+        }
+      ],
+      "locations": [
+        "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Mùa xuân 1914",
+        "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Tháng 5 năm 1914",
+        "Phố cổ Munich gần Cổng Isartor, Mùa hè 1914",
+        "Quầy báo đầu phố Kaufingerstraße, Munich, Cuối tháng 7 năm 1914",
+        "Ngã tư Theatinerstraße, Munich, Cuối tháng 7 năm 1914",
+        "Tháp chuông Nhà thờ Frauenkirche, Munich, Ngày 1 tháng 8 năm 1914",
+        "Quảng trường Odeonsplatz và Tượng đài Feldherrnhalle, Munich, Ngày 2 tháng 8 năm 1914",
+        "Doanh trại Trung đoàn Bộ binh Dự bị Bavaria số 16, Munich, Tháng 8 năm 1914"
+      ],
+      "scenes": [
+        {
+          "number": 1,
+          "title": "Căn gác Munich và bức tranh ế ẩm",
+          "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Mùa xuân 1914",
+          "action_text": "Hitler buông cọ vẽ xuống bàn, bần thần nhìn bức tranh màu nước vừa hoàn thành nhưng không ai mua, thở dài não nề.",
+          "audio_text": "",
+          "animation_reqs": "",
+          "action_cues": [
+            "look"
+          ],
+          "action_lead_sec": 0.8,
+          "lines": [
+            {
+              "speaker": "Adolf Hitler",
+              "kind": "dialogue",
+              "text": "Vẽ cả tuần trời mà chẳng bán nổi một bức... Người Munich chỉ thích uống bia, chẳng ai thèm ngó ngàng nghệ thuật cả!"
+            }
+          ],
+          "location": {
+            "location_keyword": "street",
+            "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Mùa xuân 1914",
+            "mood": "warm",
+            "time_of_day": "day"
+          },
+          "v1_scene": {
+            "number": 1,
+            "title": "Căn gác Munich và bức tranh ế ẩm",
+            "line": 41,
+            "location_ref": null,
+            "location_text": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Mùa xuân 1914",
+            "time_of_day": "Sáng",
+            "mood": "Thất vọng, chua chát",
+            "duration": "AUTO",
+            "duration_seconds": null,
+            "visual": "Căn gác xép trọ nhỏ hẹp tại Munich, ánh nắng rọi qua cửa sổ mái lên chiếc bàn gỗ chất đầy tranh màu nước vẽ cảnh Nhà thờ Đức Bà Munich.",
+            "actions": [
+              "Hitler buông cọ vẽ xuống bàn, bần thần nhìn bức tranh màu nước vừa hoàn thành nhưng không ai mua, thở dài não nề."
+            ],
+            "expressions": [],
+            "camera": "Cận cảnh bức tranh màu nước vẽ Nhà thờ Frauenkirche trên bàn, sau đó lùi chậm ra trung cảnh để lộ căn gác xép chật chội.",
+            "camera_movement": "STATIC",
+            "voice_note": "Hitler — Giọng bàng hoàng, cay đắng, chán nản cùng cực.",
+            "meme_note": "Nhấn mạnh sự chua chát khi giấc mơ họa sĩ tại Munich hoàn toàn bế tắc.",
+            "transition": "DISSOLVE",
+            "sfx_none": false,
+            "ambience_none": false,
+            "bgm_none": false,
+            "meme_none": false,
+            "shots": [],
+            "spoken_lines": [
+              {
+                "line_id": "L001",
+                "speaker": "Adolf Hitler",
+                "text": "Vẽ cả tuần trời mà chẳng bán nổi một bức... Người Munich chỉ thích uống bia, chẳng ai thèm ngó ngàng nghệ thuật cả!",
+                "kind": "dialogue",
+                "voice_note": "Hitler — Giọng bàng hoàng, cay đắng, chán nản cùng cực.",
+                "scene_number": 1,
+                "shot_id": null,
+                "line": 52
+              }
+            ],
+            "audio_cues": [
+              {
+                "cue_type": "SFX",
+                "name": "Paint brush set down on wooden table",
+                "trigger": "Đặt cọ vẽ xuống bàn gỗ",
+                "priority": "REQUIRED",
+                "mode": "",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 1,
+                "shot_id": null,
+                "line": 54,
+                "source_key": "SFX"
+              },
+              {
+                "cue_type": "AMBIENCE",
+                "name": "Quiet Munich attic room tone",
+                "trigger": "",
+                "priority": "",
+                "mode": "LOOP",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 1,
+                "shot_id": null,
+                "line": 55,
+                "source_key": "AMBIENCE"
+              },
+              {
+                "cue_type": "BGM",
+                "name": "Melancholic piano solo",
+                "trigger": "",
+                "priority": "",
+                "mode": "",
+                "intensity": "MEDIUM",
+                "gain_db": null,
+                "scene_number": 1,
+                "shot_id": null,
+                "line": 56,
+                "source_key": "MUSIC"
+              },
+              {
+                "cue_type": "MEME",
+                "name": "ối dồi ôi",
+                "trigger": "Ngay sau khi buông cọ vẽ và thở dài về tranh ế ẩm",
+                "priority": "OPTIONAL",
+                "mode": "",
+                "intensity": "",
+                "gain_db": -12.0,
+                "scene_number": 1,
+                "shot_id": null,
+                "line": 58,
+                "source_key": "MEME"
+              }
+            ],
+            "vfx_cues": []
+          }
+        },
+        {
+          "number": 2,
+          "title": "Tiếng gõ cửa giục tiền phòng",
+          "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Tháng 5 năm 1914",
+          "action_text": "Bà chủ nhà trọ gõ mạnh cửa bước vào đòi tiền phòng tháng năm; Hitler giật mình vội vàng giấu cọ vẽ sau lưng phân bua.",
+          "audio_text": "",
+          "animation_reqs": "",
+          "action_cues": [
+            "walk_fast"
+          ],
+          "action_lead_sec": 1.6,
+          "lines": [
+            {
+              "speaker": "Bà Chủ Nhà",
+              "kind": "dialogue",
+              "text": "Herr Hitler! Tiền thuê phòng tháng này cậu tính sao đây? Đã khất hai tuần rồi đấy!"
+            },
+            {
+              "speaker": "Adolf Hitler",
+              "kind": "dialogue",
+              "text": "Bác thông cảm... ngày mai tôi sẽ mang mấy bức tranh Nhà thờ Theatiner ra phố bán, chắc chắn sẽ trả đủ!"
+            }
+          ],
+          "location": {
+            "location_keyword": "street",
+            "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Tháng 5 năm 1914",
+            "mood": "warm",
+            "time_of_day": "day"
+          },
+          "v1_scene": {
+            "number": 2,
+            "title": "Tiếng gõ cửa giục tiền phòng",
+            "line": 65,
+            "location_ref": null,
+            "location_text": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Tháng 5 năm 1914",
+            "time_of_day": "Chiều muộn",
+            "mood": "Ngượng ngùng, áp lực",
+            "duration": "AUTO",
+            "duration_seconds": null,
+            "visual": "Cửa gỗ phòng trọ mở hé, bà chủ nhà trọ Frau Popp tay cầm sổ thu tiền, Hitler đứng co ro bên giá vẽ.",
+            "actions": [
+              "Bà chủ nhà trọ gõ mạnh cửa bước vào đòi tiền phòng tháng năm; Hitler giật mình vội vàng giấu cọ vẽ sau lưng phân bua."
+            ],
+            "expressions": [],
+            "camera": "Góc hai nhân vật đối xứng (Two-shot), bà chủ nhà ở bên trái, Hitler co ro ở bên phải.",
+            "camera_movement": "STATIC",
+            "voice_note": "Bà Chủ Nhà — Giọng the thé, đay nghiến từng chữ.",
+            "meme_note": "Tạo điểm nhấn hài hước cho tình cảnh khốn đốn nợ nần tiền trọ tại Munich.",
+            "transition": "CUT",
+            "sfx_none": false,
+            "ambience_none": false,
+            "bgm_none": false,
+            "meme_none": false,
+            "shots": [],
+            "spoken_lines": [
+              {
+                "line_id": "L002",
+                "speaker": "Bà Chủ Nhà",
+                "text": "Herr Hitler! Tiền thuê phòng tháng này cậu tính sao đây? Đã khất hai tuần rồi đấy!",
+                "kind": "dialogue",
+                "voice_note": "Bà Chủ Nhà — Giọng the thé, đay nghiến từng chữ.",
+                "scene_number": 2,
+                "shot_id": null,
+                "line": 76
+              },
+              {
+                "line_id": "L003",
+                "speaker": "Adolf Hitler",
+                "text": "Bác thông cảm... ngày mai tôi sẽ mang mấy bức tranh Nhà thờ Theatiner ra phố bán, chắc chắn sẽ trả đủ!",
+                "kind": "dialogue",
+                "voice_note": "Bà Chủ Nhà — Giọng the thé, đay nghiến từng chữ.",
+                "scene_number": 2,
+                "shot_id": null,
+                "line": 77
+              }
+            ],
+            "audio_cues": [
+              {
+                "cue_type": "SFX",
+                "name": "Heavy door knock on wood",
+                "trigger": "Khi bà chủ gõ cửa phòng trọ",
+                "priority": "REQUIRED",
+                "mode": "",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 2,
+                "shot_id": null,
+                "line": 79,
+                "source_key": "SFX"
+              },
+              {
+                "cue_type": "AMBIENCE",
+                "name": "Munich evening street noise",
+                "trigger": "",
+                "priority": "",
+                "mode": "LOOP",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 2,
+                "shot_id": null,
+                "line": 80,
+                "source_key": "AMBIENCE"
+              },
+              {
+                "cue_type": "BGM",
+                "name": "Comic tension plucked strings",
+                "trigger": "",
+                "priority": "",
+                "mode": "",
+                "intensity": "MEDIUM",
+                "gain_db": null,
+                "scene_number": 2,
+                "shot_id": null,
+                "line": 81,
+                "source_key": "MUSIC"
+              },
+              {
+                "cue_type": "MEME",
+                "name": "Gòi gòi tới công chuyện",
+                "trigger": "Ngay sau câu hỏi tiền phòng của bà chủ nhà",
+                "priority": "OPTIONAL",
+                "mode": "",
+                "intensity": "",
+                "gain_db": -12.0,
+                "scene_number": 2,
+                "shot_id": null,
+                "line": 83,
+                "source_key": "MEME"
+              }
+            ],
+            "vfx_cues": []
+          }
+        },
+        {
+          "number": 3,
+          "title": "Góc phố Munich vắng khách",
+          "setting": "Phố cổ Munich gần Cổng Isartor, Mùa hè 1914",
+          "action_text": "Hitler đứng nép bên lề đường, ôm tập tranh bưu thiếp chào mời nhưng người đi bộ Munich chỉ lướt qua thờ ơ.",
+          "audio_text": "",
+          "animation_reqs": "",
+          "action_cues": [
+            "walk",
+            "wave",
+            "stand"
+          ],
+          "action_lead_sec": 3.6,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Munich năm 1914. Chàng thanh niên 25 tuổi kiếm sống bằng từng bức tranh bưu thiếp trên vỉa hè. Một cuộc đời vô danh, không tiền tài, không tương lai giữa lòng nước Đức."
+            }
+          ],
+          "location": {
+            "location_keyword": "street",
+            "setting": "Phố cổ Munich gần Cổng Isartor, Mùa hè 1914",
+            "mood": "warm",
+            "time_of_day": "day"
+          },
+          "v1_scene": {
+            "number": 3,
+            "title": "Góc phố Munich vắng khách",
+            "line": 90,
+            "location_ref": null,
+            "location_text": "Phố cổ Munich gần Cổng Isartor, Mùa hè 1914",
+            "time_of_day": "Trưa nắng",
+            "mood": "Lẻ loi, chật vật",
+            "duration": "AUTO",
+            "duration_seconds": null,
+            "visual": "Đường phố Munich lát đá cuội cổ kính, những ngôi nhà mái ngói Bavaria đặc trưng, dòng người Munich tấp nập qua lại dưới ánh nắng.",
+            "actions": [
+              "Hitler đứng nép bên lề đường, ôm tập tranh bưu thiếp chào mời nhưng người đi bộ Munich chỉ lướt qua thờ ơ."
+            ],
+            "expressions": [],
+            "camera": "Góc máy ngang tầm mắt lia chậm qua dòng người Munich tấp nập, dừng lại ở vẻ mặt thất thểu của Hitler bên lề đường.",
+            "camera_movement": "STATIC",
+            "voice_note": "Người Dẫn Chuyện — Giọng điềm đạm, nhấn mạnh vào sự bần cùng vô danh.",
+            "meme_note": "Tự sự lịch sử nghiêm túc về hoàn cảnh vô danh tại Munich, tuyệt đối không dùng meme.",
+            "transition": "FADE",
+            "sfx_none": false,
+            "ambience_none": false,
+            "bgm_none": false,
+            "meme_none": true,
+            "shots": [],
+            "spoken_lines": [
+              {
+                "line_id": "L004",
+                "speaker": "Narrator",
+                "text": "Munich năm 1914. Chàng thanh niên 25 tuổi kiếm sống bằng từng bức tranh bưu thiếp trên vỉa hè. Một cuộc đời vô danh, không tiền tài, không tương lai giữa lòng nước Đức.",
+                "kind": "narration",
+                "voice_note": "Người Dẫn Chuyện — Giọng điềm đạm, nhấn mạnh vào sự bần cùng vô danh.",
+                "scene_number": 3,
+                "shot_id": null,
+                "line": 101
+              }
+            ],
+            "audio_cues": [
+              {
+                "cue_type": "SFX",
+                "name": "Footsteps on cobblestones and horse carriage",
+                "trigger": "Dòng người bước đi trên đường đá",
+                "priority": "REQUIRED",
+                "mode": "",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 3,
+                "shot_id": null,
+                "line": 103,
+                "source_key": "SFX"
+              },
+              {
+                "cue_type": "AMBIENCE",
+                "name": "Bustling Munich cobblestone street",
+                "trigger": "",
+                "priority": "",
+                "mode": "LOOP",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 3,
+                "shot_id": null,
+                "line": 104,
+                "source_key": "AMBIENCE"
+              },
+              {
+                "cue_type": "BGM",
+                "name": "Somber cello drone",
+                "trigger": "",
+                "priority": "",
+                "mode": "",
+                "intensity": "LOW",
+                "gain_db": null,
+                "scene_number": 3,
+                "shot_id": null,
+                "line": 105,
+                "source_key": "MUSIC"
+              }
+            ],
+            "vfx_cues": []
+          }
+        },
+        {
+          "number": 4,
+          "title": "Tiếng rao báo trước cơn bão",
+          "setting": "Quầy báo đầu phố Kaufingerstraße, Munich, Cuối tháng 7 năm 1914",
+          "action_text": "Cậu bé bán báo giơ cao tờ phụ trương mới in, Hitler đứng cạnh ngỡ ngàng đọc dòng tít lớn loan báo chiến tranh.",
+          "audio_text": "",
+          "animation_reqs": "",
+          "action_cues": [
+            "stand"
+          ],
+          "action_lead_sec": 0.8,
+          "lines": [
+            {
+              "speaker": "Người Bán Báo",
+              "kind": "dialogue",
+              "text": "Báo mới đây! Chiến tranh sắp bùng nổ rồi! Áo-Hung tổng động viên, cả châu Âu đứng trước bờ vực chiến tranh!"
+            }
+          ],
+          "location": {
+            "location_keyword": "street",
+            "setting": "Quầy báo đầu phố Kaufingerstraße, Munich, Cuối tháng 7 năm 1914",
+            "mood": "warm",
+            "time_of_day": "day"
+          },
+          "v1_scene": {
+            "number": 4,
+            "title": "Tiếng rao báo trước cơn bão",
+            "line": 114,
+            "location_ref": null,
+            "location_text": "Quầy báo đầu phố Kaufingerstraße, Munich, Cuối tháng 7 năm 1914",
+            "time_of_day": "Chiều tà",
+            "mood": "Căng thẳng, bất an",
+            "duration": "AUTO",
+            "duration_seconds": null,
+            "visual": "Quầy báo đầu phố Kaufingerstraße đông đúc người tụ tập, chồng báo in tiêu đề khủng hoảng tối hậu thư chiến tranh Áo-Hung.",
+            "actions": [
+              "Cậu bé bán báo giơ cao tờ phụ trương mới in, Hitler đứng cạnh ngỡ ngàng đọc dòng tít lớn loan báo chiến tranh."
+            ],
+            "expressions": [],
+            "camera": "Trung cảnh qua vai Hitler nhìn về quầy báo, đẩy nhẹ vào tiêu đề báo in đậm.",
+            "camera_movement": "STATIC",
+            "voice_note": "Người Bán Báo — Giọng dồn dập, cấp báo, vang động cả góc phố.",
+            "meme_note": "Cột mốc thời sự lịch sử căng thẳng trước chiến tranh, không chèn meme.",
+            "transition": "CUT",
+            "sfx_none": false,
+            "ambience_none": false,
+            "bgm_none": false,
+            "meme_none": true,
+            "shots": [],
+            "spoken_lines": [
+              {
+                "line_id": "L005",
+                "speaker": "Người Bán Báo",
+                "text": "Báo mới đây! Chiến tranh sắp bùng nổ rồi! Áo-Hung tổng động viên, cả châu Âu đứng trước bờ vực chiến tranh!",
+                "kind": "dialogue",
+                "voice_note": "Người Bán Báo — Giọng dồn dập, cấp báo, vang động cả góc phố.",
+                "scene_number": 4,
+                "shot_id": null,
+                "line": 125
+              }
+            ],
+            "audio_cues": [
+              {
+                "cue_type": "SFX",
+                "name": "Rustling paper and paperboy shout",
+                "trigger": "Xấp báo rung lên khi rao",
+                "priority": "REQUIRED",
+                "mode": "",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 4,
+                "shot_id": null,
+                "line": 127,
+                "source_key": "SFX"
+              },
+              {
+                "cue_type": "AMBIENCE",
+                "name": "Distant murmuring city crowd",
+                "trigger": "",
+                "priority": "",
+                "mode": "LOOP",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 4,
+                "shot_id": null,
+                "line": 128,
+                "source_key": "AMBIENCE"
+              },
+              {
+                "cue_type": "BGM",
+                "name": "Tense brass pulse",
+                "trigger": "",
+                "priority": "",
+                "mode": "",
+                "intensity": "MEDIUM",
+                "gain_db": null,
+                "scene_number": 4,
+                "shot_id": null,
+                "line": 129,
+                "source_key": "MUSIC"
+              }
+            ],
+            "vfx_cues": []
+          }
+        },
+        {
+          "number": 5,
+          "title": "Va chạm ngượng ngùng nơi phố xá",
+          "setting": "Ngã tư Theatinerstraße, Munich, Cuối tháng 7 năm 1914",
+          "action_text": "Cặp tranh rơi xáo trộn trên vỉa hè; người đi bộ Munich nhặt vội trả rồi nhìn Hitler vẻ nghi ngại dò xét thân phận.",
+          "audio_text": "",
+          "animation_reqs": "",
+          "action_cues": [
+            "walk_fast",
+            "bend_pick",
+            "look"
+          ],
+          "action_lead_sec": 3.6,
+          "lines": [
+            {
+              "speaker": "Người Bán Báo",
+              "kind": "dialogue",
+              "text": "Này anh bạn, đi đứng kiểu gì thế? Nhìn anh... đâu phải người Munich gốc đúng không?"
+            },
+            {
+              "speaker": "Adolf Hitler",
+              "kind": "dialogue",
+              "text": "Xin lỗi bác... Tôi là công dân Áo, nhưng Munich mới là nhà của tôi!"
+            }
+          ],
+          "location": {
+            "location_keyword": "street",
+            "setting": "Ngã tư Theatinerstraße, Munich, Cuối tháng 7 năm 1914",
+            "mood": "warm",
+            "time_of_day": "day"
+          },
+          "v1_scene": {
+            "number": 5,
+            "title": "Va chạm ngượng ngùng nơi phố xá",
+            "line": 138,
+            "location_ref": null,
+            "location_text": "Ngã tư Theatinerstraße, Munich, Cuối tháng 7 năm 1914",
+            "time_of_day": "Chiều tà",
+            "mood": "Bối rối, trớ trêu",
+            "duration": "AUTO",
+            "duration_seconds": null,
+            "visual": "Góc phố đông người hối hả qua lại trước thông tin chiến tranh, Hitler ôm cặp tranh vô tình va phải người đi đường.",
+            "actions": [
+              "Cặp tranh rơi xáo trộn trên vỉa hè; người đi bộ Munich nhặt vội trả rồi nhìn Hitler vẻ nghi ngại dò xét thân phận."
+            ],
+            "expressions": [],
+            "camera": "Cận cảnh cú va chạm, lia nhanh lên ánh mắt hai bên nhìn nhau sượng sùng.",
+            "camera_movement": "STATIC",
+            "voice_note": "Người Bán Báo — Giọng hạch hỏi, nghi ngờ người lạ mặt.",
+            "meme_note": "Nhấn mạnh sự trớ trêu khi kẻ trốn quân dịch Áo lại đang chuẩn bị gia nhập quân đội Đức tại Munich.",
+            "transition": "CUT",
+            "sfx_none": false,
+            "ambience_none": false,
+            "bgm_none": false,
+            "meme_none": false,
+            "shots": [],
+            "spoken_lines": [
+              {
+                "line_id": "L006",
+                "speaker": "Người Bán Báo",
+                "text": "Này anh bạn, đi đứng kiểu gì thế? Nhìn anh... đâu phải người Munich gốc đúng không?",
+                "kind": "dialogue",
+                "voice_note": "Người Bán Báo — Giọng hạch hỏi, nghi ngờ người lạ mặt.",
+                "scene_number": 5,
+                "shot_id": null,
+                "line": 149
+              },
+              {
+                "line_id": "L007",
+                "speaker": "Adolf Hitler",
+                "text": "Xin lỗi bác... Tôi là công dân Áo, nhưng Munich mới là nhà của tôi!",
+                "kind": "dialogue",
+                "voice_note": "Người Bán Báo — Giọng hạch hỏi, nghi ngờ người lạ mặt.",
+                "scene_number": 5,
+                "shot_id": null,
+                "line": 150
+              }
+            ],
+            "audio_cues": [
+              {
+                "cue_type": "SFX",
+                "name": "Postcards dropping on cobblestone pavement",
+                "trigger": "Tranh vẽ rơi xuống đường đá cuội",
+                "priority": "REQUIRED",
+                "mode": "",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 5,
+                "shot_id": null,
+                "line": 152,
+                "source_key": "SFX"
+              },
+              {
+                "cue_type": "AMBIENCE",
+                "name": "Cold street wind and footsteps",
+                "trigger": "",
+                "priority": "",
+                "mode": "LOOP",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 5,
+                "shot_id": null,
+                "line": 153,
+                "source_key": "AMBIENCE"
+              },
+              {
+                "cue_type": "BGM",
+                "name": "Comic suspense bassline",
+                "trigger": "",
+                "priority": "",
+                "mode": "",
+                "intensity": "MEDIUM",
+                "gain_db": null,
+                "scene_number": 5,
+                "shot_id": null,
+                "line": 154,
+                "source_key": "MUSIC"
+              },
+              {
+                "cue_type": "MEME",
+                "name": "Among Us Role Reveal",
+                "trigger": "Ngay sau cái nhìn dò xét về thân phận kẻ trốn quân dịch Áo sống tại Munich",
+                "priority": "OPTIONAL",
+                "mode": "",
+                "intensity": "",
+                "gain_db": -12.0,
+                "scene_number": 5,
+                "shot_id": null,
+                "line": 156,
+                "source_key": "MEME"
+              }
+            ],
+            "vfx_cues": []
+          }
+        },
+        {
+          "number": 6,
+          "title": "Chuông nhà thờ gióng hồi báo động",
+          "setting": "Tháp chuông Nhà thờ Frauenkirche, Munich, Ngày 1 tháng 8 năm 1914",
+          "action_text": "Tiếng chuông nhà thờ đồng loạt gióng lên từng hồi dồn dập khắp thành phố; người dân Munich ùa ra đường hoang mang.",
+          "audio_text": "",
+          "animation_reqs": "",
+          "action_cues": [],
+          "action_lead_sec": 0,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Chuông nhà thờ Frauenkirche ngân vang khắp Munich. Lệnh tổng động viên được ban bố. Trật tự hòa bình hàng chục năm của châu Âu chính thức sụp đổ."
+            }
+          ],
+          "location": {
+            "location_keyword": "street",
+            "setting": "Tháp chuông Nhà thờ Frauenkirche, Munich, Ngày 1 tháng 8 năm 1914",
+            "mood": "warm",
+            "time_of_day": "day"
+          },
+          "v1_scene": {
+            "number": 6,
+            "title": "Chuông nhà thờ gióng hồi báo động",
+            "line": 163,
+            "location_ref": null,
+            "location_text": "Tháp chuông Nhà thờ Frauenkirche, Munich, Ngày 1 tháng 8 năm 1914",
+            "time_of_day": "Hoàng hôn",
+            "mood": "Khẩn cấp, chấn động",
+            "duration": "AUTO",
+            "duration_seconds": null,
+            "visual": "Hai tòa tháp củ hành xanh biểu tượng của Nhà thờ Frauenkirche in trên nền trời hoàng hôn rực lửa, đàn bồ câu tung cánh bay loạn xạ.",
+            "actions": [
+              "Tiếng chuông nhà thờ đồng loạt gióng lên từng hồi dồn dập khắp thành phố; người dân Munich ùa ra đường hoang mang."
+            ],
+            "expressions": [],
+            "camera": "Góc máy từ thấp ngước nhìn lên hai ngọn tháp đôi Frauenkirche, lia chậm xuống dòng người đổ về trung tâm thành phố.",
+            "camera_movement": "STATIC",
+            "voice_note": "Người Dẫn Chuyện — Giọng kịch tính, trầm hùng, báo hiệu biến cố lịch sử.",
+            "meme_note": "Khoảnh khắc bước ngoặt lịch sử trọng đại của Munich, tuyệt đối không chèn meme.",
+            "transition": "MATCH_CUT",
+            "sfx_none": false,
+            "ambience_none": false,
+            "bgm_none": false,
+            "meme_none": true,
+            "shots": [],
+            "spoken_lines": [
+              {
+                "line_id": "L008",
+                "speaker": "Narrator",
+                "text": "Chuông nhà thờ Frauenkirche ngân vang khắp Munich. Lệnh tổng động viên được ban bố. Trật tự hòa bình hàng chục năm của châu Âu chính thức sụp đổ.",
+                "kind": "narration",
+                "voice_note": "Người Dẫn Chuyện — Giọng kịch tính, trầm hùng, báo hiệu biến cố lịch sử.",
+                "scene_number": 6,
+                "shot_id": null,
+                "line": 174
+              }
+            ],
+            "audio_cues": [
+              {
+                "cue_type": "SFX",
+                "name": "Cathedral bells tolling and distant sirens",
+                "trigger": "Khi tiếng chuông nhà thờ bắt đầu gióng",
+                "priority": "REQUIRED",
+                "mode": "",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 6,
+                "shot_id": null,
+                "line": 176,
+                "source_key": "SFX"
+              },
+              {
+                "cue_type": "AMBIENCE",
+                "name": "Distant church bells echo",
+                "trigger": "",
+                "priority": "",
+                "mode": "LOOP",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 6,
+                "shot_id": null,
+                "line": 177,
+                "source_key": "AMBIENCE"
+              },
+              {
+                "cue_type": "BGM",
+                "name": "Ominous low brass fanfare",
+                "trigger": "",
+                "priority": "",
+                "mode": "",
+                "intensity": "HIGH",
+                "gain_db": null,
+                "scene_number": 6,
+                "shot_id": null,
+                "line": 178,
+                "source_key": "MUSIC"
+              }
+            ],
+            "vfx_cues": []
+          }
+        },
+        {
+          "number": 7,
+          "title": "Biển người tại Odeonsplatz",
+          "setting": "Quảng trường Odeonsplatz và Tượng đài Feldherrnhalle, Munich, Ngày 2 tháng 8 năm 1914",
+          "action_text": "Giữa đám đông đang reo hò cuồng nhiệt đón chào chiến tranh, Hitler đứng lẫn trong dòng người, ngước mắt nhìn lên với nụ cười sùng kính.",
+          "audio_text": "",
+          "animation_reqs": "",
+          "action_cues": [
+            "wave",
+            "smile",
+            "look",
+            "stand"
+          ],
+          "action_lead_sec": 3.4,
+          "lines": [
+            {
+              "speaker": "Adolf Hitler",
+              "kind": "dialogue",
+              "text": "Chiến tranh đã đến! Đây không phải là sự hủy diệt... đây chính là giải thoát cho nước Đức và cho cả cuộc đời tôi!"
+            }
+          ],
+          "location": {
+            "location_keyword": "street",
+            "setting": "Quảng trường Odeonsplatz và Tượng đài Feldherrnhalle, Munich, Ngày 2 tháng 8 năm 1914",
+            "mood": "warm",
+            "time_of_day": "day"
+          },
+          "v1_scene": {
+            "number": 7,
+            "title": "Biển người tại Odeonsplatz",
+            "line": 187,
+            "location_ref": null,
+            "location_text": "Quảng trường Odeonsplatz và Tượng đài Feldherrnhalle, Munich, Ngày 2 tháng 8 năm 1914",
+            "time_of_day": "Trưa nắng rực rỡ",
+            "mood": "Cuồng nhiệt, phấn khích cực độ",
+            "duration": "AUTO",
+            "duration_seconds": null,
+            "visual": "Biển người hàng vạn công dân Munich phủ kín quảng trường Odeonsplatz trước tượng đài Feldherrnhalle, cờ xứ Bavaria và cờ Đức tung bay rợp trời.",
+            "actions": [
+              "Giữa đám đông đang reo hò cuồng nhiệt đón chào chiến tranh, Hitler đứng lẫn trong dòng người, ngước mắt nhìn lên với nụ cười sùng kính."
+            ],
+            "expressions": [],
+            "camera": "Toàn cảnh góc rộng quảng trường, đẩy chậm vào biển người, dừng lại cận cảnh gương mặt Hitler giữa đám đông.",
+            "camera_movement": "STATIC",
+            "voice_note": "Hitler — Giọng xúc động, phấn khích, như tìm thấy lẽ sống.",
+            "meme_note": "Cảnh lịch sử kinh điển tại Odeonsplatz Munich, giữ nguyên sự chân thực và bi tráng.",
+            "transition": "FADE",
+            "sfx_none": false,
+            "ambience_none": false,
+            "bgm_none": false,
+            "meme_none": true,
+            "shots": [],
+            "spoken_lines": [
+              {
+                "line_id": "L009",
+                "speaker": "Adolf Hitler",
+                "text": "Chiến tranh đã đến! Đây không phải là sự hủy diệt... đây chính là giải thoát cho nước Đức và cho cả cuộc đời tôi!",
+                "kind": "dialogue",
+                "voice_note": "Hitler — Giọng xúc động, phấn khích, như tìm thấy lẽ sống.",
+                "scene_number": 7,
+                "shot_id": null,
+                "line": 198
+              }
+            ],
+            "audio_cues": [
+              {
+                "cue_type": "SFX",
+                "name": "Massive crowd roar and martial fanfare",
+                "trigger": "Tiếng reo hò rền vang tại Odeonsplatz",
+                "priority": "REQUIRED",
+                "mode": "",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 7,
+                "shot_id": null,
+                "line": 200,
+                "source_key": "SFX"
+              },
+              {
+                "cue_type": "AMBIENCE",
+                "name": "Roaring crowd cheering and flags waving",
+                "trigger": "",
+                "priority": "",
+                "mode": "LOOP",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 7,
+                "shot_id": null,
+                "line": 201,
+                "source_key": "AMBIENCE"
+              },
+              {
+                "cue_type": "BGM",
+                "name": "Epic martial orchestral crescendo",
+                "trigger": "",
+                "priority": "",
+                "mode": "",
+                "intensity": "HIGH",
+                "gain_db": null,
+                "scene_number": 7,
+                "shot_id": null,
+                "line": 202,
+                "source_key": "MUSIC"
+              }
+            ],
+            "vfx_cues": []
+          }
+        },
+        {
+          "number": 8,
+          "title": "Lời tuyên thệ dưới bóng cờ Bavaria",
+          "setting": "Doanh trại Trung đoàn Bộ binh Dự bị Bavaria số 16, Munich, Tháng 8 năm 1914",
+          "action_text": "Hitler trong bộ quân phục tân binh đứng nghiêm trang, tay cầm mũ, ánh mắt lạnh lùng nhìn thẳng về phía trước.",
+          "audio_text": "",
+          "animation_reqs": "",
+          "action_cues": [
+            "look",
+            "stand"
+          ],
+          "action_lead_sec": 1.6,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "kind": "narration",
+              "text": "Hitler gia nhập Trung đoàn Bộ binh Dự bị Bavaria số 16. Chàng họa sĩ thất bại trên đường phố Munich đã tìm thấy chiến trường cho số phận của mình. Một chương bi kịch đẫm máu của nhân loại chính thức bắt đầu."
+            }
+          ],
+          "location": {
+            "location_keyword": "street",
+            "setting": "Doanh trại Trung đoàn Bộ binh Dự bị Bavaria số 16, Munich, Tháng 8 năm 1914",
+            "mood": "cold",
+            "time_of_day": "day"
+          },
+          "v1_scene": {
+            "number": 8,
+            "title": "Lời tuyên thệ dưới bóng cờ Bavaria",
+            "line": 211,
+            "location_ref": null,
+            "location_text": "Doanh trại Trung đoàn Bộ binh Dự bị Bavaria số 16, Munich, Tháng 8 năm 1914",
+            "time_of_day": "Chiều muộn",
+            "mood": "Trang nghiêm, định mệnh lạnh lẽo",
+            "duration": "AUTO",
+            "duration_seconds": null,
+            "visual": "Sân doanh trại quân đội Munich, những tân binh xếp hàng ngay ngắn dưới lá cờ xanh trắng Bavaria, bầu trời xám lạnh.",
+            "actions": [
+              "Hitler trong bộ quân phục tân binh đứng nghiêm trang, tay cầm mũ, ánh mắt lạnh lùng nhìn thẳng về phía trước."
+            ],
+            "expressions": [],
+            "camera": "Đổi góc máy đa dạng: Toàn cảnh doanh trại, trung cảnh hàng lính, và cận cảnh khuôn mặt băng giá của Hitler khi bước vào cuộc chiến.",
+            "camera_movement": "STATIC",
+            "voice_note": "Người Dẫn Chuyện — Giọng đọc chậm rãi, trang nghiêm, khép lại hồi 1 đầy cảnh báo lịch sử.",
+            "meme_note": "Đoạn kết lịch sử sâu sắc và bi tráng, bảo toàn tuyệt đối tính trang nghiêm và shot variety (Rule 9 & 10).",
+            "transition": "FADE_TO_BLACK",
+            "sfx_none": false,
+            "ambience_none": false,
+            "bgm_none": false,
+            "meme_none": true,
+            "shots": [],
+            "spoken_lines": [
+              {
+                "line_id": "L010",
+                "speaker": "Narrator",
+                "text": "Hitler gia nhập Trung đoàn Bộ binh Dự bị Bavaria số 16. Chàng họa sĩ thất bại trên đường phố Munich đã tìm thấy chiến trường cho số phận của mình. Một chương bi kịch đẫm máu của nhân loại chính thức bắt đầu.",
+                "kind": "narration",
+                "voice_note": "Người Dẫn Chuyện — Giọng đọc chậm rãi, trang nghiêm, khép lại hồi 1 đầy cảnh báo lịch sử.",
+                "scene_number": 8,
+                "shot_id": null,
+                "line": 222
+              }
+            ],
+            "audio_cues": [
+              {
+                "cue_type": "SFX",
+                "name": "Military boots stamp in unison and solemn bugle call",
+                "trigger": "Bước chân lính dậm đều",
+                "priority": "REQUIRED",
+                "mode": "",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 8,
+                "shot_id": null,
+                "line": 224,
+                "source_key": "SFX"
+              },
+              {
+                "cue_type": "AMBIENCE",
+                "name": "Cold barracks wind tone",
+                "trigger": "",
+                "priority": "",
+                "mode": "LOOP",
+                "intensity": "",
+                "gain_db": null,
+                "scene_number": 8,
+                "shot_id": null,
+                "line": 225,
+                "source_key": "AMBIENCE"
+              },
+              {
+                "cue_type": "BGM",
+                "name": "Somber military horn outro",
+                "trigger": "",
+                "priority": "",
+                "mode": "",
+                "intensity": "HIGH",
+                "gain_db": null,
+                "scene_number": 8,
+                "shot_id": null,
+                "line": 226,
+                "source_key": "MUSIC"
+              }
+            ],
+            "vfx_cues": []
+          }
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S1A",
+          "scene": 1,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "look"
+          ],
+          "estimated_sec": 0.8
+        },
+        {
+          "shot_id": "S1L1",
+          "scene": 1,
+          "kind": "dialogue",
+          "speaker": "Adolf Hitler",
+          "text": "Vẽ cả tuần trời mà chẳng bán nổi một bức... Người Munich chỉ thích uống bia, chẳng ai thèm ngó ngàng nghệ thuật cả!",
+          "action_cues": [
+            "look"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S2A",
+          "scene": 2,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "walk_fast"
+          ],
+          "estimated_sec": 1.6
+        },
+        {
+          "shot_id": "S2L1",
+          "scene": 2,
+          "kind": "dialogue",
+          "speaker": "Bà Chủ Nhà",
+          "text": "Herr Hitler! Tiền thuê phòng tháng này cậu tính sao đây? Đã khất hai tuần rồi đấy!",
+          "action_cues": [
+            "walk_fast"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S2L2",
+          "scene": 2,
+          "kind": "dialogue",
+          "speaker": "Adolf Hitler",
+          "text": "Bác thông cảm... ngày mai tôi sẽ mang mấy bức tranh Nhà thờ Theatiner ra phố bán, chắc chắn sẽ trả đủ!",
+          "action_cues": [
+            "walk_fast"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S3A",
+          "scene": 3,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "walk",
+            "wave",
+            "stand"
+          ],
+          "estimated_sec": 3.6
+        },
+        {
+          "shot_id": "S3L1",
+          "scene": 3,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Munich năm 1914. Chàng thanh niên 25 tuổi kiếm sống bằng từng bức tranh bưu thiếp trên vỉa hè. Một cuộc đời vô danh, không tiền tài, không tương lai giữa lòng nước Đức.",
+          "action_cues": [
+            "walk",
+            "wave",
+            "stand"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S4A",
+          "scene": 4,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "stand"
+          ],
+          "estimated_sec": 0.8
+        },
+        {
+          "shot_id": "S4L1",
+          "scene": 4,
+          "kind": "dialogue",
+          "speaker": "Người Bán Báo",
+          "text": "Báo mới đây! Chiến tranh sắp bùng nổ rồi! Áo-Hung tổng động viên, cả châu Âu đứng trước bờ vực chiến tranh!",
+          "action_cues": [
+            "stand"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S5A",
+          "scene": 5,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "walk_fast",
+            "bend_pick",
+            "look"
+          ],
+          "estimated_sec": 3.6
+        },
+        {
+          "shot_id": "S5L1",
+          "scene": 5,
+          "kind": "dialogue",
+          "speaker": "Người Bán Báo",
+          "text": "Này anh bạn, đi đứng kiểu gì thế? Nhìn anh... đâu phải người Munich gốc đúng không?",
+          "action_cues": [
+            "walk_fast",
+            "bend_pick",
+            "look"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S5L2",
+          "scene": 5,
+          "kind": "dialogue",
+          "speaker": "Adolf Hitler",
+          "text": "Xin lỗi bác... Tôi là công dân Áo, nhưng Munich mới là nhà của tôi!",
+          "action_cues": [
+            "walk_fast",
+            "bend_pick",
+            "look"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S6A",
+          "scene": 6,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [],
+          "estimated_sec": 0
+        },
+        {
+          "shot_id": "S6L1",
+          "scene": 6,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Chuông nhà thờ Frauenkirche ngân vang khắp Munich. Lệnh tổng động viên được ban bố. Trật tự hòa bình hàng chục năm của châu Âu chính thức sụp đổ.",
+          "action_cues": [],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S7A",
+          "scene": 7,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "wave",
+            "smile",
+            "look",
+            "stand"
+          ],
+          "estimated_sec": 3.4
+        },
+        {
+          "shot_id": "S7L1",
+          "scene": 7,
+          "kind": "dialogue",
+          "speaker": "Adolf Hitler",
+          "text": "Chiến tranh đã đến! Đây không phải là sự hủy diệt... đây chính là giải thoát cho nước Đức và cho cả cuộc đời tôi!",
+          "action_cues": [
+            "wave",
+            "smile",
+            "look",
+            "stand"
+          ],
+          "estimated_sec": 4.0
+        },
+        {
+          "shot_id": "S8A",
+          "scene": 8,
+          "kind": "action",
+          "speaker": null,
+          "text": "",
+          "action_cues": [
+            "look",
+            "stand"
+          ],
+          "estimated_sec": 1.6
+        },
+        {
+          "shot_id": "S8L1",
+          "scene": 8,
+          "kind": "narration",
+          "speaker": "narrator",
+          "text": "Hitler gia nhập Trung đoàn Bộ binh Dự bị Bavaria số 16. Chàng họa sĩ thất bại trên đường phố Munich đã tìm thấy chiến trường cho số phận của mình. Một chương bi kịch đẫm máu của nhân loại chính thức bắt đầu.",
+          "action_cues": [
+            "look",
+            "stand"
+          ],
+          "estimated_sec": 4.0
+        }
+      ],
+      "audio_events": [],
+      "hook": "Vẽ cả tuần trời mà chẳng bán nổi một bức... Người Munich chỉ thích uống bia, chẳng ai thèm ngó ngàng nghệ thuật cả!",
+      "twist": "Hitler gia nhập Trung đoàn Bộ binh Dự bị Bavaria số 16. Chàng họa sĩ thất bại trên đường phố Munich đã tìm thấy chiến trường cho số phận của mình. Một chương bi kịch đẫm máu của nhân loại chính thức bắt đầu.",
+      "gemini_shots": [],
+      "v1_format": "studio_script_v1",
+      "v1_snapshot_hash": "a4d542336adfc289d6d7d7adb3cb25baa63be5b06953c915d79a44736c7de8c9",
+      "v1_meta": {
+        "project": "HITLER_EP01_MUNICH_1914",
+        "language": "vi-VN",
+        "genre": "Lịch sử",
+        "visual_style": "Premium Stickman Cinematic B",
+        "aspect_ratio": "16:9",
+        "target_duration": "AUTO",
+        "tone": "Lịch sử, châm biếm sâu sắc",
+        "meme_policy": "CONTEXTUAL",
+        "meme_max_per_minute": 2
+      },
+      "v1_characters": [
+        {
+          "name": "Adolf Hitler",
+          "role": "Nhân vật chính (Chàng trai thất bại tại Munich, họa sĩ tranh màu nước 25 tuổi)",
+          "appearance": "Blob-Head đầu tròn 42%, áo khoác nâu sờn vai, túi đựng tranh màu nước",
+          "traits": [],
+          "costume": "",
+          "costume_changes": [],
+          "voice": "vieneu-Thiện Minh",
+          "voice_style": "Tự sự, cay đắng, có phần mỉa mai và cuồng nhiệt ở cuối",
+          "head_ratio": 0.34,
+          "identity_id": "Adolf Hitler",
+          "line": 15
+        },
+        {
+          "name": "Bà Chủ Nhà",
+          "role": "Bà chủ nhà trọ tại số 34 Schleißheimer Straße, Munich",
+          "appearance": "Blob-Head váy dài hoa văn cũ, khăn quàng cổ xám, tạp dề Bavarian, tay chống nạnh",
+          "traits": [],
+          "costume": "",
+          "costume_changes": [],
+          "voice": "vieneu-Trúc Ly",
+          "voice_style": "Đanh đá, gắt gỏng, giục nợ tiền phòng",
+          "head_ratio": 0.34,
+          "identity_id": "Bà Chủ Nhà",
+          "line": 21
+        },
+        {
+          "name": "Người Bán Báo",
+          "role": "Người bán báo dạo và người đi đường tại Munich",
+          "appearance": "Blob-Head mũ vải mềm, áo gi-lê len, cầm xấp báo phụ trương chiến tranh",
+          "traits": [],
+          "costume": "",
+          "costume_changes": [],
+          "voice": "vieneu-Phạm Tuyên",
+          "voice_style": "Hối hả, hô hào, dò xét người lạ",
+          "head_ratio": 0.34,
+          "identity_id": "Người Bán Báo",
+          "line": 27
+        },
+        {
+          "name": "Người Dẫn Chuyện",
+          "role": "Kể chuyện bối cảnh lịch sử thành phố Munich năm 1914",
+          "appearance": "Không xuất hiện hình thể",
+          "traits": [],
+          "costume": "",
+          "costume_changes": [],
+          "voice": "vieneu-Hải Đăng",
+          "voice_style": "Điềm tĩnh, khách quan, sâu sắc, trang nghiêm",
+          "head_ratio": 0.34,
+          "identity_id": "Người Dẫn Chuyện",
+          "line": 33
+        }
+      ],
+      "v1_locations": [],
+      "v1_props": [],
+      "v1_constraints": [],
+      "v1_qa": {
+        "min_score": 8.0,
+        "require_technical": true,
+        "require_creative_review": true,
+        "language_gate": true,
+        "max_hard_fails": 0
+      },
+      "v1_output": {
+        "resolution": "1920x1080",
+        "fps": 24,
+        "format": "MP4",
+        "draft_folder": "drive:drafts",
+        "master": "MANUAL_ONLY"
+      },
+      "v1_global_audio": {
+        "narration_gain_db": 0.0,
+        "dialogue_gain_db": 0.0,
+        "ambience_gain_db": -18.0,
+        "foley_gain_db": -12.0,
+        "sfx_gain_db": -6.0,
+        "bgm_gain_db": -18.0,
+        "bgm_ducking_db": -6.0,
+        "master_limit_db": -1.0,
+        "buses": [
+          "narration",
+          "dialogue",
+          "ambience",
+          "foley",
+          "sfx",
+          "bgm"
+        ]
+      },
+      "v1_end_card": null,
+      "v1_narrator": [
+        {
+          "name": "Người Dẫn Chuyện",
+          "role": "Kể chuyện bối cảnh lịch sử thành phố Munich năm 1914",
+          "appearance": "Không xuất hiện hình thể",
+          "traits": [],
+          "costume": "",
+          "costume_changes": [],
+          "voice": "vieneu-Hải Đăng",
+          "voice_style": "Điềm tĩnh, khách quan, sâu sắc, trang nghiêm",
+          "head_ratio": 0.34,
+          "identity_id": "Người Dẫn Chuyện",
+          "line": 33
+        }
+      ],
+      "v1_audio_cues": [
+        {
+          "cue_type": "SFX",
+          "name": "Paint brush set down on wooden table",
+          "trigger": "Đặt cọ vẽ xuống bàn gỗ",
+          "priority": "REQUIRED",
+          "mode": "",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 1,
+          "shot_id": null,
+          "line": 54,
+          "source_key": "SFX"
+        },
+        {
+          "cue_type": "AMBIENCE",
+          "name": "Quiet Munich attic room tone",
+          "trigger": "",
+          "priority": "",
+          "mode": "LOOP",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 1,
+          "shot_id": null,
+          "line": 55,
+          "source_key": "AMBIENCE"
+        },
+        {
+          "cue_type": "BGM",
+          "name": "Melancholic piano solo",
+          "trigger": "",
+          "priority": "",
+          "mode": "",
+          "intensity": "MEDIUM",
+          "gain_db": null,
+          "scene_number": 1,
+          "shot_id": null,
+          "line": 56,
+          "source_key": "MUSIC"
+        },
+        {
+          "cue_type": "MEME",
+          "name": "ối dồi ôi",
+          "trigger": "Ngay sau khi buông cọ vẽ và thở dài về tranh ế ẩm",
+          "priority": "OPTIONAL",
+          "mode": "",
+          "intensity": "",
+          "gain_db": -12.0,
+          "scene_number": 1,
+          "shot_id": null,
+          "line": 58,
+          "source_key": "MEME"
+        },
+        {
+          "cue_type": "SFX",
+          "name": "Heavy door knock on wood",
+          "trigger": "Khi bà chủ gõ cửa phòng trọ",
+          "priority": "REQUIRED",
+          "mode": "",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 2,
+          "shot_id": null,
+          "line": 79,
+          "source_key": "SFX"
+        },
+        {
+          "cue_type": "AMBIENCE",
+          "name": "Munich evening street noise",
+          "trigger": "",
+          "priority": "",
+          "mode": "LOOP",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 2,
+          "shot_id": null,
+          "line": 80,
+          "source_key": "AMBIENCE"
+        },
+        {
+          "cue_type": "BGM",
+          "name": "Comic tension plucked strings",
+          "trigger": "",
+          "priority": "",
+          "mode": "",
+          "intensity": "MEDIUM",
+          "gain_db": null,
+          "scene_number": 2,
+          "shot_id": null,
+          "line": 81,
+          "source_key": "MUSIC"
+        },
+        {
+          "cue_type": "MEME",
+          "name": "Gòi gòi tới công chuyện",
+          "trigger": "Ngay sau câu hỏi tiền phòng của bà chủ nhà",
+          "priority": "OPTIONAL",
+          "mode": "",
+          "intensity": "",
+          "gain_db": -12.0,
+          "scene_number": 2,
+          "shot_id": null,
+          "line": 83,
+          "source_key": "MEME"
+        },
+        {
+          "cue_type": "SFX",
+          "name": "Footsteps on cobblestones and horse carriage",
+          "trigger": "Dòng người bước đi trên đường đá",
+          "priority": "REQUIRED",
+          "mode": "",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 3,
+          "shot_id": null,
+          "line": 103,
+          "source_key": "SFX"
+        },
+        {
+          "cue_type": "AMBIENCE",
+          "name": "Bustling Munich cobblestone street",
+          "trigger": "",
+          "priority": "",
+          "mode": "LOOP",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 3,
+          "shot_id": null,
+          "line": 104,
+          "source_key": "AMBIENCE"
+        },
+        {
+          "cue_type": "BGM",
+          "name": "Somber cello drone",
+          "trigger": "",
+          "priority": "",
+          "mode": "",
+          "intensity": "LOW",
+          "gain_db": null,
+          "scene_number": 3,
+          "shot_id": null,
+          "line": 105,
+          "source_key": "MUSIC"
+        },
+        {
+          "cue_type": "SFX",
+          "name": "Rustling paper and paperboy shout",
+          "trigger": "Xấp báo rung lên khi rao",
+          "priority": "REQUIRED",
+          "mode": "",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 4,
+          "shot_id": null,
+          "line": 127,
+          "source_key": "SFX"
+        },
+        {
+          "cue_type": "AMBIENCE",
+          "name": "Distant murmuring city crowd",
+          "trigger": "",
+          "priority": "",
+          "mode": "LOOP",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 4,
+          "shot_id": null,
+          "line": 128,
+          "source_key": "AMBIENCE"
+        },
+        {
+          "cue_type": "BGM",
+          "name": "Tense brass pulse",
+          "trigger": "",
+          "priority": "",
+          "mode": "",
+          "intensity": "MEDIUM",
+          "gain_db": null,
+          "scene_number": 4,
+          "shot_id": null,
+          "line": 129,
+          "source_key": "MUSIC"
+        },
+        {
+          "cue_type": "SFX",
+          "name": "Postcards dropping on cobblestone pavement",
+          "trigger": "Tranh vẽ rơi xuống đường đá cuội",
+          "priority": "REQUIRED",
+          "mode": "",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 5,
+          "shot_id": null,
+          "line": 152,
+          "source_key": "SFX"
+        },
+        {
+          "cue_type": "AMBIENCE",
+          "name": "Cold street wind and footsteps",
+          "trigger": "",
+          "priority": "",
+          "mode": "LOOP",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 5,
+          "shot_id": null,
+          "line": 153,
+          "source_key": "AMBIENCE"
+        },
+        {
+          "cue_type": "BGM",
+          "name": "Comic suspense bassline",
+          "trigger": "",
+          "priority": "",
+          "mode": "",
+          "intensity": "MEDIUM",
+          "gain_db": null,
+          "scene_number": 5,
+          "shot_id": null,
+          "line": 154,
+          "source_key": "MUSIC"
+        },
+        {
+          "cue_type": "MEME",
+          "name": "Among Us Role Reveal",
+          "trigger": "Ngay sau cái nhìn dò xét về thân phận kẻ trốn quân dịch Áo sống tại Munich",
+          "priority": "OPTIONAL",
+          "mode": "",
+          "intensity": "",
+          "gain_db": -12.0,
+          "scene_number": 5,
+          "shot_id": null,
+          "line": 156,
+          "source_key": "MEME"
+        },
+        {
+          "cue_type": "SFX",
+          "name": "Cathedral bells tolling and distant sirens",
+          "trigger": "Khi tiếng chuông nhà thờ bắt đầu gióng",
+          "priority": "REQUIRED",
+          "mode": "",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 6,
+          "shot_id": null,
+          "line": 176,
+          "source_key": "SFX"
+        },
+        {
+          "cue_type": "AMBIENCE",
+          "name": "Distant church bells echo",
+          "trigger": "",
+          "priority": "",
+          "mode": "LOOP",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 6,
+          "shot_id": null,
+          "line": 177,
+          "source_key": "AMBIENCE"
+        },
+        {
+          "cue_type": "BGM",
+          "name": "Ominous low brass fanfare",
+          "trigger": "",
+          "priority": "",
+          "mode": "",
+          "intensity": "HIGH",
+          "gain_db": null,
+          "scene_number": 6,
+          "shot_id": null,
+          "line": 178,
+          "source_key": "MUSIC"
+        },
+        {
+          "cue_type": "SFX",
+          "name": "Massive crowd roar and martial fanfare",
+          "trigger": "Tiếng reo hò rền vang tại Odeonsplatz",
+          "priority": "REQUIRED",
+          "mode": "",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 7,
+          "shot_id": null,
+          "line": 200,
+          "source_key": "SFX"
+        },
+        {
+          "cue_type": "AMBIENCE",
+          "name": "Roaring crowd cheering and flags waving",
+          "trigger": "",
+          "priority": "",
+          "mode": "LOOP",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 7,
+          "shot_id": null,
+          "line": 201,
+          "source_key": "AMBIENCE"
+        },
+        {
+          "cue_type": "BGM",
+          "name": "Epic martial orchestral crescendo",
+          "trigger": "",
+          "priority": "",
+          "mode": "",
+          "intensity": "HIGH",
+          "gain_db": null,
+          "scene_number": 7,
+          "shot_id": null,
+          "line": 202,
+          "source_key": "MUSIC"
+        },
+        {
+          "cue_type": "SFX",
+          "name": "Military boots stamp in unison and solemn bugle call",
+          "trigger": "Bước chân lính dậm đều",
+          "priority": "REQUIRED",
+          "mode": "",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 8,
+          "shot_id": null,
+          "line": 224,
+          "source_key": "SFX"
+        },
+        {
+          "cue_type": "AMBIENCE",
+          "name": "Cold barracks wind tone",
+          "trigger": "",
+          "priority": "",
+          "mode": "LOOP",
+          "intensity": "",
+          "gain_db": null,
+          "scene_number": 8,
+          "shot_id": null,
+          "line": 225,
+          "source_key": "AMBIENCE"
+        },
+        {
+          "cue_type": "BGM",
+          "name": "Somber military horn outro",
+          "trigger": "",
+          "priority": "",
+          "mode": "",
+          "intensity": "HIGH",
+          "gain_db": null,
+          "scene_number": 8,
+          "shot_id": null,
+          "line": 226,
+          "source_key": "MUSIC"
+        }
+      ],
+      "v1_unsupported_fields": [],
+      "v1_dropped_cues": [],
+      "v1_shot_notes": []
+    },
+    "note": "planner is 'gemini' only when a real Gemini call produced the plan; 'fallback' is the labelled local planner; 'v1' is the deterministic STUDIO SCRIPT V1 adapter (no Gemini enrichment)."
+  },
+  "preflight": {
+    "passed": true,
+    "planner": "v1",
+    "checks": [
+      {
+        "name": "script_hash",
+        "passed": true,
+        "detail": "hash matches the ProductionRequest"
+      },
+      {
+        "name": "language",
+        "passed": true,
+        "detail": "language=vi-VN (must be vi-VN for publishing)"
+      },
+      {
+        "name": "output_config",
+        "passed": true,
+        "detail": "1920x1080@24fps (must be 1920x1080@24)"
+      },
+      {
+        "name": "loudness",
+        "passed": true,
+        "detail": "loudness -14.0 LUFS (target -14)"
+      },
+      {
+        "name": "assets",
+        "passed": true,
+        "detail": "all assets present"
+      },
+      {
+        "name": "voices",
+        "passed": true,
+        "detail": "all required voices available"
+      },
+      {
+        "name": "timeline_duration",
+        "passed": true,
+        "detail": "total 113.59s"
+      },
+      {
+        "name": "timeline_measured",
+        "passed": true,
+        "detail": "durations are ESTIMATED — allowed only for planning, measure real TTS before rendering"
+      },
+      {
+        "name": "plan_has_scenes",
+        "passed": true,
+        "detail": "8 scene(s)"
+      },
+      {
+        "name": "plan_has_characters",
+        "passed": true,
+        "detail": "3 character(s): Adolf Hitler, Bà Chủ Nhà, Người Bán Báo"
+      },
+      {
+        "name": "plan_has_shots",
+        "passed": true,
+        "detail": "18 shot(s) planned"
+      },
+      {
+        "name": "plan_has_hook_and_twist",
+        "passed": true,
+        "detail": "hook + twist identified by the planner"
+      }
+    ]
+  },
+  "job": {
+    "job_id": "req_8faa5a8dd9e2",
+    "status": "CREATIVE_REVIEW_REQUIRED",
+    "script_hash": "a4d542336adfc289d6d7d7adb3cb25baa63be5b06953c915d79a44736c7de8c9",
+    "planner": "v1",
+    "planner_detail": "STUDIO SCRIPT V1: 8 scenes, 3 characters, 10 spoken lines; deterministic V1 adapter, no Gemini enrichment",
+    "config": {
+      "language": "vi-VN",
+      "aspect_ratio": "16:9",
+      "analysis_id": "analysis-c36ce66a21"
+    },
+    "stages": [
+      {
+        "stage": "script_snapshot",
+        "status": "done",
+        "detail": "hash a4d542336adf…, 10807 chars, vi-VN, 16:9 1920x1080 24fps",
+        "at": 1794452465.5
+      },
+      {
+        "stage": "scene_package",
+        "status": "done",
+        "detail": "planner=v1: STUDIO SCRIPT V1: 8 scenes, 3 characters, 10 spoken lines; deterministic V1 adapter, no Gemini enrichment — 3 characters, 8 scenes, 18 shots; language gate OK (13 lines checked)",
+        "at": 1794452465.5
+      },
+      {
+        "stage": "character_design",
+        "status": "done",
+        "detail": "Adolf Hitler (male, #7a4a2b); Bà Chủ Nhà (male, #6b7280); Người Bán Báo (male, #3a4a5f)",
+        "at": 1794452465.5
+      },
+      {
+        "stage": "rig",
+        "status": "done",
+        "detail": "3 characters, bone lengths + foot contact OK (head_ratio 0.34, 12-joint rig)",
+        "at": 1794452465.5
+      },
+      {
+        "stage": "animation",
+        "status": "done",
+        "detail": "21 shots planned (estimated durations; re-timed after TTS measurement)",
+        "at": 1794452465.5
+      },
+      {
+        "stage": "vietnamese_tts",
+        "status": "done",
+        "detail": "10 lines, vi-VN, real TTS (total voice 73.3s)",
+        "at": 1794452495.8
+      },
+      {
+        "stage": "audio_timeline",
+        "status": "done",
+        "detail": "total 92.70s, all lines measured, no truncation (guard: voice <= timeline)",
+        "at": 1794452495.9
+      },
+      {
+        "stage": "sfx_music",
+        "status": "done",
+        "detail": "0 SFX events (deduplicated, each tied to a real on-screen cue), blocked=15, rain bed=no, voice-rain gap=None dB, 0.5s fade-out (no abrupt ending)",
+        "at": 1794452497.8
+      },
+      {
+        "stage": "subtitle",
+        "status": "done",
+        "detail": "10 lines split into short phrases, one consistent 64px",
+        "at": 1794452497.8
+      },
+      {
+        "stage": "renderer",
+        "status": "done",
+        "detail": "code_renderer_fallback (no usable Chrome: /opt/meta-chromium/chrome: cannot launch ([1112/030138.084081:ERROR:chrome/app/chrome_main_delegate.cc:1283] Hatch WebGL domain policy is required for browser startup)); 2225 frames, 0 rig violations, duration 92.71s",
+        "at": 1794452968.0
+      },
+      {
+        "stage": "ffmpeg",
+        "status": "done",
+        "detail": "muxed 2225 frames + mixed audio -> draft.mp4 (20544063 bytes)",
+        "at": 1794453106.2
+      },
+      {
+        "stage": "mp4",
+        "status": "done",
+        "detail": "1920x1080, 24/1 fps, 92.71s, audio present",
+        "at": 1794453106.3
+      },
+      {
+        "stage": "technical_qa",
+        "status": "done",
+        "detail": "TECHNICAL_PASS: failed=[]",
+        "at": 1794453109.0
+      },
+      {
+        "stage": "creative_qa",
+        "status": "done",
+        "detail": "CREATIVE_REVIEW_REQUIRED (weighted_total=None) — no self-awarded PASS; combined verdict CREATIVE_REVIEW_REQUIRED",
+        "at": 1794453109.0
+      },
+      {
+        "stage": "drive_upload",
+        "status": "done",
+        "detail": "TEST folder, file 1IyFi3cgD2R2tCMyNENSlOehWss5UbI5v (20544063 bytes, verified) + QA report + manifest + contact sheet",
+        "at": 1794453125.0
+      }
+    ],
+    "shots": [
+      {
+        "scene": 1,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 0.8,
+        "action_cues": [
+          "look"
+        ],
+        "scene_cues": [
+          "look"
+        ],
+        "actor": null,
+        "action_text": "Hitler buông cọ vẽ xuống bàn, bần thần nhìn bức tranh màu nước vừa hoàn thành nhưng không ai mua, thở dài não nề.",
+        "visible": [
+          "Adolf Hitler"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Mùa xuân 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 1,
+        "kind": "dialogue",
+        "speaker": "Adolf Hitler",
+        "text": "Vẽ cả tuần trời mà chẳng bán nổi một bức... Người Munich chỉ thích uống bia, chẳng ai thèm ngó ngàng nghệ thuật cả!",
+        "line_index": 1,
+        "duration": 6.4,
+        "voice_duration": 6.05,
+        "action_cues": [
+          "look"
+        ],
+        "scene_cues": [
+          "look"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler"
+        ],
+        "shot_type": "establishing",
+        "location_keyword": "street",
+        "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Mùa xuân 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 2,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 1.6,
+        "action_cues": [
+          "walk_fast"
+        ],
+        "scene_cues": [
+          "walk_fast"
+        ],
+        "actor": null,
+        "action_text": "Bà chủ nhà trọ gõ mạnh cửa bước vào đòi tiền phòng tháng năm; Hitler giật mình vội vàng giấu cọ vẽ sau lưng phân bua.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà"
+        ],
+        "shot_type": "tracking",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Tháng 5 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 2,
+        "kind": "dialogue",
+        "speaker": "Bà Chủ Nhà",
+        "text": "Herr Hitler! Tiền thuê phòng tháng này cậu tính sao đây? Đã khất hai tuần rồi đấy!",
+        "line_index": 2,
+        "duration": 6.04,
+        "voice_duration": 5.69,
+        "action_cues": [
+          "walk_fast"
+        ],
+        "scene_cues": [
+          "walk_fast"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Tháng 5 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 2,
+        "kind": "dialogue",
+        "speaker": "Adolf Hitler",
+        "text": "Bác thông cảm... ngày mai tôi sẽ mang mấy bức tranh Nhà thờ Theatiner ra phố bán, chắc chắn sẽ trả đủ!",
+        "line_index": 3,
+        "duration": 6.16,
+        "voice_duration": 5.81,
+        "action_cues": [
+          "walk_fast"
+        ],
+        "scene_cues": [
+          "walk_fast"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Căn phòng trọ số 34 Schleißheimer Straße, Munich, Tháng 5 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 3,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 1.6,
+        "action_cues": [
+          "walk"
+        ],
+        "scene_cues": [
+          "walk",
+          "wave",
+          "stand"
+        ],
+        "actor": null,
+        "action_text": "Hitler đứng nép bên lề đường, ôm tập tranh bưu thiếp chào mời nhưng người đi bộ Munich chỉ lướt qua thờ ơ.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà"
+        ],
+        "shot_type": "tracking",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Phố cổ Munich gần Cổng Isartor, Mùa hè 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 3,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 1.2,
+        "action_cues": [
+          "wave"
+        ],
+        "scene_cues": [
+          "walk",
+          "wave",
+          "stand"
+        ],
+        "actor": null,
+        "action_text": "Hitler đứng nép bên lề đường, ôm tập tranh bưu thiếp chào mời nhưng người đi bộ Munich chỉ lướt qua thờ ơ.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Phố cổ Munich gần Cổng Isartor, Mùa hè 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 3,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 0.8,
+        "action_cues": [
+          "stand"
+        ],
+        "scene_cues": [
+          "walk",
+          "wave",
+          "stand"
+        ],
+        "actor": null,
+        "action_text": "Hitler đứng nép bên lề đường, ôm tập tranh bưu thiếp chào mời nhưng người đi bộ Munich chỉ lướt qua thờ ơ.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Phố cổ Munich gần Cổng Isartor, Mùa hè 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 3,
+        "kind": "narration",
+        "speaker": "narrator",
+        "text": "Munich năm 1914. Chàng thanh niên 25 tuổi kiếm sống bằng từng bức tranh bưu thiếp trên vỉa hè. Một cuộc đời vô danh, không tiền tài, không tương lai giữa lòng nước Đức.",
+        "line_index": 4,
+        "duration": 11.87,
+        "voice_duration": 11.52,
+        "action_cues": [
+          "walk",
+          "wave",
+          "stand"
+        ],
+        "scene_cues": [
+          "walk",
+          "wave",
+          "stand"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Phố cổ Munich gần Cổng Isartor, Mùa hè 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 4,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 0.8,
+        "action_cues": [
+          "stand"
+        ],
+        "scene_cues": [
+          "stand"
+        ],
+        "actor": null,
+        "action_text": "Cậu bé bán báo giơ cao tờ phụ trương mới in, Hitler đứng cạnh ngỡ ngàng đọc dòng tít lớn loan báo chiến tranh.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Quầy báo đầu phố Kaufingerstraße, Munich, Cuối tháng 7 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 4,
+        "kind": "dialogue",
+        "speaker": "Người Bán Báo",
+        "text": "Báo mới đây! Chiến tranh sắp bùng nổ rồi! Áo-Hung tổng động viên, cả châu Âu đứng trước bờ vực chiến tranh!",
+        "line_index": 5,
+        "duration": 6.66,
+        "voice_duration": 6.31,
+        "action_cues": [
+          "stand"
+        ],
+        "scene_cues": [
+          "stand"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Quầy báo đầu phố Kaufingerstraße, Munich, Cuối tháng 7 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 5,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 2.06,
+        "action_cues": [
+          "walk_fast"
+        ],
+        "scene_cues": [
+          "walk_fast",
+          "bend_pick",
+          "look"
+        ],
+        "actor": null,
+        "action_text": "Cặp tranh rơi xáo trộn trên vỉa hè; người đi bộ Munich nhặt vội trả rồi nhìn Hitler vẻ nghi ngại dò xét thân phận.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "tracking",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Ngã tư Theatinerstraße, Munich, Cuối tháng 7 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 5,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 1.54,
+        "action_cues": [
+          "bend_pick"
+        ],
+        "scene_cues": [
+          "walk_fast",
+          "bend_pick",
+          "look"
+        ],
+        "actor": null,
+        "action_text": "Cặp tranh rơi xáo trộn trên vỉa hè; người đi bộ Munich nhặt vội trả rồi nhìn Hitler vẻ nghi ngại dò xét thân phận.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Ngã tư Theatinerstraße, Munich, Cuối tháng 7 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 5,
+        "kind": "dialogue",
+        "speaker": "Người Bán Báo",
+        "text": "Này anh bạn, đi đứng kiểu gì thế? Nhìn anh... đâu phải người Munich gốc đúng không?",
+        "line_index": 6,
+        "duration": 5.7,
+        "voice_duration": 5.35,
+        "action_cues": [
+          "walk_fast",
+          "bend_pick",
+          "look"
+        ],
+        "scene_cues": [
+          "walk_fast",
+          "bend_pick",
+          "look"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "object_insert",
+        "location_keyword": "street",
+        "setting": "Ngã tư Theatinerstraße, Munich, Cuối tháng 7 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 5,
+        "kind": "dialogue",
+        "speaker": "Adolf Hitler",
+        "text": "Xin lỗi bác... Tôi là công dân Áo, nhưng Munich mới là nhà của tôi!",
+        "line_index": 7,
+        "duration": 4.84,
+        "voice_duration": 4.49,
+        "action_cues": [
+          "walk_fast",
+          "bend_pick",
+          "look"
+        ],
+        "scene_cues": [
+          "walk_fast",
+          "bend_pick",
+          "look"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "object_insert",
+        "location_keyword": "street",
+        "setting": "Ngã tư Theatinerstraße, Munich, Cuối tháng 7 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 6,
+        "kind": "narration",
+        "speaker": "narrator",
+        "text": "Chuông nhà thờ Frauenkirche ngân vang khắp Munich. Lệnh tổng động viên được ban bố. Trật tự hòa bình hàng chục năm của châu Âu chính thức sụp đổ.",
+        "line_index": 8,
+        "duration": 9.3,
+        "voice_duration": 8.95,
+        "action_cues": [],
+        "scene_cues": [],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Tháp chuông Nhà thờ Frauenkirche, Munich, Ngày 1 tháng 8 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 7,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 2.04,
+        "action_cues": [
+          "wave"
+        ],
+        "scene_cues": [
+          "wave",
+          "smile",
+          "look",
+          "stand"
+        ],
+        "actor": null,
+        "action_text": "Giữa đám đông đang reo hò cuồng nhiệt đón chào chiến tranh, Hitler đứng lẫn trong dòng người, ngước mắt nhìn lên với nụ cười sùng kính.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Quảng trường Odeonsplatz và Tượng đài Feldherrnhalle, Munich, Ngày 2 tháng 8 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 7,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 1.36,
+        "action_cues": [
+          "stand"
+        ],
+        "scene_cues": [
+          "wave",
+          "smile",
+          "look",
+          "stand"
+        ],
+        "actor": null,
+        "action_text": "Giữa đám đông đang reo hò cuồng nhiệt đón chào chiến tranh, Hitler đứng lẫn trong dòng người, ngước mắt nhìn lên với nụ cười sùng kính.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Quảng trường Odeonsplatz và Tượng đài Feldherrnhalle, Munich, Ngày 2 tháng 8 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 7,
+        "kind": "dialogue",
+        "speaker": "Adolf Hitler",
+        "text": "Chiến tranh đã đến! Đây không phải là sự hủy diệt... đây chính là giải thoát cho nước Đức và cho cả cuộc đời tôi!",
+        "line_index": 9,
+        "duration": 5.87,
+        "voice_duration": 5.52,
+        "action_cues": [
+          "wave",
+          "smile",
+          "look",
+          "stand"
+        ],
+        "scene_cues": [
+          "wave",
+          "smile",
+          "look",
+          "stand"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Quảng trường Odeonsplatz và Tượng đài Feldherrnhalle, Munich, Ngày 2 tháng 8 năm 1914",
+        "mood": "warm",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 8,
+        "kind": "action",
+        "speaker": null,
+        "text": "",
+        "line_index": null,
+        "duration": 1.6,
+        "action_cues": [
+          "stand"
+        ],
+        "scene_cues": [
+          "look",
+          "stand"
+        ],
+        "actor": null,
+        "action_text": "Hitler trong bộ quân phục tân binh đứng nghiêm trang, tay cầm mũ, ánh mắt lạnh lùng nhìn thẳng về phía trước.",
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "prop_holder": null,
+        "location_keyword": "street",
+        "setting": "Doanh trại Trung đoàn Bộ binh Dự bị Bavaria số 16, Munich, Tháng 8 năm 1914",
+        "mood": "cold",
+        "time_of_day": "day"
+      },
+      {
+        "scene": 8,
+        "kind": "narration",
+        "speaker": "narrator",
+        "text": "Hitler gia nhập Trung đoàn Bộ binh Dự bị Bavaria số 16. Chàng họa sĩ thất bại trên đường phố Munich đã tìm thấy chiến trường cho số phận của mình. Một chương bi kịch đẫm máu của nhân loại chính thức bắt đầu.",
+        "line_index": 10,
+        "duration": 13.96,
+        "voice_duration": 13.61,
+        "action_cues": [
+          "look",
+          "stand"
+        ],
+        "scene_cues": [
+          "look",
+          "stand"
+        ],
+        "prop_holder": null,
+        "visible": [
+          "Adolf Hitler",
+          "Bà Chủ Nhà",
+          "Người Bán Báo"
+        ],
+        "shot_type": "medium",
+        "location_keyword": "street",
+        "setting": "Doanh trại Trung đoàn Bộ binh Dự bị Bavaria số 16, Munich, Tháng 8 năm 1914",
+        "mood": "cold",
+        "time_of_day": "day"
+      }
+    ],
+    "mp4": {
+      "path": "/home/hatch/workspace/video-16x9-v2/jobs/req_8faa5a8dd9e2/draft.mp4",
+      "size_bytes": 20544063,
+      "duration_sec": 92.708333
+    },
+    "qa": {
+      "language": {
+        "ok": true,
+        "checked": 13,
+        "violations": []
+      },
+      "technical": {
+        "status": "TECHNICAL_PASS",
+        "checks": {
+          "video_valid": {
+            "name": "video_valid",
+            "passed": true,
+            "detail": "video stream present, duration=92.708s",
+            "evidence": {
+              "duration_sec": 92.708333
+            }
+          },
+          "codec_h264": {
+            "name": "codec_h264",
+            "passed": true,
+            "detail": "codec=h264 (expected h264)",
+            "evidence": {
+              "codec_name": "h264"
+            }
+          },
+          "fps_24": {
+            "name": "fps_24",
+            "passed": true,
+            "detail": "fps=24.0 (expected 24)",
+            "evidence": {
+              "fps": 24.0
+            }
+          },
+          "resolution_1920x1080": {
+            "name": "resolution_1920x1080",
+            "passed": true,
+            "detail": "resolution=1920x1080 (expected 1920x1080)",
+            "evidence": {
+              "width": 1920,
+              "height": 1080
+            }
+          },
+          "has_audio": {
+            "name": "has_audio",
+            "passed": true,
+            "detail": "audio streams=1",
+            "evidence": {
+              "audio_streams": 1
+            }
+          },
+          "timeline_sync": {
+            "name": "timeline_sync",
+            "passed": true,
+            "detail": "video=92.708s timeline=92.696s diff=0.012s (tolerance 0.6s)",
+            "evidence": {
+              "video_duration_sec": 92.708333,
+              "timeline_duration_sec": 92.696,
+              "diff_sec": 0.012332999999998151
+            }
+          },
+          "audio_not_cut": {
+            "name": "audio_not_cut",
+            "passed": true,
+            "detail": "all 10 dialogue windows audible (RMS > 0.005); final line ends at 91.85s inside the timeline",
+            "evidence": {
+              "windows": [
+                {
+                  "line": "?",
+                  "start": 0.8,
+                  "end": 6.848,
+                  "rms": 0.0575832204556067
+                },
+                {
+                  "line": "?",
+                  "start": 8.8,
+                  "end": 14.488,
+                  "rms": 0.04158879622253247
+                },
+                {
+                  "line": "?",
+                  "start": 14.84,
+                  "end": 20.648,
+                  "rms": 0.056882725871048416
+                },
+                {
+                  "line": "?",
+                  "start": 24.6,
+                  "end": 36.12,
+                  "rms": 0.1511323028920113
+                },
+                {
+                  "line": "?",
+                  "start": 37.27,
+                  "end": 43.582,
+                  "rms": 0.08103670051379326
+                },
+                {
+                  "line": "?",
+                  "start": 47.53,
+                  "end": 52.882,
+                  "rms": 0.09509964593042691
+                },
+                {
+                  "line": "?",
+                  "start": 53.23,
+                  "end": 57.718,
+                  "rms": 0.061672726691858484
+                },
+                {
+                  "line": "?",
+                  "start": 58.07,
+                  "end": 67.022,
+                  "rms": 0.1368074978781101
+                },
+                {
+                  "line": "?",
+                  "start": 70.77,
+                  "end": 76.29,
+                  "rms": 0.06404799664329512
+                },
+                {
+                  "line": "?",
+                  "start": 78.24,
+                  "end": 91.848,
+                  "rms": 0.14574922361049522
+                }
+              ]
+            }
+          },
+          "script_hash_match": {
+            "name": "script_hash_match",
+            "passed": true,
+            "detail": "script hash matches",
+            "evidence": {
+              "expected": "a4d542336adf",
+              "actual": "a4d542336adf"
+            }
+          },
+          "frames_rendered_real": {
+            "name": "frames_rendered_real",
+            "passed": true,
+            "detail": "motion report total_frames=2225, expected round(92.708s x 24.0fps)=2225",
+            "evidence": {
+              "total_frames": 2225,
+              "expected_frames": 2225
+            }
+          },
+          "pipeline_no_errors": {
+            "name": "pipeline_no_errors",
+            "passed": true,
+            "detail": "no pipeline errors",
+            "evidence": {
+              "errors": []
+            }
+          }
+        },
+        "failed_checks": []
+      },
+      "creative": {
+        "status": "CREATIVE_REVIEW_REQUIRED",
+        "scores": {
+          "character_art": null,
+          "environment_art": null,
+          "cinematography": null,
+          "animation_quality": null,
+          "acting_expressions": null,
+          "visual_storytelling": null,
+          "composition": null,
+          "lighting": null,
+          "audio_experience": null,
+          "subtitle_readability": null
+        },
+        "weighted_total": null,
+        "reasons": {
+          "character_art": "evidence insufficient: no evidence supplied",
+          "environment_art": "evidence insufficient: no evidence supplied",
+          "cinematography": "evidence insufficient: no evidence supplied",
+          "animation_quality": "evidence insufficient: no evidence supplied",
+          "acting_expressions": "evidence insufficient: no evidence supplied",
+          "visual_storytelling": "evidence insufficient: no evidence supplied",
+          "composition": "evidence insufficient: no evidence supplied",
+          "lighting": "evidence insufficient: no evidence supplied",
+          "audio_experience": "evidence insufficient: no sfx_events or voice_lines supplied",
+          "subtitle_readability": "no score supplied for this criterion",
+          "_gate": "evidence missing for: character_art, environment_art, cinematography, animation_quality, acting_expressions, visual_storytelling, composition, lighting, audio_experience, subtitle_readability — human creative review required, no PASS invented"
+        },
+        "capped": {}
+      },
+      "character_art": {
+        "status": "CHARACTER_ART_REVIEW_REQUIRED",
+        "scores": {
+          "silhouette": null,
+          "proportion": null,
+          "line_quality": null,
+          "joint_quality": null,
+          "expression": null,
+          "style_consistency": null,
+          "small_size_readability": null,
+          "animation_compatibility": null
+        },
+        "weighted_total": null,
+        "reasons": {
+          "_gate": "evidence insufficient: no evidence supplied"
+        },
+        "design_sheet": {},
+        "human_approved": false
+      },
+      "verdict": {
+        "verdict": "CREATIVE_REVIEW_REQUIRED",
+        "technical_status": "TECHNICAL_PASS",
+        "creative_status": "CREATIVE_REVIEW_REQUIRED",
+        "character_art_status": "CHARACTER_ART_REVIEW_REQUIRED",
+        "draft_passed_qa": false
+      }
+    },
+    "drive": {
+      "file_id": "1IyFi3cgD2R2tCMyNENSlOehWss5UbI5v",
+      "url": "https://drive.google.com/file/d/1IyFi3cgD2R2tCMyNENSlOehWss5UbI5v/view",
+      "size_bytes": 20544063,
+      "folder": "1RugK0pkCczC_-CWk2V_IzMh3sc2t4fyu",
+      "artifacts": {
+        "qa_report": {
+          "file_id": "1k-cTQFB5uDmpBE_ngbZo0dLfesP1EkMo",
+          "size_bytes": 2753
+        },
+        "manifest": {
+          "file_id": "1FvLUNEMZYewB_cp05K_u3ZPS-fc_ATA1",
+          "size_bytes": 28273
+        },
+        "contact_sheet": {
+          "file_id": "11ktuLybUo_Ymy7xSJEgjyom5h_zomlf_",
+          "size_bytes": 232122
+        }
+      }
+    },
+    "artifacts": {
+      "script": "/home/hatch/workspace/video-16x9-v2/jobs/req_8faa5a8dd9e2/script.txt",
+      "scene_package": "/home/hatch/workspace/video-16x9-v2/jobs/req_8faa5a8dd9e2/scene_package.json",
+      "mp4": "/home/hatch/workspace/video-16x9-v2/jobs/req_8faa5a8dd9e2/draft.mp4",
+      "contact_sheet": "/home/hatch/workspace/video-16x9-v2/jobs/req_8faa5a8dd9e2/contact_sheet.png",
+      "qa_report": "/home/hatch/workspace/video-16x9-v2/jobs/req_8faa5a8dd9e2/QA_REPORT.md",
+      "manifest": "/home/hatch/workspace/video-16x9-v2/jobs/req_8faa5a8dd9e2/manifest.json",
+      "renderer_info": "/home/hatch/workspace/video-16x9-v2/jobs/req_8faa5a8dd9e2/renderer_info.json"
+    },
+    "renderer_info": {
+      "renderer": "code_renderer_fallback",
+      "engine": "renderer25d PerspectiveCamera + PIL, frame-by-frame, 24fps",
+      "chrome": {
+        "path": null,
+        "detail": "no usable Chrome: /opt/meta-chromium/chrome: cannot launch ([1112/030138.084081:ERROR:chrome/app/chrome_main_delegate.cc:1283] Hatch WebGL domain policy is required for browser startup)"
+      },
+      "motion_canvas_available": false,
+      "character_style": "PREMIUM_STICKMAN v4 (approved by Mai 2026-11-11)",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "frames": 2225,
+      "duration_sec": 92.71,
+      "rig_violations": 0,
+      "storyboard_stills": 21
+    },
+    "loops": [],
+    "errors": [],
+    "master": {}
+  }
+}
