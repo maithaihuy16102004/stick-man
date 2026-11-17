@@ -63,8 +63,12 @@ function adaptStudioV1Plan(analysis: any, defaultVoice: string, energy?: string)
   const lines = sourceScenes.flatMap((scene: any) =>
     (Array.isArray(scene.lines) ? scene.lines : []).map((line: any) => ({ ...line, scene })),
   );
-  const spokenNames = [...new Set(lines.map((line: any) => String(line.speaker || "").trim()).filter(Boolean))] as string[];
   const byName = new Map(characters.map((character: any) => [String(character.name), character]));
+  // A STUDIO SCRIPT cast is the declared CHARACTER library, not every token
+  // that happens to look like a speaker. This guard prevents metadata fields
+  // such as PROJECT_ID, CAMERA, QA, or OUTPUT from becoming voices.
+  const spokenNames = [...new Set(lines.map((line: any) => String(line.speaker || "").trim()).filter(Boolean))]
+    .filter((name) => byName.has(name)) as string[];
   const used = new Set<string>();
   let femaleIndex = 0;
   let maleIndex = 0;
@@ -97,6 +101,12 @@ function adaptStudioV1Plan(analysis: any, defaultVoice: string, energy?: string)
   const scenes = lines.map((line: any, index: number) => {
     const speaker: any = castByName.get(String(line.speaker));
     const text = String(line.text || "");
+    const v1Scene = line.scene?.v1_scene || {};
+    const v1Shots = Array.isArray(v1Scene.shots) ? v1Scene.shots : [];
+    const sourceLineId = String(line.line_id || "");
+    const v1Shot = v1Shots.find((shot: any) =>
+      Array.isArray(shot.spoken_line_ids) && shot.spoken_line_ids.map(String).includes(sourceLineId),
+    ) || {};
     return {
       id: String(line.line_id || `line_${String(index + 1).padStart(3, "0")}`),
       sceneNumber: Number(line.scene?.number || 0),
@@ -113,21 +123,58 @@ function adaptStudioV1Plan(analysis: any, defaultVoice: string, energy?: string)
       duration: Number(Math.min(12, Math.max(2.6, text.split(/\s+/).length / 2.15)).toFixed(1)),
       sfx: "semantic-event",
       kind: line.kind || "narration",
+      shotId: String(v1Shot.id || ""),
+      locationId: String(v1Shot.location_override || v1Scene.location_ref || line.scene?.location?.v1_location?.location_id || ""),
+      costume: String(v1Scene.costume || line.scene?.costume || ""),
+      visibleCharacters: Array.isArray(line.scene?.visible_characters) ? line.scene.visible_characters : [],
+      subject: String(v1Shot.subject || ""),
+      action: String(v1Shot.action || line.scene?.action_text || ""),
+      expression: String(v1Shot.expression || line.expression || ""),
+      vfx: Array.isArray(v1Shot.vfx) ? v1Shot.vfx : [],
     };
   });
-  const declaredDuration = Number(pkg.v1_meta?.target_duration || pkg.v1_meta?.target_duration_min || 0);
+  const rawDuration = pkg.v1_meta?.target_duration;
+  const durationText = String(rawDuration ?? "").trim().toLowerCase();
+  const parsedDuration = durationText.match(/(\d+(?:\.\d+)?)/);
+  const declaredDuration = parsedDuration
+    ? Number(parsedDuration[1])
+    : Number(pkg.v1_meta?.target_duration_min || 0);
+  const contentDuration = Number(scenes.reduce((sum: number, scene: any) => sum + scene.duration, 0).toFixed(1));
+  const timelineDuration = declaredDuration > 0 ? declaredDuration : contentDuration;
+  const timelineScale = contentDuration > 0 && declaredDuration > 0
+    ? declaredDuration / contentDuration
+    : 1;
+  const timedScenes = scenes.map((scene: any) => ({
+    ...scene,
+    duration: Number((scene.duration * timelineScale).toFixed(1)),
+  }));
   return {
     title: pkg.v1_meta?.title || sourceScenes[0]?.title || "STUDIO SCRIPT V1",
-    duration: declaredDuration > 0
-      ? declaredDuration
-      : Number(scenes.reduce((sum: number, scene: any) => sum + scene.duration, 0).toFixed(1)),
+    // TARGET_DURATION is authoritative for the storyboard timeline. The
+    // renderer can use the remaining time for reaction beats, camera holds,
+    // transitions and end-card timing; never silently shorten the episode to
+    // the raw word-count estimate.
+    duration: timelineDuration,
     voice: defaultVoice,
     energy,
     resolution: "1920x1080",
     aspectRatio: "16:9",
     subtitlesBurnedIn: false,
-    scenes,
+    scenes: timedScenes,
     cast,
+    characters: Array.isArray(pkg.v1_characters) ? pkg.v1_characters : [],
+    locations: Array.isArray(pkg.v1_locations) ? pkg.v1_locations : [],
+    props: Array.isArray(pkg.v1_props) ? pkg.v1_props : [],
+    productionData: {
+      characters: Array.isArray(pkg.v1_characters) ? pkg.v1_characters : [],
+      locations: Array.isArray(pkg.v1_locations) ? pkg.v1_locations : [],
+      props: Array.isArray(pkg.v1_props) ? pkg.v1_props : [],
+      scenes: sourceScenes,
+      shotDirectives: Array.isArray(pkg.shot_directives) ? pkg.shot_directives : [],
+      traitBlocks: Array.isArray(pkg.trait_blocks) ? pkg.trait_blocks : [],
+      audioCues: Array.isArray(pkg.v1_audio_cues) ? pkg.v1_audio_cues : [],
+      meta: pkg.v1_meta || {},
+    },
     multiVoice: cast.length > 1,
     voicePlan: {
       engine: "VieNeu-TTS v3 Turbo 48kHz Studio",
@@ -139,6 +186,12 @@ function adaptStudioV1Plan(analysis: any, defaultVoice: string, energy?: string)
       ducking: "BGM/SFX duck dưới lời kể",
     },
   };
+}
+
+function isStudioScriptV1(script: string): boolean {
+  // Accept both the canonical header and the Markdown form used by the
+  // authoring template: "STUDIO SCRIPT V1" and "# STUDIO SCRIPT V1".
+  return /^\s*(?:#+\s*)?STUDIO\s+SCRIPT\s+V1\b/im.test(script);
 }
 
 function inferContextualSfx(text: string, idx: number): string {
@@ -411,7 +464,7 @@ export async function POST(request: Request) {
     const script = (b.script || "").trim();
     if (script.length < 10)
       return NextResponse.json({ error: "Kịch bản quá ngắn" }, { status: 400 });
-    if (/^\s*STUDIO\s+SCRIPT\s+V1\b/im.test(script)) {
+    if (isStudioScriptV1(script)) {
       const productionBackend = process.env.PRODUCTION_BACKEND_URL || "http://127.0.0.1:8788";
       const response = await fetch(`${productionBackend}/api/production/analyze`, {
         method: "POST",

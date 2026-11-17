@@ -84,7 +84,8 @@ export interface CharacterDNA_V5 {
     | 'detective_scholar'
     | 'tech_founder'
     | 'polar_scientist'
-    | 'custom';
+    | 'custom'
+    | 'scripted_character';
   readonly voiceId: string;
   readonly proportions: CharacterProportionsV5;
   readonly face: {
@@ -110,7 +111,19 @@ export interface CharacterDNA_V5 {
     readonly beltType: 'obi_sash' | 'leather_belt' | 'cord' | 'utility_strap' | 'none';
     readonly footwear: FootwearType;
     readonly footwearColor: string;
+    readonly stateId?: string | null;
+    readonly variants?: string[];
+    readonly description?: string;
   };
+  readonly identity?: {
+    readonly species?: string;
+    readonly ears?: string;
+    readonly tail?: string;
+    readonly horns?: string;
+    readonly faceMarkings?: string;
+  };
+  readonly animationCapabilities?: string[];
+  readonly renderTraits?: Record<string, unknown>;
   readonly heldProps?: {
     readonly leftHand?: PropAttachment;
     readonly rightHand?: PropAttachment;

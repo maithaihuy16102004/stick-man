@@ -8,7 +8,7 @@ Implements the Vertical 9:16 Stickman Historical Storytelling Engine:
 - Resilient Edge-TTS + SAPI/Tone Fallback (never fails on rate limits or content filters)
 """
 from __future__ import annotations
-import asyncio, hashlib, json, math, os, re, shutil, struct, subprocess, sys, threading, time, uuid, wave
+import asyncio, hashlib, json, math, multiprocessing, os, queue, re, shutil, struct, subprocess, sys, threading, time, uuid, wave
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -28,6 +28,15 @@ VOICE_CACHE.mkdir(parents=True, exist_ok=True)
 RENDER_LOCK = threading.Lock()
 TTS_LOCK = threading.Lock()
 LAST_TTS_TIME = 0.0
+
+
+def stage_legacy_voice(voice_path: Path) -> None:
+    """Mirror audio only when the optional legacy Remotion runtime exists."""
+    if not ENGINE.exists():
+        return
+    target = ENGINE / "public" / "ricks-draft" / "audio" / "voice.wav"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(voice_path.read_bytes())
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 if str(ROOT) not in sys.path:
@@ -69,6 +78,7 @@ VIENEU_VOICE_ALIASES = {
 }
 VIENEU_MODEL = None
 VIENEU_LOCK = threading.Lock()
+VIENEU_INFER_TIMEOUT_SEC = max(30, int(os.getenv("VIENEU_INFER_TIMEOUT_SEC", "90")))
 
 
 def get_vieneu_model():
@@ -87,6 +97,97 @@ def get_vieneu_model():
                 from vieneu import Vieneu
                 VIENEU_MODEL = Vieneu(mode="v3nano")
         return VIENEU_MODEL
+
+
+def _vieneu_worker_main(tasks, results):
+    """Own VieNeu/ONNX in a killable process so one bad inference cannot freeze a job."""
+    while True:
+        task = tasks.get()
+        if task is None:
+            return
+        task_id, text, preset, output_path = task
+        try:
+            tts = get_vieneu_model()
+            audio_arr = tts.infer(text=text, voice=preset)
+            tts.save(audio_arr, output_path)
+            results.put((task_id, True, ""))
+        except BaseException as exc:
+            results.put((task_id, False, f"{type(exc).__name__}: {exc}"))
+
+
+class _VieneuWorker:
+    """Reusable VieNeu process with per-utterance timeout and automatic restart."""
+
+    def __init__(self):
+        self._ctx = multiprocessing.get_context("spawn")
+        self._lock = threading.Lock()
+        self._process = None
+        self._tasks = None
+        self._results = None
+
+    def _start(self):
+        self._tasks = self._ctx.Queue()
+        self._results = self._ctx.Queue()
+        self._process = self._ctx.Process(
+            target=_vieneu_worker_main,
+            args=(self._tasks, self._results),
+            name="vieneu-tts-worker",
+            daemon=True,
+        )
+        self._process.start()
+
+    def _stop(self):
+        process = self._process
+        self._process = None
+        if process is not None and process.is_alive():
+            process.terminate()
+            process.join(timeout=5)
+            if process.is_alive():
+                process.kill()
+                process.join(timeout=2)
+        for channel in (self._tasks, self._results):
+            if channel is not None:
+                try:
+                    channel.close()
+                    channel.join_thread()
+                except Exception:
+                    pass
+        self._tasks = None
+        self._results = None
+
+    def infer_to_file(self, text: str, preset: str, output_path: Path) -> None:
+        with self._lock:
+            if self._process is None or not self._process.is_alive():
+                self._stop()
+                self._start()
+            task_id = uuid.uuid4().hex
+            output_path.unlink(missing_ok=True)
+            self._tasks.put((task_id, text, preset, str(output_path)))
+            deadline = time.monotonic() + VIENEU_INFER_TIMEOUT_SEC
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    self._stop()
+                    raise TimeoutError(
+                        f"VieNeu inference exceeded {VIENEU_INFER_TIMEOUT_SEC}s"
+                    )
+                try:
+                    result_id, ok, detail = self._results.get(timeout=min(1.0, remaining))
+                except queue.Empty:
+                    if self._process is None or not self._process.is_alive():
+                        self._stop()
+                        raise RuntimeError("VieNeu worker exited during inference")
+                    continue
+                if result_id != task_id:
+                    continue
+                if not ok:
+                    raise RuntimeError(detail or "VieNeu inference failed")
+                if not output_path.exists() or output_path.stat().st_size <= 1000:
+                    raise RuntimeError("VieNeu produced no usable audio")
+                return
+
+
+VIENEU_WORKER = _VieneuWorker()
 
 
 def inject_vieneu_emotion_tags(text: str, character: str = "narrator") -> str:
@@ -324,15 +425,13 @@ def make_voice(
         raw_preset = name.replace("vieneu-", "").strip()
         preset = VIENEU_VOICE_ALIASES.get(raw_preset, raw_preset)
         try:
-            tts = get_vieneu_model()
             # Keep VieNeu v3turbo native paralinguistic tags ([cười], [thở dài], [hắng giọng]), strip stage direction brackets
             clean_txt = re.sub(r"\[(?!cười\]|thở dài\]|hắng giọng\]).*?\]", "", text).replace("*", "").strip()
             if not clean_txt:
                 clean_txt = "..."
             expressive_txt = inject_vieneu_emotion_tags(clean_txt, character)
-            audio_arr = tts.infer(text=expressive_txt, voice=preset)
             raw_vieneu = folder / "vieneu-raw.wav"
-            tts.save(audio_arr, str(raw_vieneu))
+            VIENEU_WORKER.infer_to_file(expressive_txt, preset, raw_vieneu)
             pitch_factor = 2 ** (tone_hz / 160.0) if abs(tone_hz) > 0.5 else 1.0
             # Keep natural relaxed tempo (0.86x - 0.96x) so voices never sound rushed or sped up
             desired_tempo = (0.94 + min(0.0, rate_pct) / 100.0) / pitch_factor
@@ -349,7 +448,9 @@ def make_voice(
             cached_vtt.write_bytes(vtt.read_bytes())
             return cached, cached_vtt
         except Exception as e:
-            # Fallback to Edge TTS if local inference fails
+            # Fallback to Edge TTS if local inference fails. Keep the batch
+            # moving and leave an actionable reason in the backend log.
+            print(f"[VieNeu watchdog] {name} failed: {e}; using Edge TTS fallback", flush=True)
             name = "vi-VN-NamMinhNeural"
 
     alt_voice = "vi-VN-HoaiMyNeural" if name == "vi-VN-NamMinhNeural" else "vi-VN-NamMinhNeural"
@@ -1371,17 +1472,53 @@ def build_v5_package(payload: dict, director) -> dict:
     if not scenes:
         return director.analyze_script(script)
 
+    production = plan.get("productionData") or {}
+    source_characters = production.get("characters") or plan.get("characters") or []
+    source_locations = production.get("locations") or plan.get("locations") or []
+    source_props = production.get("props") or plan.get("props") or []
+    trait_blocks = production.get("traitBlocks") or []
+    trait_characters = {}
+    for block in trait_blocks:
+        for item in block.get("characters") or []:
+            cid = str(item.get("identity_id") or item.get("id") or "")
+            if cid:
+                trait_characters[cid] = item
+    cast_by_id = {str(c.get("character") or ""): c for c in cast}
+    cast_by_name = {str(c.get("name") or ""): c for c in cast}
+
     characters = []
-    for index, member in enumerate(cast):
+    for index, source in enumerate(source_characters):
+        cid = str(source.get("identity_id") or source.get("id") or f"CHAR_{index + 1:03d}")
+        name = str(source.get("name") or f"Actor {index + 1}")
+        fields = source.get("fields") or {}
+        trait = trait_characters.get(cid) or {}
+        render_traits = trait.get("render_traits") or source.get("render_traits") or {}
+        visual_profile = render_traits.get("visual_profile") or {}
+        cast_member = cast_by_id.get(cid) or cast_by_name.get(name) or {}
+        costumes = fields.get("COSTUME") or source.get("costume_changes") or []
+        if isinstance(costumes, str):
+            costumes = [costumes]
         characters.append({
-            "characterId": str(member.get("character") or f"char_{index + 1:02d}"),
-            "canonicalName": str(member.get("name") or f"Actor {index + 1}"),
-            "role": str(member.get("role") or ("PROTAGONIST_STORYTELLER" if index == 0 else "SUPPORTING_SPEAKER")),
-            "voiceId": str(member.get("voice") or payload.get("voice") or "vieneu-Thiện Minh"),
-            "archetypeId": str(member.get("archetypeId") or "custom"),
-            "headContour": "round_youth",
-            "hairStyle": "simple_cinematic",
-            "costumePrimaryColor": "#1B3B6F" if index == 0 else "#2B2D42",
+            "characterId": cid,
+            "canonicalName": name,
+            "role": str(source.get("role") or cast_member.get("role") or "SUPPORTING_CHARACTER"),
+            "voiceId": str(cast_member.get("voice") or source.get("voice") or payload.get("voice") or "vieneu-Thiện Minh"),
+            "archetypeId": "scripted_character",
+            "headContour": str(fields.get("HEAD_SHAPE") or render_traits.get("head_shape") or "scripted"),
+            "headRatio": float(source.get("head_ratio") or fields.get("HEAD_RATIO") or 0.34),
+            "hairStyle": str(fields.get("HAIR") or render_traits.get("hair_style") or "none"),
+            "hairColor": render_traits.get("hair_color") or "#2A211C",
+            "bodyType": str(fields.get("BODY_TYPE") or render_traits.get("body_variant") or "standard"),
+            "gender": str(fields.get("GENDER") or ""),
+            "species": str(visual_profile.get("species") or "human"),
+            "eyes": str(fields.get("EYES") or ""),
+            "eyebrows": str(fields.get("EYEBROWS") or ""),
+            "facialHair": str(fields.get("FACIAL_HAIR") or render_traits.get("beard_style") or "none"),
+            "costumePrimaryColor": str(render_traits.get("jacket_color") or "#3A4A5F"),
+            "costumeVariants": list(costumes),
+            "animationCapabilities": fields.get("ANIMATION_CAPABILITIES") or [],
+            "renderTraits": render_traits,
+            "v1Fields": fields,
             "heldProp": "none",
         })
     if not characters:
@@ -1397,35 +1534,90 @@ def build_v5_package(payload: dict, director) -> dict:
                                "archetypeId": "custom", "headContour": "round_youth",
                                "hairStyle": "simple_cinematic", "costumePrimaryColor": "#1B3B6F", "heldProp": "none"})
 
-    plan_locations = plan.get("locations") or []
-    locations = [{"locationId": str(loc.get("location_id") or loc.get("locationId") or f"LOC_{i+1:02d}"),
-                  "name": str(loc.get("canonical_name") or loc.get("name") or "Scene"),
-                  "category": str(loc.get("category") or "NEOCLASSICAL"), "weather": "CLEAR", "periodYear": ""}
-                 for i, loc in enumerate(plan_locations)]
+    def location_category(loc):
+        # Category is derived from author-declared environment TYPE only;
+        # never route on an episode title, proper noun, person or franchise.
+        fields = loc.get("fields") or {}
+        declared_type = str(loc.get("type") or fields.get("TYPE") or "ENVIRONMENT")
+        token = re.sub(r"[^A-Z0-9]+", "_", declared_type.upper()).strip("_")
+        return f"SCRIPTED_{token or 'ENVIRONMENT'}"
+
+    locations = []
+    for i, loc in enumerate(source_locations):
+        fields = loc.get("fields") or {}
+        locations.append({
+            "locationId": str(loc.get("id") or loc.get("location_id") or loc.get("locationId") or f"LOC_{i+1:03d}"),
+            "name": str(loc.get("name") or loc.get("canonical_name") or "Scene"),
+            "category": str(loc.get("category") or location_category(loc)),
+            "type": str(loc.get("type") or fields.get("TYPE") or ""),
+            "architecture": str(loc.get("architecture") or fields.get("ARCHITECTURE") or ""),
+            "environment": fields.get("ENVIRONMENT") or loc.get("features") or [],
+            "foreground": loc.get("foreground") or fields.get("FOREGROUND") or [],
+            "midground": loc.get("midground") or fields.get("MIDGROUND") or [],
+            "background": loc.get("background") or fields.get("BACKGROUND") or [],
+            "palette": loc.get("palette") or {},
+            "weather": str(loc.get("weather") or fields.get("WEATHER") or "CLEAR"),
+            "timeOfDay": str(fields.get("TIME_OF_DAY") or ""),
+            "lighting": str(loc.get("lighting") or fields.get("LIGHTING") or ""),
+            "forbidden": loc.get("forbidden") or fields.get("FORBIDDEN") or [],
+            "periodYear": str(loc.get("period") or fields.get("YEAR") or ""),
+            "v1Fields": fields,
+        })
     if not locations:
         locations = [{"locationId": "LOC_01", "name": "Story World", "category": "NEOCLASSICAL", "weather": "CLEAR", "periodYear": ""}]
 
+    location_by_id = {loc["locationId"]: loc for loc in locations}
+    character_id_by_name = {c["canonicalName"]: c["characterId"] for c in characters}
     beats = []
+    scene_timeline = []
     cursor = 0.0
     for index, scene in enumerate(scenes):
         duration = max(0.5, float(scene.get("duration") or 3.0))
         speaker = str(scene.get("speaker") or "Narrator")
         voice = str(scene.get("voice") or next((c["voiceId"] for c in characters if c["canonicalName"] == speaker), payload.get("voice") or "vieneu-Thiện Minh"))
-        actions = scene.get("action") or []
-        verb = str(actions[0] if isinstance(actions, list) and actions else "speak").lower()
+        action_text = str(scene.get("action") or "")
+        verb = action_text.split(" ", 1)[0].lower() if action_text else "speak"
         if verb not in {"idle", "walk", "run", "sprint", "stop", "turn", "climb", "jump", "reach", "grab", "hold", "carry", "give", "receive", "open", "close", "read", "write", "point", "speak", "listen", "laugh", "cry", "surprise", "fear", "anger", "relief", "think", "react", "slip", "trip", "fall", "catch_balance", "hang", "recover", "sit", "stand"}:
             verb = "speak"
-        beats.append({"beatId": str(scene.get("id") or f"BEAT_{index+1:02d}"),
+        location_id = str(scene.get("locationId") or next(iter(location_by_id), "LOC_01"))
+        visible_names = scene.get("visibleCharacters") or [speaker]
+        visible_ids = [character_id_by_name.get(str(name), str(name)) for name in visible_names]
+        beats.append({"beatId": str(scene.get("shotId") or scene.get("id") or f"BEAT_{index+1:02d}"),
                       "timeRange": [cursor, cursor + duration], "primaryVerb": verb,
-                      "whatHappens": str(scene.get("text") or ""),
+                      "whatHappens": action_text or str(scene.get("text") or ""),
                       "shotType": str(scene.get("shot") or "MEDIUM_SHOT"),
                       "emotion": str(scene.get("emotion") or "focused"),
+                      "locationId": location_id,
+                      "costume": str(scene.get("costume") or ""),
+                      "visibleCharacterIds": visible_ids,
+                      "subject": str(scene.get("subject") or ""),
+                      "expression": str(scene.get("expression") or ""),
+                      "vfx": scene.get("vfx") or [],
                       "dialogue": {"speaker": speaker, "text": str(scene.get("text") or ""), "voiceId": voice}})
+        scene_timeline.append({
+            "sceneId": str(scene.get("sceneNumber") or ""),
+            "shotId": str(scene.get("shotId") or scene.get("id") or ""),
+            "startSec": cursor,
+            "endSec": cursor + duration,
+            "locationId": location_id,
+            "visibleCharacterIds": visible_ids,
+            "costume": str(scene.get("costume") or ""),
+        })
         cursor += duration
     base = {"title": str(plan.get("title") or "AI Clip Studio"), "genre": "Animation",
             "historicalPeriod": "", "durationSeconds": cursor, "characters": characters,
-            "locations": locations, "storyBeats": beats, "soundCues": [], "visualPlan": []}
-    return director.enrich_render_package(base, script)
+            "locations": locations, "props": source_props, "storyBeats": beats,
+            "sceneTimeline": scene_timeline, "soundCues": [], "visualPlan": []}
+    enriched = director.enrich_render_package(base, script)
+    # Gemini enrichment may add render-only fields but may never discard the
+    # authoritative V1 identity, environment or shot timeline.
+    enriched["characters"] = characters
+    enriched["locations"] = locations
+    enriched["props"] = source_props
+    enriched["storyBeats"] = beats
+    enriched["sceneTimeline"] = scene_timeline
+    enriched["durationSeconds"] = cursor
+    return enriched
 
 
 def prepare_voice(payload: dict, folder: Path, variant: int = 0, job_id: str | None = None) -> tuple[Path, Path, list[dict], list[dict]]:
@@ -2035,13 +2227,99 @@ def verify_render_hash_differs(
     return render_hash
 
 
+def _attach_scene_timeline(runner_pkg: dict, v5_pkg: dict) -> dict:
+    """Attach per-shot worlds, visible actors and costume states to the runner."""
+    locations = {str(loc.get("locationId") or ""): loc for loc in v5_pkg.get("locations") or []}
+    actors_by_id = {str(actor.get("actor_id") or ""): actor for actor in runner_pkg.get("actors") or []}
+    generic_props = [
+        {
+            "semantic": str(prop.get("name") or prop.get("id") or "prop"),
+            "category": str(prop.get("type") or (prop.get("fields") or {}).get("TYPE") or "story_prop"),
+            "materials": [str((prop.get("fields") or {}).get("MATERIAL") or "")],
+        }
+        for prop in (v5_pkg.get("props") or [])
+    ]
+    segments = []
+    base_world = runner_pkg.get("scene_world") or {}
+    for entry in v5_pkg.get("sceneTimeline") or []:
+        loc_id = str(entry.get("locationId") or "")
+        loc = locations.get(loc_id) or {}
+        visible_ids = [str(x) for x in entry.get("visibleCharacterIds") or []]
+        segment_actors = []
+        for actor_id in visible_ids:
+            source_actor = actors_by_id.get(actor_id)
+            if source_actor:
+                segment_actors.append(json.loads(json.dumps(source_actor)))
+        if not segment_actors:
+            segment_actors = list(runner_pkg.get("actors") or [])[:1]
+        costume_state = {}
+        for assignment in str(entry.get("costume") or "").split(","):
+            if "=" in assignment:
+                cid, state = assignment.split("=", 1)
+                costume_state[cid.strip()] = state.strip()
+        for actor in segment_actors:
+            state = costume_state.get(str(actor.get("actor_id") or ""))
+            if state:
+                costume = actor.setdefault("dna", {}).setdefault("costume", {})
+                costume["stateId"] = state
+                variants = costume.get("variants") or []
+                selected = next((item for item in variants if str(item.get("id") or item.get("stateId") or "") == state), None)
+                if selected:
+                    costume["description"] = str(
+                        selected.get("description")
+                        or selected.get("value")
+                        or selected.get("name")
+                        or state
+                    )
+        world = {
+            **base_world,
+            "location_id": loc_id or base_world.get("location_id", "LOC_SCRIPTED"),
+            "canonical_name": str(loc.get("name") or base_world.get("canonical_name") or "Scripted Environment"),
+            "architecture_style": str(loc.get("category") or loc.get("architecture") or "SCRIPTED_ENVIRONMENT"),
+            "weather": str(loc.get("weather") or "CLEAR"),
+            "lighting_behavior": str(loc.get("lighting") or "SCRIPTED"),
+            "location_dna": {
+                "location_id": loc_id,
+                "name": str(loc.get("name") or "Scripted Environment"),
+                "architecture": str(loc.get("architecture") or loc.get("category") or "SCRIPTED_ENVIRONMENT"),
+                "environment_features": loc.get("environment") or [],
+                "foreground": loc.get("foreground") or [],
+                "midground": loc.get("midground") or [],
+                "background": loc.get("background") or [],
+                "palette": loc.get("palette") or {},
+                "props": generic_props,
+                "weather": str(loc.get("weather") or "CLEAR"),
+                "time_of_day": str(loc.get("timeOfDay") or ""),
+                "lighting_behavior": str(loc.get("lighting") or "SCRIPTED"),
+                "forbidden": loc.get("forbidden") or [],
+                "camera_initial": base_world.get("threejs_environment", {}).get("camera_initial"),
+                "camera_keyframes": base_world.get("threejs_environment", {}).get("camera_keyframes", []),
+            },
+        }
+        segments.append({
+            "scene_id": entry.get("sceneId"),
+            "shot_id": entry.get("shotId"),
+            "start_sec": float(entry.get("startSec") or 0.0),
+            "end_sec": float(entry.get("endSec") or 0.0),
+            "scene_world": world,
+            "actors": segment_actors,
+        })
+    runner_pkg["scene_timeline"] = segments
+    if segments:
+        runner_pkg["scene_world"] = segments[0]["scene_world"]
+        runner_pkg["actors"] = segments[0]["actors"]
+    return runner_pkg
+
+
 def run_production_render_service(payload: dict, duration: float, voice_path: Path, out_path: Path, mode: str = "final", variant: int = 0):
     """V5 Authoritative Production Render Service (Three.js WebGL + Motion Canvas 2D Vector Compositor)."""
     from pipeline.universal.v5_story_director import V5UniversalStoryDirector
     director = V5UniversalStoryDirector()
     v5_pkg = build_v5_package(payload, director)
     runner_pkg = director.compile_to_runner_package(v5_pkg, variant=variant)
-    effective_duration = min(15.0 if mode == "preview" else 30.0, max(5.0, duration))
+    runner_pkg = _attach_scene_timeline(runner_pkg, v5_pkg)
+    declared_duration = float((payload.get("plan") or {}).get("duration") or 0.0)
+    effective_duration = max(5.0, float(duration), declared_duration)
     runner_pkg["total_sequence_duration_seconds"] = effective_duration
     
     pkg_file = out_path.parent / f"v5_package_{out_path.stem}.json"
@@ -2084,13 +2362,12 @@ def final_worker(job_id: str, winner: int):
         voice, subtitles, segments, cast = prepare_voice(payload, folder, job_id=job_id)
         duration = voice_duration(voice)
         spec = render_spec(payload, duration, folder, subtitles, winner, "master-props.json", segments, cast)
-        target = ENGINE / "public" / "ricks-draft" / "audio" / "voice.wav"
         out = folder / "master-1080p.mp4"
         aspect = payload.get("aspectRatio", "16:9")
         res_str = "1920×1080 (16:9 ngang YouTube)" if aspect == "16:9" else "1080×1920 (9:16 dọc)"
         STATE[job_id] = {**STATE[job_id], "status": "rendering_final", "message": f"Đã chọn winner · đang render Master V4.2.1 {res_str}..."}
         with RENDER_LOCK:
-            target.write_bytes(voice.read_bytes())
+            stage_legacy_voice(voice)
             run_production_render_service(payload, duration, voice, out, mode="final")
         qa_report = folder / "master-quality-report.json"
         contact = folder / "master-quality-contact.png"
@@ -2146,7 +2423,6 @@ def variants_worker(job_id: str, payload: dict):
     (folder / "request.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     try:
         aspect = payload.get("aspectRatio", "16:9")
-        target = ENGINE / "public" / "ricks-draft" / "audio" / "voice.wav"
         variants = []
         variant_labels = [
             "Bản 1: Cinematic Retention · nhịp mạnh, camera động có chủ đích",
@@ -2171,7 +2447,7 @@ def variants_worker(job_id: str, payload: dict):
                     # rendering immediately.
                     voice, subtitles, segments, cast = shared_audio
                 duration = voice_duration(voice)
-                target.write_bytes(voice.read_bytes())
+                stage_legacy_voice(voice)
 
                 STATE[job_id] = {"status": "running", "message": f"Đang render draft {aspect} ({i + 1}/2) · {label}..."}
                 spec = render_spec(payload, duration, var_folder, subtitles, i, f"variant-{i + 1}.json", segments, cast)
@@ -2283,13 +2559,12 @@ def worker(job_id: str, payload: dict):
         voice, subtitles, segments, cast = prepare_voice(payload, folder, job_id=job_id)
         duration = voice_duration(voice)
         spec = render_spec(payload, duration, folder, subtitles, segments=segments, cast=cast)
-        target = ENGINE / "public" / "ricks-draft" / "audio" / "voice.wav"
         quality = payload.get("quality", "fast")
         estimate = max(20, round(duration * (0.65 if quality == "fast" else 1.55)))
         STATE[job_id] = {"status": "running", "message": f"Đang render Vertical 9:16 ({duration:.0f}s) · dự kiến khoảng {max(1, round(estimate / 60))} phút..."}
         out = folder / "draft.mp4"
         with RENDER_LOCK:
-            target.write_bytes(voice.read_bytes())
+            stage_legacy_voice(voice)
             mode = "preview" if quality == "fast" else "final"
             run_production_render_service(payload, duration, voice, out, mode=mode)
         STATE[job_id] = {"status": "running", "message": "Đang kiểm thử chất lượng video..."}

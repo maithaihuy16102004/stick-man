@@ -1,9 +1,11 @@
 # Video AI — Ricks-style, 16:9 for YouTube
 
 A careful 16:9 adaptation of the Universal Cinematic Pipeline V5.0
-(Premium Stickman Cinematic, Style B), re-tuned for the format that
-works on Ricks Clips (@RicksClips3000): one true story, a hook in the
-first 3 seconds, simple 3D stickman characters, and a surprise ending.
+(Premium Stickman Cinematic, Style B), using Ricks Clips (@RicksClips3000)
+as a visual reference and Vui Vẻ (@VuiVe) as a storytelling reference:
+one true story, a hook in the first 3 seconds, original cinematic stickman
+characters, first-person narration by the on-screen character, playful
+Vietnamese humour, and a surprise ending.
 
 **Not affiliated with Ricks Clips.** No characters, audio, or footage
 from that channel are used. This is an original implementation inspired
@@ -59,3 +61,14 @@ architecture. **Do not render final frames with PyCairo, Pillow, or OpenCV.**
 3. One idea per shot. If a sentence is over 84 characters, split the shot.
 4. Twist must land at 70–85% of the runtime.
 5. Run the quality gate before uploading. A failed gate means do not publish.
+
+## Channel-specific rules
+
+1. Every new script declares `STORYTELLING_MODE: FIRST_PERSON` and
+   `EXTERNAL_NARRATOR: NONE`; spoken lines belong to a visible character.
+2. Humour comes from the character's opinion, timing and self-deprecation,
+   not from random meme spam.
+3. Meme assets are optional contextual inserts. A missing or unlicensed asset
+   blocks that cue instead of silently substituting another sound or clip.
+4. The first 3 seconds must show the protagonist, the problem and the comic
+   contradiction. Do not open with a logo or generic establishing shot.

@@ -441,7 +441,19 @@ export class UniversalCharacterEngine {
         beltType: costume.beltType || costume.belt_type || fallbackArch.costume.beltType,
         footwear: costume.footwear || fallbackArch.costume.footwear,
         footwearColor: costume.footwearColor || costume.footwear_color || fallbackArch.costume.footwearColor,
+        stateId: costume.stateId || costume.state_id || null,
+        variants: costume.variants || [],
+        description: costume.description || costume.stateDescription || '',
       },
+      identity: {
+        species: raw.identity?.species || face.species || raw.species || 'human',
+        ears: raw.identity?.ears || raw.renderTraits?.visual_profile?.ears || 'none',
+        tail: raw.identity?.tail || raw.renderTraits?.visual_profile?.tail || 'none',
+        horns: raw.identity?.horns || raw.renderTraits?.visual_profile?.horns || 'none',
+        faceMarkings: raw.identity?.faceMarkings || raw.identity?.face_markings || raw.renderTraits?.visual_profile?.face_markings || 'none',
+      },
+      animationCapabilities: raw.animationCapabilities || raw.animation_capabilities || [],
+      renderTraits: raw.renderTraits || raw.render_traits || {},
       heldProps: {
         rightHand: held.rightHand || held.right_hand || (raw.heldProp ? raw.heldProp : fallbackArch.heldProps?.rightHand || 'none'),
         leftHand: held.leftHand || held.left_hand || fallbackArch.heldProps?.leftHand || 'none',
@@ -476,22 +488,25 @@ export class UniversalCharacterEngine {
     this.lastPropAudits = propAudits;
     UniversalCharacterEngine.lastPropAudits = propAudits;
 
-    // 3. Lower Costume (Legs / Pants / Skirt / Footwear)
+    // 3. Identity silhouette behind the body (tail, wings, trailing cloth)
+    this.drawRearIdentityFeatures(ctx, dna, state, skel, ink);
+
+    // 4. Lower Costume (Legs / Pants / Skirt / Footwear)
     this.drawLowerCostume(ctx, dna, state, skel, ink);
 
-    // 4. Upper Costume (Torso / Robe / Coat / Hoodie)
+    // 5. Upper Costume (Torso / Robe / Coat / Hoodie)
     this.drawUpperCostume(ctx, dna, state, skel, ink);
 
-    // 5. Head, Neck & Face (5 Silhouettes, Eyes, Brows, Hair)
+    // 6. Head, Neck & Face (5 Silhouettes, Eyes, Brows, Hair)
     this.drawHeadAndFace(ctx, dna, state, skel.head, headR, ink, skin);
 
-    // 6. Arms & Hands (Articulated 5-Finger Anatomy aligned to forearm)
+    // 7. Arms & Hands (Articulated 5-Finger Anatomy aligned to forearm)
     this.drawArmsAndHands(ctx, dna, state, skel, ink, skin);
 
-    // 7. Held Props & Objects (Anchored to palm grip sockets)
+    // 8. Held Props & Objects (Anchored to palm grip sockets)
     this.drawProps(ctx, dna, state, skel);
 
-    // 8. Visual Regression & Skeleton Debugger
+    // 9. Visual Regression & Skeleton Debugger
     if (state.debugSkeleton) {
       this.drawSkeletonDebug(ctx, skel, canonProps, dna);
     }
@@ -627,6 +642,7 @@ export class UniversalCharacterEngine {
 
     // 3. Hair Systems
     this.drawHair(ctx, dna.hair, headR, ink);
+    this.drawHeadIdentityFeatures(ctx, dna, headR, ink, skin);
 
     if (isBlobHead) {
       // Documentary Blob-Head: Minimalist features (At most 1 thin brow line per eye)
@@ -709,6 +725,101 @@ export class UniversalCharacterEngine {
       ctx.stroke();
     }
 
+    ctx.restore();
+  }
+
+  private drawHeadIdentityFeatures(
+    ctx: CanvasRenderingContext2D,
+    dna: CharacterDNA_V5,
+    headR: number,
+    ink: string,
+    skin: string
+  ) {
+    const identity = (dna as any).identity || {};
+    const species = String(identity.species || 'human').toLowerCase();
+    const ears = String(identity.ears || 'none').toLowerCase();
+    const horns = String(identity.horns || 'none').toLowerCase();
+    const markings = String(identity.faceMarkings || 'none').toLowerCase();
+    ctx.save();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(2.4, headR * 0.045);
+
+    if (ears !== 'none' || /(monkey|primate|animal|dragon|mythic)/.test(species)) {
+      const round = /(round|monkey|primate)/.test(`${ears} ${species}`);
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        if (round) {
+          ctx.arc(side * headR * 0.94, -headR * 0.02, headR * 0.24, 0, Math.PI * 2);
+        } else {
+          ctx.moveTo(side * headR * 0.72, -headR * 0.55);
+          ctx.lineTo(side * headR * 1.08, -headR * 1.02);
+          ctx.lineTo(side * headR * 1.00, -headR * 0.20);
+          ctx.closePath();
+        }
+        ctx.fillStyle = skin;
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    if (horns !== 'none' || /dragon/.test(species)) {
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(side * headR * 0.42, -headR * 0.78);
+        ctx.quadraticCurveTo(side * headR * 0.72, -headR * 1.35, side * headR * 0.34, -headR * 1.62);
+        ctx.quadraticCurveTo(side * headR * 0.20, -headR * 1.28, side * headR * 0.22, -headR * 0.82);
+        ctx.closePath();
+        ctx.fillStyle = '#D8C28E';
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    if (markings !== 'none' || /(monkey|primate)/.test(species)) {
+      ctx.beginPath();
+      ctx.ellipse(0, headR * 0.30, headR * 0.52, headR * 0.38, 0, 0, Math.PI * 2);
+      ctx.fillStyle = /(muzzle|monkey|primate)/.test(`${markings} ${species}`) ? '#E7C99D' : 'rgba(120,70,40,0.18)';
+      ctx.fill();
+      ctx.lineWidth = Math.max(1.4, headR * 0.025);
+      ctx.strokeStyle = 'rgba(20,18,16,0.45)';
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  private drawRearIdentityFeatures(
+    ctx: CanvasRenderingContext2D,
+    dna: CharacterDNA_V5,
+    state: CharacterStateV5,
+    skel: SkeletalRigV5,
+    ink: string
+  ) {
+    const identity = (dna as any).identity || {};
+    const tail = String(identity.tail || 'none').toLowerCase();
+    const species = String(identity.species || 'human').toLowerCase();
+    if (tail === 'none' && !/(monkey|primate|dragon)/.test(species)) return;
+    const root = skel.root;
+    const sway = Math.sin(state.progress * Math.PI * 2) * 18;
+    const longTail = /(dragon|long)/.test(`${tail} ${species}`);
+    ctx.save();
+    ctx.strokeStyle = (dna as any).hair?.color || '#6B4528';
+    ctx.lineWidth = longTail ? 15 : 11;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(root.x - 4 * state.facing, root.y - 10);
+    ctx.bezierCurveTo(
+      root.x - 55 * state.facing,
+      root.y - 38 + sway * 0.35,
+      root.x - 82 * state.facing,
+      root.y - 92 + sway,
+      root.x - (longTail ? 120 : 92) * state.facing,
+      root.y - 58 + sway * 0.5
+    );
+    ctx.stroke();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth += 3;
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -1277,9 +1388,72 @@ export class UniversalCharacterEngine {
         break;
       }
       default:
+        this.drawScriptedCostumeDetails(ctx, costume as any, sw, torsoH, ink);
         break;
     }
 
+    ctx.restore();
+  }
+
+  private drawScriptedCostumeDetails(
+    ctx: CanvasRenderingContext2D,
+    costume: any,
+    sw: number,
+    torsoH: number,
+    ink: string
+  ) {
+    const variants = Array.isArray(costume.variants) ? costume.variants : [];
+    const stateId = String(costume.stateId || '').toLowerCase();
+    const selected = variants.find((v: unknown) => String(v).toLowerCase().includes(stateId)) || variants[0] || costume.description || costume.archetype || '';
+    const spec = String(selected).toLowerCase();
+    ctx.save();
+    ctx.strokeStyle = ink;
+
+    // Cross-collar / robe geometry is broadly reusable across historical dress.
+    if (/(robe|áo|hanfu|kimono|tunic|cross-collar|official)/.test(spec)) {
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(-sw * 0.34, -torsoH * 0.48);
+      ctx.lineTo(sw * 0.14, torsoH * 0.08);
+      ctx.moveTo(sw * 0.34, -torsoH * 0.48);
+      ctx.lineTo(-sw * 0.14, torsoH * 0.08);
+      ctx.stroke();
+    }
+
+    if (/(armor|armour|giáp|cuirass|chain)/.test(spec)) {
+      ctx.fillStyle = costume.accentColor || '#D6A93B';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(-sw * 0.46, -torsoH * 0.28, sw * 0.92, torsoH * 0.55, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(40,30,18,0.55)';
+      ctx.lineWidth = 1.4;
+      for (let y = -torsoH * 0.18; y < torsoH * 0.22; y += 10) {
+        ctx.beginPath();
+        ctx.moveTo(-sw * 0.38, y);
+        ctx.lineTo(sw * 0.38, y);
+        ctx.stroke();
+      }
+    }
+
+    if (/(sash|scarf|khăn|belt|đai|obi|apron)/.test(spec)) {
+      ctx.fillStyle = costume.secondaryColor || costume.accentColor || '#B53A32';
+      ctx.fillRect(-sw * 0.46, torsoH * 0.12, sw * 0.92, Math.max(8, torsoH * 0.15));
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-sw * 0.46, torsoH * 0.12, sw * 0.92, Math.max(8, torsoH * 0.15));
+    }
+
+    // Small high-contrast identity badge reads clearly at mobile scale.
+    ctx.fillStyle = costume.accentColor || '#E8C15A';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(sw * 0.22, -torsoH * 0.16, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
     ctx.restore();
   }
 

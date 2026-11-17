@@ -1445,12 +1445,19 @@ TRẢ VỀ DUY NHẤT MỘT JSON OBJECT THEO CẤU TRÚC:
                 print(f"[Animation Director] Pacing notice for {char.get('characterId')}: {pacing_errs}")
 
             prop_r = char.get("heldProp") or d_arch["prop"]
+            render_traits = char.get("renderTraits") or {}
+            v1_fields = char.get("v1Fields") or {}
 
             # Cultural adaptation for Edo setting
             costume_arch = d_arch["costume"]
             hair_arch = char.get("hairStyle", d_arch["hairStyle"])
             footwear_arch = d_arch["footwear"]
             pants_arch = d_arch["pantsColor"]
+            if arch_id == "scripted_character":
+                # Script-authored characters must not inherit a historical demo costume.
+                # Geometry is dispatched from the costume variants/description at runtime.
+                costume_arch = "scripted"
+                footwear_arch = "scripted"
             if cat in ("EDO_BRIDGE", "EDO_HOUSE"):
                 if arch_id == "detective_scholar":
                     costume_arch = "edo_kimono_formal"
@@ -1461,18 +1468,25 @@ TRẢ VỀ DUY NHẤT MỘT JSON OBJECT THEO CẤU TRÚC:
             dna = {
                 "id": char.get("characterId", f"char_{idx+1}"),
                 "name": char.get("canonicalName", "Actor"),
-                "proportions": d_arch["proportions"],
+                "proportions": {
+                    **d_arch["proportions"],
+                    "headRatio": float(char.get("headRatio") or d_arch["proportions"]["headRatio"]),
+                    "standingHeightPx": int(render_traits.get("height_px") or d_arch["proportions"]["standingHeightPx"]),
+                    "bodyVariant": str(char.get("bodyType") or render_traits.get("body_variant") or "standard"),
+                },
                 "face": {
                     "headContour": char.get("headContour", d_arch["headContour"]),
                     "skinTone": d_arch["skinTone"],
                     "eyeType": d_arch["eyeType"],
                     "eyeColor": d_arch["eyeColor"],
-                    "eyebrowStyle": d_arch["eyebrowStyle"],
-                    "facialHair": "none"
+                    "eyebrowStyle": str(char.get("eyebrows") or d_arch["eyebrowStyle"]),
+                    "facialHair": str(char.get("facialHair") or "none"),
+                    "species": str(char.get("species") or "human"),
+                    "description": str(v1_fields.get("DEFAULT_EXPRESSION") or ""),
                 },
                 "hair": {
                     "style": hair_arch,
-                    "color": "#1C1D21",
+                    "color": str(char.get("hairColor") or "#1C1D21"),
                     "accessory": "none"
                 },
                 "costume": {
@@ -1481,8 +1495,19 @@ TRẢ VỀ DUY NHẤT MỘT JSON OBJECT THEO CẤU TRÚC:
                     "accentColor": d_arch["accentColor"],
                     "pantsColor": pants_arch,
                     "footwear": footwear_arch,
-                    "footwearColor": "#1A1A1A"
+                    "footwearColor": "#1A1A1A",
+                    "variants": char.get("costumeVariants") or [],
+                    "stateId": None,
                 },
+                "identity": {
+                    "species": str(char.get("species") or "human"),
+                    "ears": str((render_traits.get("visual_profile") or {}).get("ears") or "none"),
+                    "tail": str((render_traits.get("visual_profile") or {}).get("tail") or "none"),
+                    "horns": str((render_traits.get("visual_profile") or {}).get("horns") or "none"),
+                    "faceMarkings": str((render_traits.get("visual_profile") or {}).get("face_markings") or "none"),
+                },
+                "animationCapabilities": char.get("animationCapabilities") or [],
+                "renderTraits": render_traits,
                 "heldProps": {
                     "rightHand": prop_r,
                     "leftHand": "none"

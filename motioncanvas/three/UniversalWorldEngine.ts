@@ -50,6 +50,11 @@ export interface LocationDNA {
   lighting_behavior?: string;
   weather?: 'CLEAR' | 'RAIN' | 'STORM' | 'MIST' | 'SNOW' | string;
   atmosphere?: string[];
+  environment_features?: string[];
+  foreground?: string[] | string;
+  midground?: string[] | string;
+  background?: string[] | string;
+  forbidden?: string[];
   props?: PropSpecDNA[];
   camera_initial?: {
     position: [number, number, number];
@@ -178,7 +183,7 @@ export class UniversalWorldEngine {
     | 'RAIL_STATION'
     | 'HOSPITAL_ER'
     | 'DESERT_STATION'
-    | 'GENERIC_RURAL' {
+    | 'SCRIPTED_ENVIRONMENT' {
     const text = `${this.dna.location_id} ${this.dna.name} ${this.dna.architecture || ''} ${this.dna.region || ''} ${JSON.stringify(this.dna.props || [])}`.toLowerCase();
 
     // 1. Explicit Category Anchor (highest reliability)
@@ -226,7 +231,7 @@ export class UniversalWorldEngine {
     if (/(phòng lab robot|robotics|máy chủ server|phòng thí nghiệm robot)/i.test(text)) {
       return 'ROBOTICS_LAB';
     }
-    return 'NEOCLASSICAL';
+    return 'SCRIPTED_ENVIRONMENT';
   }
 
   // ============================================================================
@@ -446,13 +451,119 @@ export class UniversalWorldEngine {
         this.buildDesertStationEnvironment();
         break;
       case 'ROBOTICS_LAB':
-      default:
         this.buildRoboticsLabEnvironment();
+        break;
+      case 'SCRIPTED_ENVIRONMENT':
+      default:
+        this.buildScriptedEnvironment();
         break;
     }
 
     // Build Narrative Story Prop on Opposing Third (Documentary Visual Signature)
     this.buildStoryProp(intent);
+  }
+
+  private buildScriptedEnvironment() {
+    const featureText = [
+      this.dna.name,
+      this.dna.architecture,
+      ...(this.dna.environment_features || []),
+      ...(this.dna.atmosphere || []),
+      ...(Array.isArray(this.dna.foreground) ? this.dna.foreground : [this.dna.foreground || '']),
+      ...(Array.isArray(this.dna.midground) ? this.dna.midground : [this.dna.midground || '']),
+      ...(Array.isArray(this.dna.background) ? this.dna.background : [this.dna.background || '']),
+    ].join(' ').toLowerCase();
+
+    const color = (value: string | undefined, fallback: number) => {
+      if (!value) return fallback;
+      const parsed = Number.parseInt(value.replace('#', ''), 16);
+      return Number.isFinite(parsed) ? parsed : fallback;
+    };
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: color(this.dna.palette?.floor, /water|river|sea|lake|ocean/.test(featureText) ? 0x547B86 : 0x786C57),
+      roughness: /water|river|sea|lake|ocean/.test(featureText) ? 0.25 : 0.86,
+      metalness: /water|river|sea|lake|ocean/.test(featureText) ? 0.12 : 0.02,
+    });
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), floorMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.02;
+    ground.name = 'scripted_ground';
+    this.scene.add(ground);
+
+    const farMat = new THREE.MeshStandardMaterial({ color: color(this.dna.palette?.shadow, 0x61717A), roughness: 0.95 });
+    const midMat = new THREE.MeshStandardMaterial({ color: color(this.dna.palette?.wall, 0x8D806C), roughness: 0.82 });
+    const accentMat = new THREE.MeshStandardMaterial({ color: color(this.dna.palette?.accent, 0xC9974A), roughness: 0.62 });
+
+    // BACKGROUND: layered silhouettes establish depth and a readable horizon.
+    for (let i = 0; i < 7; i++) {
+      const mountainLike = /mountain|hill|rock|cliff|núi|đá|vách/.test(featureText);
+      const geo = mountainLike
+        ? new THREE.ConeGeometry(1.8 + (i % 3) * 0.55, 4.0 + (i % 2) * 1.2, 6)
+        : new THREE.BoxGeometry(2.4 + (i % 2), 2.8 + (i % 3), 1.2);
+      const mass = new THREE.Mesh(geo, farMat.clone());
+      mass.position.set(-10 + i * 3.3, mountainLike ? 1.8 : 1.35, -8.5 - (i % 2) * 1.4);
+      mass.rotation.y = (i % 3 - 1) * 0.16;
+      mass.name = `scripted_background_${i}`;
+      this.scene.add(mass);
+    }
+
+    // MIDGROUND: architecture follows declared semantics, never proper nouns.
+    if (/palace|temple|hall|court|house|building|architecture|cung|điện|đền|nhà|sảnh/.test(featureText)) {
+      const platform = new THREE.Mesh(new THREE.BoxGeometry(9.5, 0.5, 3.5), midMat);
+      platform.position.set(0, 0.25, -3.5);
+      this.scene.add(platform);
+      for (let i = 0; i < 5; i++) {
+        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.24, 3.7, 14), accentMat);
+        pillar.position.set(-3.8 + i * 1.9, 2.1, -3.2);
+        pillar.name = `scripted_pillar_${i}`;
+        this.scene.add(pillar);
+      }
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.35, 4.2), accentMat);
+      roof.position.set(0, 4.05, -3.4);
+      roof.rotation.z = /east asian|chinese|japanese|traditional|cổ|gỗ/.test(featureText) ? -0.035 : 0;
+      this.scene.add(roof);
+    }
+
+    if (/forest|tree|vegetation|garden|orchard|rừng|cây|vườn/.test(featureText)) {
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6A4931, roughness: 0.92 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x55794A, roughness: 0.88 });
+      for (let i = 0; i < 10; i++) {
+        const group = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 2.2, 10), trunkMat);
+        trunk.position.y = 1.1;
+        const crown = new THREE.Mesh(new THREE.SphereGeometry(0.82 + (i % 3) * 0.12, 12, 8), leafMat);
+        crown.scale.set(1, 1.25, 0.9);
+        crown.position.y = 2.55;
+        group.add(trunk, crown);
+        group.position.set(-8.5 + (i % 5) * 4.2, 0, -2.5 - Math.floor(i / 5) * 3.2);
+        group.name = `scripted_tree_${i}`;
+        this.scene.add(group);
+      }
+    }
+
+    if (/waterfall|thác/.test(featureText)) {
+      const waterMat = new THREE.MeshStandardMaterial({ color: 0x8BC9D8, transparent: true, opacity: 0.78, roughness: 0.18 });
+      const waterfall = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 5.6), waterMat);
+      waterfall.position.set(5.2, 2.7, -5.5);
+      waterfall.rotation.y = -0.12;
+      waterfall.name = 'scripted_waterfall';
+      this.scene.add(waterfall);
+    }
+
+    // FOREGROUND: asymmetric framing objects create depth without hiding faces.
+    for (const side of [-1, 1]) {
+      const frame = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.52, 2.4, 9), midMat);
+      base.position.y = 1.2;
+      const top = new THREE.Mesh(new THREE.SphereGeometry(0.68, 10, 7), accentMat);
+      top.position.y = 2.5;
+      frame.add(base, top);
+      frame.position.set(side * 6.8, 0, 2.2 + (side > 0 ? 0.8 : 0));
+      frame.name = `scripted_foreground_${side > 0 ? 'right' : 'left'}`;
+      frame.userData = { elementId: frame.name, isForeground: true };
+      this.scene.add(frame);
+      this.foregroundElements.push(frame);
+    }
   }
 
   // ============================================================================
@@ -590,17 +701,72 @@ export class UniversalWorldEngine {
 
       propGroup.position.set(1.15, 0.0, 0.3);
     } else {
-      // Default Narrative Prop Landmark
+      // Data-driven narrative prop. This branch is shared by every scripted
+      // episode and deliberately dispatches from category/material semantics.
+      const spec = this.dna.props?.[0];
+      const semantic = String(spec?.semantic || 'Narrative Story Landmark');
+      const category = `${spec?.category || ''} ${semantic}`.toLowerCase();
+      const materialText = (spec?.materials || []).join(' ').toLowerCase();
+      const materialColor = /gold|brass|bronze|vàng|đồng/.test(materialText) ? 0xC49A45
+        : /iron|steel|metal|sắt|thép|kim loại/.test(materialText) ? 0x66717A
+        : /stone|rock|đá/.test(materialText) ? 0x77736C
+        : /paper|scroll|giấy|lụa/.test(materialText) ? 0xE7D8B8
+        : /wood|timber|gỗ/.test(materialText) ? 0x815B38
+        : 0xA08060;
+      const m = new THREE.MeshStandardMaterial({
+        color: materialColor,
+        roughness: /metal|steel|iron|gold|brass|bronze|kim loại|sắt|thép|đồng/.test(materialText) ? 0.32 : 0.72,
+        metalness: /metal|steel|iron|gold|brass|bronze|kim loại|sắt|thép|đồng/.test(materialText) ? 0.62 : 0.04,
+      });
       propGroup.userData = {
-        elementId: 'story_prop_landmark',
-        canonicalName: 'Biểu Tượng Cốt Truyện (Narrative Story Landmark)',
+        elementId: `story_prop_${semantic.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'landmark'}`,
+        canonicalName: semantic,
         isStoryProp: true,
+        category: spec?.category || 'story_prop',
       };
-      const m = new THREE.MeshStandardMaterial({ color: 0xA08060, roughness: 0.6 });
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.2, 0.4), m);
-      box.position.set(0, 0.6, 0);
-      propGroup.add(box);
-      propGroup.position.set(1.15, 1.0, 0.0);
+
+      if (/staff|pole|spear|sword|stick|rod|gậy|thương|kiếm|cột/.test(category)) {
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 2.2, 14), m);
+        shaft.position.y = 1.1;
+        shaft.rotation.z = -0.08;
+        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.025, 8, 18), m.clone());
+        collar.position.y = 1.95;
+        collar.rotation.x = Math.PI / 2;
+        propGroup.add(shaft, collar);
+      } else if (/scroll|book|document|letter|map|sách|thư|cuộn|bản đồ/.test(category)) {
+        const pageMat = m;
+        const rollA = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.72, 16), pageMat);
+        const rollB = rollA.clone();
+        rollA.rotation.z = rollB.rotation.z = Math.PI / 2;
+        rollA.position.set(0, 0.12, -0.28);
+        rollB.position.set(0, 0.12, 0.28);
+        const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.56), pageMat);
+        sheet.rotation.x = -Math.PI / 2;
+        sheet.position.y = 0.12;
+        propGroup.add(rollA, rollB, sheet);
+      } else if (/cup|bowl|jar|pot|vase|bottle|chén|bát|lọ|bình|nồi/.test(category)) {
+        const vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.5, 20), m);
+        vessel.position.y = 0.25;
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.025, 8, 24), m);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0.5;
+        propGroup.add(vessel, rim);
+      } else if (/stone|rock|gem|crystal|đá|ngọc|tinh thể/.test(category)) {
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.46, 1), m);
+        rock.scale.set(1.0, 1.35, 0.82);
+        rock.position.y = 0.58;
+        rock.rotation.set(0.18, 0.42, -0.1);
+        propGroup.add(rock);
+      } else {
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.18, 18), m);
+        base.position.y = 0.09;
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.72, 0.5), m);
+        body.position.y = 0.54;
+        body.rotation.y = 0.12;
+        propGroup.add(base, body);
+      }
+      // Opposing third keeps the story object readable beside the speaker.
+      propGroup.position.set(1.55, 0.05, 0.15);
     }
 
     this.scene.add(propGroup);

@@ -490,6 +490,7 @@ PROJECT_KEYS = (
     "PRIMARY_CHARACTER",
     "PROTAGONIST",
     "EXTERNAL_NARRATOR",
+    "MEME_MODE",
     "PLATFORM",
     "ASPECT_RATIO",
     "RESOLUTION",
@@ -2572,12 +2573,9 @@ class StudioScriptV1Parser:
                         doc.language = value
                     elif key == "TONE":
                         doc.tone = value
-                    elif key == "STORYTELLING_MODE":
+                    elif key in ("STORYTELLING_MODE", "STORY_MODE"):
                         doc.storytelling_mode = value
-                    elif key == "STORY_MODE":
-                        # Alias of STORYTELLING_MODE (same field).
-                        doc.storytelling_mode = value
-                    elif key == "PRIMARY_CHARACTER":
+                    elif key in ("PRIMARY_CHARACTER", "PROTAGONIST"):
                         doc.primary_character = value
                         doc.primary_character_line = lineno
                     elif key == "PROTAGONIST":
@@ -2586,6 +2584,16 @@ class StudioScriptV1Parser:
                     elif key == "EXTERNAL_NARRATOR":
                         doc.external_narrator = value
                         doc.external_narrator_line = lineno
+                    elif key == "MEME_MODE":
+                        # Backward-compatible alias for the canonical V1
+                        # MEME_POLICY field. Cues remain optional and are
+                        # still declared in the existing scene/shot grammar.
+                        policy = value.strip().upper()
+                        if policy not in MEME_POLICIES:
+                            error(lineno, "V1E007",
+                                  f"MEME_MODE must be one of {', '.join(MEME_POLICIES)}, got {value!r}.")
+                        else:
+                            doc.meme_policy = policy
                     elif key in ("STYLE", "VISUAL_STYLE"):
                         doc.visual_style = value
                     elif key == "ASPECT_RATIO":

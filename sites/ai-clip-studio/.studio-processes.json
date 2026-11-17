@@ -1,6 +1,7 @@
 ﻿{
-    "url":  "http://127.0.0.1:4173",
-    "backend_pid":  22328,
-    "started_at":  "2026-11-08T15:17:35.4033596+07:00",
-    "frontend_pid":  17180
+    "production_pid":  16864,
+    "backend_pid":  12184,
+    "started_at":  "2026-11-17T20:31:37.7464928+07:00",
+    "url":  "http://127.0.0.1:5173",
+    "frontend_pid":  18052
 }

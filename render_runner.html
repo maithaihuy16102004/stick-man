@@ -83,6 +83,44 @@
 
     let activeWorld = null;
     let activePackage = null;
+    let rootPackage = null;
+    let activeTimelineIndex = -1;
+
+    function resolveLocationDna(pkg) {
+      return pkg.scene_world?.location_dna || {
+        location_id: pkg.scene_world?.location_id || 'LOC_UNIVERSAL',
+        name: pkg.scene_world?.canonical_name || 'Universal Scene',
+        architecture: pkg.scene_world?.architecture_style || pkg.scene_world?.location_id || 'SCRIPTED_ENVIRONMENT',
+        weather: pkg.scene_world?.weather || (pkg.scene_world?.rain_simulation?.enabled ? 'RAIN' : 'CLEAR'),
+        lighting_behavior: pkg.scene_world?.lighting_behavior || 'WARM_DIRECT',
+        palette: pkg.scene_world?.palette || {},
+        camera_initial: pkg.scene_world?.threejs_environment?.camera_initial || pkg.camera?.initial,
+        camera_keyframes: pkg.scene_world?.threejs_environment?.camera_keyframes || pkg.camera?.keyframes || []
+      };
+    }
+
+    function activateTimelineSegment(timeSeconds) {
+      const timeline = rootPackage?.scene_timeline || [];
+      if (!timeline.length) return;
+      let index = timeline.findIndex((segment) =>
+        timeSeconds >= Number(segment.start_sec || 0) && timeSeconds < Number(segment.end_sec || 0)
+      );
+      if (index < 0) index = timeline.length - 1;
+      if (index === activeTimelineIndex) return;
+      const segment = timeline[index];
+      activeTimelineIndex = index;
+      activePackage = {
+        ...rootPackage,
+        scene_world: segment.scene_world || rootPackage.scene_world,
+        actors: segment.actors || rootPackage.actors,
+        active_scene_id: segment.scene_id,
+        active_shot_id: segment.shot_id,
+      };
+      activeWorld = new UniversalWorldEngine(resolveLocationDna(activePackage), w, h);
+      window.__renderMetrics.activeActorCount = activePackage.actors?.length || 0;
+      window.__renderMetrics.activeSceneId = segment.scene_id;
+      window.__renderMetrics.activeShotId = segment.shot_id;
+    }
 
     // Motion Canvas Scene Graph Node Hierarchy & Evaluation Tracker
     window.__motionCanvasSceneGraph = {
@@ -140,7 +178,9 @@
         throw new Error(`CRITICAL_RENDERER_FAILURE: Three.js WebGL context initialization failed: ${webglInitError?.message || 'WebGL unavailable'}. Strict policy prohibits fallback.`);
       }
 
+      rootPackage = pkg;
       activePackage = pkg;
+      activeTimelineIndex = -1;
 
       // Handle Dynamic Aspect Ratio / Dimensions (e.g. 9:16 vertical shorts: 1080x1920)
       if (pkg.width && pkg.height) {
@@ -169,19 +209,11 @@
       overlayRenderer.resize(w, h);
 
       // 1. Resolve LocationDNA
-      const locDna = pkg.scene_world?.location_dna || {
-        location_id: pkg.scene_world?.location_id || 'LOC_UNIVERSAL',
-        name: pkg.scene_world?.canonical_name || 'Universal Scene',
-        architecture: pkg.scene_world?.architecture_style || pkg.scene_world?.location_id || 'TRADITIONAL_EAST_ASIAN',
-        weather: pkg.scene_world?.weather || (pkg.scene_world?.rain_simulation?.enabled ? 'RAIN' : 'CLEAR'),
-        lighting_behavior: pkg.scene_world?.lighting_behavior || 'WARM_DIRECT',
-        palette: pkg.scene_world?.palette || {},
-        camera_initial: pkg.scene_world?.threejs_environment?.camera_initial || pkg.camera?.initial,
-        camera_keyframes: pkg.scene_world?.threejs_environment?.camera_keyframes || pkg.camera?.keyframes || []
-      };
+      const locDna = resolveLocationDna(pkg);
 
       // 2. Instantiate Universal 3D World Engine
       activeWorld = new UniversalWorldEngine(locDna, w, h);
+      activateTimelineSegment(0);
 
       // 3. Reset telemetry
       window.__renderMetrics.initialized = true;
@@ -359,6 +391,7 @@
       if (!activeWorld || !activePackage) {
         window.setupScene('edo_bridge');
       }
+      activateTimelineSegment(timeSeconds);
 
       const r = initWebGLRenderer();
       if (!r) {
