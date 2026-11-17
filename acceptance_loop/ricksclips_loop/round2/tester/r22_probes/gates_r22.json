@@ -1,0 +1,678 @@
+{
+ "req_51209f418a59": {
+  "mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "r_frame_rate": "24/1",
+     "duration": "59.416667"
+    },
+    {
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "59.420000"
+    }
+   ],
+   "format": {
+    "duration": "59.420000"
+   }
+  },
+  "timeline_shots": [
+   15,
+   15
+  ],
+  "timeline_identical": true,
+  "subs_old": {
+   "n_cues": 7,
+   "n_phrases": 28,
+   "max_chars_phrase": 30,
+   "md5": "94542554ea5491fdeaa5c591cc566945"
+  },
+  "subs_new": {
+   "n_cues": 7,
+   "n_phrases": 28,
+   "max_chars_phrase": 30,
+   "md5": "94542554ea5491fdeaa5c591cc566945"
+  },
+  "audio_files": {
+   "old": [
+    "ambience.wav",
+    "dialogue.wav",
+    "foley.wav",
+    "footsteps.wav",
+    "mix.wav",
+    "mix_pre_foley.wav",
+    "mix_pre_foley_attenuated.wav",
+    "narration.wav"
+   ],
+   "new": [
+    "ambience.wav",
+    "dialogue.wav",
+    "foley.wav",
+    "footsteps.wav",
+    "mix.wav",
+    "mix_pre_foley.wav",
+    "mix_pre_foley_attenuated.wav",
+    "narration.wav"
+   ]
+  },
+  "audio_byte_identical": [
+   [
+    "ambience.wav",
+    true
+   ],
+   [
+    "dialogue.wav",
+    true
+   ],
+   [
+    "foley.wav",
+    true
+   ],
+   [
+    "footsteps.wav",
+    true
+   ],
+   [
+    "mix.wav",
+    true
+   ],
+   [
+    "mix_pre_foley.wav",
+    true
+   ],
+   [
+    "mix_pre_foley_attenuated.wav",
+    true
+   ],
+   [
+    "narration.wav",
+    true
+   ]
+  ],
+  "voices_old": {
+   "lines": [
+    {
+     "line": 1,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_92bfac980854/voices/line01_Linh.wav",
+     "cached": true,
+     "cache_key": "5ea4fac3ad79deffd61a2b32ebb22500b296e17c57cc02b00c75eab7b707609c",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 2,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_92bfac980854/voices/line02_Linh.wav",
+     "cached": true,
+     "cache_key": "53b4fb134bbd80f2dc88f3596ddb0b695e4e2aca971a27a69614f459a935bcbb",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 3,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_92bfac980854/voices/line03_Linh.wav",
+     "cached": true,
+     "cache_key": "b7fbb1e7baa0491900537bc24b3c103971e29db009fa54b4418d7784fd823a27",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 4,
+     "speaker": "\u00d4ng Ba",
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "M\u1ea1nh D\u0169ng",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_92bfac980854/voices/line04_\u00d4ng Ba.wav",
+     "cached": true,
+     "cache_key": "f3ac9a518b3dc2edb4a5b00a82b356ddf9913af3845aecaee411f12d5c475f0c",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 5,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_92bfac980854/voices/line05_Linh.wav",
+     "cached": true,
+     "cache_key": "46907cc7693b793e3523ae192e6b18f5126f7079e35baba9f62f3a1ebb08bfc9",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 6,
+     "speaker": "B\u00e9 Nam",
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "Minh Qu\u00e2n",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_92bfac980854/voices/line06_B\u00e9 Nam.wav",
+     "cached": true,
+     "cache_key": "2123dad8ff4e0687f374aa9b61cf8099648506b3f6117e244a837976eb8a68f5",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 7,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_92bfac980854/voices/line07_Linh.wav",
+     "cached": true,
+     "cache_key": "7511215b9ab9d7dc0819672859f846d4b288a494d092691608d74024713cd209",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    }
+   ],
+   "cache": {
+    "dir": "/home/hatch/.cache/ai_clip_studio/tts",
+    "hits": 7,
+    "misses": 0
+   }
+  },
+  "voices_new": {
+   "lines": [
+    {
+     "line": 1,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_51209f418a59/voices/line01_Linh.wav",
+     "cached": true,
+     "cache_key": "5ea4fac3ad79deffd61a2b32ebb22500b296e17c57cc02b00c75eab7b707609c",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 2,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_51209f418a59/voices/line02_Linh.wav",
+     "cached": true,
+     "cache_key": "53b4fb134bbd80f2dc88f3596ddb0b695e4e2aca971a27a69614f459a935bcbb",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 3,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_51209f418a59/voices/line03_Linh.wav",
+     "cached": true,
+     "cache_key": "b7fbb1e7baa0491900537bc24b3c103971e29db009fa54b4418d7784fd823a27",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 4,
+     "speaker": "\u00d4ng Ba",
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "M\u1ea1nh D\u0169ng",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_51209f418a59/voices/line04_\u00d4ng Ba.wav",
+     "cached": true,
+     "cache_key": "f3ac9a518b3dc2edb4a5b00a82b356ddf9913af3845aecaee411f12d5c475f0c",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 5,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_51209f418a59/voices/line05_Linh.wav",
+     "cached": true,
+     "cache_key": "46907cc7693b793e3523ae192e6b18f5126f7079e35baba9f62f3a1ebb08bfc9",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 6,
+     "speaker": "B\u00e9 Nam",
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "Minh Qu\u00e2n",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_51209f418a59/voices/line06_B\u00e9 Nam.wav",
+     "cached": true,
+     "cache_key": "2123dad8ff4e0687f374aa9b61cf8099648506b3f6117e244a837976eb8a68f5",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 7,
+     "speaker": "Linh",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu H\u00e0",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_51209f418a59/voices/line07_Linh.wav",
+     "cached": true,
+     "cache_key": "7511215b9ab9d7dc0819672859f846d4b288a494d092691608d74024713cd209",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    }
+   ],
+   "cache": {
+    "dir": "/home/hatch/.cache/ai_clip_studio/tts",
+    "hits": 7,
+    "misses": 0
+   }
+  },
+  "qa_head": [
+   "# QA REPORT \u2014 draft req_51209f418a59",
+   "",
+   "- Script hash: `1fe762f022c14376b069066683481afb2772b6273d8309f1b91b32689556f21e`",
+   "- Planner: **v1** (STUDIO SCRIPT V1: 4 scenes, 3 characters, 7 spoken lines; deterministic V1 adapter, no Gemini enrichment)",
+   "- MP4: 34998688 bytes, 59.42s, 1920x1080 24fps",
+   "- Verdict: **CREATIVE_REVIEW_REQUIRED**",
+   "",
+   "## Technical QA",
+   "",
+   "- Status: TECHNICAL_PASS",
+   "  - video_valid: PASS \u2014 video stream present, duration=59.420s",
+   "  - codec_h264: PASS \u2014 codec=h264 (expected h264)"
+  ]
+ },
+ "req_d9fba13153f5": {
+  "mp4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "r_frame_rate": "24/1",
+     "duration": "88.250000"
+    },
+    {
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 1,
+     "r_frame_rate": "0/0",
+     "duration": "88.250000"
+    }
+   ],
+   "format": {
+    "duration": "88.250000"
+   }
+  },
+  "timeline_shots": [
+   27,
+   27
+  ],
+  "timeline_identical": true,
+  "subs_old": {
+   "n_cues": 9,
+   "n_phrases": 38,
+   "max_chars_phrase": 30,
+   "md5": "0c63bb9af8e26c4e9af768ddf7b53de9"
+  },
+  "subs_new": {
+   "n_cues": 9,
+   "n_phrases": 38,
+   "max_chars_phrase": 30,
+   "md5": "0c63bb9af8e26c4e9af768ddf7b53de9"
+  },
+  "audio_files": {
+   "old": [
+    "ambience.wav",
+    "dialogue.wav",
+    "foley.wav",
+    "footsteps.wav",
+    "mix.wav",
+    "mix_pre_foley.wav",
+    "mix_pre_foley_attenuated.wav",
+    "narration.wav"
+   ],
+   "new": [
+    "ambience.wav",
+    "dialogue.wav",
+    "foley.wav",
+    "footsteps.wav",
+    "mix.wav",
+    "mix_pre_foley.wav",
+    "mix_pre_foley_attenuated.wav",
+    "narration.wav"
+   ]
+  },
+  "audio_byte_identical": [
+   [
+    "ambience.wav",
+    true
+   ],
+   [
+    "dialogue.wav",
+    true
+   ],
+   [
+    "foley.wav",
+    true
+   ],
+   [
+    "footsteps.wav",
+    false
+   ],
+   [
+    "mix.wav",
+    false
+   ],
+   [
+    "mix_pre_foley.wav",
+    true
+   ],
+   [
+    "mix_pre_foley_attenuated.wav",
+    true
+   ],
+   [
+    "narration.wav",
+    true
+   ]
+  ],
+  "voices_old": {
+   "lines": [
+    {
+     "line": 1,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line01_An.wav",
+     "cached": true,
+     "cache_key": "bb5497c13a7bcccd84d2c4cd1a0a3e30fa4241a5784019bde14edd7afef155e9",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 2,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line02_An.wav",
+     "cached": true,
+     "cache_key": "b360a660864a668add37c5273d0670522f30ad0f4f6fa4ce3a429b9524979514",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 3,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line03_An.wav",
+     "cached": true,
+     "cache_key": "8ab4ec7d15e7706dcaac5ce80839b0e6f24629d31851f87d9feeeb5c4c3446b7",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 4,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line04_An.wav",
+     "cached": true,
+     "cache_key": "4e1e7aa9f479f4bb71267bea042bdc1afa112f2e334c8c4dde0bf9b78cddc230",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 5,
+     "speaker": "Ch\u00fa S\u00e1u",
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "\u0110\u1ee9c Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line05_Ch\u00fa S\u00e1u.wav",
+     "cached": true,
+     "cache_key": "4484f215d1463806da0b41293f9d20f9a59389907f327de0c12c8494848651b4",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 6,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line06_An.wav",
+     "cached": true,
+     "cache_key": "326286dedd1efb3b1240b7fb7e5fe2abf4bd6117e8ab5d7eea0a6fe697168906",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 7,
+     "speaker": "B\u00e0 T\u01b0",
+     "voice": "avocado_v2:MAI_01",
+     "script_voice_id": "Kim Ng\u00e2n",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line07_B\u00e0 T\u01b0.wav",
+     "cached": true,
+     "cache_key": "9e5107818a1c1c6175ae39b3d9c9c837214f3eac2c3e07b3a64769e8eff8a2ed",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 8,
+     "speaker": "B\u00e9 T\u00ed",
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "B\u1ea3o Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line08_B\u00e9 T\u00ed.wav",
+     "cached": true,
+     "cache_key": "321426ec2217657059d0b04b25526c1d8b3c306fe239634bdc63b8aa6cf1eb8f",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 9,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_7fb12d9d28be/voices/line09_An.wav",
+     "cached": true,
+     "cache_key": "90a867883aaa08ed8485d0f4e6cc3306b5b2136241f64572698dcaccdf5d60b0",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    }
+   ],
+   "cache": {
+    "dir": "/home/hatch/.cache/ai_clip_studio/tts",
+    "hits": 9,
+    "misses": 0
+   }
+  },
+  "voices_new": {
+   "lines": [
+    {
+     "line": 1,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line01_An.wav",
+     "cached": true,
+     "cache_key": "bb5497c13a7bcccd84d2c4cd1a0a3e30fa4241a5784019bde14edd7afef155e9",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 2,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line02_An.wav",
+     "cached": true,
+     "cache_key": "b360a660864a668add37c5273d0670522f30ad0f4f6fa4ce3a429b9524979514",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 3,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line03_An.wav",
+     "cached": true,
+     "cache_key": "8ab4ec7d15e7706dcaac5ce80839b0e6f24629d31851f87d9feeeb5c4c3446b7",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 4,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line04_An.wav",
+     "cached": true,
+     "cache_key": "4e1e7aa9f479f4bb71267bea042bdc1afa112f2e334c8c4dde0bf9b78cddc230",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 5,
+     "speaker": "Ch\u00fa S\u00e1u",
+     "voice": "avocado_v2:ronan",
+     "script_voice_id": "\u0110\u1ee9c Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line05_Ch\u00fa S\u00e1u.wav",
+     "cached": true,
+     "cache_key": "4484f215d1463806da0b41293f9d20f9a59389907f327de0c12c8494848651b4",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 6,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line06_An.wav",
+     "cached": true,
+     "cache_key": "326286dedd1efb3b1240b7fb7e5fe2abf4bd6117e8ab5d7eea0a6fe697168906",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 7,
+     "speaker": "B\u00e0 T\u01b0",
+     "voice": "avocado_v2:MAI_01",
+     "script_voice_id": "Kim Ng\u00e2n",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line07_B\u00e0 T\u01b0.wav",
+     "cached": true,
+     "cache_key": "9e5107818a1c1c6175ae39b3d9c9c837214f3eac2c3e07b3a64769e8eff8a2ed",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 8,
+     "speaker": "B\u00e9 T\u00ed",
+     "voice": "avocado_v2:MAI_03",
+     "script_voice_id": "B\u1ea3o Anh",
+     "voice_hint": "gi\u1ecdng nam",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line08_B\u00e9 T\u00ed.wav",
+     "cached": true,
+     "cache_key": "321426ec2217657059d0b04b25526c1d8b3c306fe239634bdc63b8aa6cf1eb8f",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    },
+    {
+     "line": 9,
+     "speaker": "An",
+     "voice": "avocado_v2:paloma",
+     "script_voice_id": "Thu Trang",
+     "voice_hint": "gi\u1ecdng n\u1eef",
+     "wav": "/home/hatch/workspace/agent/jobs/req_d9fba13153f5/voices/line09_An.wav",
+     "cached": true,
+     "cache_key": "90a867883aaa08ed8485d0f4e6cc3306b5b2136241f64572698dcaccdf5d60b0",
+     "normalisation": {
+      "note": "cached normalised WAV; not re-synthesised"
+     }
+    }
+   ],
+   "cache": {
+    "dir": "/home/hatch/.cache/ai_clip_studio/tts",
+    "hits": 9,
+    "misses": 0
+   }
+  },
+  "qa_head": [
+   "# QA REPORT \u2014 draft req_d9fba13153f5",
+   "",
+   "- Script hash: `f44387c1c8992633e3f7ee089be26267ec722d7b476a9575ca9428ef5085214b`",
+   "- Planner: **v1** (STUDIO SCRIPT V1: 6 scenes, 4 characters, 9 spoken lines; deterministic V1 adapter, no Gemini enrichment)",
+   "- MP4: 38234400 bytes, 88.25s, 1920x1080 24fps",
+   "- Verdict: **CREATIVE_REVIEW_REQUIRED**",
+   "",
+   "## Technical QA",
+   "",
+   "- Status: TECHNICAL_PASS",
+   "  - video_valid: PASS \u2014 video stream present, duration=88.250s",
+   "  - codec_h264: PASS \u2014 codec=h264 (expected h264)"
+  ]
+ }
+}

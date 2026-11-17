@@ -367,8 +367,16 @@ class TestRealScriptRolePins(unittest.TestCase):
         # EXPRESSION_HOLD events. Semantic actions 56 = 53 + 3:
         # combat types resolve SemanticActions (vocabulary +
         # disambiguation + SEMANTIC_TO_COMPILER_VERB all total).
-        self.assertEqual(len(events), 80)
-        self.assertEqual(len(resolve_semantic_actions(package)), 56)
+        # Round 27 (probe fixes): 120 events / 83 semantic -- the
+        # bare "xuất hiện" APPEAR phrase adds 6 faithful character
+        # appearances (Cronus, the five gods, the giant figures,
+        # the Cyclopes, Hades, the Titans); the quantifier-strip
+        # veto keeps the 5 inanimate look-alikes (prophetic image,
+        # cradles, swaddled stone, symbols, lightning spark)
+        # unsupported. Verified with diff_old_new.py (log
+        # acceptance_loop/phase2_diff_r27c.log).
+        self.assertEqual(len(events), 120)
+        self.assertEqual(len(resolve_semantic_actions(package)), 83)
 
     def test_ep1_off_frame_recipient_stays_unknown(self):
         _pkg, events, _uns = _compile_script(

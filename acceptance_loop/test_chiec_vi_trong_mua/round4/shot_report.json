@@ -1,0 +1,721 @@
+{
+  "diversity": {
+    "total_shots": 22,
+    "num_shot_types": 5,
+    "shot_types": [
+      "establishing",
+      "medium",
+      "object_insert",
+      "reaction",
+      "tracking"
+    ],
+    "counts": {
+      "tracking": 2,
+      "medium": 10,
+      "object_insert": 6,
+      "establishing": 3,
+      "reaction": 1
+    },
+    "has_close_up": true,
+    "has_insert": true,
+    "has_reaction": true,
+    "has_tracking": true,
+    "has_establishing": true
+  },
+  "shots": [
+    {
+      "narrative_purpose": "camera tracks alongside the moving character, keeping them in the same third of frame",
+      "subject": "speaker",
+      "shot_type": "tracking",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "subject_left_third",
+        "headroom",
+        "motion_continuity"
+      ],
+      "transition": "cut",
+      "duration": 1.4,
+      "scene_number": 1,
+      "speaker": "",
+      "start": 0.0,
+      "end": 1.4,
+      "segment_kind": "lead",
+      "frame_mid": 16
+    },
+    {
+      "narrative_purpose": "medium shot of the character looking / searching",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.4,
+      "scene_number": 1,
+      "speaker": "",
+      "start": 1.4,
+      "end": 2.8,
+      "segment_kind": "lead",
+      "frame_mid": 50
+    },
+    {
+      "narrative_purpose": "close-up insert of the object being picked up, taken or opened",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 1.4,
+      "scene_number": 1,
+      "speaker": "",
+      "start": 2.8,
+      "end": 4.2,
+      "segment_kind": "lead",
+      "frame_mid": 84
+    },
+    {
+      "narrative_purpose": "close-up insert of the object being talked about, under narration",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 5.46,
+      "scene_number": 1,
+      "speaker": "narrator",
+      "start": 4.2,
+      "end": 9.66,
+      "segment_kind": "line",
+      "frame_mid": 166
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 2.82,
+      "scene_number": 1,
+      "speaker": "Minh",
+      "start": 9.66,
+      "end": 12.48,
+      "segment_kind": "line",
+      "frame_mid": 265
+    },
+    {
+      "narrative_purpose": "camera tracks alongside the moving character, keeping them in the same third of frame",
+      "subject": "speaker",
+      "shot_type": "tracking",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "subject_left_third",
+        "headroom",
+        "motion_continuity"
+      ],
+      "transition": "cut",
+      "duration": 2.167,
+      "scene_number": 2,
+      "speaker": "",
+      "start": 12.48,
+      "end": 14.647,
+      "segment_kind": "lead",
+      "frame_mid": 325
+    },
+    {
+      "narrative_purpose": "medium shot of the character looking / searching",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 2.167,
+      "scene_number": 2,
+      "speaker": "",
+      "start": 14.647,
+      "end": 16.814,
+      "segment_kind": "lead",
+      "frame_mid": 377
+    },
+    {
+      "narrative_purpose": "close-up insert of the object being picked up, taken or opened",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 2.167,
+      "scene_number": 2,
+      "speaker": "",
+      "start": 16.814,
+      "end": 18.981,
+      "segment_kind": "lead",
+      "frame_mid": 429
+    },
+    {
+      "narrative_purpose": "close-up insert of the object being talked about, under narration",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 6.42,
+      "scene_number": 2,
+      "speaker": "narrator",
+      "start": 18.98,
+      "end": 25.4,
+      "segment_kind": "line",
+      "frame_mid": 532
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 4.932,
+      "scene_number": 2,
+      "speaker": "Lan",
+      "start": 25.4,
+      "end": 30.332,
+      "segment_kind": "line",
+      "frame_mid": 668
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.98,
+      "scene_number": 2,
+      "speaker": "Minh",
+      "start": 30.332,
+      "end": 32.312,
+      "segment_kind": "line",
+      "frame_mid": 751
+    },
+    {
+      "narrative_purpose": "establish both characters and the space between them before the exchange",
+      "subject": "two_shot",
+      "shot_type": "establishing",
+      "camera": {
+        "scale": 1.0,
+        "focus_target": "two_shot_center",
+        "center_rule": "center"
+      },
+      "focus_target": "two_shot_center",
+      "composition_rules": [
+        "wide_frame",
+        "horizon_upper_third",
+        "depth_layers"
+      ],
+      "transition": "cut",
+      "duration": 1.7,
+      "scene_number": 3,
+      "speaker": "",
+      "start": 32.312,
+      "end": 34.012,
+      "segment_kind": "lead",
+      "frame_mid": 795
+    },
+    {
+      "narrative_purpose": "show the exchanged object clearly in the hands",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 1.7,
+      "scene_number": 3,
+      "speaker": "",
+      "start": 34.012,
+      "end": 35.712,
+      "segment_kind": "lead",
+      "frame_mid": 836
+    },
+    {
+      "narrative_purpose": "close-up reaction of the receiver as the object changes hands",
+      "subject": "receiver",
+      "shot_type": "reaction",
+      "camera": {
+        "scale": 2.6,
+        "focus_target": "subject_head",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_head",
+      "composition_rules": [
+        "headroom",
+        "eye_line",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 1.7,
+      "scene_number": 3,
+      "speaker": "",
+      "start": 35.712,
+      "end": 37.412,
+      "segment_kind": "lead",
+      "frame_mid": 877
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 4.092,
+      "scene_number": 3,
+      "speaker": "Lan",
+      "start": 37.412,
+      "end": 41.504,
+      "segment_kind": "line",
+      "frame_mid": 946
+    },
+    {
+      "narrative_purpose": "close-up insert of the object being talked about, under narration",
+      "subject": "object",
+      "shot_type": "object_insert",
+      "camera": {
+        "scale": 3.4,
+        "focus_target": "object",
+        "center_rule": "center"
+      },
+      "focus_target": "object",
+      "composition_rules": [
+        "centered_object",
+        "fill_frame",
+        "detail_visible"
+      ],
+      "transition": "cut",
+      "duration": 5.7,
+      "scene_number": 3,
+      "speaker": "narrator",
+      "start": 41.504,
+      "end": 47.204,
+      "segment_kind": "line",
+      "frame_mid": 1064
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 4.908,
+      "scene_number": 3,
+      "speaker": "Lan",
+      "start": 47.204,
+      "end": 52.112,
+      "segment_kind": "line",
+      "frame_mid": 1191
+    },
+    {
+      "narrative_purpose": "medium shot of the speaking character",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 3.132,
+      "scene_number": 3,
+      "speaker": "Minh",
+      "start": 52.112,
+      "end": 55.244,
+      "segment_kind": "line",
+      "frame_mid": 1288
+    },
+    {
+      "narrative_purpose": "wide shot of the arrival place and the vehicle entering the frame",
+      "subject": "scene",
+      "shot_type": "establishing",
+      "camera": {
+        "scale": 1.0,
+        "focus_target": "two_shot_center",
+        "center_rule": "center"
+      },
+      "focus_target": "two_shot_center",
+      "composition_rules": [
+        "wide_frame",
+        "horizon_upper_third",
+        "depth_layers"
+      ],
+      "transition": "cut",
+      "duration": 5.25,
+      "scene_number": 4,
+      "speaker": "",
+      "start": 55.244,
+      "end": 60.494,
+      "segment_kind": "lead",
+      "frame_mid": 1388
+    },
+    {
+      "narrative_purpose": "medium shot of the character as the vehicle arrives / the character boards",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 5.25,
+      "scene_number": 4,
+      "speaker": "",
+      "start": 60.494,
+      "end": 65.744,
+      "segment_kind": "lead",
+      "frame_mid": 1514
+    },
+    {
+      "narrative_purpose": "wide shot of the arrival place and the vehicle entering the frame",
+      "subject": "scene",
+      "shot_type": "establishing",
+      "camera": {
+        "scale": 1.0,
+        "focus_target": "two_shot_center",
+        "center_rule": "center"
+      },
+      "focus_target": "two_shot_center",
+      "composition_rules": [
+        "wide_frame",
+        "horizon_upper_third",
+        "depth_layers"
+      ],
+      "transition": "cut",
+      "duration": 4.866,
+      "scene_number": 4,
+      "speaker": "narrator",
+      "start": 65.744,
+      "end": 70.61,
+      "segment_kind": "line",
+      "frame_mid": 1636
+    },
+    {
+      "narrative_purpose": "medium shot of the character as the vehicle arrives / the character boards",
+      "subject": "speaker",
+      "shot_type": "medium",
+      "camera": {
+        "scale": 1.6,
+        "focus_target": "subject_full",
+        "center_rule": "rule_of_thirds_left"
+      },
+      "focus_target": "subject_full",
+      "composition_rules": [
+        "waist_up",
+        "headroom",
+        "rule_of_thirds"
+      ],
+      "transition": "cut",
+      "duration": 4.866,
+      "scene_number": 4,
+      "speaker": "narrator",
+      "start": 70.61,
+      "end": 75.476,
+      "segment_kind": "line",
+      "frame_mid": 1753
+    }
+  ],
+  "phrase_events": [
+    {
+      "phrase": "Đêm mưa,",
+      "start": 4.5,
+      "end": 5.029,
+      "scene": 1
+    },
+    {
+      "phrase": "Minh vội đến trạm xe buýt thì phát hiện",
+      "start": 5.029,
+      "end": 7.609,
+      "scene": 1
+    },
+    {
+      "phrase": "một chiếc ví nằm bên vũng nước.",
+      "start": 7.609,
+      "end": 9.66,
+      "scene": 1
+    },
+    {
+      "phrase": "Ủa? Ví của ai đánh rơi thế này?",
+      "start": 9.96,
+      "end": 12.48,
+      "scene": 1
+    },
+    {
+      "phrase": "Bên trong chiếc ví có một tấm ảnh đã cũ.",
+      "start": 19.28,
+      "end": 22.265,
+      "scene": 2
+    },
+    {
+      "phrase": "Đúng lúc ấy,",
+      "start": 22.265,
+      "end": 23.161,
+      "scene": 2
+    },
+    {
+      "phrase": "một cô gái hốt hoảng chạy tới.",
+      "start": 23.161,
+      "end": 25.4,
+      "scene": 2
+    },
+    {
+      "phrase": "Anh ơi!",
+      "start": 25.7,
+      "end": 26.177,
+      "scene": 2
+    },
+    {
+      "phrase": "Anh có thấy chiếc ví màu nâu nào ở đây",
+      "start": 26.177,
+      "end": 28.765,
+      "scene": 2
+    },
+    {
+      "phrase": "không?",
+      "start": 28.765,
+      "end": 29.174,
+      "scene": 2
+    },
+    {
+      "phrase": "Tôi vừa đánh rơi!",
+      "start": 29.174,
+      "end": 30.332,
+      "scene": 2
+    },
+    {
+      "phrase": "Có phải chiếc này không?",
+      "start": 30.632,
+      "end": 32.312,
+      "scene": 2
+    },
+    {
+      "phrase": "Đúng rồi!",
+      "start": 37.712,
+      "end": 38.321,
+      "scene": 3
+    },
+    {
+      "phrase": "Trong ví có tấm ảnh duy nhất tôi còn giữ",
+      "start": 38.321,
+      "end": 41.03,
+      "scene": 3
+    },
+    {
+      "phrase": "của mẹ.",
+      "start": 41.03,
+      "end": 41.504,
+      "scene": 3
+    },
+    {
+      "phrase": "Lan mở ví,",
+      "start": 41.804,
+      "end": 42.661,
+      "scene": 3
+    },
+    {
+      "phrase": "nhìn thấy tấm ảnh vẫn còn nguyên và thở",
+      "start": 42.661,
+      "end": 46.004,
+      "scene": 3
+    },
+    {
+      "phrase": "phào nhẹ nhõm.",
+      "start": 46.004,
+      "end": 47.204,
+      "scene": 3
+    },
+    {
+      "phrase": "Cảm ơn anh. Tiền mất còn kiếm lại được,",
+      "start": 47.504,
+      "end": 50.186,
+      "scene": 3
+    },
+    {
+      "phrase": "nhưng tấm ảnh này thì không.",
+      "start": 50.186,
+      "end": 52.112,
+      "scene": 3
+    },
+    {
+      "phrase": "May quá.",
+      "start": 52.412,
+      "end": 52.927,
+      "scene": 3
+    },
+    {
+      "phrase": "Tôi cũng đang tìm người đánh rơi nó.",
+      "start": 52.927,
+      "end": 55.244,
+      "scene": 3
+    },
+    {
+      "phrase": "Chuyến xe cuối cùng vừa tới.",
+      "start": 66.044,
+      "end": 68.076,
+      "scene": 4
+    },
+    {
+      "phrase": "Lan bước lên xe, ngoái lại mỉm cười.",
+      "start": 68.076,
+      "end": 70.687,
+      "scene": 4
+    },
+    {
+      "phrase": "Giữa một đêm mưa lạnh,",
+      "start": 70.687,
+      "end": 72.284,
+      "scene": 4
+    },
+    {
+      "phrase": "một hành động nhỏ đã khiến lòng người ấm",
+      "start": 72.284,
+      "end": 75.186,
+      "scene": 4
+    },
+    {
+      "phrase": "hơn.",
+      "start": 75.186,
+      "end": 75.476,
+      "scene": 4
+    }
+  ],
+  "font_px": 64,
+  "font_uniform": true
+}

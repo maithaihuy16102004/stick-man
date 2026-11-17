@@ -150,7 +150,12 @@ class TestVisualProfileDerivation(unittest.TestCase):
                 ("canine", {"ears": "pointed", "tail": "bushy"}),
                 ("bovine", {"ears": "round", "horns": "curved"}),
                 ("bird", {"tail": "tuft"}),
-                ("mythic", {"horns": "small"})):
+                # "mythic" carries NO feature defaults: a dragon robe
+                # does not make horns, and the old {"horns":
+                # "small"} default invented horns on the humanoid
+                # Jade Emperor (Wukong V4). Horns come only from an
+                # explicit declaration or the character's own text.
+                ("mythic", {})):
             profile, _notes = derive_visual_profile(
                 fields={"SPECIES": field_value})
             self.assertEqual(profile["species"], field_value)
@@ -185,6 +190,27 @@ class TestVisualProfileDerivation(unittest.TestCase):
         self.assertEqual(len(notes), 2)
         self.assertTrue(any("species" in n for n in notes))
         self.assertTrue(any("tail" in n for n in notes))
+
+    def test_field_text_is_scanned_for_feature_words(self):
+        # A HORNS field that says "Dragon horns" is not a vocabulary
+        # value, but it still declares horns: the field's own words
+        # are scanned before the species default applies. The
+        # Wukong Dragon King rendered hornless until this existed.
+        profile, _notes = derive_visual_profile(fields={
+            "SPECIES": "deity",
+            "HORNS": "Dragon horns, uncovered by any headwear"})
+        self.assertEqual(profile["horns"], "small")
+
+    def test_generic_horn_words_declare_horns(self):
+        for text in ("horns", "a pair of horns", "sừng", "dragon horn"):
+            profile, _notes = derive_visual_profile(
+                scan_text=f"a figure with {text}")
+            self.assertEqual(profile["horns"], "small", text)
+
+    def test_specific_horn_shapes_win_over_the_generic_word(self):
+        profile, _notes = derive_visual_profile(
+            scan_text="curved horns like a ram")
+        self.assertEqual(profile["horns"], "curved")
 
     def test_derive_render_traits_carries_a_complete_profile(self):
         notes = []

@@ -51,7 +51,14 @@ class TestPayoffVocabulary(unittest.TestCase):
     def test_negatives_stay_out(self):
         # Bare "vỡ"/"bật"/"sáng" must never fire the payoff rules.
         self.assertIsNone(self._type("Cô ấy vỡ òa trong nước mắt."))
-        self.assertIsNone(self._type("Đứa bé bật khóc."))
+        # "bật khóc" (burst into tears) is a CRY action since the
+        # Phase-2 action system (2026-11-17): the intent of this
+        # negative is that bare "bật" must not fire ACTIVATE, not
+        # that the sentence classifies to nothing. Pin CRY and
+        # keep the payoff exclusion explicit.
+        self.assertEqual(self._type("Đứa bé bật khóc."), "CRY")
+        self.assertNotEqual(self._type("Đứa bé bật khóc."),
+                            "ACTIVATE")
         # "Sáng mai" is a time expression; the sentence is a walk.
         self.assertEqual(self._type("Sáng mai tôi đi chợ."), "WALK")
         self.assertNotEqual(self._type("Sáng mai tôi đi chợ."),

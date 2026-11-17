@@ -287,6 +287,43 @@ class TestCreativeGate(unittest.TestCase):
         self.assertEqual(result.status, "CREATIVE_REVIEW_REQUIRED")
         self.assertIsNone(result.scores["audio_experience"])
 
+    def _sidecar_evidence(self, **overrides):
+        ev = {"type": "sidecar_only", "burn_subtitles": False,
+              "phrases": 120, "max_lines": 2,
+              "sidecar": "subtitles.srt", "timing_validated": True}
+        ev.update(overrides)
+        return ev
+
+    def test_sidecar_only_evidence_accepted(self):
+        evidence = valid_evidence()
+        evidence["subtitle_readability"] = self._sidecar_evidence()
+        result = CreativeGate().evaluate(all_scores(8.5), evidence)
+        self.assertEqual(result.status, "CREATIVE_PASS")
+        self.assertIsNotNone(result.scores["subtitle_readability"])
+
+    def test_sidecar_without_timing_validation_rejected(self):
+        evidence = valid_evidence()
+        evidence["subtitle_readability"] = self._sidecar_evidence(
+            timing_validated=False)
+        result = CreativeGate().evaluate(all_scores(8.5), evidence)
+        self.assertEqual(result.status, "CREATIVE_REVIEW_REQUIRED")
+        self.assertIsNone(result.scores["subtitle_readability"])
+
+    def test_sidecar_without_phrases_rejected(self):
+        evidence = valid_evidence()
+        ev = self._sidecar_evidence()
+        del ev["phrases"]
+        evidence["subtitle_readability"] = ev
+        result = CreativeGate().evaluate(all_scores(8.5), evidence)
+        self.assertIsNone(result.scores["subtitle_readability"])
+
+    def test_sidecar_claiming_burn_in_rejected(self):
+        evidence = valid_evidence()
+        evidence["subtitle_readability"] = self._sidecar_evidence(
+            burn_subtitles=True)
+        result = CreativeGate().evaluate(all_scores(8.5), evidence)
+        self.assertIsNone(result.scores["subtitle_readability"])
+
 
 class TestCombine(unittest.TestCase):
     def test_four_verdicts(self):

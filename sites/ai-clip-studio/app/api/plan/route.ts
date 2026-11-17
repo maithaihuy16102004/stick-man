@@ -34,11 +34,26 @@ const femaleNames = new Set([
   "hillary",
 ]);
 
+// Voice casting rules (Mai, 2026-11-17): NORTHERN (miền Bắc) voices
+// only; male voices for male characters, female voices for female
+// characters; non-human characters get story-flexible voices (via the
+// script's VOICE field or a production override, never a random pool
+// pick). Pools are ordered by documented quality: VieNeu editors'
+// picks first (hand-selected for naturalness and stability), then
+// News voices (clearest articulation — "tròn vành rõ chữ").
+// Region/character per the VieNeu-TTS v3 Turbo preset roster
+// (SDK 3.7.1; 3.8.2 renames: Minh Quân Pro -> Hải Đăng,
+// Anh Khôi -> Thiện Minh, Mạnh Dũng -> Quốc Tuấn; old names work).
+// EXCLUDED on purpose: Quang Sơn (Central), Thùy Dung (Southern),
+// Thái Sơn / Minh Triết / Đức Trí / Adam (Southern).
 const viFemaleVoices = [
-  "vieneu-Trúc Ly", "vieneu-Mai Anh", "vieneu-Thùy Dung", "vieneu-Ngọc Huyền",
+  "vieneu-Trúc Ly", "vieneu-Mai Anh", "vieneu-Ngọc Huyền",
+  "vieneu-Ngọc Linh", "vieneu-Đoan Trang", "vieneu-Quỳnh Anh",
 ];
 const viMaleVoices = [
-  "vieneu-Thiện Minh", "vieneu-Hải Đăng", "vieneu-Quang Sơn", "vieneu-Minh Đức",
+  "vieneu-Thiện Minh", "vieneu-Hải Đăng", "vieneu-Minh Đức",
+  "vieneu-Quốc Tuấn", "vieneu-Phạm Tuyên", "vieneu-Xuân Vĩnh",
+  "vieneu-Thanh Bình", "vieneu-Thiền Tâm Đức",
 ];
 
 function adaptStudioV1Plan(analysis: any, defaultVoice: string, energy?: string) {
@@ -90,7 +105,10 @@ function adaptStudioV1Plan(analysis: any, defaultVoice: string, energy?: string)
       speaker: String(line.speaker),
       voice: speaker?.voice || defaultVoice,
       character: speaker?.character || String(line.speaker),
-      emotion: ["curious", "serious", "intrigued", "reflective"][index % 4],
+      emotion: String(
+        line.emotion ||
+          ["curious", "serious", "intrigued", "reflective"][index % 4],
+      ),
       shot: index === 0 ? "hook close-up" : index % 2 === 0 ? "two-shot" : "cinematic medium",
       duration: Number(Math.min(12, Math.max(2.6, text.split(/\s+/).length / 2.15)).toFixed(1)),
       sfx: "semantic-event",
@@ -227,7 +245,7 @@ function dialoguePlan(script: string, defaultVoice: string) {
   const roleVoices: Record<string, string> = {
     narrator: "vieneu-Thiện Minh",
     hitler: "vieneu-Hải Đăng",
-    soldier: "vieneu-Quang Sơn",
+    soldier: "vieneu-Quốc Tuấn", // was Quang Sơn (Central) — Northern-only rule
     soldier1: "vieneu-Minh Đức",
     soldier2: "vieneu-Adam bựa",
     officer: "vieneu-Phạm Tuyên",

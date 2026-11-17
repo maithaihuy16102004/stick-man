@@ -73,14 +73,29 @@ class TestClassifyUnsupported(unittest.TestCase):
         # count stays 3: expression matching is whole-word, so a
         # narration sentence containing "của"/"nôi" no longer
         # false-positives on the interjections "ủa"/"ôi".
+        # 49 now (Action System Phase 2, 2026-11-17): the Phase-2
+        # compiler turns 39 more Zeus lines into events (80 -> 120
+        # events; the +1 is a clause split creating an extra entry).
+        # VOCABULARY_GAP 53 -> 29 (verb expansion), ROUTED 27 -> 14
+        # (clause splits + new verbs compile routed lines),
+        # EXPRESSION_STAGED 3 -> 0 (smile sentences now compile as
+        # FACE_SHIFT/TURN), CONSTRAINT 5 -> 6 (the SC01_SH01 staging
+        # note "Phía sau là bóng dáng Cronus khổng lồ" classifies as
+        # a composition constraint rather than a vocabulary gap).
+        # VOCABULARY_GAP 29 -> 28, ROUTED 14 -> 15 (NO_ACTOR
+        # phenomenon fix, 2026-11-17): SC09_SH01_ACT04 "Mây bão
+        # hình thành" (storm clouds form) is a weather phenomenon
+        # and now vetoes to ENVIRONMENT via the "mây" phenomenon
+        # subject instead of falling through as a vocabulary gap.
+        # Verified by old-vs-new entry diff: exactly this one
+        # entry changed class; events stay 120, total stays 49.
         _pkg, _events, unsupported = _compile(
             "zeus_ep01_fall_of_cronus")
         result = classify_unsupported(
             unsupported, _package("zeus_ep01_fall_of_cronus"))
         self.assertEqual(result["counts"], {
-            "VOCABULARY_GAP": 53, "CONSTRAINT": 5, "ROUTED": 27,
-            "EXPRESSION_STAGED": 3})
-        self.assertEqual(len(result["entries"]), 88)
+            "VOCABULARY_GAP": 28, "CONSTRAINT": 6, "ROUTED": 15})
+        self.assertEqual(len(result["entries"]), 49)
         self.assertTrue(result["warnings"])
 
     def test_expression_matching_is_whole_word(self):
@@ -99,7 +114,7 @@ class TestClassifyUnsupported(unittest.TestCase):
                                                phrases))
 
     def test_zeus_constraint_and_expression_spots(self):
-        pkg, _events, unsupported = _compile(
+        pkg, events, unsupported = _compile(
             "zeus_ep01_fall_of_cronus")
         result = classify_unsupported(unsupported, pkg)
         by_class = {}
@@ -111,10 +126,19 @@ class TestClassifyUnsupported(unittest.TestCase):
         self.assertTrue(any("Match cut" in t for t in constraints))
         self.assertTrue(any(t.strip().startswith("Không")
                             for t in constraints))
-        # The 3 staged expressions are smile sentences whose shots
-        # carry expression records.
-        for entry in by_class["EXPRESSION_STAGED"]:
-            self.assertIn("cười", entry["directive_text"].lower())
+        # Phase 2 (2026-11-17): no staged expressions remain — the
+        # smile sentences now compile as FACE_SHIFT (or TURN for
+        # Rhea hiding her smile), so EXPRESSION_STAGED is empty.
+        # Assert the class is absent AND the smile lines compile,
+        # so a future regression shows up as a compile failure
+        # rather than a silent return to staged expressions.
+        self.assertEqual(by_class.get("EXPRESSION_STAGED", []), [])
+        smile = [e for e in events
+                 if "cười" in (e.get("directive_text") or "").lower()]
+        self.assertGreaterEqual(len(smile), 4)
+        for event in smile:
+            self.assertIn(event["action_type"],
+                          ("FACE_SHIFT", "TURN"))
 
     def test_ep1_all_routed(self):
         pkg, _events, unsupported = _compile(
@@ -242,9 +266,13 @@ class TestPreflightActorResolution(unittest.TestCase):
         self.assertIn("SC01_SH01_ACT99", check.detail)
 
 
-def _stub_tts(flat_lines, job_dir, voice_hints=None, voice_ids=None):
+def _stub_tts(flat_lines, job_dir, voice_hints=None, voice_ids=None,
+              prosody=False):
     """1s sine WAVs + the manifest stage 6 reads. No real synthesis:
-    these tests exercise failure propagation, not TTS."""
+    these tests exercise failure propagation, not TTS. The ``prosody``
+    kwarg is accepted and ignored: run_product_job passes it since
+    the 2026-11-17 phrase-prosody wiring, and the stub must keep the
+    provider's call signature."""
     job_dir = Path(job_dir)
     wavs = []
     for i, _line in enumerate(flat_lines):
