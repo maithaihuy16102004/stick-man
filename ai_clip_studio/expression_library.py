@@ -414,6 +414,54 @@ def blink_envelope(t: float, blink_times, blink_duration: float = 0.16) -> float
 #   No phoneme/viseme data is accepted or fabricated: this envelope
 #   only ever claims "the mouth moves while speech is happening".
 
+# Phrase pause (Round 26): the mouth closure between phrases of one
+# spoken line. 0.12 s reads as a breath/beat at 24 fps (~3 frames)
+# without looking like the speech stopped.
+PHRASE_PAUSE_S = 0.12
+
+_PHRASE_SPLIT_RE = re.compile(r"(?<=[,.!?;:…—–])\s+")
+
+
+def phrase_spans(text: str, duration: float) -> list[tuple[float, float]]:
+    """Phrase spans for one spoken line, from real data only.
+
+    The line text splits at clause/sentence punctuation; the
+    measured voice ``duration`` distributes across the phrases
+    proportionally to phrase length (characters), leaving a
+    ``PHRASE_PAUSE_S`` closure between phrases. The spans feed
+    ``speech_mouth_envelope`` as its ``words`` gating, so the mouth
+    closes briefly at phrase boundaries instead of flapping one
+    unbroken sine across the whole line (the mechanical look).
+
+    Single-phrase or empty text returns ``[(0, duration)]`` —
+    identical to the ungated envelope. The total pause is capped
+    at 40% of the duration so very short lines keep their speech
+    time. No word timings are invented: phrases are the finest
+    unit the line text honestly supports.
+    """
+    duration = float(duration)
+    if duration <= 0:
+        return [(0.0, duration)]
+    clean = (text or "").strip().lstrip("—–- ").strip()
+    if not clean:
+        return [(0.0, duration)]
+    phrases = [p for p in _PHRASE_SPLIT_RE.split(clean) if p.strip()]
+    if len(phrases) <= 1:
+        return [(0.0, duration)]
+    gaps = len(phrases) - 1
+    pause = min(PHRASE_PAUSE_S, 0.4 * duration / gaps)
+    speech = max(duration - gaps * pause, 0.0)
+    total = sum(len(p) for p in phrases) or 1
+    spans: list[tuple[float, float]] = []
+    cursor = 0.0
+    for i, phrase in enumerate(phrases):
+        share = speech * len(phrase) / total
+        end = duration if i == len(phrases) - 1 else cursor + share
+        spans.append((round(cursor, 4), round(end, 4)))
+        cursor = end + pause
+    return spans
+
+
 def speech_mouth_envelope(t: float, segments) -> float:
     """Mouth-openness (0..1) at time ``t`` from TTS speech segments.
 

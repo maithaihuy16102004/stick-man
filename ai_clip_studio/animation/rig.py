@@ -67,6 +67,8 @@ MOUSTACHE_STYLES = ("none", "toothbrush", "handlebar", "full")
 EAR_SHAPES = ("none", "round", "pointed", "long", "wing")
 TAIL_SHAPES = ("none", "monkey", "curled", "bushy", "long", "tuft")
 HORN_SHAPES = ("none", "small", "curved", "antlers", "crown")
+SHOE_STYLES = ("none", "shoes_cloud", "shoes_cloth", "shoes_boots",
+               "shoes_court", "shoes_none")
 FACE_MARKING_STYLES = ("none", "brow_patch", "cheek_stripes", "muzzle",
                        "war_paint")
 
@@ -238,7 +240,10 @@ class Stickman:
                  glasses=False, cane=False,
                  costume="none", gait=None, gait_profile=None,
                  eye_count=2, ears="none", tail="none", horns="none",
-                 face_markings="none", lean_bias=0.0, look_bias=0.0):
+                 face_markings="none", lean_bias=0.0, look_bias=0.0,
+                 costume_color=None, costume_trim=None,
+                 costume_inner=None, sash_color=None, belt_color=None,
+                 shoes="none", shoes_color=None, weathered=False):
         self.H = height
         # Resting-posture bias (R22 stoop): added to torso_lean
         # / head_look in joints() only. The pose dict keeps
@@ -285,16 +290,17 @@ class Stickman:
         self.hat_color = hat_color
         self.scarf_color = scarf_color
         self.apron_color = apron_color
-        # eye_count (Test F, 2026-11-12): a general face trait, 1 or 2.
-        # A single central eye is a script-declared distinctive
-        # feature (e.g. a one-eyed giant); the face drawing honours
-        # it (one larger centred eye, same line language, same
-        # expression parameters). Default 2 reproduces every
-        # existing character exactly. Any other value is a data
-        # error, raised loudly like an unknown moustache style.
-        if eye_count not in (1, 2):
+        # eye_count (Test F, 2026-11-12; extended 2026-11-17): a
+        # general face trait, 1, 2 or 3. A single central eye is a
+        # script-declared distinctive feature (e.g. a one-eyed
+        # giant); three eyes add a smaller vertical eye on the
+        # forehead above the normal pair (e.g. a three-eyed deity).
+        # Default 2 reproduces every existing character exactly.
+        # Any other value is a data error, raised loudly like an
+        # unknown moustache style.
+        if eye_count not in (1, 2, 3):
             raise ValueError(
-                f"unknown eye_count: {eye_count!r} (expected 1 or 2)")
+                f"unknown eye_count: {eye_count!r} (expected 1, 2 or 3)")
         self.eye_count = int(eye_count)
         # Species features (generic visual profile): closed vocabularies
         # validated loudly, like moustache_style. "none" draws nothing.
@@ -311,6 +317,26 @@ class Stickman:
         self.tail = tail
         self.horns = horns
         self.face_markings = face_markings
+        # Costume-variant fields (2026-11-17): data-driven garment /
+        # headwear detail from the script's COSTUME_* declarations
+        # via costume_system. Colours are hex strings or None (None
+        # = the art's defaults -- never an invented colour).
+        # ``shoes`` is a closed vocabulary validated loudly; the
+        # garment / headwear kinds are free strings whose unknown
+        # values draw the base torso / dome, like ``costume`` and
+        # ``hat`` have always behaved.
+        if shoes not in SHOE_STYLES:
+            raise ValueError(
+                f"unknown shoes: {shoes!r} "
+                f"(expected one of {sorted(SHOE_STYLES)})")
+        self.costume_color = costume_color
+        self.costume_trim = costume_trim
+        self.costume_inner = costume_inner
+        self.sash_color = sash_color
+        self.belt_color = belt_color
+        self.shoes = shoes
+        self.shoes_color = shoes_color
+        self.weathered = bool(weathered)
         self.name = name
         # PREMIUM_STICKMAN v4 identity (see animation/character_art.py).
         # template: male | female | child | elderly. body_variant scales

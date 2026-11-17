@@ -680,3 +680,18 @@ class TestDesignScaleRatio(unittest.TestCase):
         # (587 * 400/560 = 419); the old 587 was the unscaled bug.
         self.assertEqual(int(ch.H), 419)
         self.assertAlmostEqual(ch.head_r * 2 / ch.H, 0.34, places=2)
+
+
+class FfmpegMuxTimeoutTest(unittest.TestCase):
+    def test_short_job_keeps_600s_floor(self):
+        from ai_clip_studio.product_flow import ffmpeg_mux_timeout_sec
+        self.assertEqual(ffmpeg_mux_timeout_sec(100), 600)
+        self.assertEqual(ffmpeg_mux_timeout_sec(1920), 600)
+
+    def test_long_job_scales_with_frame_count(self):
+        from ai_clip_studio.product_flow import ffmpeg_mux_timeout_sec
+        # Regression: job req_9e34a777e4a2 (9751 frames) died at
+        # the fixed 600s cap while the encode was still running.
+        self.assertEqual(ffmpeg_mux_timeout_sec(9751), 2557)
+        self.assertGreater(ffmpeg_mux_timeout_sec(20000),
+                           ffmpeg_mux_timeout_sec(9751))
