@@ -1,0 +1,132 @@
+{
+  "fixture": "synthetic_affiliate_fixture_v1",
+  "authorization": "SYNTHETIC_FIXTURE",
+  "note": "Every pixel is drawn by generate_fixture.py. No real product, no downloaded video, no real brand.",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "duration_sec": 9.0,
+    "frames": 270,
+    "codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "description": "static product, static subtitle"
+    },
+    {
+      "scene_id": "scene-02",
+      "start_time": 3.0,
+      "end_time": 6.0,
+      "description": "sliding product, sliding promo text"
+    },
+    {
+      "scene_id": "scene-03",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "description": "static product with label, static subtitle"
+    }
+  ],
+  "texts": [
+    {
+      "kind": "subtitle",
+      "text": "这款收纳盒非常实用",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "bbox": {
+        "x": 440,
+        "y": 620,
+        "w": 400,
+        "h": 48
+      },
+      "bar_bbox": {
+        "x": 0,
+        "y": 608,
+        "w": 1280,
+        "h": 76
+      },
+      "motion": "static"
+    },
+    {
+      "kind": "promo",
+      "text": "限时优惠",
+      "start_time": 3.0,
+      "end_time": 6.0,
+      "bbox_settled": {
+        "x": 44,
+        "y": 96,
+        "w": 292,
+        "h": 84
+      },
+      "motion": "slides in from the right, holds from ~4.2s"
+    },
+    {
+      "kind": "subtitle",
+      "text": "质量很好，值得购买",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 440,
+        "y": 620,
+        "w": 400,
+        "h": 47
+      },
+      "bar_bbox": {
+        "x": 0,
+        "y": 608,
+        "w": 1280,
+        "h": 76
+      },
+      "motion": "static"
+    },
+    {
+      "kind": "label",
+      "text": "净含量：500ml",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 538,
+        "y": 432,
+        "w": 203,
+        "h": 42
+      },
+      "motion": "static"
+    },
+    {
+      "kind": "watermark",
+      "text": "SYNTHETIC 样品",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bbox": {
+        "x": 1064,
+        "y": 16,
+        "w": 200,
+        "h": 36
+      },
+      "motion": "static, all scenes"
+    }
+  ],
+  "audio": [
+    {
+      "kind": "tone",
+      "frequency_hz": 440,
+      "start_time": 0.0,
+      "end_time": 3.0
+    },
+    {
+      "kind": "silence",
+      "start_time": 3.0,
+      "end_time": 6.0
+    },
+    {
+      "kind": "tone",
+      "frequency_hz": 880,
+      "start_time": 6.0,
+      "end_time": 9.0
+    }
+  ]
+}

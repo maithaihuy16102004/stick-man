@@ -1,0 +1,48 @@
+## CẢNH 01 — PARIS, THÁP EIFFEL
+Bối cảnh: Paris, tháp Eiffel sừng sững giữa trời, đường phố đông người.
+Hành động: Lustig đứng trước tháp Eiffel, tay cầm tập giấy tờ, mỉm cười tự tin.
+Người dẫn chuyện: "Hắn đã bán tháp Eiffel những hai lần, mà không ai ngăn cản."
+Âm thanh: Tiếng phố Paris rộn ràng, chim hót.
+Yêu cầu animation: Lustig đứng trước tháp, chỉ tay lên tháp, mỉm cười.
+Nhân vật:
+- Lustig: người đàn ông mặc vest, đội mũ bowler, ria mép, giọng nam
+- Tay Buôn: người đàn ông mập, áo xám, giọng nam
+
+## CẢNH 02 — VỤ MUA BÁN
+Bối cảnh: Paris, góc phố gần tháp Eiffel.
+Hành động: Tay Buôn phế liệu tin lời Lustig, đưa tiền hối lộ rồi giao cả tiền mua tháp.
+Người dẫn chuyện: "Một Tay Buôn phế liệu đã tin hắn, đưa tiền hối lộ rồi giao cả tiền mua tháp."
+Tay Buôn: "Tháp là của tôi rồi, phải không ông?"
+Âm thanh: Tiếng tiền giấy sột soạt.
+Yêu cầu animation: Tay Buôn đưa tiền cho Lustig, Lustig nhận tiền, cười.
+Nhân vật:
+- Lustig: người đàn ông mặc vest, đội mũ bowler, ria mép, giọng nam
+- Tay Buôn: người đàn ông mập, áo xám, giọng nam
+
+## CẢNH 03 — CHUYẾN TÀU RỜI PARIS
+Bối cảnh: Ga tàu Paris, đoàn tàu sắp rời ga.
+Hành động: Lustig ôm tiền, chạy lên chuyến tàu rời khỏi Paris.
+Người dẫn chuyện: "Lustig ôm tiền rồi lên ngay chuyến tàu rời khỏi Paris."
+Âm thanh: Tiếng còi tàu, tiếng bánh xe lăn.
+Yêu cầu animation: Lustig chạy lên tàu, vẫy tay chào.
+Nhân vật:
+- Lustig: người đàn ông mặc vest, đội mũ bowler, ria mép, giọng nam
+
+## CẢNH 04 — KHÔNG AI TRÌNH BÁO
+Bối cảnh: Paris, văn phòng trống, Tay Buôn ngồi ôm mặt xấu hổ.
+Hành động: Tay Buôn ôm mặt, không dám trình báo vụ lừa đảo.
+Người dẫn chuyện: "Chẳng ai trình báo vụ lừa đảo, vì nạn nhân xấu hổ quá."
+Tay Buôn: "Tôi không dám nói với ai cả."
+Âm thanh: Im lặng, tiếng thở dài.
+Yêu cầu animation: Tay Buôn ôm mặt xấu hổ, lắc đầu.
+Nhân vật:
+- Tay Buôn: người đàn ông mập, áo xám, giọng nam
+
+## CẢNH 05 — QUAY LẠI PARIS
+Bối cảnh: Paris, tháp Eiffel dưới nắng chiều.
+Hành động: Lustig quay lại Paris, định bán tháp lần thứ hai.
+Người dẫn chuyện: "Thế là Lustig quay lại Paris, định bán tháp lần thứ hai."
+Âm thanh: Tiếng phố Paris rộn ràng.
+Yêu cầu animation: Lustig bước đi tự tin về phía tháp Eiffel, vẫy tay.
+Nhân vật:
+- Lustig: người đàn ông mặc vest, đội mũ bowler, ria mép, giọng nam

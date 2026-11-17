@@ -1,0 +1,174 @@
+{
+ "probes": [
+  {
+   "point": "Zealand inland (Denmark re-probe)",
+   "lon": 11.9,
+   "lat": 55.5,
+   "expected": "Denmark",
+   "hits": [
+    "Denmark"
+   ],
+   "match": true
+  },
+  {
+   "point": "Jutland inland (Denmark re-probe)",
+   "lon": 9.5,
+   "lat": 56.0,
+   "expected": "Denmark",
+   "hits": [
+    "Denmark"
+   ],
+   "match": true
+  },
+  {
+   "point": "Sweden inland (re-probe)",
+   "lon": 16.5,
+   "lat": 59.0,
+   "expected": "Sweden",
+   "hits": [
+    "Sweden"
+   ],
+   "match": true
+  },
+  {
+   "point": "Uppsala (Sweden re-probe)",
+   "lon": 17.64,
+   "lat": 59.86,
+   "expected": "Sweden",
+   "hits": [
+    "Sweden"
+   ],
+   "match": true
+  },
+  {
+   "point": "Portugal inland (re-probe)",
+   "lon": -8.0,
+   "lat": 39.0,
+   "expected": "Portugal",
+   "hits": [
+    "Portugal"
+   ],
+   "match": true
+  },
+  {
+   "point": "Coimbra (Portugal re-probe)",
+   "lon": -8.43,
+   "lat": 40.21,
+   "expected": "Portugal",
+   "hits": [
+    "Portugal"
+   ],
+   "match": true
+  },
+  {
+   "point": "Edirne",
+   "lon": 26.55,
+   "lat": 41.68,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Bulgaria"
+   ],
+   "match": false
+  },
+  {
+   "point": "Edirne-east",
+   "lon": 26.8,
+   "lat": 41.7,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Bulgaria"
+   ],
+   "match": false
+  },
+  {
+   "point": "Edirne-west",
+   "lon": 26.2,
+   "lat": 41.7,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Bulgaria"
+   ],
+   "match": false
+  },
+  {
+   "point": "Thrace interior",
+   "lon": 27.5,
+   "lat": 41.3,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Bulgaria"
+   ],
+   "match": false
+  },
+  {
+   "point": "Bosphorus west bank",
+   "lon": 28.9,
+   "lat": 41.05,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Bulgaria"
+   ],
+   "match": false
+  },
+  {
+   "point": "Bosphorus east bank",
+   "lon": 29.1,
+   "lat": 41.05,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Ottoman Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Bursa",
+   "lon": 29.06,
+   "lat": 40.19,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Ottoman Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Ankara",
+   "lon": 32.86,
+   "lat": 39.93,
+   "expected": "Ottoman Empire",
+   "hits": [
+    "Ottoman Empire"
+   ],
+   "match": true
+  },
+  {
+   "point": "Tbilisi",
+   "lon": 44.79,
+   "lat": 41.72,
+   "expected": "Russian Empire (Tiflis Governorate)",
+   "hits": [
+    "Georgia"
+   ],
+   "match": false
+  },
+  {
+   "point": "Yerevan",
+   "lon": 44.37,
+   "lat": 40.18,
+   "expected": "Russian Empire (Erivan Governorate)",
+   "hits": [
+    "Armenia"
+   ],
+   "match": false
+  },
+  {
+   "point": "Baku",
+   "lon": 49.87,
+   "lat": 40.41,
+   "expected": "Russian Empire (Baku Governorate)",
+   "hits": [
+    "Azerbaijan"
+   ],
+   "match": false
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "He sold the Eiffel Tower. Twice. (15s draft)",
+  "slug": "eiffel_16x9_v1",
+  "technical": {
+    "resolution": "1920x1080",
+    "fps": 24.0,
+    "duration_sec": 15.0,
+    "cropdetect": "1920:1080:0:0",
+    "audio_codec": "aac",
+    "planned_duration_sec": 15.0,
+    "real_audio_duration_sec": 15.0
+  },
+  "scores": {
+    "camera_framing_16x9": {
+      "score": 10.0,
+      "evidence": "1920x1080, cropdetect 1920:1080:0:0, 24 fps",
+      "method": "ffprobe + cropdetect"
+    },
+    "voice_narration_timing": {
+      "score": 5.0,
+      "evidence": "Technical timing is exact: planned 15.0s, real audio 15.0s, no cut. But audio is a placeholder sine tone per line, not intelligible narration — no spoken words at all.",
+      "method": "ffprobe + WAV duration; audio is tones, disclosed"
+    },
+    "character_consistency": {
+      "score": 4.0,
+      "evidence": "SH03 (7.5-11.25s) dealer head is a solid black ball with red cheeks, vs SH01/SH04 Lustig white round face, black bowler, moustache. SH02 Lustig face is a thin outline, not the white filled face of SH01/SH04. Keyframes inspected directly.",
+      "method": "visual inspection of 4 keyframes + rendered frames"
+    },
+    "scene_environment": {
+      "score": 7.0,
+      "evidence": "Locations match the story (Paris/Eiffel, hotel, street, station). SH03 street is cluttered with scrap piles and evening light vs daylight in the other shots; otherwise consistent.",
+      "method": "visual inspection"
+    },
+    "motion_smoothness": {
+      "score": 5.0,
+      "evidence": "Only a slow zoom on a still image; characters are frozen poses, no limb or body movement. Zoom itself is smooth, no teleporting.",
+      "method": "visual inspection, contact sheet"
+    },
+    "story_hook_twist_payoff": {
+      "score": 3.0,
+      "evidence": "RENDER BUG: zoompan d=90 made the video show only SH01 for the full 15s. Contact sheet (8 frames) and frame_9.4s.png both show SH01 caption, twist shot never appears. Package twist midpoint is also 62.5%, below the 70-85% rubric band.",
+      "method": "contact sheet + frame_9.4s.png"
+    },
+    "sfx_music_sync": {
+      "score": 4.0,
+      "evidence": "Tone changes per shot and a click marks each shot boundary (0, 3.75, 7.5, 11.25s), but no SFX matching on-screen action (money, paper, train) and no music bed.",
+      "method": "audio track inspection"
+    },
+    "captions_legibility": {
+      "score": 6.0,
+      "evidence": "Captions are 64px, white with black border, 2 lines, lower third, readable at 1080p (frame_9.4s.png). But at 9.4s the caption shown is SH01's, not SH03's, because of the render bug — caption/content mismatch.",
+      "method": "frame_9.4s.png"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "acceptance": {
+    "overall_threshold": 8.0,
+    "per_category_minimum": 7.0,
+    "status": "FAIL",
+    "overall_score": 5.35,
+    "note": "Round 1 fails: overall 5.35 < 8.0; character 4.0, story 3.0, sfx 4.0, motion 5.0, voice 5.0, captions 6.0 all below 7.0. Lowest first: story/render bug — only SH01 appears in the rendered video."
+  },
+  "overall_score": 5.35
+}

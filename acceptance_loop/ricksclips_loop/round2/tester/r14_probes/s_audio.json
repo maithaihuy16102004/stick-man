@@ -1,0 +1,106 @@
+{
+ "R13_audio": {
+  "ambience.wav": "411e9e208981",
+  "dialogue.wav": "1fe34f76b202",
+  "foley.wav": "901a68dc9f45",
+  "footsteps.wav": "02ee99c927bc",
+  "mix.wav": "9a1cbd05f414",
+  "mix_pre_foley.wav": "9fa9b7caa2c6",
+  "mix_pre_foley_attenuated.wav": "7f8f3f9eea5f",
+  "narration.wav": "20be246857bf"
+ },
+ "R14_audio": {
+  "ambience.wav": "fe89c0d00b9a",
+  "dialogue.wav": "1fe34f76b202",
+  "foley.wav": "311f65086881",
+  "footsteps.wav": "02ee99c927bc",
+  "mix.wav": "8a0eecab93f1",
+  "mix_pre_foley.wav": "0e6db181b2ef",
+  "mix_pre_foley_attenuated.wav": "4f33f6e17ef0",
+  "narration.wav": "20be246857bf"
+ },
+ "hash_compare": {
+  "ambience.wav": false,
+  "mix.wav": false,
+  "footsteps.wav": true,
+  "mix_pre_foley.wav": false,
+  "narration.wav": true,
+  "foley.wav": false,
+  "mix_pre_foley_attenuated.wav": false,
+  "dialogue.wav": true
+ },
+ "R13_mix": {
+  "peak_db": -1.5,
+  "rms_db": -22.3,
+  "tail_db": -75.6,
+  "dur": 62.08
+ },
+ "R14_mix": {
+  "peak_db": -1.5,
+  "rms_db": -22.3,
+  "tail_db": -61.3,
+  "dur": 62.08
+ },
+ "mix_max_sample_diff": 0.477,
+ "R13_voices": {
+  "line01_Linh.mp3": "e7356d4a30ca",
+  "line01_Linh.wav": "5ff5fc63651c",
+  "line02_Linh.mp3": "77a8d81dba84",
+  "line02_Linh.wav": "fc74a9aac116",
+  "line03_Linh.mp3": "c9c7b5eb770b",
+  "line03_Linh.wav": "ce54d59dba57",
+  "line04_\u00d4ng Ba.mp3": "370e77e6d6a2",
+  "line04_\u00d4ng Ba.wav": "e6ec23b173eb",
+  "line05_Linh.mp3": "36cb76542a64",
+  "line05_Linh.wav": "48f17b893aa4",
+  "line06_B\u00e9 Nam.mp3": "5e331f5904f8",
+  "line06_B\u00e9 Nam.wav": "4f3e06dad738",
+  "line07_Linh.mp3": "a21005027acc",
+  "line07_Linh.wav": "6f60b0126516"
+ },
+ "R14_voices": {
+  "line01_Linh.mp3": "e7356d4a30ca",
+  "line01_Linh.wav": "5ff5fc63651c",
+  "line02_Linh.mp3": "77a8d81dba84",
+  "line02_Linh.wav": "fc74a9aac116",
+  "line03_Linh.mp3": "c9c7b5eb770b",
+  "line03_Linh.wav": "ce54d59dba57",
+  "line04_\u00d4ng Ba.mp3": "370e77e6d6a2",
+  "line04_\u00d4ng Ba.wav": "e6ec23b173eb",
+  "line05_Linh.mp3": "36cb76542a64",
+  "line05_Linh.wav": "48f17b893aa4",
+  "line06_B\u00e9 Nam.mp3": "5e331f5904f8",
+  "line06_B\u00e9 Nam.wav": "4f3e06dad738",
+  "line07_Linh.mp3": "a21005027acc",
+  "line07_Linh.wav": "6f60b0126516"
+ },
+ "voice_compare": {
+  "line03_Linh.mp3": true,
+  "line01_Linh.mp3": true,
+  "line06_B\u00e9 Nam.wav": true,
+  "line06_B\u00e9 Nam.mp3": true,
+  "line07_Linh.wav": true,
+  "line04_\u00d4ng Ba.wav": true,
+  "line05_Linh.mp3": true,
+  "line07_Linh.mp3": true,
+  "line01_Linh.wav": true,
+  "line02_Linh.wav": true,
+  "line04_\u00d4ng Ba.mp3": true,
+  "line03_Linh.wav": true,
+  "line02_Linh.mp3": true,
+  "line05_Linh.wav": true
+ },
+ "subtitles_md5": {
+  "R13": "360b17f561c1",
+  "R14": "360b17f561c1"
+ },
+ "R13_mp4ver": {
+  "passed": true,
+  "failures": []
+ },
+ "R14_mp4ver": {
+  "passed": true,
+  "failures": []
+ },
+ "music_stem": []
+}

@@ -1,0 +1,91 @@
+{
+  "fallback_probe": {
+    "engine": "fallback",
+    "engine_detail": "GEMINI_API_KEY not set — labelled fallback used (not Gemini output)",
+    "translated_segments": [],
+    "needs_human_review": true,
+    "review_notes": [
+      "No Gemini key: segments were NOT translated. A human translator (or a Gemini run with a key) must supply the Vietnamese text — the fallback never invents translations."
+    ]
+  },
+  "human_review_record": {
+    "engine": "human_review",
+    "engine_detail": "Human reviewer (vertical-slice job) translated the fixture's known on-screen Chinese lines faithfully; NOT Gemini output (no Gemini key in this environment).",
+    "mode": "NATURAL_LOCALIZATION",
+    "style": "humorous_viral_review",
+    "original_segments": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "speaker_id": "",
+        "text": "这款收纳盒非常实用"
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "speaker_id": "",
+        "text": "限时优惠"
+      },
+      {
+        "start": 6.0,
+        "end": 9.0,
+        "speaker_id": "",
+        "text": "质量很好，值得购买"
+      }
+    ],
+    "translated_segments": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "speaker_id": "",
+        "text": "Chiếc hộp đựng đồ này rất tiện dụng"
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "speaker_id": "",
+        "text": "Ưu đãi có thời hạn"
+      },
+      {
+        "start": 6.0,
+        "end": 9.0,
+        "speaker_id": "",
+        "text": "Chất lượng rất tốt, đáng mua"
+      }
+    ],
+    "needs_human_review": false,
+    "review_notes": [
+      "Wording is the faithful human translation supplied for this slice; no humorous embellishment was added and no facts changed. Style records the Douyin target voice for the Gemini stage.",
+      "Product-label track (净含量：500ml) is preserved, not dubbed; no display translation was supplied for it."
+    ]
+  },
+  "audit": {
+    "grouped_tracks": {
+      "这款收纳盒非常实用": {
+        "original_text": "这款收纳盒非常实用",
+        "start": 0.0,
+        "end": 3.0,
+        "track_ids": [
+          "txt-001"
+        ]
+      },
+      "限时优惠": {
+        "original_text": "限时优惠",
+        "start": 3.0,
+        "end": 6.0,
+        "track_ids": [
+          "txt-004"
+        ]
+      },
+      "质量很好，值得购买": {
+        "original_text": "质量很好，值得购买",
+        "start": 6.0,
+        "end": 9.0,
+        "track_ids": [
+          "txt-006"
+        ]
+      }
+    },
+    "lines": 3
+  }
+}

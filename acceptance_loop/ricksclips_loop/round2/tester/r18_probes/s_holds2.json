@@ -1,0 +1,78 @@
+{
+ "sparks": {
+  "ambient_max_f0_19": 138,
+  "pulse_max": 1747,
+  "pulse_argmax": 23,
+  "n_distinct_sigs": 41,
+  "n_frames": 41
+ },
+ "insert_face_px_max": 74,
+ "intrusion": {
+  "control_R8": {
+   "13": [
+    1322
+   ],
+   "15": [
+    980
+   ],
+   "21": [
+    2172
+   ]
+  },
+  "R13_max": 0,
+  "R13_window_f12_23_max": 0
+ },
+ "bun": {
+  "min": 88,
+  "max": 101,
+  "n": 91
+ },
+ "subtitles": {
+  "n_cues": 7,
+  "n_phrases": 28,
+  "max_chars": 30,
+  "min_window_s": 0.294,
+  "phrases": [
+   "T\u00f4i l\u00e0 Linh,",
+   "th\u1ee3 r\u00e8n tr\u1ebb nh\u1ea5t l\u00e0ng.",
+   "S\u00e1ng h\u00f4m \u0111\u00f3,",
+   "t\u00f4i t\u00ecm th\u1ea5y m\u1ed9t vi\u00ean \u0111\u00e1 l\u1ea1",
+   "ngay gi\u1eefa \u0111\u01b0\u1eddng.",
+   "\u00d4ng Ba b\u1ea3o vi\u00ean \u0111\u00e1 n\u00e0y kh\u00f4ng",
+   "gi\u1ed1ng \u0111\u00e1 th\u01b0\u1eddng.",
+   "T\u00f4i \u0111\u1eb7t n\u00f3 l\u00ean \u0111e,",
+   "v\u00e0 \u00f4ng b\u1ea3o t\u00f4i g\u00f5 th\u1eed m\u1ed9t c\u00e1i.",
+   "\u00d4ng Ba n\u00f3i vi\u00ean \u0111\u00e1 ph\u1ea3i tr\u1edf v\u1ec1",
+   "\u0111\u00fang ch\u1ed7 c\u1ee7a n\u00f3:",
+   "b\u1ec7 \u0111\u00e1 gi\u1eefa hang,",
+   "n\u01a1i \u00e1nh \u0111u\u1ed1c kh\u00f4ng bao gi\u1edd",
+   "t\u1eaft.",
+   "\u0110\u1eb7t n\u00f3 xu\u1ed1ng \u0111i, nh\u1eb9 tay th\u00f4i.",
+   "N\u00f3 \u0111\u00e3 ch\u1edd \u1edf \u0111\u00e2y l\u00e2u l\u1eafm r\u1ed3i.",
+   "\u00d4ng Ba \u01a1i,",
+   "sao \u00f4ng bi\u1ebft vi\u00ean \u0111\u00e1 thu\u1ed9c v\u1ec1",
+   "c\u00e1i hang \u0111\u00f3?",
+   "V\u00ec \u0111\u00f3 l\u00e0 h\u00f2n bi ve c\u1ee7a con!",
+   "Con \u0111\u00e1nh r\u01a1i n\u00f3 xu\u1ed1ng l\u00f2 r\u00e8n",
+   "tu\u1ea7n tr\u01b0\u1edbc!",
+   "H\u00f3a ra vi\u00ean \u0111\u00e1 l\u1eeda huy\u1ec1n",
+   "tho\u1ea1i\u2026",
+   "ch\u1ec9 l\u00e0 m\u1ed9t h\u00f2n bi ve b\u1ecb nung",
+   "n\u00f3ng.",
+   "V\u00e0 \u0111\u00f3 l\u00e0 ng\u00e0y vui nh\u1ea5t c\u1ee7a t\u00f4i",
+   "\u1edf l\u00f2 r\u00e8n."
+  ]
+ },
+ "manifest_subtitle_keys": "{'job_id': 'req_013ab41d5b88', 'status': 'CREATIVE_REVIEW_REQUIRED', 'script_hash': '1fe762f022c14376b069066683481afb2772b6273d8309f1b91b32689556f21e', 'planner': 'v1', 'planner_detail': 'STUDIO SCRIP",
+ "mp4_verification": {
+  "passed": true,
+  "failures": []
+ },
+ "mix": {
+  "peak_db": -1.5,
+  "rms_db": -22.3,
+  "tail_after_58.6_rms_db": -69.8,
+  "duration_s": 62.08
+ },
+ "voices": "{'engine': 'tts_cli (/opt/hatch/bin/tts, Meta Shortwave) \u2014 VM stand-in, NOT VieNeu-TTS', 'engine_note': \"The VM stand-in synthesises Vietnamese via the shared TTS CLI. On Mai's Windows machine the VieNeu provider replaces this module and maps each script VOICE_ID to its VieNeu voice directly; the sc"
+}

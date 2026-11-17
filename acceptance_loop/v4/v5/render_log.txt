@@ -1,0 +1,88 @@
+shot plan: {"total_shots": 14, "num_shot_types": 5, "shot_types": ["establishing", "medium", "object_insert", "reaction", "tracking"], "counts": {"tracking": 4, "medium": 3, "establishing": 2, "object_insert": 1, "reaction": 4}, "has_close_up": true, "has_insert": true, "has_reaction": true, "has_tracking": true, "has_establishing": true}
+  shot SH01          tracking   0.00-  3.42s x1.6 camera tracks alongside the moving character, keeping them i
+  shot SH01            medium   3.42-  4.75s x1.6 medium shot of the speaking character
+  shot SH02          tracking   4.75-  5.75s x1.6 camera tracks alongside the moving character, keeping them i
+  shot SH02      establishing   5.75-  6.15s x1.0 establish both characters and the space between them before 
+  shot SH02     object_insert   6.15-  6.55s x3.4 show the exchanged object clearly in the hands
+  shot SH02          reaction   6.55-  6.95s x2.6 close-up reaction of the receiver as the object changes hand
+  shot SH02          reaction   6.95-  8.92s x2.6 close-up reaction to what was seen, found, or felt
+  shot SH03          tracking   8.92- 11.52s x1.6 camera tracks alongside the moving character, keeping them i
+  shot SH03      establishing  11.52- 12.22s x1.0 wide shot of the arrival place and the vehicle entering the 
+  shot SH03            medium  12.22- 12.92s x1.6 medium shot of the character as the vehicle arrives / the ch
+  shot SH04            medium  12.92- 15.02s x1.6 medium shot of the character looking / searching
+  shot SH04          reaction  15.02- 17.11s x2.6 close-up reaction to what was seen, found, or felt
+  shot SH05          tracking  17.11- 19.51s x1.6 camera tracks alongside the moving character, keeping them i
+  shot SH05          reaction  19.51- 21.40s x2.6 close-up reaction to what was seen, found, or felt
+frame 0/514 t=0.00s
+frame 100/514 t=4.17s
+frame 200/514 t=8.33s
+frame 300/514 t=12.50s
+frame 400/514 t=16.67s
+frame 500/514 t=20.83s
+{
+  "fps": 24,
+  "total_frames": 514,
+  "shots": {
+    "SH01": {
+      "mean_joint_displacement_px_per_frame": 18.64,
+      "per_joint": {
+        "head": 7.66,
+        "hand_l": 23.29,
+        "hand_r": 25.88,
+        "foot_l": 17.73,
+        "foot_r": 18.66
+      },
+      "mean_frame_diff": 5.74,
+      "motion_pass": true
+    },
+    "SH02": {
+      "mean_joint_displacement_px_per_frame": 4.22,
+      "per_joint": {
+        "head": 1.79,
+        "hand_l": 8.4,
+        "hand_r": 3.19,
+        "foot_l": 3.95,
+        "foot_r": 3.78
+      },
+      "mean_frame_diff": 4.63,
+      "motion_pass": true
+    },
+    "SH03": {
+      "mean_joint_displacement_px_per_frame": 18.81,
+      "per_joint": {
+        "head": 7.62,
+        "hand_l": 24.39,
+        "hand_r": 24.32,
+        "foot_l": 18.78,
+        "foot_r": 18.96
+      },
+      "mean_frame_diff": 6.63,
+      "motion_pass": true
+    },
+    "SH04": {
+      "mean_joint_displacement_px_per_frame": 2.44,
+      "per_joint": {
+        "head": 1.33,
+        "hand_l": 5.2,
+        "hand_r": 5.67,
+        "foot_l": 0.0,
+        "foot_r": 0.0
+      },
+      "mean_frame_diff": 0.76,
+      "motion_pass": true
+    },
+    "SH05": {
+      "mean_joint_displacement_px_per_frame": 10.8,
+      "per_joint": {
+        "head": 4.06,
+        "hand_l": 14.82,
+        "hand_r": 16.04,
+        "foot_l": 9.42,
+        "foot_r": 9.65
+      },
+      "mean_frame_diff": 5.67,
+      "motion_pass": true
+    }
+  },
+  "overall_mean_frame_diff": 5.06
+}

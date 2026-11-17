@@ -1,0 +1,103 @@
+{
+  "rows": [
+    {
+      "text_id": "hitler_sc01",
+      "text": "Hitler đi bộ trên vỉa hè. Hai tay chuyển động theo bước chân. Người dân đi ngang tự nhiên. Hitler hơi cúi đầu. Hitler dừng bước. Lấy ví từ túi áo. Mở ví bằng hai tay. Nhìn vào chiếc ví gần như trống rỗng. Hitler đóng ví. Cất ví vào túi. Nhìn về phía cuối con phố. Thở nhẹ.",
+      "old_decisive": {
+        "bend_pick": true,
+        "take": true,
+        "take_out": false,
+        "head_tilt": false
+      },
+      "new_cues": [
+        "walk",
+        "head_tilt",
+        "stop",
+        "take_out",
+        "open",
+        "look",
+        "put_away"
+      ],
+      "new_decisive": {
+        "bend_pick": false,
+        "take": false,
+        "take_out": true,
+        "head_tilt": true
+      },
+      "old_recorded_cues": [
+        "walk",
+        "stop",
+        "bend_pick",
+        "take",
+        "open",
+        "put_away",
+        "look"
+      ],
+      "old_evidence": "RECORDED: jobs/req_b741afd59822/scene_package.json SC01 action_cues"
+    },
+    {
+      "text_id": "minh_lan_pickup",
+      "text": "Minh cúi xuống nhặt chiếc ví dưới đất.",
+      "old_decisive": {
+        "bend_pick": true,
+        "take": false,
+        "take_out": false,
+        "head_tilt": false
+      },
+      "new_cues": [
+        "bend_pick"
+      ],
+      "new_decisive": {
+        "bend_pick": true,
+        "take": false,
+        "take_out": false,
+        "head_tilt": false
+      },
+      "old_evidence": "RECONSTRUCTED from the two old map entries quoted in CONTAMINATION_INVESTIGATION.md §3 (full old map not preserved); decisive cues only"
+    },
+    {
+      "text_id": "zeus_forge",
+      "text": "Một Cyclops đưa tia sét thần thánh cho Zeus. Zeus nhận bằng tay phải. Cyclops đập búa.",
+      "old_decisive": {
+        "bend_pick": false,
+        "take": true,
+        "take_out": false,
+        "head_tilt": false
+      },
+      "new_cues": [
+        "give",
+        "take"
+      ],
+      "new_decisive": {
+        "bend_pick": false,
+        "take": true,
+        "take_out": false,
+        "head_tilt": false
+      },
+      "old_evidence": "RECONSTRUCTED from the two old map entries quoted in CONTAMINATION_INVESTIGATION.md §3 (full old map not preserved); decisive cues only"
+    },
+    {
+      "text_id": "office_fixture",
+      "text": "An cúi đầu chào khách. Cô lấy điện thoại từ túi quần. Cô mỉm cười và vẫy tay.",
+      "old_decisive": {
+        "bend_pick": true,
+        "take": true,
+        "take_out": false,
+        "head_tilt": false
+      },
+      "new_cues": [
+        "head_tilt",
+        "wave",
+        "take_out",
+        "smile"
+      ],
+      "new_decisive": {
+        "bend_pick": false,
+        "take": false,
+        "take_out": true,
+        "head_tilt": true
+      },
+      "old_evidence": "RECONSTRUCTED from the two old map entries quoted in CONTAMINATION_INVESTIGATION.md §3 (full old map not preserved); decisive cues only"
+    }
+  ]
+}

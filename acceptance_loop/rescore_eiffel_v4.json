@@ -1,0 +1,77 @@
+{
+  "old_file": "acceptance_loop/v4/out/eiffel_16x9_v4_evaluation.json",
+  "old_weighted_total": 8.75,
+  "old_status": "PASS",
+  "new_scores": {
+    "character_art": {
+      "old_category": "character_consistency",
+      "old_score": 8.0,
+      "new_score": 6.0,
+      "reason": "old score 8.0 was based on rig/proportions/colours only (no volumes, faces, expressions or layered costume inspected) -> capped at 6.0"
+    },
+    "environment_art": {
+      "old_category": "scene_environment",
+      "old_score": 8.0,
+      "new_score": 6.0,
+      "reason": "old score 8.0 was given only because lamps/rain/a bus stop were present (no foreground/midground/background, lighting or depth inspection) -> capped at 6.0"
+    },
+    "cinematography": {
+      "old_category": "camera_framing_16x9",
+      "old_score": 10.0,
+      "new_score": 4.0,
+      "reason": "old camera score 10.0 was measured from ffprobe/RMS/resolution only (no shot was evaluated). Re-derived from the real shot list: 1 distinct shot type(s) (WIDE), close-up/insert/reaction: NO -> 4.0"
+    },
+    "animation_quality": {
+      "old_category": "motion_smoothness",
+      "old_score": 8.0,
+      "new_score": 7.0,
+      "reason": "old score 8.0 was measured from motion delta only (movement, not acting) -> capped at 7.0"
+    },
+    "acting_expressions": {
+      "old_category": null,
+      "old_score": null,
+      "new_score": null,
+      "reason": "no old QA category maps to this criterion and no new evidence was supplied — human creative review required"
+    },
+    "visual_storytelling": {
+      "old_category": "story_hook_twist_payoff",
+      "old_score": 9.0,
+      "new_score": 7.0,
+      "reason": "old score 9.0 was based on timeline totals / motion report, not on hook/twist/payoff beats -> capped at 7.0"
+    },
+    "composition": {
+      "old_category": null,
+      "old_score": null,
+      "new_score": null,
+      "reason": "no old QA category maps to this criterion and no new evidence was supplied — human creative review required"
+    },
+    "lighting": {
+      "old_category": null,
+      "old_score": null,
+      "new_score": null,
+      "reason": "no old QA category maps to this criterion and no new evidence was supplied — human creative review required"
+    },
+    "audio_experience": {
+      "old_category": "voice_narration_timing",
+      "old_score": 10.0,
+      "new_score": 7.0,
+      "reason": "old voice score 10.0 was measured from timing+RMS only — no pronunciation check, never ear-verified. Evidence states 'pronunciation_verified: False, method: timing+RMS only' -> capped at 7.0 (rule c); SFX part scored 8.0 (RMS-verified SFX is legitimate audio evidence) -> audio_experience = min(voice, sfx) = 7.0"
+    },
+    "subtitle_readability": {
+      "old_category": "captions_legibility",
+      "old_score": 9.0,
+      "new_score": 7.0,
+      "reason": "old score 9.0 was given without measuring real phrase font sizes -> capped at 7.0 (rule d)"
+    }
+  },
+  "new_weighted_total": null,
+  "missing_evidence_criteria": [
+    "acting_expressions",
+    "composition",
+    "lighting"
+  ],
+  "unmapped_old_categories": {},
+  "creative_status": "CREATIVE_REVIEW_REQUIRED",
+  "technical_status": "NOT_RECHECKED",
+  "verdict": "CREATIVE_REVIEW_REQUIRED"
+}

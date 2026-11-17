@@ -1,0 +1,127 @@
+{
+  "label": "testc_phase2",
+  "job": "/home/hatch/workspace/video-16x9-v2/jobs/req_4ef86d16c0d4",
+  "shots": {
+    "shot_000": {
+      "kind": "action",
+      "cues": [
+        "run"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 43,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.2,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_001": {
+      "kind": "narration",
+      "cues": [
+        "run",
+        "smile"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 128,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.2,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_002": {
+      "kind": "dialogue",
+      "cues": [
+        "run",
+        "smile"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 63,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.2,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_003": {
+      "kind": "narration",
+      "cues": [
+        "run",
+        "smile"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 96,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.2,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_004": {
+      "kind": "dialogue",
+      "cues": [
+        "run",
+        "smile"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 71,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.2,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_005": {
+      "kind": "action",
+      "cues": [
+        "smile"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 14,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.2,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_006": {
+      "kind": "narration",
+      "cues": [
+        "smile"
+      ],
+      "applied_scale": 2.6,
+      "n_frames": 98,
+      "head_w_min": 583,
+      "head_w_max": 585,
+      "head_w_mean": 584.0,
+      "head_w_spread": 2,
+      "head_pct_frame_h_max": 54.2
+    },
+    "shot_007": {
+      "kind": "dialogue",
+      "cues": [
+        "smile"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 81,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.5,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_008": {
+      "kind": "narration",
+      "cues": [
+        "smile"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 125,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.5,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    }
+  }
+}

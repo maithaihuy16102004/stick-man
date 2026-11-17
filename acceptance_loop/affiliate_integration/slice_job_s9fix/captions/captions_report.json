@@ -1,0 +1,140 @@
+{
+  "blur_specs": 3,
+  "preserved_tracks": [
+    "txt-002 (WATERMARK)",
+    "txt-003 (WATERMARK)",
+    "txt-005 (PRODUCT_LABEL)"
+  ],
+  "subtitle_slots": [
+    {
+      "slot_id": "slot-txt-001",
+      "text_id": "txt-001",
+      "track_id": "track-001",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "bbox": [
+        441.0,
+        633.0,
+        392.0,
+        45.0
+      ],
+      "bbox_normalized": [
+        0.3445,
+        0.8792,
+        0.3063,
+        0.0625
+      ],
+      "frame_size": [
+        1280,
+        720
+      ],
+      "classification": "SUBTITLE",
+      "original_text": "这款收纳盒非常实用",
+      "source": "blur_replacement",
+      "handling": "blur_and_subtitle"
+    },
+    {
+      "slot_id": "slot-txt-004",
+      "text_id": "txt-004",
+      "track_id": "track-004",
+      "start_time": 3.0,
+      "end_time": 6.0,
+      "bbox": [
+        62.0,
+        122.0,
+        253.0,
+        67.0
+      ],
+      "bbox_normalized": [
+        0.0484,
+        0.1694,
+        0.1977,
+        0.0931
+      ],
+      "frame_size": [
+        1280,
+        720
+      ],
+      "classification": "PROMOTIONAL_OVERLAY",
+      "original_text": "限时优惠",
+      "source": "blur_replacement",
+      "handling": "blur_and_subtitle"
+    },
+    {
+      "slot_id": "slot-txt-006",
+      "text_id": "txt-006",
+      "track_id": "track-006",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bbox": [
+        443.0,
+        632.0,
+        393.0,
+        48.0
+      ],
+      "bbox_normalized": [
+        0.3461,
+        0.8778,
+        0.307,
+        0.0667
+      ],
+      "frame_size": [
+        1280,
+        720
+      ],
+      "classification": "SUBTITLE",
+      "original_text": "质量很好，值得购买",
+      "source": "blur_replacement",
+      "handling": "blur_and_subtitle"
+    }
+  ],
+  "skipped_slots": [],
+  "cues": [
+    {
+      "text": "Chiếc hộp đựng đồ này rất tiện dụng",
+      "start": 0.0,
+      "end": 2.232,
+      "words": null
+    },
+    {
+      "text": "Ưu đãi có thời hạn",
+      "start": 2.732,
+      "end": 4.172,
+      "words": null
+    },
+    {
+      "text": "Chất lượng rất tốt, đáng mua",
+      "start": 4.672,
+      "end": 6.76,
+      "words": null
+    }
+  ],
+  "checks": {
+    "font_coverage": {
+      "ok": true,
+      "missing": [],
+      "checked_chars": 34
+    },
+    "legibility": {
+      "font_px": 64,
+      "frame_height": 1920,
+      "ratio": 0.0333,
+      "min_ratio": 0.03,
+      "passes": true
+    },
+    "safe_zone": {
+      "profile": "TIKTOK_VERTICAL",
+      "caption_box": [
+        0.06,
+        0.6,
+        0.8,
+        0.78
+      ],
+      "ok": true,
+      "violations": []
+    }
+  },
+  "ass_path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/captions/captions.ass",
+  "srt_path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/captions/captions.srt",
+  "slot_note": "SubtitleSlot boxes are source-frame regions; the ASS render uses the TIKTOK_VERTICAL safe-zone caption area (captions.build_ass), not per-slot boxes."
+}

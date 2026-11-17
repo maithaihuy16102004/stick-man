@@ -1,0 +1,119 @@
+{
+  "swatch_entries": [
+    "bronze",
+    "cloth",
+    "gold-emissive",
+    "leather",
+    "paper",
+    "steel",
+    "stone",
+    "wood"
+  ],
+  "scenes": {
+    "SC01_munich": {
+      "archetype": "EUROPEAN_STREET_1900",
+      "mood": "cold",
+      "point_lights": [],
+      "scoped_resolution": {
+        "weather": "trait",
+        "time_of_day": "default",
+        "mood": "trait_or_default",
+        "rain": "unresolved"
+      },
+      "mean_luminance": 101.96
+    },
+    "SC06_trench": {
+      "archetype": "TRENCH",
+      "mood": "cold",
+      "point_lights": [],
+      "scoped_resolution": {
+        "weather": "SCENE",
+        "time_of_day": "default",
+        "mood": "trait_or_default",
+        "rain": "unresolved"
+      },
+      "rain_streak_pixels_vs_dry": 4580,
+      "mean_luminance": 104.13
+    },
+    "SC07_munich_again": {
+      "byte_identical_to_SC01": true,
+      "scoped_resolution": {
+        "weather": "trait",
+        "time_of_day": "default",
+        "mood": "trait_or_default",
+        "rain": "unresolved"
+      }
+    },
+    "SC08_forge": {
+      "archetype": "FORGE",
+      "point_lights": [
+        "forge_mouth_glow"
+      ],
+      "glow_pixels_vs_noglow": 976012,
+      "mean_luminance": 54.46
+    },
+    "SC09_olympus": {
+      "archetype": "GREEK_PALACE",
+      "point_lights": [],
+      "mean_luminance": 151.38
+    }
+  },
+  "store_snapshot": {
+    "project_id": "ZEUS_EP01_FALL_OF_CRONUS",
+    "scene_id": "SC09",
+    "shot_id": null,
+    "project_keys": [],
+    "scene_keys": [],
+    "shot_keys": [],
+    "entity_entries": 0,
+    "carryover_log": []
+  },
+  "sequence_clip": {
+    "frames": 96,
+    "fps": 24,
+    "duration_s": 4.0,
+    "cuts": "hard cuts at frames 24/48/72 (no crossfade)",
+    "segments": [
+      {
+        "name": "munich_dry",
+        "frames": 24,
+        "max_diff_px_vs_first": 0,
+        "mean_diff_px_vs_first": 0.0
+      },
+      {
+        "name": "trench_rain",
+        "frames": 24,
+        "max_diff_px_vs_first": 9007,
+        "mean_diff_px_vs_first": 8885.9
+      },
+      {
+        "name": "forge_sparks",
+        "frames": 24,
+        "max_diff_px_vs_first": 878,
+        "mean_diff_px_vs_first": 773.5
+      },
+      {
+        "name": "olympus",
+        "frames": 24,
+        "max_diff_px_vs_first": 0,
+        "mean_diff_px_vs_first": 0.0
+      }
+    ],
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "nb_frames": "96"
+        }
+      ],
+      "format": {
+        "duration": "4.000000"
+      }
+    }
+  }
+}

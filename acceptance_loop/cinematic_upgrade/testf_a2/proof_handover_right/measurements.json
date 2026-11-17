@@ -1,0 +1,154 @@
+{
+  "proof": "A2 (ii) Zeus receives the bolt with the RIGHT hand",
+  "sentences": [
+    "Cyclops đưa tia sét thần thánh cho Zeus.",
+    "Zeus nhận bằng tay phải."
+  ],
+  "cues": [
+    "give",
+    "take"
+  ],
+  "compiled_verbs": [
+    "HAND_OVER",
+    "RECEIVE_PROP"
+  ],
+  "semantic_types": [
+    "GIVE",
+    "RECEIVE_PROP"
+  ],
+  "receive_hand": "r (RIGHT)",
+  "duration_s": 4.487,
+  "frames": 108,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a2/proof_handover_right/proof_handover_right.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/testf_a2/proof_handover_right/proof_handover_right_sheet.png",
+  "segments": {
+    "walk_s": 1.087,
+    "handover_s": 1.5,
+    "receive_s": 1.0,
+    "hold_s": 0.9
+  },
+  "handover_gap_at_end_px": 2.693,
+  "bolt_to_right_hand_gap_max_px": 0.0,
+  "tracker_transitions": [
+    {
+      "action": "GIVE",
+      "from": "HELD_RIGHT",
+      "to": "IN_TRANSIT"
+    },
+    {
+      "action": "RECEIVE_PROP",
+      "from": "IN_TRANSIT",
+      "to": "HELD_RIGHT"
+    }
+  ],
+  "violations": [],
+  "teleports": {
+    "prop_lightning": {
+      "max_jump_px": 10.506199284261811,
+      "max_speed_px_per_sec": 252.148782822283,
+      "teleport": false
+    }
+  },
+  "states": {
+    "prop_lightning": [
+      "ATTACHED_TO_HAND",
+      "TRANSFERRED",
+      "ATTACHED_TO_HAND"
+    ]
+  },
+  "contact": {
+    "SC08_SH02_ACT01": [
+      {
+        "satisfied": true,
+        "measured": 2.6931934652774387,
+        "reason": ""
+      },
+      {
+        "satisfied": true,
+        "measured": 1.740054574958013,
+        "reason": ""
+      }
+    ],
+    "SC08_SH02_ACT02": [
+      {
+        "satisfied": true,
+        "measured": 1.9892464532021645,
+        "reason": ""
+      }
+    ]
+  },
+  "glow_samples": [
+    [
+      0.0,
+      1.0,
+      "CHAR_CYCLOPS",
+      "ATTACHED_TO_HAND"
+    ],
+    [
+      0.5,
+      1.0,
+      "CHAR_CYCLOPS",
+      "ATTACHED_TO_HAND"
+    ],
+    [
+      1.0,
+      1.0,
+      "CHAR_CYCLOPS",
+      "ATTACHED_TO_HAND"
+    ],
+    [
+      1.5,
+      1.0,
+      "CHAR_CYCLOPS",
+      "TRANSFERRED"
+    ],
+    [
+      2.0,
+      1.0,
+      "CHAR_CYCLOPS",
+      "TRANSFERRED"
+    ],
+    [
+      2.5,
+      1.0,
+      "CHAR_CYCLOPS",
+      "TRANSFERRED"
+    ],
+    [
+      3.0,
+      1.0,
+      "CHAR_CYCLOPS",
+      "TRANSFERRED"
+    ],
+    [
+      3.5,
+      1.0,
+      "CHAR_CYCLOPS",
+      "TRANSFERRED"
+    ],
+    [
+      4.0,
+      1.0,
+      "CHAR_ZEUS",
+      "ATTACHED_TO_HAND"
+    ]
+  ],
+  "glow_holder_switches": [
+    "CHAR_CYCLOPS",
+    "CHAR_ZEUS"
+  ],
+  "staging": {
+    "cyclops_x": 1200.0,
+    "zeus_walk": [
+      750.0,
+      880.0
+    ],
+    "bolt_length_px": 180.0,
+    "palette": "STAGING ONLY",
+    "limits": [
+      "giver hand pinned at meeting point through receive + hold",
+      "bolt drawn on top of hands (finger wrap needs hands-over-prop pass)",
+      "glow record is DATA in the label; lighting is B's area"
+    ]
+  }
+}

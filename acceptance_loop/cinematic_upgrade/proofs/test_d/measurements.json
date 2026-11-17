@@ -1,0 +1,154 @@
+{
+  "location": "LOC_MUNICH_STREET",
+  "archetype": "EUROPEAN_STREET_1900",
+  "match_score": 14,
+  "matched_keywords": [
+    "phố",
+    "street",
+    "mặt tiền",
+    "trát vữa",
+    "cửa hàng",
+    "đô thị",
+    "vỉa hè",
+    "cột đèn",
+    "kiến trúc đô thị"
+  ],
+  "selection_fields": [
+    "background",
+    "features",
+    "fields.AMBIENCE",
+    "fields.BACKGROUND",
+    "fields.DISTINCTIVE_FEATURES",
+    "fields.FOREGROUND",
+    "foreground"
+  ],
+  "n_elements": 217,
+  "layers": {
+    "FG": 5,
+    "MG": 6,
+    "BG": 206
+  },
+  "validation": [],
+  "period_errors": [],
+  "negative_constraints_applied": [],
+  "negative_constraints_no_match": [
+    "Kiến trúc Vienna thay thế Munich.",
+    "Ô tô hiện đại.",
+    "Nhà kính cao tầng.",
+    "Đèn LED.",
+    "Điện thoại.",
+    "Biển quảng cáo hiện đại."
+  ],
+  "ground": {
+    "kind": "cobblestone",
+    "color": [
+      132,
+      124,
+      110
+    ]
+  },
+  "light": {
+    "time_of_day": "day",
+    "mood": "cold",
+    "sun_azimuth_deg": -36.87,
+    "sun_elevation_deg": 75.964
+  },
+  "window_grid_unification": {
+    "facades": 5,
+    "windows": 54,
+    "mismatches": []
+  },
+  "painted_window_glass": {
+    "hits": 11,
+    "total": 11
+  },
+  "viewpoints": {
+    "establishing": {
+      "camera_position": [
+        0.0,
+        2.733,
+        7.398
+      ],
+      "camera_target": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "fg_fit_moved": 5,
+      "frustum_kept": 217,
+      "frustum_culled": 0,
+      "culled_ids": [],
+      "fg_errors": [],
+      "fg_warnings": 3,
+      "day_brightness": {
+        "mean_luminance": 101.48,
+        "sky_band_luminance": 139.99,
+        "floor": 90.0,
+        "ok": true
+      },
+      "textured_differs_from_flat": true
+    },
+    "medium": {
+      "camera_position": [
+        0.0,
+        2.3,
+        4.8
+      ],
+      "camera_target": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "fg_fit_moved": 5,
+      "frustum_kept": 213,
+      "frustum_culled": 4,
+      "culled_ids": [
+        "fac0_chimney",
+        "fac3_chimney",
+        "fac4_chimney",
+        "lampFG_head"
+      ],
+      "fg_errors": [
+        "FG element lampFG_head is fully off-frame (bbox [1657.3, -221.1, 2069.7, -18.8])"
+      ],
+      "fg_warnings": 2,
+      "day_brightness": {
+        "mean_luminance": 96.37,
+        "sky_band_luminance": 122.35,
+        "floor": 90.0,
+        "ok": true
+      },
+      "textured_differs_from_flat": true
+    }
+  },
+  "pipeline_shots": [
+    {
+      "shot_type": "close_up",
+      "scene": 1,
+      "kind": "action",
+      "action_cues": [
+        "walk"
+      ],
+      "applied_scale": 2.6,
+      "violations": [],
+      "n_frames": 24
+    },
+    {
+      "shot_type": "establishing",
+      "scene": 1,
+      "kind": "narration",
+      "action_cues": [
+        "walk",
+        "stop",
+        "bend_pick",
+        "take",
+        "open",
+        "put_away",
+        "look"
+      ],
+      "applied_scale": 1.0,
+      "violations": [],
+      "n_frames": 24
+    }
+  ]
+}

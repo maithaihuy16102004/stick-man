@@ -1,0 +1,199 @@
+{
+  "source": "/home/hatch/workspace/user/media_library/image/image.png",
+  "image_size": [
+    1024,
+    1024
+  ],
+  "ink_threshold_lum": 150,
+  "ink_hex_median_dark_half": "#14222B",
+  "paper_hex_median": "#F9FAFA",
+  "total_height_px": 774,
+  "head_ratio_measured": 0.3388,
+  "head": {
+    "centre_px": [
+      509.6,
+      260.5
+    ],
+    "radius_px": 131.1,
+    "diameter_px": 262.2,
+    "diameter_frac_of_total_height": 0.3388,
+    "top_y": 130,
+    "bottom_y": 391.7,
+    "fit_median_resid_px": 0.62
+  },
+  "outline": {
+    "head_outline_thickness_median_px": 22.0,
+    "head_outline_thickness_frac_of_total_height": 0.0284
+  },
+  "eyes": {
+    "count": 2,
+    "left": {
+      "w_px": 28,
+      "h_px": 64,
+      "centre_px": [
+        476.7,
+        262.3
+      ],
+      "w_frac_of_head_r": 0.214,
+      "h_frac_of_head_r": 0.488
+    },
+    "right": {
+      "w_px": 24,
+      "h_px": 59,
+      "centre_px": [
+        559.5,
+        262.0
+      ],
+      "w_frac_of_head_r": 0.183,
+      "h_frac_of_head_r": 0.45
+    },
+    "centre_distance_px": 82.8,
+    "centre_distance_frac_of_head_r": 0.631,
+    "inner_gap_px": 57,
+    "y_offset_from_head_centre_px": 1.8,
+    "y_offset_frac_of_head_r": 0.014
+  },
+  "mouth": {
+    "w_px": 33,
+    "h_px": 7,
+    "centre_px": [
+      517.8,
+      308.0
+    ],
+    "w_frac_of_head_r": 0.252,
+    "y_offset_from_head_centre_px": 47.4,
+    "y_offset_frac_of_head_r": 0.362,
+    "x_offset_from_head_centre_px": 8.2
+  },
+  "torso": {
+    "shoulder_y": 392,
+    "hip_y": 571,
+    "length_px": 179,
+    "length_frac_of_total_height": 0.2313,
+    "width_top_px": 53,
+    "width_top_frac_of_total_height": 0.0685,
+    "width_bottom_px": 67,
+    "width_bottom_frac_of_total_height": 0.0866,
+    "lean_deg": -20.7
+  },
+  "legs": {
+    "hip_y": 571,
+    "foot_bottom_y": 903,
+    "length_px": 332,
+    "length_frac_of_total_height": 0.4289,
+    "thickness_median_px": 20.0,
+    "thickness_frac_of_total_height": 0.0258
+  },
+  "arms": {
+    "hanging_shoulder_to_wrist_px": 220.5,
+    "hanging_frac_of_total_height": 0.2849,
+    "raised_total_px": 218.5,
+    "raised_total_frac_of_total_height": 0.2823,
+    "thickness_median_px": 20.0,
+    "thickness_frac_of_total_height": 0.0258
+  },
+  "hands": {
+    "waving_finger_runs_max": 3,
+    "waving_hand_x_range_px": [
+      640,
+      723
+    ],
+    "waving_hand_y_range_px": [
+      300,
+      400
+    ]
+  },
+  "ground_strokes": [
+    {
+      "size": 712,
+      "x": [
+        304,
+        396
+      ],
+      "y": [
+        851,
+        890
+      ],
+      "w": 93,
+      "h": 40
+    },
+    {
+      "size": 415,
+      "x": [
+        212,
+        305
+      ],
+      "y": [
+        884,
+        897
+      ],
+      "w": 94,
+      "h": 14
+    },
+    {
+      "size": 224,
+      "x": [
+        596,
+        673
+      ],
+      "y": [
+        887,
+        897
+      ],
+      "w": 78,
+      "h": 11
+    },
+    {
+      "size": 83,
+      "x": [
+        722,
+        737
+      ],
+      "y": [
+        873,
+        886
+      ],
+      "w": 16,
+      "h": 14
+    },
+    {
+      "size": 59,
+      "x": [
+        723,
+        749
+      ],
+      "y": [
+        886,
+        889
+      ],
+      "w": 27,
+      "h": 4
+    },
+    {
+      "size": 53,
+      "x": [
+        772,
+        793
+      ],
+      "y": [
+        887,
+        889
+      ],
+      "w": 22,
+      "h": 3
+    },
+    {
+      "size": 38,
+      "x": [
+        696,
+        712
+      ],
+      "y": [
+        885,
+        887
+      ],
+      "w": 17,
+      "h": 3
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+ "passed": false,
+ "planner": "v1",
+ "checks": [
+  {
+   "name": "script_hash",
+   "passed": true,
+   "detail": "hash matches the ProductionRequest"
+  },
+  {
+   "name": "language",
+   "passed": true,
+   "detail": "language=vi-VN (must be vi-VN for publishing)"
+  },
+  {
+   "name": "output_config",
+   "passed": true,
+   "detail": "1920x1080@24fps (must be 1920x1080@24)"
+  },
+  {
+   "name": "loudness",
+   "passed": true,
+   "detail": "loudness -14.0 LUFS (target -14)"
+  },
+  {
+   "name": "assets",
+   "passed": true,
+   "detail": "all assets present"
+  },
+  {
+   "name": "voices",
+   "passed": true,
+   "detail": "all required voices available"
+  },
+  {
+   "name": "timeline_duration",
+   "passed": true,
+   "detail": "total 453.41s"
+  },
+  {
+   "name": "timeline_measured",
+   "passed": true,
+   "detail": "durations are ESTIMATED — allowed only for planning, measure real TTS before rendering"
+  },
+  {
+   "name": "plan_has_scenes",
+   "passed": true,
+   "detail": "21 scene(s)"
+  },
+  {
+   "name": "plan_has_characters",
+   "passed": true,
+   "detail": "14 character(s): Tôn Ngộ Không, Bầy khỉ, Bồ Đề Tổ Sư, Long Vương, Diêm Vương, Ngọc Hoàng, Tiên quan, Tiên nữ, Thái Thượng Lão Quân, Thiên binh, Như Lai, Đường Tam Tạng, Nhị Lang Thần, Hắc Bạch Vô Thường"
+  },
+  {
+   "name": "plan_has_shots",
+   "passed": true,
+   "detail": "75 shot(s) planned"
+  },
+  {
+   "name": "plan_has_hook_and_twist",
+   "passed": true,
+   "detail": "hook + twist identified by the planner"
+  },
+  {
+   "name": "semantic_conflicts",
+   "passed": true,
+   "detail": "0 conflict record(s), all resolved, 0 blocking; 99 events, 74 semantic actions (R1-R3 checked; R4/R5 enforced at render time)"
+  },
+  {
+   "name": "scene_graph",
+   "passed": true,
+   "detail": "21 scenes, 54 shots, 99 events, 74 semantic actions, 29 warning(s)"
+  },
+  {
+   "name": "prop_states",
+   "passed": true,
+   "detail": "20 scene(s), no prop-state contradiction"
+  },
+  {
+   "name": "prop_kinds",
+   "passed": false,
+   "detail": "unknown prop kind(s), no renderer support: quả_đào_rừng (kind 'generic'); bè_gỗ (kind 'generic'); sổ_sinh_tử (kind 'generic'); đào_tiên (kind 'generic'); hồ_lô_tiên_đan (kind 'generic'); lò_bát_quái (kind 'generic'); cân_đẩu_vân (kind 'generic'); bảng_chức_quan (kind 'generic'); tiên_đan (kind 'generic')"
+  },
+  {
+   "name": "actor_resolution",
+   "passed": false,
+   "detail": "[ACTOR_RESOLUTION_FAILED] 6 action(s) with no resolvable actor; first: SC02_SH01_ACT01: 'PROP_001 cracks and separates magically'"
+  }
+ ]
+}

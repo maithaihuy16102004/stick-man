@@ -1,0 +1,65 @@
+{
+  "title": "He sold the Eiffel Tower. Twice. (15s draft v2)",
+  "slug": "eiffel_16x9_v2",
+  "technical": {
+    "resolution": "1920x1080",
+    "fps": 24.0,
+    "duration_sec": 15.0,
+    "cropdetect": "1920:1080:0:0",
+    "audio_codec": "aac",
+    "planned_duration_sec": 15.0,
+    "real_audio_duration_sec": 15.0
+  },
+  "scores": {
+    "camera_framing_16x9": {
+      "score": 10.0,
+      "evidence": "1920x1080, cropdetect 1920:1080:0:0, 24 fps",
+      "method": "ffprobe + cropdetect"
+    },
+    "voice_narration_timing": {
+      "score": 5.0,
+      "evidence": "Technical timing exact: planned 15.0s, real audio 15.0s, final line present in full. But audio is still placeholder sine tones, not intelligible narration.",
+      "method": "ffprobe + WAV duration"
+    },
+    "character_consistency": {
+      "score": 7.0,
+      "evidence": "Lustig is consistent in SH01/SH03/SH05 (white round face, black bowler, moustache, black suit). Dealer is consistent in SH02/SH04 (grey suit, thin-line face). Remaining: Lustig's face in SH02 is a thin outline, not the white filled face elsewhere; dealer is small in frame at 10.5s, face hard to read.",
+      "method": "visual inspection, contact sheet + frame_10.5s.png"
+    },
+    "scene_environment": {
+      "score": 8.0,
+      "evidence": "All 5 locations match the story (Paris/Eiffel, hotel, station, street, station/Eiffel). Lighting changes day->evening->day are motivated by time passing. SH04 scrap piles are very cluttered and dominate the frame.",
+      "method": "visual inspection"
+    },
+    "motion_smoothness": {
+      "score": 6.0,
+      "evidence": "Zoom in/out per shot is smooth and every shot now moves (contact sheet shows all 5 shots). Characters are still frozen poses — no limb or body animation.",
+      "method": "visual inspection"
+    },
+    "story_hook_twist_payoff": {
+      "score": 8.0,
+      "evidence": "Hook at 0-3s, 5 clear beats, twist SH04 at 9-12s with midpoint exactly 70.0% (rubric 70-85%), payoff full at 12-15s. Contact sheet shows all 5 shots with correct captions.",
+      "method": "contact sheet + package"
+    },
+    "sfx_music_sync": {
+      "score": 5.0,
+      "evidence": "Tone changes per shot, click at each boundary, quiet 110 Hz bed added. Still no action-matched SFX (money, paper, train steam).",
+      "method": "audio track inspection"
+    },
+    "captions_legibility": {
+      "score": 9.0,
+      "evidence": "All 5 captions correct at the correct timestamps, 64px, 2 lines, lower third, high contrast, readable in contact sheet and frame_10.5s.png.",
+      "method": "frame_10.5s.png + contact sheet"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "acceptance": {
+    "overall_threshold": 8.0,
+    "per_category_minimum": 7.0,
+    "status": "FAIL",
+    "overall_score": 7.2,
+    "note": "Round 2 improves to 7.20 from 5.35: story fixed (3.0->8.0), character fixed (4.0->7.0), captions 6.0->9.0. Still below 8.0; motion 6.0, voice 5.0, sfx 5.0 are below 7.0. Lowest first for round 3: voice — replace placeholder tones with real narration."
+  },
+  "overall_score": 7.2
+}
