@@ -1,0 +1,743 @@
+{
+  "label": "chiecvi_phase2",
+  "job": "/home/hatch/workspace/video-16x9-v2/jobs/req_01375ee123e9",
+  "shots": {
+    "shot_000": {
+      "kind": "action",
+      "cues": [
+        "walk_fast"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 58,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.1,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_001": {
+      "kind": "action",
+      "cues": [
+        "bend_pick"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 43,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.5,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_002": {
+      "kind": "narration",
+      "cues": [
+        "walk_fast",
+        "stop",
+        "bend_pick",
+        "look",
+        "bus"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 132,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.2,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9,
+      "bus_first": {
+        "bus_bbox": [
+          1166,
+          1604,
+          336,
+          642
+        ],
+        "wheel0_hub": [
+          200.0,
+          205.0,
+          215.0
+        ],
+        "wheel0_at": [
+          1262,
+          636
+        ],
+        "wheel1_hub": [
+          200.0,
+          205.0,
+          215.0
+        ],
+        "wheel1_at": [
+          1485,
+          636
+        ],
+        "headlight": [
+          255.0,
+          244.0,
+          200.0
+        ],
+        "taillight": [
+          255.0,
+          80.0,
+          70.0
+        ],
+        "sign": [
+          255.0,
+          200.0,
+          90.0
+        ],
+        "stripe": [
+          220.0,
+          230.0,
+          240.0
+        ],
+        "door_frame": [
+          220.0,
+          230.0,
+          240.0
+        ]
+      },
+      "bus_mid": {
+        "bus_bbox": [
+          1166,
+          1604,
+          336,
+          642
+        ],
+        "wheel0_hub": [
+          200.0,
+          205.0,
+          215.0
+        ],
+        "wheel0_at": [
+          1262,
+          636
+        ],
+        "wheel1_hub": [
+          200.0,
+          205.0,
+          215.0
+        ],
+        "wheel1_at": [
+          1485,
+          636
+        ],
+        "headlight": [
+          255.0,
+          244.0,
+          200.0
+        ],
+        "taillight": [
+          255.0,
+          80.0,
+          70.0
+        ],
+        "sign": [
+          255.0,
+          200.0,
+          90.0
+        ],
+        "stripe": [
+          220.0,
+          230.0,
+          240.0
+        ],
+        "door_frame": [
+          220.0,
+          230.0,
+          240.0
+        ]
+      },
+      "bus_frames": [
+        "f0000.png",
+        "f0066.png"
+      ]
+    },
+    "shot_003": {
+      "kind": "dialogue",
+      "cues": [
+        "walk_fast",
+        "stop",
+        "bend_pick",
+        "look",
+        "bus"
+      ],
+      "applied_scale": 3.4,
+      "n_frames": 69,
+      "head_w_min": 40,
+      "head_w_max": 40,
+      "head_w_mean": 40.0,
+      "head_w_spread": 0,
+      "head_pct_frame_h_max": 3.7,
+      "bus_first": {
+        "bus_bbox": [
+          1166,
+          1604,
+          336,
+          642
+        ],
+        "wheel0_hub": [
+          150.0,
+          148.0,
+          140.0
+        ],
+        "wheel0_at": [
+          1262,
+          636
+        ],
+        "wheel1_hub": [
+          150.0,
+          148.0,
+          140.0
+        ],
+        "wheel1_at": [
+          1485,
+          636
+        ],
+        "headlight": [
+          150.0,
+          148.0,
+          140.0
+        ],
+        "taillight": [
+          150.0,
+          148.0,
+          140.0
+        ],
+        "sign": [
+          14.0,
+          13.0,
+          12.0
+        ],
+        "stripe": [
+          14.0,
+          13.0,
+          12.0
+        ],
+        "door_frame": [
+          14.0,
+          13.0,
+          12.0
+        ]
+      },
+      "bus_mid": {
+        "bus_bbox": [
+          1166,
+          1604,
+          336,
+          642
+        ],
+        "wheel0_hub": [
+          156.7,
+          155.8,
+          151.3
+        ],
+        "wheel0_at": [
+          1262,
+          636
+        ],
+        "wheel1_hub": [
+          150.0,
+          148.0,
+          140.0
+        ],
+        "wheel1_at": [
+          1485,
+          636
+        ],
+        "headlight": [
+          150.0,
+          148.0,
+          140.0
+        ],
+        "taillight": [
+          150.0,
+          148.0,
+          140.0
+        ],
+        "sign": [
+          14.0,
+          13.0,
+          12.0
+        ],
+        "stripe": [
+          14.0,
+          13.0,
+          12.0
+        ],
+        "door_frame": [
+          14.0,
+          13.0,
+          12.0
+        ]
+      },
+      "bus_frames": [
+        "f0000.png",
+        "f0034.png"
+      ]
+    },
+    "shot_004": {
+      "kind": "action",
+      "cues": [
+        "run"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 43,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.5,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_005": {
+      "kind": "action",
+      "cues": [
+        "walk"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 58,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.5,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_006": {
+      "kind": "action",
+      "cues": [
+        "search"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 55,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.4,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_007": {
+      "kind": "narration",
+      "cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ],
+      "applied_scale": 2.6,
+      "n_frames": 155,
+      "head_w_min": 583,
+      "head_w_max": 585,
+      "head_w_mean": 583.9,
+      "head_w_spread": 2,
+      "head_pct_frame_h_max": 54.2
+    },
+    "shot_008": {
+      "kind": "dialogue",
+      "cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 120,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.5,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_009": {
+      "kind": "dialogue",
+      "cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 48,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.4,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_010": {
+      "kind": "action",
+      "cues": [
+        "give"
+      ],
+      "applied_scale": 2.6,
+      "n_frames": 74,
+      "head_w_min": 359,
+      "head_w_max": 586,
+      "head_w_mean": 466.1,
+      "head_w_spread": 227,
+      "head_pct_frame_h_max": 54.3
+    },
+    "shot_011": {
+      "kind": "action",
+      "cues": [
+        "take"
+      ],
+      "applied_scale": 3.4
+    },
+    "shot_012": {
+      "kind": "dialogue",
+      "cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "applied_scale": 3.4,
+      "n_frames": 99,
+      "head_w_min": 49,
+      "head_w_max": 55,
+      "head_w_mean": 54.0,
+      "head_w_spread": 6,
+      "head_pct_frame_h_max": 5.1
+    },
+    "shot_013": {
+      "kind": "narration",
+      "cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "applied_scale": 3.4,
+      "n_frames": 138,
+      "head_w_min": 55,
+      "head_w_max": 55,
+      "head_w_mean": 55.0,
+      "head_w_spread": 0,
+      "head_pct_frame_h_max": 5.1
+    },
+    "shot_014": {
+      "kind": "dialogue",
+      "cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "applied_scale": 3.4,
+      "n_frames": 119,
+      "head_w_min": 55,
+      "head_w_max": 55,
+      "head_w_mean": 55.0,
+      "head_w_spread": 0,
+      "head_pct_frame_h_max": 5.1
+    },
+    "shot_015": {
+      "kind": "dialogue",
+      "cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "applied_scale": 3.4,
+      "n_frames": 77,
+      "head_w_min": 51,
+      "head_w_max": 55,
+      "head_w_mean": 54.1,
+      "head_w_spread": 4,
+      "head_pct_frame_h_max": 5.1
+    },
+    "shot_016": {
+      "kind": "action",
+      "cues": [
+        "put_away"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 50,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.3,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_017": {
+      "kind": "action",
+      "cues": [
+        "wave"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 60,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.5,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_018": {
+      "kind": "action",
+      "cues": [
+        "turn_back"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 41,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.4,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9
+    },
+    "shot_019": {
+      "kind": "action",
+      "cues": [
+        "board"
+      ],
+      "applied_scale": 1.0,
+      "n_frames": 101,
+      "head_w_min": 225,
+      "head_w_max": 226,
+      "head_w_mean": 225.5,
+      "head_w_spread": 1,
+      "head_pct_frame_h_max": 20.9,
+      "bus_first": {
+        "bus_bbox": [
+          1166,
+          1604,
+          336,
+          642
+        ],
+        "wheel0_hub": [
+          71.0,
+          189.0,
+          117.0
+        ],
+        "wheel0_at": [
+          1262,
+          636
+        ],
+        "wheel1_hub": [
+          200.0,
+          205.0,
+          215.0
+        ],
+        "wheel1_at": [
+          1485,
+          636
+        ],
+        "headlight": [
+          255.0,
+          244.0,
+          200.0
+        ],
+        "taillight": [
+          255.0,
+          80.0,
+          70.0
+        ],
+        "sign": [
+          255.0,
+          200.0,
+          90.0
+        ],
+        "stripe": [
+          220.0,
+          230.0,
+          240.0
+        ],
+        "door_frame": [
+          220.0,
+          230.0,
+          240.0
+        ]
+      },
+      "bus_mid": {
+        "bus_bbox": [
+          1166,
+          1604,
+          336,
+          642
+        ],
+        "wheel0_hub": [
+          143.4,
+          149.6,
+          162.5
+        ],
+        "wheel0_at": [
+          1262,
+          636
+        ],
+        "wheel1_hub": [
+          200.0,
+          205.0,
+          215.0
+        ],
+        "wheel1_at": [
+          1485,
+          636
+        ],
+        "headlight": [
+          255.0,
+          244.0,
+          200.0
+        ],
+        "taillight": [
+          255.0,
+          80.0,
+          70.0
+        ],
+        "sign": [
+          255.0,
+          200.0,
+          90.0
+        ],
+        "stripe": [
+          220.0,
+          230.0,
+          240.0
+        ],
+        "door_frame": [
+          220.0,
+          230.0,
+          240.0
+        ]
+      },
+      "bus_frames": [
+        "f0000.png",
+        "f0050.png"
+      ]
+    },
+    "shot_020": {
+      "kind": "narration",
+      "cues": [
+        "stop",
+        "open",
+        "put_away",
+        "wave",
+        "turn_back",
+        "smile",
+        "board",
+        "bus"
+      ],
+      "applied_scale": 2.6,
+      "n_frames": 234,
+      "head_w_min": 583,
+      "head_w_max": 586,
+      "head_w_mean": 583.9,
+      "head_w_spread": 3,
+      "head_pct_frame_h_max": 54.3,
+      "bus_first": {
+        "bus_bbox": [
+          1166,
+          1604,
+          336,
+          642
+        ],
+        "wheel0_hub": [
+          34.0,
+          42.0,
+          57.0
+        ],
+        "wheel0_at": [
+          1262,
+          636
+        ],
+        "wheel1_hub": [
+          34.0,
+          42.0,
+          57.0
+        ],
+        "wheel1_at": [
+          1485,
+          636
+        ],
+        "headlight": [
+          18.0,
+          21.0,
+          26.0
+        ],
+        "taillight": [
+          34.0,
+          42.0,
+          57.0
+        ],
+        "sign": [
+          15.0,
+          18.0,
+          23.0
+        ],
+        "stripe": [
+          34.0,
+          42.0,
+          57.0
+        ],
+        "door_frame": [
+          17.0,
+          19.0,
+          25.0
+        ]
+      },
+      "bus_mid": {
+        "bus_bbox": [
+          1166,
+          1604,
+          336,
+          642
+        ],
+        "wheel0_hub": [
+          121.7,
+          94.7,
+          41.6
+        ],
+        "wheel0_at": [
+          1262,
+          636
+        ],
+        "wheel1_hub": [
+          34.0,
+          42.0,
+          57.0
+        ],
+        "wheel1_at": [
+          1485,
+          636
+        ],
+        "headlight": [
+          18.0,
+          21.0,
+          26.0
+        ],
+        "taillight": [
+          34.0,
+          42.0,
+          57.0
+        ],
+        "sign": [
+          34.0,
+          42.0,
+          57.0
+        ],
+        "stripe": [
+          34.0,
+          42.0,
+          57.0
+        ],
+        "door_frame": [
+          17.0,
+          19.0,
+          25.0
+        ]
+      },
+      "bus_frames": [
+        "f0000.png",
+        "f0117.png"
+      ]
+    }
+  }
+}

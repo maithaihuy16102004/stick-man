@@ -228,8 +228,11 @@ class TestShieldStagingRound6(unittest.TestCase):
 
     def test_shield_event_targets_the_protected_figure(self):
         _pkg, _shots, events = _loop01_package_and_shots()
+        # Selected by type, not by hardcoded action id: the Round-27
+        # clause splitter splits the shot's first sentence (walk +
+        # hold), which shifts the shield event's sequence number.
         shield = [e for e in events
-                  if e["action_id"] == "SC03_SH01_ACT02"]
+                  if e["action_type"] == "SHIELD"]
         self.assertEqual(len(shield), 1)
         self.assertEqual(shield[0]["target_id"], "CHAR_BE_NAM")
         self.assertEqual(shield[0]["prop_id"], "khiên_gỗ")

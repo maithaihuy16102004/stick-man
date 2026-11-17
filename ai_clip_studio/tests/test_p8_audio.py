@@ -74,6 +74,28 @@ class TestResolveVoiceAssignment(unittest.TestCase):
         self.assertEqual(assignment["A"]["voice"],
                          assignment["B"]["voice"])
 
+    def test_placeholder_voice_ids_do_not_collapse(self):
+        # VOICE: NONE / AUTO is the absence of an id: every speaker
+        # gets its own pool slot (Wukong EP001: four male speakers
+        # all declared NONE must not share one voice).
+        speakers = ["Ngo Khong", "Bo De", "Tien Quan", "Nhu Lai"]
+        hints = {s: "giọng nam" for s in speakers}
+        assignment, warnings = tcp.resolve_voice_assignment(
+            speakers, voice_hints=hints,
+            voice_ids={s: "NONE" for s in speakers})
+        self.assertEqual(assignment["Ngo Khong"]["voice"],
+                         tcp.MALE_VOICE)
+        self.assertEqual(assignment["Bo De"]["voice"],
+                         tcp.DEFAULT_VOICE)
+        self.assertEqual(assignment["Ngo Khong"]["script_voice_id"],
+                         "NONE")
+        self.assertEqual(len(warnings), 2)
+        assignment2, _ = tcp.resolve_voice_assignment(
+            ["A", "B"], voice_hints={"A": "giọng nam", "B": "giọng nam"},
+            voice_ids={"A": "AUTO", "B": "AUTO"})
+        self.assertNotEqual(assignment2["A"]["voice"],
+                            assignment2["B"]["voice"])
+
     def test_narrator_reserves_its_voice(self):
         assignment, _ = tcp.resolve_voice_assignment(
             ["narrator", "Lan", "Mai"],

@@ -81,14 +81,19 @@ class TestSceneGraphRealScripts(unittest.TestCase):
         # from single-segment forms ("Cronus satisfied", "Zeus
         # astonished"). The 65 base includes the 3 lifts recovered
         # by the "nâng" vocabulary (two-hand system).
-        self.assertEqual(len(graph["events"]), 80)
+        # 120 now (Action System Phase 2, 2026-11-17): the Phase-2
+        # compiler yields 120 Zeus events (see
+        # test_semantic_role_resolution, re-pinned 114 -> 120).
+        self.assertEqual(len(graph["events"]), 120)
         # 56 = 53 + the same 3 combat semantic records. 53 = 50
         # + the same 3 recovered lifts (one semantic
         # action per compiled event). EXPRESSION_HOLD events from
         # shot fields carry no semantic record (the EXPRESSION
         # field is a shot attribute, not an action sentence), so
         # this count does not move with the 12 new events.
-        self.assertEqual(len(graph["semantic_actions"]), 56)
+        # 83 now (Phase 2, 2026-11-17): the semantic count re-pinned
+        # 77 -> 83 alongside the event count.
+        self.assertEqual(len(graph["semantic_actions"]), 83)
         hammers = [n for n in graph["events"].values()
                    if n["verb"] == "HAMMER_STRIKE"]
         self.assertTrue(hammers)

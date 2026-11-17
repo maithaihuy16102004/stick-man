@@ -68,9 +68,10 @@ class TestDrawPropPenTip(unittest.TestCase):
         nib = [(x, y) for x in range(130, 170) for y in range(160, 200)
                if px[x, y] == (200, 200, 210)]
         self.assertTrue(nib, "no nib pixels near the tip")
-        # Barrel pixels along the hand->tip segment.
+        # Barrel pixels along the hand->tip segment: red lacquer
+        # (the old near-black navy vanished on dark robes).
         barrel = [(x, y) for x in range(100, 150) for y in range(100, 180)
-                  if px[x, y] == (40, 40, 60)]
+                  if px[x, y] == (165, 55, 50)]
         self.assertTrue(len(barrel) >= 20, "no barrel along hand->tip")
 
     def test_rest_pen_keeps_legacy_shape(self):
@@ -116,6 +117,18 @@ class TestFurnitureAnchors(unittest.TestCase):
         _ex, ey, _s, vis = cam.project((1.2, 0.49, -0.35), W, H)
         self.assertTrue(vis)
         self.assertAlmostEqual(chair["seat_y"], ey, delta=3.0)
+
+    def test_paper_source_labels_real_vs_fallback(self):
+        _pkg, _cam, anchors = self._anchors()
+        self.assertEqual(anchors["paper_source"], "environment")
+        # No environment package: every anchor is a staging
+        # fallback, and the paper must say so (a visible rest
+        # on it would float).
+        cam = viewpoint_for_shot("medium", "eye_level",
+                                 (0.0, 1.2, 0.0))
+        fb = _furniture_anchors(None, cam, (W, H), 960, 900, 560, 1)
+        self.assertEqual(fb["paper_source"], "fallback")
+        self.assertEqual(fb["source"], "fallback")
 
 
 def _ep1_package_and_shots():

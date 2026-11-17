@@ -1,0 +1,507 @@
+{
+  "project_id": "req_925a2ed11ce8",
+  "script_hash": "d906c135454fcaaa96818b3a5e15ac0bef65a88833d1dd660fe309ab77adac38",
+  "language": "vi-VN",
+  "visual_style": "Premium Stickman Cinematic B",
+  "aspect_ratio": "16:9",
+  "characters": [
+    {
+      "name": "Minh",
+      "description": "Nam thanh niên khoảng 25 tuổi, áo khoác xanh đậm, quần đen, tính cách tốt bụng, giọng nam trẻ.",
+      "voice_hint": "giọng nam",
+      "jacket_color": "#1d3a5f",
+      "height_px": 560
+    },
+    {
+      "name": "Lan",
+      "description": "Nữ thanh niên khoảng 24 tuổi, áo khoác màu be, mang túi đeo vai, giọng nữ trẻ.",
+      "voice_hint": "giọng nữ",
+      "jacket_color": "#c9b18c",
+      "height_px": 540
+    }
+  ],
+  "locations": [
+    "Đường phố ban đêm, trời mưa nhẹ, ánh đèn đường phản chiếu trên mặt đường ướt.",
+    "Trạm xe buýt có mái che, cách vị trí ban đầu một đoạn ngắn.",
+    "Dưới mái che trạm xe buýt.",
+    "Trạm xe buýt, mưa bắt đầu nhẹ dần."
+  ],
+  "scenes": [
+    {
+      "number": 1,
+      "title": "CHIẾC VÍ BÊN VŨNG NƯỚC",
+      "setting": "Đường phố ban đêm, trời mưa nhẹ, ánh đèn đường phản chiếu trên mặt đường ướt.",
+      "action_text": "Minh đi nhanh trên vỉa hè về phía trạm xe buýt. Chân bước luân phiên, tay đung đưa tự nhiên. Anh bất ngờ nhìn xuống, dừng lại và phát hiện một chiếc ví màu nâu nằm cạnh vũng nước. Minh cúi người, đưa tay nhặt chiếc ví lên.",
+      "audio_text": "Mưa rơi nhẹ. Bước chân trên nền đường ướt. Tiếng áo và vật thể chuyển động.",
+      "animation_reqs": "Có chuyển động chân thật, dừng bước, cúi người và tay chạm đúng chiếc ví.",
+      "action_cues": [
+        "walk_fast",
+        "stop",
+        "bend_pick",
+        "look",
+        "bus"
+      ],
+      "action_lead_sec": 4.2,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "kind": "narration",
+          "text": "Đêm mưa, Minh vội đến trạm xe buýt thì phát hiện một chiếc ví nằm bên vũng nước."
+        },
+        {
+          "speaker": "Minh",
+          "kind": "dialogue",
+          "text": "Ủa? Ví của ai đánh rơi thế này?"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "NGƯỜI ĐÁNH MẤT",
+      "setting": "Trạm xe buýt có mái che, cách vị trí ban đầu một đoạn ngắn.",
+      "action_text": "Minh bước đến trạm, cầm chiếc ví trên tay. Anh mở ví và nhìn thấy một tấm ảnh cũ. Lan chạy đến trạm, dừng lại, nhìn quanh rồi kiểm tra túi đeo vai với vẻ lo lắng. Lan nhìn thấy Minh đang cầm chiếc ví.",
+      "audio_text": "Tiếng mưa trên mái trạm. Tiếng bước chân chạy. Tiếng mở ví. Nhạc nền nhẹ, tạo cảm giác chờ đợi.",
+      "animation_reqs": "Lan phải chạy bằng chuyển động chân thật, dừng lại, mở túi tìm kiếm và hướng mắt về chiếc ví.",
+      "action_cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ],
+      "action_lead_sec": 6.5,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "kind": "narration",
+          "text": "Bên trong chiếc ví có một tấm ảnh đã cũ. Đúng lúc ấy, một cô gái hốt hoảng chạy tới."
+        },
+        {
+          "speaker": "Lan",
+          "kind": "dialogue",
+          "text": "Anh ơi! Anh có thấy chiếc ví màu nâu nào ở đây không? Tôi vừa đánh rơi!"
+        },
+        {
+          "speaker": "Minh",
+          "kind": "dialogue",
+          "text": "Có phải chiếc này không?"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "TRAO LẠI CHIẾC VÍ",
+      "setting": "Dưới mái che trạm xe buýt.",
+      "action_text": "Minh đưa chiếc ví về phía Lan. Lan đưa tay ra nhận. Chiếc ví chuyển từ tay Minh sang tay Lan tại thời điểm hai bàn tay tiếp xúc. Lan mở ví, lấy tấm ảnh ra và nhìn chăm chú. Gương mặt cô chuyển từ lo lắng sang nhẹ nhõm.",
+      "audio_text": "Tiếng giấy khi lấy ảnh. Tiếng ví mở. Nhạc nền ấm áp.",
+      "animation_reqs": "Bắt buộc có chuyển động khớp tay, tiếp xúc vật thể, trao nhận ví, rút ảnh và thay đổi biểu cảm.",
+      "action_cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "action_lead_sec": 5.1,
+      "lines": [
+        {
+          "speaker": "Lan",
+          "kind": "dialogue",
+          "text": "Đúng rồi! Trong ví có tấm ảnh duy nhất tôi còn giữ của mẹ."
+        },
+        {
+          "speaker": "narrator",
+          "kind": "narration",
+          "text": "Lan mở ví, nhìn thấy tấm ảnh vẫn còn nguyên và thở phào nhẹ nhõm."
+        },
+        {
+          "speaker": "Lan",
+          "kind": "dialogue",
+          "text": "Cảm ơn anh. Tiền mất còn kiếm lại được, nhưng tấm ảnh này thì không."
+        },
+        {
+          "speaker": "Minh",
+          "kind": "dialogue",
+          "text": "May quá. Tôi cũng đang tìm người đánh rơi nó."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "CHUYẾN XE CUỐI",
+      "setting": "Trạm xe buýt, mưa bắt đầu nhẹ dần.",
+      "action_text": "Một chiếc xe buýt tiến đến và dừng trước trạm. Cửa xe mở. Lan cất tấm ảnh vào ví, bỏ ví vào túi, bước lên xe rồi quay đầu mỉm cười với Minh. Minh giơ tay chào. Xe buýt đóng cửa và từ từ rời trạm. 1. Toàn bộ lời kể và hội thoại phải là tiếng Việt. 2. Phụ đề tiếng Việt có dấu, đúng thời điểm phát âm. 3. Nhân vật phải nhất quán giữa các cảnh. 4. Các hành động phải được render bằng rig và animation thật. 5. Không dùng slideshow hoặc Ken Burns. 6. Không sử dụng video AI tạo sẵn. 7. Không thêm lời thoại ngoài kịch bản. 8. Không cắt lời kể để ép thời lượng. 9. SFX phải khớp hành động trên màn hình. 10. Video phải có mở đầu, diễn biến, cao trào cảm xúc và kết thúc rõ ràng.",
+      "audio_text": "Tiếng động cơ xe buýt. Tiếng xe phanh nhẹ. Tiếng cửa xe mở và đóng. Nhạc kết thúc nhẹ nhàng.",
+      "animation_reqs": "Xe phải thực sự di chuyển, cửa mở, Lan bước lên xe bằng chuyển động chân và Minh giơ tay chào.",
+      "action_cues": [
+        "stop",
+        "open",
+        "put_away",
+        "wave",
+        "turn_back",
+        "smile",
+        "board",
+        "bus"
+      ],
+      "action_lead_sec": 10.5,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "kind": "narration",
+          "text": "Chuyến xe cuối cùng vừa tới. Lan bước lên xe, ngoái lại mỉm cười. Giữa một đêm mưa lạnh, một hành động nhỏ đã khiến lòng người ấm hơn."
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S1A",
+      "scene": 1,
+      "kind": "action",
+      "speaker": null,
+      "text": "",
+      "action_cues": [
+        "walk_fast",
+        "stop",
+        "bend_pick",
+        "look",
+        "bus"
+      ],
+      "estimated_sec": 4.2
+    },
+    {
+      "shot_id": "S1L1",
+      "scene": 1,
+      "kind": "narration",
+      "speaker": "narrator",
+      "text": "Đêm mưa, Minh vội đến trạm xe buýt thì phát hiện một chiếc ví nằm bên vũng nước.",
+      "action_cues": [
+        "walk_fast",
+        "stop",
+        "bend_pick",
+        "look",
+        "bus"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S1L2",
+      "scene": 1,
+      "kind": "dialogue",
+      "speaker": "Minh",
+      "text": "Ủa? Ví của ai đánh rơi thế này?",
+      "action_cues": [
+        "walk_fast",
+        "stop",
+        "bend_pick",
+        "look",
+        "bus"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S2A",
+      "scene": 2,
+      "kind": "action",
+      "speaker": null,
+      "text": "",
+      "action_cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ],
+      "estimated_sec": 6.5
+    },
+    {
+      "shot_id": "S2L4",
+      "scene": 2,
+      "kind": "narration",
+      "speaker": "narrator",
+      "text": "Bên trong chiếc ví có một tấm ảnh đã cũ. Đúng lúc ấy, một cô gái hốt hoảng chạy tới.",
+      "action_cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S2L5",
+      "scene": 2,
+      "kind": "dialogue",
+      "speaker": "Lan",
+      "text": "Anh ơi! Anh có thấy chiếc ví màu nâu nào ở đây không? Tôi vừa đánh rơi!",
+      "action_cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S2L6",
+      "scene": 2,
+      "kind": "dialogue",
+      "speaker": "Minh",
+      "text": "Có phải chiếc này không?",
+      "action_cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S3A",
+      "scene": 3,
+      "kind": "action",
+      "speaker": null,
+      "text": "",
+      "action_cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "estimated_sec": 5.1
+    },
+    {
+      "shot_id": "S3L8",
+      "scene": 3,
+      "kind": "dialogue",
+      "speaker": "Lan",
+      "text": "Đúng rồi! Trong ví có tấm ảnh duy nhất tôi còn giữ của mẹ.",
+      "action_cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S3L9",
+      "scene": 3,
+      "kind": "narration",
+      "speaker": "narrator",
+      "text": "Lan mở ví, nhìn thấy tấm ảnh vẫn còn nguyên và thở phào nhẹ nhõm.",
+      "action_cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S3L10",
+      "scene": 3,
+      "kind": "dialogue",
+      "speaker": "Lan",
+      "text": "Cảm ơn anh. Tiền mất còn kiếm lại được, nhưng tấm ảnh này thì không.",
+      "action_cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S3L11",
+      "scene": 3,
+      "kind": "dialogue",
+      "speaker": "Minh",
+      "text": "May quá. Tôi cũng đang tìm người đánh rơi nó.",
+      "action_cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ],
+      "estimated_sec": 4.0
+    },
+    {
+      "shot_id": "S4A",
+      "scene": 4,
+      "kind": "action",
+      "speaker": null,
+      "text": "",
+      "action_cues": [
+        "stop",
+        "open",
+        "put_away",
+        "wave",
+        "turn_back",
+        "smile",
+        "board",
+        "bus"
+      ],
+      "estimated_sec": 10.5
+    },
+    {
+      "shot_id": "S4L13",
+      "scene": 4,
+      "kind": "narration",
+      "speaker": "narrator",
+      "text": "Chuyến xe cuối cùng vừa tới. Lan bước lên xe, ngoái lại mỉm cười. Giữa một đêm mưa lạnh, một hành động nhỏ đã khiến lòng người ấm hơn.",
+      "action_cues": [
+        "stop",
+        "open",
+        "put_away",
+        "wave",
+        "turn_back",
+        "smile",
+        "board",
+        "bus"
+      ],
+      "estimated_sec": 4.0
+    }
+  ],
+  "audio_events": [
+    {
+      "event": "walk_fast",
+      "scene": 1,
+      "at_seconds": 12.2
+    },
+    {
+      "event": "stop",
+      "scene": 1,
+      "at_seconds": 12.2
+    },
+    {
+      "event": "bend_pick",
+      "scene": 1,
+      "at_seconds": 12.2
+    },
+    {
+      "event": "look",
+      "scene": 1,
+      "at_seconds": 12.2
+    },
+    {
+      "event": "bus",
+      "scene": 1,
+      "at_seconds": 12.2
+    },
+    {
+      "event": "run",
+      "scene": 2,
+      "at_seconds": 30.7
+    },
+    {
+      "event": "walk",
+      "scene": 2,
+      "at_seconds": 30.7
+    },
+    {
+      "event": "stop",
+      "scene": 2,
+      "at_seconds": 30.7
+    },
+    {
+      "event": "open",
+      "scene": 2,
+      "at_seconds": 30.7
+    },
+    {
+      "event": "look",
+      "scene": 2,
+      "at_seconds": 30.7
+    },
+    {
+      "event": "search",
+      "scene": 2,
+      "at_seconds": 30.7
+    },
+    {
+      "event": "give",
+      "scene": 3,
+      "at_seconds": 51.8
+    },
+    {
+      "event": "take",
+      "scene": 3,
+      "at_seconds": 51.8
+    },
+    {
+      "event": "open",
+      "scene": 3,
+      "at_seconds": 51.8
+    },
+    {
+      "event": "take_out",
+      "scene": 3,
+      "at_seconds": 51.8
+    },
+    {
+      "event": "look",
+      "scene": 3,
+      "at_seconds": 51.8
+    },
+    {
+      "event": "stop",
+      "scene": 4,
+      "at_seconds": 66.3
+    },
+    {
+      "event": "open",
+      "scene": 4,
+      "at_seconds": 66.3
+    },
+    {
+      "event": "put_away",
+      "scene": 4,
+      "at_seconds": 66.3
+    },
+    {
+      "event": "wave",
+      "scene": 4,
+      "at_seconds": 66.3
+    },
+    {
+      "event": "turn_back",
+      "scene": 4,
+      "at_seconds": 66.3
+    },
+    {
+      "event": "smile",
+      "scene": 4,
+      "at_seconds": 66.3
+    },
+    {
+      "event": "board",
+      "scene": 4,
+      "at_seconds": 66.3
+    },
+    {
+      "event": "bus",
+      "scene": 4,
+      "at_seconds": 66.3
+    }
+  ],
+  "render_settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "loudness_lufs": -14.0
+  }
+}

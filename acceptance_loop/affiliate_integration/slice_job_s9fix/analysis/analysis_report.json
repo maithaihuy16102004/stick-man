@@ -1,0 +1,406 @@
+{
+  "report": {
+    "source": {
+      "path": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/source/fixture.mp4",
+      "file_name": "fixture.mp4",
+      "file_size_bytes": 252625,
+      "sha256": "711d40478673ad44eb49937355223acac3c4a30f7d16977a646b0a0e5b8edb89",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_sec": 9.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "pix_fmt": "yuvj420p",
+      "bitrate": 224555,
+      "container": "mp4",
+      "rotation_deg": 0.0,
+      "probe_raw": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "mime_codec_string": "avc1.64001f",
+            "width": 1280,
+            "height": 720,
+            "coded_width": 1280,
+            "coded_height": 720,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "16:9",
+            "pix_fmt": "yuvj420p",
+            "level": 31,
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 138240,
+            "duration": "9.000000",
+            "bit_rate": "84727",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "270",
+            "extradata_size": 49,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "encoder": "Lavc62.28.102 libx264"
+            }
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_long_name": "AAC (Advanced Audio Coding)",
+            "profile": "LC",
+            "codec_type": "audio",
+            "codec_tag_string": "mp4a",
+            "codec_tag": "0x6134706d",
+            "mime_codec_string": "mp4a.40.2",
+            "sample_fmt": "fltp",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "initial_padding": 0,
+            "id": "0x2",
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/48000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 432000,
+            "duration": "9.000000",
+            "bit_rate": "129556",
+            "nb_frames": "423",
+            "extradata_size": 5,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "SoundHandler"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/home/hatch/workspace/acceptance_loop/affiliate_integration/slice_job_s9fix/source/fixture.mp4",
+          "nb_streams": 2,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "9.000000",
+          "size": "252625",
+          "bit_rate": "224555",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf62.12.102"
+          }
+        }
+      },
+      "has_audio": true,
+      "orientation": "horizontal",
+      "aspect_ratio": "16:9",
+      "resolution": "1280x720"
+    },
+    "scenes": [
+      {
+        "scene_id": "scene-01",
+        "start_time": 0.0,
+        "end_time": 3.0,
+        "motion_intensity": 0.0,
+        "motion_label": "low",
+        "product_visibility_score": 0.0194,
+        "product_visibility": "absent",
+        "product_visibility_method": "heuristic proxy: center-region edge activity; NOT product recognition (Gemini stage fills real product visibility)",
+        "visual_description": "",
+        "detected_texts": [],
+        "important_regions": [],
+        "suggested_edit": "",
+        "confidence": 0.6,
+        "method_notes": [
+          "scene cut: ffmpeg select/showinfo",
+          "motion: numpy frame differencing",
+          "visibility: center edge-activity proxy"
+        ]
+      },
+      {
+        "scene_id": "scene-02",
+        "start_time": 3.0,
+        "end_time": 6.0,
+        "motion_intensity": 0.0392,
+        "motion_label": "medium",
+        "product_visibility_score": 0.0171,
+        "product_visibility": "absent",
+        "product_visibility_method": "heuristic proxy: center-region edge activity; NOT product recognition (Gemini stage fills real product visibility)",
+        "visual_description": "",
+        "detected_texts": [],
+        "important_regions": [],
+        "suggested_edit": "no audio in this range — narration can be placed freely",
+        "confidence": 0.6,
+        "method_notes": [
+          "scene cut: ffmpeg select/showinfo",
+          "motion: numpy frame differencing",
+          "visibility: center edge-activity proxy"
+        ]
+      },
+      {
+        "scene_id": "scene-03",
+        "start_time": 6.0,
+        "end_time": 9.0,
+        "motion_intensity": 0.0,
+        "motion_label": "low",
+        "product_visibility_score": 0.0249,
+        "product_visibility": "absent",
+        "product_visibility_method": "heuristic proxy: center-region edge activity; NOT product recognition (Gemini stage fills real product visibility)",
+        "visual_description": "",
+        "detected_texts": [],
+        "important_regions": [],
+        "suggested_edit": "",
+        "confidence": 0.6,
+        "method_notes": [
+          "scene cut: ffmpeg select/showinfo",
+          "motion: numpy frame differencing",
+          "visibility: center edge-activity proxy"
+        ]
+      }
+    ],
+    "faces": [],
+    "faces_status": "unavailable",
+    "faces_status_detail": "cv2 Haar cascade not available in this environment",
+    "hands_status": "unavailable",
+    "hands_status_detail": "no hand-detection model installed; MediaPipe/hand model required",
+    "watermark_candidates": [
+      {
+        "bbox": {
+          "x": 1060.0,
+          "y": 12.0,
+          "w": 208.0,
+          "h": 48.0
+        },
+        "region": "top_right",
+        "first_seen": 0.0,
+        "last_seen": 8.5,
+        "persistence": 0.944,
+        "confidence": 0.661,
+        "method": "temporal_persistence_corners"
+      }
+    ],
+    "text_candidates": [
+      {
+        "text_id": "cand-001",
+        "track_id": "cand-track-001",
+        "original_text": "",
+        "start_time": 0.0,
+        "end_time": 2.0,
+        "bbox": {
+          "x": 432.0,
+          "y": 636.0,
+          "w": 400.0,
+          "h": 36.0
+        },
+        "frame_size": [
+          1280,
+          720
+        ],
+        "polygon": [],
+        "ocr_confidence": 0.0,
+        "classification": "UNKNOWN",
+        "classification_reason": "candidate only — classification needs OCR",
+        "source": "candidate",
+        "detection_method": "edge_density_heuristic",
+        "translated_text": "",
+        "needs_review": true,
+        "review_reasons": [
+          "text-region candidate, not an OCR result; confirm content before any edit"
+        ],
+        "removal_approved": false,
+        "removal_approval": null,
+        "track_samples": []
+      },
+      {
+        "text_id": "cand-002",
+        "track_id": "cand-track-002",
+        "original_text": "",
+        "start_time": 6.0,
+        "end_time": 8.0,
+        "bbox": {
+          "x": 436.0,
+          "y": 640.0,
+          "w": 392.0,
+          "h": 36.0
+        },
+        "frame_size": [
+          1280,
+          720
+        ],
+        "polygon": [],
+        "ocr_confidence": 0.0,
+        "classification": "UNKNOWN",
+        "classification_reason": "candidate only — classification needs OCR",
+        "source": "candidate",
+        "detection_method": "edge_density_heuristic",
+        "translated_text": "",
+        "needs_review": true,
+        "review_reasons": [
+          "text-region candidate, not an OCR result; confirm content before any edit"
+        ],
+        "removal_approved": false,
+        "removal_approval": null,
+        "track_samples": []
+      }
+    ],
+    "audio_segments": [
+      {
+        "start_time": 0.0,
+        "end_time": 3.0,
+        "kind": "non_silence",
+        "source": "silencedetect",
+        "confidence": 0.9
+      },
+      {
+        "start_time": 3.0,
+        "end_time": 6.000021,
+        "kind": "silence",
+        "source": "silencedetect",
+        "confidence": 0.9
+      },
+      {
+        "start_time": 6.000021,
+        "end_time": 9.0,
+        "kind": "non_silence",
+        "source": "silencedetect",
+        "confidence": 0.9
+      }
+    ],
+    "motion_summary": {
+      "mean": 0.0284,
+      "max": 0.1517,
+      "label": "medium",
+      "samples": 17,
+      "method": "mean absolute frame difference at 2.0 fps, 320px-wide grayscale"
+    },
+    "engine": "ffmpeg+numpy",
+    "engine_detail": "scene cuts: ffmpeg select/showinfo; motion: numpy differencing; silence: silencedetect; faces: unavailable; text candidates: edge heuristic; watermarks: temporal-persistence heuristic",
+    "capability_notes": [
+      "cv2 unavailable (cv2 is not installed in this Python environment); face detection and MSER text candidates skipped"
+    ]
+  },
+  "ground_truth_comparison": {
+    "scene_bounds_detected": [
+      0.0,
+      3.0,
+      6.0,
+      9.0
+    ],
+    "scene_bounds_expected": [
+      0.0,
+      3.0,
+      6.0,
+      9.0
+    ],
+    "bounds_match_within_0.2s": true,
+    "silence_detected": [
+      [
+        3.0,
+        6.0
+      ]
+    ],
+    "silence_expected": [
+      [
+        3.0,
+        6.0
+      ]
+    ],
+    "motion_by_scene": {
+      "scene-01": {
+        "label": "low",
+        "intensity": 0.0
+      },
+      "scene-02": {
+        "label": "medium",
+        "intensity": 0.0392
+      },
+      "scene-03": {
+        "label": "low",
+        "intensity": 0.0
+      }
+    },
+    "moving_scene_gt_static": true,
+    "watermark_candidates": [
+      {
+        "bbox": {
+          "x": 1060.0,
+          "y": 12.0,
+          "w": 208.0,
+          "h": 48.0
+        },
+        "region": "top_right",
+        "first_seen": 0.0,
+        "last_seen": 8.5,
+        "persistence": 0.944,
+        "confidence": 0.661,
+        "method": "temporal_persistence_corners"
+      }
+    ],
+    "faces_status": "unavailable",
+    "faces_status_detail": "cv2 Haar cascade not available in this environment",
+    "hands_status": "unavailable",
+    "engine": "ffmpeg+numpy"
+  }
+}

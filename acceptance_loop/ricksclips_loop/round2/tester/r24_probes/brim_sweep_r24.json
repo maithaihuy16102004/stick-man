@@ -1,0 +1,916 @@
+{
+ "req_81a9776af221": {
+  "shot_002/f0000.png": {
+   "straw": {
+    "left": 0,
+    "right": 0,
+    "top": 1
+   }
+  },
+  "shot_002/f0012.png": {
+   "straw": {
+    "left": 0,
+    "right": 0,
+    "top": 1
+   }
+  },
+  "shot_002/f0024.png": {
+   "straw": {
+    "left": 0,
+    "right": 0,
+    "top": 1
+   }
+  },
+  "shot_002/f0036.png": {
+   "straw": {
+    "left": 0,
+    "right": 0,
+    "top": 1
+   }
+  },
+  "shot_002/f0048.png": {
+   "straw": {
+    "left": 0,
+    "right": 0,
+    "top": 1
+   }
+  },
+  "shot_002/f0060.png": {
+   "straw": {
+    "left": 0,
+    "right": 0,
+    "top": 1
+   }
+  },
+  "shot_002/f0072.png": {
+   "straw": {
+    "left": 0,
+    "right": 0,
+    "top": 1
+   }
+  },
+  "shot_002/f0084.png": {
+   "straw": {
+    "left": 0,
+    "right": 0,
+    "top": 1
+   }
+  },
+  "shot_010/f0000.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_010/f0012.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_010/f0024.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_010/f0036.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_010/f0048.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_010/f0060.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_010/f0072.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_010/f0084.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_013/f0000.png": {
+   "straw": {
+    "left": 0,
+    "right": 258,
+    "top": 0
+   }
+  },
+  "shot_013/f0012.png": {
+   "straw": {
+    "left": 0,
+    "right": 258,
+    "top": 0
+   }
+  },
+  "shot_013/f0024.png": {
+   "straw": {
+    "left": 0,
+    "right": 258,
+    "top": 0
+   }
+  },
+  "shot_013/f0036.png": {
+   "straw": {
+    "left": 0,
+    "right": 258,
+    "top": 0
+   }
+  },
+  "shot_013/f0048.png": {
+   "straw": {
+    "left": 0,
+    "right": 258,
+    "top": 0
+   }
+  },
+  "shot_013/f0060.png": {
+   "straw": {
+    "left": 0,
+    "right": 258,
+    "top": 0
+   }
+  },
+  "shot_013/f0072.png": {
+   "straw": {
+    "left": 0,
+    "right": 258,
+    "top": 0
+   }
+  }
+ },
+ "req_7a5ef702f385": {
+  "shot_000/f0000.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0012.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0024.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0036.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0048.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0060.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0072.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0084.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0096.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0108.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_000/f0120.png": {
+   "straw": {
+    "left": 0,
+    "right": 1408,
+    "top": 767
+   }
+  },
+  "shot_001/f0000.png": {
+   "straw": {
+    "left": 259,
+    "right": 0,
+    "top": 723
+   }
+  },
+  "shot_001/f0012.png": {
+   "straw": {
+    "left": 259,
+    "right": 0,
+    "top": 723
+   }
+  },
+  "shot_001/f0024.png": {
+   "straw": {
+    "left": 259,
+    "right": 0,
+    "top": 723
+   }
+  },
+  "shot_001/f0036.png": {
+   "straw": {
+    "left": 259,
+    "right": 0,
+    "top": 723
+   }
+  },
+  "shot_001/f0048.png": {
+   "straw": {
+    "left": 259,
+    "right": 0,
+    "top": 723
+   }
+  },
+  "shot_001/f0060.png": {
+   "straw": {
+    "left": 259,
+    "right": 0,
+    "top": 723
+   }
+  },
+  "shot_001/f0072.png": {
+   "straw": {
+    "left": 259,
+    "right": 0,
+    "top": 723
+   }
+  },
+  "shot_001/f0084.png": {
+   "straw": {
+    "left": 259,
+    "right": 0,
+    "top": 723
+   }
+  },
+  "shot_002/f0000.png": {
+   "straw": {
+    "left": 0,
+    "right": 510,
+    "top": 1132
+   },
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_002/f0012.png": {
+   "straw": {
+    "left": 0,
+    "right": 510,
+    "top": 1132
+   },
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_002/f0024.png": {
+   "straw": {
+    "left": 0,
+    "right": 510,
+    "top": 1132
+   },
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_002/f0036.png": {
+   "straw": {
+    "left": 0,
+    "right": 510,
+    "top": 1132
+   },
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_002/f0048.png": {
+   "straw": {
+    "left": 0,
+    "right": 510,
+    "top": 1132
+   },
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_002/f0060.png": {
+   "straw": {
+    "left": 0,
+    "right": 510,
+    "top": 1132
+   },
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_002/f0072.png": {
+   "straw": {
+    "left": 0,
+    "right": 510,
+    "top": 1132
+   },
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_002/f0084.png": {
+   "straw": {
+    "left": 0,
+    "right": 510,
+    "top": 1132
+   },
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_003/f0000.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0012.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0024.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0036.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0048.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0060.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0072.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0084.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0096.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0108.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_003/f0120.png": {
+   "straw": {
+    "left": 0,
+    "right": 8,
+    "top": 0
+   }
+  },
+  "shot_004/f0000.png": {
+   "straw": {
+    "left": 6,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_004/f0012.png": {
+   "straw": {
+    "left": 6,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_004/f0024.png": {
+   "straw": {
+    "left": 6,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_004/f0036.png": {
+   "straw": {
+    "left": 6,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_004/f0048.png": {
+   "straw": {
+    "left": 6,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_004/f0060.png": {
+   "straw": {
+    "left": 6,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_004/f0072.png": {
+   "straw": {
+    "left": 6,
+    "right": 0,
+    "top": 0
+   }
+  },
+  "shot_006/f0000.png": {
+   "red": {
+    "left": 7,
+    "right": 17,
+    "top": 450
+   }
+  },
+  "shot_006/f0012.png": {
+   "red": {
+    "left": 7,
+    "right": 17,
+    "top": 450
+   }
+  },
+  "shot_007/f0000.png": {
+   "red": {
+    "left": 0,
+    "right": 227,
+    "top": 6
+   }
+  },
+  "shot_007/f0012.png": {
+   "red": {
+    "left": 0,
+    "right": 227,
+    "top": 6
+   }
+  },
+  "shot_007/f0024.png": {
+   "red": {
+    "left": 0,
+    "right": 227,
+    "top": 6
+   }
+  },
+  "shot_007/f0036.png": {
+   "red": {
+    "left": 0,
+    "right": 227,
+    "top": 6
+   }
+  },
+  "shot_007/f0048.png": {
+   "red": {
+    "left": 0,
+    "right": 227,
+    "top": 6
+   }
+  },
+  "shot_007/f0060.png": {
+   "red": {
+    "left": 0,
+    "right": 227,
+    "top": 6
+   }
+  },
+  "shot_007/f0072.png": {
+   "red": {
+    "left": 0,
+    "right": 227,
+    "top": 6
+   }
+  },
+  "shot_008/f0000.png": {
+   "red": {
+    "left": 0,
+    "right": 10,
+    "top": 21
+   }
+  },
+  "shot_008/f0012.png": {
+   "red": {
+    "left": 0,
+    "right": 10,
+    "top": 21
+   }
+  },
+  "shot_008/f0024.png": {
+   "red": {
+    "left": 0,
+    "right": 10,
+    "top": 21
+   }
+  },
+  "shot_008/f0036.png": {
+   "red": {
+    "left": 0,
+    "right": 10,
+    "top": 21
+   }
+  },
+  "shot_008/f0048.png": {
+   "red": {
+    "left": 0,
+    "right": 10,
+    "top": 21
+   }
+  },
+  "shot_008/f0060.png": {
+   "red": {
+    "left": 0,
+    "right": 10,
+    "top": 21
+   }
+  },
+  "shot_009/f0000.png": {
+   "straw": {
+    "left": 0,
+    "right": 3,
+    "top": 0
+   },
+   "red": {
+    "left": 99,
+    "right": 0,
+    "top": 160
+   }
+  },
+  "shot_009/f0012.png": {
+   "straw": {
+    "left": 0,
+    "right": 3,
+    "top": 0
+   },
+   "red": {
+    "left": 99,
+    "right": 0,
+    "top": 160
+   }
+  },
+  "shot_009/f0024.png": {
+   "straw": {
+    "left": 0,
+    "right": 3,
+    "top": 0
+   },
+   "red": {
+    "left": 99,
+    "right": 0,
+    "top": 160
+   }
+  },
+  "shot_009/f0036.png": {
+   "straw": {
+    "left": 0,
+    "right": 3,
+    "top": 0
+   },
+   "red": {
+    "left": 99,
+    "right": 0,
+    "top": 160
+   }
+  },
+  "shot_009/f0048.png": {
+   "straw": {
+    "left": 0,
+    "right": 3,
+    "top": 0
+   },
+   "red": {
+    "left": 99,
+    "right": 0,
+    "top": 160
+   }
+  },
+  "shot_009/f0060.png": {
+   "straw": {
+    "left": 0,
+    "right": 3,
+    "top": 0
+   },
+   "red": {
+    "left": 99,
+    "right": 0,
+    "top": 160
+   }
+  },
+  "shot_010/f0000.png": {
+   "straw": {
+    "left": 0,
+    "right": 7,
+    "top": 72
+   },
+   "red": {
+    "left": 0,
+    "right": 11,
+    "top": 91
+   }
+  },
+  "shot_010/f0012.png": {
+   "straw": {
+    "left": 0,
+    "right": 7,
+    "top": 72
+   },
+   "red": {
+    "left": 0,
+    "right": 11,
+    "top": 91
+   }
+  },
+  "shot_010/f0024.png": {
+   "straw": {
+    "left": 0,
+    "right": 7,
+    "top": 72
+   },
+   "red": {
+    "left": 0,
+    "right": 11,
+    "top": 91
+   }
+  },
+  "shot_010/f0036.png": {
+   "straw": {
+    "left": 0,
+    "right": 7,
+    "top": 72
+   },
+   "red": {
+    "left": 0,
+    "right": 11,
+    "top": 91
+   }
+  },
+  "shot_010/f0048.png": {
+   "straw": {
+    "left": 0,
+    "right": 7,
+    "top": 72
+   },
+   "red": {
+    "left": 0,
+    "right": 11,
+    "top": 91
+   }
+  },
+  "shot_010/f0060.png": {
+   "straw": {
+    "left": 0,
+    "right": 7,
+    "top": 72
+   },
+   "red": {
+    "left": 0,
+    "right": 11,
+    "top": 91
+   }
+  },
+  "shot_015/f0000.png": {
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 69
+   }
+  },
+  "shot_015/f0012.png": {
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 93
+   }
+  },
+  "shot_015/f0024.png": {
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 78
+   }
+  },
+  "shot_015/f0036.png": {
+   "red": {
+    "left": 39,
+    "right": 0,
+    "top": 57
+   }
+  },
+  "shot_016/f0000.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 9
+   }
+  },
+  "shot_016/f0012.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 9
+   }
+  },
+  "shot_016/f0024.png": {
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 8
+   }
+  },
+  "shot_020/f0000.png": {
+   "straw": {
+    "left": 914,
+    "right": 0,
+    "top": 0
+   },
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_020/f0012.png": {
+   "straw": {
+    "left": 914,
+    "right": 0,
+    "top": 0
+   },
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_020/f0024.png": {
+   "straw": {
+    "left": 914,
+    "right": 0,
+    "top": 0
+   },
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_020/f0036.png": {
+   "straw": {
+    "left": 914,
+    "right": 0,
+    "top": 0
+   },
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_020/f0048.png": {
+   "straw": {
+    "left": 914,
+    "right": 0,
+    "top": 0
+   },
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_020/f0060.png": {
+   "straw": {
+    "left": 914,
+    "right": 0,
+    "top": 0
+   },
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_020/f0072.png": {
+   "straw": {
+    "left": 914,
+    "right": 0,
+    "top": 0
+   },
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  },
+  "shot_020/f0084.png": {
+   "straw": {
+    "left": 914,
+    "right": 0,
+    "top": 0
+   },
+   "red": {
+    "left": 0,
+    "right": 0,
+    "top": 3
+   }
+  }
+ }
+}
