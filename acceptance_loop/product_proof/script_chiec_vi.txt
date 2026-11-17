@@ -1,0 +1,89 @@
+# KỊCH BẢN KIỂM THỬ — CHIẾC VÍ TRONG MƯA
+
+Ngôn ngữ: Tiếng Việt
+Phong cách hình ảnh: Premium Stickman Cinematic B
+Tỷ lệ: 16:9
+FPS: 24
+Thời lượng: Tự động tính theo giọng đọc và hành động thực tế, dự kiến 50–65 giây.
+
+Nhân vật:
+- Minh: Nam thanh niên khoảng 25 tuổi, áo khoác xanh đậm, quần đen, tính cách tốt bụng, giọng nam trẻ.
+- Lan: Nữ thanh niên khoảng 24 tuổi, áo khoác màu be, mang túi đeo vai, giọng nữ trẻ.
+- Người dẫn chuyện: Giọng kể tiếng Việt tự nhiên, ấm áp.
+
+Đạo cụ chính: Chiếc ví da màu nâu, tấm ảnh nhỏ, túi đeo vai, xe buýt.
+
+Quy tắc âm thanh: Không sử dụng meme trong video này. Ưu tiên tiếng mưa, bước chân, tiếng ví mở, tiếng giấy và tiếng xe buýt.
+
+## CẢNH 01 — CHIẾC VÍ BÊN VŨNG NƯỚC
+
+Bối cảnh: Đường phố ban đêm, trời mưa nhẹ, ánh đèn đường phản chiếu trên mặt đường ướt.
+
+Hành động: Minh đi nhanh trên vỉa hè về phía trạm xe buýt. Chân bước luân phiên, tay đung đưa tự nhiên. Anh bất ngờ nhìn xuống, dừng lại và phát hiện một chiếc ví màu nâu nằm cạnh vũng nước. Minh cúi người, đưa tay nhặt chiếc ví lên.
+
+Người dẫn chuyện: "Đêm mưa, Minh vội đến trạm xe buýt thì phát hiện một chiếc ví nằm bên vũng nước."
+
+Minh: "Ủa? Ví của ai đánh rơi thế này?"
+
+Âm thanh: Mưa rơi nhẹ. Bước chân trên nền đường ướt. Tiếng áo và vật thể chuyển động.
+
+Yêu cầu animation: Có chuyển động chân thật, dừng bước, cúi người và tay chạm đúng chiếc ví.
+
+## CẢNH 02 — NGƯỜI ĐÁNH MẤT
+
+Bối cảnh: Trạm xe buýt có mái che, cách vị trí ban đầu một đoạn ngắn.
+
+Hành động: Minh bước đến trạm, cầm chiếc ví trên tay. Anh mở ví và nhìn thấy một tấm ảnh cũ. Lan chạy đến trạm, dừng lại, nhìn quanh rồi kiểm tra túi đeo vai với vẻ lo lắng. Lan nhìn thấy Minh đang cầm chiếc ví.
+
+Người dẫn chuyện: "Bên trong chiếc ví có một tấm ảnh đã cũ. Đúng lúc ấy, một cô gái hốt hoảng chạy tới."
+
+Lan: "Anh ơi! Anh có thấy chiếc ví màu nâu nào ở đây không? Tôi vừa đánh rơi!"
+
+Minh: "Có phải chiếc này không?"
+
+Âm thanh: Tiếng mưa trên mái trạm. Tiếng bước chân chạy. Tiếng mở ví. Nhạc nền nhẹ, tạo cảm giác chờ đợi.
+
+Yêu cầu animation: Lan phải chạy bằng chuyển động chân thật, dừng lại, mở túi tìm kiếm và hướng mắt về chiếc ví.
+
+## CẢNH 03 — TRAO LẠI CHIẾC VÍ
+
+Bối cảnh: Dưới mái che trạm xe buýt.
+
+Hành động: Minh đưa chiếc ví về phía Lan. Lan đưa tay ra nhận. Chiếc ví chuyển từ tay Minh sang tay Lan tại thời điểm hai bàn tay tiếp xúc. Lan mở ví, lấy tấm ảnh ra và nhìn chăm chú. Gương mặt cô chuyển từ lo lắng sang nhẹ nhõm.
+
+Lan: "Đúng rồi! Trong ví có tấm ảnh duy nhất tôi còn giữ của mẹ."
+
+Người dẫn chuyện: "Lan mở ví, nhìn thấy tấm ảnh vẫn còn nguyên và thở phào nhẹ nhõm."
+
+Lan: "Cảm ơn anh. Tiền mất còn kiếm lại được, nhưng tấm ảnh này thì không."
+
+Minh: "May quá. Tôi cũng đang tìm người đánh rơi nó."
+
+Âm thanh: Tiếng giấy khi lấy ảnh. Tiếng ví mở. Nhạc nền ấm áp.
+
+Yêu cầu animation: Bắt buộc có chuyển động khớp tay, tiếp xúc vật thể, trao nhận ví, rút ảnh và thay đổi biểu cảm.
+
+## CẢNH 04 — CHUYẾN XE CUỐI
+
+Bối cảnh: Trạm xe buýt, mưa bắt đầu nhẹ dần.
+
+Hành động: Một chiếc xe buýt tiến đến và dừng trước trạm. Cửa xe mở. Lan cất tấm ảnh vào ví, bỏ ví vào túi, bước lên xe rồi quay đầu mỉm cười với Minh. Minh giơ tay chào. Xe buýt đóng cửa và từ từ rời trạm.
+
+Người dẫn chuyện: "Chuyến xe cuối cùng vừa tới. Lan bước lên xe, ngoái lại mỉm cười. Giữa một đêm mưa lạnh, một hành động nhỏ đã khiến lòng người ấm hơn."
+
+Âm thanh: Tiếng động cơ xe buýt. Tiếng xe phanh nhẹ. Tiếng cửa xe mở và đóng. Nhạc kết thúc nhẹ nhàng.
+
+Yêu cầu animation: Xe phải thực sự di chuyển, cửa mở, Lan bước lên xe bằng chuyển động chân và Minh giơ tay chào.
+
+## YÊU CẦU CHUNG
+
+1. Toàn bộ lời kể và hội thoại phải là tiếng Việt.
+2. Phụ đề tiếng Việt có dấu, đúng thời điểm phát âm.
+3. Nhân vật phải nhất quán giữa các cảnh.
+4. Các hành động phải được render bằng rig và animation thật.
+5. Không dùng slideshow hoặc Ken Burns.
+6. Không sử dụng video AI tạo sẵn.
+7. Không thêm lời thoại ngoài kịch bản.
+8. Không cắt lời kể để ép thời lượng.
+9. SFX phải khớp hành động trên màn hình.
+10. Video phải có mở đầu, diễn biến, cao trào cảm xúc và kết thúc rõ ràng.

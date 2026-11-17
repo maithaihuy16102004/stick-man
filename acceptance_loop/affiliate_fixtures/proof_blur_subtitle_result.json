@@ -1,0 +1,242 @@
+{
+  "ocr_engine": "rapidocr_onnxruntime",
+  "blur_specs": 5,
+  "preserved_tracks": [
+    "txt-002 (WATERMARK)",
+    "txt-003 (WATERMARK)",
+    "txt-007 (PRODUCT_LABEL)"
+  ],
+  "subtitle_slots": [
+    {
+      "slot_id": "slot-txt-001",
+      "text_id": "txt-001",
+      "track_id": "track-001",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "bbox": [
+        441.0,
+        633.0,
+        392.1,
+        45.0
+      ],
+      "bbox_normalized": [
+        0.3445,
+        0.8792,
+        0.3063,
+        0.0625
+      ],
+      "frame_size": [
+        1280,
+        720
+      ],
+      "classification": "SUBTITLE",
+      "original_text": "这款收纳盒非常实用",
+      "source": "blur_replacement",
+      "handling": "blur_and_subtitle"
+    },
+    {
+      "slot_id": "slot-txt-004",
+      "text_id": "txt-004",
+      "track_id": "track-004",
+      "start_time": 3.0,
+      "end_time": 4.0,
+      "bbox": [
+        1020.0,
+        121.0,
+        254.0,
+        67.0
+      ],
+      "bbox_normalized": [
+        0.7969,
+        0.1681,
+        0.1984,
+        0.0931
+      ],
+      "frame_size": [
+        1280,
+        720
+      ],
+      "classification": "PROMOTIONAL_OVERLAY",
+      "original_text": "限时优惠",
+      "source": "blur_replacement",
+      "handling": "blur_and_subtitle"
+    },
+    {
+      "slot_id": "slot-txt-005",
+      "text_id": "txt-005",
+      "track_id": "track-005",
+      "start_time": 4.0,
+      "end_time": 5.0,
+      "bbox": [
+        221.1,
+        122.0,
+        254.0,
+        67.0
+      ],
+      "bbox_normalized": [
+        0.1727,
+        0.1694,
+        0.1984,
+        0.0931
+      ],
+      "frame_size": [
+        1280,
+        720
+      ],
+      "classification": "PROMOTIONAL_OVERLAY",
+      "original_text": "限时优惠",
+      "source": "blur_replacement",
+      "handling": "blur_and_subtitle"
+    },
+    {
+      "slot_id": "slot-txt-006",
+      "text_id": "txt-006",
+      "track_id": "track-006",
+      "start_time": 5.0,
+      "end_time": 6.0,
+      "bbox": [
+        62.0,
+        122.0,
+        253.1,
+        67.0
+      ],
+      "bbox_normalized": [
+        0.0484,
+        0.1694,
+        0.1977,
+        0.0931
+      ],
+      "frame_size": [
+        1280,
+        720
+      ],
+      "classification": "PROMOTIONAL_OVERLAY",
+      "original_text": "限时优惠",
+      "source": "blur_replacement",
+      "handling": "blur_and_subtitle"
+    },
+    {
+      "slot_id": "slot-txt-008",
+      "text_id": "txt-008",
+      "track_id": "track-008",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bbox": [
+        443.0,
+        632.0,
+        393.0,
+        48.0
+      ],
+      "bbox_normalized": [
+        0.3461,
+        0.8778,
+        0.307,
+        0.0667
+      ],
+      "frame_size": [
+        1280,
+        720
+      ],
+      "classification": "SUBTITLE",
+      "original_text": "质量很好，值得购买",
+      "source": "blur_replacement",
+      "handling": "blur_and_subtitle"
+    }
+  ],
+  "skipped": [],
+  "export": {
+    "path": "/home/hatch/workspace/acceptance_loop/affiliate_fixtures/proof_blur_subtitle_tiktok.mp4",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "duration_sec": 9.002,
+    "file_size_bytes": 385428,
+    "sha256": "1516d612559bf82e3bf0cb47cf3eb4a034a91e49da5e108707bfd2574f0fa8ec",
+    "encode_seconds": 10.7,
+    "warnings": []
+  },
+  "qa": [
+    {
+      "name": "valid_mp4",
+      "status": "PASS",
+      "measured": {
+        "duration_sec": 9.002,
+        "video_codec": "h264",
+        "has_audio": true
+      },
+      "evidence": "1080x1920 h264 9.00s"
+    },
+    {
+      "name": "resolution",
+      "status": "PASS",
+      "measured": "1080x1920",
+      "evidence": "measured 1080x1920"
+    },
+    {
+      "name": "aspect_ratio",
+      "status": "PASS",
+      "measured": "9:16",
+      "evidence": "measured 9:16"
+    },
+    {
+      "name": "fps",
+      "status": "PASS",
+      "measured": 30.0,
+      "evidence": "measured 30.000"
+    },
+    {
+      "name": "audio_specs",
+      "status": "PASS",
+      "measured": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "bitrate_kbps": 129
+      },
+      "evidence": "measured aac 48000Hz ~129kbps"
+    },
+    {
+      "name": "black_frames",
+      "status": "PASS",
+      "measured": {
+        "segments": 0,
+        "total_sec": 0
+      },
+      "evidence": "0 black segment(s), 0.000s total"
+    },
+    {
+      "name": "frozen_frames",
+      "status": "PENDING",
+      "measured": {
+        "segments": 1,
+        "total_sec": 3.0
+      },
+      "evidence": "1 freeze segment(s), 3.00s — intentional stills look identical to freezes; human review"
+    },
+    {
+      "name": "faststart",
+      "status": "PASS",
+      "measured": true,
+      "evidence": "moov at byte 36, mdat at byte 11236"
+    },
+    {
+      "name": "content_retention",
+      "status": "PASS",
+      "measured": 0.0078,
+      "evidence": "per-sample diffs [0.0097, 0.0034, 0.0057, 0.0123]"
+    },
+    {
+      "name": "sharpness",
+      "status": "PENDING",
+      "measured": 214.18,
+      "evidence": "mean Laplacian variance 214.18 over 6 frames"
+    },
+    {
+      "name": "compression_blockiness",
+      "status": "PENDING",
+      "measured": 0.073,
+      "evidence": "mean 8x8 boundary discontinuity 0.073 over 6 frames"
+    }
+  ]
+}

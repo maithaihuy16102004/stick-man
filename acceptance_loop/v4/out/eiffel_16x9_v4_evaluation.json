@@ -1,0 +1,132 @@
+{
+  "title": "He sold the Eiffel Tower. Twice. (v4 — real frame-by-frame animation)",
+  "slug": "eiffel_16x9_v4",
+  "version": "v4",
+  "renderer": "frame-by-frame code renderer (rig 12-joint V51, 24 fps, 514 frames) — NOT AI-generated, NOT slideshow",
+  "technical": {
+    "resolution": "1920x1080",
+    "fps": 24.0,
+    "duration_sec": 21.42,
+    "cropdetect": "1920:1080:0:0",
+    "audio_codec": "aac",
+    "planned_duration_sec": 21.404,
+    "real_audio_duration_sec": 21.404
+  },
+  "scores": {
+    "camera_framing_16x9": {
+      "score": 10.0,
+      "evidence": "1920x1080",
+      "method": "ffprobe + cropdetect"
+    },
+    "voice_narration_timing": {
+      "score": 10.0,
+      "evidence": "planned=21.404s real_audio=21.404",
+      "method": "timeline vs real WAV duration"
+    },
+    "character_consistency": {
+      "score": 8.0,
+      "evidence": "Same V51 rig/proportions/colors in all 5 shots: Lustig navy + bowler hat, dealer grey, dealer2 brown; headRatio 0.146. Minor: Lustig overlaps the tower lattice at f0480-f0500, head touches the GARE sign at f0250.",
+      "method": "visual review of f0030/f0150/f0250/f0380/f0480/f0500"
+    },
+    "scene_environment": {
+      "score": 8.0,
+      "evidence": "3 distinct procedural environments: Paris street with Eiffel lattice (SH01/SH05), hotel interior with window view + lamp + door (SH02/SH04), station with GARE PARIS sign + red train + steam (SH03); sunset palette in SH05. Flat procedural style, no texture detail.",
+      "method": "visual review of contact sheet + frames"
+    },
+    "motion_smoothness": {
+      "score": 8.0,
+      "evidence": "All 5 shots pass motion (mean joint displacement px/frame: SH01 18.64, SH02 4.22, SH03 18.81, SH04 2.44, SH05 10.81; threshold 1.5). Walk cycles, envelope handoff (f0150), boarding wave, shrug + face-cover (f0380), arms-up surprise (f0500). SH04 is the subtlest (frame diff 0.02) — small gestures only.",
+      "method": "out/motion_report.json + frame inspection"
+    },
+    "story_hook_twist_payoff": {
+      "score": 9.0,
+      "evidence": "Hook in first line at 0.0s ('He sold the Eiffel Tower twice'); twist at 70.2% of runtime (12.92-17.11s, 'Nobody reported the crime'); payoff last (17.11-21.40s, Lustig returns to sell it again).",
+      "method": "package_v4.json timings + captions"
+    },
+    "sfx_music_sync": {
+      "score": 8.0,
+      "evidence": "7 REAL catalog SFX at event times, RMS-verified in memes stem: bell 0.087 @4.85s (door), money 0.041 @6.30s (handoff), whoosh 0.032 @9.00s (train), boom 0.238 @13.00s (twist sting), violin 0.105 @13.60s, wow 0.042 @17.60s (payoff). Footsteps synced to walk cycle (foley RMS 0.019 in SH01, 0.0 in gap). Music: real BGM normalised to bed RMS 0.018, ducked to 0.0072 under narration RMS 0.037 = -14.2 dB.",
+      "method": "RMS measurement of stems (see README)"
+    },
+    "captions_legibility": {
+      "score": 9.0,
+      "evidence": "64 px bold DejaVu, max 2 lines, lower third inside 80% safe title, white with black outline; readable in every inspected frame (f0030-f0500). No overflow.",
+      "method": "visual review of frames"
+    }
+  },
+  "weighted_total": 8.75,
+  "hard_fails": [],
+  "acceptance": {
+    "overall_threshold": 8.0,
+    "per_category_minimum": 7.0,
+    "status": "PASS",
+    "note": "v4 passes the 8.0/10 threshold. Voice score is the technical timing score; the TTS voice was not ear-verified (same caveat as v3)."
+  },
+  "motion": {
+    "fps": 24,
+    "total_frames": 514,
+    "shots": {
+      "SH01": {
+        "mean_joint_displacement_px_per_frame": 18.64,
+        "per_joint": {
+          "head": 7.66,
+          "hand_l": 23.29,
+          "hand_r": 25.88,
+          "foot_l": 17.73,
+          "foot_r": 18.66
+        },
+        "mean_frame_diff": 0.89,
+        "motion_pass": true
+      },
+      "SH02": {
+        "mean_joint_displacement_px_per_frame": 4.22,
+        "per_joint": {
+          "head": 1.79,
+          "hand_l": 8.4,
+          "hand_r": 3.19,
+          "foot_l": 3.95,
+          "foot_r": 3.78
+        },
+        "mean_frame_diff": 0.43,
+        "motion_pass": true
+      },
+      "SH03": {
+        "mean_joint_displacement_px_per_frame": 18.81,
+        "per_joint": {
+          "head": 7.62,
+          "hand_l": 24.39,
+          "hand_r": 24.32,
+          "foot_l": 18.78,
+          "foot_r": 18.96
+        },
+        "mean_frame_diff": 1.87,
+        "motion_pass": true
+      },
+      "SH04": {
+        "mean_joint_displacement_px_per_frame": 2.44,
+        "per_joint": {
+          "head": 1.33,
+          "hand_l": 5.2,
+          "hand_r": 5.67,
+          "foot_l": 0.0,
+          "foot_r": 0.0
+        },
+        "mean_frame_diff": 0.02,
+        "motion_pass": true
+      },
+      "SH05": {
+        "mean_joint_displacement_px_per_frame": 10.8,
+        "per_joint": {
+          "head": 4.06,
+          "hand_l": 14.82,
+          "hand_r": 16.04,
+          "foot_l": 9.42,
+          "foot_r": 9.65
+        },
+        "mean_frame_diff": 0.79,
+        "motion_pass": true
+      }
+    },
+    "overall_mean_frame_diff": 1.07
+  }
+}

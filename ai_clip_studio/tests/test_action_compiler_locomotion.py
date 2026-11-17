@@ -68,10 +68,15 @@ class TestLocomotionMetadata(unittest.TestCase):
         pkg = _package([_scene("SC01_SH01", [
             "Ben lùi lại một bước."])])
         events, _unsupported = compile_actions(pkg)
-        walks = [e for e in events if e["action_type"] == "WALK"]
-        self.assertEqual(len(walks), 1)
+        # Round 27: a step back is its own STEP_BACK type (with its
+        # own primitive), not a WALK; the retreat marking and the
+        # step count travel on the STEP_BACK event.
+        backs = [e for e in events if e["action_type"] == "STEP_BACK"]
+        self.assertEqual(len(backs), 1)
         self.assertTrue(
-            walks[0]["required_pose"]["params"].get("retreat"))
+            backs[0]["required_pose"]["params"].get("retreat"))
+        self.assertEqual(
+            backs[0]["required_pose"]["params"].get("steps"), 1)
 
     def test_forward_walk_has_no_retreat_marker(self):
         pkg = _package([_scene("SC01_SH01", [

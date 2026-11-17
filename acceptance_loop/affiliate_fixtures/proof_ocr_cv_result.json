@@ -1,0 +1,280 @@
+{
+  "engine": "rapidocr_onnxruntime",
+  "tracks": [
+    {
+      "text_id": "txt-001",
+      "original_text": "这款收纳盒非常实用",
+      "translated_text": "",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "bounding_box": [
+        0.3445,
+        0.8792,
+        0.3063,
+        0.0625
+      ],
+      "polygon": [
+        [
+          0.3445,
+          0.8792
+        ],
+        [
+          0.6508,
+          0.8792
+        ],
+        [
+          0.6508,
+          0.9417
+        ],
+        [
+          0.3445,
+          0.9417
+        ]
+      ],
+      "track_id": "track-001",
+      "ocr_confidence": 0.9968,
+      "text_classification": "SUBTITLE"
+    },
+    {
+      "text_id": "txt-002",
+      "original_text": "SYNTHETICFIXTURE-SCENE2",
+      "translated_text": "",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.0187,
+        0.0306,
+        0.2766,
+        0.0306
+      ],
+      "polygon": [
+        [
+          0.0187,
+          0.0306
+        ],
+        [
+          0.2953,
+          0.0306
+        ],
+        [
+          0.2953,
+          0.0611
+        ],
+        [
+          0.0187,
+          0.0611
+        ]
+      ],
+      "track_id": "track-002",
+      "ocr_confidence": 0.9836,
+      "text_classification": "WATERMARK"
+    },
+    {
+      "text_id": "txt-003",
+      "original_text": "SYNTHETIC样品",
+      "translated_text": "",
+      "start_time": 0.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.8359,
+        0.0361,
+        0.1422,
+        0.0375
+      ],
+      "polygon": [
+        [
+          0.8359,
+          0.0361
+        ],
+        [
+          0.9781,
+          0.0361
+        ],
+        [
+          0.9781,
+          0.0736
+        ],
+        [
+          0.8359,
+          0.0736
+        ]
+      ],
+      "track_id": "track-003",
+      "ocr_confidence": 0.9954,
+      "text_classification": "WATERMARK"
+    },
+    {
+      "text_id": "txt-004",
+      "original_text": "限时优惠",
+      "translated_text": "",
+      "start_time": 3.0,
+      "end_time": 4.0,
+      "bounding_box": [
+        0.7969,
+        0.1681,
+        0.1984,
+        0.0931
+      ],
+      "polygon": [
+        [
+          0.7969,
+          0.1681
+        ],
+        [
+          0.9953,
+          0.1681
+        ],
+        [
+          0.9953,
+          0.2611
+        ],
+        [
+          0.7969,
+          0.2611
+        ]
+      ],
+      "track_id": "track-004",
+      "ocr_confidence": 0.9966,
+      "text_classification": "PROMOTIONAL_OVERLAY"
+    },
+    {
+      "text_id": "txt-005",
+      "original_text": "限时优惠",
+      "translated_text": "",
+      "start_time": 4.0,
+      "end_time": 5.0,
+      "bounding_box": [
+        0.1727,
+        0.1694,
+        0.1984,
+        0.0931
+      ],
+      "polygon": [
+        [
+          0.1727,
+          0.1694
+        ],
+        [
+          0.3711,
+          0.1694
+        ],
+        [
+          0.3711,
+          0.2625
+        ],
+        [
+          0.1727,
+          0.2625
+        ]
+      ],
+      "track_id": "track-005",
+      "ocr_confidence": 0.9965,
+      "text_classification": "PROMOTIONAL_OVERLAY"
+    },
+    {
+      "text_id": "txt-006",
+      "original_text": "限时优惠",
+      "translated_text": "",
+      "start_time": 5.0,
+      "end_time": 6.0,
+      "bounding_box": [
+        0.0484,
+        0.1694,
+        0.1977,
+        0.0931
+      ],
+      "polygon": [
+        [
+          0.0484,
+          0.1694
+        ],
+        [
+          0.2461,
+          0.1694
+        ],
+        [
+          0.2461,
+          0.2625
+        ],
+        [
+          0.0484,
+          0.2625
+        ]
+      ],
+      "track_id": "track-006",
+      "ocr_confidence": 0.9956,
+      "text_classification": "PROMOTIONAL_OVERLAY"
+    },
+    {
+      "text_id": "txt-007",
+      "original_text": "净含量：500ml",
+      "translated_text": "",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.4242,
+        0.6153,
+        0.1461,
+        0.0444
+      ],
+      "polygon": [
+        [
+          0.4242,
+          0.6153
+        ],
+        [
+          0.5703,
+          0.6153
+        ],
+        [
+          0.5703,
+          0.6597
+        ],
+        [
+          0.4242,
+          0.6597
+        ]
+      ],
+      "track_id": "track-007",
+      "ocr_confidence": 0.9969,
+      "text_classification": "PRODUCT_LABEL"
+    },
+    {
+      "text_id": "txt-008",
+      "original_text": "质量很好，值得购买",
+      "translated_text": "",
+      "start_time": 6.0,
+      "end_time": 9.0,
+      "bounding_box": [
+        0.3461,
+        0.8778,
+        0.307,
+        0.0667
+      ],
+      "polygon": [
+        [
+          0.3461,
+          0.8778
+        ],
+        [
+          0.6531,
+          0.8778
+        ],
+        [
+          0.6531,
+          0.9444
+        ],
+        [
+          0.3461,
+          0.9444
+        ]
+      ],
+      "track_id": "track-008",
+      "ocr_confidence": 0.9973,
+      "text_classification": "SUBTITLE"
+    }
+  ],
+  "dropped_flicker": [],
+  "faces_found": 0,
+  "faces_status": "unavailable"
+}

@@ -23,7 +23,11 @@ GARDEN = (AGENT / "ai_clip_studio" / "tests" / "fixtures"
           / "unseen_garden_key.studio.md").read_text(encoding="utf-8")
 
 
-def _stub_tts(flat_lines, job_dir, voice_hints=None, voice_ids=None):
+def _stub_tts(flat_lines, job_dir, voice_hints=None, voice_ids=None,
+              prosody=False):
+    # ``prosody`` accepted and ignored: run_product_job passes it
+    # since the 2026-11-17 phrase-prosody wiring; the stub must keep
+    # the provider's call signature.
     job_dir = Path(job_dir)
     wavs = []
     for i, _line in enumerate(flat_lines):

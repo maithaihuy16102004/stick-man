@@ -1,0 +1,170 @@
+{
+  "chiec_vi_v4": {
+    "video": "Chiếc Ví Trong Mưa v4",
+    "technical": {
+      "status": "TECHNICAL_PASS",
+      "checks": {
+        "video_valid": {
+          "passed": true,
+          "detail": "video stream present, duration=75.458s"
+        },
+        "codec_h264": {
+          "passed": true,
+          "detail": "codec=h264 (expected h264)"
+        },
+        "fps_24": {
+          "passed": true,
+          "detail": "fps=24.0 (expected 24)"
+        },
+        "resolution_1920x1080": {
+          "passed": true,
+          "detail": "resolution=1920x1080 (expected 1920x1080)"
+        },
+        "has_audio": {
+          "passed": true,
+          "detail": "audio streams=1"
+        },
+        "timeline_sync": {
+          "passed": true,
+          "detail": "video=75.458s timeline=75.476s diff=0.018s (tolerance 0.6s)"
+        },
+        "audio_not_cut": {
+          "passed": true,
+          "detail": "all 10 dialogue windows audible (RMS > 0.005); final line ends at 75.48s inside the timeline"
+        },
+        "script_hash_match": {
+          "passed": true,
+          "detail": "script hash matches"
+        },
+        "frames_rendered_real": {
+          "passed": true,
+          "detail": "motion report total_frames=1811, expected round(75.458s x 24.0fps)=1811"
+        },
+        "pipeline_no_errors": {
+          "passed": true,
+          "detail": "no pipeline errors"
+        }
+      }
+    },
+    "creative_advisory": {
+      "status": "CREATIVE_FAIL",
+      "scores": {
+        "character_art": 7.0,
+        "environment_art": 7.0,
+        "cinematography": 8.0,
+        "animation_quality": 7.0,
+        "acting_expressions": 7.0,
+        "visual_storytelling": 8.0,
+        "composition": 7.0,
+        "lighting": 7.0,
+        "audio_experience": 7.0,
+        "subtitle_readability": 9.0
+      },
+      "weighted_total": 7.36,
+      "reasons": {
+        "character_art": "frame inspection(s) present",
+        "environment_art": "frame inspection(s) present",
+        "cinematography": "shot list + contact sheet present",
+        "animation_quality": "frame inspection(s) present",
+        "acting_expressions": "frame inspection(s) present",
+        "visual_storytelling": "hook/twist/payoff beats present",
+        "composition": "frame inspection(s) present",
+        "lighting": "frame inspection(s) present",
+        "audio_experience": "audio evidence present",
+        "subtitle_readability": "font sizes + line counts present",
+        "_gate": "weighted total 7.36 (need >= 8.0)"
+      },
+      "capped": {}
+    },
+    "verdict": {
+      "verdict": "TECHNICAL_PASS_CREATIVE_FAIL",
+      "technical_status": "TECHNICAL_PASS",
+      "creative_status": "CREATIVE_FAIL",
+      "draft_passed_qa": false
+    }
+  },
+  "eiffel_v5": {
+    "video": "Eiffel v5",
+    "technical": {
+      "status": "TECHNICAL_PASS",
+      "checks": {
+        "video_valid": {
+          "passed": true,
+          "detail": "video stream present, duration=21.417s"
+        },
+        "codec_h264": {
+          "passed": true,
+          "detail": "codec=h264 (expected h264)"
+        },
+        "fps_24": {
+          "passed": true,
+          "detail": "fps=24.0 (expected 24)"
+        },
+        "resolution_1920x1080": {
+          "passed": true,
+          "detail": "resolution=1920x1080 (expected 1920x1080)"
+        },
+        "has_audio": {
+          "passed": true,
+          "detail": "audio streams=1"
+        },
+        "timeline_sync": {
+          "passed": true,
+          "detail": "video=21.417s timeline=21.404s diff=0.013s (tolerance 0.6s)"
+        },
+        "audio_not_cut": {
+          "passed": true,
+          "detail": "all 5 dialogue windows audible (RMS > 0.005); final line ends at 21.40s inside the timeline"
+        },
+        "script_hash_match": {
+          "passed": true,
+          "detail": "script hash matches"
+        },
+        "frames_rendered_real": {
+          "passed": true,
+          "detail": "motion report total_frames=514, expected round(21.417s x 24.0fps)=514"
+        },
+        "pipeline_no_errors": {
+          "passed": true,
+          "detail": "no pipeline errors"
+        }
+      }
+    },
+    "creative_advisory": {
+      "status": "CREATIVE_FAIL",
+      "scores": {
+        "character_art": 7.0,
+        "environment_art": 7.0,
+        "cinematography": 8.0,
+        "animation_quality": 8.0,
+        "acting_expressions": 7.0,
+        "visual_storytelling": 8.0,
+        "composition": 7.0,
+        "lighting": 7.0,
+        "audio_experience": 7.0,
+        "subtitle_readability": 9.0
+      },
+      "weighted_total": 7.48,
+      "reasons": {
+        "character_art": "frame inspection(s) present",
+        "environment_art": "frame inspection(s) present",
+        "cinematography": "shot list + contact sheet present",
+        "animation_quality": "frame inspection(s) present",
+        "acting_expressions": "frame inspection(s) present",
+        "visual_storytelling": "hook/twist/payoff beats present",
+        "composition": "frame inspection(s) present",
+        "lighting": "frame inspection(s) present",
+        "audio_experience": "audio evidence present",
+        "subtitle_readability": "font sizes + line counts present",
+        "_gate": "weighted total 7.48 (need >= 8.0)"
+      },
+      "capped": {}
+    },
+    "verdict": {
+      "verdict": "TECHNICAL_PASS_CREATIVE_FAIL",
+      "technical_status": "TECHNICAL_PASS",
+      "creative_status": "CREATIVE_FAIL",
+      "draft_passed_qa": false
+    }
+  }
+}

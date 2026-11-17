@@ -1,0 +1,317 @@
+{
+  "source": "v3 render (ai_clip_studio.animation.character_art v3, male, front, neutral)",
+  "render_file": "/home/hatch/workspace/acceptance_loop/stickman_v4/v3_single_front.png",
+  "nominal_H": 774,
+  "total_height_px": 746.9,
+  "head_ratio_measured": 0.1544,
+  "head_ratio_nominal": 0.146,
+  "head": {
+    "centre_px": [
+      511.5,
+      183.8
+    ],
+    "radius_px": 57.7,
+    "diameter_px": 115.3,
+    "diameter_frac_of_total_height": 0.1544,
+    "top_y": 129,
+    "bottom_y": 241.5,
+    "fit_median_resid_px": 1.29
+  },
+  "outline": {
+    "head_outline_thickness_median_px": 14.0,
+    "head_outline_thickness_frac_of_total_height": 0.0187
+  },
+  "eyes": {
+    "count": 2,
+    "left": {
+      "w_px": 11,
+      "h_px": 19,
+      "centre_px": [
+        493.0,
+        183.0
+      ],
+      "w_frac_of_head_r": 0.191,
+      "h_frac_of_head_r": 0.329
+    },
+    "right": {
+      "w_px": 11,
+      "h_px": 19,
+      "centre_px": [
+        530.0,
+        183.0
+      ],
+      "w_frac_of_head_r": 0.191,
+      "h_frac_of_head_r": 0.329
+    },
+    "centre_distance_px": 37.0,
+    "centre_distance_frac_of_head_r": 0.642,
+    "inner_gap_px": 26,
+    "y_offset_from_head_centre_px": -0.8,
+    "y_offset_frac_of_head_r": -0.014
+  },
+  "mouth": {
+    "w_px": 18,
+    "h_px": 6,
+    "centre_px": [
+      511.5,
+      210.5
+    ],
+    "w_frac_of_head_r": 0.312,
+    "y_offset_from_head_centre_px": 26.7,
+    "y_offset_frac_of_head_r": 0.463,
+    "x_offset_from_head_centre_px": 0.0
+  },
+  "torso": {
+    "shoulder_y": 271,
+    "hip_y": 519,
+    "length_px": 248,
+    "length_frac_of_total_height": 0.332,
+    "width_top_px": 56,
+    "width_top_frac_of_total_height": 0.075,
+    "width_bottom_px": 42,
+    "width_bottom_frac_of_total_height": 0.0562,
+    "widths_by_y": [
+      [
+        286,
+        56
+      ],
+      [
+        294,
+        54
+      ],
+      [
+        302,
+        54
+      ],
+      [
+        310,
+        54
+      ],
+      [
+        318,
+        58
+      ],
+      [
+        326,
+        66
+      ],
+      [
+        334,
+        74
+      ],
+      [
+        342,
+        52
+      ],
+      [
+        350,
+        52
+      ],
+      [
+        358,
+        52
+      ],
+      [
+        366,
+        50
+      ],
+      [
+        374,
+        50
+      ],
+      [
+        382,
+        50
+      ],
+      [
+        390,
+        50
+      ],
+      [
+        398,
+        48
+      ],
+      [
+        406,
+        48
+      ],
+      [
+        414,
+        48
+      ],
+      [
+        422,
+        48
+      ],
+      [
+        430,
+        46
+      ],
+      [
+        438,
+        46
+      ],
+      [
+        446,
+        46
+      ],
+      [
+        454,
+        46
+      ],
+      [
+        462,
+        46
+      ],
+      [
+        470,
+        44
+      ],
+      [
+        478,
+        44
+      ],
+      [
+        486,
+        44
+      ],
+      [
+        494,
+        44
+      ],
+      [
+        502,
+        42
+      ],
+      [
+        510,
+        42
+      ]
+    ]
+  },
+  "legs": {
+    "hip_y": 519,
+    "foot_bottom_y": 875.9,
+    "length_px": 356.9,
+    "length_frac_of_total_height": 0.4778,
+    "thickness_median_px": 11.0,
+    "thickness_frac_of_total_height": 0.0147
+  },
+  "arms": {
+    "rig_total_px": 301.9,
+    "rig_total_frac_of_nominal_H": 0.39,
+    "rig_total_frac_of_drawn_H": 0.4041,
+    "thickness_median_px": 11.0,
+    "thickness_frac_of_total_height": 0.0147
+  },
+  "feet": {
+    "width_median_px": 61.0,
+    "width_frac_of_total_height": 0.0817,
+    "height_px": 18.6,
+    "height_frac_of_total_height": 0.0249
+  },
+  "gap_table": [
+    {
+      "item": "headRatio (đầu / chiều cao)",
+      "reference": 0.3388,
+      "v3": 0.1544,
+      "v3_over_ref": 0.456
+    },
+    {
+      "item": "outline đầu (frac H)",
+      "reference": 0.0284,
+      "v3": 0.0187,
+      "v3_over_ref": 0.658
+    },
+    {
+      "item": "mắt: rộng (frac r)",
+      "reference": 0.214,
+      "v3": 0.191,
+      "v3_over_ref": 0.893
+    },
+    {
+      "item": "mắt: cao (frac r)",
+      "reference": 0.488,
+      "v3": 0.329,
+      "v3_over_ref": 0.674
+    },
+    {
+      "item": "mắt: khoảng cách tâm (frac r)",
+      "reference": 0.631,
+      "v3": 0.642,
+      "v3_over_ref": 1.017
+    },
+    {
+      "item": "mắt: y offset vs tâm đầu (frac r)",
+      "reference": 0.014,
+      "v3": -0.014,
+      "v3_over_ref": -1.0
+    },
+    {
+      "item": "miệng: rộng (frac r)",
+      "reference": 0.252,
+      "v3": 0.312,
+      "v3_over_ref": 1.238
+    },
+    {
+      "item": "miệng: y offset vs tâm đầu (frac r)",
+      "reference": 0.362,
+      "v3": 0.463,
+      "v3_over_ref": 1.279
+    },
+    {
+      "item": "thân: dài (frac H)",
+      "reference": 0.2313,
+      "v3": 0.332,
+      "v3_over_ref": 1.435
+    },
+    {
+      "item": "thân: rộng trên (frac H)",
+      "reference": 0.0685,
+      "v3": 0.075,
+      "v3_over_ref": 1.095
+    },
+    {
+      "item": "thân: rộng dưới (frac H)",
+      "reference": 0.0866,
+      "v3": 0.0562,
+      "v3_over_ref": 0.649
+    },
+    {
+      "item": "chân: dài (frac H)",
+      "reference": 0.4289,
+      "v3": 0.4778,
+      "v3_over_ref": 1.114
+    },
+    {
+      "item": "chân: dày (frac H)",
+      "reference": 0.0258,
+      "v3": 0.0147,
+      "v3_over_ref": 0.57
+    },
+    {
+      "item": "tay: dài tổng (frac H)",
+      "reference": 0.2849,
+      "v3": 0.4041,
+      "v3_over_ref": 1.418
+    },
+    {
+      "item": "tay/chân: dày (frac H)",
+      "reference": 0.0258,
+      "v3": 0.0147,
+      "v3_over_ref": 0.57
+    },
+    {
+      "item": "bàn chân: rộng (frac H)",
+      "reference": 0.125,
+      "v3": 0.0817,
+      "v3_over_ref": 0.654
+    },
+    {
+      "item": "bàn chân: cao (frac H)",
+      "reference": 0.054,
+      "v3": 0.0249,
+      "v3_over_ref": 0.461
+    }
+  ]
+}
