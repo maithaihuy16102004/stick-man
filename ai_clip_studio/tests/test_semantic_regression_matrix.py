@@ -856,10 +856,13 @@ class TestETestUnseenScriptEndToEnd(unittest.TestCase):
             self.assertTrue(check.passed, check.detail)
 
     def test_compile_counts(self):
-        self.assertEqual(len(self.events), 11)
-        self.assertEqual(len(self.unsupported), 1)
-        self.assertIn("đọc thư",
-                      self.unsupported[0]["directive_text"])
+        # Round 27: 15 events, 0 unsupported. The clause splitter
+        # turns "dừng lại, lấy chìa khóa" into STOP + TAKE_OUT and
+        # "chạy tới chòi lá, tay cầm bức thư" into RUN + HOLD; the
+        # Phase-2 READ vocabulary + FACE_SHIFT close the old "đọc
+        # thư" gap ("đọc thư, mỉm cười" -> READ + FACE_SHIFT).
+        self.assertEqual(len(self.events), 15)
+        self.assertEqual(len(self.unsupported), 0)
 
     def test_scene_graph_validates(self):
         validate_or_raise(self.graph)
@@ -867,7 +870,14 @@ class TestETestUnseenScriptEndToEnd(unittest.TestCase):
         self.assertEqual(len(self.graph["shots"]), 5)
         self.assertEqual(len(self.graph["characters"]), 2)
         self.assertEqual(len(self.graph["props"]), 2)
-        key_take = self.graph["events"]["SC01_SH02_ACT01"]
+        # The take-from-pocket event is found by semantic type, not
+        # by hardcoded action id: the Round-27 clause splitter puts
+        # the STOP ("dừng lại") first in the shot, so the take is
+        # no longer ACT01.
+        key_takes = [ev for ev in self.graph["events"].values()
+                     if ev["semantic_type"] == "TAKE_FROM_POCKET"]
+        self.assertEqual(len(key_takes), 1)
+        key_take = key_takes[0]
         self.assertEqual(key_take["semantic_type"],
                          "TAKE_FROM_POCKET")
         self.assertEqual(key_take["verb"], "TAKE_OUT")

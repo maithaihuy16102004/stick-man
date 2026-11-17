@@ -759,6 +759,34 @@ class TestEnrichmentOverlay(unittest.TestCase):
         self.assertEqual(blocks["actions"][0]["type"], "wave")
         self.assertEqual(blocks["actions"][0]["char"], "CHAR_HERO")
 
+    def test_apply_enrichment_reference_popups_ground_truth(self):
+        package, context = _adapt_document(StubDoc(_new_doc()))
+        model = {
+            "reference_popups": [
+                {"line_index": 1, "trigger": "bước ra phố",
+                 "query": "old town street Vietnam",
+                 "caption": "Phố cổ"},
+                {"line_index": 1, "trigger": "bước ra phố",
+                 "query": "duplicate query"},
+                {"line_index": 2, "trigger": "kim tự tháp",
+                 "query": "pyramids"},
+                {"line_index": 9, "trigger": "phố",
+                 "query": "street"},
+            ],
+        }
+        cleaned, dropped = validate_trait_blocks(model)
+        _apply_enrichment(package, cleaned, "gemini-test",
+                          {"total_tokens": 9}, context, dropped)
+        popups = package.get("gemini_reference_popups")
+        self.assertEqual(len(popups), 1)
+        self.assertEqual(popups[0]["line_index"], 1)
+        self.assertEqual(popups[0]["query"], "old town street Vietnam")
+        self.assertEqual(popups[0]["source"], "gemini")
+        joined = " ".join(package["trait_blocks"]["dropped"])
+        self.assertIn("second reference pop-up", joined)
+        self.assertIn("is not in line 2", joined)
+        self.assertIn("not a real line", joined)
+
     def test_enrichment_cache_helpers(self):
         _clear_enrichment_cache()
         _cache_enrichment("h1", {"label": "gemini"})

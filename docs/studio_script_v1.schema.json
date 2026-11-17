@@ -518,6 +518,13 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "aliases": {
+          "description": "Alternate spoken forms of the place name, matched by the deterministic pop-up pass.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "required": [
