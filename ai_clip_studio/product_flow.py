@@ -60,6 +60,7 @@ from .audio_events import (
     AudioEvent,
     audio_event_to_synth_job,
     build_shot_clock,
+    load_meme_catalog,
     plan_audio_events,
     resolve_mix_gains,
     resolve_v1_cues,
@@ -74,6 +75,13 @@ from .production_errors import (
     ProductionError, check_compile_outcome, classify_unsupported,
     wrap_exception)
 from .prop_system import ForbiddenPropTransition, SemanticPropTracker
+from .reference_crawl import fetch_reference
+from .reference_popups import (
+    popup_point_events,
+    resolve_shot_popups,
+    resolve_speaker_ids,
+)
+from .costume_system import resolve_package_costumes
 from .scene_graph import (
     GraphValidationError, build_scene_graph, validate_or_raise)
 from .product_renderer import (
@@ -512,6 +520,16 @@ def _placed_stem(placements: list[tuple[Path, float, float]],
 # A standstill records 2 strikes (one per foot at the first frame);
 # a real walk needs at least 3 before any footstep sound is placed.
 FOLEY_FOOTSTEP_MIN_STRIKES = 3
+# R24 (R23-D3): the >=3-strike gate alone cannot tell a walk from a
+# long idle hold -- the idle sway lifts and replants each foot, so
+# a 5.9 s standing hold records 3-4 strikes per character and the
+# ECU/hold shots gained phantom footsteps (Loop 02 #21 0->6, #26
+# 10). A footstep sounds only when the foot TRAVELS: the largest
+# same-foot replant displacement in the shot must reach this many
+# staging-plane px. Measured on R23 Loop 02 renders: sway replants
+# move <=1.3 px; real strides move >=32.6 px (walks 33-373 px).
+# 15 px sits in the empty band between the two populations.
+FOLEY_FOOTSTEP_MIN_TRAVEL_PX = 15.0
 # Deterministic footstep variants, cycled so consecutive steps do
 # not sound identical. Seeds are fixed: the same job re-renders the
 # same sounds.
@@ -534,13 +552,43 @@ FOLEY_HEADROOM_MARGIN_DB = 0.5
 FOLEY_HEADROOM_MAX_DB = 3.0
 
 
+def _footfalls_travelled(char_falls) -> bool:
+    """True when a character's strikes include a travelling step:
+    some foot replanted at least FOLEY_FOOTSTEP_MIN_TRAVEL_PX from
+    its previous plant. Falls arrive time-ordered (footfall_times
+    sorts by time); same-foot consecutive pairs are the strides.
+    A character whose falls carry no x (foreign/legacy reports)
+    keeps the legacy behaviour (travel assumed) -- the gate only
+    silences measured in-place replants, never unmeasured motion.
+    """
+    per_foot: dict[str, list[float]] = {}
+    saw_x = False
+    for fall in char_falls:
+        try:
+            x = float(fall.get("x"))
+        except (TypeError, ValueError):
+            continue
+        saw_x = True
+        per_foot.setdefault(str(fall.get("foot")), []).append(x)
+    if not saw_x:
+        return True
+    for xs in per_foot.values():
+        for a, b in zip(xs, xs[1:]):
+            if abs(b - a) >= FOLEY_FOOTSTEP_MIN_TRAVEL_PX:
+                return True
+    return False
+
+
 def footstep_placements(shot_reports, shots):
     """Absolute-time footstep placements from rendered shot reports.
 
     ``shot_reports`` are _render_shot reports (``footfalls`` per
     character, shot-relative times); ``shots`` is the plan list the
     audio clock was built from. Only characters with at least
-    FOLEY_FOOTSTEP_MIN_STRIKES in a shot contribute. A shot whose
+    FOLEY_FOOTSTEP_MIN_STRIKES in a shot contribute, and only when
+    their feet travelled (R24 travel gate: the largest same-foot
+    replant displacement reaches FOLEY_FOOTSTEP_MIN_TRAVEL_PX --
+    idle sway replants in place and stays silent). A shot whose
     plan carries a locomotion direction but recorded too few
     strikes is reported unresolved — no footsteps are invented
     for it.
@@ -563,8 +611,13 @@ def footstep_placements(shot_reports, shots):
         for fall in falls:
             by_char.setdefault(str(fall.get("character")), []).append(fall)
         placed = 0
+        suppressed_sway = 0
         for char, char_falls in sorted(by_char.items()):
             if len(char_falls) < FOLEY_FOOTSTEP_MIN_STRIKES:
+                continue
+            if not _footfalls_travelled(char_falls):
+                # Idle sway: 3+ contact runs, no travelling step.
+                suppressed_sway += len(char_falls)
                 continue
             for fall in char_falls:
                 placements.append((round(starts[index]
@@ -574,7 +627,8 @@ def footstep_placements(shot_reports, shots):
                 placed += 1
         per_shot[int(index)] = {
             "strikes": {c: len(v) for c, v in by_char.items()},
-            "placed": placed}
+            "placed": placed,
+            "suppressed_sway": suppressed_sway}
         plan = shots[index] if index < len(shots) else {}
         if (plan.get("locomotion_direction") is not None
                 and placed == 0):
@@ -790,13 +844,97 @@ def sync_foley_footsteps(job_dir: Path, shot_reports, shots,
     return report
 
 
+def _load_default_meme_catalog() -> tuple[dict | None, Path | None, str]:
+    """The wired-in meme catalog (Round 26): ``assets/memes_vn/``
+    at the repository root, next to the ``ai_clip_studio`` package
+    (the same layout the old ``D:/Agent/assets/memes`` catalog
+    used). Returns ``(catalog, meme_dir, status)``: status is
+    ``loaded(n)``, ``missing`` (no catalog file — memes stay
+    unrendered, exactly as before) or ``invalid`` (unreadable
+    JSON — likewise). A meme problem never fails a job.
+    """
+    catalog_path = (Path(__file__).resolve().parent.parent
+                    / "assets" / "memes_vn" / "catalog.json")
+    if not catalog_path.is_file():
+        return None, None, "missing"
+    try:
+        catalog = load_meme_catalog(catalog_path)
+    except Exception:
+        return None, None, "invalid"
+    if not isinstance(catalog, dict) \
+            or not isinstance(catalog.get("memes"), list):
+        return None, None, "invalid"
+    return catalog, catalog_path.parent, \
+        f"loaded({len(catalog['memes'])})"
+
+
+def _reference_cache_dir() -> Path:
+    """Shared crawl cache: ``assets/reference_cache/`` at the repo
+    root, next to the ``ai_clip_studio`` package (same layout as
+    the meme catalog). The cache manifest records each asset's
+    license/author/page URL for human review before publish."""
+    return (Path(__file__).resolve().parent.parent
+            / "assets" / "reference_cache")
+
+
+def _popup_pop_segments(records: list[dict], shots: list[dict],
+                        mix_gains: dict | None) -> list[dict]:
+    """Pop SFX segments for resolved reference pop-ups.
+
+    One pop at each card's appearance (shot start + window start,
+    the same window the renderer shows the card in). The dict
+    shape matches resolve_v1_cues segments so the mixer, the
+    combined-events report and the unified timeline all consume
+    it unchanged. Gain follows the V1 pattern: synthesis base
+    gain plus the script's foley-bus offset from SPEC defaults.
+    """
+    spec = SYNTHESIS_MAP["pop"]
+    bus_gains = (mix_gains or {}).get("bus_gains") or {}
+    foley_default = SPEC_AUDIO_DEFAULTS["foley_gain_db"]
+    gain = round(spec["base_gain_db"]
+                 + (bus_gains.get("foley_gain_db", foley_default)
+                    - foley_default), 2)
+    duration = spec["duration_default"]
+    segments = []
+    for rec in records or []:
+        idx = rec.get("shot_index")
+        window = rec.get("window")
+        if not isinstance(idx, int) or idx < 0 or idx >= len(shots) \
+                or not window:
+            continue
+        at = round(float(shots[idx].get("start_sec", 0.0))
+                   + float(window[0]), 3)
+        shot = shots[idx]
+        segments.append({
+            "event_type": "popup_pop",
+            "at_seconds": at,
+            "end_seconds": round(at + duration, 3),
+            "duration": duration,
+            "sfx": "POP",
+            "category": "foley",
+            "gain_db": gain,
+            "synth_kind": "pop",
+            "method": spec["method"],
+            "cue_name": "Reference pop-up: {}".format(
+                rec.get("query") or ""),
+            "cue_id": "POPUP_L{}".format(rec.get("line_index")),
+            "scene": shot.get("scene_number", shot.get("scene")),
+            "shot_id": shot.get("directive_shot_id"),
+            "anchor_method": "popup_window",
+            "anchor_event_id": None,
+            "source": "reference_popup",
+        })
+    return segments
+
+
 def _mix_audio_stems(job_dir: Path, timeline_entries: list[dict],
                      total_sec: float,
                      rain_spans: list[tuple[float, float]] | None,
                      segments: list[dict], beds: list[dict],
                      mix_gains: dict | None,
                      none_spans: dict, *,
-                     end_card_span: tuple[float, float] | None = None
+                     end_card_span: tuple[float, float] | None = None,
+                     meme_placements: list[dict] | None = None,
                      ) -> tuple[Path, dict]:
     """Stem-based mix (Stage 3): voice stems (dialogue/narration) +
     synthesised foley segments + ambience beds + music pads, each a
@@ -904,6 +1042,19 @@ def _mix_audio_stems(job_dir: Path, timeline_entries: list[dict],
         else:
             ambience_placements.append(placed)
     ambience_placements.extend(rain_placements)
+    # Meme placements (Round 26): catalog mp3 files placed on
+    # their own stem. A missing file is skipped and counted, never
+    # substituted; the restraint loop below measures the memes
+    # stem like every other non-voice stem.
+    meme_file_placements: list[tuple[Path, float, float]] = []
+    for _m in meme_placements or []:
+        _mp = Path(str(_m.get("path", "")))
+        if not _mp.is_file():
+            skipped += 1
+            continue
+        meme_file_placements.append((
+            _mp, float(_m.get("gain_db", -12.0)),
+            float(_m.get("at_seconds", 0.0))))
     ambience_mute = [(float(a), float(b)) for a, b in
                      (none_spans.get("ambience") or [])]
     bgm_mute = [(float(a), float(b)) for a, b in
@@ -940,12 +1091,18 @@ def _mix_audio_stems(job_dir: Path, timeline_entries: list[dict],
                 total_sec, audio_dir / "music.wav",
                 duck_windows=windows, duck_db=duck_db,
                 mute_windows=bgm_mute)
+        if meme_file_placements:
+            built["memes.wav"] = _placed_stem(
+                [(p, g + extra_att.get("memes.wav", 0.0), d)
+                 for p, g, d in meme_file_placements],
+                total_sec, audio_dir / "memes.wav")
         return built
 
     def build_master(non_voice: dict[str, Path]) -> Path:
         mix_inputs = voice_paths + [non_voice[k] for k in
                                     ("foley.wav", "ambience.wav",
-                                     "music.wav") if k in non_voice]
+                                     "music.wav", "memes.wav")
+                                    if k in non_voice]
         if not mix_inputs:
             raise RuntimeError("no audio inputs to mix")
         inputs: list[str] = []
@@ -1033,6 +1190,21 @@ def _mix_audio_stems(job_dir: Path, timeline_entries: list[dict],
                 "peak_db": peak,
                 "likely_inaudible": (peak is not None
                                      and peak < -45.0)})
+    meme_events: list[dict] = []
+    memes_path = non_voice.get("memes.wav")
+    if memes_path is not None:
+        for _m in meme_placements or []:
+            _at = float(_m.get("at_seconds") or 0.0)
+            _dur = _m.get("duration")
+            _end = _at + (float(_dur) if _dur else 5.0)
+            _peak = _peak_db_window(memes_path, _at, _end)
+            meme_events.append({
+                "meme_id": _m.get("meme_id"),
+                "cue_id": _m.get("cue_id"),
+                "at_seconds": _at, "end_seconds": _end,
+                "peak_db": _peak,
+                "likely_inaudible": (_peak is not None
+                                     and _peak < -45.0)})
     gap_windows: list[tuple[float, float]] = []
     cursor = 0.0
     for a, b in sorted(windows):
@@ -1050,6 +1222,9 @@ def _mix_audio_stems(job_dir: Path, timeline_entries: list[dict],
         "foley_events": foley_events,
         "foley_inaudible_cue_ids": [
             e["cue_id"] for e in foley_events if e["likely_inaudible"]],
+        "meme_events": meme_events,
+        "meme_inaudible_ids": [
+            e["meme_id"] for e in meme_events if e["likely_inaudible"]],
         "music_gap_db": music_gap_db,
         "music_gap_windows": len(gap_windows),
         "music_audible_in_gaps": (
@@ -1095,7 +1270,8 @@ def _mix_audio(job_dir: Path, timeline_entries: list[dict],
                beds: list[dict] | None = None,
                mix_gains: dict | None = None,
                none_spans: dict | None = None,
-               end_card_span: tuple[float, float] | None = None
+               end_card_span: tuple[float, float] | None = None,
+               meme_placements: list[dict] | None = None,
                ) -> tuple[Path, dict]:
     """Mix voice wavs at their timeline offsets plus synthesised
     stems. Contract: returns (mix_path, measurements); the mix is
@@ -1108,15 +1284,17 @@ def _mix_audio(job_dir: Path, timeline_entries: list[dict],
     Old-style calls (no keyword arguments) take the legacy path
     (voice + optional per-span rain beds, unchanged). Calls with stem
     data (stage 8) take the stem-based path: dialogue/narration/foley/
-    ambience/music stems, ducking, restraint re-mix and the master
+    ambience/music/memes stems, ducking, restraint re-mix and the master
     limiter (see _mix_audio_stems)."""
-    if segments is None and beds is None and mix_gains is None:
+    if segments is None and beds is None and mix_gains is None \
+            and meme_placements is None:
         return _mix_audio_legacy(job_dir, timeline_entries,
                                  total_sec, rain_spans)
     return _mix_audio_stems(job_dir, timeline_entries, total_sec,
                             rain_spans, segments or [], beds or [],
                             mix_gains, none_spans or {},
-                            end_card_span=end_card_span)
+                            end_card_span=end_card_span,
+                            meme_placements=meme_placements)
 
 
 def build_contact_sheet(frames: list[str], out_path: Path,
@@ -1678,9 +1856,14 @@ def run_product_job(script_text: str, job_dir: Path, *,
         voice_ids = {c["name"]: c.get("voice_id", "")
                      for c in package["characters"]}
         try:
+            # Phrase prosody is ON by default (Mai's 2026-11-17
+            # order: human emotion and emphasis, never flat NPC
+            # intonation). A job opts out with voice_prosody=False.
             wavs = tts_cli_provider(flat_lines, job_dir,
                                     voice_hints=hints,
-                                    voice_ids=voice_ids)
+                                    voice_ids=voice_ids,
+                                    prosody=bool(job.config.get(
+                                        "voice_prosody", True)))
         except RuntimeError as exc:
             raise RuntimeError(
                 f"Vietnamese TTS failed: {exc} — the pipeline never "
@@ -1731,6 +1914,50 @@ def run_product_job(script_text: str, job_dir: Path, *,
         stage("audio_timeline", "done",
               f"total {timeline.total_duration_sec:.2f}s, all lines "
               f"measured, no truncation (guard: voice <= timeline)")
+
+        # --- 6b. Reference pop-ups (crawl feature) -------------------
+        # Gemini's line-keyed decisions (package["gemini_reference_
+        # popups"], only present when enrichment ran) resolve to
+        # shot-keyed records with crawled images, against the REAL
+        # shot plan above (shot text/start/duration are measured).
+        # A decision that does not survive validation, or whose
+        # crawl finds nothing, drops with a recorded reason --
+        # never a substitute image, never a failed job. The
+        # records attach to the package for the renderer (card),
+        # stage 7a (POINT events) and the audio stage (pop SFX).
+        _gemini_popups = package.get("gemini_reference_popups") or []
+        _popup_records: list[dict] = []
+        _popup_dropped: list[dict] = []
+        if _gemini_popups:
+            _popup_records, _popup_dropped = resolve_shot_popups(
+                _gemini_popups, shots, fetch_fn=fetch_reference,
+                cache_dir=_reference_cache_dir())
+        package["reference_popups"] = _popup_records
+        (job_dir / "reference_popups.json").write_text(json.dumps(
+            {"records": _popup_records, "dropped": _popup_dropped,
+             "decisions": len(_gemini_popups)},
+            indent=2, ensure_ascii=False), encoding="utf-8")
+        stage("reference_popups", "done",
+              f"{len(_popup_records)} cards, "
+              f"{len(_popup_dropped)} dropped, "
+              f"{len(_gemini_popups)} Gemini decisions")
+
+        # --- 6c. Costume states (costume system) ---------------------
+        # Per-shot costume resolution over the directive order, from
+        # the same pure function the planner uses to attach art
+        # specs to shots: states, transitions and gaps are recorded
+        # for the job report. A gap (unresolvable change, missing
+        # state, undeclared variant, unmapped art slot) is reported
+        # here, never silently substituted in the render.
+        _costume_plan = resolve_package_costumes(package)
+        (job_dir / "costume_states.json").write_text(json.dumps(
+            {"states": _costume_plan["states"],
+             "transitions": _costume_plan["transitions"],
+             "gaps": _costume_plan["gaps"]},
+            indent=2, ensure_ascii=False), encoding="utf-8")
+        stage("costume_states", "done",
+              f"{len(_costume_plan['states'])} characters with "
+              f"variants, {len(_costume_plan['gaps'])} gaps")
 
         # --- 7a. Action compilation (W4: real spans, authoritative) --
         # The stage-5 animation plan used estimated durations; this
@@ -1800,6 +2027,24 @@ def run_product_job(script_text: str, job_dir: Path, *,
             except ProductionError as exc:
                 _compile_error = str(exc)
                 _compile_exc = exc
+        if _compile_error is None and _popup_records:
+            # Reference pop-up POINT events: appended AFTER the
+            # scene graph was built and validated from the
+            # compiled events alone (the graph never sees the
+            # REFERENCE_POPUP marker target), but BEFORE the
+            # authoritative record below, so action_events.json
+            # and the renderer both carry them. The synthesis has
+            # the same image/window guards as the renderer card,
+            # so a gesture can never point at an absent card.
+            # Shots carry speaker NAMES; POINT events need character
+            # IDs (the renderer groups by ID -- a name actor_id
+            # resolves to nothing and the gesture never renders).
+            _speaker_ids = resolve_speaker_ids(
+                shots, package.get("characters") or [])
+            _shot_starts = {i: float(s.get("start_sec", 0.0))
+                            for i, s in enumerate(shots)}
+            _events = _events + popup_point_events(
+                _popup_records, shots, _speaker_ids, _shot_starts)
         package["compiled_actions"] = {
             "events": _events, "unsupported": _unsupported,
             "spans_supplied": bool(_spans),
@@ -1912,7 +2157,13 @@ def run_product_job(script_text: str, job_dir: Path, *,
             visual_events = [
                 v for v in visual_events
                 if not _none_flags.get(v.get("scene"), {}).get("sfx")]
-        events = plan_audio_events(visual_events, script_text=script_text)
+        # Meme catalog (Round 26): wired in so explicit script
+        # MEME cues render; missing/invalid keeps the historical
+        # no-meme behaviour (see _load_default_meme_catalog).
+        _meme_catalog, _meme_dir, _meme_status = \
+            _load_default_meme_catalog()
+        events = plan_audio_events(visual_events, script_text=script_text,
+                                   meme_catalog=_meme_catalog)
         deduped = dedupe_audio_events(events.events)
         # V1 cues -> timed synthesis jobs on the measured clock
         # (Stage 3): triggers resolve here, never from planner data.
@@ -1924,13 +2175,28 @@ def run_product_job(script_text: str, job_dir: Path, *,
             timeline_entries=timeline_entries, rainy_scenes=rainy_scenes,
             script_text=script_text,
             compiled_events=(package.get("compiled_actions") or {}
-                             ).get("events"))
+                             ).get("events"),
+            meme_catalog=_meme_catalog, meme_dir=_meme_dir)
         mix_gains = v1_report["mix_gains"]
         # Legacy planned events render too (previously plan-only):
         # map them to synthesis jobs. A V1 cue wins a collision
         # (same event at the same rounded time) because its trigger
         # is specific; the legacy duplicate is recorded, not doubled.
         v1_segments = list(v1_report["segments"])
+        # Reference pop-up pops: one synth pop at each card's
+        # appearance, shaped exactly like a V1 segment so the
+        # mixer, the combined report and the timeline builder
+        # consume it unchanged. The segments ALSO join the
+        # resolution report: the isolation audit reads
+        # v1_cue_resolution.segments to decide which scenes may
+        # carry foley, and pops absent from it fail foley_silence
+        # checks on scenes whose only foley is the pop.
+        _popup_segments = _popup_pop_segments(
+            package.get("reference_popups") or [], shots, mix_gains)
+        v1_segments.extend(_popup_segments)
+        if _popup_segments:
+            v1_report["segments"] = (
+                list(v1_report["segments"]) + _popup_segments)
         v1_keys = {(s["event_type"], round(s["at_seconds"], 1))
                    for s in v1_segments}
         legacy_segments: list[dict] = []
@@ -1972,6 +2238,7 @@ def run_product_job(script_text: str, job_dir: Path, *,
             legacy_beds = kept_beds
         segments = v1_segments + legacy_segments
         beds = list(v1_report["beds"]) + legacy_beds
+        meme_placements = list(v1_report.get("meme_segments") or [])
         # Combined AudioEvent plan for the report: V1 segments carry
         # cue provenance; surviving legacy events keep their shape.
         combined_events: list[AudioEvent] = []
@@ -1995,7 +2262,8 @@ def run_product_job(script_text: str, job_dir: Path, *,
             job_dir, timeline_entries, total_sec, rain_spans,
             segments=segments, beds=beds, mix_gains=mix_gains,
             none_spans=v1_report["none_spans"],
-            end_card_span=_end_span)
+            end_card_span=_end_span,
+            meme_placements=meme_placements)
         # SFX + bed tracks join the unified timeline (segments and
         # beds carry measured times; ids are positional, unique by
         # construction).
@@ -2019,6 +2287,17 @@ def run_product_job(script_text: str, job_dir: Path, *,
                 float(_bed["start"]), _end,
                 {"synth_kind": _bed.get("synth_kind"),
                  "scene": _bed.get("scene")})
+        for _i, _mem in enumerate(meme_placements):
+            _dur = _mem.get("duration")
+            if _dur is None:
+                continue
+            _timeline_builder.add_sfx(
+                f"meme_{_i}", float(_mem["at_seconds"]),
+                float(_mem["at_seconds"]) + float(_dur),
+                {"cue_id": _mem.get("cue_id"),
+                 "cue_name": _mem.get("cue_name"),
+                 "meme_id": _mem.get("meme_id"),
+                 "scene": _mem.get("scene")})
         (job_dir / "audio_plan.json").write_text(json.dumps(
             {"events": events.to_dict(),
              "justification": [
@@ -2036,6 +2315,8 @@ def run_product_job(script_text: str, job_dir: Path, *,
              "blocked": events.blocked_memes,
              "legacy_skipped": legacy_skipped,
              "v1_cue_resolution": v1_report,
+             "meme_catalog": _meme_status,
+             "meme_segments": meme_placements,
              "mix": mix_info, "rainy": bool(rain_spans),
              "rainy_scenes": sorted(rainy_scenes),
              "rain_spans": [[s, e] for s, e in rain_spans]},
@@ -2044,6 +2325,7 @@ def run_product_job(script_text: str, job_dir: Path, *,
               f"{len(combined_events)} SFX events (deduplicated, each "
               f"tied to a real on-screen cue or a scripted V1 cue), "
               f"blocked={len(events.blocked_memes)}, "
+              f"memes={len(meme_placements)} (catalog {_meme_status}), "
               f"V1 cues {v1_report['rendered_cues']}/"
               f"{v1_report['total_cues']} rendered "
               f"({len(v1_report['unmapped_cues'])} unmapped, "

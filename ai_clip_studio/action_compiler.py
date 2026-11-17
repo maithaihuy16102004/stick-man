@@ -134,6 +134,26 @@ ACTION_TYPES = (
     "DODGE", "CHARGE", "FIRE", "HIT_REACT",
     "CRACK", "ACTIVATE", "EMIT",
     "EXPRESSION_HOLD", "BROW_RAISE", "BLINK",
+    # Action-system phase 2 (Round 27, Mai order 2026-11-16): full
+    # fight / acrobatic / manipulation coverage. Every type has a
+    # PRIMITIVE_MAP entry and a renderer dispatch branch -- no dead
+    # verbs. EXCHANGE is deliberately NOT a type: an exchange
+    # expands in the first pass into two strike events (see
+    # _EXCHANGE_PHRASES), so no fabricated directive text is ever
+    # emitted and no exchange primitive can silently idle.
+    "JUMP", "SOMERSAULT", "ROLL", "CLIMB", "FLY", "RIDE",
+    "STEP_BACK", "RETREAT", "TRIP", "FALL", "STAGGER", "LEAD",
+    "HEADBUTT", "PUSH", "GRAB", "GRAPPLE", "GRAPPLED",
+    "IMMOBILIZE", "FREEZE",
+    "TRANSFORM", "VANISH", "APPEAR", "SHRINK_PROP",
+    "EAT", "DRINK", "POUR", "SWEEP", "SLIDE", "TAP",
+    "GENTLE_TOUCH", "TRACE", "GRIND", "STIR", "SPIN_PROP",
+    "SCRATCH", "WIPE", "BRUSH_OFF",
+    "BOW", "KNEEL", "FOLD_ARMS", "HANDS_ON_HIPS", "LAUGH", "CRY",
+    "LIE_DOWN", "CHEER",
+    "EXAMINE", "READ", "GESTURE", "FACE_SHIFT", "PRESENT", "COUNT",
+    "SURROUND",
+    "ADJUST", "BALANCE", "SWALLOW", "FLIP_HAND",
 )
 
 # action_type -> (primitive, default duration sec, completion state)
@@ -205,6 +225,67 @@ PRIMITIVE_MAP = {
     "EXPRESSION_HOLD": ("face_only", 1.0, "EXPRESSION_HELD"),
     "BROW_RAISE": ("face_only", 0.6, "EXPRESSION_HELD"),
     "BLINK": ("face_only", 0.4, "EXPRESSION_HELD"),
+    # Action-system phase 2 (Round 27). Durations are single beats;
+    # a longer fight is several clauses, one beat each. Movers
+    # (JUMP/SOMERSAULT/ROLL/CLIMB/FLY/RIDE/STEP_BACK/RETREAT/
+    # STAGGER/LEAD/SURROUND) report POSITION_REACHED so the renderer
+    # updates the staging tracker; in-place beats report POSE_HELD.
+    "JUMP": ("jump_leap", 1.0, "POSITION_REACHED"),
+    "SOMERSAULT": ("somersault", 1.2, "POSITION_REACHED"),
+    "ROLL": ("roll_tumble", 1.0, "POSITION_REACHED"),
+    "CLIMB": ("climb_steps", 1.6, "POSITION_REACHED"),
+    "FLY": ("fly_hover", 2.0, "POSITION_REACHED"),
+    "RIDE": ("ride_prop", 2.0, "POSITION_REACHED"),
+    "STEP_BACK": ("step_back", 0.8, "POSITION_REACHED"),
+    "RETREAT": ("step_back", 1.6, "POSITION_REACHED"),
+    "TRIP": ("trip_stumble", 0.9, "POSE_HELD"),
+    "FALL": ("fall_down", 1.0, "POSE_HELD"),
+    "STAGGER": ("stagger_walk", 1.4, "POSITION_REACHED"),
+    "LEAD": ("lead_walk", 1.6, "POSITION_REACHED"),
+    "HEADBUTT": ("headbutt", 0.9, "POSE_HELD"),
+    "PUSH": ("push_shove", 1.0, "POSE_HELD"),
+    "GRAB": ("grab_hold", 0.9, "POSE_HELD"),
+    "GRAPPLE": ("grapple_clinch", 1.4, "POSE_HELD"),
+    "GRAPPLED": ("grappled_hold", 1.4, "POSE_HELD"),
+    "IMMOBILIZE": ("immobilize_cast", 1.0, "POSE_HELD"),
+    "FREEZE": ("freeze_hold", 1.0, "POSE_HELD"),
+    "TRANSFORM": ("transform_flash", 1.2, "POSE_HELD"),
+    "VANISH": ("vanish_fade", 0.8, "POSE_HELD"),
+    "APPEAR": ("appear_fade", 0.8, "POSE_HELD"),
+    "SHRINK_PROP": ("shrink_prop", 1.0, "OBJECT_STATE_CHANGED"),
+    "EAT": ("eat_cycle", 1.2, "POSE_HELD"),
+    "DRINK": ("drink_cycle", 1.2, "POSE_HELD"),
+    "POUR": ("pour_liquid", 1.2, "OBJECT_STATE_CHANGED"),
+    "SWEEP": ("sweep_floor", 1.6, "POSE_HELD"),
+    "SLIDE": ("slide_prop", 1.0, "OBJECT_STATE_CHANGED"),
+    "TAP": ("tap_target", 0.9, "POSE_HELD"),
+    "GENTLE_TOUCH": ("gentle_touch", 1.0, "POSE_HELD"),
+    "TRACE": ("trace_mark", 1.2, "OBJECT_STATE_CHANGED"),
+    "GRIND": ("grind_mortar", 1.6, "POSE_HELD"),
+    "STIR": ("stir_pot", 1.6, "POSE_HELD"),
+    "SPIN_PROP": ("spin_prop", 1.2, "POSE_HELD"),
+    "SCRATCH": ("groom_self", 1.0, "POSE_HELD"),
+    "WIPE": ("groom_self", 0.9, "POSE_HELD"),
+    "BRUSH_OFF": ("groom_self", 0.9, "POSE_HELD"),
+    "BOW": ("bow_pose", 1.0, "POSE_HELD"),
+    "KNEEL": ("kneel_pose", 1.0, "POSE_HELD"),
+    "FOLD_ARMS": ("fold_arms", 0.9, "POSE_HELD"),
+    "HANDS_ON_HIPS": ("hands_on_hips", 0.9, "POSE_HELD"),
+    "LAUGH": ("laugh_shake", 1.2, "POSE_HELD"),
+    "CRY": ("cry_shake", 1.4, "POSE_HELD"),
+    "LIE_DOWN": ("lie_down", 1.2, "POSE_HELD"),
+    "CHEER": ("cheer_jump", 1.0, "POSE_HELD"),
+    "EXAMINE": ("examine_lean", 1.2, "GAZE_HELD"),
+    "READ": ("read_pose", 1.4, "GAZE_HELD"),
+    "GESTURE": ("gesture_hand", 1.0, "POSE_HELD"),
+    "FACE_SHIFT": ("face_only", 0.8, "EXPRESSION_HELD"),
+    "PRESENT": ("present_prop", 1.0, "POSE_HELD"),
+    "COUNT": ("count_fingers", 1.0, "POSE_HELD"),
+    "SURROUND": ("surround_stance", 1.6, "POSITION_REACHED"),
+    "ADJUST": ("adjust_clothing", 1.0, "POSE_HELD"),
+    "BALANCE": ("regain_balance", 1.0, "POSE_HELD"),
+    "SWALLOW": ("swallow", 0.6, "POSE_HELD"),
+    "FLIP_HAND": ("flip_hand", 0.8, "POSE_HELD"),
 }
 
 ACTION_DURATIONS = {k: v[1] for k, v in PRIMITIVE_MAP.items()}
@@ -273,7 +354,85 @@ SEMANTIC_TO_COMPILER_VERB = {
     "CHARGE": "CHARGE",
     "FIRE": "FIRE",
     "HIT_REACT": "HIT_REACT",
+    # Action-system phase 2 (Round 27): semantic type == compiler
+    # verb. GESTURE and FACE_SHIFT are deliberately absent (no
+    # SemanticAction type, like POINT and BROW_RAISE): a hand wave
+    # or a face change is not a story state change.
+    "JUMP": "JUMP",
+    "SOMERSAULT": "SOMERSAULT",
+    "ROLL": "ROLL",
+    "CLIMB": "CLIMB",
+    "FLY": "FLY",
+    "RIDE": "RIDE",
+    "STEP_BACK": "STEP_BACK",
+    "RETREAT": "RETREAT",
+    "TRIP": "TRIP",
+    "FALL": "FALL",
+    "STAGGER": "STAGGER",
+    "LEAD": "LEAD",
+    "HEADBUTT": "HEADBUTT",
+    "PUSH": "PUSH",
+    "GRAB": "GRAB",
+    "GRAPPLE": "GRAPPLE",
+    "GRAPPLED": "GRAPPLED",
+    "IMMOBILIZE": "IMMOBILIZE",
+    "FREEZE": "FREEZE",
+    "TRANSFORM": "TRANSFORM",
+    "VANISH": "VANISH",
+    "APPEAR": "APPEAR",
+    "SHRINK_PROP": "SHRINK_PROP",
+    "EAT": "EAT",
+    "DRINK": "DRINK",
+    "POUR": "POUR",
+    "SWEEP": "SWEEP",
+    "SLIDE": "SLIDE",
+    "TAP": "TAP",
+    "GENTLE_TOUCH": "GENTLE_TOUCH",
+    "TRACE": "TRACE",
+    "GRIND": "GRIND",
+    "STIR": "STIR",
+    "SPIN_PROP": "SPIN_PROP",
+    "SCRATCH": "SCRATCH",
+    "WIPE": "WIPE",
+    "BRUSH_OFF": "BRUSH_OFF",
+    "BOW": "BOW",
+    "KNEEL": "KNEEL",
+    "FOLD_ARMS": "FOLD_ARMS",
+    "HANDS_ON_HIPS": "HANDS_ON_HIPS",
+    "LAUGH": "LAUGH",
+    "CRY": "CRY",
+    "LIE_DOWN": "LIE_DOWN",
+    "CHEER": "CHEER",
+    "EXAMINE": "EXAMINE",
+    "READ": "READ",
+    "PRESENT": "PRESENT",
+    "COUNT": "COUNT",
+    "SURROUND": "SURROUND",
+    "ADJUST": "ADJUST",
+    "BALANCE": "BALANCE",
+    "SWALLOW": "SWALLOW",
+    "FLIP_HAND": "FLIP_HAND",
 }
+
+# Phase-2 action types whose semantic type is the type itself
+# (identity mapping in _disambiguate_semantic). Explicit, so a
+# reader can see the set without deriving it from the map; the
+# totality test pins it against SEMANTIC_TO_COMPILER_VERB.
+_PHASE2_IDENTITY_TYPES = frozenset({
+    "JUMP", "SOMERSAULT", "ROLL", "CLIMB", "FLY", "RIDE",
+    "STEP_BACK", "RETREAT", "TRIP", "FALL", "STAGGER", "LEAD",
+    "HEADBUTT", "PUSH", "GRAB", "GRAPPLE", "GRAPPLED",
+    "IMMOBILIZE", "FREEZE",
+    "TRANSFORM", "VANISH", "APPEAR", "SHRINK_PROP",
+    "EAT", "DRINK", "POUR", "SWEEP", "SLIDE", "TAP",
+    "GENTLE_TOUCH", "TRACE", "GRIND", "STIR", "SPIN_PROP",
+    "SCRATCH", "WIPE", "BRUSH_OFF",
+    "BOW", "KNEEL", "FOLD_ARMS", "HANDS_ON_HIPS", "LAUGH", "CRY",
+    "LIE_DOWN", "CHEER",
+    "EXAMINE", "READ", "PRESENT", "COUNT", "SURROUND",
+    "ADJUST", "BALANCE", "SWALLOW",
+    "FLIP_HAND",
+})
 
 FORBIDDEN_SEMANTIC_COMPILATIONS = {
     # The proven contamination pairs: a head bow compiled as a
@@ -526,33 +685,357 @@ _CLASSIFICATION_RULES: list[tuple[str, tuple[str, ...]]] = [
                "chém đứt", "vung kiếm", "vung đao", "vung gậy",
                "vung rìu", "bổ xuống", "bổ kiếm",
                "slash", "slashes", "slashing", "swing the sword",
-               "swing a sword")),
+               "swing a sword", "weapon blows", "exchange blows",
+               "trade blows", "trading blows", "sword blows")),
     ("THRUST", ("đâm kiếm", "đâm giáo", "đâm tới", "đâm thẳng",
                 "đâm mạnh", "thọc kiếm",
                 "thrust", "stab", "stabs", "stabbed", "stabbing", "lunge at")),
     ("THROW", ("ném", "ném mạnh", "ném đá", "ném về phía",
                "ném trúng", "ném đi", "quăng", "quăng mạnh",
-               "throw", "throws", "throwing", "hurl", "toss")),
+               "throw", "throws", "throwing", "thrown",
+               "hurl", "hurls", "toss", "tosses", "tossed")),
     ("BLOCK", ("đỡ đòn", "chặn đòn", "gạt đòn", "đỡ kiếm",
                "chặn kiếm", "giơ tay đỡ", "đưa tay đỡ",
                "dùng khiên đỡ",
                "block", "blocks", "blocked", "blocking", "parry", "parries",
-               "deflect", "deflects")),
+               "deflect", "deflects", "blocks the", "blocks a",
+               "parries the", "parried")),
     ("DODGE", ("né", "né tránh", "né sang", "né đòn", "né khỏi",
                "lách sang", "lách người", "tránh đòn",
                "nghiêng người tránh",
                "dodge", "dodges", "dodged", "dodging", "sidestep",
-               "sidesteps", "duck", "ducks")),
+               "sidesteps", "duck", "ducks", "evades", "evade",
+               "evading", "evaded", "tránh né", "lách mình")),
     ("CHARGE", ("lao tới", "lao vào", "lao lên", "xông tới",
                 "xông vào", "xông lên",
                 "charge", "charges", "charged", "charging", "rush at",
-                "rush forward", "rushes at")),
+                "rush forward", "rushes at", "rushes", "rush",
+                "rushing", "lao ra", "lao xuống", "lao về",
+                "charges forward")),
     ("FIRE", ("bắn", "bắn tên", "bắn ra", "phóng tên", "phóng sét",
               "phóng tia sét", "phóng ra", "phóng điện",
-              "shoot", "shoots", "shooting", "fire a", "fires a")),
+              "shoot", "shoots", "shooting", "fire a", "fires a",
+              "fires", "fired", "firing", "shoots out", "blasts",
+              "blast", "blasting", "zaps", "zap", "takes flight",
+              "took flight")),
+    # --- Action-system phase 2 (Round 27, Mai order 2026-11-16) ---
+    # Ordered most-specific first, BEFORE the generic rules below:
+    # FACE_SHIFT wins over OPEN/CLOSE for "opens/closes eyes",
+    # FREEZE wins over STOP for "freezes", and the acrobatic verbs
+    # win over WALK/RUN. Every phrase is word-boundary matched;
+    # the documented traps live in the _*_EXCLUSIONS tables and the
+    # guards in _classify (bare "đá"/"xô"/"vật"/"ground"/"open" /
+    # "brush" / "lies" / "count on" are NEVER rules).
+    ("FACE_SHIFT", ("opens eyes", "open eyes", "opens his eyes",
+                   "opens her eyes", "closes eyes", "close eyes",
+                   "closes his eyes", "closes her eyes",
+                   "mở mắt", "nhắm mắt", "nhắm mắt lại",
+                   "smile fades", "smile disappears", "smiles fade",
+                   "nụ cười biến mất", "nụ cười dần biến mất",
+                   "nụ cười tắt", "nụ cười vụt tắt",
+                   "smiles", "smile", "smiling", "mỉm cười",
+                   "cười mỉm", "cười gượng", "cười trừ", "cười nhẹ",
+                   "frowns", "frown", "frowning", "cau mày",
+                   "nhíu mày", "grins", "grin", "grinning",
+                   "cười toe", "squints", "squint", "squinting",
+                   "nheo mắt", "widens eyes", "widen eyes",
+                   "eyes widen", "mắt mở lớn", "mắt mở to",
+                   "narrows eyes", "narrow eyes", "nheo mắt lại",
+                   "blushes", "blush", "đỏ mặt",
+                   "recognizes", "recognize", "recognise",
+                   "recognises", "nhận ra", "recalls", "recall",
+                   "nhớ lại", "realizes", "realize", "realises",
+                   "realise", "clenches jaw", "clenches his jaw",
+                   "clenches her jaw", "nghiến răng",
+                   "nghiến chặt răng",
+                   "expression shifts", "expression changes",
+                   "biểu cảm chuyển", "biểu cảm thay đổi",
+                   "vẻ mặt chuyển", "vẻ mặt thay đổi",
+                   "looks shocked", "looks surprised", "looks angry",
+                   "looks sad", "looks happy", "looks worried",
+                   "looks confused", "looks disappointed",
+                   "looks relieved", "looks determined",
+                   "looks proud", "looks embarrassed", "looks scared",
+                   "looks afraid", "looks nervous", "looks curious",
+                   "looks suspicious", "rolls eyes", "rolls his eyes",
+                   "rolls her eyes", "đảo mắt")),
+    ("FREEZE", ("freezes", "freeze", "frozen", "đứng sững",
+                "đứng hình", "khựng lại", "chết lặng",
+                "đứng chết lặng")),
+    ("IMMOBILIZE", ("immobilizes", "immobilize", "immobilizing",
+                    "immobilises", "immobilise", "paralyzes",
+                    "paralyze", "paralyzing", "paralyses",
+                    "paralyse", "đóng băng", "phong bế",
+                    "khóa chặt", "khóa cứng")),
+    ("TRANSFORM", ("transforms", "transform", "transforming",
+                   "transformation", "biến hóa", "biến thành",
+                   "hóa thành", "biến hình", "morphs", "morph",
+                   "morphing", "shapeshifts", "shapeshift",
+                   "changes shape", "changes into", "turns into",
+                   "turn into", "hóa thân")),
+    ("VANISH", ("vanishes", "vanish", "vanishing", "vanished",
+                "disappears", "disappear", "disappearing",
+                "disappeared", "biến mất", "tan biến", "biến đi",
+                "thoắt biến")),
+    ("APPEAR", ("appears", "appear", "appearing", "appeared",
+                "materializes", "materialize", "materializing",
+                "hiện ra", "hiện lên", "xuất hiện ra", "xuất hiện")),
+    # Round-27 probe fix: bare "xuất hiện" was missing, so a
+    # character appearing fell through to the ENVIRONMENT veto
+    # ("xuất hiện" in _NON_CHARACTER_RULES). The phenomenon-
+    # subject veto still runs first, so "khói xuất hiện" stays
+    # environment, and CRACK's "xuất hiện vết nứt" still wins.
+    ("SHRINK_PROP", ("shrinks", "shrink", "shrinking", "shrunk",
+                     "shrinks it", "thu nhỏ", "nhỏ lại",
+                     "thu bé lại", "thu nhỏ lại")),
+    ("HEADBUTT", ("headbutts", "headbutt", "headbutting",
+                  "head-butts", "húc", "húc đầu", "húc vào",
+                  "butts heads", "dùng đầu húc")),
+    ("PUSH", ("pushes", "push", "pushing", "pushed",
+              "pushes against", "shoves", "shove", "shoving",
+              "shoved", "đẩy", "đẩy mạnh", "đẩy ra", "xô đẩy",
+              "xô ngã", "xô vào", "đẩy tới", "đẩy lui")),
+    ("GRAB", ("grabs", "grab", "grabbing", "grabbed",
+              "grabs hold", "seizes", "seize", "seizing",
+              "seized", "seizes hold", "chộp", "chộp lấy",
+              "tóm", "tóm lấy", "vồ lấy", "chộp được",
+              "tóm được")),
+    ("GRAPPLE", ("grapples", "grapple", "grappling", "grappled",
+                 "wrestles", "wrestle", "wrestling", "wrestled",
+                 "clinches", "clinch", "clinching", "clinched",
+                 "vật lộn", "quấn lấy", "quật ngã", "vật ngã")),
+    ("SOMERSAULT", ("somersaults", "somersault", "somersaulting",
+                    "lộn nhào", "nhào lộn", "lộn một vòng",
+                    "lộn vòng", "lộn ngược", "lộn người",
+                    "backflip", "frontflip", "back flip",
+                    "front flip", "somersaulted")),
+    ("JUMP", ("jumps", "jump", "jumping", "jumped", "leaps",
+              "leap", "leaping", "leapt", "nhảy", "nhảy lên",
+              "nhảy qua", "nhảy xuống", "nhảy tới", "nhảy về",
+              "nhảy lùi", "nhảy vọt", "hops", "hop", "hopping",
+              "hopped", "nhảy xổ")),
+    ("ROLL", ("rolls over", "roll over", "rolling over", "tumbles",
+              "tumble", "tumbling", "tumbled", "lăn", "lăn lộn",
+              "lăn tròn", "cuộn tròn", "cuộn mình",
+              # Directional rolls only: bare "rolls" would steal
+              # "rolls his eyes" (FACE_SHIFT, earlier) and "rolls
+              # sleeves" (ADJUST, later).
+              "rolls across", "roll across", "rolling across",
+              "rolls along", "rolls on the floor",
+              "rolls on the ground", "rolls down the hill",
+              "rolls down the slope")),
+    ("CLIMB", ("climbs", "climb", "climbing", "climbed",
+               "climbs up", "climbs down", "leo", "leo lên",
+               "leo xuống", "leo trèo", "trèo", "trèo lên",
+               "trèo xuống", "scales", "scale", "scaling",
+               "ascends", "ascend", "ascending", "descends",
+               "descend", "descending", "leo núi", "leo cây")),
+    ("FLY", ("flies", "fly", "flying", "flew", "soars", "soar",
+             "soaring", "soared", "hovers", "hover", "hovering",
+             "hovered", "bay", "bay lên", "bay qua", "bay tới",
+             "bay về", "bay lượn", "lượn", "bay vút", "bay vọt")),
+    ("RIDE", ("rides", "ride", "riding", "rode", "cưỡi",
+              "cưỡi lên", "cưỡi mây", "cưỡi ngựa", "ngồi lên mây")),
+    ("STEP_BACK", ("steps back", "step back", "steps backward",
+                   "step backward", "steps backwards",
+                   "step backwards", "stepping back", "bước lùi",
+                   "bước lui", "lùi lại", "lùi một bước",
+                   "lùi về", "lui lại", "lui về", "back away",
+                   "backs away", "backing away", "steps aside",
+                   "step aside", "bước sang một bên",
+                   "lùi lại một bước", "lùi ra sau")),
+    ("RETREAT", ("retreats", "retreat", "retreating", "retreated",
+                 "withdraws", "withdraw", "withdrawing",
+                 "withdrawn", "rút lui", "rút về", "tháo lui",
+                 "tháo chạy", "rút quân")),
+    ("TRIP", ("trips", "tripping", "tripped", "trips over",
+              "trip over", "trips on",
+              "stumbles", "stumble", "stumbling", "stumbled",
+              "vấp", "vấp ngã", "vấp phải", "trượt chân",
+              "sảy chân", "hụt chân", "vấp chân")),
+    ("FALL", ("falls", "fall", "falling", "fell", "falls down",
+              "fall down", "falls over", "fall over",
+              "collapses", "collapse", "collapsing", "collapsed",
+              "ngã", "ngã xuống", "ngã nhào", "ngã lăn",
+              "đổ xuống", "gục ngã", "sụp đổ", "ngã sấp",
+              "ngã ngửa", "té", "té ngã", "té xuống")),
+    ("STAGGER", ("staggers", "stagger", "staggering", "staggered",
+                 "lảo đảo", "loạng choạng", "chao đảo",
+                 "bước đi loạng choạng", "totters", "totter",
+                 "tottering", "wobbles", "wobble", "wobbling",
+                 "wobbled", "đi loạng choạng", "đi lảo đảo")),
+    ("LEAD", ("leads", "lead", "leading", "led", "dẫn",
+              "dẫn đi", "dẫn đường", "dắt", "dắt đi",
+              "dẫn dắt", "escorts", "escort", "escorting",
+              "escorted", "hộ tống", "dẫn vào", "dẫn ra")),
+    ("SURROUND", ("surrounds", "surround",
+                  "encircles", "encircle", "bao vây",
+                  "vây quanh", "vây lấy", "bao quanh",
+                  "vây kín")),
+    ("EAT", ("eats", "eat", "eating", "ate", "bites", "bite",
+             "biting", "bit", "bitten", "chews", "chew",
+             "chewing", "chewed", "munches", "munch",
+             "munching", "nibbles", "nibble", "nibbling",
+             "ăn", "cắn", "gặm", "nhai", "ăn ngấu nghiến",
+             "cắn một miếng")),
+    ("DRINK", ("drinks", "drink", "drinking", "drank", "sips",
+               "sip", "sipping", "sipped", "gulps", "gulp",
+               "gulping", "gulped", "uống", "uống nước",
+               "nhấp", "nhấp một ngụm", "nốc", "uống cạn")),
+    ("POUR", ("pours", "pour", "pouring", "poured", "đổ vào",
+              "rót", "rót vào", "rót nước", "chắt", "chắt vào",
+              "đổ nước", "rót đầy")),
+    ("SWEEP", ("sweeps", "sweep", "sweeping", "swept", "quét",
+               "quét sân", "quét nhà", "quét dọn", "quét lá")),
+    ("SLIDE", ("slides", "slide", "sliding", "slid",
+               "trượt qua", "trượt tới", "trượt đi",
+               "trượt trên", "đẩy trượt")),
+    ("TAP", ("taps", "tap", "tapping", "tapped", "gõ",
+             "gõ nhẹ", "gõ đầu", "gõ cửa", "gõ ba cái",
+             "gõ vào", "gõ gõ")),
+    ("GENTLE_TOUCH", ("pats", "pat", "patting", "patted",
+                      "strokes", "stroke", "stroking", "stroked",
+                      "touches", "touch", "touching", "touched",
+                      "vỗ", "vỗ nhẹ", "vuốt", "vuốt ve", "chạm",
+                      "chạm vào", "sờ", "sờ vào", "xoa", "xoa đầu",
+                      "vỗ vai", "vỗ về")),
+    ("TRACE", ("traces", "trace", "tracing", "traced", "vẽ",
+               "vẽ lên", "vạch", "vạch ra", "khắc", "khắc lên",
+               "writes on", "writes upon", "viết lên",
+               "viết trên", "ghi lên", "vẽ vời")),
+    ("GRIND", ("grinds", "grind", "grinding", "nghiền",
+               "nghiền nát", "xay", "giã", "giã nát",
+               "nghiền nhỏ")),
+    ("STIR", ("stirs", "stir", "stirring", "stirred", "khuấy",
+              "khuấy đều", "quấy", "đảo đều", "khuấy nhẹ")),
+    ("SPIN_PROP", ("spins it", "spins the", "spins his",
+                   "spins her", "spins a", "spinning the",
+                   "spinning it", "spins staff", "twirls",
+                   "twirl", "twirling", "twirls the",
+                   "xoay tròn", "xoay tít", "xoay gậy",
+                   "xoay kiếm", "xoay thương", "múa gậy",
+                   "múa kiếm", "xoay tít mù", "xoay cây gậy",
+                   "xoay cây kiếm")),
+    ("SCRATCH", ("scratches", "scratch", "scratching",
+                 "scratched", "gãi", "gãi đầu", "gãi lưng",
+                 "gãi tai", "gãi gãi")),
+    ("WIPE", ("wipes", "wipe", "wiping", "wiped", "lau",
+              "lau nước mắt", "lau mặt", "quệt", "chùi",
+              "lau khô", "quệt nước mắt")),
+    ("BRUSH_OFF", ("brushes off", "brush off", "brushes dust",
+                   "brushes the dust", "dusts off", "dust off",
+                   "phủi", "phủi áo", "phủi bụi", "phủi đi",
+                   "phủi phủi")),
+    ("BOW", ("bows", "bow", "bowing", "bowed", "bows to",
+             "bows down", "cúi chào", "cúi lạy",
+             "vái", "vái chào", "lạy",
+             "cúi người chào", "cúi rạp")),
+    # NOTE: "cúi đầu chào" (bows the HEAD in greeting) is deliberately
+    # NOT a BOW phrase: a head-only gesture belongs to HEAD_TILT_DOWN,
+    # per the cue paraphrase table. BOW is the whole-body bend.
+    ("FOLD_ARMS", ("folds arms", "fold arms", "folding arms",
+                   "folds his arms", "folds her arms",
+                   "crosses arms", "cross arms",
+                   "crosses his arms", "crosses her arms",
+                   "khoanh tay", "khoanh tay lại",
+                   "khoanh tay trước ngực")),
+    ("HANDS_ON_HIPS", ("hands on hips", "hands on his hips",
+                       "hands on her hips", "hand on hip",
+                       "hands on waist", "chống nạnh",
+                       "chống tay lên hông", "chống hông",
+                       "chống hai tay lên hông")),
+    ("LAUGH", ("laughs", "laugh", "laughing", "laughed",
+               "cười", "cười lớn", "cười to", "cười phá lên",
+               "cười ha hả", "chuckles", "chuckle",
+               "chuckling", "giggles", "giggle", "giggling",
+               "cười khúc khích", "cười vang")),
+    ("CRY", ("cries", "cry", "crying", "cried", "weeps",
+             "weep", "weeping", "wept", "sobs", "sob",
+             "sobbing", "sobbed", "khóc", "khóc lóc",
+             "khóc òa", "bật khóc", "òa khóc",
+             "rơi nước mắt", "rơi lệ", "khóc nức nở")),
+    ("LIE_DOWN", ("lies down", "lie down", "lying down",
+                  "nằm", "nằm xuống", "nằm dài", "reclines",
+                  "recline", "reclining", "reclined",
+                  "nằm nghỉ", "nằm dài ra")),
+    ("CHEER", ("cheers", "cheer", "cheering", "cheered",
+               "celebrates", "celebrate", "celebrating",
+               "celebrated", "hoan hô", "rejoices", "rejoice",
+               "rejoicing", "ăn mừng", "hò reo", "reo hò",
+               "reo lên")),
+    ("EXAMINE", ("examines", "examine", "examining", "examined",
+                 "inspects", "inspect", "inspecting",
+                 "inspected", "checks", "check", "checking",
+                 "checked", "checks on", "looks closely",
+                 "looks closely at", "examines closely",
+                 "scrutinizes", "scrutinize", "scrutinizing",
+                 "studies", "study", "studying", "studied",
+                 "quan sát", "xem xét", "kiểm tra", "ngắm",
+                 "ngắm nghía", "soi", "admires", "admire",
+                 "admiring", "admired", "xem kỹ", "nhìn kỹ")),
+    ("READ", ("reads", "read", "reading", "reads aloud",
+              "đọc", "đọc sách", "đọc kỹ", "đọc to",
+              "peruses", "peruse", "scans", "scan", "scanning",
+              "đọc ngấu nghiến")),
+    ("GESTURE", ("gestures", "gesture", "gesturing", "gestured",
+                 "gestures at", "gestures toward",
+                 "gestures with", "ra hiệu", "ra dấu",
+                 "khoa tay", "múa tay", "opens palm",
+                 "open palm", "opens his palm", "opens her palm",
+                 "mở bàn tay", "mở lòng bàn tay",
+                 "xòe bàn tay", "xòe tay",
+                 "closes his hand", "closes her hand",
+                 "closes his free hand", "closes fist",
+                 "clenches", "clenches his hand",
+                 "clenches her hand", "clenches fist",
+                 "clenches his fist", "clenches her fist",
+                 "nắm chặt tay", "nắm tay lại")),
+    ("PRESENT", ("presents", "present", "presenting",
+                 "presented", "presents the", "presents a",
+                 "dâng lên", "dâng", "trưng bày", "trình lên",
+                 "cung kính dâng")),
+    ("COUNT", ("counts", "count", "counting", "counted",
+               "counts fingers", "counts on fingers", "đếm",
+               "đếm ngón tay", "đếm trên đầu ngón tay",
+               "đếm đi đếm lại")),
+    ("ADJUST", ("adjusts", "adjust", "adjusting", "adjusted",
+                "straightens", "straighten", "straightening",
+                "straightened", "tidies", "tidy", "tidying",
+                "chỉnh", "chỉnh lại", "chỉnh trang",
+                "sửa sang", "thẳng lưng", "ưỡn ngực",
+                "rolls sleeves", "rolls up sleeves",
+                "rolls up his sleeves", "rolls up her sleeves",
+                "xắn tay áo", "xắn ống tay áo",
+                "rolls his sleeves", "rolls her sleeves")),
+    ("BALANCE", ("regains balance", "regain balance",
+                 "regaining balance", "maintains balance",
+                 "maintain balance", "maintaining balance",
+                 "keeps his balance", "keeps her balance",
+                 "steadies himself", "steadies herself",
+                 "steady himself", "steady herself",
+                 "regains her balance", "regains his balance",
+                 "regain her balance", "regain his balance",
+                 "regains their balance", "regain their balance",
+                 "lấy lại thăng bằng", "lấy lại cân bằng",
+                 "vững lại", "đứng vững lại", "balances",
+                 "balancing", "balances on")),
+    ("SWALLOW", ("swallows", "swallow", "swallowing",
+                 "swallowed", "nuốt", "nuốt nước bọt",
+                 "nuốt khan", "nuốt ực")),
+    ("FLIP_HAND", ("turns palm", "turns his palm", "turns her palm",
+                   "turns his hand", "turns her hand",
+                   "flips his palm", "flips her palm", "lật tay",
+                   "flips his hand", "flips her hand", "flips hand",
+                   "flip hand", "flips his hand over",
+                   "flips her hand over",
+                   "lật bàn tay", "lật ngửa bàn tay", "úp bàn tay",
+                   "lật úp", "lật tay lại", "xoay bàn tay",
+                   "xoay lòng bàn tay", "lật ngửa")),
     ("SIGN", ("ký tên", "kí tên", "ký vào", "sign", "signing")),
     ("WRITE", ("bắt đầu viết", "viết", "ngòi bút tiếp xúc",
-               "cổ tay chuyển động", "write", "writing")),    ("SIT_AT_DESK", ("ngồi trước bàn", "ngồi ở bàn", "ngồi vào bàn",
+               "cổ tay chuyển động", "write", "writing", "writes",
+               "wrote", "written", "scribbles", "scribble",
+               "jots down", "ghi chép", "ghi vào sổ")),    ("SIT_AT_DESK", ("ngồi trước bàn", "ngồi ở bàn", "ngồi vào bàn",
                      "ngồi trước", "ngồi bên bàn", "sit at the desk",
                      "sit at a desk")),
     # Key into a lock (Round 16, L02-D2): inserting / turning a
@@ -566,7 +1049,8 @@ _CLASSIFICATION_RULES: list[tuple[str, tuple[str, ...]]] = [
                     "insert the key", "inserts the key",
                     "insert a key", "turn the key",
                     "turns the key", "unlock the",
-                    "unlocks the", "unlock with")),
+                    "unlocks the", "unlock with", "unlocks",
+                    "unlocks it", "unlocking")),
     ("OPEN_WALLET", ("mở ví", "mở bóp", "open the wallet",
                      "open wallet")),
     ("CLOSE_WALLET", ("đóng ví", "gấp ví", "đậy ví", "close the wallet",
@@ -576,19 +1060,36 @@ _CLASSIFICATION_RULES: list[tuple[str, tuple[str, ...]]] = [
     # (widen, a camera verb) must never compile to OPEN.
     ("OPEN", ("mở cửa", "mở hộp", "mở nắp", "mở túi", "mở ra",
              "mở cổng", "mở thư", "mở sách", "mở phong bì",
-             "open the", "open a")),
+             "open the", "open a", "opens", "opened", "opening",
+             "unrolls", "unroll", "unrolling", "opens it",
+             "opens the", "opens a", "open up", "mở banh ra")),
     ("CLOSE", ("đóng cửa", "đóng hộp", "đóng nắp", "đóng lại",
-              "đóng túi", "đóng cổng", "close the", "close a")),
+              "đóng túi", "đóng cổng", "close the", "close a",
+              "closes", "closed", "closing", "closes it",
+              "closes the", "closes a", "shuts", "shut",
+              "shutting")),
     ("TAKE_OUT", ("lấy ví từ", "lấy từ túi", "móc ví", "móc từ túi",
-                  "rút ví", "take out", "pull out")),
+                  "rút ví", "take out", "pull out", "takes out",
+                  "takes it out", "pulls out", "rút ra", "móc ra",
+                  "lôi ra")),
     ("PUT_AWAY", ("cất ví", "cất vào túi", "bỏ ví vào", "bỏ vào túi",
-                  "put away", "put back")),
+                  "put away", "put back", "puts away", "put it away",
+                  "stores", "store", "storing", "stored",
+                  "stores it", "puts it away", "cất đi", "cất giữ",
+                  "cất vào tai", "cất bên tai")),
     ("RELEASE", ("đặt xuống", "để xuống", "đặt bút xuống",
                  "đánh rơi", "làm rơi", "rơi khỏi tay",
-                 "tuột khỏi tay",
-                 "put down", "set down", "place down", "lay down")),
+                 "tuột khỏi tay", "đặt lên", "đặt vào", "đặt trên",
+                 "để lại", "bỏ lại", "left behind",
+                 "put down", "set down", "place down", "lay down",
+                 "places", "placed", "placing", "sets down",
+                 "set down", "puts down", "put it down",
+                 "puts it down", "sets it down",
+                 "leaves behind", "leaving behind")),
     ("CARRY", ("túi dao động", "đeo túi", "mang túi", "vác túi",
-               "vác", "mang theo", "carry", "carrying")),
+               "vác", "mang theo", "carry", "carrying", "carries",
+               "carried", "carries it", "bears", "bear",
+               "bearing", "mang vác", "gánh", "gánh vác")),
     ("HOLD_PEN", ("cầm bút", "cầm lấy bút", "hold the pen",
                   "hold a pen", "grip the pen")),
     # Hammer work (Test F): the phrases name the TOOL or the strike,
@@ -607,21 +1108,42 @@ _CLASSIFICATION_RULES: list[tuple[str, tuple[str, ...]]] = [
                        "hit the anvil", "swing the hammer")),
     ("HAND_OVER", ("đưa cho", "trao cho", "đưa về phía",
                    "đưa đơn", "trao đơn", "trao tay", "chuyển giao",
-                   "bàn giao", "hand over", "give the")),
+                   "bàn giao", "hand over", "give the", "gives",
+                   "gave", "giving", "hands over", "hands him",
+                   "hands her", "hands the", "hands it", "shares",
+                   "share", "sharing", "delivers", "deliver",
+                   "delivering", "delivered", "gives the",
+                   "gives him", "gives her", "gives it",
+                   "trao tặng", "ban tặng", "phát cho",
+                   "phát tặng")),
     # Receiving: the receiver side of a transfer. "nhận ra" /
     # "nhận thấy" (realize/notice) and "thừa nhận" (admit) are NOT
     # receives -- the _RECEIVE_EXCLUSIONS guard in _classify vetoes
     # them after the phrase match.
     ("RECEIVE_PROP", ("nhận bằng tay", "nhận lấy", "đón lấy",
-                      "nhận", "receive")),
+                      "nhận", "receive", "receives", "received",
+                      "receiving", "receives it", "đón nhận")),
     ("WALK_MUD", ("bước qua lối đi đầy bùn", "lội bùn", "lội",
                   "đi qua bùn", "bước qua bùn", "di chuyển khó khăn",
                   "giày lún", "lún nhẹ", "walk through mud",
-                  "wade through mud")),
-    ("MARCH", ("hành quân", "đi giữa đội hình", "march", "marching")),
+                  "wade through mud", "wades", "wade", "wading",
+                  "slogs", "slog", "trudges", "trudge",
+                  "lội nước", "lội qua")),
+    ("MARCH", ("hành quân", "đi giữa đội hình", "march", "marching",
+              "marches", "advances", "advance", "advancing",
+              "advanced", "tiến lên", "tiến tới", "tiến vào")),
     ("BROW_RAISE", ("nhướng mày", "nhướn mày", "raise an eyebrow",
-                    "raise eyebrows", "raised brow")),
-    ("BLINK", ("chớp mắt", "nháy mắt", "blink", "blinking")),
+                    "raise eyebrows", "raised brow",
+                    "raises one eyebrow", "raise one eyebrow",
+                    "raises an eyebrow", "raises eyebrow",
+                    "raised eyebrow", "raised eyebrows",
+                    "nhướng một bên lông mày",
+                    "nhướn một bên lông mày", "nhướng lông mày",
+                    "arches an eyebrow", "arches eyebrow",
+                    "lifts an eyebrow", "nhướng một bên mày")),
+    ("BLINK", ("chớp mắt", "nháy mắt", "blink", "blinking",
+               "blinks", "blinked", "winks", "wink", "winking",
+               "winks at", "chớp mắt chậm rãi")),
     ("EXPRESSION_HOLD", ("giữ biểu cảm", "giữ vẻ", "giữ nét mặt",
                          "hold the expression")),
     # Shield: both arms interposed as a guard. Checked BEFORE
@@ -635,23 +1157,61 @@ _CLASSIFICATION_RULES: list[tuple[str, tuple[str, ...]]] = [
                 "chắn trước mặt", "chắn phía trước", "làm lá chắn",
                 "giơ khiên", "dựng khiên", "giơ khiên chắn",
                 "shield", "raise shield", "hold up a shield",
-                "hold up shield")),
+                "hold up shield", "shields", "shielding",
+                "shielded")),
     ("REACT", ("giật mình", "vai co lại", "cúi người theo phản xạ",
                "theo phản xạ", "rùng mình", "startle", "flinch",
-               "recoil")),
+               "recoil", "recoils", "recoiled", "flinches",
+               "flinched", "startles", "startled", "giật nảy",
+               "giật bắn", "giật thót",
+               # Round 27: bare "reacts" (Wukong SC17 -- Laojun
+               # reacts to the furnace) is the general reaction
+               # beat; the primitive is a visible startle.
+               "reacts", "react", "reacting")),
     ("HEAD_TILT", ("hơi cúi đầu", "cúi đầu", "ngẩng đầu", "nghiêng đầu",
                    "cúi mặt", "ngẩng mặt", "gục đầu", "bow the head",
-                   "raise the head", "tilt the head")),
+                   "raise the head", "tilt the head", "lowers head",
+                   "lowers his head", "lowers her head",
+                   "raises head", "raises his head",
+                   "raises her head", "lifts head", "lifts his head",
+                   "tilts head", "tilts his head", "tilts her head",
+                   "bows head", "bows his head", "bows her head",
+                   "bow his head", "bow her head", "cúi đầu xuống",
+                   "ngẩng đầu lên", "ngẩng cao đầu", "cúi gằm",
+                   "ngẩng đầu nhìn lên")),
     ("RAISE_HAND", ("đưa một tay lên", "đưa tay lên", "giơ tay",
-                    "giơ một tay", "raise a hand", "raise hand")),
+                    "giơ một tay", "raise a hand", "raise hand",
+                    "raises hand", "raises his hand",
+                    "raises her hand", "raises a hand",
+                    "raises right hand", "raises left hand",
+                    "raises open hand", "raise open hand",
+                    "raises an open hand", "lifts open hand",
+                    "lifts hand", "lifts his hand", "lifts her hand",
+                    "holds up hand", "holds up his hand",
+                    "holds up her hand", "holds up a hand",
+                    "raises staff", "raises his staff",
+                    "lifts staff", "giơ tay lên", "nâng tay",
+                    "giơ cao tay", "giơ tay lên cao",
+                    "đưa tay lên cao")),
     # Bare "quỳ" (kneel) is NOT a pickup: kneeling to pray is a
     # posture, and compiling it to KNEEL_PICK would stage a ground
     # pickup the script never directed (the same error class as the
     # Hitler contamination). Only kneel + pickup phrasing matches.
     ("KNEEL_PICK", ("cúi xuống nhặt", "cúi nhặt", "quỳ xuống nhặt",
                     "quỳ nhặt", "nhặt lên",
-                    "nhặt", "kneel", "pick up from the ground")),
-    ("BEND_PICK", ("cúi xuống lấy", "cúi lấy", "bend down")),
+                    "nhặt", "pick up from the ground",
+                    "kneels to pick", "kneel to pick",
+                    "kneels down to pick", "quỳ xuống lấy")),
+    ("BEND_PICK", ("cúi xuống lấy", "cúi lấy",
+                   "bend down to pick", "bends down to pick",
+                   "bend down and pick", "bends down and picks",
+                   "bends to pick", "bend to pick")),
+    # Kneel (Round 27): kneeling WITHOUT picking anything up.
+    # KNEEL_PICK / BEND_PICK above win for kneel/bend + pickup
+    # phrasing, so a prayer kneel never stages a ground pickup.
+    ("KNEEL", ("kneels", "kneel", "kneeling", "knelt",
+               "kneels down", "kneel down", "quỳ", "quỳ xuống",
+               "quỳ gối", "quỳ trước", "quỳ lạy", "quỳ rạp")),
     # Crouch: torso bends WITHOUT picking anything up. KNEEL_PICK
     # (any "nhặt") and REACT ("theo phản xạ") are checked before
     # this rule, so a pickup or a flinch never becomes a crouch.
@@ -659,43 +1219,167 @@ _CLASSIFICATION_RULES: list[tuple[str, tuple[str, ...]]] = [
                "hạ thấp người", "ngồi xổm", "cúi người",
                "khom người né", "khom người tránh",
                "khom lưng né", "khom lưng tránh",
-               "crouch", "duck down")),
+               "crouch", "duck down", "bend down", "bends down",
+               "bend over", "bends over", "bending down",
+               "crouches", "crouching", "crouched", "crouch down",
+               "squats", "squat", "squatting", "squatted",
+               "khom lưng", "khom người", "cúi khom",
+               "bends knees", "bend knees", "bends his knees",
+               "bends her knees", "hạ thấp trọng tâm")),
     ("PICK_UP", ("cầm lên", "cầm lấy", "nhấc lên", "lấy lên",
-                 "pick up", "pickup", "take hold")),
+                 "pick up", "pickup", "take hold", "picks",
+                 "picked", "picking", "picks up", "picked up",
+                 "picking up", "takes hold of", "snatches",
+                 "snatch", "snatching", "snatched", "nhặt lấy",
+                 "vơ lấy")),
     ("HOLD", ("cầm", "giữ chặt", "nắm chặt lấy", "nắm chặt",
-              "nắm lấy", "nắm tay", "hold", "holding")),
-    ("SIT_DOWN", ("ngồi xuống", "ngồi", "sit down", "sit")),
-    ("STAND_UP", ("đứng dậy", "đứng lên", "stand up")),
+              "nắm lấy", "nắm tay", "hold", "holding", "holds",
+              "held", "holds it", "holds steady", "hold steady",
+              "grips", "grip", "gripping", "gripped", "grasps",
+              "grasp", "grasping", "clutches", "clutch",
+              "clutching", "giữ yên", "giữ lấy", "ôm chặt",
+              "ôm lấy")),
+    ("SIT_DOWN", ("ngồi xuống", "ngồi", "sit down", "sit",
+                  "sits", "sat", "sitting", "sits down",
+                  "sits on", "sat down", "ngồi lên", "ngồi phịch",
+                  "ngồi bệt", "ngồi vào ghế")),
+    ("STAND_UP", ("đứng dậy", "đứng lên", "stand up",
+                  "stands up", "standing up", "rises", "rise",
+                  "rising", "rose", "gets up", "get up", "got up",
+                  "đứng phắt dậy", "bật dậy", "ngồi dậy",
+                  "rises to his feet", "rises to her feet")),
     ("BOARD", ("lên xe buýt", "lên xe", "bước lên xe",
-              "board the", "boarding")),
+              "board the", "boarding", "boards", "boarded",
+              "gets on", "gets aboard", "lên thuyền", "lên tàu",
+              "lên đò", "bước lên thuyền")),
     ("RUN", ("chạy tới", "chạy đến", "lao tới", "chạy", "run",
-             "running")),
+             "running", "runs", "ran", "sprints", "sprint",
+             "sprinting", "dashes", "dash", "dashing", "chases",
+             "chase", "chasing", "chased", "gives chase",
+             "give chase", "flees", "flee", "fleeing", "fled",
+             "đuổi theo", "chạy trốn", "bỏ chạy",
+             "chạy thục mạng", "chạy vội", "takes off",
+             "took off", "chạy ào", "chạy ùa")),
     ("TURN", ("quay sang", "quay lại", "quay đầu", "quay người",
-              "quay", "turn around", "turn to")),
+              "quay", "turn around", "turn to", "turns",
+              "turned", "turning", "turns toward", "turns to",
+              "turns back", "turns around", "turns away",
+              "turns towards", "xoay người", "xoay lại",
+              "xoay sang", "quay về phía", "quay mặt về",
+              "quay đầu lại", "quay lưng lại", "quay phắt")),
     ("LOOK_AT", ("quay mắt", "nhìn quanh", "nhìn về", "nhìn sang",
                  "nhìn vào", "nhìn", "liếc", "ngó", "look at",
-                 "look toward", "look", "gaze")),
+                 "look toward", "look", "gaze", "looks",
+                 "looked", "looking", "looks at", "looks toward",
+                 "looks towards", "looks up", "looks down",
+                 "looks around", "looks back", "looks over",
+                 "looks into", "looks onto", "watches",
+                 "watching", "watched", "stares", "stare",
+                 "staring", "stared", "stares at", "surveys",
+                 "survey", "surveying", "surveyed", "gazes",
+                 "gazing", "glances", "glance", "glancing",
+                 "glanced", "peeks", "peek", "peeking",
+                 "peeked", "nhìn chằm chằm", "dõi theo",
+                 "nhìn đăm đăm", "ngó nghiêng", "liếc nhìn",
+                 "liếc mắt", "nhìn thẳng", "nhìn xa xăm")),
     ("STOP", ("dừng bước", "dừng lại", "dừng chân", "dừng", "stop",
-              "halt")),
+              "halt", "stops", "stopped", "stopping", "halts",
+              "halted", "pauses", "dừng khựng", "đứng lại")),
     ("WALK", ("đi bộ", "bước đi", "đi ngang", "đi qua", "đi tới",
               "bước đến", "bước", "đi", "di chuyển", "walk",
-              "walking", "stroll")),
-    ("POINT", ("chỉ tay", "chỉ", "point")),
+              "walking", "stroll", "walks", "walked", "enters",
+              "enter", "enters the", "enters a", "approaches",
+              "approach", "approaching", "approached", "departs",
+              "depart", "departing", "departed", "leaves",
+              "leave", "leaving", "left the", "left for",
+              "exits", "exit", "exiting", "exited", "emerges",
+              "emerge", "emerging", "emerged", "arrives",
+              "arrive", "arriving", "arrived", "heads",
+              "heading", "headed", "heads toward", "heads to",
+              "heads for", "heads off", "heads out", "heads back",
+              "gathers", "gather", "gathering", "gathered",
+              "tập hợp", "tụ tập", "tụ họp", "bước vào",
+              "đi vào", "tiếp cận", "rời đi", "rời khỏi",
+              "tiến vào", "đi ra", "ra khỏi", "đi tới nơi",
+              "tới nơi", "đi dạo", "dạo bước", "đi ngang qua",
+              "đi vòng quanh", "passes", "pass", "passing",
+              "passed", "passes through", "pass through",
+              "goes", "go", "going", "went", "goes to",
+              "goes past", "moves", "move", "moving", "moved",
+              "moves to", "moves toward", "moves past",
+              "walks past", "walks toward", "walks away",
+              "walks in", "walks out", "walks along",
+              "walks around", "walks up", "walks down",
+              "walks over", "walks through", "đi dọc",
+              "đi quanh", "đi lên", "đi xuống", "đi về",
+              "đi lại", "đi tuần", "đi khập khiễng")),
+    ("POINT", ("chỉ tay", "chỉ", "point", "points",
+               "pointed", "pointing", "points at", "points to",
+               "points toward", "chỉ vào", "chỉ về",
+               "chỉ tay vào", "chỉ thẳng",
+               # Round 27: "indicates PROP_..." (Wukong court
+               # scenes) is a pointing gesture at the prop.
+               "indicates", "indicate", "indicating")),
     # Bare "với" is NOT a reach verb: it is the preposition "with"
     # ("trả lời với vẻ thờ ơ" = answer indifferently). Only the
     # "với lấy / với tới" grasp forms reach.
     ("REACH", ("với lấy", "với tới", "vươn tay", "vươn tới",
-               "reach")),
-    ("WAVE", ("vẫy tay", "vẫy", "wave", "waving")),
-    ("NOD", ("gật đầu", "gật", "nod")),
-    ("SHRUG", ("nhún vai", "shrug")),
-    ("COVER_FACE", ("che mặt", "ôm mặt", "úp mặt", "cover face")),
+               "reach", "reaches", "reached", "reaching",
+               "reaches toward", "reaches for", "reaches out",
+               "reaches up", "vươn tay ra", "với tay",
+               "vươn tay tới")),
+    ("WAVE", ("vẫy tay", "vẫy", "wave", "waving", "waves",
+               "waved", "waves at", "waves to", "vẫy tay chào",
+               "vẫy gọi", "vẫy vẫy")),
+    ("NOD", ("gật đầu", "gật", "nod", "nods", "nodded",
+              "nodding", "nods eagerly", "gật gù",
+              "gật đầu lia lịa")),
+    ("SHRUG", ("nhún vai", "shrug", "shrugs", "shrugged",
+                "shrugging")),
+    ("COVER_FACE", ("che mặt", "ôm mặt", "úp mặt", "cover face",
+                    "covers face", "covers his face",
+                    "covers her face", "covers their face",
+                    "buries face", "buries his face",
+                    "hides face", "hides his face",
+                    "lấy tay che mặt", "che mặt lại")),
     ("BREATHE", ("hít một hơi", "hít thở", "hít sâu", "hít vào",
                  "hít", "thở nhẹ", "thở dài", "thở", "breathe",
-                 "sigh")),
-    ("WAIT", ("im lặng", "đợi", "chờ", "wait", "pause")),
-    ("IDLE", ("đứng yên", "đứng im", "đứng", "stand still", "idle")),
+                 "sigh", "breath", "sighs", "sighing", "sighed",
+                 "takes a breath", "takes a deep breath",
+                 "inhales", "inhale", "exhales", "exhale",
+                 "thở phào", "thở hắt", "lowers shoulders",
+                 "lowers his shoulders", "drops shoulders",
+                 "shoulders slump", "shoulders sag", "sags",
+                 "slumps", "slumping", "hít thở sâu",
+                 "thở dài thườn thượt")),
+    ("WAIT", ("im lặng", "đợi", "chờ", "wait", "pause",
+              "waits", "waiting", "waited", "remains", "remain",
+              "remaining", "stays", "stay", "staying", "stayed",
+              "lingers", "linger", "lingering", "ở lại",
+              "ở yên", "đứng chờ", "chờ đợi")),
+    ("IDLE", ("đứng yên", "đứng im", "đứng", "stand still", "idle",
+              "stands", "standing", "stands on", "standing on",
+              "stands there", "standing there", "đứng trên",
+              "đứng đó", "đứng sừng sững", "đứng im lặng")),
 ]
+
+# CRACK is an object-state rule (a stone cracks, a shell splits):
+# it must survive the phenomenon/inanimate subject vetoes, which
+# exist to stop CHARACTER-action steals. Derived from the rule
+# table so the two can never drift apart.
+_CRACK_PHRASES = dict(_CLASSIFICATION_RULES)["CRACK"]
+
+# Object-state action types: changes to the world (a stone cracks,
+# a device activates, light emits), not movements of a character
+# body. All three share the OBJECT_STATE_CHANGED semantic in
+# PRIMITIVE_MAP. When no character actor resolves for one of
+# these, the sentence routes to the environment stage instead of
+# failing the job with NO_ACTOR: there is no character the
+# pipeline could have named, and the CRACK hoist above exists
+# precisely so stone-crack sentences classify. (Wukong V4
+# SC02_SH01 "PROP_001 cracks and separates magically" fated
+# preflight until this rule landed, 2026-11-17.)
+_OBJECT_STATE_TYPES = frozenset({"CRACK", "ACTIVATE", "EMIT"})
 
 # "mở khóa" false friends: opening a course / thesis, never a lock.
 _INSERT_KEY_EXCLUSIONS = (
@@ -706,6 +1390,127 @@ _INSERT_KEY_EXCLUSIONS = (
 _SLASH_EXCLUSIONS = (
     # "chém gió" (shooting the breeze) is chatting, not slashing.
     "chém gió",
+)
+
+# Phase-2 false friends (Round 27). Each table vetoes one rule's
+# match so a later rule / UNCLEAR handles the sentence -- the same
+# guard pattern as _SLASH_EXCLUSIONS / _RECEIVE_EXCLUSIONS.
+_JUMP_EXCLUSIONS = (
+    # "nhảy múa" (dancing) is not a jump.
+    "nhảy múa", "múa hát",
+)
+_TAP_EXCLUSIONS = (
+    # Hammer/anvil work is HAMMER_STRIKE, never a light TAP: the
+    # bare "gõ" in the TAP rule stole "gõ búa xuống đe" and broke
+    # the hammer-shot bystander clearance (the tap_target
+    # primitive does not swing the hammer).
+    "búa", "đe", "hammer", "anvil", "smithing", "rèn",
+)
+_FALL_EXCLUSIONS = (
+    # "falls asleep / falls silent" are states, not falls.
+    "falls asleep", "fall asleep", "falling asleep",
+    "falls silent", "fall silent", "ngủ thiếp đi",
+    # Steal #10: "ngã ba/tư/rẽ" are road junctions, not falls
+    # ("An đứng giữa ngã ba phố" -- standing at an intersection).
+    "ngã ba", "ngã tư", "ngã năm", "ngã sáu", "ngã bảy",
+    "ngã rẽ",
+)
+_BOW_EXCLUSIONS = (
+    # The weapon "bow" (archery), never the bending gesture. Only
+    # consulted when the matched phrase is bare "bow" -- "bows"
+    # (the verb) never means the weapon.
+    "bow and arrow", "draws the bow", "draws his bow",
+    "draws her bow", "string the bow", "his bow", "her bow",
+    "the bow", "cung tên", "giương cung", "bắn cung",
+)
+_EAT_EXCLUSIONS = (
+    # "ăn mặc" (attire) and lip-biting are not eating.
+    "ăn mặc", "bites lip", "bites his lip", "bites her lip",
+    "cắn môi", "biting lip",
+)
+_PRESENT_EXCLUSIONS = (
+    # "is/are/was present" (attendance) is not presenting.
+    "is present", "are present", "was present", "were present",
+    "có mặt",
+)
+_COUNT_EXCLUSIONS = (
+    # "count on" (rely on) is not counting.
+    "count on", "counting on", "counts on", "counted on",
+    "trông cậy", "dựa vào",
+)
+_CHEER_EXCLUSIONS = (
+    # "cheer up" (comfort) is not cheering.
+    "cheer up", "cheers up", "cheering up", "động viên",
+    "an ủi",
+)
+_SPIN_EXCLUSIONS = (
+    # A body spin ("spins/twirls around", no object) is a turn,
+    # not a prop spin. "spins the staff around" does not contain
+    # these phrases (the object intervenes), so it still spins.
+    "spins around", "spin around", "twirls around",
+    "twirl around", "xoay người",
+)
+_HAND_OVER_EXCLUSIONS = (
+    # "gives chase / gives up" are not handovers.
+    "gives chase", "give chase", "giving chase",
+    "gives up", "give up", "giving up", "give in", "gives in",
+    "bỏ cuộc", "đầu hàng",
+    # Round-27 probe fix: "flips her hand over" contains "hand
+    # over" across the pronoun boundary -- a flip, never a
+    # handover (FLIP_HAND claims it once HAND_OVER vetoes).
+    "flip", "flips", "flipped", "flipping", "lật",
+)
+
+_PUSH_EXCLUSIONS = (
+    # "đẩy trượt" (push-slide) is a SLIDE, not a shove: PUSH's
+    # bare "đẩy" would otherwise claim it before SLIDE's rule.
+    "đẩy trượt",
+)
+
+_LOOK_EXCLUSIONS = (
+    # "looks like / looks as if" (resemblance) is not a gaze.
+    "looks like", "look like", "looking like",
+    "looks as if", "look as if", "trông giống",
+    "trông như",
+)
+
+_WALK_EXCLUSIONS = (
+    # "passes away" (dies) is not locomotion.
+    "passes away", "pass away", "passing away",
+    "qua đời", "từ trần",
+)
+
+
+_COVER_FACE_PHRASES = (
+    # Covering the face is the primary gesture; a laugh or cry in
+    # the same sentence is the expression, not the action --
+    # "Anh che mặt khóc" is COVER_FACE, not CRY.
+    "che mặt", "úp mặt", "covers his face", "covers her face",
+    "covers face", "cover his face", "cover her face",
+    "hide his face", "hide her face", "hides his face",
+    "hides her face",
+)
+
+_LAUGH_EXCLUSIONS = _COVER_FACE_PHRASES + (
+    # A smile being hidden or suppressed is not a laugh --
+    # "quay mặt đi để giấu nụ cười" is a TURN, not LAUGH.
+    # "tiếng cười" (the sound of laughter) is AUDIO, not LAUGH.
+    "nụ cười", "giấu nụ cười", "nén cười", "nhịn cười",
+    "cố nén cười", "nén nụ cười", "hide a smile",
+    "hides a smile", "hidden smile", "suppress a smile",
+    "suppresses a smile", "stifle a laugh", "stifles a laugh",
+    "tiếng cười",
+)
+
+_CRY_EXCLUSIONS = _COVER_FACE_PHRASES + (
+    # "tiếng khóc" (the sound of crying) is AUDIO, not CRY.
+    "tiếng khóc",
+)
+
+_READ_EXCLUSIONS = (
+    # Legibility is not reading -- "Giữ bản đồ dễ đọc" (keep the map
+    # legible) is a map note, not a character READ.
+    "dễ đọc", "khó đọc", "readable", "legible", "illegible",
 )
 
 
@@ -769,6 +1574,80 @@ _GAIT_NOTE_PHRASES = (
 _PHENOMENON_SUBJECTS = (
     "điện", "ánh sáng", "lửa", "khói", "bóng tối", "tia sét",
     "tia chớp", "gió", "mưa", "nước", "bóng",
+    # Wukong V4 preflight (2026-11-17): English phenomenon and
+    # unnamed-collective subjects classified as character actions
+    # and fated the job via NO_ACTOR -- "Clouds gather above
+    # mountain", "seasonal changes pass around stationary
+    # mountain", "A stylized time passage precedes ...",
+    # "celestial figures surround CHAR_001", "Celestial court
+    # reacts to ...". Head-match only, like the rest of the
+    # table; the multi-word collective heads never name a
+    # declared character. ("cloud" as a head trades against a
+    # hypothetical character named Cloud; no script has one --
+    # the same class of trade-off as the "bóng" guard below.)
+    "cloud", "clouds", "mây",
+    "seasonal changes", "seasons",
+    "time passage", "stylized time passage",
+    "celestial figures", "celestial court",
+)
+
+
+# Sentence-initial inanimate subjects: depiction elements and objects
+# are never character actors -- "Các biểu tượng biến mất" (the symbols
+# disappear) is not a character VANISH, and "Món quà tặng ... nằm trên
+# bàn" (the gift lies on the table) is not a character LIE_DOWN. The
+# check is sentence-initial only: "Bé Na nhận quà tặng" (receives a
+# gift) still classifies, because the gift is the object, not the
+# subject. Routed to UNCLEAR (not ENVIRONMENT): nothing happens.
+_INANIMATE_SUBJECTS = (
+    "biểu tượng", "các biểu tượng", "ký hiệu", "các ký hiệu",
+    "món quà", "quà tặng", "hình ảnh", "chữ",
+    "symbol", "symbols", "the symbols", "text",
+    # Round-27: bare "xuất hiện" (APPEAR) stole prop/effect
+    # subjects the sentence-initial veto missed behind leading
+    # quantifiers ("Năm chiếc nôi...", "Ba biểu tượng...").
+    "nôi", "hòn đá", "tia điện",
+    # Steal #9: bare "nằm" (LIE_DOWN) claimed stone subjects
+    # ("Viên đá nằm trên đe." -- the stone lies on the anvil).
+    # The "đá" homonym family is an inanimate subject, never a
+    # character lying down.
+    "viên đá", "tảng đá", "khối đá", "cục đá",
+)
+
+# Words that may precede a subject without changing it: numerals,
+# quantifiers and inanimate classifiers. Stripping a leading run
+# of these before the phenomenon/inanimate checks lets "Một hình
+# ảnh..." and "Năm chiếc nôi..." veto exactly like the bare
+# subjects do. Character nouns ("vị thần", "bóng dáng",
+# "cyclopes") are not in either veto table, so stripping never
+# vetoes a character sentence.
+_LEADING_QUANTIFIERS = (
+    "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám",
+    "chín", "mười", "mấy", "vài", "các", "những", "mỗi", "mọi",
+    "chiếc", "cái", "hòn", "tia", "bức", "tấm", "ngọn", "viên",
+    "quả", "sợi", "đám", "làn", "vệt", "chùm", "dải",
+    "a", "an", "the", "one", "two", "three", "four", "five",
+)
+
+
+def _strip_leading_quantifiers(normed):
+    words = normed.split(" ")
+    idx = 0
+    while idx < len(words) and words[idx] in _LEADING_QUANTIFIERS:
+        idx += 1
+    return " ".join(words[idx:]) if idx else normed
+
+
+# Director's-note prefixes: a sentence that OPENS by refusing to
+# depict something is a content instruction, not an action --
+# "Không mô tả trực diện hành động nuốt trẻ em" must never compile
+# to SWALLOW. Checked sentence-initially, before the display verbs;
+# the clause splitter lets a real action clause beside such a note
+# still compile.
+_META_NOTE_PREFIXES = (
+    "không mô tả", "không miêu tả", "không thể hiện",
+    "không hiển thị", "không nên mô tả",
+    "do not depict", "do not show",
 )
 
 
@@ -794,6 +1673,125 @@ _NON_CHARACTER_RULES: list[tuple[str, tuple[str, ...]]] = [
 
 _SENTENCE_SPLIT_RE = re.compile(r"[.!?;\n]+")
 _WORD_SPLIT_RE = re.compile(r"[^\w']+", re.UNICODE)
+
+
+# --- Clause splitting (Round 27) --------------------------------------
+# One ACTION sentence often directs several beats ("closes his hand,
+# slowly opens it and looks up"). Before Round 27 the compiler took
+# the FIRST matching rule for the whole sentence and dropped the
+# rest -- the main reason Wukong compiled at 6%. _split_clauses
+# splits a sentence at conjunction / comma boundaries ONLY when
+# both sides independently classify to an action type (the
+# self-validating property): a split can never produce fewer events
+# than the unsplit sentence, compound subjects ("CHAR_001 and
+# CHAR_013 exchange blows") never split (the bare subject does not
+# classify), appositives never split, and discontinuous verb
+# phrases never split inside themselves (the orphan fragment does
+# not classify). Camera / environment / audio clauses are NOT split
+# off: a mixed sentence keeps its first-match action compile, and
+# no noise unsupported entry is manufactured for the camera part.
+# A sentence that does not split behaves EXACTLY as before.
+_CLAUSE_MARKERS = (
+    ", and ", " and then ", ", then ", " and ",
+    " và rồi ", ", rồi ", " rồi ", " và ",
+    ", sau đó ", " sau đó ", " while ", " trong khi ", ", ",
+)
+
+# A split that would yield more than this many clauses from one
+# sentence stops splitting the remainder: durations below
+# MIN_EVENT_SEC would overflow the shot span.
+_MAX_CLAUSES_PER_SENTENCE = 8
+
+
+def _resolves_to_action(fragment: str) -> bool:
+    """True when the fragment classifies to an action type."""
+    action_type, _category, _notes, _match = _classify(
+        _normalize(fragment), {"locomotion": None, "seated": False})
+    return action_type is not None
+
+
+def _split_clauses(sentence: str, _budget: int = _MAX_CLAUSES_PER_SENTENCE
+                   ) -> list[str]:
+    """Split one ACTION sentence into sequentially played clauses.
+
+    Returns [sentence] when no validated split exists. Clauses keep
+    the original wording (no text is invented); the caller yields
+    each clause as its own directive with the same shot/line, and
+    the compiler's carry-actor mechanism resolves actor-less
+    follow-up clauses ("and looks up") to the previous actor.
+    """
+    text = (sentence or "").strip()
+    if _budget <= 1 or not text:
+        return [text] if text else []
+    lowered = text.lower()
+    candidates: list[tuple[int, int]] = []
+    for marker in _CLAUSE_MARKERS:
+        start = 0
+        while True:
+            pos = lowered.find(marker, start)
+            if pos < 0:
+                break
+            candidates.append((pos, len(marker)))
+            start = pos + 1
+    # Leftmost boundary first; at one position the longest marker
+    # wins (", and " beats ", ").
+    candidates.sort(key=lambda c: (c[0], -c[1]))
+    seen: set[int] = set()
+    for pos, length in candidates:
+        if pos in seen:
+            continue
+        seen.add(pos)
+        left = text[:pos].strip(" \t")
+        right = text[pos + length:].strip(" \t")
+        if not left or not right:
+            continue
+        if not (_resolves_to_action(left)
+                and _resolves_to_action(right)):
+            continue
+        left_clauses = _split_clauses(left, _budget - 1)
+        right_clauses = _split_clauses(
+            right, _budget - len(left_clauses))
+        return left_clauses + right_clauses
+    return [text]
+
+
+# --- Mutual-combat exchange (Round 27) ---------------------------------
+# "A and B exchange blows" is TWO strikes (A->B, B->A), not one.
+# The first pass expands such a clause into two planned events
+# sharing the original directive text (provenance stays honest);
+# the strike verb is SLASH when a weapon is named, else PUNCH.
+# When two actors do not resolve, the clause falls through to the
+# normal path (SLASH's "exchange blows" phrase).
+_EXCHANGE_PHRASES = (
+    "exchange blows", "exchange weapon blows", "trade blows",
+    "trading blows", "trao đổi đòn", "đánh qua đánh lại",
+    "đánh đi đánh lại", "quần thảo", "giao đấu",
+    "đấu qua đấu lại", "đánh nhau", "đánh lộn",
+    "fight each other", "fights each other",
+    "fighting each other",
+)
+
+_WEAPON_WORDS = (
+    "weapon", "staff", "sword", "blade", "spear", "axe", "mace",
+    "trident", "gậy", "kiếm", "đao", "vũ khí", "thương", "búa",
+    "đinh ba", "rìu", "chùy", "côn", "giáo", "kích",
+)
+
+# Hit-stated wording: a THROW/FIRE pairs a hit reaction ONLY when
+# the directive says the projectile lands ("ném trúng", "hits").
+# A bare throw may miss; pairing a reaction would invent a hit.
+_HIT_STATED_PHRASES = (
+    "trúng", "hits", "hit", "strikes", "struck", "strike",
+    "đánh trúng", "bắn trúng", "ném trúng", "hits the",
+    "hits his", "hits her",
+)
+
+# Knockback distance (fixed staging px, the dodge precedent) by
+# strike type, stamped on auto-paired HIT_REACT events. The
+# renderer moves the staging tracker by the same amount, so the
+# knocked-back character stays knocked back.
+_KNOCKBACK_PX = {"PUNCH": 40.0, "KICK": 70.0, "SLASH": 55.0,
+                 "THRUST": 55.0}
 
 
 def _normalize(text: str) -> str:
@@ -961,7 +1959,14 @@ _TARGET_ELIGIBLE = ("LOOK_AT", "TURN", "HAND_OVER", "POINT",
                     # Round 22 (combat): aim-strikes resolve the
                     # struck character as the event target.
                     "PUNCH", "KICK", "SLASH", "THRUST", "THROW",
-                    "FIRE")  # SHIELD: the protected
+                    "FIRE",
+                    # Round 27 (Phase 2): contact/grapple verbs
+                    # resolve the other character as the target --
+                    # the pairing post-pass keys the paired
+                    # FREEZE/GRAPPLED events off target_id, and
+                    # the renderer aims headbutt/push/grab at it.
+                    "HEADBUTT", "PUSH", "GRAB", "GRAPPLE",
+                    "IMMOBILIZE")  # SHIELD: the protected
 # figure ("che chắn cho Bé Nam") is the event target, so the
 # planner/renderer stages them in the shot.
 
@@ -1453,6 +2458,13 @@ def _classify(normed: str, context: dict):
     """
     notes: list[str] = []
     info = {"mechanism": "none", "phrase": None, "detail": ""}
+    # Director's notes refusing depiction are never character actions.
+    for prefix in _META_NOTE_PREFIXES:
+        if normed == prefix or normed.startswith(prefix + " "):
+            info.update(mechanism="meta_note", phrase=prefix,
+                        detail="sentence opens with a refusal-to-depict "
+                               "note; no character action")
+            return None, "UNCLEAR", notes, info
     # Display-verb sentences are never character actions.
     if normed.startswith(_DISPLAY_VERBS):
         verb = next((v for v in _DISPLAY_VERBS
@@ -1467,13 +2479,39 @@ def _classify(normed: str, context: dict):
                                    f"{phrase!r}")
                 return None, category, notes, info
         return None, "UNCLEAR", notes, info
-    # Phenomenon subjects are never character actions.
+    # Phenomenon subjects are never character actions. Both the
+    # raw sentence and the quantifier-stripped head are checked:
+    # stripping alone would hide multi-word subjects whose first
+    # word is a classifier ("hòn đá" -> "đá ..."). CRACK sentences
+    # skip both vetoes: cracking is an object state, and the stone
+    # vetoes would otherwise eat "Viên đá nứt ra."
+    _subject_heads = (normed, _strip_leading_quantifiers(normed))
+    _cracks = _has_any(normed, _CRACK_PHRASES)
     for subject in _PHENOMENON_SUBJECTS:
-        if normed == subject or normed.startswith(subject + " "):
+        # "bóng dáng" (a figure/silhouette) is a character
+        # depiction, not the "bóng" (shadow) phenomenon.
+        if subject == "bóng" and any(
+                head.startswith("bóng dáng")
+                for head in _subject_heads):
+            continue
+        if not _cracks and any(
+                head == subject or head.startswith(subject + " ")
+                for head in _subject_heads):
             info.update(mechanism="non_character", phrase=subject,
                         detail="sentence subject is a non-character "
                                "phenomenon; routed to ENVIRONMENT")
             return None, "ENVIRONMENT", notes, info
+    # Inanimate subjects (depiction elements, objects) are never
+    # character actors.
+    for subject in _INANIMATE_SUBJECTS:
+        if not _cracks and any(
+                head == subject or head.startswith(subject + " ")
+                for head in _subject_heads):
+            info.update(mechanism="non_character", phrase=subject,
+                        detail="sentence subject is an inanimate "
+                               "depiction element or object; no "
+                               "character action")
+            return None, "UNCLEAR", notes, info
     # Bag/prop sway before locomotion rules (see _SWAY_WORDS).
     sway_word = _matching_phrase(normed, _SWAY_WORDS)
     sway_obj = _matching_phrase(normed, _SWAY_OBJECTS)
@@ -1528,6 +2566,62 @@ def _classify(normed: str, context: dict):
             if action_type == "INSERT_KEY" and _has_any(
                     normed, _INSERT_KEY_EXCLUSIONS):
                 continue
+            # Phase-2 guards (Round 27): false friends veto the
+            # match; later rules / UNCLEAR handle the sentence.
+            if action_type == "JUMP" and _has_any(
+                    normed, _JUMP_EXCLUSIONS):
+                continue
+            if action_type == "TAP" and _has_any(
+                    normed, _TAP_EXCLUSIONS):
+                continue
+            if action_type == "PUSH" and _has_any(
+                    normed, _PUSH_EXCLUSIONS):
+                continue
+            if action_type == "FALL" and _has_any(
+                    normed, _FALL_EXCLUSIONS):
+                continue
+            if action_type == "BOW" and phrase == "bow" and _has_any(
+                    normed, _BOW_EXCLUSIONS):
+                continue
+            if action_type == "BOW" and _has_any(
+                    normed, ("bows his head", "bows her head",
+                             "bows head", "bow his head",
+                             "bow her head")):
+                # A head bow is HEAD_TILT, not a full bow.
+                continue
+            if action_type == "EAT" and _has_any(
+                    normed, _EAT_EXCLUSIONS):
+                continue
+            if action_type == "PRESENT" and _has_any(
+                    normed, _PRESENT_EXCLUSIONS):
+                continue
+            if action_type == "COUNT" and _has_any(
+                    normed, _COUNT_EXCLUSIONS):
+                continue
+            if action_type == "CHEER" and _has_any(
+                    normed, _CHEER_EXCLUSIONS):
+                continue
+            if action_type == "LAUGH" and _has_any(
+                    normed, _LAUGH_EXCLUSIONS):
+                continue
+            if action_type == "CRY" and _has_any(
+                    normed, _CRY_EXCLUSIONS):
+                continue
+            if action_type == "READ" and _has_any(
+                    normed, _READ_EXCLUSIONS):
+                continue
+            if action_type == "SPIN_PROP" and _has_any(
+                    normed, _SPIN_EXCLUSIONS):
+                continue
+            if action_type == "HAND_OVER" and _has_any(
+                    normed, _HAND_OVER_EXCLUSIONS):
+                continue
+            if action_type == "LOOK_AT" and _has_any(
+                    normed, _LOOK_EXCLUSIONS):
+                continue
+            if action_type == "WALK" and _has_any(
+                    normed, _WALK_EXCLUSIONS):
+                continue
             info.update(mechanism="rule", phrase=phrase,
                         detail=f"classification rule {action_type}")
             # "ngồi" + desk/chair word is sitting AT A DESK, not a
@@ -1568,6 +2662,24 @@ def _classify(normed: str, context: dict):
         if obj is not None:
             info.update(mechanism="lift_fallback", phrase=f"nâng + {obj}",
                         detail="bare 'nâng' + graspable-object noun "
+                               "-> PICK_UP")
+            return "PICK_UP", None, notes, info
+    # Bare-"take" fallback (Round 27): "take/takes/took" + a
+    # graspable-object noun, a prop token (PROP_006), or a
+    # contextual "it/them" is a take -- e.g. "takes PROP_006 from
+    # desk", "takes the cup". "takes a breath" never reaches here
+    # (BREATHE's "breath" rule wins first); "takes place" /
+    # "takes a break" name no object and stay UNCLEAR. The object
+    # noun is required unless "it/them" carries the reference.
+    if _has_any(normed, ("take", "takes", "took", "taking")):
+        obj = _matching_phrase(normed, _TAKE_OBJECTS)
+        propish = ("prop_" in normed
+                   or _has_any(normed, ("prop", "it", "them",
+                                        "this", "that")))
+        if obj is not None or propish:
+            info.update(mechanism="take_fallback",
+                        phrase=f"take + {obj or 'prop/it'}",
+                        detail="bare 'take' + object/prop/it "
                                "-> PICK_UP")
             return "PICK_UP", None, notes, info
     for category, phrases in _NON_CHARACTER_RULES:
@@ -1994,6 +3106,13 @@ def _iter_action_sentences(package: dict):
                         s.strip(" \t\r\n•*-")
                         for s in _SENTENCE_SPLIT_RE.split(
                             str(shot.get("action"))))
+                # Round 27: clause splitting -- one sentence may
+                # direct several beats; each validated clause
+                # becomes its own directive (same shot/line).
+                expanded: list[str] = []
+                for _s in sentences:
+                    expanded.extend(_split_clauses(_s))
+                sentences = expanded
                 shot_id = shot.get("id") or shot.get("shot_id")
                 for sentence in sentences:
                     if sentence:
@@ -2002,16 +3121,18 @@ def _iter_action_sentences(package: dict):
             for item in v1.get("actions") or []:
                 for sentence in _SENTENCE_SPLIT_RE.split(str(item)):
                     sentence = sentence.strip(" \t\r\n•*-")
-                    if sentence:
-                        yield (number, None, None, sentence, None)
+                    for clause in _split_clauses(sentence):
+                        if clause:
+                            yield (number, None, None, clause, None)
         else:
             # Free-form fallback: one synthetic shot per scene.
             text = scene.get("action_text") or ""
             shot_id = f"SC{int(number or 0):02d}_SH01"
             for sentence in _SENTENCE_SPLIT_RE.split(text):
                 sentence = sentence.strip(" \t\r\n•*-")
-                if sentence:
-                    yield (number, shot_id, None, sentence, None)
+                for clause in _split_clauses(sentence):
+                    if clause:
+                        yield (number, shot_id, None, clause, None)
 
 
 def _shot_spans(package: dict, timeline: dict | None):
@@ -2279,6 +3400,20 @@ _LOCOMOTION_STATES = {
     "STOP": "STOP_WALK",
     "IDLE": "IDLE",
     "WAIT": "IDLE",
+    # Round 27 movers: the renderer keys gait/pose selection off
+    # the locomotion_state param; acrobatic and flight states are
+    # distinct so a jump never reuses the walk gait.
+    "JUMP": "JUMP",
+    "SOMERSAULT": "SOMERSAULT",
+    "ROLL": "ROLL",
+    "CLIMB": "CLIMB",
+    "FLY": "FLY",
+    "RIDE": "RIDE",
+    "STEP_BACK": "STEP_BACK",
+    "RETREAT": "RETREAT",
+    "STAGGER": "WALK",
+    "LEAD": "WALK",
+    "SURROUND": "WALK",
 }
 
 
@@ -2706,6 +3841,11 @@ def _disambiguate_semantic(action_type, normed, match):
                        "BLOCK", "DODGE", "CHARGE", "FIRE",
                        "HIT_REACT"):
         return (action_type, action_type.lower(), 1.0)
+    # Action-system phase 2 (Round 27): identity mapping, like the
+    # combat verbs. GESTURE / FACE_SHIFT fall through to None (no
+    # SemanticAction type -- see the semantic map comment).
+    if action_type in _PHASE2_IDENTITY_TYPES:
+        return (action_type, action_type.lower(), 1.0)
     if action_type == "REACH":
         if _has_phrase(normed, "với lấy"):
             return ("TAKE", "reach_take", 0.85)
@@ -3023,16 +4163,71 @@ def compile_actions(scene_package: dict, timeline: dict | None = None,
         receive_hand = _receive_hand_from_text(
             "\n".join(item["sentence"] for item in items))
 
+        # Round 27: mutual-combat exchange expansion. A clause
+        # naming two actors + an exchange phrase becomes TWO strike
+        # directives (A->B, B->A) sharing the original sentence
+        # text; the loop below honors the forced actor/target/verb.
+        # Unresolvable exchanges fall through to the normal path
+        # untouched (SLASH's "exchange blows" phrase).
+        expanded_items: list[dict] = []
+        for item in items:
+            _norm = _normalize(item["sentence"])
+            _expanded = False
+            if _has_any(_norm, _EXCHANGE_PHRASES):
+                _roles = resolve_sentence_roles(
+                    item["sentence"], normed=_norm,
+                    char_map=char_map, extras=extras,
+                    action_type="SLASH",
+                    match={"mechanism": "exchange", "phrase": None,
+                           "detail": ""},
+                    primary_character=fp["primary_character"],
+                    first_person_enabled=fp["enabled"],
+                    carry_actor=state["last_actor"])
+                _a = _roles["actor_id"]
+                _t = _roles["target_id"]
+                if _a and _t and _a != _t:
+                    _verb = ("SLASH"
+                             if _has_any(_norm, _WEAPON_WORDS)
+                             else "PUNCH")
+                    for _n, (_act, _tgt) in enumerate(
+                            ((_a, _t), (_t, _a)), 1):
+                        expanded_items.append({
+                            "sentence": item["sentence"],
+                            "line": item["line"],
+                            "_exchange": {
+                                "actor_id": _act,
+                                "target_id": _tgt,
+                                "verb": _verb, "beat": _n,
+                                "phrase": _matching_phrase(
+                                    _norm, _EXCHANGE_PHRASES),
+                            },
+                        })
+                    _expanded = True
+            if not _expanded:
+                expanded_items.append(item)
+        items = expanded_items
+
         # First pass: classify + resolve, collecting durations.
         planned: list[dict] = []
         for ordinal, item in enumerate(items, 1):
             sentence = item["sentence"]
             normed = _normalize(sentence)
             action_id = f"{shot_id}_ACT{ordinal:02d}"
-            action_type, category, notes, match = _classify(normed, {
-                "locomotion": state["locomotion"],
-                "seated": bool(state["seated"]),
-            })
+            exchange = item.get("_exchange")
+            if exchange is not None:
+                action_type = exchange["verb"]
+                category = None
+                notes = [f"exchange beat {exchange['beat']} of 2: "
+                         f"mutual-combat directive, strike + return "
+                         f"strike sharing one directive text"]
+                match = {"mechanism": "exchange",
+                         "phrase": exchange["phrase"],
+                         "detail": "mutual-combat exchange expansion"}
+            else:
+                action_type, category, notes, match = _classify(normed, {
+                    "locomotion": state["locomotion"],
+                    "seated": bool(state["seated"]),
+                })
             if action_type is None:
                 unsupported.append({
                     "action_id": action_id,
@@ -3057,22 +4252,41 @@ def compile_actions(scene_package: dict, timeline: dict | None = None,
             # Semantic role resolution (positional: the subject
             # before the verb is the actor; a "cho + name"
             # complement is the recipient, never the actor -- see
-            # resolve_sentence_roles).
-            roles = resolve_sentence_roles(
-                sentence, normed=normed, char_map=char_map,
-                extras=extras, action_type=action_type, match=match,
-                primary_character=fp["primary_character"],
-                first_person_enabled=fp["enabled"],
-                carry_actor=state["last_actor"])
+            # resolve_sentence_roles). Exchange beats carry forced
+            # roles from the expansion above.
+            if exchange is not None:
+                roles = {"actor_id": exchange["actor_id"],
+                         "target_id": exchange["target_id"],
+                         "notes": []}
+            else:
+                roles = resolve_sentence_roles(
+                    sentence, normed=normed, char_map=char_map,
+                    extras=extras, action_type=action_type, match=match,
+                    primary_character=fp["primary_character"],
+                    first_person_enabled=fp["enabled"],
+                    carry_actor=state["last_actor"])
             actor_id = roles["actor_id"]
             notes.extend(roles["notes"])
             if actor_id is None:
+                # Object-state changes (CRACK/ACTIVATE/EMIT) route
+                # to the environment stage: no character performs
+                # them, so NO_ACTOR would fatal the job over a
+                # sentence that was never a character action.
+                if action_type in _OBJECT_STATE_TYPES:
+                    _no_actor_category = "ENVIRONMENT"
+                    _no_actor_reason = (
+                        "object-state change with no character "
+                        "actor; routed to the environment stage")
+                else:
+                    _no_actor_category = "NO_ACTOR"
+                    _no_actor_reason = (
+                        "no actor resolvable from the sentence, "
+                        "the shot or the scene")
                 unsupported.append({
                     "action_id": action_id,
-                    "reason": "no actor resolvable from the sentence, "
-                              "the shot or the scene",
+                    "reason": _no_actor_reason,
                     "directive_text": sentence,
-                    "category": "NO_ACTOR",
+                    "category": _no_actor_category,
                     "shot_id": shot_id,
                     "scene_number": number,
                     "source_line": item["line"],
@@ -3272,6 +4486,28 @@ def compile_actions(scene_package: dict, timeline: dict | None = None,
                     params["retreat"] = True
             if plan["action_type"] == "HAND_OVER":
                 params["receive_hand"] = receive_hand
+            # Round 27 params.
+            if plan["action_type"] == "FACE_SHIFT":
+                # The clause's own expression, not the shot's: the
+                # face system renders face_only events from
+                # params["expression"] (same shape as
+                # _emit_expression_events).
+                from .expression_library import interpret_detailed
+                _face = interpret_detailed(plan["sentence"])
+                params["expression"] = _face["expression"]
+            if plan["action_type"] in ("SCRATCH", "WIPE", "BRUSH_OFF"):
+                params.update(_groom_params(
+                    _normalize(plan["sentence"]), plan["action_type"]))
+            if plan["action_type"] == "GENTLE_TOUCH":
+                params["style"] = _touch_style(
+                    _normalize(plan["sentence"]))
+            if plan["action_type"] == "TAP":
+                params["count"] = _tap_count(
+                    _normalize(plan["sentence"]))
+            if plan["action_type"] in ("STEP_BACK", "RETREAT"):
+                params["steps"] = (
+                    1 if plan["action_type"] == "STEP_BACK" else 3)
+                params["retreat"] = True
             if plan["actor_id"] in gait_profiles:
                 params["gait_profile"] = gait_profiles[plan["actor_id"]]
             deps: list[str] = []
@@ -3334,7 +4570,9 @@ def compile_actions(scene_package: dict, timeline: dict | None = None,
                 "shot_id": shot_id,
                 "scene_number": number,
                 "directive_text": plan["sentence"],
-                "expression": expression,
+                "expression": (params.get("expression")
+                               if plan["action_type"] == "FACE_SHIFT"
+                               else expression),
                 "time_source": time_source,
                 "source_script_hash": script_hash,
                 "source_scene_id": _scene_id(number),
@@ -3402,99 +4640,182 @@ def compile_actions(scene_package: dict, timeline: dict | None = None,
         if conflict_sink is not None:
             conflict_sink.extend(found)
 
-    # Combat hit-react pairing (Round 22): a contact strike whose
-    # target resolved to a CHARACTER auto-pairs a HIT_REACT on the
-    # target at the strike's contact instant -- the reaction is part
-    # of the strike the script directed, not an invented action.
-    # Paired only into a gap: never cut a covering event (it would
-    # freeze mid-motion locomotion), and never shorter than 0.2 s.
-    # THROW/FIRE do not pair (projectile flight is phase 2).
+    # Combat / control pairing (Round 22 + Round 27): a contact
+    # strike whose target resolved to a CHARACTER auto-pairs a
+    # HIT_REACT on the target at the strike's contact instant --
+    # the reaction is part of the strike the script directed, not
+    # an invented action. Paired only into a gap: never cut a
+    # covering event (it would freeze mid-motion locomotion), and
+    # never shorter than 0.2 s. Face-only overlays (EXPRESSION_HOLD
+    # / face_only) span whole shots but move no joints: they
+    # neither cover the contact nor clip the reaction. Round 27
+    # adds: knockback travel on strike reactions, hit-stated
+    # THROW/FIRE reactions at projectile arrival, FREEZE paired
+    # with IMMOBILIZE, and GRAPPLED spanning a GRAPPLE window.
     _char_ids = set(char_map.values())
     _by_actor: dict[str, list[dict]] = {}
     for _ev in events:
         _by_actor.setdefault(str(_ev.get("actor_id")), []).append(_ev)
-    _paired: list[dict] = []
-    for _ev in list(events):
-        if _ev.get("action_type") not in (
-                "PUNCH", "KICK", "SLASH", "THRUST"):
-            continue
-        _tid = _ev.get("target_id")
-        if _tid is None or str(_tid) not in _char_ids:
-            continue
-        _prim = (_ev.get("required_pose") or {}).get("primitive")
-        _cu = COMBAT_CONTACT_U.get(str(_prim))
-        if _cu is None:
-            continue
-        _start = float(_ev.get("start_time", 0.0))
-        _contact = _start + _cu * max(
-            float(_ev.get("end_time", _start)) - _start, 0.0)
-        # Face-only overlays (EXPRESSION_HOLD) span whole shots but
-        # move no joints: they neither cover the contact nor clip the
-        # reaction (the expression path is separate from the pose
-        # path). Only motion windows count here.
-        _target_events = sorted(
-            (e for e in _by_actor.get(str(_tid), [])
+
+    def _motion_events(actor_id):
+        return sorted(
+            (e for e in _by_actor.get(str(actor_id), [])
              if ((e.get("required_pose") or {}).get("primitive")
                  != "face_only")),
             key=lambda e: float(e.get("start_time", 0.0)))
-        if any(float(e.get("start_time", 0.0)) <= _contact
+
+    def _gap_window(target_events, start, want_end):
+        """End of the gap starting at `start`, or None when the
+        start is covered or the gap is shorter than 0.2 s."""
+        if any(float(e.get("start_time", 0.0)) <= start
                < float(e.get("end_time", 0.0))
-               for e in _target_events):
-            continue
-        _next_start = min(
-            (float(e.get("start_time", 0.0)) for e in _target_events
-             if float(e.get("start_time", 0.0)) > _contact),
+               for e in target_events):
+            return None
+        _next = min(
+            (float(e.get("start_time", 0.0)) for e in target_events
+             if float(e.get("start_time", 0.0)) > start),
             default=None)
-        _react_end = _contact + 0.6
-        if _next_start is not None:
-            _react_end = min(_react_end, _next_start)
-        if _react_end - _contact < 0.2:
-            continue
-        _action_id = f"{_ev.get('action_id')}_HITREACT"
-        _paired.append({
+        _end = want_end
+        if _next is not None:
+            _end = min(_end, _next)
+        if _end - start < 0.2:
+            return None
+        return _end
+
+    def _paired_event(source, actor_id, action_type, primitive,
+                      start, end, params, mechanism, label, detail):
+        # HIT_REACT keeps its Round 22 id suffix (fixtures and
+        # downstream readers key on it); new pairings use the type.
+        _suffix = ("HITREACT" if action_type == "HIT_REACT"
+                   else action_type)
+        _action_id = f"{source.get('action_id')}_{_suffix}"
+        _event = {
             "action_id": _action_id,
-            "actor_id": _tid,
-            "action_type": "HIT_REACT",
-            "target_id": _ev.get("actor_id"),
+            "actor_id": actor_id,
+            "action_type": action_type,
+            "target_id": source.get("actor_id"),
             "prop_id": None,
-            "start_time": round(_contact, 3),
-            "end_time": round(_react_end, 3),
+            "start_time": round(start, 3),
+            "end_time": round(end, 3),
             "required_pose": {
-                "primitive": "hit_react",
-                "params": {"hand": "r"},
-                "completion": _completion_text("HIT_REACT"),
+                "primitive": primitive,
+                "params": params,
+                "completion": _completion_text(action_type),
             },
             "contact_points": _contact_points(
-                "HIT_REACT", "r", None, _ev.get("actor_id"), None),
-            "animation_dependencies": [_ev.get("action_id")],
+                action_type, "r", None, source.get("actor_id"), None),
+            "animation_dependencies": [source.get("action_id")],
             "completion_state": {
-                "state": "POSE_HELD",
+                "state": PRIMITIVE_MAP[action_type][2],
                 "details": _completion_details({
-                    "prop_id": None, "action_type": "HIT_REACT",
+                    "prop_id": None, "action_type": action_type,
                     "paper_id": None}),
             },
-            "shot_id": _ev.get("shot_id"),
-            "scene_number": _ev.get("scene_number"),
-            "directive_text": (
-                f"Hit reaction paired with {_ev.get('action_id')}"),
-            "time_source": _ev.get("time_source"),
-            "source_script_hash": _ev.get("source_script_hash"),
-            "source_scene_id": _ev.get("source_scene_id"),
-            "source_shot_id": _ev.get("source_shot_id"),
+            "shot_id": source.get("shot_id"),
+            "scene_number": source.get("scene_number"),
+            "directive_text": f"{label} paired with "
+                              f"{source.get('action_id')}",
+            "time_source": source.get("time_source"),
+            "source_script_hash": source.get("source_script_hash"),
+            "source_scene_id": source.get("source_scene_id"),
+            "source_shot_id": source.get("source_shot_id"),
             "source_directive_id": _action_id,
             "action_origin":
                 ActionOrigin.PLANNER_INFERRED_ACTION.value,
             "inference_reason": _inference_reason(
-                {"mechanism": "hit_react_pair",
-                 "detail": (f"contact strike {_ev.get('action_id')} "
-                            f"at {_contact:.3f}s targets {_tid}")},
-                "HIT_REACT"),
+                {"mechanism": mechanism, "detail": detail},
+                action_type),
             "authorization_status":
                 AuthorizationStatus.INFERRED.value,
             "semantic_action_type": None,
             "destination_support": None,
-            "paired_strike_id": _ev.get("action_id"),
-        })
+            "paired_source_id": source.get("action_id"),
+        }
+        if action_type == "HIT_REACT":
+            # Round 22 key kept for backward compatibility.
+            _event["paired_strike_id"] = source.get("action_id")
+        return _event
+
+    _paired: list[dict] = []
+    for _ev in list(events):
+        _type = _ev.get("action_type")
+        _tid = _ev.get("target_id")
+        if _type in ("PUNCH", "KICK", "SLASH", "THRUST"):
+            if _tid is None or str(_tid) not in _char_ids:
+                continue
+            _prim = (_ev.get("required_pose") or {}).get("primitive")
+            _cu = COMBAT_CONTACT_U.get(str(_prim))
+            if _cu is None:
+                continue
+            _start = float(_ev.get("start_time", 0.0))
+            _contact = _start + _cu * max(
+                float(_ev.get("end_time", _start)) - _start, 0.0)
+            _end = _gap_window(_motion_events(_tid), _contact,
+                               _contact + 0.6)
+            if _end is None:
+                continue
+            _paired.append(_paired_event(
+                _ev, _tid, "HIT_REACT", "hit_react", _contact, _end,
+                {"hand": "r",
+                 "knockback_px": _KNOCKBACK_PX[_type]},
+                "hit_react_pair", "Hit reaction",
+                (f"contact strike {_ev.get('action_id')} "
+                 f"at {_contact:.3f}s targets {_tid}")))
+        elif _type in ("THROW", "FIRE"):
+            # Projectile reactions pair ONLY when the directive
+            # states the hit; a bare throw may miss.
+            if _tid is None or str(_tid) not in _char_ids:
+                continue
+            if not _has_any(
+                    _normalize(_ev.get("directive_text") or ""),
+                    _HIT_STATED_PHRASES):
+                continue
+            _arrival = float(_ev.get("end_time", 0.0)) + 0.1
+            _end = _gap_window(_motion_events(_tid), _arrival,
+                               _arrival + 0.6)
+            if _end is None:
+                continue
+            _paired.append(_paired_event(
+                _ev, _tid, "HIT_REACT", "hit_react", _arrival, _end,
+                {"hand": "r"},
+                "projectile_hit_pair", "Projectile hit reaction",
+                (f"hit-stated projectile {_ev.get('action_id')} "
+                 f"arrives at {_arrival:.3f}s on {_tid}")))
+        elif _type == "IMMOBILIZE":
+            if _tid is None or str(_tid) not in _char_ids:
+                continue
+            _start = float(_ev.get("start_time", 0.0))
+            _dur = max(float(_ev.get("end_time", _start)) - _start,
+                       0.0)
+            _freeze_start = _start + 0.5 * _dur
+            _end = _gap_window(_motion_events(_tid), _freeze_start,
+                               _freeze_start + 0.8)
+            if _end is None:
+                continue
+            _paired.append(_paired_event(
+                _ev, _tid, "FREEZE", "freeze_hold", _freeze_start,
+                _end, {"hand": "r"},
+                "freeze_pair", "Freeze",
+                (f"immobilize cast {_ev.get('action_id')} "
+                 f"takes hold at {_freeze_start:.3f}s on {_tid}")))
+        elif _type == "GRAPPLE":
+            if _tid is None or str(_tid) not in _char_ids:
+                continue
+            _start = float(_ev.get("start_time", 0.0))
+            _end = float(_ev.get("end_time", _start))
+            # The hold spans the whole grapple window: ANY overlap
+            # with a target motion event vetoes the pairing.
+            _target_events = _motion_events(_tid)
+            if any(float(e.get("start_time", 0.0)) < _end
+                   and float(e.get("end_time", 0.0)) > _start
+                   for e in _target_events):
+                continue
+            _paired.append(_paired_event(
+                _ev, _tid, "GRAPPLED", "grappled_hold", _start,
+                _end, {"hand": "r"},
+                "grappled_pair", "Grappled hold",
+                (f"grapple {_ev.get('action_id')} holds {_tid} "
+                 f"for the full window")))
     events.extend(_paired)
 
     return events, unsupported
@@ -3567,7 +4888,13 @@ def _is_retreat(sentence: str) -> bool:
     normed = " " + _normalize(sentence) + " "
     return any(p in normed for p in (
         " step back ", " steps back ", " stepping back ",
-        " back away ", " backing away "))
+        " step backward ", " steps backward ",
+        " jump back ", " jumps back ", " jumped back ",
+        " leap back ", " leaps back ",
+        " back away ", " backing away ", " backs away ",
+        " back up ", " backing up ", " moves back ",
+        " moves away ", " fall back ", " falls back ",
+        " steps aside ", " step aside ", " moves aside "))
 
 
 def _react_kind(sentence: str) -> str:
@@ -3577,6 +4904,58 @@ def _react_kind(sentence: str) -> str:
     if _has_any(normed, ("vai co", "che mặt", "flinch")):
         return "flinch"
     return "startle"
+
+
+def _groom_params(normed: str, action_type: str) -> dict:
+    """zone/motion params for the groom_self primitive.
+
+    The zone is the body part acted ON, never the instrument hand:
+    "scratches his back using his free hand" zones to the back
+    ("hand" is deliberately not a zone word).
+    """
+    if action_type == "SCRATCH":
+        if _has_any(normed, ("head", "đầu", "scalp", "tai", "ear")):
+            zone = "head"
+        elif _has_any(normed, ("arm", "cánh tay", "leg", "chân",
+                               "knee", "đùi")):
+            zone = "arm"
+        else:
+            zone = "back"
+        return {"zone": zone, "motion": "scratch"}
+    if action_type == "WIPE":
+        if _has_any(normed, ("table", "bàn", "desk", "counter",
+                             "surface", "mặt bàn")):
+            return {"zone": "surface", "motion": "wipe"}
+        return {"zone": "face", "motion": "wipe"}
+    return {"zone": "clothes", "motion": "brush"}
+
+
+def _touch_style(normed: str) -> str:
+    """pat / stroke / touch for the gentle_touch primitive."""
+    if _has_any(normed, ("pat", "pats", "patting", "patted",
+                         "vỗ", "vỗ nhẹ", "vỗ vai", "vỗ về")):
+        return "pat"
+    if _has_any(normed, ("stroke", "strokes", "stroking",
+                         "stroked", "vuốt", "vuốt ve", "xoa")):
+        return "stroke"
+    return "touch"
+
+
+def _tap_count(normed: str) -> int:
+    """Tap count for the tap_target primitive (default 1)."""
+    if _has_any(normed, ("three times", "3 times", "ba lần",
+                         "three taps", "ba cái")):
+        return 3
+    if _has_any(normed, ("twice", "two times", "2 times",
+                         "hai lần", "hai cái")):
+        return 2
+    if _has_any(normed, ("four times", "4 times", "bốn lần",
+                         "bốn cái")):
+        return 4
+    if _has_any(normed, ("five times", "5 times", "năm lần",
+                         "năm cái")):
+        return 5
+    return 1
 
 
 def _completion_details(plan: dict) -> dict:

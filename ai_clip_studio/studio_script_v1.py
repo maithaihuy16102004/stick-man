@@ -254,6 +254,9 @@ LOCATION_KEYS = (
     # landmark elements (statues, towers, bridges...). Never
     # inferred from other fields.
     "LANDMARKS",
+    # Markdown-dialect LOCATION vocabulary: ENVIRONMENT opens a
+    # bullet list of layered scene descriptions (SPEC §2.3b).
+    "ENVIRONMENT",
 )
 
 PROP_KEYS = (
@@ -289,6 +292,11 @@ SHOT_KEYS = (
     # Free-form production constraint.  The value may be on the next line
     # and may itself contain a colon; it is metadata, never dialogue.
     "CONSTRAINT",
+    # Markdown-dialect continuation shots (SPEC §2.3b): the shot
+    # continues a spoken line, anchored at a quoted phrase. Same
+    # meaning as TRIGGER, split across two keys.
+    "NARRATION_CONTINUATION",
+    "SYNC_ANCHOR",
 )
 
 SCENE_KEYS = (
@@ -494,7 +502,14 @@ _SHOT_RE = re.compile(r"^SHOT\s+(.+?)\s*:\s*$", re.IGNORECASE)
 _SHOT_COLON_RE = re.compile(r"^SHOT\s*:\s*([A-Za-z0-9_][A-Za-z0-9_\-]*)\s*$", re.IGNORECASE)
 _KEY_VALUE_RE = re.compile(r"^([A-Za-zÀ-ỹ0-9_][A-Za-zÀ-ỹ0-9_ .'\-]*?)\s*:\s*(.*)$")
 _BULLET_RE = re.compile(r"^[*\-]\s+(.+)$")
-_SEPARATOR_RE = re.compile(r"^[⸻]+$")
+_SEPARATOR_RE = re.compile(r"^[⸻]+$|^(?:-{3,}|\*{3,}|_{3,})$")
+_HEADING_RE = re.compile(r"^#{1,6}\s+(.+)$")
+# Markdown-heading dialect (SPEC §2.3b): ``## CHARACTER: X``,
+# ``### SHOT: X`` etc. are block headers, not comments. A heading
+# qualifies when its remainder is a recognized header; any other
+# ``#`` line stays a comment.
+_HEADING_TARGET_RE = re.compile(
+    r"^(?:CHARACTER|LOCATION|PROP)\s*:\s*\S+", re.IGNORECASE)
 _BARE_MARKER_RE = re.compile(r"^STUDIO\s+SCRIPT\s+V1$", re.IGNORECASE)
 _TERMINATOR_RE = re.compile(r"^END\s+STUDIO\s+SCRIPT\s+V1\s*:?$", re.IGNORECASE)
 # TARGET_DURATION ranges: "85–100 seconds", "85-100", "85 – 100 s".
@@ -506,6 +521,13 @@ _SECONDS_RE = re.compile(
     r"^(\d+(?:\.\d+)?)\s*(seconds?|secs?|s)?$", re.IGNORECASE)
 _LINE_ID_RE = re.compile(r"^\[(L\d+)\]\s*:?\s*(.*)$", re.IGNORECASE)
 _COSTUME_CHANGE_RE = re.compile(r"^SCENE\s+(\d+)\s*:\s*(.+)$", re.IGNORECASE)
+# Shot-scoped costume change (V4 extension, SPEC §5.1): a costume
+# state change that takes effect AT the named shot and PERSISTS until
+# the next change, exactly like a scene-scoped change that starts
+# mid-scene. Resolution (carry-forward) is the consumer's job; the
+# parser records the entry and validates that the shot exists.
+_COSTUME_CHANGE_SHOT_RE = re.compile(
+    r"^SHOT\s+([A-Za-z0-9_]+)\s*:\s*(.+)$", re.IGNORECASE)
 # Plain decimal seconds only: no unit suffix is defined, so "12s" /
 # "30s" are invalid (SPEC §4, V1E012).
 _DURATION_RE = re.compile(r"^(\d+(?:\.\d+)?)$")
@@ -1003,6 +1025,15 @@ def _parse_trigger_line_id(trigger: str) -> Optional[str]:
     return None
 
 
+def _refresh_continuation_trigger(shot: "StudioScriptShot") -> None:
+    """Synthesize a shot's TRIGGER from NARRATION_CONTINUATION +
+    SYNC_ANCHOR (SPEC §2.3b): ``L001 — "phrase"``. Runs whenever
+    either key is seen, so key order does not matter."""
+    anchor = shot.fields.get("SYNC_ANCHOR", "")
+    if shot.trigger_line_id and isinstance(anchor, str) and anchor:
+        shot.trigger = f"{shot.trigger_line_id} — {anchor}"
+
+
 def _classify_camera_movement(value: str) -> tuple[Optional[str], bool]:
     """Classify a CAMERA_MOVEMENT value (SPEC §5.5/§6.5).
 
@@ -1047,6 +1078,26 @@ def _is_output_key(key: str) -> bool:
     return key in OUTPUT_KEYS or key.startswith("EXPORT_")
 
 
+def _heading_header(line: str) -> Optional[str]:
+    """Return the header text of a markdown-heading line, or None.
+
+    ``## SCENE: SC01`` -> ``SCENE: SC01``. Only recognized block
+    headers qualify; any other ``#`` line is a comment (SPEC §2.3).
+    """
+    m = _HEADING_RE.match(line)
+    if not m:
+        return None
+    rest = m.group(1).strip()
+    if (rest.upper() in BARE_BLOCK_HEADERS
+            or _BARE_MARKER_RE.match(rest)
+            or _TERMINATOR_RE.match(rest)
+            or _SCENE_RE.match(rest) or _SCENE_ID_RE.match(rest)
+            or _SHOT_RE.match(rest) or _SHOT_COLON_RE.match(rest)
+            or _HEADING_TARGET_RE.match(rest)):
+        return rest
+    return None
+
+
 def _uses_new_dialect(text: str) -> bool:
     """True when the document uses new-dialect markers (SPEC §3.3):
     a bare ``STUDIO SCRIPT V1`` line, a bare block header, a
@@ -1056,8 +1107,16 @@ def _uses_new_dialect(text: str) -> bool:
     durations); legacy documents keep the strict Phase A rules."""
     for raw in text.splitlines():
         line = raw.strip()
-        if not line or line.startswith("#"):
+        if not line:
             continue
+        if line.startswith("#"):
+            # Markdown-heading dialect: test the header text, so
+            # ``## SCENE:`` / ``### SHOT:`` documents also get the
+            # permissive rules (SPEC §3.3).
+            headed = _heading_header(line)
+            if headed is None:
+                continue
+            line = headed
         if _BARE_MARKER_RE.match(line) or _TERMINATOR_RE.match(line):
             return True
         if line.upper() in BARE_BLOCK_HEADERS:
@@ -1209,6 +1268,9 @@ class StudioScriptV1Parser:
         # COSTUME_CHANGE scene numbers already used in the current
         # CHARACTER block (V1E006 on a repeat for the same scene).
         costume_scenes: set = set()
+        # COSTUME_CHANGE shot ids already used in the current
+        # CHARACTER block (V1E006 on a repeat for the same shot).
+        costume_shots: set = set()
         # Single-valued scene/shot fields, keyed by id(scene)/id(shot)
         # (V1E006): field key -> first line. Scene TRANSITION values are
         # tracked separately because the same value in both positions
@@ -1319,12 +1381,14 @@ class StudioScriptV1Parser:
             pending_holder[0] = None
 
         def open_block(new_context: str, obj: Any) -> None:
-            nonlocal context, context_obj, block_seen, costume_scenes
+            nonlocal context, context_obj, block_seen, costume_scenes, \
+                costume_shots
             close_scene()
             context = new_context
             context_obj = obj
             block_seen = {}
             costume_scenes = set()
+            costume_shots = set()
 
         def record_field(fields: Dict[str, Any], key: str, value: str) -> None:
             """Record a verbatim field value. A repeated key accumulates
@@ -1436,6 +1500,14 @@ class StudioScriptV1Parser:
                 return
             target = pending_holder[0]
             if target is not None:
+                # Action bullets may carry a Mandatory:/Optional:
+                # label (markdown dialect); the label is metadata,
+                # never action content -- strip it exactly as the
+                # non-bullet ``Mandatory:`` line form does.
+                if target["kind"] in ("shot_action", "scene_action"):
+                    bullet_text = re.sub(
+                        r"^(?:Mandatory|Optional)\s*:\s*", "",
+                        bullet_text, flags=re.IGNORECASE)
                 record_bullet(target["fields"], target["key"], bullet_text)
                 kind = target["kind"]
                 if kind == "scene_action":
@@ -1444,6 +1516,10 @@ class StudioScriptV1Parser:
                     shot = target["shot"]
                     items = target["fields"][target["key"]]
                     shot.action = " ".join(items)
+                elif kind == "shot_expression":
+                    shot = target["shot"]
+                    items = target["fields"][target["key"]]
+                    shot.expression = " ".join(items)
                 elif kind == "shot_vfx":
                     target["shot"].vfx.append(bullet_text)
                 elif kind == "scene_vfx":
@@ -1660,8 +1736,17 @@ class StudioScriptV1Parser:
 
         for lineno, raw_line in enumerate(text.splitlines(), start=1):
             line = raw_line.strip().lstrip("\ufeff")
-            if not line or line.startswith("#"):
+            if not line:
                 continue
+            if line.startswith("#"):
+                # Markdown-heading dialect: a heading whose remainder
+                # is a recognized block header is parsed as that
+                # header (same line number); other `#` lines are
+                # comments (SPEC §§2.3, 2.3b).
+                headed = _heading_header(line)
+                if headed is None:
+                    continue
+                line = headed
 
             upper = line.upper()
 
@@ -2098,6 +2183,8 @@ class StudioScriptV1Parser:
                         char.costume = value
                     elif key == "COSTUME_CHANGE":
                         m_cc = _COSTUME_CHANGE_RE.match(value)
+                        m_shot = (None if m_cc else
+                                  _COSTUME_CHANGE_SHOT_RE.match(value))
                         if m_cc:
                             scene_no = int(m_cc.group(1))
                             if scene_no in costume_scenes:
@@ -2112,9 +2199,24 @@ class StudioScriptV1Parser:
                                     "outfit": m_cc.group(2).strip(),
                                     "line": lineno,
                                 })
+                        elif m_shot:
+                            shot_id = m_shot.group(1).strip()
+                            if shot_id in costume_shots:
+                                error(lineno, "V1E006",
+                                      f"COSTUME_CHANGE for {char.name!r} repeats "
+                                      f"SHOT {shot_id}; at most one costume "
+                                      f"change per shot per character.")
+                            else:
+                                costume_shots.add(shot_id)
+                                char.costume_changes.append({
+                                    "shot_id": shot_id,
+                                    "outfit": m_shot.group(2).strip(),
+                                    "line": lineno,
+                                })
                         else:
                             error(lineno, "V1E019",
-                                  f"COSTUME_CHANGE must use the form 'SCENE <n>: <outfit>', got {value!r}.")
+                                  f"COSTUME_CHANGE must use the form 'SCENE <n>: <outfit>' "
+                                  f"or 'SHOT <id>: <outfit>', got {value!r}.")
                     elif key == "VOICE":
                         char.voice = value
                     elif key == "VOICE_STYLE":
@@ -2768,7 +2870,11 @@ class StudioScriptV1Parser:
                 else:
                     _set_pending("shot_action", key, shot.fields, shot=shot)
             elif key == "EXPRESSION":
-                shot.expression = value
+                if value:
+                    shot.expression = value
+                else:
+                    _set_pending("shot_expression", key, shot.fields,
+                                 shot=shot)
             elif key == "VFX":
                 if value:
                     shot.vfx = _split_list(value)
@@ -2784,6 +2890,23 @@ class StudioScriptV1Parser:
             elif key == "TRIGGER":
                 shot.trigger = value
                 shot.trigger_line_id = _parse_trigger_line_id(value)
+            elif key == "NARRATION_CONTINUATION":
+                ref = value.strip().strip("\"'")
+                if not ref or " " in ref or "\t" in ref:
+                    error(lineno, "V1E007",
+                          f"SHOT {shot.id} NARRATION_CONTINUATION must be "
+                          f"a single LINE_ID, got {value!r}.")
+                elif (shot.trigger_line_id is not None
+                        and shot.trigger_line_id != ref):
+                    error(lineno, "V1E006",
+                          f"SHOT {shot.id} continues line {ref} but already "
+                          f"references line {shot.trigger_line_id}; one "
+                          f"shot continues at most one line.")
+                else:
+                    shot.trigger_line_id = ref
+                    _refresh_continuation_trigger(shot)
+            elif key == "SYNC_ANCHOR":
+                _refresh_continuation_trigger(shot)
             elif key == "COMPOSITION":
                 pass  # fields capture only
             elif key in ("POST_DIALOGUE_PAUSE", "END_HOLD"):
@@ -2878,10 +3001,15 @@ class StudioScriptV1Parser:
             scene.visual = value
             return True
         if key == "TRANSITION":
-            # Same field in both positions (§5.4): the same value twice
-            # is allowed; different values are V1E006 (first wins).
-            # New dialect: TRANSITION is preserved verbatim with no
-            # enum validation. Legacy dialect: the enum is enforced.
+            # TRANSITION attaches to the enclosing SCENE (§2.5) but
+            # may be declared once per position: the scene block or
+            # any one shot. The same position declaring different
+            # values is V1E006; different shots may declare different
+            # transitions (each shot's outgoing cut), and the scene's
+            # transition is the LAST declaration in the scene -- the
+            # transition out of the scene. New dialect: TRANSITION is
+            # preserved verbatim with no enum validation. Legacy
+            # dialect: the enum is enforced.
             if is_new_dialect:
                 transition = value
             else:
@@ -2891,16 +3019,21 @@ class StudioScriptV1Parser:
                           f"TRANSITION must be one of {', '.join(TRANSITIONS)}, got {value!r}.")
                     return True
             _record(scene.fields, key, value)
-            seen_transition = dup_state["scene_transition"].get(id(scene))
+            position = id(shot) if shot is not None else 0
+            seen_transition = dup_state["scene_transition"].get(
+                (id(scene), position))
             if seen_transition is not None:
                 if seen_transition[0] != transition:
+                    where = (f"SHOT {shot.id}" if shot is not None
+                             else f"SCENE {scene.number}")
                     error(lineno, "V1E006",
-                          f"SCENE {scene.number}: TRANSITION appears with "
-                          f"different values ({seen_transition[0]} at line "
+                          f"{where}: TRANSITION appears with different "
+                          f"values ({seen_transition[0]} at line "
                           f"{seen_transition[1]} and {transition} here); "
-                          f"the field and content-line positions must agree.")
+                          f"one position must declare one transition.")
                 return True
-            dup_state["scene_transition"][id(scene)] = (transition, lineno)
+            dup_state["scene_transition"][(id(scene), position)] = (
+                transition, lineno)
             scene.transition = transition
             return True
         if key == "ACTION":
@@ -3198,13 +3331,21 @@ class StudioScriptV1Parser:
         # the timeline stage — never a parse-time error (SPEC §8.2).
         # (No trigger check here by design.)
 
-        # COSTUME_CHANGE scene numbers must exist.
+        # COSTUME_CHANGE scene numbers and shot ids must exist.
+        seen_shots = {shot.id for scene in doc.scenes
+                      for shot in scene.shots if shot.id}
         for char in doc.characters:
             for change in char.costume_changes:
-                if change["scene_number"] not in seen_scenes:
-                    error(change["line"], "V1E018",
-                          f"COSTUME_CHANGE for {char.name!r} references SCENE "
-                          f"{change['scene_number']}, which does not exist.")
+                if change.get("scene_number") is not None:
+                    if change["scene_number"] not in seen_scenes:
+                        error(change["line"], "V1E018",
+                              f"COSTUME_CHANGE for {char.name!r} references SCENE "
+                              f"{change['scene_number']}, which does not exist.")
+                elif change.get("shot_id") is not None:
+                    if change["shot_id"] not in seen_shots:
+                        error(change["line"], "V1E018",
+                              f"COSTUME_CHANGE for {char.name!r} references SHOT "
+                              f"{change['shot_id']}, which does not exist.")
 
         # SHOT TYPE rules (SPEC §5.5): in legacy documents TYPE is
         # required; in new-dialect documents TYPE is optional when
