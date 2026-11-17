@@ -1,0 +1,399 @@
+{
+  "proof": "A2 (a) semantic prop geometry sheet",
+  "palette": "STAGING ONLY (testf_a2_proof_common.PROOF_MATERIALS)",
+  "cells": [
+    {
+      "label": "Zeus bolt — LIT",
+      "kind": "bolt",
+      "family": "mythological_weapons",
+      "parts": [
+        "halo",
+        "core"
+      ],
+      "material_slots": [
+        "core",
+        "emissive"
+      ],
+      "state": {
+        "lit": true
+      },
+      "bbox_px": [
+        -85.2,
+        -201.5,
+        86.4,
+        149.5
+      ],
+      "contact_points": {
+        "grip": [
+          0.0,
+          0.0
+        ],
+        "tip_top": [
+          0.0,
+          -156.0
+        ],
+        "tip_bottom": [
+          0.0,
+          104.0
+        ],
+        "glow_center": [
+          0.6,
+          -26.0
+        ]
+      },
+      "size_inputs": {
+        "H": 560,
+        "state": null,
+        "length_px": 260,
+        "size_px": null
+      },
+      "draw_report": {
+        "kind": "bolt",
+        "parts_drawn": 2,
+        "placeholders": [],
+        "prop_id": "prop_lightning"
+      }
+    },
+    {
+      "label": "Zeus bolt — UNLIT",
+      "kind": "bolt",
+      "family": "mythological_weapons",
+      "parts": [
+        "core"
+      ],
+      "material_slots": [
+        "core"
+      ],
+      "state": {
+        "lit": false
+      },
+      "bbox_px": [
+        -62.9,
+        -156.0,
+        64.2,
+        104.0
+      ],
+      "contact_points": {
+        "grip": [
+          0.0,
+          0.0
+        ],
+        "tip_top": [
+          0.0,
+          -156.0
+        ],
+        "tip_bottom": [
+          0.0,
+          104.0
+        ],
+        "glow_center": [
+          0.6,
+          -26.0
+        ]
+      },
+      "size_inputs": {
+        "H": 560,
+        "state": {
+          "lit": false
+        },
+        "length_px": 260,
+        "size_px": null
+      },
+      "draw_report": {
+        "kind": "bolt",
+        "parts_drawn": 1,
+        "placeholders": [],
+        "prop_id": "prop_lightning"
+      }
+    },
+    {
+      "label": "Hitler wallet — CLOSED",
+      "kind": "wallet",
+      "family": "containers",
+      "parts": [
+        "body",
+        "stitch",
+        "clasp"
+      ],
+      "material_slots": [
+        "leather",
+        "trim"
+      ],
+      "state": {
+        "open_u": 0.0
+      },
+      "bbox_px": [
+        -130.0,
+        -80.0,
+        130.0,
+        80.0
+      ],
+      "contact_points": {
+        "grip": [
+          0.0,
+          0.0
+        ],
+        "opening": [
+          0.0,
+          -80.0
+        ]
+      },
+      "size_inputs": {
+        "H": 560,
+        "state": null,
+        "length_px": 260,
+        "size_px": null
+      },
+      "draw_report": {
+        "kind": "wallet",
+        "parts_drawn": 3,
+        "placeholders": [],
+        "prop_id": "prop_wallet"
+      }
+    },
+    {
+      "label": "Hitler wallet — OPEN",
+      "kind": "wallet",
+      "family": "containers",
+      "parts": [
+        "body",
+        "stitch",
+        "fold",
+        "card_slot_1",
+        "card_slot_2",
+        "bill"
+      ],
+      "material_slots": [
+        "leather",
+        "paper",
+        "trim"
+      ],
+      "state": {
+        "open_u": 1.0
+      },
+      "bbox_px": [
+        -175.5,
+        -80.0,
+        175.5,
+        80.0
+      ],
+      "contact_points": {
+        "grip": [
+          0.0,
+          0.0
+        ],
+        "opening": [
+          0.0,
+          -80.0
+        ]
+      },
+      "size_inputs": {
+        "H": 560,
+        "state": {
+          "open_u": 1.0
+        },
+        "length_px": 260,
+        "size_px": null
+      },
+      "draw_report": {
+        "kind": "wallet",
+        "parts_drawn": 6,
+        "placeholders": [],
+        "prop_id": "prop_wallet"
+      }
+    },
+    {
+      "label": "Poseidon trident",
+      "kind": "trident",
+      "family": "mythological_weapons",
+      "parts": [
+        "shaft",
+        "crossbar",
+        "prong_center",
+        "prong_left",
+        "prong_right",
+        "butt_knob"
+      ],
+      "material_slots": [
+        "metal",
+        "shaft",
+        "trim"
+      ],
+      "state": {},
+      "bbox_px": [
+        -57.8,
+        -170.1,
+        57.8,
+        100.8
+      ],
+      "contact_points": {
+        "grip": [
+          0.0,
+          0.0
+        ],
+        "prong_center_tip": [
+          0.0,
+          -170.1
+        ],
+        "prong_left_tip": [
+          -57.8,
+          -155.4
+        ],
+        "prong_right_tip": [
+          57.8,
+          -155.4
+        ],
+        "butt": [
+          0.0,
+          94.5
+        ]
+      },
+      "size_inputs": {
+        "H": 560,
+        "state": null,
+        "length_px": null,
+        "size_px": null
+      },
+      "draw_report": {
+        "kind": "trident",
+        "parts_drawn": 6,
+        "placeholders": [],
+        "prop_id": "prop_trident"
+      }
+    },
+    {
+      "label": "Hades helmet",
+      "kind": "helmet",
+      "family": "clothing_accessories",
+      "parts": [
+        "dome",
+        "brim",
+        "nasal",
+        "crest",
+        "cheek_left",
+        "cheek_right"
+      ],
+      "material_slots": [
+        "metal",
+        "trim"
+      ],
+      "state": {},
+      "bbox_px": [
+        -165.0,
+        -172.5,
+        165.0,
+        75.0
+      ],
+      "contact_points": {
+        "grip": [
+          0.0,
+          0.0
+        ],
+        "crown": [
+          0.0,
+          -120.0
+        ]
+      },
+      "size_inputs": {
+        "H": 560,
+        "state": null,
+        "length_px": null,
+        "size_px": 300
+      },
+      "draw_report": {
+        "kind": "helmet",
+        "parts_drawn": 6,
+        "placeholders": [],
+        "prop_id": "prop_helmet"
+      }
+    },
+    {
+      "label": "Cyclops hammer",
+      "kind": "hammer",
+      "family": "tools",
+      "parts": [
+        "handle",
+        "head"
+      ],
+      "material_slots": [
+        "metal",
+        "wood"
+      ],
+      "state": {
+        "grip_angle_rad": 1.25
+      },
+      "bbox_px": [
+        -39.6,
+        0.0,
+        165.8,
+        271.2
+      ],
+      "contact_points": {
+        "grip": [
+          0.0,
+          0.0
+        ],
+        "strike_face": [
+          80.7,
+          242.9
+        ]
+      },
+      "size_inputs": {
+        "H": 1600,
+        "state": null,
+        "length_px": null,
+        "size_px": null
+      },
+      "draw_report": {
+        "kind": "hammer",
+        "parts_drawn": 2,
+        "placeholders": [],
+        "prop_id": "prop_hammer"
+      }
+    },
+    {
+      "label": "Hitler pen",
+      "kind": "pen",
+      "family": "writing_instruments",
+      "parts": [
+        "shaft",
+        "tip",
+        "clip"
+      ],
+      "material_slots": [
+        "body",
+        "tip",
+        "trim"
+      ],
+      "state": {},
+      "bbox_px": [
+        -2.8,
+        0.0,
+        102.4,
+        217.1
+      ],
+      "contact_points": {
+        "grip": [
+          0.0,
+          0.0
+        ],
+        "tip": [
+          102.4,
+          217.1
+        ]
+      },
+      "size_inputs": {
+        "H": 2400,
+        "state": null,
+        "length_px": null,
+        "size_px": null
+      },
+      "draw_report": {
+        "kind": "pen",
+        "parts_drawn": 3,
+        "placeholders": [],
+        "prop_id": "prop_pen"
+      }
+    }
+  ]
+}

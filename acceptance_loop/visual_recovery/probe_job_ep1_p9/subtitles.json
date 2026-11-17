@@ -1,0 +1,266 @@
+[
+  {
+    "line_index": 1,
+    "phrases": [
+      "Năm 1914, tôi hai mươi lăm tuổi.",
+      "Sự nghiệp… chưa có gì đáng kể. Tiền…",
+      "cũng chẳng có bao nhiêu. Tương lai…",
+      "khá mù mịt."
+    ],
+    "windows": [
+      {
+        "phrase": "Năm 1914, tôi hai mươi lăm tuổi.",
+        "start": 7.0,
+        "end": 7.94
+      },
+      {
+        "phrase": "Sự nghiệp… chưa có gì đáng kể. Tiền…",
+        "start": 7.94,
+        "end": 8.998
+      },
+      {
+        "phrase": "cũng chẳng có bao nhiêu. Tương lai…",
+        "start": 8.998,
+        "end": 10.027
+      },
+      {
+        "phrase": "khá mù mịt.",
+        "start": 10.027,
+        "end": 10.35
+      }
+    ],
+    "font_px": 64
+  },
+  {
+    "line_index": 2,
+    "phrases": [
+      "Và đúng lúc tôi đang không biết đời mình",
+      "sẽ đi đâu…",
+      "cả châu Âu quyết định lao vào một cuộc",
+      "chiến tranh khổng lồ.",
+      "Một cách giải quyết vấn đề rất…",
+      "châu Âu năm 1914."
+    ],
+    "windows": [
+      {
+        "phrase": "Và đúng lúc tôi đang không biết đời mình",
+        "start": 11.15,
+        "end": 12.004
+      },
+      {
+        "phrase": "sẽ đi đâu…",
+        "start": 12.004,
+        "end": 12.217
+      },
+      {
+        "phrase": "cả châu Âu quyết định lao vào một cuộc",
+        "start": 12.217,
+        "end": 13.028
+      },
+      {
+        "phrase": "chiến tranh khổng lồ.",
+        "start": 13.028,
+        "end": 13.476
+      },
+      {
+        "phrase": "Một cách giải quyết vấn đề rất…",
+        "start": 13.476,
+        "end": 14.137
+      },
+      {
+        "phrase": "châu Âu năm 1914.",
+        "start": 14.137,
+        "end": 14.5
+      }
+    ],
+    "font_px": 64
+  },
+  {
+    "line_index": 3,
+    "phrases": [
+      "Khi Thế chiến thứ nhất bùng nổ,",
+      "tôi đang sống ở Munich. Dù là công dân Áo,",
+      "nhưng vào tháng 8 năm 1914…",
+      "tôi đã nộp đơn xin gia nhập quân đội",
+      "Bavaria."
+    ],
+    "windows": [
+      {
+        "phrase": "Khi Thế chiến thứ nhất bùng nổ,",
+        "start": 17.9,
+        "end": 18.621
+      },
+      {
+        "phrase": "tôi đang sống ở Munich. Dù là công dân Áo,",
+        "start": 18.621,
+        "end": 19.598
+      },
+      {
+        "phrase": "nhưng vào tháng 8 năm 1914…",
+        "start": 19.598,
+        "end": 20.226
+      },
+      {
+        "phrase": "tôi đã nộp đơn xin gia nhập quân đội",
+        "start": 20.226,
+        "end": 21.064
+      },
+      {
+        "phrase": "Bavaria.",
+        "start": 21.064,
+        "end": 21.25
+      }
+    ],
+    "font_px": 64
+  },
+  {
+    "line_index": 4,
+    "phrases": [
+      "Mọi người đều đi đánh nhau à?"
+    ],
+    "windows": [
+      {
+        "phrase": "Mọi người đều đi đánh nhau à?",
+        "start": 24.25,
+        "end": 27.6
+      }
+    ],
+    "font_px": 64
+  },
+  {
+    "line_index": 5,
+    "phrases": [
+      "Gần như vậy."
+    ],
+    "windows": [
+      {
+        "phrase": "Gần như vậy.",
+        "start": 27.6,
+        "end": 30.95
+      }
+    ],
+    "font_px": 64
+  },
+  {
+    "line_index": 6,
+    "phrases": [
+      "Nghe nói chiến tranh sẽ kết thúc trước",
+      "Giáng sinh?"
+    ],
+    "windows": [
+      {
+        "phrase": "Nghe nói chiến tranh sẽ kết thúc trước",
+        "start": 30.95,
+        "end": 33.548
+      },
+      {
+        "phrase": "Giáng sinh?",
+        "start": 33.548,
+        "end": 34.3
+      }
+    ],
+    "font_px": 64
+  },
+  {
+    "line_index": 7,
+    "phrases": [
+      "Người ta đang nói thế."
+    ],
+    "windows": [
+      {
+        "phrase": "Người ta đang nói thế.",
+        "start": 34.3,
+        "end": 37.65
+      }
+    ],
+    "font_px": 64
+  },
+  {
+    "line_index": 8,
+    "phrases": [
+      "Về sau tôi mới hiểu…",
+      "‘Trước Giáng sinh’ là lời nói dối ngây thơ",
+      "nhất lịch sử.",
+      "Cuối năm 1914,",
+      "Trung đoàn Bộ binh Dự bị Bavaria số 16 của",
+      "tôi được đưa tới Mặt trận phía Tây."
+    ],
+    "windows": [
+      {
+        "phrase": "Về sau tôi mới hiểu…",
+        "start": 39.25,
+        "end": 39.654
+      },
+      {
+        "phrase": "‘Trước Giáng sinh’ là lời nói dối ngây thơ",
+        "start": 39.654,
+        "end": 40.501
+      },
+      {
+        "phrase": "nhất lịch sử.",
+        "start": 40.501,
+        "end": 40.764
+      },
+      {
+        "phrase": "Cuối năm 1914,",
+        "start": 40.764,
+        "end": 41.046
+      },
+      {
+        "phrase": "Trung đoàn Bộ binh Dự bị Bavaria số 16 của",
+        "start": 41.046,
+        "end": 41.894
+      },
+      {
+        "phrase": "tôi được đưa tới Mặt trận phía Tây.",
+        "start": 41.894,
+        "end": 42.6
+      }
+    ],
+    "font_px": 64
+  },
+  {
+    "line_index": 9,
+    "phrases": [
+      "Nếu ai đó tưởng tượng những đoàn quân hùng",
+      "dũng tiến qua đồng cỏ,",
+      "cờ tung bay, nhạc nền hoành tráng…",
+      "thì hãy xóa hình ảnh đó đi.",
+      "Thực tế chỉ là bùn lầy, mưa lạnh,",
+      "và tiếng pháo không bao giờ dứt."
+    ],
+    "windows": [
+      {
+        "phrase": "Nếu ai đó tưởng tượng những đoàn quân hùng",
+        "start": 46.2,
+        "end": 46.941
+      },
+      {
+        "phrase": "dũng tiến qua đồng cỏ,",
+        "start": 46.941,
+        "end": 47.328
+      },
+      {
+        "phrase": "cờ tung bay, nhạc nền hoành tráng…",
+        "start": 47.328,
+        "end": 47.928
+      },
+      {
+        "phrase": "thì hãy xóa hình ảnh đó đi.",
+        "start": 47.928,
+        "end": 48.404
+      },
+      {
+        "phrase": "Thực tế chỉ là bùn lầy, mưa lạnh,",
+        "start": 48.404,
+        "end": 48.986
+      },
+      {
+        "phrase": "và tiếng pháo không bao giờ dứt.",
+        "start": 48.986,
+        "end": 49.55
+      }
+    ],
+    "font_px": 64
+  }
+]

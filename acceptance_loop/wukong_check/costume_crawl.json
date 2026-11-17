@@ -1,0 +1,129 @@
+{
+ "CRAWL_001": {
+  "query": "Sun Wukong woodblock",
+  "record": {
+   "query": "Sun Wukong woodblock",
+   "file": "ref_1e15104132ca2357.jpg",
+   "provider": "commons",
+   "title": "File:Monkey Songoku LACMA M.79.152.563.jpg",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Monkey_Songoku_LACMA_M.79.152.563.jpg/1920px-Monkey_Songoku_LACMA_M.79.152.563.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Monkey_Songoku_LACMA_M.79.152.563.jpg",
+   "license": "Public domain",
+   "author": "Kinoshita Roshū (Japan, 1807-1879)",
+   "width": 1600,
+   "height": 1354,
+   "sha256": "0ee9130c0bbc9c31b6c17892e9ecf5f3171a88fa31e1022bac6584181fef9dc0",
+   "fetched_at": "2026-11-16T17:45:05"
+  }
+ },
+ "CRAWL_001_ZH": {
+  "query": "孙悟空 木刻",
+  "record": null
+ },
+ "CRAWL_002": {
+  "query": "Taoist immortal painting",
+  "record": {
+   "query": "Taoist immortal painting",
+   "file": "ref_b8cafd7fd1a4d14d.jpg",
+   "provider": "commons",
+   "title": "File:Isen'in Hoin Eishin - A Taoist Immortal - Walters 351683.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Isen%27in_Hoin_Eishin_-_A_Taoist_Immortal_-_Walters_351683.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Isen%27in_Hoin_Eishin_-_A_Taoist_Immortal_-_Walters_351683.jpg",
+   "license": "Public domain",
+   "author": "Kanō Naganobu / Manner of Liang Kai",
+   "width": 1600,
+   "height": 1218,
+   "sha256": "0fc04800b82a7a3d6fba1c083354a166520e063166aceca6b32f264010b1f1bf",
+   "fetched_at": "2026-11-16T17:45:10"
+  }
+ },
+ "CRAWL_003": {
+  "query": "Chinese imperial dragon robe",
+  "record": {
+   "query": "Chinese imperial dragon robe",
+   "file": "ref_4b52f72fac4ff6a2.jpg",
+   "provider": "commons",
+   "title": "File:PXL 20231218 155438181.MP Victoria and Albert Museum Artefacts 13 Chinese imperial dragon robe, also known as a gunlongpao or longpao Qing dynasty (1644–1911) for lower-grade celebrations and ceremonies.jpg",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/PXL_20231218_155438181.MP_Victoria_and_Albert_Museum_Artefacts_13_Chinese_imperial_dragon_robe%2C_also_known_as_a_gunlongpao_or_longpao_Qing_dynasty_%281644%E2%80%931911%29_for_lower-grade_celebrations_and_ceremonies.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page_url": "https://commons.wikimedia.org/wiki/File:PXL_20231218_155438181.MP_Victoria_and_Albert_Museum_Artefacts_13_Chinese_imperial_dragon_robe,_also_known_as_a_gunlongpao_or_longpao_Qing_dynasty_(1644%E2%80%931911)_for_lower-grade_celebrations_and_ceremonies.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Sourabh.biswas003",
+   "width": 1600,
+   "height": 1205,
+   "sha256": "545090e9f8f4e31874624eaac46a1bfd4d37070881fe276a18123bd146264afa",
+   "fetched_at": "2026-11-16T17:45:14"
+  }
+ },
+ "CRAWL_004": {
+  "query": "Chinese official robes",
+  "record": {
+   "query": "Chinese official robes",
+   "file": "ref_39820b690a740a7e.jpg",
+   "provider": "commons",
+   "title": "File:Chinese Official, Manchuria, ca. 1882-ca. 1936 (imp-cswc-GB-237-CSWC47-LS8-016).jpg",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Chinese_Official%2C_Manchuria%2C_ca._1882-ca._1936_%28imp-cswc-GB-237-CSWC47-LS8-016%29.jpg/1920px-Chinese_Official%2C_Manchuria%2C_ca._1882-ca._1936_%28imp-cswc-GB-237-CSWC47-LS8-016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Chinese_Official,_Manchuria,_ca._1882-ca._1936_(imp-cswc-GB-237-CSWC47-LS8-016).jpg",
+   "license": "Public domain",
+   "author": "Unknown authorUnknown author",
+   "width": 1600,
+   "height": 1594,
+   "sha256": "6e705e44279b5d7c7fabe2457786ce56935b1f14b6d7655ab96028debe1a9bd3",
+   "fetched_at": "2026-11-16T17:45:16"
+  }
+ },
+ "CRAWL_005": {
+  "query": "Xuanzang painting",
+  "record": {
+   "query": "Xuanzang painting",
+   "file": "ref_933615bab404e728.jpg",
+   "provider": "commons",
+   "title": "File:Portrait of Xuanzang (Genjō) with Attendant MET DP-15580-007.jpg",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Portrait_of_Xuanzang_%28Genj%C5%8D%29_with_Attendant_MET_DP-15580-007.jpg/1920px-Portrait_of_Xuanzang_%28Genj%C5%8D%29_with_Attendant_MET_DP-15580-007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Xuanzang_(Genj%C5%8D)_with_Attendant_MET_DP-15580-007.jpg",
+   "license": "CC0",
+   "author": "Template:In the Style of Kasuga In the Style of Motomitsu",
+   "width": 1600,
+   "height": 2593,
+   "sha256": "567f82b57063a8c44470f450c3fbfb2ce09be4f2265b76350a7115ea7817f300",
+   "fetched_at": "2026-11-16T17:45:21"
+  }
+ },
+ "CRAWL_006": {
+  "query": "Chinese lamellar armor",
+  "record": {
+   "query": "Chinese lamellar armor",
+   "file": "ref_c2aeabb2ad49f236.jpg",
+   "provider": "commons",
+   "title": "File:Armor, Yi people, Sichuan province, China, painted hide, wood, leather - Peabody Museum, Harvard University - DSC06035.jpg",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Armor%2C_Yi_people%2C_Sichuan_province%2C_China%2C_painted_hide%2C_wood%2C_leather_-_Peabody_Museum%2C_Harvard_University_-_DSC06035.jpg/1920px-Armor%2C_Yi_people%2C_Sichuan_province%2C_China%2C_painted_hide%2C_wood%2C_leather_-_Peabody_Museum%2C_Harvard_University_-_DSC06035.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Armor,_Yi_people,_Sichuan_province,_China,_painted_hide,_wood,_leather_-_Peabody_Museum,_Harvard_University_-_DSC06035.jpg",
+   "license": "Public domain",
+   "author": "Daderot",
+   "width": 1600,
+   "height": 2400,
+   "sha256": "bae891deb61ea2d1c169ac63bd6e0d2a0bb3fc9ecb6023938f8a619ca2d975a0",
+   "fetched_at": "2026-11-16T17:45:23"
+  }
+ },
+ "CRAWL_007": {
+  "query": "Chinese celestial maiden painting",
+  "record": {
+   "query": "Chinese celestial maiden painting",
+   "file": "ref_6f5052ca4e896d30.jpg",
+   "provider": "commons",
+   "title": "File:Famous Women, 1799 (D, DD).jpg",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Famous_Women%2C_1799_%28D%2C_DD%29.jpg/1920px-Famous_Women%2C_1799_%28D%2C_DD%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Famous_Women,_1799_(D,_DD).jpg",
+   "license": "Public domain",
+   "author": "Poems by Cao Zhenxiu (曹貞秀), 1762–ca. 1822 Paintings by Gai Qi (改琦), 1773–1828",
+   "width": 1600,
+   "height": 1123,
+   "sha256": "f501bccae85db3bf5e1d9e36148cbe3107a7d9d4ab2bc299f99b5a35f86944a3",
+   "fetched_at": "2026-11-16T17:45:26"
+  }
+ },
+ "CRAWL_001_ALT": {
+  "query": "Monkey King golden armor",
+  "record": null
+ }
+}

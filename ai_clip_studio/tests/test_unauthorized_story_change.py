@@ -27,9 +27,12 @@ EP1 = (AGENT / "examples" / "hitler_ep01_munich_1914.studio.md").read_text(
     encoding="utf-8")
 
 
-def _stub_tts(flat_lines, job_dir, voice_hints=None, voice_ids=None):
+def _stub_tts(flat_lines, job_dir, voice_hints=None, voice_ids=None,
+              prosody=False):
     """1s sine WAVs + the manifest stage 6 reads. No real synthesis:
-    these tests exercise stage 7a, not TTS."""
+    these tests exercise stage 7a, not TTS. The ``prosody`` kwarg is
+    accepted and ignored: run_product_job passes it since the
+    2026-11-17 phrase-prosody wiring."""
     job_dir = Path(job_dir)
     wavs = []
     for i, _line in enumerate(flat_lines):

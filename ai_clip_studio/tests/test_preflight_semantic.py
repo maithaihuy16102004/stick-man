@@ -46,7 +46,10 @@ class TestSemanticPreflightRealScripts(unittest.TestCase):
             # expression holds carry no semantic record). Round 22:
             # Zeus 80/56 -- the 3 SC09 combat lines compile and
             # resolve semantic records (warnings 29 -> 26).
-            expected = "52 events" if "hitler" in name else "80 events"
+            # Round 27: Zeus 114 events -- Phase-2 vocabulary +
+            # clause splits (see test_zeus_counts_unchanged), then
+            # 120 after the probe fixes (6 faithful APPEARs).
+            expected = "52 events" if "hitler" in name else "120 events"
             self.assertIn(expected, by_name["scene_graph"].detail)
 
     def test_resolved_conflict_passes_with_count(self):
