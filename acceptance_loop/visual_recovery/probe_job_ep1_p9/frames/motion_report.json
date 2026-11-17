@@ -1,0 +1,2202 @@
+{
+  "renderer": "probe-stills",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "total_frames": 1005,
+  "duration_sec": 41.875,
+  "shots": [
+    {
+      "index": 0,
+      "scene": 1,
+      "kind": "action",
+      "shot_type": "close_up",
+      "duration": 2.33,
+      "n_frames": 56,
+      "action_event_ids": [
+        "SC01_SH02_ACT01",
+        "SC01_SH02_ACT02",
+        "SC01_SH02_ACT03"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [
+        [
+          "prop_wallet",
+          "APPROACHING"
+        ]
+      ],
+      "environment_archetype": "EUROPEAN_STREET_1900",
+      "camera_position": [
+        -1.6,
+        2.0,
+        5.3
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "index": 1,
+      "scene": 1,
+      "kind": "action",
+      "shot_type": "close_up",
+      "duration": 1.75,
+      "n_frames": 42,
+      "action_event_ids": [
+        "SC01_SH02_ACT03",
+        "SC01_SH02_ACT04"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [
+        [
+          "prop_wallet",
+          "ATTACHED_TO_HAND"
+        ]
+      ],
+      "environment_archetype": "EUROPEAN_STREET_1900",
+      "camera_position": [
+        -1.6,
+        2.0,
+        5.3
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "index": 2,
+      "scene": 1,
+      "kind": "action",
+      "shot_type": "close_up",
+      "duration": 1.46,
+      "n_frames": 35,
+      "action_event_ids": [],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "EUROPEAN_STREET_1900",
+      "camera_position": [
+        -1.6,
+        2.0,
+        5.3
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "index": 3,
+      "scene": 1,
+      "kind": "action",
+      "shot_type": "close_up",
+      "duration": 1.46,
+      "n_frames": 35,
+      "action_event_ids": [],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "EUROPEAN_STREET_1900",
+      "camera_position": [
+        -1.6,
+        2.0,
+        5.3
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "index": 4,
+      "scene": 1,
+      "kind": "narration",
+      "shot_type": "establishing",
+      "duration": 3.35,
+      "n_frames": 80,
+      "action_event_ids": [
+        "SC01_SH01_ACT01",
+        "SC01_SH01_ACT02",
+        "SC01_SH01_ACT03",
+        "SC01_SH01_ACT04"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [
+        [
+          "prop_wallet",
+          "ATTACHED_TO_HAND"
+        ]
+      ],
+      "environment_archetype": "EUROPEAN_STREET_1900",
+      "camera_position": [
+        -1.6,
+        5.174394481749037,
+        6.360360721173195
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.0
+      ]
+    },
+    {
+      "index": 7,
+      "scene": 3,
+      "kind": "action",
+      "shot_type": "object_insert",
+      "duration": 1.31,
+      "n_frames": 31,
+      "action_event_ids": [
+        "SC03_SH02_ACT02",
+        "SC03_SH02_ACT03"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [
+        [
+          "prop_pen",
+          "IN_USE"
+        ]
+      ],
+      "environment_archetype": "INTERIOR_GENERIC",
+      "camera_position": [
+        1.2,
+        3.778698435648752,
+        3.7767801465528392
+      ],
+      "camera_target": [
+        1.2,
+        1.2,
+        -0.35
+      ]
+    },
+    {
+      "index": 8,
+      "scene": 3,
+      "kind": "action",
+      "shot_type": "object_insert",
+      "duration": 1.05,
+      "n_frames": 25,
+      "action_event_ids": [
+        "SC03_SH02_ACT03"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [
+        [
+          "prop_pen",
+          "IN_USE"
+        ]
+      ],
+      "environment_archetype": "INTERIOR_GENERIC",
+      "camera_position": [
+        1.2,
+        3.778698435648752,
+        3.7767801465528392
+      ],
+      "camera_target": [
+        1.2,
+        1.2,
+        -0.35
+      ]
+    },
+    {
+      "index": 9,
+      "scene": 3,
+      "kind": "action",
+      "shot_type": "object_insert",
+      "duration": 1.04,
+      "n_frames": 25,
+      "action_event_ids": [
+        "SC03_SH02_ACT03",
+        "SC03_SH02_ACT04"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [
+        [
+          "prop_pen",
+          "IN_USE"
+        ]
+      ],
+      "environment_archetype": "INTERIOR_GENERIC",
+      "camera_position": [
+        1.2,
+        3.778698435648752,
+        3.7767801465528392
+      ],
+      "camera_target": [
+        1.2,
+        1.2,
+        -0.35
+      ]
+    },
+    {
+      "index": 10,
+      "scene": 3,
+      "kind": "narration",
+      "shot_type": "medium",
+      "duration": 3.35,
+      "n_frames": 80,
+      "action_event_ids": [
+        "SC03_SH01_ACT01",
+        "SC03_SH01_ACT02",
+        "SC03_SH01_ACT03",
+        "SC03_SH01_ACT04"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [
+        [
+          "prop_pen",
+          "GRASPED"
+        ],
+        [
+          "prop_letter",
+          "WORLD_STATIC"
+        ]
+      ],
+      "environment_archetype": "INTERIOR_GENERIC",
+      "camera_position": [
+        1.2,
+        2.0,
+        4.8
+      ],
+      "camera_target": [
+        1.2,
+        1.2,
+        0.0
+      ]
+    },
+    {
+      "index": 11,
+      "scene": 4,
+      "kind": "action",
+      "shot_type": "tracking",
+      "duration": 3.0,
+      "n_frames": 72,
+      "action_event_ids": [],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "BARRACKS",
+      "camera_position": [
+        -0.20000000000000007,
+        2.0,
+        4.8
+      ],
+      "camera_target": [
+        -0.20000000000000007,
+        1.2,
+        0.0
+      ]
+    },
+    {
+      "index": 12,
+      "scene": 4,
+      "kind": "dialogue",
+      "shot_type": "medium",
+      "duration": 3.35,
+      "n_frames": 80,
+      "action_event_ids": [
+        "SC04_SH01_ACT01",
+        "SC04_SH01_ACT02",
+        "SC04_SH01_ACT03",
+        "SC04_SH01_ACT04"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "BARRACKS",
+      "camera_position": [
+        -0.20000000000000007,
+        2.0,
+        4.8
+      ],
+      "camera_target": [
+        -0.20000000000000007,
+        1.2,
+        0.0
+      ]
+    },
+    {
+      "index": 13,
+      "scene": 4,
+      "kind": "dialogue",
+      "shot_type": "shot_reverse_shot",
+      "duration": 3.35,
+      "n_frames": 80,
+      "action_event_ids": [
+        "SC04_SH02_ACT01",
+        "SC04_SH02_ACT02"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "BARRACKS",
+      "camera_position": [
+        -0.28328157299974754,
+        2.0,
+        5.065071278216736
+      ],
+      "camera_target": [
+        1.2,
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "index": 14,
+      "scene": 4,
+      "kind": "dialogue",
+      "shot_type": "over_the_shoulder",
+      "duration": 3.35,
+      "n_frames": 80,
+      "action_event_ids": [
+        "SC04_SH03_ACT01",
+        "SC04_SH03_ACT02",
+        "SC04_SH03_ACT03"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "BARRACKS",
+      "camera_position": [
+        0.6534635013722756,
+        2.0,
+        4.7381484457228495
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "index": 15,
+      "scene": 4,
+      "kind": "dialogue",
+      "shot_type": "reaction",
+      "duration": 3.35,
+      "n_frames": 80,
+      "action_event_ids": [
+        "SC04_SH04_ACT01",
+        "SC04_SH04_ACT02",
+        "SC04_SH04_ACT03"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "BARRACKS",
+      "camera_position": [
+        1.2,
+        2.0,
+        5.3
+      ],
+      "camera_target": [
+        1.2,
+        1.2,
+        0.5
+      ]
+    },
+    {
+      "index": 16,
+      "scene": 5,
+      "kind": "action",
+      "shot_type": "tracking",
+      "duration": 1.6,
+      "n_frames": 38,
+      "action_event_ids": [
+        "SC05_SH02_ACT01"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "COUNTRYSIDE_ROAD",
+      "camera_position": [
+        -1.6,
+        2.0,
+        4.8
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.0
+      ]
+    },
+    {
+      "index": 18,
+      "scene": 6,
+      "kind": "action",
+      "shot_type": "tracking",
+      "duration": 2.06,
+      "n_frames": 49,
+      "action_event_ids": [
+        "SC06_SH02_ACT01",
+        "SC06_SH02_ACT02",
+        "SC06_SH02_ACT03"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "TRENCH",
+      "camera_position": [
+        -1.6,
+        2.0,
+        4.8
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.0
+      ]
+    },
+    {
+      "index": 19,
+      "scene": 6,
+      "kind": "action",
+      "shot_type": "tracking",
+      "duration": 1.54,
+      "n_frames": 37,
+      "action_event_ids": [
+        "SC06_SH02_ACT03",
+        "SC06_SH02_ACT04"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "TRENCH",
+      "camera_position": [
+        -1.6,
+        2.0,
+        4.8
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.0
+      ]
+    },
+    {
+      "index": 20,
+      "scene": 6,
+      "kind": "narration",
+      "shot_type": "establishing",
+      "duration": 3.35,
+      "n_frames": 80,
+      "action_event_ids": [
+        "SC06_SH01_ACT02"
+      ],
+      "action_dispatch_fallback": [],
+      "prop_draws": [],
+      "environment_archetype": "TRENCH",
+      "camera_position": [
+        -1.6,
+        5.174394481749037,
+        6.360360721173195
+      ],
+      "camera_target": [
+        -1.6,
+        1.2,
+        0.0
+      ]
+    }
+  ],
+  "camera_accounting": {
+    "entries": [
+      {
+        "shot_id": "SC01_SH01",
+        "directive": {
+          "shot_type": "establishing",
+          "camera_angle": "high_angle",
+          "camera_movement": "TRACKING",
+          "camera": "WIDE_ESTABLISHING",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 1,
+          "line_index": 1
+        },
+        "shot_type_resolved": "establishing",
+        "camera_position": [
+          0.0,
+          5.174394481749037,
+          6.360360721173195
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "high_angle",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 32.0,
+          "radius": 7.5
+        },
+        "framing": {
+          "shot_type": "establishing",
+          "crop_scale": 1.0,
+          "focus": "two_shot_center",
+          "composition_rules": [
+            "wide_frame",
+            "horizon_upper_third",
+            "depth_layers"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "TRACKING",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "within-shot movement is not executed: camera fixed within a shot, framing changes by hard cut (Mai verdict 2026-11-12; channel study R9). camera_at() geometry kept for preview only."
+        },
+        "frame_range": [
+          168,
+          248
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            168,
+            248
+          ]
+        ],
+        "shot_indices": [
+          4
+        ],
+        "rendered_shot_types": [
+          "establishing"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 4,
+            "camera_position": [
+              -1.6,
+              5.174394481749037,
+              6.360360721173195
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.0
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.6
+          }
+        ]
+      },
+      {
+        "shot_id": "SC01_SH02",
+        "directive": {
+          "shot_type": "close_up",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "MEDIUM_CLOSEUP",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": "EP01_FP_01 — “Tiền…”",
+          "scene": 1,
+          "line_index": null
+        },
+        "shot_type_resolved": "close_up",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "close_up",
+          "crop_scale": 2.6,
+          "focus": "subject_head",
+          "composition_rules": [
+            "headroom",
+            "rule_of_thirds",
+            "eye_line"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          [
+            0,
+            56
+          ],
+          [
+            56,
+            98
+          ],
+          [
+            98,
+            133
+          ],
+          [
+            133,
+            168
+          ]
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            0,
+            56
+          ],
+          [
+            56,
+            98
+          ],
+          [
+            98,
+            133
+          ],
+          [
+            133,
+            168
+          ]
+        ],
+        "shot_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rendered_shot_types": [
+          "close_up",
+          "close_up",
+          "close_up",
+          "close_up"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 0,
+            "camera_position": [
+              -1.6,
+              2.0,
+              5.3
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.5
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.676
+          },
+          {
+            "shot_index": 1,
+            "camera_position": [
+              -1.6,
+              2.0,
+              5.3
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.5
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.676
+          },
+          {
+            "shot_index": 2,
+            "camera_position": [
+              -1.6,
+              2.0,
+              5.3
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.5
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.676
+          },
+          {
+            "shot_index": 3,
+            "camera_position": [
+              -1.6,
+              2.0,
+              5.3
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.5
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.676
+          }
+        ]
+      },
+      {
+        "shot_id": "SC01_SH03",
+        "directive": {
+          "shot_type": "reaction",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "CLOSEUP_REACTION",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": "EP01_FP_01 — “Tương lai…”",
+          "scene": 1,
+          "line_index": null
+        },
+        "shot_type_resolved": "reaction",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "reaction",
+          "crop_scale": 2.6,
+          "focus": "subject_head",
+          "composition_rules": [
+            "headroom",
+            "eye_line",
+            "rule_of_thirds"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [
+          "same viewpoint as previous shot: repeated framing, not a new angle (counts as one angle)"
+        ],
+        "errors": [],
+        "frame_ranges": [],
+        "shot_indices": [],
+        "rendered_shot_types": [],
+        "status": "not_rendered",
+        "executed": []
+      },
+      {
+        "shot_id": "SC02_SH01",
+        "directive": {
+          "shot_type": "establishing",
+          "camera_angle": "birds_eye",
+          "camera_movement": "DOLLY_IN",
+          "camera": "HISTORICAL_MAP_OVERVIEW",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 2,
+          "line_index": 2
+        },
+        "shot_type_resolved": "establishing",
+        "camera_position": [
+          0.0,
+          7.822106946441952,
+          3.5210367208941813
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "birds_eye",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 62.0,
+          "radius": 7.5
+        },
+        "framing": {
+          "shot_type": "establishing",
+          "crop_scale": 1.0,
+          "focus": "two_shot_center",
+          "composition_rules": [
+            "wide_frame",
+            "horizon_upper_third",
+            "depth_layers"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "DOLLY_IN",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "within-shot movement is not executed: camera fixed within a shot, framing changes by hard cut (Mai verdict 2026-11-12; channel study R9). camera_at() geometry kept for preview only."
+        },
+        "frame_range": [
+          268,
+          348
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            268,
+            348
+          ]
+        ],
+        "shot_indices": [
+          6
+        ],
+        "rendered_shot_types": [
+          "establishing"
+        ],
+        "status": "rendered",
+        "executed": []
+      },
+      {
+        "shot_id": "SC03_SH01",
+        "directive": {
+          "shot_type": "medium",
+          "camera_angle": "eye_level",
+          "camera_movement": "DOLLY_IN",
+          "camera": "MEDIUM_SIDE_SHOT",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 3,
+          "line_index": 3
+        },
+        "shot_type_resolved": "medium",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "medium",
+          "crop_scale": 1.0,
+          "focus": "subject_full",
+          "composition_rules": [
+            "waist_up",
+            "headroom",
+            "rule_of_thirds"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "DOLLY_IN",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "within-shot movement is not executed: camera fixed within a shot, framing changes by hard cut (Mai verdict 2026-11-12; channel study R9). camera_at() geometry kept for preview only."
+        },
+        "frame_range": [
+          430,
+          510
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            430,
+            510
+          ]
+        ],
+        "shot_indices": [
+          10
+        ],
+        "rendered_shot_types": [
+          "medium"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 10,
+            "camera_position": [
+              1.2,
+              2.0,
+              4.8
+            ],
+            "camera_target": [
+              1.2,
+              1.2,
+              0.0
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.2
+          }
+        ]
+      },
+      {
+        "shot_id": "SC03_SH02",
+        "directive": {
+          "shot_type": "object_insert",
+          "camera_angle": "high_angle",
+          "camera_movement": "STATIC",
+          "camera": "OBJECT_INSERT_CLOSEUP",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": "EP01_FP_03 — “nộp đơn”",
+          "scene": 3,
+          "line_index": null
+        },
+        "shot_type_resolved": "object_insert",
+        "camera_position": [
+          0.0,
+          3.778698435648752,
+          4.126780146552839
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "high_angle",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 32.0,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "object_insert",
+          "crop_scale": 3.4,
+          "focus": "object",
+          "composition_rules": [
+            "centered_object",
+            "fill_frame",
+            "detail_visible"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          [
+            348,
+            379
+          ],
+          [
+            379,
+            405
+          ],
+          [
+            405,
+            430
+          ]
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            348,
+            379
+          ],
+          [
+            379,
+            405
+          ],
+          [
+            405,
+            430
+          ]
+        ],
+        "shot_indices": [
+          7,
+          8,
+          9
+        ],
+        "rendered_shot_types": [
+          "object_insert",
+          "object_insert",
+          "object_insert"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 7,
+            "camera_position": [
+              1.2,
+              3.778698435648752,
+              3.7767801465528392
+            ],
+            "camera_target": [
+              1.2,
+              1.2,
+              -0.35
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.25
+          },
+          {
+            "shot_index": 8,
+            "camera_position": [
+              1.2,
+              3.778698435648752,
+              3.7767801465528392
+            ],
+            "camera_target": [
+              1.2,
+              1.2,
+              -0.35
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.25
+          },
+          {
+            "shot_index": 9,
+            "camera_position": [
+              1.2,
+              3.778698435648752,
+              3.7767801465528392
+            ],
+            "camera_target": [
+              1.2,
+              1.2,
+              -0.35
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.25
+          }
+        ]
+      },
+      {
+        "shot_id": "SC03_SH03",
+        "directive": {
+          "shot_type": "medium",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "MEDIUM_SHOT",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 3,
+          "line_index": null
+        },
+        "shot_type_resolved": "medium",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "medium",
+          "crop_scale": 1.0,
+          "focus": "subject_full",
+          "composition_rules": [
+            "waist_up",
+            "headroom",
+            "rule_of_thirds"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [],
+        "shot_indices": [],
+        "rendered_shot_types": [],
+        "status": "not_rendered",
+        "executed": []
+      },
+      {
+        "shot_id": "SC04_SH01",
+        "directive": {
+          "shot_type": "medium",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "MEDIUM_TWO_SHOT",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 4,
+          "line_index": 4
+        },
+        "shot_type_resolved": "medium",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "medium",
+          "crop_scale": 1.0,
+          "focus": "subject_full",
+          "composition_rules": [
+            "waist_up",
+            "headroom",
+            "rule_of_thirds"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          582,
+          662
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [
+          "same viewpoint as previous shot: repeated framing, not a new angle (counts as one angle)"
+        ],
+        "errors": [],
+        "frame_ranges": [
+          [
+            582,
+            662
+          ]
+        ],
+        "shot_indices": [
+          12
+        ],
+        "rendered_shot_types": [
+          "medium"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 12,
+            "camera_position": [
+              -0.20000000000000007,
+              2.0,
+              4.8
+            ],
+            "camera_target": [
+              -0.20000000000000007,
+              1.2,
+              0.0
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 0.2
+          }
+        ]
+      },
+      {
+        "shot_id": "SC04_SH02",
+        "directive": {
+          "shot_type": "shot_reverse_shot",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "CLOSEUP_REVERSE",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": false,
+          "trigger": null,
+          "scene": 4,
+          "line_index": 5
+        },
+        "shot_type_resolved": "shot_reverse_shot",
+        "camera_position": [
+          -1.4832815729997475,
+          2.0,
+          4.565071278216736
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": -18.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "shot_reverse_shot",
+          "crop_scale": 1.6,
+          "focus": "subject_head",
+          "composition_rules": [
+            "eye_line_match",
+            "rule_of_thirds",
+            "headroom"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          662,
+          743
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            662,
+            743
+          ]
+        ],
+        "shot_indices": [
+          13
+        ],
+        "rendered_shot_types": [
+          "shot_reverse_shot"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 13,
+            "camera_position": [
+              -0.28328157299974754,
+              2.0,
+              5.065071278216736
+            ],
+            "camera_target": [
+              1.2,
+              1.2,
+              0.5
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.3
+          }
+        ]
+      },
+      {
+        "shot_id": "SC04_SH03",
+        "directive": {
+          "shot_type": "over_the_shoulder",
+          "camera_angle": "over_shoulder",
+          "camera_movement": "STATIC",
+          "camera": "OVER_THE_SHOULDER",
+          "location_override": null,
+          "subject": "Adolf Hitler",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 4,
+          "line_index": 6
+        },
+        "shot_type_resolved": "over_the_shoulder",
+        "camera_position": [
+          0.6534635013722756,
+          2.0,
+          4.7381484457228495
+        ],
+        "target": [
+          -1.6,
+          1.2,
+          0.5
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "over_shoulder",
+          "azimuth_deg": 28.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "over_the_shoulder",
+          "crop_scale": 1.0,
+          "focus": "subject_head",
+          "composition_rules": [
+            "foreground_shoulder_soft",
+            "subject_in_focus",
+            "rule_of_thirds"
+          ]
+        },
+        "subject": "Adolf Hitler",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          743,
+          823
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            743,
+            823
+          ]
+        ],
+        "shot_indices": [
+          14
+        ],
+        "rendered_shot_types": [
+          "over_the_shoulder"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 14,
+            "camera_position": [
+              0.6534635013722756,
+              2.0,
+              4.7381484457228495
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.5
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 0.0
+          }
+        ]
+      },
+      {
+        "shot_id": "SC04_SH04",
+        "directive": {
+          "shot_type": "reaction",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "CLOSEUP_REACTION",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 4,
+          "line_index": 7
+        },
+        "shot_type_resolved": "reaction",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "reaction",
+          "crop_scale": 2.6,
+          "focus": "subject_head",
+          "composition_rules": [
+            "headroom",
+            "eye_line",
+            "rule_of_thirds"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          823,
+          904
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            823,
+            904
+          ]
+        ],
+        "shot_indices": [
+          15
+        ],
+        "rendered_shot_types": [
+          "reaction"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 15,
+            "camera_position": [
+              1.2,
+              2.0,
+              5.3
+            ],
+            "camera_target": [
+              1.2,
+              1.2,
+              0.5
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.3
+          }
+        ]
+      },
+      {
+        "shot_id": "SC05_SH01",
+        "directive": {
+          "shot_type": "establishing",
+          "camera_angle": "birds_eye",
+          "camera_movement": "STATIC",
+          "camera": "HISTORICAL_MAP_OVERVIEW",
+          "location_override": "LOC_EUROPE_MAP",
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 5,
+          "line_index": 8
+        },
+        "shot_type_resolved": "establishing",
+        "camera_position": [
+          0.0,
+          7.822106946441952,
+          3.5210367208941813
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "birds_eye",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 62.0,
+          "radius": 7.5
+        },
+        "framing": {
+          "shot_type": "establishing",
+          "crop_scale": 1.0,
+          "focus": "two_shot_center",
+          "composition_rules": [
+            "wide_frame",
+            "horizon_upper_third",
+            "depth_layers"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": "LOC_EUROPE_MAP",
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          942,
+          1022
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [
+          "location override: LOC_EUROPE_MAP"
+        ],
+        "errors": [],
+        "frame_ranges": [
+          [
+            942,
+            1022
+          ]
+        ],
+        "shot_indices": [
+          17
+        ],
+        "rendered_shot_types": [
+          "establishing"
+        ],
+        "status": "rendered",
+        "executed": []
+      },
+      {
+        "shot_id": "SC05_SH02",
+        "directive": {
+          "shot_type": "tracking",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "WIDE_TRACKING",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": "EP01_FP_08 — “Trung đoàn Bộ binh”",
+          "scene": 5,
+          "line_index": null
+        },
+        "shot_type_resolved": "tracking",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "tracking",
+          "crop_scale": 1.0,
+          "focus": "subject_full",
+          "composition_rules": [
+            "subject_left_third",
+            "headroom",
+            "motion_continuity"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          904,
+          942
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            904,
+            942
+          ]
+        ],
+        "shot_indices": [
+          16
+        ],
+        "rendered_shot_types": [
+          "tracking"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 16,
+            "camera_position": [
+              -1.6,
+              2.0,
+              4.8
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.0
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.6
+          }
+        ]
+      },
+      {
+        "shot_id": "SC06_SH01",
+        "directive": {
+          "shot_type": "establishing",
+          "camera_angle": "high_angle",
+          "camera_movement": "PAN_RIGHT",
+          "camera": "WIDE_ENVIRONMENTAL_ESTABLISHING",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 6,
+          "line_index": 9
+        },
+        "shot_type_resolved": "establishing",
+        "camera_position": [
+          0.0,
+          5.174394481749037,
+          6.360360721173195
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "high_angle",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 32.0,
+          "radius": 7.5
+        },
+        "framing": {
+          "shot_type": "establishing",
+          "crop_scale": 1.0,
+          "focus": "two_shot_center",
+          "composition_rules": [
+            "wide_frame",
+            "horizon_upper_third",
+            "depth_layers"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "PAN_RIGHT",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "within-shot movement is not executed: camera fixed within a shot, framing changes by hard cut (Mai verdict 2026-11-12; channel study R9). camera_at() geometry kept for preview only."
+        },
+        "frame_range": [
+          1109,
+          1189
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            1109,
+            1189
+          ]
+        ],
+        "shot_indices": [
+          20
+        ],
+        "rendered_shot_types": [
+          "establishing"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 20,
+            "camera_position": [
+              -1.6,
+              5.174394481749037,
+              6.360360721173195
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.0
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.6
+          }
+        ]
+      },
+      {
+        "shot_id": "SC06_SH02",
+        "directive": {
+          "shot_type": "tracking",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "MEDIUM_TRACKING",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": "EP01_FP_09 — “bùn lầy”",
+          "scene": 6,
+          "line_index": null
+        },
+        "shot_type_resolved": "tracking",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "tracking",
+          "crop_scale": 1.0,
+          "focus": "subject_full",
+          "composition_rules": [
+            "subject_left_third",
+            "headroom",
+            "motion_continuity"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [
+          [
+            1022,
+            1072
+          ],
+          [
+            1072,
+            1109
+          ]
+        ],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [],
+        "errors": [],
+        "frame_ranges": [
+          [
+            1022,
+            1072
+          ],
+          [
+            1072,
+            1109
+          ]
+        ],
+        "shot_indices": [
+          18,
+          19
+        ],
+        "rendered_shot_types": [
+          "tracking",
+          "tracking"
+        ],
+        "status": "rendered",
+        "executed": [
+          {
+            "shot_index": 18,
+            "camera_position": [
+              -1.6,
+              2.0,
+              4.8
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.0
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.6
+          },
+          {
+            "shot_index": 19,
+            "camera_position": [
+              -1.6,
+              2.0,
+              4.8
+            ],
+            "camera_target": [
+              -1.6,
+              1.2,
+              0.0
+            ],
+            "camera_angle": null,
+            "camera_angle_requested": null,
+            "camera_movement_executed": null,
+            "camera_radius_scale": null,
+            "camera_limitation": null,
+            "position_delta_vs_plan": 1.6
+          }
+        ]
+      },
+      {
+        "shot_id": "SC06_SH03",
+        "directive": {
+          "shot_type": "close_up",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "MEDIUM_CLOSEUP",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": "EP01_FP_09 — “tiếng pháo”",
+          "scene": 6,
+          "line_index": null
+        },
+        "shot_type_resolved": "close_up",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "close_up",
+          "crop_scale": 2.6,
+          "focus": "subject_head",
+          "composition_rules": [
+            "headroom",
+            "rule_of_thirds",
+            "eye_line"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [
+          "same viewpoint as previous shot: repeated framing, not a new angle (counts as one angle)"
+        ],
+        "errors": [],
+        "frame_ranges": [],
+        "shot_indices": [],
+        "rendered_shot_types": [],
+        "status": "not_rendered",
+        "executed": []
+      },
+      {
+        "shot_id": "SC06_SH04",
+        "directive": {
+          "shot_type": "close_up",
+          "camera_angle": "eye_level",
+          "camera_movement": "STATIC",
+          "camera": "CLOSEUP",
+          "location_override": null,
+          "subject": "",
+          "counterpart": null,
+          "srs_side": null,
+          "trigger": null,
+          "scene": 6,
+          "line_index": null
+        },
+        "shot_type_resolved": "close_up",
+        "camera_position": [
+          0.0,
+          2.0,
+          4.8
+        ],
+        "target": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "fov": 46.0,
+        "pose": {
+          "angle": "eye_level",
+          "azimuth_deg": 0.0,
+          "elevation_deg": 9.46,
+          "radius": 4.866
+        },
+        "framing": {
+          "shot_type": "close_up",
+          "crop_scale": 2.6,
+          "focus": "subject_head",
+          "composition_rules": [
+            "headroom",
+            "rule_of_thirds",
+            "eye_line"
+          ]
+        },
+        "subject": "",
+        "counterpart": null,
+        "location_override": null,
+        "screen_direction": "centered",
+        "movement_decision": {
+          "requested": "STATIC",
+          "executed": "STATIC",
+          "documented": true,
+          "reason": "STATIC as requested; camera fixed within shot"
+        },
+        "frame_range": [],
+        "frame_range_note": "cumulative clock over plan_shots durations; excludes the 0.5 s audio tail",
+        "continuity_notes": [
+          "same viewpoint as previous shot: repeated framing, not a new angle (counts as one angle)"
+        ],
+        "errors": [],
+        "frame_ranges": [],
+        "shot_indices": [],
+        "rendered_shot_types": [],
+        "status": "not_rendered",
+        "executed": []
+      }
+    ],
+    "synthesized_shots": [
+      {
+        "shot_index": 5,
+        "scene": 2,
+        "kind": "action",
+        "shot_type": "medium",
+        "frame_range": [
+          248,
+          268
+        ],
+        "source": "cue_default_or_gemini_plan"
+      },
+      {
+        "shot_index": 11,
+        "scene": 4,
+        "kind": "action",
+        "shot_type": "tracking",
+        "frame_range": [
+          510,
+          582
+        ],
+        "source": "cue_default_or_gemini_plan"
+      },
+      {
+        "shot_index": 21,
+        "scene": 6,
+        "kind": "end_card",
+        "shot_type": "establishing",
+        "frame_range": [
+          1189,
+          1261
+        ],
+        "source": "end_card"
+      }
+    ],
+    "accounting": {
+      "total_directives": 17,
+      "mapped": 17,
+      "with_errors": [],
+      "movement_overrides": [
+        "SC01_SH01",
+        "SC02_SH01",
+        "SC03_SH01",
+        "SC06_SH01"
+      ],
+      "repeated_framing": [
+        "SC01_SH03",
+        "SC04_SH01",
+        "SC06_SH03",
+        "SC06_SH04"
+      ],
+      "all_mapped": true,
+      "total_shots": 22,
+      "total_frames_excluding_tail": 1261,
+      "rendered": 13,
+      "type_defaulted": 0,
+      "not_rendered": [
+        "SC01_SH03",
+        "SC03_SH03",
+        "SC06_SH03",
+        "SC06_SH04"
+      ],
+      "synthesized_shots": 3
+    }
+  }
+}

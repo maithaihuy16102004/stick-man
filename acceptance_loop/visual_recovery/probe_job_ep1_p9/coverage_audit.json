@@ -1,0 +1,1688 @@
+{
+  "audit": "P9 script coverage",
+  "job_dir": "/home/hatch/workspace/acceptance_loop/visual_recovery/probe_job_ep1_p9",
+  "fps": 24,
+  "total_frames": 1005,
+  "artifacts_present": {
+    "scene_package.json": true,
+    "frames/motion_report.json": true,
+    "camera_accounting.json": true,
+    "action_events.json": true,
+    "subtitles.json": true,
+    "timeline.json": false,
+    "audio_plan.json": false
+  },
+  "summary": {
+    "scene": {
+      "IMPLEMENTED": 5,
+      "FAILED": 1
+    },
+    "camera_directive": {
+      "IMPLEMENTED": 13,
+      "FAILED": 4
+    },
+    "spoken_line": {
+      "IMPLEMENTED": 9
+    },
+    "action_event": {
+      "IMPLEMENTED": 33,
+      "FAILED": 19
+    },
+    "unsupported_action": {
+      "UNSUPPORTED": 19
+    },
+    "expression": {
+      "IMPLEMENTED": 2
+    },
+    "prop": {
+      "IMPLEMENTED": 2,
+      "PARTIALLY_IMPLEMENTED": 1,
+      "FAILED": 1
+    },
+    "audio_cue": {
+      "FAILED": 1
+    },
+    "location": {
+      "IMPLEMENTED": 5,
+      "FAILED": 1
+    }
+  },
+  "totals": {
+    "IMPLEMENTED": 69,
+    "PARTIALLY_IMPLEMENTED": 1,
+    "UNSUPPORTED": 19,
+    "FAILED": 27
+  },
+  "items": [
+    {
+      "category": "scene",
+      "id": "SC1",
+      "label": "Một thanh niên không biết tương lai đi về đâu",
+      "status": "IMPLEMENTED",
+      "detail": "at least one rendered shot",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 1,
+      "refs": []
+    },
+    {
+      "category": "scene",
+      "id": "SC2",
+      "label": "Cả châu Âu lao vào chiến tranh",
+      "status": "FAILED",
+      "detail": "no rendered shot for this scene",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 2,
+      "refs": []
+    },
+    {
+      "category": "scene",
+      "id": "SC3",
+      "label": "Quyết định gia nhập quân đội",
+      "status": "IMPLEMENTED",
+      "detail": "at least one rendered shot",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 3,
+      "refs": []
+    },
+    {
+      "category": "scene",
+      "id": "SC4",
+      "label": "Chiến tranh sẽ kết thúc trước Giáng sinh?",
+      "status": "IMPLEMENTED",
+      "detail": "at least one rendered shot",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 4,
+      "refs": []
+    },
+    {
+      "category": "scene",
+      "id": "SC5",
+      "label": "Lên đường tới mặt trận phía Tây",
+      "status": "IMPLEMENTED",
+      "detail": "at least one rendered shot",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 5,
+      "refs": []
+    },
+    {
+      "category": "scene",
+      "id": "SC6",
+      "label": "Hiện thực của chiến tranh",
+      "status": "IMPLEMENTED",
+      "detail": "at least one rendered shot",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 6,
+      "refs": []
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC01_SH01",
+      "label": "SC01_SH01 establishing high_angle",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [4]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        168,
+        248
+      ],
+      "scene": 1,
+      "refs": [
+        "shot:4"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC01_SH02",
+      "label": "SC01_SH02 close_up eye_level",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [0, 1, 2, 3]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        [
+          0,
+          56
+        ],
+        [
+          56,
+          98
+        ],
+        [
+          98,
+          133
+        ],
+        [
+          133,
+          168
+        ]
+      ],
+      "scene": 1,
+      "refs": [
+        "shot:0",
+        "shot:1",
+        "shot:2",
+        "shot:3"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC01_SH03",
+      "label": "SC01_SH03 reaction eye_level",
+      "status": "FAILED",
+      "detail": "directive drove no shot (not_rendered)",
+      "evidence_quality": "artifact",
+      "frame_range": [],
+      "scene": 1,
+      "refs": []
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC02_SH01",
+      "label": "SC02_SH01 establishing birds_eye",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [6]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        268,
+        348
+      ],
+      "scene": 2,
+      "refs": [
+        "shot:6"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC03_SH01",
+      "label": "SC03_SH01 medium eye_level",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [10]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        430,
+        510
+      ],
+      "scene": 3,
+      "refs": [
+        "shot:10"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC03_SH02",
+      "label": "SC03_SH02 object_insert high_angle",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [7, 8, 9]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        [
+          348,
+          379
+        ],
+        [
+          379,
+          405
+        ],
+        [
+          405,
+          430
+        ]
+      ],
+      "scene": 3,
+      "refs": [
+        "shot:7",
+        "shot:8",
+        "shot:9"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC03_SH03",
+      "label": "SC03_SH03 medium eye_level",
+      "status": "FAILED",
+      "detail": "directive drove no shot (not_rendered)",
+      "evidence_quality": "artifact",
+      "frame_range": [],
+      "scene": 3,
+      "refs": []
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC04_SH01",
+      "label": "SC04_SH01 medium eye_level",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [12]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        582,
+        662
+      ],
+      "scene": 4,
+      "refs": [
+        "shot:12"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC04_SH02",
+      "label": "SC04_SH02 shot_reverse_shot eye_level",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [13]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        662,
+        743
+      ],
+      "scene": 4,
+      "refs": [
+        "shot:13"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC04_SH03",
+      "label": "SC04_SH03 over_the_shoulder over_shoulder",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [14]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        743,
+        823
+      ],
+      "scene": 4,
+      "refs": [
+        "shot:14"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC04_SH04",
+      "label": "SC04_SH04 reaction eye_level",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [15]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        823,
+        904
+      ],
+      "scene": 4,
+      "refs": [
+        "shot:15"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC05_SH01",
+      "label": "SC05_SH01 establishing birds_eye",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [17]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        942,
+        1022
+      ],
+      "scene": 5,
+      "refs": [
+        "shot:17"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC05_SH02",
+      "label": "SC05_SH02 tracking eye_level",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [16]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        904,
+        942
+      ],
+      "scene": 5,
+      "refs": [
+        "shot:16"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC06_SH01",
+      "label": "SC06_SH01 establishing high_angle",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [20]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1109,
+        1189
+      ],
+      "scene": 6,
+      "refs": [
+        "shot:20"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC06_SH02",
+      "label": "SC06_SH02 tracking eye_level",
+      "status": "IMPLEMENTED",
+      "detail": "rendered by shot(s) [18, 19]",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        [
+          1022,
+          1072
+        ],
+        [
+          1072,
+          1109
+        ]
+      ],
+      "scene": 6,
+      "refs": [
+        "shot:18",
+        "shot:19"
+      ]
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC06_SH03",
+      "label": "SC06_SH03 close_up eye_level",
+      "status": "FAILED",
+      "detail": "directive drove no shot (not_rendered)",
+      "evidence_quality": "artifact",
+      "frame_range": [],
+      "scene": 6,
+      "refs": []
+    },
+    {
+      "category": "camera_directive",
+      "id": "SC06_SH04",
+      "label": "SC06_SH04 close_up eye_level",
+      "status": "FAILED",
+      "detail": "directive drove no shot (not_rendered)",
+      "evidence_quality": "artifact",
+      "frame_range": [],
+      "scene": 6,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_01",
+      "label": "Năm 1914, tôi hai mươi lăm tuổi. Sự nghiệp… chưa có gì đáng kể. Tiền… cũng chẳng",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        168,
+        248
+      ],
+      "scene": 1,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_02",
+      "label": "Và đúng lúc tôi đang không biết đời mình sẽ đi đâu… cả châu Âu quyết định lao và",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        267,
+        348
+      ],
+      "scene": 2,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_03",
+      "label": "Khi Thế chiến thứ nhất bùng nổ, tôi đang sống ở Munich. Dù là công dân Áo, nhưng",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        429,
+        510
+      ],
+      "scene": 3,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_04",
+      "label": "Mọi người đều đi đánh nhau à?",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        582,
+        662
+      ],
+      "scene": 4,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_05",
+      "label": "Gần như vậy.",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        662,
+        743
+      ],
+      "scene": 4,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_06",
+      "label": "Nghe nói chiến tranh sẽ kết thúc trước Giáng sinh?",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        742,
+        823
+      ],
+      "scene": 4,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_07",
+      "label": "Người ta đang nói thế.",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        823,
+        904
+      ],
+      "scene": 4,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_08",
+      "label": "Về sau tôi mới hiểu… ‘Trước Giáng sinh’ là lời nói dối ngây thơ nhất lịch sử. Cu",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        942,
+        1005
+      ],
+      "scene": 5,
+      "refs": []
+    },
+    {
+      "category": "spoken_line",
+      "id": "EP01_FP_09",
+      "label": "Nếu ai đó tưởng tượng những đoàn quân hùng dũng tiến qua đồng cỏ, cờ tung bay, n",
+      "status": "IMPLEMENTED",
+      "detail": "subtitle text verbatim",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1108,
+        1108
+      ],
+      "scene": 6,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH01_ACT01",
+      "label": "WALK CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        168,
+        191
+      ],
+      "scene": null,
+      "refs": [
+        "shot:4"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH01_ACT02",
+      "label": "WALK CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        190,
+        214
+      ],
+      "scene": null,
+      "refs": [
+        "shot:4"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH01_ACT03",
+      "label": "WALK CHAR_BACKGROUND_CIVILIANS",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        213,
+        237
+      ],
+      "scene": null,
+      "refs": [
+        "shot:4"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH01_ACT04",
+      "label": "HEAD_TILT CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        236,
+        248
+      ],
+      "scene": null,
+      "refs": [
+        "shot:4"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH02_ACT01",
+      "label": "STOP CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        0,
+        19
+      ],
+      "scene": null,
+      "refs": [
+        "shot:0"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH02_ACT02",
+      "label": "TAKE_OUT CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        19,
+        43
+      ],
+      "scene": null,
+      "refs": [
+        "shot:0"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH02_ACT03",
+      "label": "OPEN_WALLET CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        43,
+        67
+      ],
+      "scene": null,
+      "refs": [
+        "shot:0",
+        "shot:1"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH02_ACT04",
+      "label": "LOOK_AT CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        67,
+        86
+      ],
+      "scene": null,
+      "refs": [
+        "shot:1"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH03_ACT01",
+      "label": "CLOSE_WALLET CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        0,
+        19
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH03_ACT02",
+      "label": "PUT_AWAY CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        19,
+        43
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH03_ACT03",
+      "label": "LOOK_AT CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        43,
+        62
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC01_SH03_ACT04",
+      "label": "BREATHE CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        62,
+        98
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH01_ACT01",
+      "label": "SIT_AT_DESK CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        429,
+        449
+      ],
+      "scene": null,
+      "refs": [
+        "shot:10"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH01_ACT02",
+      "label": "LOOK_AT CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        448,
+        462
+      ],
+      "scene": null,
+      "refs": [
+        "shot:10"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH01_ACT03",
+      "label": "HOLD_PEN CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        461,
+        478
+      ],
+      "scene": null,
+      "refs": [
+        "shot:10"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH01_ACT04",
+      "label": "WRITE CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        477,
+        510
+      ],
+      "scene": null,
+      "refs": [
+        "shot:10"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH02_ACT02",
+      "label": "WRITE CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        348,
+        379
+      ],
+      "scene": null,
+      "refs": [
+        "shot:7"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH02_ACT03",
+      "label": "WRITE CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        379,
+        411
+      ],
+      "scene": null,
+      "refs": [
+        "shot:7",
+        "shot:8",
+        "shot:9"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH02_ACT04",
+      "label": "SIGN CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        410,
+        430
+      ],
+      "scene": null,
+      "refs": [
+        "shot:9"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH03_ACT01",
+      "label": "RELEASE CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        0,
+        19
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH03_ACT02",
+      "label": "PICK_UP CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        19,
+        43
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH03_ACT03",
+      "label": "STAND_FROM_CHAIR CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        43,
+        67
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC03_SH03_ACT04",
+      "label": "HAND_OVER CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        67,
+        103
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH01_ACT01",
+      "label": "WALK CHAR_SOLDIER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        582,
+        618
+      ],
+      "scene": null,
+      "refs": [
+        "shot:12"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH01_ACT02",
+      "label": "STOP CHAR_SOLDIER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        618,
+        636
+      ],
+      "scene": null,
+      "refs": [
+        "shot:12"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH01_ACT03",
+      "label": "LOOK_AT CHAR_BACKGROUND_SOLDIERS",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        636,
+        654
+      ],
+      "scene": null,
+      "refs": [
+        "shot:12"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH01_ACT04",
+      "label": "TURN CHAR_SOLDIER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        654,
+        664
+      ],
+      "scene": null,
+      "refs": [
+        "shot:12"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH02_ACT01",
+      "label": "LOOK_AT CHAR_SOLDIER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        662,
+        682
+      ],
+      "scene": null,
+      "refs": [
+        "shot:13"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH02_ACT02",
+      "label": "SHRUG CHAR_SOLDIER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        681,
+        701
+      ],
+      "scene": null,
+      "refs": [
+        "shot:13"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH03_ACT01",
+      "label": "HEAD_TILT CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        742,
+        762
+      ],
+      "scene": null,
+      "refs": [
+        "shot:14"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH03_ACT02",
+      "label": "BROW_RAISE CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        762,
+        776
+      ],
+      "scene": null,
+      "refs": [
+        "shot:14"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH03_ACT03",
+      "label": "RAISE_HAND CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        776,
+        796
+      ],
+      "scene": null,
+      "refs": [
+        "shot:14"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH04_ACT01",
+      "label": "WAIT CHAR_SOLDIER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        823,
+        847
+      ],
+      "scene": null,
+      "refs": [
+        "shot:15"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH04_ACT02",
+      "label": "LOOK_AT CHAR_SOLDIER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        847,
+        866
+      ],
+      "scene": null,
+      "refs": [
+        "shot:15"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC04_SH04_ACT03",
+      "label": "TURN CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        866,
+        876
+      ],
+      "scene": null,
+      "refs": [
+        "shot:15"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC05_SH02_ACT01",
+      "label": "MARCH CHAR_BACKGROUND_SOLDIERS",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        903,
+        942
+      ],
+      "scene": null,
+      "refs": [
+        "shot:16"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC05_SH02_ACT02",
+      "label": "MARCH CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "compiled with overflow=True: the directive's span was too short, the event overran it and rendered in no shot",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        942,
+        980
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC05_SH02_ACT03",
+      "label": "MARCH CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "compiled with overflow=True: the directive's span was too short, the event overran it and rendered in no shot",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        980,
+        1005
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC05_SH02_ACT04",
+      "label": "CARRY CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "compiled with overflow=True: the directive's span was too short, the event overran it and rendered in no shot",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1018,
+        1018
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC05_SH02_ACT05",
+      "label": "MARCH CHAR_BACKGROUND_SOLDIERS",
+      "status": "FAILED",
+      "detail": "compiled with overflow=True: the directive's span was too short, the event overran it and rendered in no shot",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1042,
+        1042
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH01_ACT02",
+      "label": "WALK_MUD CHAR_BACKGROUND_SOLDIERS",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1108,
+        1108
+      ],
+      "scene": null,
+      "refs": [
+        "shot:20"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH02_ACT01",
+      "label": "WALK_MUD CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1022,
+        1022
+      ],
+      "scene": null,
+      "refs": [
+        "shot:18"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH02_ACT02",
+      "label": "WALK_MUD CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1044,
+        1044
+      ],
+      "scene": null,
+      "refs": [
+        "shot:18"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH02_ACT03",
+      "label": "WALK_MUD CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1065,
+        1065
+      ],
+      "scene": null,
+      "refs": [
+        "shot:18",
+        "shot:19"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH02_ACT04",
+      "label": "WALK_MUD CHAR_HITLER",
+      "status": "IMPLEMENTED",
+      "detail": "dispatched by the primitive/prop system",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        1087,
+        1087
+      ],
+      "scene": null,
+      "refs": [
+        "shot:19"
+      ]
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH03_ACT02",
+      "label": "REACT CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        0,
+        29
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH03_ACT03",
+      "label": "REACT CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        28,
+        58
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH03_ACT04",
+      "label": "REACT CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        57,
+        86
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH04_ACT01",
+      "label": "HEAD_TILT CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        0,
+        19
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH04_ACT03",
+      "label": "LOOK_AT CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        19,
+        38
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH04_ACT04",
+      "label": "BLINK CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        38,
+        48
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "action_event",
+      "id": "SC06_SH04_ACT05",
+      "label": "EXPRESSION_HOLD CHAR_HITLER",
+      "status": "FAILED",
+      "detail": "span_source=estimated: the owning directive drives no shot, so the event's times are phantoms and it rendered nowhere",
+      "evidence_quality": "artifact",
+      "frame_range": [
+        48,
+        72
+      ],
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC02_SH01_ACT01",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category MAP: map/geography directive: handled by the map renderer, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC02_SH01_ACT02",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category MAP: map/geography directive: handled by the map renderer, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC02_SH01_ACT03",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category MAP: map/geography directive: handled by the map renderer, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC02_SH01_ACT04",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category CAMERA: camera/framing directive: handled by the camera stage, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC02_SH01_ACT05",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category MAP: map/geography directive: handled by the map renderer, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC03_SH02_ACT01",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category CAMERA: camera/framing directive: handled by the camera stage, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC04_SH02_ACT03",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category DIALOGUE: dialogue-delivery note: expression is carried by the spoken line's EXPRESSION field",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC04_SH04_ACT04",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category DIALOGUE: dialogue-delivery note: expression is carried by the spoken line's EXPRESSION field",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC05_SH01_ACT01",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category MAP: map/geography directive: handled by the map renderer, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC05_SH01_ACT02",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category MAP: map/geography directive: handled by the map renderer, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC05_SH01_ACT03",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category MAP: map/geography directive: handled by the map renderer, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC05_SH01_ACT04",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category MAP: map/geography directive: handled by the map renderer, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC06_SH01_ACT01",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category ENVIRONMENT: environment/weather directive: handled by the environment engine, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC06_SH01_ACT03",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category ENVIRONMENT: environment/weather directive: handled by the environment engine, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC06_SH01_ACT04",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category ENVIRONMENT: environment/weather directive: handled by the environment engine, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC06_SH02_ACT05",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category COSTUME_STATE: costume/state description: no animation primitive changes costume state",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC06_SH03_ACT01",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category AUDIO: audio directive: handled by the audio stage, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC06_SH03_ACT05",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category ENVIRONMENT: environment/weather directive: handled by the environment engine, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "unsupported_action",
+      "id": "SC06_SH04_ACT02",
+      "label": "",
+      "status": "UNSUPPORTED",
+      "detail": "compiler category ENVIRONMENT: environment/weather directive: handled by the environment engine, not a character action",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "expression",
+      "id": "EP01_FP_01",
+      "label": "thinking",
+      "status": "IMPLEMENTED",
+      "detail": "maps to 'thinking'; static mapping only — face rendering is not frame-verified by this audit",
+      "evidence_quality": "static",
+      "frame_range": null,
+      "scene": 1,
+      "refs": []
+    },
+    {
+      "category": "expression",
+      "id": "EP01_FP_07",
+      "label": "doubtful",
+      "status": "IMPLEMENTED",
+      "detail": "maps to 'doubtful'; static mapping only — face rendering is not frame-verified by this audit",
+      "evidence_quality": "static",
+      "frame_range": null,
+      "scene": 4,
+      "refs": []
+    },
+    {
+      "category": "prop",
+      "id": "prop_wallet",
+      "label": "PROP_WALLET",
+      "status": "IMPLEMENTED",
+      "detail": "drawn in held state(s): ['ATTACHED_TO_HAND']",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "prop",
+      "id": "prop_letter",
+      "label": "PROP_LETTER",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "detail": "drawn only in resting state(s): ['WORLD_STATIC']; never held",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "prop",
+      "id": "prop_pen",
+      "label": "PROP_PEN",
+      "status": "IMPLEMENTED",
+      "detail": "drawn in held state(s): ['GRASPED', 'IN_USE']",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "prop",
+      "id": "prop_military_bag",
+      "label": "PROP_MILITARY_BAG",
+      "status": "FAILED",
+      "detail": "manipulating events exist but the prop was drawn in no shot",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "audio_cue",
+      "id": "(all)",
+      "label": "audio cues",
+      "status": "FAILED",
+      "detail": "no audio_plan.json artifact; cue coverage unverified",
+      "evidence_quality": "missing",
+      "frame_range": null,
+      "scene": null,
+      "refs": []
+    },
+    {
+      "category": "location",
+      "id": "LOC_MUNICH_STREET",
+      "label": "Munich, Bavaria, Đức",
+      "status": "IMPLEMENTED",
+      "detail": "staged as ['EUROPEAN_STREET_1900']",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 1,
+      "refs": []
+    },
+    {
+      "category": "location",
+      "id": "LOC_EUROPE_MAP",
+      "label": "Châu Âu năm 1914",
+      "status": "FAILED",
+      "detail": "no rendered shot for this location's scene(s)",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 2,
+      "refs": []
+    },
+    {
+      "category": "location",
+      "id": "LOC_RECRUITMENT_OFFICE",
+      "label": "Văn phòng tuyển quân Bavaria",
+      "status": "IMPLEMENTED",
+      "detail": "staged as ['INTERIOR_GENERIC']",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 3,
+      "refs": []
+    },
+    {
+      "category": "location",
+      "id": "LOC_BAVARIA_BARRACKS",
+      "label": "Doanh trại quân đội Bavaria",
+      "status": "IMPLEMENTED",
+      "detail": "staged as ['BARRACKS']",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 4,
+      "refs": []
+    },
+    {
+      "category": "location",
+      "id": "LOC_FLANDERS_ROUTE",
+      "label": "Tuyến hành quân tới Tây Flanders",
+      "status": "IMPLEMENTED",
+      "detail": "staged as ['COUNTRYSIDE_ROAD']",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 5,
+      "refs": []
+    },
+    {
+      "category": "location",
+      "id": "LOC_YPRES_TRENCH",
+      "label": "Khu vực chiến hào Ypres, Bỉ",
+      "status": "IMPLEMENTED",
+      "detail": "staged as ['TRENCH']",
+      "evidence_quality": "artifact",
+      "frame_range": null,
+      "scene": 6,
+      "refs": []
+    }
+  ]
+}

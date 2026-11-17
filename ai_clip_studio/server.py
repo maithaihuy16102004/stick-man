@@ -832,6 +832,8 @@ class Handler(BaseHTTPRequestHandler):
             config = {"language": str(body.get("language", "vi-VN")),
                       "aspect_ratio": str(body.get("aspect_ratio", "16:9")),
                       "analysis_id": body.get("analysis_id"),
+                      "burn_subtitles": bool(body.get("burn_subtitles",
+                                                      False)),
                       "enrich_v1": bool(body.get("enrich_v1", False))}
             with JOBS_LOCK:
                 JOBS[job_id] = {"job_id": job_id, "status": "queued",

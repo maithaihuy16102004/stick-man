@@ -1,0 +1,2694 @@
+{
+ "v4_events": 99,
+ "v4_unsupported": 21,
+ "T1_WK01_SC02_SH01": {
+  "shot": "SC02_SH01",
+  "costume_variants": {
+   "Tôn Ngộ Không": {
+    "variant_id": "WK01",
+    "headwear": null,
+    "garment": "none",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "golden brown",
+     "brown",
+     "cream"
+    ],
+    "color_hex": {
+     "golden brown": "#A66A32",
+     "brown": "#493023",
+     "cream": "#E9C99C"
+    },
+    "slot_colors": {
+     "material": "#A66A32"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No sash, no robe, no armor"
+    ],
+    "gaps": []
+   },
+   "Bầy khỉ": {
+    "variant_id": "MK01",
+    "headwear": null,
+    "garment": "none",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_none",
+    "colors": [
+     "brown",
+     "grey",
+     "green"
+    ],
+    "color_hex": {
+     "brown": "#493023",
+     "grey": "#8A8A8A",
+     "green": "#47BD75"
+    },
+    "slot_colors": {
+     "material": "#493023",
+     "accessory": "#47BD75"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor, no uniform red sashes, no identical bodies"
+    ],
+    "gaps": []
+   },
+   "Bồ Đề Tổ Sư": {
+    "variant_id": "BD01",
+    "headwear": "topknot",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": true,
+    "belt_color": "dark blue",
+    "shoes": "shoes_cloth",
+    "colors": [
+     "white",
+     "ivory",
+     "pale blue",
+     "blue",
+     "cream",
+     "dark blue",
+     "black"
+    ],
+    "color_hex": {
+     "white": "#F3F0E8",
+     "ivory": "#FFFFF0",
+     "pale blue": "#A8C8E8",
+     "blue": "#2E5FA3",
+     "cream": "#E9C99C",
+     "dark blue": "#1F3A5F",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#F3F0E8",
+     "robe": "#FFFFF0",
+     "inner": "#E9C99C",
+     "belt": "#1F3A5F",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown, no armor, no Ba Gua motif"
+    ],
+    "gaps": []
+   },
+   "Long Vương": {
+    "variant_id": "DV01",
+    "headwear": "none",
+    "garment": "robe_ceremonial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "gold",
+    "shoes": null,
+    "colors": [
+     "blue",
+     "pale blue",
+     "gold",
+     "jade"
+    ],
+    "color_hex": {
+     "blue": "#2E5FA3",
+     "pale blue": "#A8C8E8",
+     "gold": "#D4A33D",
+     "jade": "#00A86B"
+    },
+    "slot_colors": {
+     "robe": "#2E5FA3",
+     "inner": "#A8C8E8",
+     "belt": "#D4A33D",
+     "accessory": "#00A86B"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hat covering the horns; no armor"
+    ],
+    "gaps": []
+   },
+   "Diêm Vương": {
+    "variant_id": "YV01",
+    "headwear": "hat_official",
+    "garment": "robe_judicial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "black",
+    "shoes": null,
+    "colors": [
+     "black",
+     "red",
+     "bronze"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "red": "#A92D30",
+     "bronze": "#CD7F32"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#A92D30",
+     "inner": "#1A1A1A",
+     "belt": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor; no celestial blue"
+    ],
+    "gaps": []
+   },
+   "Ngọc Hoàng": {
+    "variant_id": "NH01",
+    "headwear": "crown_mian",
+    "garment": "robe_imperial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "jade",
+    "shoes": "shoes_court",
+    "colors": [
+     "gold",
+     "yellow",
+     "red",
+     "jade",
+     "black"
+    ],
+    "color_hex": {
+     "gold": "#D4A33D",
+     "yellow": "#E8C832",
+     "red": "#A92D30",
+     "jade": "#00A86B",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "robe": "#D4A33D",
+     "inner": "#A92D30",
+     "belt": "#00A86B",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no plain robes"
+    ],
+    "gaps": []
+   },
+   "Tiên quan": {
+    "variant_id": "TQ01",
+    "headwear": "hat_official",
+    "garment": "robe_court",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "black",
+     "blue",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "blue": "#2E5FA3",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#2E5FA3",
+     "inner": "#F3F0E8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no gold robe"
+    ],
+    "gaps": []
+   },
+   "Tiên nữ": {
+    "variant_id": "TN01",
+    "headwear": "hair_buns",
+    "garment": "robe_flowing",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "pink",
+     "mint",
+     "lavender",
+     "peach"
+    ],
+    "color_hex": {
+     "pink": "#F4A6B8",
+     "mint": "#98D8B0",
+     "lavender": "#B57EDC",
+     "peach": "#FFDAB9"
+    },
+    "slot_colors": {
+     "variation": "#F4A6B8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No identical outfits across the group; no armor; no modern dress"
+    ],
+    "gaps": []
+   },
+   "Thái Thượng Lão Quân": {
+    "variant_id": "LQ01",
+    "headwear": "topknot",
+    "garment": "robe_taoist",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "grey"
+    ],
+    "color_hex": {
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "headwear": "#8A8A8A",
+     "robe": "#8A8A8A",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown; no armor; no bright colors"
+    ],
+    "gaps": []
+   },
+   "Thiên binh": {
+    "variant_id": "TB01",
+    "headwear": "helmet",
+    "garment": "armor_plate",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "silver",
+     "dark blue",
+     "blue"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "dark blue": "#1F3A5F",
+     "blue": "#2E5FA3"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold hero armor; no identical faces"
+    ],
+    "gaps": []
+   },
+   "Như Lai": {
+    "variant_id": "NL01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "ochre",
+     "saffron"
+    ],
+    "color_hex": {
+     "ochre": "#CC7722",
+     "saffron": "#F4C430"
+    },
+    "slot_colors": {
+     "robe": "#CC7722",
+     "inner": "#F4C430"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no crown; no meme treatment; no modern elements"
+    ],
+    "gaps": []
+   },
+   "Đường Tam Tạng": {
+    "variant_id": "DT01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "red",
+     "ochre",
+     "grey"
+    ],
+    "color_hex": {
+     "red": "#A92D30",
+     "ochre": "#CC7722",
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "robe": "#A92D30",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hair; no armor; no gold ornaments"
+    ],
+    "gaps": []
+   },
+   "Nhị Lang Thần": {
+    "variant_id": "NLT01",
+    "headwear": "helmet",
+    "garment": "armor_lamellar",
+    "sash": null,
+    "belt": true,
+    "belt_color": "bronze",
+    "shoes": "shoes_boots",
+    "colors": [
+     "silver",
+     "blue",
+     "dark blue",
+     "bronze",
+     "black"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "blue": "#2E5FA3",
+     "dark blue": "#1F3A5F",
+     "bronze": "#CD7F32",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F",
+     "belt": "#CD7F32",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": "PROP_019",
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   },
+   "Hắc Bạch Vô Thường": {
+    "variant_id": "VT01",
+    "headwear": "hat_tall",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "black",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#1A1A1A",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   }
+  },
+  "still": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T1_WK01_SC02_SH01/shot_003/still.png",
+  "frames_written": null
+ },
+ "T2a_WK04_hat_on_SC10_SH02": {
+  "shot": "SC10_SH02",
+  "costume_variants": {
+   "Tôn Ngộ Không": {
+    "variant_id": "WK04",
+    "headwear": "hat_official",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "blue",
+     "grey",
+     "black"
+    ],
+    "color_hex": {
+     "blue": "#2E5FA3",
+     "grey": "#8A8A8A",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "robe": "#2E5FA3",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "Hat must never duplicate on the head; no armor, no red sash"
+    ],
+    "gaps": []
+   },
+   "Bầy khỉ": {
+    "variant_id": "MK01",
+    "headwear": null,
+    "garment": "none",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_none",
+    "colors": [
+     "brown",
+     "grey",
+     "green"
+    ],
+    "color_hex": {
+     "brown": "#493023",
+     "grey": "#8A8A8A",
+     "green": "#47BD75"
+    },
+    "slot_colors": {
+     "material": "#493023",
+     "accessory": "#47BD75"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor, no uniform red sashes, no identical bodies"
+    ],
+    "gaps": []
+   },
+   "Bồ Đề Tổ Sư": {
+    "variant_id": "BD01",
+    "headwear": "topknot",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": true,
+    "belt_color": "dark blue",
+    "shoes": "shoes_cloth",
+    "colors": [
+     "white",
+     "ivory",
+     "pale blue",
+     "blue",
+     "cream",
+     "dark blue",
+     "black"
+    ],
+    "color_hex": {
+     "white": "#F3F0E8",
+     "ivory": "#FFFFF0",
+     "pale blue": "#A8C8E8",
+     "blue": "#2E5FA3",
+     "cream": "#E9C99C",
+     "dark blue": "#1F3A5F",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#F3F0E8",
+     "robe": "#FFFFF0",
+     "inner": "#E9C99C",
+     "belt": "#1F3A5F",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown, no armor, no Ba Gua motif"
+    ],
+    "gaps": []
+   },
+   "Long Vương": {
+    "variant_id": "DV01",
+    "headwear": "none",
+    "garment": "robe_ceremonial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "gold",
+    "shoes": null,
+    "colors": [
+     "blue",
+     "pale blue",
+     "gold",
+     "jade"
+    ],
+    "color_hex": {
+     "blue": "#2E5FA3",
+     "pale blue": "#A8C8E8",
+     "gold": "#D4A33D",
+     "jade": "#00A86B"
+    },
+    "slot_colors": {
+     "robe": "#2E5FA3",
+     "inner": "#A8C8E8",
+     "belt": "#D4A33D",
+     "accessory": "#00A86B"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hat covering the horns; no armor"
+    ],
+    "gaps": []
+   },
+   "Diêm Vương": {
+    "variant_id": "YV01",
+    "headwear": "hat_official",
+    "garment": "robe_judicial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "black",
+    "shoes": null,
+    "colors": [
+     "black",
+     "red",
+     "bronze"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "red": "#A92D30",
+     "bronze": "#CD7F32"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#A92D30",
+     "inner": "#1A1A1A",
+     "belt": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor; no celestial blue"
+    ],
+    "gaps": []
+   },
+   "Ngọc Hoàng": {
+    "variant_id": "NH01",
+    "headwear": "crown_mian",
+    "garment": "robe_imperial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "jade",
+    "shoes": "shoes_court",
+    "colors": [
+     "gold",
+     "yellow",
+     "red",
+     "jade",
+     "black"
+    ],
+    "color_hex": {
+     "gold": "#D4A33D",
+     "yellow": "#E8C832",
+     "red": "#A92D30",
+     "jade": "#00A86B",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "robe": "#D4A33D",
+     "inner": "#A92D30",
+     "belt": "#00A86B",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no plain robes"
+    ],
+    "gaps": []
+   },
+   "Tiên quan": {
+    "variant_id": "TQ01",
+    "headwear": "hat_official",
+    "garment": "robe_court",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "black",
+     "blue",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "blue": "#2E5FA3",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#2E5FA3",
+     "inner": "#F3F0E8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no gold robe"
+    ],
+    "gaps": []
+   },
+   "Tiên nữ": {
+    "variant_id": "TN01",
+    "headwear": "hair_buns",
+    "garment": "robe_flowing",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "pink",
+     "mint",
+     "lavender",
+     "peach"
+    ],
+    "color_hex": {
+     "pink": "#F4A6B8",
+     "mint": "#98D8B0",
+     "lavender": "#B57EDC",
+     "peach": "#FFDAB9"
+    },
+    "slot_colors": {
+     "variation": "#F4A6B8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No identical outfits across the group; no armor; no modern dress"
+    ],
+    "gaps": []
+   },
+   "Thái Thượng Lão Quân": {
+    "variant_id": "LQ01",
+    "headwear": "topknot",
+    "garment": "robe_taoist",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "grey"
+    ],
+    "color_hex": {
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "headwear": "#8A8A8A",
+     "robe": "#8A8A8A",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown; no armor; no bright colors"
+    ],
+    "gaps": []
+   },
+   "Thiên binh": {
+    "variant_id": "TB01",
+    "headwear": "helmet",
+    "garment": "armor_plate",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "silver",
+     "dark blue",
+     "blue"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "dark blue": "#1F3A5F",
+     "blue": "#2E5FA3"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold hero armor; no identical faces"
+    ],
+    "gaps": []
+   },
+   "Như Lai": {
+    "variant_id": "NL01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "ochre",
+     "saffron"
+    ],
+    "color_hex": {
+     "ochre": "#CC7722",
+     "saffron": "#F4C430"
+    },
+    "slot_colors": {
+     "robe": "#CC7722",
+     "inner": "#F4C430"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no crown; no meme treatment; no modern elements"
+    ],
+    "gaps": []
+   },
+   "Đường Tam Tạng": {
+    "variant_id": "DT01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "red",
+     "ochre",
+     "grey"
+    ],
+    "color_hex": {
+     "red": "#A92D30",
+     "ochre": "#CC7722",
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "robe": "#A92D30",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hair; no armor; no gold ornaments"
+    ],
+    "gaps": []
+   },
+   "Nhị Lang Thần": {
+    "variant_id": "NLT01",
+    "headwear": "helmet",
+    "garment": "armor_lamellar",
+    "sash": null,
+    "belt": true,
+    "belt_color": "bronze",
+    "shoes": "shoes_boots",
+    "colors": [
+     "silver",
+     "blue",
+     "dark blue",
+     "bronze",
+     "black"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "blue": "#2E5FA3",
+     "dark blue": "#1F3A5F",
+     "bronze": "#CD7F32",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F",
+     "belt": "#CD7F32",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": "PROP_019",
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   },
+   "Hắc Bạch Vô Thường": {
+    "variant_id": "VT01",
+    "headwear": "hat_tall",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "black",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#1A1A1A",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   }
+  },
+  "still": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T2a_WK04_hat_on_SC10_SH02/shot_026/still.png",
+  "frames_written": null
+ },
+ "T2b_WK04_hat_off_SC11_SH01": {
+  "shot": "SC11_SH01",
+  "costume_variants": {
+   "Tôn Ngộ Không": {
+    "variant_id": "WK04B",
+    "headwear": "none",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "blue",
+     "grey",
+     "black"
+    ],
+    "color_hex": {
+     "blue": "#2E5FA3",
+     "grey": "#8A8A8A",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "robe": "#2E5FA3",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No headwear; no armor, no red sash",
+     "Hat must never duplicate on the head; no armor, no red sash"
+    ],
+    "gaps": []
+   },
+   "Bầy khỉ": {
+    "variant_id": "MK01",
+    "headwear": null,
+    "garment": "none",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_none",
+    "colors": [
+     "brown",
+     "grey",
+     "green"
+    ],
+    "color_hex": {
+     "brown": "#493023",
+     "grey": "#8A8A8A",
+     "green": "#47BD75"
+    },
+    "slot_colors": {
+     "material": "#493023",
+     "accessory": "#47BD75"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor, no uniform red sashes, no identical bodies"
+    ],
+    "gaps": []
+   },
+   "Bồ Đề Tổ Sư": {
+    "variant_id": "BD01",
+    "headwear": "topknot",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": true,
+    "belt_color": "dark blue",
+    "shoes": "shoes_cloth",
+    "colors": [
+     "white",
+     "ivory",
+     "pale blue",
+     "blue",
+     "cream",
+     "dark blue",
+     "black"
+    ],
+    "color_hex": {
+     "white": "#F3F0E8",
+     "ivory": "#FFFFF0",
+     "pale blue": "#A8C8E8",
+     "blue": "#2E5FA3",
+     "cream": "#E9C99C",
+     "dark blue": "#1F3A5F",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#F3F0E8",
+     "robe": "#FFFFF0",
+     "inner": "#E9C99C",
+     "belt": "#1F3A5F",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown, no armor, no Ba Gua motif"
+    ],
+    "gaps": []
+   },
+   "Long Vương": {
+    "variant_id": "DV01",
+    "headwear": "none",
+    "garment": "robe_ceremonial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "gold",
+    "shoes": null,
+    "colors": [
+     "blue",
+     "pale blue",
+     "gold",
+     "jade"
+    ],
+    "color_hex": {
+     "blue": "#2E5FA3",
+     "pale blue": "#A8C8E8",
+     "gold": "#D4A33D",
+     "jade": "#00A86B"
+    },
+    "slot_colors": {
+     "robe": "#2E5FA3",
+     "inner": "#A8C8E8",
+     "belt": "#D4A33D",
+     "accessory": "#00A86B"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hat covering the horns; no armor"
+    ],
+    "gaps": []
+   },
+   "Diêm Vương": {
+    "variant_id": "YV01",
+    "headwear": "hat_official",
+    "garment": "robe_judicial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "black",
+    "shoes": null,
+    "colors": [
+     "black",
+     "red",
+     "bronze"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "red": "#A92D30",
+     "bronze": "#CD7F32"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#A92D30",
+     "inner": "#1A1A1A",
+     "belt": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor; no celestial blue"
+    ],
+    "gaps": []
+   },
+   "Ngọc Hoàng": {
+    "variant_id": "NH01",
+    "headwear": "crown_mian",
+    "garment": "robe_imperial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "jade",
+    "shoes": "shoes_court",
+    "colors": [
+     "gold",
+     "yellow",
+     "red",
+     "jade",
+     "black"
+    ],
+    "color_hex": {
+     "gold": "#D4A33D",
+     "yellow": "#E8C832",
+     "red": "#A92D30",
+     "jade": "#00A86B",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "robe": "#D4A33D",
+     "inner": "#A92D30",
+     "belt": "#00A86B",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no plain robes"
+    ],
+    "gaps": []
+   },
+   "Tiên quan": {
+    "variant_id": "TQ01",
+    "headwear": "hat_official",
+    "garment": "robe_court",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "black",
+     "blue",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "blue": "#2E5FA3",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#2E5FA3",
+     "inner": "#F3F0E8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no gold robe"
+    ],
+    "gaps": []
+   },
+   "Tiên nữ": {
+    "variant_id": "TN01",
+    "headwear": "hair_buns",
+    "garment": "robe_flowing",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "pink",
+     "mint",
+     "lavender",
+     "peach"
+    ],
+    "color_hex": {
+     "pink": "#F4A6B8",
+     "mint": "#98D8B0",
+     "lavender": "#B57EDC",
+     "peach": "#FFDAB9"
+    },
+    "slot_colors": {
+     "variation": "#F4A6B8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No identical outfits across the group; no armor; no modern dress"
+    ],
+    "gaps": []
+   },
+   "Thái Thượng Lão Quân": {
+    "variant_id": "LQ01",
+    "headwear": "topknot",
+    "garment": "robe_taoist",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "grey"
+    ],
+    "color_hex": {
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "headwear": "#8A8A8A",
+     "robe": "#8A8A8A",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown; no armor; no bright colors"
+    ],
+    "gaps": []
+   },
+   "Thiên binh": {
+    "variant_id": "TB01",
+    "headwear": "helmet",
+    "garment": "armor_plate",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "silver",
+     "dark blue",
+     "blue"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "dark blue": "#1F3A5F",
+     "blue": "#2E5FA3"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold hero armor; no identical faces"
+    ],
+    "gaps": []
+   },
+   "Như Lai": {
+    "variant_id": "NL01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "ochre",
+     "saffron"
+    ],
+    "color_hex": {
+     "ochre": "#CC7722",
+     "saffron": "#F4C430"
+    },
+    "slot_colors": {
+     "robe": "#CC7722",
+     "inner": "#F4C430"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no crown; no meme treatment; no modern elements"
+    ],
+    "gaps": []
+   },
+   "Đường Tam Tạng": {
+    "variant_id": "DT01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "red",
+     "ochre",
+     "grey"
+    ],
+    "color_hex": {
+     "red": "#A92D30",
+     "ochre": "#CC7722",
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "robe": "#A92D30",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hair; no armor; no gold ornaments"
+    ],
+    "gaps": []
+   },
+   "Nhị Lang Thần": {
+    "variant_id": "NLT01",
+    "headwear": "helmet",
+    "garment": "armor_lamellar",
+    "sash": null,
+    "belt": true,
+    "belt_color": "bronze",
+    "shoes": "shoes_boots",
+    "colors": [
+     "silver",
+     "blue",
+     "dark blue",
+     "bronze",
+     "black"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "blue": "#2E5FA3",
+     "dark blue": "#1F3A5F",
+     "bronze": "#CD7F32",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F",
+     "belt": "#CD7F32",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": "PROP_019",
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   },
+   "Hắc Bạch Vô Thường": {
+    "variant_id": "VT01",
+    "headwear": "hat_tall",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "black",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#1A1A1A",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   }
+  },
+  "still": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T2b_WK04_hat_off_SC11_SH01/shot_028/still.png",
+  "frames_written": null
+ },
+ "T3_WK05_hero_SC09_SH02": {
+  "shot": "SC09_SH02",
+  "costume_variants": {
+   "Tôn Ngộ Không": {
+    "variant_id": "WK05",
+    "headwear": "crown_phoenix",
+    "garment": "armor_chainmail",
+    "sash": null,
+    "belt": true,
+    "belt_color": "gold",
+    "shoes": "shoes_cloud",
+    "colors": [
+     "gold",
+     "red",
+     "blue",
+     "crimson"
+    ],
+    "color_hex": {
+     "gold": "#D4A33D",
+     "red": "#A92D30",
+     "blue": "#2E5FA3",
+     "crimson": "#A92D30"
+    },
+    "slot_colors": {
+     "headwear": "#D4A33D",
+     "armor": "#D4A33D",
+     "inner": "#A92D30",
+     "belt": "#D4A33D"
+    },
+    "weapon_prop": "PROP_004",
+    "weathered": false,
+    "forbidden": [
+     "No golden circlet; no smoke marks before SC16; no fiery eyes before SC16"
+    ],
+    "gaps": []
+   },
+   "Bầy khỉ": {
+    "variant_id": "MK01",
+    "headwear": null,
+    "garment": "none",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_none",
+    "colors": [
+     "brown",
+     "grey",
+     "green"
+    ],
+    "color_hex": {
+     "brown": "#493023",
+     "grey": "#8A8A8A",
+     "green": "#47BD75"
+    },
+    "slot_colors": {
+     "material": "#493023",
+     "accessory": "#47BD75"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor, no uniform red sashes, no identical bodies"
+    ],
+    "gaps": []
+   },
+   "Bồ Đề Tổ Sư": {
+    "variant_id": "BD01",
+    "headwear": "topknot",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": true,
+    "belt_color": "dark blue",
+    "shoes": "shoes_cloth",
+    "colors": [
+     "white",
+     "ivory",
+     "pale blue",
+     "blue",
+     "cream",
+     "dark blue",
+     "black"
+    ],
+    "color_hex": {
+     "white": "#F3F0E8",
+     "ivory": "#FFFFF0",
+     "pale blue": "#A8C8E8",
+     "blue": "#2E5FA3",
+     "cream": "#E9C99C",
+     "dark blue": "#1F3A5F",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#F3F0E8",
+     "robe": "#FFFFF0",
+     "inner": "#E9C99C",
+     "belt": "#1F3A5F",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown, no armor, no Ba Gua motif"
+    ],
+    "gaps": []
+   },
+   "Long Vương": {
+    "variant_id": "DV01",
+    "headwear": "none",
+    "garment": "robe_ceremonial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "gold",
+    "shoes": null,
+    "colors": [
+     "blue",
+     "pale blue",
+     "gold",
+     "jade"
+    ],
+    "color_hex": {
+     "blue": "#2E5FA3",
+     "pale blue": "#A8C8E8",
+     "gold": "#D4A33D",
+     "jade": "#00A86B"
+    },
+    "slot_colors": {
+     "robe": "#2E5FA3",
+     "inner": "#A8C8E8",
+     "belt": "#D4A33D",
+     "accessory": "#00A86B"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hat covering the horns; no armor"
+    ],
+    "gaps": []
+   },
+   "Diêm Vương": {
+    "variant_id": "YV01",
+    "headwear": "hat_official",
+    "garment": "robe_judicial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "black",
+    "shoes": null,
+    "colors": [
+     "black",
+     "red",
+     "bronze"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "red": "#A92D30",
+     "bronze": "#CD7F32"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#A92D30",
+     "inner": "#1A1A1A",
+     "belt": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor; no celestial blue"
+    ],
+    "gaps": []
+   },
+   "Ngọc Hoàng": {
+    "variant_id": "NH01",
+    "headwear": "crown_mian",
+    "garment": "robe_imperial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "jade",
+    "shoes": "shoes_court",
+    "colors": [
+     "gold",
+     "yellow",
+     "red",
+     "jade",
+     "black"
+    ],
+    "color_hex": {
+     "gold": "#D4A33D",
+     "yellow": "#E8C832",
+     "red": "#A92D30",
+     "jade": "#00A86B",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "robe": "#D4A33D",
+     "inner": "#A92D30",
+     "belt": "#00A86B",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no plain robes"
+    ],
+    "gaps": []
+   },
+   "Tiên quan": {
+    "variant_id": "TQ01",
+    "headwear": "hat_official",
+    "garment": "robe_court",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "black",
+     "blue",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "blue": "#2E5FA3",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#2E5FA3",
+     "inner": "#F3F0E8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no gold robe"
+    ],
+    "gaps": []
+   },
+   "Tiên nữ": {
+    "variant_id": "TN01",
+    "headwear": "hair_buns",
+    "garment": "robe_flowing",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "pink",
+     "mint",
+     "lavender",
+     "peach"
+    ],
+    "color_hex": {
+     "pink": "#F4A6B8",
+     "mint": "#98D8B0",
+     "lavender": "#B57EDC",
+     "peach": "#FFDAB9"
+    },
+    "slot_colors": {
+     "variation": "#F4A6B8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No identical outfits across the group; no armor; no modern dress"
+    ],
+    "gaps": []
+   },
+   "Thái Thượng Lão Quân": {
+    "variant_id": "LQ01",
+    "headwear": "topknot",
+    "garment": "robe_taoist",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "grey"
+    ],
+    "color_hex": {
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "headwear": "#8A8A8A",
+     "robe": "#8A8A8A",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown; no armor; no bright colors"
+    ],
+    "gaps": []
+   },
+   "Thiên binh": {
+    "variant_id": "TB01",
+    "headwear": "helmet",
+    "garment": "armor_plate",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "silver",
+     "dark blue",
+     "blue"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "dark blue": "#1F3A5F",
+     "blue": "#2E5FA3"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold hero armor; no identical faces"
+    ],
+    "gaps": []
+   },
+   "Như Lai": {
+    "variant_id": "NL01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "ochre",
+     "saffron"
+    ],
+    "color_hex": {
+     "ochre": "#CC7722",
+     "saffron": "#F4C430"
+    },
+    "slot_colors": {
+     "robe": "#CC7722",
+     "inner": "#F4C430"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no crown; no meme treatment; no modern elements"
+    ],
+    "gaps": []
+   },
+   "Đường Tam Tạng": {
+    "variant_id": "DT01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "red",
+     "ochre",
+     "grey"
+    ],
+    "color_hex": {
+     "red": "#A92D30",
+     "ochre": "#CC7722",
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "robe": "#A92D30",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hair; no armor; no gold ornaments"
+    ],
+    "gaps": []
+   },
+   "Nhị Lang Thần": {
+    "variant_id": "NLT01",
+    "headwear": "helmet",
+    "garment": "armor_lamellar",
+    "sash": null,
+    "belt": true,
+    "belt_color": "bronze",
+    "shoes": "shoes_boots",
+    "colors": [
+     "silver",
+     "blue",
+     "dark blue",
+     "bronze",
+     "black"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "blue": "#2E5FA3",
+     "dark blue": "#1F3A5F",
+     "bronze": "#CD7F32",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F",
+     "belt": "#CD7F32",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": "PROP_019",
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   },
+   "Hắc Bạch Vô Thường": {
+    "variant_id": "VT01",
+    "headwear": "hat_tall",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "black",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#1A1A1A",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   }
+  },
+  "still": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T3_WK05_hero_SC09_SH02/shot_024/still.png",
+  "frames_written": null
+ },
+ "T5_cloud_ride_SC06_SH03": {
+  "shot": "SC06_SH03",
+  "costume_variants": {
+   "Tôn Ngộ Không": {
+    "variant_id": "WK03",
+    "headwear": null,
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "brown"
+    ],
+    "color_hex": {
+     "brown": "#493023"
+    },
+    "slot_colors": {
+     "robe": "#493023"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No sash, no armor, no gold"
+    ],
+    "gaps": []
+   },
+   "Bầy khỉ": {
+    "variant_id": "MK01",
+    "headwear": null,
+    "garment": "none",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_none",
+    "colors": [
+     "brown",
+     "grey",
+     "green"
+    ],
+    "color_hex": {
+     "brown": "#493023",
+     "grey": "#8A8A8A",
+     "green": "#47BD75"
+    },
+    "slot_colors": {
+     "material": "#493023",
+     "accessory": "#47BD75"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor, no uniform red sashes, no identical bodies"
+    ],
+    "gaps": []
+   },
+   "Bồ Đề Tổ Sư": {
+    "variant_id": "BD01",
+    "headwear": "topknot",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": true,
+    "belt_color": "dark blue",
+    "shoes": "shoes_cloth",
+    "colors": [
+     "white",
+     "ivory",
+     "pale blue",
+     "blue",
+     "cream",
+     "dark blue",
+     "black"
+    ],
+    "color_hex": {
+     "white": "#F3F0E8",
+     "ivory": "#FFFFF0",
+     "pale blue": "#A8C8E8",
+     "blue": "#2E5FA3",
+     "cream": "#E9C99C",
+     "dark blue": "#1F3A5F",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#F3F0E8",
+     "robe": "#FFFFF0",
+     "inner": "#E9C99C",
+     "belt": "#1F3A5F",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown, no armor, no Ba Gua motif"
+    ],
+    "gaps": []
+   },
+   "Long Vương": {
+    "variant_id": "DV01",
+    "headwear": "none",
+    "garment": "robe_ceremonial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "gold",
+    "shoes": null,
+    "colors": [
+     "blue",
+     "pale blue",
+     "gold",
+     "jade"
+    ],
+    "color_hex": {
+     "blue": "#2E5FA3",
+     "pale blue": "#A8C8E8",
+     "gold": "#D4A33D",
+     "jade": "#00A86B"
+    },
+    "slot_colors": {
+     "robe": "#2E5FA3",
+     "inner": "#A8C8E8",
+     "belt": "#D4A33D",
+     "accessory": "#00A86B"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hat covering the horns; no armor"
+    ],
+    "gaps": []
+   },
+   "Diêm Vương": {
+    "variant_id": "YV01",
+    "headwear": "hat_official",
+    "garment": "robe_judicial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "black",
+    "shoes": null,
+    "colors": [
+     "black",
+     "red",
+     "bronze"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "red": "#A92D30",
+     "bronze": "#CD7F32"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#A92D30",
+     "inner": "#1A1A1A",
+     "belt": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor; no celestial blue"
+    ],
+    "gaps": []
+   },
+   "Ngọc Hoàng": {
+    "variant_id": "NH01",
+    "headwear": "crown_mian",
+    "garment": "robe_imperial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "jade",
+    "shoes": "shoes_court",
+    "colors": [
+     "gold",
+     "yellow",
+     "red",
+     "jade",
+     "black"
+    ],
+    "color_hex": {
+     "gold": "#D4A33D",
+     "yellow": "#E8C832",
+     "red": "#A92D30",
+     "jade": "#00A86B",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "robe": "#D4A33D",
+     "inner": "#A92D30",
+     "belt": "#00A86B",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no plain robes"
+    ],
+    "gaps": []
+   },
+   "Tiên quan": {
+    "variant_id": "TQ01",
+    "headwear": "hat_official",
+    "garment": "robe_court",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "black",
+     "blue",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "blue": "#2E5FA3",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#2E5FA3",
+     "inner": "#F3F0E8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no gold robe"
+    ],
+    "gaps": []
+   },
+   "Tiên nữ": {
+    "variant_id": "TN01",
+    "headwear": "hair_buns",
+    "garment": "robe_flowing",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "pink",
+     "mint",
+     "lavender",
+     "peach"
+    ],
+    "color_hex": {
+     "pink": "#F4A6B8",
+     "mint": "#98D8B0",
+     "lavender": "#B57EDC",
+     "peach": "#FFDAB9"
+    },
+    "slot_colors": {
+     "variation": "#F4A6B8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No identical outfits across the group; no armor; no modern dress"
+    ],
+    "gaps": []
+   },
+   "Thái Thượng Lão Quân": {
+    "variant_id": "LQ01",
+    "headwear": "topknot",
+    "garment": "robe_taoist",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "grey"
+    ],
+    "color_hex": {
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "headwear": "#8A8A8A",
+     "robe": "#8A8A8A",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown; no armor; no bright colors"
+    ],
+    "gaps": []
+   },
+   "Thiên binh": {
+    "variant_id": "TB01",
+    "headwear": "helmet",
+    "garment": "armor_plate",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "silver",
+     "dark blue",
+     "blue"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "dark blue": "#1F3A5F",
+     "blue": "#2E5FA3"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold hero armor; no identical faces"
+    ],
+    "gaps": []
+   },
+   "Như Lai": {
+    "variant_id": "NL01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "ochre",
+     "saffron"
+    ],
+    "color_hex": {
+     "ochre": "#CC7722",
+     "saffron": "#F4C430"
+    },
+    "slot_colors": {
+     "robe": "#CC7722",
+     "inner": "#F4C430"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no crown; no meme treatment; no modern elements"
+    ],
+    "gaps": []
+   },
+   "Đường Tam Tạng": {
+    "variant_id": "DT01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "red",
+     "ochre",
+     "grey"
+    ],
+    "color_hex": {
+     "red": "#A92D30",
+     "ochre": "#CC7722",
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "robe": "#A92D30",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hair; no armor; no gold ornaments"
+    ],
+    "gaps": []
+   },
+   "Nhị Lang Thần": {
+    "variant_id": "NLT01",
+    "headwear": "helmet",
+    "garment": "armor_lamellar",
+    "sash": null,
+    "belt": true,
+    "belt_color": "bronze",
+    "shoes": "shoes_boots",
+    "colors": [
+     "silver",
+     "blue",
+     "dark blue",
+     "bronze",
+     "black"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "blue": "#2E5FA3",
+     "dark blue": "#1F3A5F",
+     "bronze": "#CD7F32",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F",
+     "belt": "#CD7F32",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": "PROP_019",
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   },
+   "Hắc Bạch Vô Thường": {
+    "variant_id": "VT01",
+    "headwear": "hat_tall",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "black",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#1A1A1A",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   }
+  },
+  "still": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T5_cloud_ride_SC06_SH03/shot_015/still.png",
+  "frames_written": null
+ },
+ "T6_WK06_restraint_SC01_SH01": {
+  "shot": "SC01_SH01",
+  "costume_variants": {
+   "Tôn Ngộ Không": {
+    "variant_id": "WK06",
+    "headwear": "none",
+    "garment": "armor_chainmail",
+    "sash": null,
+    "belt": true,
+    "belt_color": "gold",
+    "shoes": "shoes_cloud",
+    "colors": [
+     "gold",
+     "red",
+     "blue",
+     "crimson"
+    ],
+    "color_hex": {
+     "gold": "#D4A33D",
+     "red": "#A92D30",
+     "blue": "#2E5FA3",
+     "crimson": "#A92D30"
+    },
+    "slot_colors": {
+     "headwear": "#D4A33D",
+     "armor": "#D4A33D",
+     "inner": "#A92D30",
+     "belt": "#D4A33D"
+    },
+    "weapon_prop": "PROP_004",
+    "weathered": true,
+    "forbidden": [
+     "No crown, no bright gold, no full body",
+     "No golden circlet; no smoke marks before SC16; no fiery eyes before SC16"
+    ],
+    "gaps": []
+   },
+   "Bầy khỉ": {
+    "variant_id": "MK01",
+    "headwear": null,
+    "garment": "none",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_none",
+    "colors": [
+     "brown",
+     "grey",
+     "green"
+    ],
+    "color_hex": {
+     "brown": "#493023",
+     "grey": "#8A8A8A",
+     "green": "#47BD75"
+    },
+    "slot_colors": {
+     "material": "#493023",
+     "accessory": "#47BD75"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor, no uniform red sashes, no identical bodies"
+    ],
+    "gaps": []
+   },
+   "Bồ Đề Tổ Sư": {
+    "variant_id": "BD01",
+    "headwear": "topknot",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": true,
+    "belt_color": "dark blue",
+    "shoes": "shoes_cloth",
+    "colors": [
+     "white",
+     "ivory",
+     "pale blue",
+     "blue",
+     "cream",
+     "dark blue",
+     "black"
+    ],
+    "color_hex": {
+     "white": "#F3F0E8",
+     "ivory": "#FFFFF0",
+     "pale blue": "#A8C8E8",
+     "blue": "#2E5FA3",
+     "cream": "#E9C99C",
+     "dark blue": "#1F3A5F",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#F3F0E8",
+     "robe": "#FFFFF0",
+     "inner": "#E9C99C",
+     "belt": "#1F3A5F",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown, no armor, no Ba Gua motif"
+    ],
+    "gaps": []
+   },
+   "Long Vương": {
+    "variant_id": "DV01",
+    "headwear": "none",
+    "garment": "robe_ceremonial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "gold",
+    "shoes": null,
+    "colors": [
+     "blue",
+     "pale blue",
+     "gold",
+     "jade"
+    ],
+    "color_hex": {
+     "blue": "#2E5FA3",
+     "pale blue": "#A8C8E8",
+     "gold": "#D4A33D",
+     "jade": "#00A86B"
+    },
+    "slot_colors": {
+     "robe": "#2E5FA3",
+     "inner": "#A8C8E8",
+     "belt": "#D4A33D",
+     "accessory": "#00A86B"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hat covering the horns; no armor"
+    ],
+    "gaps": []
+   },
+   "Diêm Vương": {
+    "variant_id": "YV01",
+    "headwear": "hat_official",
+    "garment": "robe_judicial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "black",
+    "shoes": null,
+    "colors": [
+     "black",
+     "red",
+     "bronze"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "red": "#A92D30",
+     "bronze": "#CD7F32"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#A92D30",
+     "inner": "#1A1A1A",
+     "belt": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold armor; no celestial blue"
+    ],
+    "gaps": []
+   },
+   "Ngọc Hoàng": {
+    "variant_id": "NH01",
+    "headwear": "crown_mian",
+    "garment": "robe_imperial",
+    "sash": null,
+    "belt": true,
+    "belt_color": "jade",
+    "shoes": "shoes_court",
+    "colors": [
+     "gold",
+     "yellow",
+     "red",
+     "jade",
+     "black"
+    ],
+    "color_hex": {
+     "gold": "#D4A33D",
+     "yellow": "#E8C832",
+     "red": "#A92D30",
+     "jade": "#00A86B",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "robe": "#D4A33D",
+     "inner": "#A92D30",
+     "belt": "#00A86B",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no plain robes"
+    ],
+    "gaps": []
+   },
+   "Tiên quan": {
+    "variant_id": "TQ01",
+    "headwear": "hat_official",
+    "garment": "robe_court",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "black",
+     "blue",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "blue": "#2E5FA3",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#2E5FA3",
+     "inner": "#F3F0E8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no gold robe"
+    ],
+    "gaps": []
+   },
+   "Tiên nữ": {
+    "variant_id": "TN01",
+    "headwear": "hair_buns",
+    "garment": "robe_flowing",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "pink",
+     "mint",
+     "lavender",
+     "peach"
+    ],
+    "color_hex": {
+     "pink": "#F4A6B8",
+     "mint": "#98D8B0",
+     "lavender": "#B57EDC",
+     "peach": "#FFDAB9"
+    },
+    "slot_colors": {
+     "variation": "#F4A6B8"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No identical outfits across the group; no armor; no modern dress"
+    ],
+    "gaps": []
+   },
+   "Thái Thượng Lão Quân": {
+    "variant_id": "LQ01",
+    "headwear": "topknot",
+    "garment": "robe_taoist",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "grey"
+    ],
+    "color_hex": {
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "headwear": "#8A8A8A",
+     "robe": "#8A8A8A",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No crown; no armor; no bright colors"
+    ],
+    "gaps": []
+   },
+   "Thiên binh": {
+    "variant_id": "TB01",
+    "headwear": "helmet",
+    "garment": "armor_plate",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "silver",
+     "dark blue",
+     "blue"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "dark blue": "#1F3A5F",
+     "blue": "#2E5FA3"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No gold hero armor; no identical faces"
+    ],
+    "gaps": []
+   },
+   "Như Lai": {
+    "variant_id": "NL01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": null,
+    "colors": [
+     "ochre",
+     "saffron"
+    ],
+    "color_hex": {
+     "ochre": "#CC7722",
+     "saffron": "#F4C430"
+    },
+    "slot_colors": {
+     "robe": "#CC7722",
+     "inner": "#F4C430"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No armor; no crown; no meme treatment; no modern elements"
+    ],
+    "gaps": []
+   },
+   "Đường Tam Tạng": {
+    "variant_id": "DT01",
+    "headwear": "none",
+    "garment": "robe_kasaya",
+    "sash": null,
+    "belt": true,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "red",
+     "ochre",
+     "grey"
+    ],
+    "color_hex": {
+     "red": "#A92D30",
+     "ochre": "#CC7722",
+     "grey": "#8A8A8A"
+    },
+    "slot_colors": {
+     "robe": "#A92D30",
+     "inner": "#8A8A8A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [
+     "No hair; no armor; no gold ornaments"
+    ],
+    "gaps": []
+   },
+   "Nhị Lang Thần": {
+    "variant_id": "NLT01",
+    "headwear": "helmet",
+    "garment": "armor_lamellar",
+    "sash": null,
+    "belt": true,
+    "belt_color": "bronze",
+    "shoes": "shoes_boots",
+    "colors": [
+     "silver",
+     "blue",
+     "dark blue",
+     "bronze",
+     "black"
+    ],
+    "color_hex": {
+     "silver": "#C0C0C8",
+     "blue": "#2E5FA3",
+     "dark blue": "#1F3A5F",
+     "bronze": "#CD7F32",
+     "black": "#1A1A1A"
+    },
+    "slot_colors": {
+     "headwear": "#C0C0C8",
+     "armor": "#C0C0C8",
+     "inner": "#1F3A5F",
+     "belt": "#CD7F32",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": "PROP_019",
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   },
+   "Hắc Bạch Vô Thường": {
+    "variant_id": "VT01",
+    "headwear": "hat_tall",
+    "garment": "robe_simple",
+    "sash": null,
+    "belt": false,
+    "belt_color": null,
+    "shoes": "shoes_cloth",
+    "colors": [
+     "black",
+     "white"
+    ],
+    "color_hex": {
+     "black": "#1A1A1A",
+     "white": "#F3F0E8"
+    },
+    "slot_colors": {
+     "headwear": "#1A1A1A",
+     "robe": "#1A1A1A",
+     "shoes": "#1A1A1A"
+    },
+    "weapon_prop": null,
+    "weathered": false,
+    "forbidden": [],
+    "gaps": []
+   }
+  },
+  "still": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T6_WK06_restraint_SC01_SH01/shot_000/still.png",
+  "frames_written": null
+ },
+ "probe_costume_states": {
+  "Tôn Ngộ Không": {
+   "SC01_SH01": "WK05",
+   "SC01_SH02": "WK05",
+   "SC01_SH03": "WK05"
+  },
+  "Bồ Đề Tổ Sư": {
+   "SC01_SH01": "BD01",
+   "SC01_SH02": "BD01",
+   "SC01_SH03": "BD01"
+  },
+  "Thái Thượng Lão Quân": {
+   "SC01_SH01": "LQ01",
+   "SC01_SH02": "LQ01",
+   "SC01_SH03": "LQ01"
+  },
+  "Thiên binh": {
+   "SC01_SH01": "TB01",
+   "SC01_SH02": "TB01",
+   "SC01_SH03": "TB01"
+  },
+  "Nhị Lang Thần": {
+   "SC01_SH01": "NLT01",
+   "SC01_SH02": "NLT01",
+   "SC01_SH03": "NLT01"
+  }
+ },
+ "probe_costume_gaps": [],
+ "probe_events": [
+  {
+   "type": "SLASH",
+   "actor": "CHAR_001",
+   "target": "CHAR_010",
+   "prop": "như_ý_kim_cô_bổng",
+   "start": 0.0,
+   "end": 1.0,
+   "primitive": "slash"
+  },
+  {
+   "type": "HIT_REACT",
+   "actor": "CHAR_010",
+   "target": "CHAR_001",
+   "prop": null,
+   "start": 0.5,
+   "end": 1.1,
+   "primitive": "hit_react"
+  }
+ ],
+ "probe_unsupported": [
+  {
+   "text": "CHAR_001 and CHAR_013 stand facing each other",
+   "category": "UNCLEAR"
+  },
+  {
+   "text": "CHAR_003 and CHAR_009 stand facing each other",
+   "category": "UNCLEAR"
+  }
+ ],
+ "T4_staff_combat": {
+  "frames_written": null,
+  "out_dir": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T4_staff_combat"
+ },
+ "T7_erlang_silhouette": {
+  "still": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T7_erlang_silhouette/shot_101/still.png",
+  "frames_written": null
+ },
+ "T8_bodhi_laojun_silhouette": {
+  "still": "/home/hatch/workspace/acceptance_loop/costume_probes/nine_tests/T8_bodhi_laojun_silhouette/shot_102/still.png",
+  "frames_written": null
+ }
+}
