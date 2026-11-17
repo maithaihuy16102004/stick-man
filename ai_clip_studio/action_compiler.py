@@ -1812,6 +1812,17 @@ def _has_phrase(normed: str, phrase: str) -> bool:
     return re.search(pattern, normed) is not None
 
 
+def _phrase_pos(normed: str, phrase: str):
+    """Start index of the phrase itself in normalised text (the
+    character after the leading boundary space), or None."""
+    if not phrase:
+        return None
+    m = re.search(r"(?:^| )" + re.escape(phrase) + r"(?: |$)", normed)
+    if m is None:
+        return None
+    return m.start() + (1 if m.group(0).startswith(" ") else 0)
+
+
 def _has_any(normed: str, phrases) -> bool:
     return any(_has_phrase(normed, p) for p in phrases)
 
@@ -2309,22 +2320,67 @@ def _prop_index(package: dict):
             for kind_key in _ENGLISH_NOUN_KINDS.get(token, ()):
                 words.update(PROP_KIND_NOUNS[kind_key])
         terms[pid] = sorted(words, key=len, reverse=True)
+    # Script ID references: V1 scripts name props PROP_001.. in
+    # SUBJECT/ACTION lines ("PROP_004 shrinks magically"), but the
+    # package props carry name ids ("như_ý_kim_cô_bổng") -- the ID
+    # token matched nothing, so the sentence fell through to
+    # vocabulary guessing and "hand-sized form" resolved to the
+    # ledger prop via the bridged word "form" (the Wukong 480p
+    # render then shrank the wrong prop). When v1_props carries
+    # the script IDs, add each ID token to the same-named prop's
+    # terms: an explicit ID reference is the longest match and
+    # beats any vocabulary guess. Packages without v1_props are
+    # unchanged.
+    # Script ID references: V1 scripts name props PROP_001.. in
+    # SUBJECT/ACTION lines ("PROP_004 shrinks magically"), but the
+    # package props carry name ids ("như_ý_kim_cô_bổng") -- the ID
+    # token matched nothing, so the sentence fell through to
+    # vocabulary guessing and "hand-sized form" resolved to the
+    # ledger prop via the bridged word "form" (the Wukong 480p
+    # render then shrank the wrong prop). When v1_props carries
+    # the script IDs, add each ID token to the same-named prop's
+    # terms: an explicit ID reference is the longest match and
+    # beats any vocabulary guess. Packages without v1_props are
+    # unchanged.
+    _normed_names = {}
+    for _prop in props:
+        _nm = _normalize(str(_prop.get("name") or ""))
+        if _nm:
+            _normed_names[_nm] = _prop.get("id") or _prop.get("name")
+    for _vp in package.get("v1_props") or []:
+        if not isinstance(_vp, dict):
+            continue
+        _vid = _normalize(str(_vp.get("id") or ""))
+        if not re.fullmatch(r"prop_\d+", _vid):
+            continue
+        _pid = _normed_names.get(
+            _normalize(str(_vp.get("name") or "")))
+        if _pid and _pid in terms and _vid not in terms[_pid]:
+            terms[_pid] = sorted(terms[_pid] + [_vid],
+                                 key=len, reverse=True)
     return props, terms
 
 
 def _resolve_prop(normed: str, terms: dict, action_type: str | None):
-    """Longest prop-term match. In TAKE_OUT / PUT_AWAY sentences the
-    bare word "túi" means the POCKET, never the bag prop, so bag
-    matches from that bare word are excluded before selection (the
-    manipulated prop -- e.g. the wallet -- still matches)."""
-    best = None
+    """Longest prop-term match; ties break to the term mentioned
+    FIRST in the sentence (the verb's object is usually named
+    first -- "takes PROP_006 ... marks rows in PROP_005" must
+    resolve to the brush, not the ledger). In TAKE_OUT / PUT_AWAY
+    sentences the bare word "túi" means the POCKET, never the bag
+    prop, so bag matches from that bare word are excluded before
+    selection (the manipulated prop -- e.g. the wallet -- still
+    matches)."""
+    best = None  # (pid, word, pos)
     for pid, words in terms.items():
         for word in words:
             if (word == "túi" and action_type in ("TAKE_OUT", "PUT_AWAY")):
                 continue
-            if _has_phrase(normed, word):
-                if best is None or len(word) > len(best[1]):
-                    best = (pid, word)
+            pos = _phrase_pos(normed, word)
+            if pos is None:
+                continue
+            if (best is None or len(word) > len(best[1])
+                    or (len(word) == len(best[1]) and pos < best[2])):
+                best = (pid, word, pos)
     return best[0] if best is not None else None
 
 
@@ -3498,19 +3554,31 @@ def _semantic_destination_location(normed: str, sem_type=None):
 _DESTINATION_SUPPORT_PHRASES = (
     ("altar", ("lên bệ thờ", "trên bệ thờ", "xuống bệ thờ",
                "lên bàn thờ", "trên bàn thờ", "xuống bàn thờ",
-               "onto the altar", "on the altar")),
+               "onto the altar", "on the altar",
+               "onto altar", "on altar", "onto an altar",
+               "on an altar")),
     ("pedestal", ("lên bệ", "trên bệ", "xuống bệ",
                   "onto the pedestal", "on the pedestal",
-                  "on a pedestal")),
+                  "on a pedestal", "onto pedestal", "on pedestal",
+                  "onto a pedestal")),
     ("table", ("lên bàn", "trên bàn", "xuống bàn",
                "onto the table", "on the table",
-               "onto the desk", "on the desk")),
+               "onto the desk", "on the desk",
+               "onto table", "on table", "onto a table",
+               "on a table", "onto desk", "on desk",
+               "onto a desk", "on a desk")),
     ("shelf", ("lên kệ", "trên kệ", "xuống kệ",
-               "onto the shelf", "on the shelf")),
+               "onto the shelf", "on the shelf",
+               "onto shelf", "on shelf", "onto a shelf",
+               "on a shelf")),
     ("anvil", ("lên đe", "trên đe", "xuống đe",
-               "onto the anvil", "on the anvil")),
+               "onto the anvil", "on the anvil",
+               "onto anvil", "on anvil", "onto an anvil",
+               "on an anvil")),
     ("cabinet", ("lên tủ", "trên tủ", "xuống tủ",
-                 "onto the cabinet", "on the cabinet")),
+                 "onto the cabinet", "on the cabinet",
+                 "onto cabinet", "on cabinet",
+                 "onto a cabinet", "on a cabinet")),
 )
 
 _PLACEMENT_SEMANTIC_TYPES = frozenset(
@@ -3537,23 +3605,41 @@ def destination_support_name(normed: str, sem_type) -> str | None:
 # Take sources that name a support surface: the prop's HOME rest
 # (where it sits before the take). Same altar-before-pedestal
 # order and directional-phrasing discipline as the destination
-# table; "từ" (from) forms join the "trên" (on) forms.
+# table; "từ" (from) forms join the "trên" (on) forms. English
+# forms carry article-less variants too: script text says "from
+# desk" as often as "from the desk", and the word-boundary match
+# requires the exact phrase (job req_9e34a777e4a2: "takes PROP_006
+# from desk" named no source support, so the brush rested hidden
+# in a pocket instead of on the desk).
 _SOURCE_SUPPORT_PHRASES = (
     ("altar", ("từ trên bệ thờ", "từ bệ thờ", "trên bệ thờ",
                "từ trên bàn thờ", "từ bàn thờ", "trên bàn thờ",
-               "from the altar", "off the altar")),
+               "from the altar", "off the altar",
+               "from altar", "off altar", "from an altar",
+               "off an altar")),
     ("pedestal", ("từ trên bệ", "từ bệ", "trên bệ",
-                  "from the pedestal", "off the pedestal")),
+                  "from the pedestal", "off the pedestal",
+                  "from pedestal", "off pedestal",
+                  "from a pedestal", "off a pedestal")),
     ("table", ("từ trên bàn", "từ bàn", "trên bàn", "mặt bàn",
                "trên mặt bàn",
                "from the table", "off the table",
-               "from the desk", "off the desk")),
+               "from the desk", "off the desk",
+               "from table", "off table", "from a table",
+               "off a table", "from desk", "off desk",
+               "from a desk", "off a desk")),
     ("shelf", ("từ trên kệ", "từ kệ", "trên kệ",
-               "from the shelf", "off the shelf")),
+               "from the shelf", "off the shelf",
+               "from shelf", "off shelf", "from a shelf",
+               "off a shelf")),
     ("anvil", ("từ trên đe", "từ đe", "trên đe",
-               "from the anvil", "off the anvil")),
+               "from the anvil", "off the anvil",
+               "from anvil", "off anvil", "from an anvil",
+               "off an anvil")),
     ("cabinet", ("từ trên tủ", "từ tủ", "trên tủ",
-                 "from the cabinet", "off the cabinet")),
+                 "from the cabinet", "off the cabinet",
+                 "from cabinet", "off cabinet",
+                 "from a cabinet", "off a cabinet")),
 )
 
 _TAKE_SEMANTIC_TYPES = frozenset(
@@ -3577,12 +3663,20 @@ _REST_SUPPORT_PHRASES = (
                "lies on the altar", "lying on the altar",
                "rests on the altar", "resting on the altar",
                "sits on the altar", "sitting on the altar",
-               "placed on the altar")),
+               "placed on the altar",
+               "lies on altar", "lying on altar",
+               "rests on altar", "resting on altar",
+               "sits on altar", "sitting on altar",
+               "placed on altar")),
     ("pedestal", ("nằm trên bệ", "đặt trên bệ", "để trên bệ",
                   "lies on the pedestal", "lying on the pedestal",
                   "rests on the pedestal", "resting on the pedestal",
                   "sits on the pedestal", "sitting on the pedestal",
-                  "placed on the pedestal")),
+                  "placed on the pedestal",
+                  "lies on pedestal", "lying on pedestal",
+                  "rests on pedestal", "resting on pedestal",
+                  "sits on pedestal", "sitting on pedestal",
+                  "placed on pedestal")),
     ("table", ("nằm trên bàn", "đặt trên bàn", "để trên bàn",
                "nằm trên mặt bàn", "đặt trên mặt bàn",
                "để trên mặt bàn",
@@ -3593,22 +3687,42 @@ _REST_SUPPORT_PHRASES = (
                "lies on the desk", "lying on the desk",
                "rests on the desk", "resting on the desk",
                "sits on the desk", "sitting on the desk",
-               "placed on the desk")),
+               "placed on the desk",
+               "lies on table", "lying on table",
+               "rests on table", "resting on table",
+               "sits on table", "sitting on table",
+               "placed on table",
+               "lies on desk", "lying on desk",
+               "rests on desk", "resting on desk",
+               "sits on desk", "sitting on desk",
+               "placed on desk")),
     ("shelf", ("nằm trên kệ", "đặt trên kệ", "để trên kệ",
                "lies on the shelf", "lying on the shelf",
                "rests on the shelf", "resting on the shelf",
                "sits on the shelf", "sitting on the shelf",
-               "placed on the shelf")),
+               "placed on the shelf",
+               "lies on shelf", "lying on shelf",
+               "rests on shelf", "resting on shelf",
+               "sits on shelf", "sitting on shelf",
+               "placed on shelf")),
     ("anvil", ("nằm trên đe", "đặt trên đe", "để trên đe",
                "lies on the anvil", "lying on the anvil",
                "rests on the anvil", "resting on the anvil",
                "sits on the anvil", "sitting on the anvil",
-               "placed on the anvil")),
+               "placed on the anvil",
+               "lies on anvil", "lying on anvil",
+               "rests on anvil", "resting on anvil",
+               "sits on anvil", "sitting on anvil",
+               "placed on anvil")),
     ("cabinet", ("nằm trên tủ", "đặt trên tủ", "để trên tủ",
                  "lies on the cabinet", "lying on the cabinet",
                  "rests on the cabinet", "resting on the cabinet",
                  "sits on the cabinet", "sitting on the cabinet",
-                 "placed on the cabinet")),
+                 "placed on the cabinet",
+                 "lies on cabinet", "lying on cabinet",
+                 "rests on cabinet", "resting on cabinet",
+                 "sits on cabinet", "sitting on cabinet",
+                 "placed on cabinet")),
 )
 
 

@@ -727,9 +727,10 @@ def point_at(char, target, duration):
     (audit: 100-240 px single-frame hand jumps at segment boundaries).
 
     The raise completes in at most 0.8 s (the compiled POINT
-    duration) and then HOLDS: a long window (e.g. a 3 s pop-up
-    point) must not smear the raise across the whole window --
-    the arm rises promptly and stays aimed at the target.
+    duration) and then HOLDS: a long window (e.g. a pop-up
+    point held for the card's whole dwell) must not smear the
+    raise across the whole window -- the arm rises promptly and
+    stays aimed at the target.
     """
     _start = {}
     _raise = min(max(duration, 0.01), 0.8)
