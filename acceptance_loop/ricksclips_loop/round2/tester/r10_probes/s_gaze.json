@@ -1,0 +1,289 @@
+{
+ "2": {
+  "n_frames": 86,
+  "n_tracks": 2,
+  "ring_check": [
+   {
+    "cx": 824.4,
+    "cy": 330.9,
+    "r": 160.8,
+    "dark": 10804,
+    "annulus": 13026
+   },
+   {
+    "cx": 1727.9,
+    "cy": 453.3,
+    "r": 104.8,
+    "dark": 7624,
+    "annulus": 8797
+   }
+  ],
+  "tracks": [
+   {
+    "mean_cx": 827.7,
+    "mean_cy": 330.3,
+    "mean_r": 160.9,
+    "n": 86,
+    "std": 3.88,
+    "mean_offset": 59.19,
+    "min": 44.44,
+    "max": 63.4,
+    "darkfrac": 0.207,
+    "sway_x": 7.7
+   },
+   {
+    "mean_cx": 1729.1,
+    "mean_cy": 454.3,
+    "mean_r": 105.2,
+    "n": 86,
+    "std": 4.35,
+    "mean_offset": -31.94,
+    "min": -38.89,
+    "max": -23.28,
+    "darkfrac": 0.302,
+    "sway_x": 6.1
+   }
+  ]
+ },
+ "6": {
+  "n_frames": 85,
+  "n_tracks": 2,
+  "ring_check": [
+   {
+    "cx": 643.9,
+    "cy": 315.5,
+    "r": 162.8,
+    "dark": 12465,
+    "annulus": 13169
+   },
+   {
+    "cx": 1688.8,
+    "cy": 241.3,
+    "r": 126.0,
+    "dark": 3034,
+    "annulus": 10410
+   }
+  ],
+  "tracks": [
+   {
+    "mean_cx": 651.5,
+    "mean_cy": 315.1,
+    "mean_r": 162.7,
+    "n": 85,
+    "std": 2.37,
+    "mean_offset": 63.36,
+    "min": 55.67,
+    "max": 67.58,
+    "darkfrac": 0.183,
+    "sway_x": 15.7
+   },
+   {
+    "mean_cx": 1693.1,
+    "mean_cy": 243.3,
+    "mean_r": 126.9,
+    "n": 85,
+    "std": 3.74,
+    "mean_offset": -38.59,
+    "min": -44.9,
+    "max": -28.92,
+    "darkfrac": 0.162,
+    "sway_x": 9.2
+   }
+  ]
+ },
+ "9": {
+  "n_frames": 89,
+  "n_tracks": 3,
+  "ring_check": [
+   {
+    "cx": 458.9,
+    "cy": 431.1,
+    "r": 160.8,
+    "dark": 12408,
+    "annulus": 13023
+   },
+   {
+    "cx": 1380.7,
+    "cy": 430.7,
+    "r": 126.2,
+    "dark": 3275,
+    "annulus": 10422
+   },
+   {
+    "cx": 1742.7,
+    "cy": 635.8,
+    "r": 95.5,
+    "dark": 7873,
+    "annulus": 8105
+   }
+  ],
+  "tracks": [
+   {
+    "mean_cx": 453.5,
+    "mean_cy": 432.6,
+    "mean_r": 160.7,
+    "n": 89,
+    "std": 2.28,
+    "mean_offset": 62.63,
+    "min": 58.4,
+    "max": 72.51,
+    "darkfrac": 0.172,
+    "sway_x": 11.4
+   },
+   {
+    "mean_cx": 1376.8,
+    "mean_cy": 431.5,
+    "mean_r": 123.9,
+    "n": 88,
+    "std": 2.99,
+    "mean_offset": -36.99,
+    "min": -41.05,
+    "max": -23.74,
+    "darkfrac": 0.033,
+    "sway_x": 8.1
+   },
+   {
+    "mean_cx": 1738.1,
+    "mean_cy": 636.6,
+    "mean_r": 95.8,
+    "n": 89,
+    "std": 3.79,
+    "mean_offset": -30.61,
+    "min": -35.25,
+    "max": -22.96,
+    "darkfrac": 0.3,
+    "sway_x": 6.6
+   }
+  ]
+ },
+ "13": {
+  "n_frames": 123,
+  "n_tracks": 3,
+  "ring_check": [
+   {
+    "cx": 239.0,
+    "cy": 456.6,
+    "r": 127.8,
+    "dark": 9334,
+    "annulus": 10546
+   },
+   {
+    "cx": 910.0,
+    "cy": 428.7,
+    "r": 129.5,
+    "dark": 3487,
+    "annulus": 10677
+   },
+   {
+    "cx": 1531.8,
+    "cy": 659.0,
+    "r": 120.5,
+    "dark": 9787,
+    "annulus": 9983
+   }
+  ],
+  "tracks": [
+   {
+    "mean_cx": 244.9,
+    "mean_cy": 456.3,
+    "mean_r": 127.4,
+    "n": 123,
+    "std": 1.83,
+    "mean_offset": 47.24,
+    "min": 41.17,
+    "max": 52.24,
+    "darkfrac": 0.205,
+    "sway_x": 3.6
+   },
+   {
+    "mean_cx": 897.5,
+    "mean_cy": 423.2,
+    "mean_r": 129.9,
+    "n": 121,
+    "std": 5.71,
+    "mean_offset": 37.35,
+    "min": 29.38,
+    "max": 51.38,
+    "darkfrac": 0.08,
+    "sway_x": 9.5
+   },
+   {
+    "mean_cx": 1538.1,
+    "mean_cy": 659.4,
+    "mean_r": 120.7,
+    "n": 123,
+    "std": 5.0,
+    "mean_offset": -40.44,
+    "min": -50.03,
+    "max": -28.88,
+    "darkfrac": 0.034,
+    "sway_x": 4.8
+   }
+  ]
+ },
+ "14": {
+  "n_frames": 86,
+  "n_tracks": 3,
+  "ring_check": [
+   {
+    "cx": 459.8,
+    "cy": 431.0,
+    "r": 161.0,
+    "dark": 13043,
+    "annulus": 13043
+   },
+   {
+    "cx": 1377.2,
+    "cy": 428.9,
+    "r": 123.8,
+    "dark": 2926,
+    "annulus": 10236
+   },
+   {
+    "cx": 1742.1,
+    "cy": 636.0,
+    "r": 95.2,
+    "dark": 6740,
+    "annulus": 8085
+   }
+  ],
+  "tracks": [
+   {
+    "mean_cx": 457.4,
+    "mean_cy": 432.4,
+    "mean_r": 160.7,
+    "n": 86,
+    "std": 2.81,
+    "mean_offset": 58.85,
+    "min": 51.37,
+    "max": 62.83,
+    "darkfrac": 0.025,
+    "sway_x": 11.4
+   },
+   {
+    "mean_cx": 1379.2,
+    "mean_cy": 430.3,
+    "mean_r": 123.9,
+    "n": 86,
+    "std": 3.99,
+    "mean_offset": -37.28,
+    "min": -44.51,
+    "max": -24.62,
+    "darkfrac": 0.171,
+    "sway_x": 9.8
+   },
+   {
+    "mean_cx": 1738.1,
+    "mean_cy": 636.7,
+    "mean_r": 95.8,
+    "n": 86,
+    "std": 3.96,
+    "mean_offset": -30.15,
+    "min": -35.14,
+    "max": -20.25,
+    "darkfrac": 0.301,
+    "sway_x": 5.6
+   }
+  ]
+ }
+}

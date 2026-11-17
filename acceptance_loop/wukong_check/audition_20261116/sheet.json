@@ -1,0 +1,122 @@
+[
+  {
+    "line_id": "L001",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:ronan",
+    "note": "Ngộ Không, assigned voice; hook: proud -> embarrassed",
+    "text": "Ta từng đánh bại thiên binh, xóa tên khỏi sổ sinh tử và sống sót trong lò luyện đan. Vậy mà cuối cùng, ta thua chỉ vì một bàn tay.",
+    "duration_s": 7.99,
+    "file": "L001_ronan.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L034",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:ronan",
+    "note": "Ngộ Không, assigned voice; furious",
+    "text": "Ta từ Mỹ Hầu Vương thành người trông ngựa, lại còn là quan không phẩm hàm. Các ngươi bảo ta phải làm sao? Ta cởi bỏ quan phục và trở về Hoa Quả Sơn.",
+    "duration_s": 9.05,
+    "file": "L034_ronan.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L063",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:ronan",
+    "note": "Ngộ Không, assigned voice; rueful regret",
+    "text": "Năm trăm năm. Ta đã dành cả đời để tìm cách sống mãi, rồi dùng sự bất tử ấy để nằm dưới một ngọn núi. Bây giờ các ngươi hiểu vì sao ta mở đầu bằng chuyện cá cược chưa?",
+    "duration_s": 8.35,
+    "file": "L063_ronan.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L066",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:ronan",
+    "note": "Ngộ Không, assigned voice; desperate shout",
+    "text": "Sư phụ! Sư phụ! Cứu ta ra khỏi đây, ta xin theo người đi Tây Thiên!",
+    "duration_s": 4.44,
+    "file": "L066_ronan.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L001",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "note": "Ngộ Không, ALTERNATE male voice; hook",
+    "text": "Ta từng đánh bại thiên binh, xóa tên khỏi sổ sinh tử và sống sót trong lò luyện đan. Vậy mà cuối cùng, ta thua chỉ vì một bàn tay.",
+    "duration_s": 8.28,
+    "file": "L001_MAI_03.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L034",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "note": "Ngộ Không, ALTERNATE male voice; furious",
+    "text": "Ta từ Mỹ Hầu Vương thành người trông ngựa, lại còn là quan không phẩm hàm. Các ngươi bảo ta phải làm sao? Ta cởi bỏ quan phục và trở về Hoa Quả Sơn.",
+    "duration_s": 9.53,
+    "file": "L034_MAI_03.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L063",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "note": "Ngộ Không, ALTERNATE male voice; regret",
+    "text": "Năm trăm năm. Ta đã dành cả đời để tìm cách sống mãi, rồi dùng sự bất tử ấy để nằm dưới một ngọn núi. Bây giờ các ngươi hiểu vì sao ta mở đầu bằng chuyện cá cược chưa?",
+    "duration_s": 11.33,
+    "file": "L063_MAI_03.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L066",
+    "speaker": "Tôn Ngộ Không",
+    "voice": "avocado_v2:MAI_03",
+    "note": "Ngộ Không, ALTERNATE male voice; shout",
+    "text": "Sư phụ! Sư phụ! Cứu ta ra khỏi đây, ta xin theo người đi Tây Thiên!",
+    "duration_s": 4.37,
+    "file": "L066_MAI_03.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L016",
+    "speaker": "Bồ Đề Tổ Sư",
+    "voice": "avocado_v2:MAI_03",
+    "note": "Bồ Đề, assigned voice; calm mentor",
+    "text": "Ngươi không có họ tên ư? Vậy từ nay, ta đặt cho ngươi cái tên Tôn Ngộ Không.",
+    "duration_s": 5.81,
+    "file": "L016_MAI_03.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L030",
+    "speaker": "Tiên quan",
+    "voice": "avocado_v2:ronan",
+    "note": "Tiên quan, assigned voice; formal",
+    "text": "Chức của ngài là Bật Mã Ôn. Xin mời theo ta đến Ngự Mã Giám.",
+    "duration_s": 3.65,
+    "file": "L030_ronan.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L040",
+    "speaker": "Tiên nữ",
+    "voice": "avocado_v2:paloma",
+    "note": "Tiên nữ, assigned voice; polite",
+    "text": "Chúng ta đến hái đào cho hội Bàn Đào. Danh sách khách được mời hình như không có Đại Thánh.",
+    "duration_s": 5.93,
+    "file": "L040_paloma.mp3",
+    "cache_hit": false
+  },
+  {
+    "line_id": "L054",
+    "speaker": "Như Lai",
+    "voice": "avocado_v2:MAI_03",
+    "note": "Như Lai, assigned voice; serene",
+    "text": "Nếu ngươi có thể nhảy ra khỏi lòng bàn tay ta, ta sẽ bảo Ngọc Hoàng nhường ngôi cho ngươi. Nếu không, ngươi hãy trở về tu luyện.",
+    "duration_s": 7.61,
+    "file": "L054_MAI_03.mp3",
+    "cache_hit": false
+  }
+]

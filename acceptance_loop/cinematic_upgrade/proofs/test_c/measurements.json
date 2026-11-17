@@ -1,0 +1,156 @@
+{
+  "script": "hitler_ep01_munich_1914.studio.md",
+  "timing_note": "proof-only fixed timing: 0.65 s per line, each shot truncated to 1.0 s / 24 frames",
+  "n_directives": 17,
+  "sequence_validation": {
+    "issues": [
+      {
+        "shot_id": "SC01_SH03",
+        "rule": "repeated_framing",
+        "message": "same viewpoint as previous shot: repeated framing, not a new angle"
+      },
+      {
+        "shot_id": "SC04_SH01",
+        "rule": "repeated_framing",
+        "message": "same viewpoint as previous shot: repeated framing, not a new angle"
+      },
+      {
+        "shot_id": "SC06_SH03",
+        "rule": "repeated_framing",
+        "message": "same viewpoint as previous shot: repeated framing, not a new angle"
+      },
+      {
+        "shot_id": "SC06_SH04",
+        "rule": "repeated_framing",
+        "message": "same viewpoint as previous shot: repeated framing, not a new angle"
+      }
+    ],
+    "checked": 17,
+    "ok": false
+  },
+  "shots": [
+    {
+      "shot_type": "establishing",
+      "plan_index": 4,
+      "scene": 1,
+      "kind": "narration",
+      "visible": [
+        "Adolf Hitler"
+      ],
+      "camera_movement_field": "TRACKING",
+      "applied_scale": 1.0,
+      "violations": [],
+      "n_frames": 24,
+      "sky_band_mad_f0_f23": 0.0,
+      "sky_band_identical_fraction": 1.0,
+      "full_frame_mad_f0_f23": 2.859,
+      "max_jump_px_per_frame": 1.3
+    },
+    {
+      "shot_type": "medium",
+      "plan_index": 10,
+      "scene": 3,
+      "kind": "narration",
+      "visible": [
+        "Adolf Hitler"
+      ],
+      "camera_movement_field": "DOLLY_IN",
+      "applied_scale": 1.0,
+      "violations": [],
+      "n_frames": 24,
+      "sky_band_mad_f0_f23": 0.171,
+      "sky_band_identical_fraction": 0.9985,
+      "full_frame_mad_f0_f23": 3.811,
+      "max_jump_px_per_frame": 2.1
+    },
+    {
+      "shot_type": "close_up",
+      "plan_index": 0,
+      "scene": 1,
+      "kind": "action",
+      "visible": [
+        "Adolf Hitler"
+      ],
+      "camera_movement_field": "STATIC",
+      "applied_scale": 2.6,
+      "violations": [],
+      "n_frames": 24,
+      "sky_band_mad_f0_f23": 0.0,
+      "sky_band_identical_fraction": 1.0,
+      "full_frame_mad_f0_f23": 27.065,
+      "max_jump_px_per_frame": 89.2
+    },
+    {
+      "shot_type": "over_the_shoulder",
+      "plan_index": 14,
+      "scene": 4,
+      "kind": "dialogue",
+      "visible": [
+        "Adolf Hitler",
+        "Người lính Bavaria"
+      ],
+      "camera_movement_field": "STATIC",
+      "applied_scale": 1.0,
+      "violations": [],
+      "n_frames": 24,
+      "sky_band_mad_f0_f23": 0.0,
+      "sky_band_identical_fraction": 1.0,
+      "full_frame_mad_f0_f23": 4.833,
+      "max_jump_px_per_frame": 1.9
+    },
+    {
+      "shot_type": "shot_reverse_shot",
+      "plan_index": 13,
+      "scene": 4,
+      "kind": "dialogue",
+      "visible": [
+        "Adolf Hitler",
+        "Người lính Bavaria"
+      ],
+      "camera_movement_field": "STATIC",
+      "applied_scale": 1.6,
+      "violations": [],
+      "n_frames": 24,
+      "sky_band_mad_f0_f23": 0.0,
+      "sky_band_identical_fraction": 1.0,
+      "full_frame_mad_f0_f23": 2.128,
+      "max_jump_px_per_frame": 1.9
+    },
+    {
+      "shot_type": "reaction",
+      "plan_index": 15,
+      "scene": 4,
+      "kind": "dialogue",
+      "visible": [
+        "Adolf Hitler",
+        "Người lính Bavaria"
+      ],
+      "camera_movement_field": "STATIC",
+      "applied_scale": 1.6,
+      "violations": [],
+      "n_frames": 24,
+      "sky_band_mad_f0_f23": 0.0,
+      "sky_band_identical_fraction": 1.0,
+      "full_frame_mad_f0_f23": 4.514,
+      "max_jump_px_per_frame": 1.9
+    },
+    {
+      "shot_type": "tracking",
+      "plan_index": 11,
+      "scene": 4,
+      "kind": "action",
+      "visible": [
+        "Adolf Hitler",
+        "Người lính Bavaria"
+      ],
+      "camera_movement_field": "STATIC",
+      "applied_scale": 1.0,
+      "violations": [],
+      "n_frames": 24,
+      "sky_band_mad_f0_f23": 1.112,
+      "sky_band_identical_fraction": 0.9876,
+      "full_frame_mad_f0_f23": 9.197,
+      "max_jump_px_per_frame": 89.6
+    }
+  ]
+}

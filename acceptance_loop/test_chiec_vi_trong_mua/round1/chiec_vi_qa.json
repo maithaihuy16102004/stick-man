@@ -1,0 +1,78 @@
+{
+  "scores": {
+    "script_accuracy": {
+      "evidence": "All 10 script lines spoken in order, exact text (SRT check passes, RMS 0.07-0.17 in every line window); no added dialogue. Docked: burned captions truncate 2 lines (see dialogue_subtitle_sync).",
+      "method": "SRT vs script text + RMS per line window + frame inspection",
+      "score": 8.0
+    },
+    "character_animation": {
+      "evidence": "Motion report: S01 5.25, S02 4.14, S04 2.21 pass, but S03 0.25 FAIL — both characters stand static during ~12s of dialogue (f0815). Lan does not travel with the bus in S4 (f1620: she floats at the frame edge while the bus drives away).",
+      "method": "out/motion_report.json + frames f0500/f0815/f1420/f1620",
+      "score": 5.0
+    },
+    "character_consistency": {
+      "evidence": "Same V51 rig/proportions in all scenes; Minh navy #1d3a5f + short hair, Lan beige #c9b18c + long hair + shoulder bag in S2/S3/S4; wallet/photo props consistent.",
+      "method": "frame inspection f0120/f0500/f0815/f1420/f1620",
+      "score": 8.0
+    },
+    "environment_quality": {
+      "evidence": "Night street with lit windows, lamp glow, puddles and rain (S1); shelter with roof/bench/sign (S2-S4); blue city bus with sliding door (S4). Minor: shelter back panel very dark; bus overlaps Lan in f1420.",
+      "method": "frame inspection",
+      "score": 8.0
+    },
+    "vietnamese_voice": {
+      "score": 10.0,
+      "evidence": "timeline 75.48s == video 75.46s, all line windows audible",
+      "method": "ffprobe + RMS + SRT check"
+    },
+    "dialogue_subtitle_sync": {
+      "evidence": "SRT subtitles exact and timed to speech windows (all 10 lines found in order). BUT burned-in captions truncate the last words of 2 long lines: N2 loses 'tới.' (f0500), N4 loses 'mưa lạnh, một hành động nhỏ đã khiến lòng người ấm hơn.' (f1620). Root cause: wrap_caption truncated to 2 lines before the shrink loop could run.",
+      "method": "SRT check + burned caption inspection f0500/f1620",
+      "score": 6.0
+    },
+    "sfx_sync": {
+      "evidence": "Rain ambience RMS 0.098 (S1) easing to 0.025 (S4); footsteps RMS 0.12 during walk windows, 0.0 in gaps; bus rumble 0.137 + door hiss 0.112 at door times; wallet click + paper rustle placed at S2/S3 events. Docked: music under speech is -26 dB (bed 0.017, under-speech 0.0067 vs speech 0.136) — too quiet.",
+      "method": "RMS measurement of stems per event window",
+      "score": 8.0
+    },
+    "camera_layout": {
+      "score": 5.0,
+      "evidence": "slideshow: scene S03 motion FAIL (0.25 px/frame)",
+      "method": "ffprobe + RMS + SRT check"
+    },
+    "image_quality": {
+      "evidence": "Clean flat Premium Stickman B style, no rendering artifacts, captions legible. Docked: night scenes are dark and the navy character is low-contrast against the dark road.",
+      "method": "frame inspection",
+      "score": 7.0
+    },
+    "storytelling_pacing": {
+      "evidence": "Total 75.48s vs the script's 50-65s estimate (speech ~46s + action leads 26.3s + gaps). S3 drags: 17s scene with ~12s of static dialogue. S4 payoff works (bus arrives, boards, waves, leaves).",
+      "method": "timeline.json total + motion report",
+      "score": 6.0
+    }
+  },
+  "weighted_total": 7.1,
+  "technical": {
+    "resolution": "1920x1080",
+    "fps": 24.0,
+    "duration_sec": 75.46,
+    "planned_duration_sec": 75.48,
+    "audio_codec": "aac"
+  },
+  "errors": [
+    "slideshow: scene S03 motion FAIL (0.25 px/frame)"
+  ],
+  "warnings": [],
+  "hard_fails": [
+    "slideshow: scene S03 motion FAIL (0.25 px/frame)",
+    "category character_animation below minimum",
+    "category dialogue_subtitle_sync below minimum",
+    "category camera_layout below minimum",
+    "category storytelling_pacing below minimum"
+  ],
+  "acceptance": {
+    "overall_threshold": 8.0,
+    "per_category_minimum": 7.0,
+    "status": "DRAFT_FAILED_QA"
+  }
+}

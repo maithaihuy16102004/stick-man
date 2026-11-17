@@ -1,0 +1,166 @@
+{
+  "test": "B gait variants",
+  "duration_s": 14.403,
+  "frames": 346,
+  "mp4": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/proofs/test_b/test_b.mp4",
+  "sheet": "/home/hatch/workspace/acceptance_loop/cinematic_upgrade/proofs/test_b/test_b_sheet.png",
+  "variants": {
+    "adult": {
+      "profile": "canonical",
+      "path_px": 400,
+      "path_heights": 0.714,
+      "walk_duration_s": 2.623,
+      "metrics": {
+        "step_length": 0.28973180947911376,
+        "stride_length": 0.5791954284373413,
+        "cadence": 80.0,
+        "head_vertical_displacement": 0.0009599441955409864,
+        "foot_sliding": 0.0019760973454781704,
+        "stance_duration": 0.6666666666666666,
+        "joint_angle_continuity": 15.736123898289833,
+        "root_movement": 0.7135935512916276,
+        "left_right_symmetry": 0.9972256153011763
+      },
+      "facing_continuity_violations": [],
+      "facing_vs_travel_violations": []
+    },
+    "elderly": {
+      "profile": "elderly",
+      "path_px": 400,
+      "path_heights": 0.714,
+      "walk_duration_s": 4.27,
+      "metrics": {
+        "step_length": 0.21939425542077773,
+        "stride_length": 0.43838566441833,
+        "cadence": 60.0,
+        "head_vertical_displacement": 0.0033293020126511203,
+        "foot_sliding": 0.005049731464783999,
+        "stance_duration": 1.0916666666666668,
+        "joint_angle_continuity": 6.865695179596003,
+        "root_movement": 0.7141520889810289,
+        "left_right_symmetry": 0.9944932310979778
+      },
+      "facing_continuity_violations": [],
+      "facing_vs_travel_violations": []
+    },
+    "soldier": {
+      "profile": "soldier",
+      "path_px": 400,
+      "path_heights": 0.714,
+      "walk_duration_s": 2.137,
+      "metrics": {
+        "step_length": 0.3,
+        "stride_length": 0.6,
+        "cadence": 102.85714285714275,
+        "head_vertical_displacement": 0.0009495880257259972,
+        "foot_sliding": 0.0025941869693880903,
+        "stance_duration": 0.5,
+        "joint_angle_continuity": 19.237513668388488,
+        "root_movement": 0.7125697663769348,
+        "left_right_symmetry": 1.0
+      },
+      "facing_continuity_violations": [],
+      "facing_vs_travel_violations": []
+    },
+    "giant": {
+      "profile": "giant",
+      "path_px": 700,
+      "path_heights": 0.72,
+      "walk_duration_s": 3.772,
+      "metrics": {
+        "step_length": 0.288859814061402,
+        "stride_length": 0.5793800747783404,
+        "cadence": 55.384615384615444,
+        "head_vertical_displacement": 0.004479525294945328,
+        "foot_sliding": 0.004145416699357049,
+        "stance_duration": 1.0104166666666667,
+        "joint_angle_continuity": 10.511940071817492,
+        "root_movement": 0.720164609053498,
+        "left_right_symmetry": 0.9829511674079872
+      },
+      "facing_continuity_violations": [],
+      "facing_vs_travel_violations": []
+    }
+  },
+  "silhouette_pairs": [
+    {
+      "distinguishable": true,
+      "distance": 11.0,
+      "differing": [
+        "template",
+        "body_variant",
+        "hat",
+        "hair_style",
+        "moustache_style",
+        "glasses",
+        "cane"
+      ],
+      "a": "adult",
+      "b": "elderly"
+    },
+    {
+      "distinguishable": true,
+      "distance": 7.0,
+      "differing": [
+        "body_variant",
+        "hat",
+        "moustache_style",
+        "costume"
+      ],
+      "a": "adult",
+      "b": "soldier"
+    },
+    {
+      "distinguishable": true,
+      "distance": 5.695473251028806,
+      "differing": [
+        "body_variant",
+        "hat",
+        "height_px"
+      ],
+      "a": "adult",
+      "b": "giant"
+    },
+    {
+      "distinguishable": true,
+      "distance": 9.0,
+      "differing": [
+        "template",
+        "hair_style",
+        "moustache_style",
+        "glasses",
+        "cane",
+        "costume"
+      ],
+      "a": "elderly",
+      "b": "soldier"
+    },
+    {
+      "distinguishable": true,
+      "distance": 9.695473251028806,
+      "differing": [
+        "template",
+        "body_variant",
+        "hair_style",
+        "moustache_style",
+        "glasses",
+        "cane",
+        "height_px"
+      ],
+      "a": "elderly",
+      "b": "giant"
+    },
+    {
+      "distinguishable": true,
+      "distance": 5.695473251028806,
+      "differing": [
+        "body_variant",
+        "moustache_style",
+        "costume",
+        "height_px"
+      ],
+      "a": "soldier",
+      "b": "giant"
+    }
+  ]
+}

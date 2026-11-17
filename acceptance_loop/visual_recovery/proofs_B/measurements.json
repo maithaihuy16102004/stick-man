@@ -1,0 +1,166 @@
+{
+  "street": {
+    "archetype": "EUROPEAN_STREET_1900",
+    "elements": 82,
+    "validation_errors": [],
+    "period_errors": [],
+    "before_luminance": 108.78,
+    "after_luminance": 109.17,
+    "after_sky_band": 120.28,
+    "after_day_check": {
+      "mean_luminance": 109.17,
+      "sky_band_luminance": 120.28,
+      "floor": 90.0,
+      "ok": true
+    }
+  },
+  "palace": {
+    "archetype": "GREEK_PALACE",
+    "elements": 33,
+    "validation_errors": [],
+    "luminance": 157.66
+  },
+  "trench": {
+    "archetype": "TRENCH",
+    "elements": 132,
+    "validation_errors": [],
+    "period_errors": [],
+    "luminance": 50.34
+  },
+  "map": {
+    "mode": "modern",
+    "regions_count": 51,
+    "labels_drawn": [
+      "Đức",
+      "Pháp",
+      "Áo",
+      "Nga",
+      "Anh",
+      "Bỉ",
+      "Serbia"
+    ],
+    "boundary_note": "modern boundaries — not 1914",
+    "dataset": {
+      "dataset": "Natural Earth 1:110m Cultural Vectors — Admin 0 Countries",
+      "source_url": "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/",
+      "mirror_url": "https://github.com/martynafford/natural-earth-geojson",
+      "license": "Public domain (Natural Earth terms: all vector data in the public domain)",
+      "retrieved": "2026-11-12",
+      "coverage": "MODERN boundaries (current states) — NOT historical",
+      "subset": "features intersecting lon [-12,45], lat [34,72]; coordinates rounded to 0.01 deg"
+    },
+    "route": {
+      "points": [
+        [
+          11.58,
+          48.14
+        ],
+        [
+          2.88,
+          50.85
+        ]
+      ],
+      "progress_t": 0.5,
+      "schematic": true,
+      "note": "schematic route between real coordinates, not a surveyed march path"
+    },
+    "rectangular_cards": false
+  },
+  "shadow_cap": [
+    {
+      "object": "small crate",
+      "size": [
+        0.6,
+        0.6
+      ],
+      "spec": {
+        "center_px": [
+          960.0,
+          586.0321153058983
+        ],
+        "rx_px": 42.000363925962816,
+        "ry_px": 26.04022563409695,
+        "alpha": 0.55,
+        "capped": false,
+        "offset_world": 0.0
+      }
+    },
+    {
+      "object": "facade wall",
+      "size": [
+        3.2,
+        0.8
+      ],
+      "spec": {
+        "center_px": [
+          960.0,
+          586.0321153058983
+        ],
+        "rx_px": 224.00194093846838,
+        "ry_px": 66.18239164091112,
+        "alpha": 0.55,
+        "capped": true,
+        "offset_world": 0.0
+      }
+    },
+    {
+      "object": "palace back wall",
+      "size": [
+        10.6,
+        0.6
+      ],
+      "spec": {
+        "center_px": [
+          960.0,
+          586.0321153058983
+        ],
+        "rx_px": 742.0064293586764,
+        "ry_px": 49.63679373068333,
+        "alpha": 0.55,
+        "capped": true,
+        "offset_world": 0.0
+      }
+    }
+  ],
+  "shadow_contract": {
+    "width_ratio_max": 1.3,
+    "height_ratio": 0.31,
+    "alpha_max": 0.55,
+    "old_defect": "product_renderer shadow_tile: fixed 320x48 px for every box + full-frame blur (ATLAS wiring target, not fixed by this module alone)"
+  },
+  "viewpoint_cut_mad": {
+    "establishing_vs_establishing_high": 27.26,
+    "establishing_vs_medium": 25.22,
+    "establishing_vs_ots": 27.01,
+    "establishing_high_vs_medium": 29.71,
+    "establishing_high_vs_ots": 28.32,
+    "medium_vs_ots": 30.22
+  },
+  "within_shot": {
+    "sky_band_mad": 0.0,
+    "lower_frame_mad": 2.24,
+    "full_frame_mad": 1.62
+  },
+  "head_width_stability": {
+    "widths": [
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1,
+      151.1
+    ],
+    "mean": 151.1,
+    "max_deviation_px": 0.0,
+    "max_deviation_ratio": 0.0,
+    "ok": true,
+    "n": 13
+  }
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "video": "eiffel_v5",
+    "scene": 2,
+    "shot_type": "object_insert",
+    "start": 6.152,
+    "scale_before": 3.4,
+    "scale_after": 1.6,
+    "before_issues": [
+      "other character half-cut in insert",
+      "other character half-cut in insert"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.204,
+    "frame": 24
+  },
+  {
+    "video": "eiffel_v5",
+    "scene": 2,
+    "shot_type": "reaction",
+    "start": 6.552,
+    "scale_before": 2.6,
+    "scale_after": 1.6,
+    "before_issues": [
+      "subject 0: cut at left edge (cx=760)",
+      "subjects do not fit the crop at this scale -- zoom out (smaller scale), do not just shift the focus"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.05,
+    "frame": 24
+  },
+  {
+    "video": "eiffel_v5",
+    "scene": 2,
+    "shot_type": "reaction",
+    "start": 6.952,
+    "scale_before": 2.6,
+    "scale_after": 1.6,
+    "before_issues": [
+      "subjects do not fit the crop at this scale -- zoom out (smaller scale), do not just shift the focus"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.08,
+    "frame": 24
+  },
+  {
+    "video": "eiffel_v5",
+    "scene": 4,
+    "shot_type": "reaction",
+    "start": 15.016,
+    "scale_before": 2.6,
+    "scale_after": 1.6,
+    "before_issues": [
+      "subjects do not fit the crop at this scale -- zoom out (smaller scale), do not just shift the focus"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.05,
+    "frame": 150
+  },
+  {
+    "video": "eiffel_v5",
+    "scene": 5,
+    "shot_type": "reaction",
+    "start": 19.512,
+    "scale_before": 2.6,
+    "scale_after": 1.6,
+    "before_issues": [
+      "subjects do not fit the crop at this scale -- zoom out (smaller scale), do not just shift the focus"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.075,
+    "frame": 150
+  },
+  {
+    "video": "chiec_vi_v4",
+    "scene": 1,
+    "shot_type": "object_insert",
+    "start": 2.8,
+    "scale_before": 3.4,
+    "scale_after": 1.6,
+    "before_issues": [
+      "other character half-cut in insert"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.808,
+    "frame": 24
+  },
+  {
+    "video": "chiec_vi_v4",
+    "scene": 1,
+    "shot_type": "object_insert",
+    "start": 4.2,
+    "scale_before": 3.4,
+    "scale_after": 1.6,
+    "before_issues": [
+      "other character half-cut in insert"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.538,
+    "frame": 24
+  },
+  {
+    "video": "chiec_vi_v4",
+    "scene": 2,
+    "shot_type": "medium",
+    "start": 14.647,
+    "scale_before": 1.6,
+    "scale_after": 1.6,
+    "before_issues": [
+      "subject 0: cut at right edge (cx=1300)"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.085,
+    "frame": 24
+  },
+  {
+    "video": "chiec_vi_v4",
+    "scene": 2,
+    "shot_type": "object_insert",
+    "start": 16.814,
+    "scale_before": 3.4,
+    "scale_after": 1.6,
+    "before_issues": [
+      "other character half-cut in insert"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.435,
+    "frame": 24
+  },
+  {
+    "video": "chiec_vi_v4",
+    "scene": 2,
+    "shot_type": "object_insert",
+    "start": 18.98,
+    "scale_before": 3.4,
+    "scale_after": 1.6,
+    "before_issues": [
+      "other character half-cut in insert"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.435,
+    "frame": 24
+  },
+  {
+    "video": "chiec_vi_v4",
+    "scene": 3,
+    "shot_type": "object_insert",
+    "start": 34.012,
+    "scale_before": 3.4,
+    "scale_after": 1.6,
+    "before_issues": [
+      "other character half-cut in insert"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.171,
+    "frame": 96
+  },
+  {
+    "video": "chiec_vi_v4",
+    "scene": 3,
+    "shot_type": "reaction",
+    "start": 35.712,
+    "scale_before": 2.6,
+    "scale_after": 1.6,
+    "before_issues": [
+      "subjects do not fit the crop at this scale -- zoom out (smaller scale), do not just shift the focus"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.085,
+    "frame": 96
+  },
+  {
+    "video": "chiec_vi_v4",
+    "scene": 3,
+    "shot_type": "object_insert",
+    "start": 41.504,
+    "scale_before": 3.4,
+    "scale_after": 1.6,
+    "before_issues": [
+      "other character half-cut in insert",
+      "other character half-cut in insert"
+    ],
+    "after_issues": [],
+    "headroom_frac_after": 0.084,
+    "frame": 96
+  }
+]

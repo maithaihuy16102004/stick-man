@@ -1,0 +1,161 @@
+{
+  "events": [
+    {
+      "kind": "lead",
+      "scene": 1,
+      "start": 0.0,
+      "end": 4.2,
+      "cues": [
+        "walk_fast",
+        "stop",
+        "bend_pick",
+        "look",
+        "bus"
+      ]
+    },
+    {
+      "kind": "line",
+      "scene": 1,
+      "start": 4.5,
+      "end": 9.66,
+      "gap_end": 4.5,
+      "speaker": "narrator",
+      "text": "Đêm mưa, Minh vội đến trạm xe buýt thì phát hiện một chiếc ví nằm bên vũng nước.",
+      "line_i": 0
+    },
+    {
+      "kind": "line",
+      "scene": 1,
+      "start": 9.96,
+      "end": 12.48,
+      "gap_end": 9.96,
+      "speaker": "Minh",
+      "text": "Ủa? Ví của ai đánh rơi thế này?",
+      "line_i": 1
+    },
+    {
+      "kind": "lead",
+      "scene": 2,
+      "start": 12.48,
+      "end": 18.98,
+      "cues": [
+        "run",
+        "walk",
+        "stop",
+        "open",
+        "look",
+        "search"
+      ]
+    },
+    {
+      "kind": "line",
+      "scene": 2,
+      "start": 19.28,
+      "end": 25.400000000000002,
+      "gap_end": 19.28,
+      "speaker": "narrator",
+      "text": "Bên trong chiếc ví có một tấm ảnh đã cũ. Đúng lúc ấy, một cô gái hốt hoảng chạy tới.",
+      "line_i": 2
+    },
+    {
+      "kind": "line",
+      "scene": 2,
+      "start": 25.7,
+      "end": 30.332,
+      "gap_end": 25.7,
+      "speaker": "Lan",
+      "text": "Anh ơi! Anh có thấy chiếc ví màu nâu nào ở đây không? Tôi vừa đánh rơi!",
+      "line_i": 3
+    },
+    {
+      "kind": "line",
+      "scene": 2,
+      "start": 30.631999999999998,
+      "end": 32.312,
+      "gap_end": 30.631999999999998,
+      "speaker": "Minh",
+      "text": "Có phải chiếc này không?",
+      "line_i": 4
+    },
+    {
+      "kind": "lead",
+      "scene": 3,
+      "start": 32.312,
+      "end": 37.412,
+      "cues": [
+        "give",
+        "take",
+        "open",
+        "take_out",
+        "look"
+      ]
+    },
+    {
+      "kind": "line",
+      "scene": 3,
+      "start": 37.711999999999996,
+      "end": 41.504,
+      "gap_end": 37.711999999999996,
+      "speaker": "Lan",
+      "text": "Đúng rồi! Trong ví có tấm ảnh duy nhất tôi còn giữ của mẹ.",
+      "line_i": 5
+    },
+    {
+      "kind": "line",
+      "scene": 3,
+      "start": 41.803999999999995,
+      "end": 47.20399999999999,
+      "gap_end": 41.803999999999995,
+      "speaker": "narrator",
+      "text": "Lan mở ví, nhìn thấy tấm ảnh vẫn còn nguyên và thở phào nhẹ nhõm.",
+      "line_i": 6
+    },
+    {
+      "kind": "line",
+      "scene": 3,
+      "start": 47.504,
+      "end": 52.111999999999995,
+      "gap_end": 47.504,
+      "speaker": "Lan",
+      "text": "Cảm ơn anh. Tiền mất còn kiếm lại được, nhưng tấm ảnh này thì không.",
+      "line_i": 7
+    },
+    {
+      "kind": "line",
+      "scene": 3,
+      "start": 52.412,
+      "end": 55.244,
+      "gap_end": 52.412,
+      "speaker": "Minh",
+      "text": "May quá. Tôi cũng đang tìm người đánh rơi nó.",
+      "line_i": 8
+    },
+    {
+      "kind": "lead",
+      "scene": 4,
+      "start": 55.244,
+      "end": 65.744,
+      "cues": [
+        "stop",
+        "open",
+        "put_away",
+        "wave",
+        "turn_back",
+        "smile",
+        "board",
+        "bus"
+      ]
+    },
+    {
+      "kind": "line",
+      "scene": 4,
+      "start": 66.044,
+      "end": 75.476,
+      "gap_end": 66.044,
+      "speaker": "narrator",
+      "text": "Chuyến xe cuối cùng vừa tới. Lan bước lên xe, ngoái lại mỉm cười. Giữa một đêm mưa lạnh, một hành động nhỏ đã khiến lòng người ấm hơn.",
+      "line_i": 9
+    }
+  ],
+  "total": 75.476
+}

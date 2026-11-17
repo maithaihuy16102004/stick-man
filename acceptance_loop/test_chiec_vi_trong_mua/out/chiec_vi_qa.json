@@ -1,0 +1,70 @@
+{
+  "scores": {
+    "script_accuracy": {
+      "evidence": "All 10 script lines spoken in order, exact text (SRT check passes, 0 silent line windows in the master mix); no added dialogue; all 10 burned captions now show the full text.",
+      "method": "SRT vs script text + RMS per line window + frame inspection",
+      "score": 10.0
+    },
+    "character_animation": {
+      "evidence": "Motion report: S01 top3 14.12, S02 8.39, S03 1.71, S04 5.81 — all 4 scenes PASS (identical to round 2, deterministic render). S3: Lan steps closer twice, gestures, photo hand bobs (f1150: she is at ~1150 next to the post, smiling, photo raised, wallet in her left hand). S4: Lan rides in the bus doorway (f1700).",
+      "method": "out/motion_report.json + frames f1150/f1700",
+      "score": 8.0
+    },
+    "character_consistency": {
+      "evidence": "Same V51 rig/proportions/colors in all scenes; Minh navy #1d3a5f + short hair, Lan beige #c9b18c + long hair + shoulder bag; wallet/photo props consistent.",
+      "method": "frame inspection",
+      "score": 8.0
+    },
+    "environment_quality": {
+      "evidence": "Night street with lit windows, lamp glow, puddles and rain (S1); shelter with roof/bench/sign (S2-S4); blue city bus with sliding door (S4). Minor: shelter back panel very dark; bus roof band slightly overlaps the shelter roof line in f1700.",
+      "method": "frame inspection",
+      "score": 8.0
+    },
+    "vietnamese_voice": {
+      "score": 10.0,
+      "evidence": "timeline 75.48s == video 75.46s, all line windows audible",
+      "method": "ffprobe + RMS + SRT check"
+    },
+    "dialogue_subtitle_sync": {
+      "evidence": "SRT exact and timed to speech windows (all 10 lines, in order). Burned captions: ALL 10 now complete — the final line N4 now ends with 'ấm hơn.' (f1700, font shrunk to 36px so the 132-char line fits in 2 lines). Docked 1 point: the final caption is noticeably smaller (36px) than the others (60-64px).",
+      "method": "SRT check + burned caption inspection f1700/f1150",
+      "score": 9.0
+    },
+    "sfx_sync": {
+      "evidence": "Rain ambience RMS 0.098 (S1) easing to 0.025 (S4); footsteps RMS 0.12 in every walk/run/step window, 0.0 in gaps; bus rumble 0.108 across the whole departure line; door hiss at open/close; wallet click + paper rustle at S2/S3 events. Music bed 0.026, under speech 0.0144 vs speech 0.113 = -17.9 dB.",
+      "method": "RMS measurement of stems per event window (same stems as round 2, deterministic mix)",
+      "score": 8.0
+    },
+    "camera_layout": {
+      "score": 10.0,
+      "evidence": "1920x1080 24fps, no black bars (cropdetect not run)",
+      "method": "ffprobe + RMS + SRT check"
+    },
+    "image_quality": {
+      "evidence": "Clean flat Premium Stickman B style, no rendering artifacts, captions legible. Docked: night scenes are dark and the navy character is low-contrast against the dark road.",
+      "method": "frame inspection",
+      "score": 7.0
+    },
+    "storytelling_pacing": {
+      "evidence": "Total 75.48s vs the script's 50-65s estimate (speech ~46s + action leads 26.3s + gaps). S3 moves (gestures + steps + photo). S4 payoff works (bus arrives, boards, waves, leaves slowly across the full line). Docked for the over-long total.",
+      "method": "timeline.json total + motion report",
+      "score": 7.0
+    }
+  },
+  "weighted_total": 8.7,
+  "technical": {
+    "resolution": "1920x1080",
+    "fps": 24.0,
+    "duration_sec": 75.46,
+    "planned_duration_sec": 75.48,
+    "audio_codec": "aac"
+  },
+  "errors": [],
+  "warnings": [],
+  "hard_fails": [],
+  "acceptance": {
+    "overall_threshold": 8.0,
+    "per_category_minimum": 7.0,
+    "status": "DRAFT_PASSED_QA"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "0.30": {
+    "minh": {
+      "head_diam_px": 169.7,
+      "total_h_px": 557,
+      "head_ratio_measured": 0.3046,
+      "head_r_px": 84.0,
+      "face_ink_px": 6001,
+      "eye_px_25pct": 133,
+      "eye_h_25pct_px": 10,
+      "lan_iou": 0.694,
+      "walk_joints": {
+        "hip": [
+          509.0,
+          681.5
+        ],
+        "shoulder": [
+          524.5,
+          553.0
+        ],
+        "neck": [
+          528.6,
+          519.7
+        ],
+        "head": [
+          534.6,
+          469.7
+        ],
+        "knee_l": [
+          595.7,
+          764.7
+        ],
+        "foot_l": [
+          557.7,
+          878.6
+        ],
+        "knee_r": [
+          534.7,
+          798.8
+        ],
+        "foot_r": [
+          470.0,
+          900
+        ],
+        "elbow_l": [
+          510.6,
+          624.5
+        ],
+        "hand_l": [
+          474.0,
+          702.0
+        ],
+        "elbow_r": [
+          538.4,
+          624.5
+        ],
+        "hand_r": [
+          517.2,
+          707.5
+        ]
+      },
+      "iou_vs_034": 0.726,
+      "walk_joint_delta_vs_034_px": {
+        "hip": 0.0,
+        "shoulder": 0.0,
+        "neck": 4.5,
+        "head": 11.3,
+        "knee_l": 0.0,
+        "foot_l": 0.0,
+        "knee_r": 0.0,
+        "foot_r": 0.0,
+        "elbow_l": 0.0,
+        "hand_l": 0.0,
+        "elbow_r": 0.0,
+        "hand_r": 0.0
+      }
+    },
+    "lan_head_ratio": 0.3046
+  },
+  "0.34": {
+    "minh": {
+      "head_diam_px": 192.7,
+      "total_h_px": 579,
+      "head_ratio_measured": 0.3328,
+      "head_r_px": 95.2,
+      "face_ink_px": 6731,
+      "eye_px_25pct": 150,
+      "eye_h_25pct_px": 11,
+      "lan_iou": 0.683,
+      "walk_joints": {
+        "hip": [
+          509.0,
+          681.5
+        ],
+        "shoulder": [
+          524.5,
+          553.0
+        ],
+        "neck": [
+          529.1,
+          515.2
+        ],
+        "head": [
+          535.9,
+          458.5
+        ],
+        "knee_l": [
+          595.7,
+          764.7
+        ],
+        "foot_l": [
+          557.7,
+          878.6
+        ],
+        "knee_r": [
+          534.7,
+          798.8
+        ],
+        "foot_r": [
+          470.0,
+          900
+        ],
+        "elbow_l": [
+          510.6,
+          624.5
+        ],
+        "hand_l": [
+          474.0,
+          702.0
+        ],
+        "elbow_r": [
+          538.4,
+          624.5
+        ],
+        "hand_r": [
+          517.2,
+          707.5
+        ]
+      },
+      "iou_vs_034": 1.0
+    },
+    "lan_head_ratio": 0.3328
+  },
+  "0.36": {
+    "minh": {
+      "head_diam_px": 202.7,
+      "total_h_px": 590,
+      "head_ratio_measured": 0.3435,
+      "head_r_px": 100.8,
+      "face_ink_px": 7323,
+      "eye_px_25pct": 148,
+      "eye_h_25pct_px": 11,
+      "lan_iou": 0.675,
+      "walk_joints": {
+        "hip": [
+          509.0,
+          681.5
+        ],
+        "shoulder": [
+          524.5,
+          553.0
+        ],
+        "neck": [
+          529.4,
+          513.0
+        ],
+        "head": [
+          536.6,
+          453.0
+        ],
+        "knee_l": [
+          595.7,
+          764.7
+        ],
+        "foot_l": [
+          557.7,
+          878.6
+        ],
+        "knee_r": [
+          534.7,
+          798.8
+        ],
+        "foot_r": [
+          470.0,
+          900
+        ],
+        "elbow_l": [
+          510.6,
+          624.5
+        ],
+        "hand_l": [
+          474.0,
+          702.0
+        ],
+        "elbow_r": [
+          538.4,
+          624.5
+        ],
+        "hand_r": [
+          517.2,
+          707.5
+        ]
+      },
+      "iou_vs_034": 0.83,
+      "walk_joint_delta_vs_034_px": {
+        "hip": 0.0,
+        "shoulder": 0.0,
+        "neck": 2.2,
+        "head": 5.5,
+        "knee_l": 0.0,
+        "foot_l": 0.0,
+        "knee_r": 0.0,
+        "foot_r": 0.0,
+        "elbow_l": 0.0,
+        "hand_l": 0.0,
+        "elbow_r": 0.0,
+        "hand_r": 0.0
+      }
+    },
+    "lan_head_ratio": 0.3435
+  },
+  "recommendation": {
+    "scores": {
+      "0.3": 0.568,
+      "0.34": 0.85,
+      "0.36": 0.827
+    },
+    "best": 0.34,
+    "text": "KEEP 0.34 (lock unchanged)",
+    "rule": "keep 0.34 unless another ratio clearly wins on closeness-to-reference + readability + stability + identity; lock change needs Mai's approval"
+  }
+}

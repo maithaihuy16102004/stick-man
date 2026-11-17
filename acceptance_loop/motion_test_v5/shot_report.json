@@ -1,0 +1,277 @@
+{
+  "take": "single continuous take, static camera",
+  "camera": {
+    "position": [
+      0.0,
+      2.0,
+      4.8
+    ],
+    "target": [
+      0.0,
+      1.2,
+      0.0
+    ],
+    "fov_deg": 46.0,
+    "aspect": 1.7777777777777777
+  },
+  "segments": [
+    {
+      "name": "walk",
+      "start": 0.0,
+      "end": 2.1,
+      "label": "1. DI BO"
+    },
+    {
+      "name": "run",
+      "start": 2.1,
+      "end": 3.2,
+      "label": "2. CHAY"
+    },
+    {
+      "name": "bend_pick",
+      "start": 3.2,
+      "end": 4.6,
+      "label": "3. CUI XUONG - NHAT VI"
+    },
+    {
+      "name": "walk_hold",
+      "start": 4.6,
+      "end": 5.7,
+      "label": "4. DI BO - CAM VI"
+    },
+    {
+      "name": "handover",
+      "start": 5.7,
+      "end": 6.9,
+      "label": "5. TRAO VI MINH -> LAN"
+    },
+    {
+      "name": "wave",
+      "start": 6.9,
+      "end": 8.0,
+      "label": "6. VAY TAY"
+    }
+  ],
+  "characters": [
+    "minh (male, #2E5FA3)",
+    "lan (female, #47BD75)"
+  ],
+  "background": "street corner: 3 distant buildings, lamp, bench, bus-stop sign (v4 was empty sky + grid)",
+  "world": {
+    "boxes": [
+      {
+        "name": "building_left",
+        "center": [
+          -4.5,
+          1.5,
+          -12.0
+        ],
+        "size": [
+          2.4,
+          3.0,
+          1.5
+        ],
+        "color": [
+          74,
+          88,
+          118
+        ]
+      },
+      {
+        "name": "building_center",
+        "center": [
+          -0.5,
+          2.0,
+          -14.0
+        ],
+        "size": [
+          3.2,
+          4.0,
+          1.5
+        ],
+        "color": [
+          66,
+          80,
+          110
+        ]
+      },
+      {
+        "name": "building_right",
+        "center": [
+          4.8,
+          1.3,
+          -11.0
+        ],
+        "size": [
+          2.2,
+          2.6,
+          1.5
+        ],
+        "color": [
+          80,
+          94,
+          124
+        ]
+      },
+      {
+        "name": "lamp_post",
+        "center": [
+          4.8,
+          1.6,
+          -1.5
+        ],
+        "size": [
+          0.14,
+          3.2,
+          0.14
+        ],
+        "color": [
+          30,
+          32,
+          40
+        ]
+      },
+      {
+        "name": "lamp_head",
+        "center": [
+          4.8,
+          3.3,
+          -1.5
+        ],
+        "size": [
+          0.55,
+          0.22,
+          0.55
+        ],
+        "color": [
+          255,
+          211,
+          78
+        ]
+      },
+      {
+        "name": "bench",
+        "center": [
+          2.6,
+          0.22,
+          -2.5
+        ],
+        "size": [
+          1.9,
+          0.45,
+          0.6
+        ],
+        "color": [
+          122,
+          74,
+          43
+        ]
+      },
+      {
+        "name": "sign_post",
+        "center": [
+          0.2,
+          1.3,
+          -2.0
+        ],
+        "size": [
+          0.1,
+          2.6,
+          0.1
+        ],
+        "color": [
+          30,
+          32,
+          40
+        ]
+      },
+      {
+        "name": "bus_stop_sign",
+        "center": [
+          0.2,
+          2.7,
+          -2.0
+        ],
+        "size": [
+          1.0,
+          0.6,
+          0.08
+        ],
+        "color": [
+          23,
+          32,
+          51
+        ]
+      }
+    ],
+    "characters": [
+      {
+        "label": "minh",
+        "world_pos": [
+          0.55,
+          0.0,
+          0.5
+        ],
+        "height": 2.7
+      },
+      {
+        "label": "lan",
+        "world_pos": [
+          1.95,
+          0.0,
+          0.5
+        ],
+        "height": 2.7
+      }
+    ],
+    "camera": {
+      "position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov_deg": 46.0,
+      "aspect": 1.7777777777777777,
+      "near": 0.1,
+      "far": 100.0
+    },
+    "sky_top": [
+      18,
+      30,
+      58
+    ],
+    "sky_bottom": [
+      110,
+      124,
+      150
+    ]
+  },
+  "parallax_proof_frames": [
+    "/home/hatch/workspace/acceptance_loop/motion_test_v5/proof_frames/cam_left.png",
+    "/home/hatch/workspace/acceptance_loop/motion_test_v5/proof_frames/cam_center.png",
+    "/home/hatch/workspace/acceptance_loop/motion_test_v5/proof_frames/cam_right.png"
+  ],
+  "parallax_pixel_shift_960px": {
+    "cam_left": {
+      "near_crate_x": 1267.6,
+      "far_building_x": 778.3
+    },
+    "cam_center": {
+      "near_crate_x": 853.1,
+      "far_building_x": 714.4
+    },
+    "cam_right": {
+      "near_crate_x": 438.5,
+      "far_building_x": 650.4
+    }
+  },
+  "parallax_note": "Near ground point (z=2.8) shifts more than far ground point (z=-10.0) when the camera moves +-1.5: real perspective, not a per-layer multiplier.",
+  "motion_report": "motion_report.json",
+  "audit_trajectory": "audit_v5_traj.json",
+  "status": "CHARACTER_ART_REVIEW_REQUIRED"
+}

@@ -1,0 +1,65 @@
+{
+  "title": "He sold the Eiffel Tower. Twice. (15s draft v3 — real narration)",
+  "slug": "eiffel_16x9_v3",
+  "technical": {
+    "resolution": "1920x1080",
+    "fps": 24.0,
+    "duration_sec": 21.5,
+    "cropdetect": "1920:1080:0:0",
+    "audio_codec": "aac",
+    "planned_duration_sec": 21.404,
+    "real_audio_duration_sec": 21.404
+  },
+  "scores": {
+    "camera_framing_16x9": {
+      "score": 10.0,
+      "evidence": "1920x1080, cropdetect 1920:1080:0:0, 24 fps",
+      "method": "ffprobe + cropdetect"
+    },
+    "voice_narration_timing": {
+      "score": 8.0,
+      "evidence": "Real TTS narration (voice avocado_v2:MAI_03, speed 1.00x), 5 lines, measured 3.552/3.768/3.600/3.792/3.792s, total 21.404s = planned 21.404s, final line ends 21.204s inside the timeline — no cut. RMS 0.036-0.051 in line windows vs 0.021 bed in gaps. CAVEAT: not ear-verified — transcription was not possible (faster_whisper not installed, pip blocked by PEP 668), so pronunciation/word accuracy was not checked by listening.",
+      "method": "TTS generation + ffprobe durations + RMS analysis of master WAV"
+    },
+    "character_consistency": {
+      "score": 7.0,
+      "evidence": "Same keyframes as v2, unchanged: Lustig consistent in SH01/SH03/SH05 (white round face, black bowler, moustache, black suit); dealer consistent in SH02/SH04 (grey suit, thin-line face). Remaining: Lustig's face in SH02 is a thin outline, not the white filled face elsewhere; dealer is small in frame at 15.0s.",
+      "method": "visual inspection, contact sheet + frame_15.0s.png"
+    },
+    "scene_environment": {
+      "score": 8.0,
+      "evidence": "All 5 locations match the story (Paris/Eiffel, hotel, station, street, station/Eiffel). SH04 scrap piles are very cluttered and dominate the frame.",
+      "method": "visual inspection"
+    },
+    "motion_smoothness": {
+      "score": 7.0,
+      "evidence": "Pan (left-right alternating) + zoom on two axes per shot, smooth, no jumps. Characters are still frozen poses — no limb or body animation — so this is the ceiling for a keyframe-only video.",
+      "method": "visual inspection, contact sheet"
+    },
+    "story_hook_twist_payoff": {
+      "score": 8.0,
+      "evidence": "Hook at 0-4.75s, 5 clear beats, twist SH04 at 12.92-17.11s with midpoint 70.2% (rubric 70-85%), payoff full at 17.11-21.40s. Contact sheet shows all 5 shots with correct captions.",
+      "method": "contact sheet + package_v3.json"
+    },
+    "sfx_music_sync": {
+      "score": 6.0,
+      "evidence": "Train chug pulses under SH03 (8.92-12.92s), paper rustle at the money handoff (5.0s), quiet 110 Hz bed throughout. But SFX are synthesised, not recorded, and only 2 of 5 shots have a distinct effect; no paper/door/crowd SFX elsewhere.",
+      "method": "master WAV construction + RMS analysis"
+    },
+    "captions_legibility": {
+      "score": 9.0,
+      "evidence": "All 5 captions correct at the correct timestamps, 64px, 2 lines, lower third, high contrast, readable in contact sheet and frame_15.0s.png.",
+      "method": "frame_15.0s.png + contact sheet"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "acceptance": {
+    "overall_threshold": 8.0,
+    "per_category_minimum": 7.0,
+    "status": "FAIL",
+    "overall_score": 7.85,
+    "note": "Round 3 (final round) reaches 7.85, just below 8.0. Only sfx_music_sync (6.0) is below the 7.0 minimum; all other categories are >= 7.0 and there are no hard fails. Motion reached 7.0 only by pan+zoom; true character animation is the remaining structural gap."
+  },
+  "overall_score": 7.85
+}

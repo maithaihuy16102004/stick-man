@@ -1,0 +1,203 @@
+{
+  "take": "single continuous take, static camera",
+  "camera": {
+    "position": [
+      0.0,
+      2.0,
+      4.8
+    ],
+    "target": [
+      0.0,
+      1.2,
+      0.0
+    ],
+    "fov_deg": 46.0,
+    "aspect": 1.7777777777777777
+  },
+  "segments": [
+    {
+      "name": "walk",
+      "start": 0.0,
+      "end": 2.0,
+      "label": "1. DI BO"
+    },
+    {
+      "name": "run",
+      "start": 2.0,
+      "end": 3.2,
+      "label": "2. CHAY"
+    },
+    {
+      "name": "bend_pick",
+      "start": 3.2,
+      "end": 4.8,
+      "label": "3. CUI XUONG - NHAT VI"
+    },
+    {
+      "name": "walk_hold",
+      "start": 4.8,
+      "end": 6.6,
+      "label": "4. DI BO - CAM VI"
+    },
+    {
+      "name": "handover",
+      "start": 6.6,
+      "end": 7.8,
+      "label": "5. TRAO VI MINH -> LAN"
+    },
+    {
+      "name": "wave",
+      "start": 7.8,
+      "end": 9.0,
+      "label": "6. VAY TAY"
+    }
+  ],
+  "characters": [
+    "minh (male, #2E5FA3)",
+    "lan (female, #47BD75)"
+  ],
+  "world": {
+    "boxes": [
+      {
+        "name": "building_left",
+        "center": [
+          -5.5,
+          2.0,
+          -9.0
+        ],
+        "size": [
+          3.5,
+          4.0,
+          2.5
+        ],
+        "color": [
+          96,
+          78,
+          62
+        ]
+      },
+      {
+        "name": "building_right",
+        "center": [
+          5.5,
+          2.5,
+          -10.0
+        ],
+        "size": [
+          4.0,
+          5.0,
+          2.5
+        ],
+        "color": [
+          110,
+          88,
+          66
+        ]
+      },
+      {
+        "name": "bench",
+        "center": [
+          -2.8,
+          0.45,
+          -2.0
+        ],
+        "size": [
+          1.8,
+          0.9,
+          0.7
+        ],
+        "color": [
+          120,
+          84,
+          50
+        ]
+      },
+      {
+        "name": "crate_fg",
+        "center": [
+          1.35,
+          0.4,
+          2.8
+        ],
+        "size": [
+          0.45,
+          0.5,
+          0.45
+        ],
+        "color": [
+          110,
+          84,
+          54
+        ]
+      }
+    ],
+    "characters": [
+      {
+        "label": "minh",
+        "world_pos": [
+          0.9,
+          0.0,
+          0.5
+        ],
+        "height": 1.7
+      },
+      {
+        "label": "lan",
+        "world_pos": [
+          1.7,
+          0.0,
+          0.5
+        ],
+        "height": 1.7
+      }
+    ],
+    "camera": {
+      "position": [
+        0.0,
+        2.0,
+        4.8
+      ],
+      "target": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "fov_deg": 46.0,
+      "aspect": 1.7777777777777777,
+      "near": 0.1,
+      "far": 100.0
+    },
+    "sky_top": [
+      18,
+      30,
+      58
+    ],
+    "sky_bottom": [
+      110,
+      124,
+      150
+    ]
+  },
+  "parallax_proof_frames": [
+    "/home/hatch/workspace/acceptance_loop/motion_test/proof_frames/cam_left.png",
+    "/home/hatch/workspace/acceptance_loop/motion_test/proof_frames/cam_center.png",
+    "/home/hatch/workspace/acceptance_loop/motion_test/proof_frames/cam_right.png"
+  ],
+  "parallax_pixel_shift_960px": {
+    "cam_left": {
+      "near_crate_x": 1306.0,
+      "far_building_x": 786.7
+    },
+    "cam_center": {
+      "near_crate_x": 871.3,
+      "far_building_x": 721.0
+    },
+    "cam_right": {
+      "near_crate_x": 436.5,
+      "far_building_x": 655.3
+    }
+  },
+  "parallax_note": "Near crate corner (z=2.8) shifts more than far building (z=-10.0) when the camera moves +-1.5: real perspective, not a per-layer multiplier.",
+  "motion_report": "motion_report.json",
+  "status": "CHARACTER_ART_REVIEW_REQUIRED"
+}
