@@ -4804,3 +4804,263 @@ re-nag): BGM, listening verdict, fingers. `_standing_box`
 drawn-geometry fix remains future work enabling finer
 face-floor rungs.
 
+
+## Round 24 -- R23 DEFECTS + CARRIED POLISH -- IMPLEMENTED 2026-11-16 (closeout pending)
+
+R24 ORDER (tester + ATLAS): (1) R23-D2 staging-from-events; (2) R23-D1
+merge cap + ECU tightness; (3) R23-D3 foley gate; (4) face floor:
+restate or reach 320px; (5) front-view wave; (6) carried polish.
+All code in ai_clip_studio/product_renderer.py and product_flow.py
+unless noted. Probe lesson (critical): `_render_shot` reads events
+from `package["compiled_actions"]` -- a probe MUST attach the job's
+action_events.json or every event window is empty and all characters
+idle. Event times are ABSOLUTE; shots carry start_sec from plan_shots'
+cumulative clock (reproduced R23 exactly: SC06_SH03 starts 86.97).
+
+### R24-1 R23-D2 staging-from-events -- DONE + frame-verified
+
+Rule: a shot's staged cast = scene cast UNION actors of the shot's
+compiled events UNION (action-lead shots only, non-insert types) the
+shot's resolved cue performer. New module helper
+`_shot_visible_with_actors(base_visible, nodes, id_to_name,
+char_names, extra_names=())` -- unions event actors (id lookup,
+display-name fallback, unknown skipped) + extra_names, appended in
+char_names order; no events/extras -> base unchanged (legacy exact
+no-op). `char_id_to_name` built in plan_shots from package
+characters. Action-lead branch: `seg_visible` computed AFTER `st`
+resolution with extra_names=[actor] only when `st not in
+_NO_MERGE_SHOT_TYPES` (inserts/ECUs frame the prop, never the
+performer -- the ECU crop is computed from the staged cast); used
+for the _dir block and the entry's `visible`. Spoken branch:
+`line_visible` (event actors only; speaker-staging DEFERRED -- no
+observed failure, speakers are always staged) used for
+`_progression_type(..., len(line_visible),...)` and the entry.
+Tests: test_staging_from_events_round24.py (15 incl. D1 tests).
+Frame proof (r24_probes/d2_probe.py): new Loop 02 plan = 29 shots;
+SC06_SH03 (idx 27) stages 4 characters front-facing; Chu Sau WAVES
+visibly at f025 (arm raised beside head, fingers spread, front
+view) during the WAVE window; SC06_SH01/SH02 do NOT gain him
+(shot-scoped).
+
+### R24-2 R23-D1 merge cap + ECU tightness -- DONE + frame-verified
+
+Root cause: the 2.2s "fragment" is a cue-weight fallback lead
+segment (duration_source=cue_weight_fallback, NO directive_shot_id,
+NO events, cues=['wave'], actor Chu Sau, visible=scene cast) that
+merged into the SH01 ECU under the old guard. Fix: new
+`_NO_MERGE_SHOT_TYPES = _INSERT_SHOT_TYPES | {"extreme_close_up"}`,
+used ONLY in the `_merge_short_shots` guard (both directions).
+Deliberately NOT added to _INSERT_SHOT_TYPES itself (the
+render-time insert-idle rule must not start idling ECU gestures).
+Result: ECU stays 1.20s (R22 duration restored, no pacing_merge,
+no 2.2s frozen tail); the fragment renders as its own 2.20s medium
+shot staging all 4 (cue performer union) and Chu Sau's cue-wave
+executes (hand raised by f099; subtle at f050: 0.7s rise + his
+oversize). ECU tightness restored: An's face fills the frame (R22
+look) vs R23's loosened crop.
+
+### R24-2b Brim-clip framing fix (exposed by the unmerged fragment)
+
+Defect: the fragment rendered Chu Sau GIANT at the left edge, straw
+brim clipped at x=0 (head whole, x 77-342). Two-stage cause: (1)
+the staging fit's half-width was head-only; (2) the dressing /
+head-clearance push moved him -0.2 world-x AFTER the fit, passing
+a head-only margin check. Fix: new module helper
+`_half_width_px(gh, char)` (mirror of _top_accessory_frac): head-only
+`max(0.34*gh/2+20, 0.15*gh)` widened to straw brim 1.62r / other
+hats 1.15r (fractions measured from animation/character_art.py draw
+code; hat via _trait_value(char, "hat")). Applied at ALL FOUR
+frame-margin sites: staging fit, bystander-clearance neighbour
+check, head-clearance push check, dressing-push candidate check.
+Neighbour-GAP math deliberately unchanged (brims may overlap in
+depth). OTS listener site (_hr) deliberately left alone. Verified:
+full brim inside the frame (left tip ~30px at f050/f099 idle sway,
+57px at f000). Debug lesson: the fit itself worked (char_metrics:
+gx 112->219->311 across 2 compressions, passed at hw_straw=253);
+the clip came from the post-fit dressing push; camera-id logging
+showed no re-fit triggered.
+
+### R24-3 R23-D3 footstep foley travel gate -- DONE (tests pass; render verification owed at closeout)
+
+Mechanism (fully traced): product_flow.footstep_placements places a
+footstep SFX per recorded footfall when a character has >=3 strikes
+(Phase G). footfall_times (animation/locomotion.py) counts a strike
+per foot-contact run (foot within 4px of ground). Idle sway
+lifts/replants feet -> long holds accumulate strikes: R23 Loop 02
+#21 ECU placed 6 (bystanders 3 each), #26 hold placed 10; #23-25
+also placed 9 each from sway (identical in R22, never flagged).
+Discriminator MEASURED on R23 Loop 02 renders: same-foot
+consecutive replant delta-x -- sway <=1.3px; real strides >=32.6px
+(walks 33-373px). locomotion_direction is None even for real walk
+shots -> cannot gate on it. Stance width (~170px L-R span) makes
+raw x-span useless; must be SAME-FOOT deltas. Fix in product_flow.py:
+FOLEY_FOOTSTEP_MIN_TRAVEL_PX = 15.0 + helper
+`_footfalls_travelled(char_falls)` (max same-foot |dx| >= 15; falls
+without any x keep legacy behaviour = travel assumed). Gate applied
+per character in footstep_placements; per_shot records new
+"suppressed_sway" count; existing unresolved logic covers
+newly-silenced locomotion shots automatically. Phase G fixtures
+updated (constant x=100.0 walks -> travelling x=100+60i; intent
+preserved). New tests: test_foley_travel_gate_round24.py (6 tests);
+18 tests incl. test_phase_g all OK. Closeout must verify
+foley_sync.json: #21->0, #26->0, #23-25->0 placed, walks unchanged.
+
+### R24-4 Face floor -- RESTATED HONESTLY (probe evidence)
+
+R24 measurement (Loop 02 SC06_SH02, child lead Be Ti, 1.6x refit
+applied): model 282.3px, drawn ~236px fill (~260px with outline),
+head whole, head bottom ~6px above the subtitle band. 320px NOT
+reached: the next rung would push the head into the subtitle band
+or cut the posed head (R23 findings stand). The floor remains a
+TRIGGER; reaching 320 needs the _standing_box drawn-geometry
+rework (pose travel + projection), a framing-wide change for its
+own round. Calibration comment at _REACTION_FACE_FLOOR_PX updated
+with the R24 numbers. Front-view wave (order item 5): VERIFIED in
+R24-1 (SC06_SH03 f025).
+
+### R24-D4 FLAG (found in R24, NOT fixed -- for Mai's prioritization)
+
+The SH01 ECU's event is insert_key (actor CHAR_AN, prop
+chiec_chia_khoa_dong) and the R21 prop-action deferral DOES fire
+(insert_two_pass=True, telemetry_median anchor kind=key, n_draws=29,
+crop scale 3.4, focus (1119,437)) -- BUT the full-render crop lands
+adjacent to An's face and the drawn key is occluded/not visible in
+ANY checked frame (f050/f099: face + fingers at face edge, no
+key/lock/chest). The STILL path shows the CORRECT shot (brass key
+into padlock on the chest panel, panel-centred, lock ~200px): the
+still uses the first_frame_prop anchor (crop [838,280,1403,598])
+while the full render uses the telemetry_median anchor + the R17
+(R16-D1) bystander-head exclusion, which shifts the rect (-178,+69)
+to [660,349,1225,667] clearing Ba Tu + Be Ti. The exclusion's
+comment claims the prop anchor stays inside with margin -- the
+anchor IS inside the shifted rect, yet the key is not visible:
+either the face disc occludes the key at the shifted crop position
+(z-order: props before characters) or the pose at the checked
+frames differs from the still's. Needs a pass-1/pass-2 occlusion
+investigation + an exclusion constraint that keeps the prop subject
+visible. Predates R24 (R22/R23 ECU also measured by face px). This
+is also the "ECU lock size (regressed)" carried-polish item: R17
+judged the ECU lock fill acceptable ON THE STILL; the full-render
+path regressed (or was never verified).
+
+### R24-5 Carried polish -- TRIAGED, mostly deferred
+
+- ECU lock size: see R24-D4 above (flagged, not fixed).
+- Birds-eye subject size: R17 judged ACCEPTABLE (subject ~17% of
+  frame height, correct for an establishing shot; top-down read
+  correct). No new defect evidence in R24; no change.
+- Flue/kettle readability, squash beyond the strike, shackle-beat
+  richness, beard integration: each needs its own investigation;
+  no unscoped change before closeout (R23 note stands). DEFERRED.
+- Across-strike burst variety: mechanism done in R23 (fan rotates
+  24 deg per impact index); delivered proof needs a 2-strike script
+  + fixture re-base (the reverted Loop 01 second strike broke 10
+  fixtures via _delivered_shot re-parse). DEFERRED.
+- Weather systems: large; DEFERRED, report honestly.
+
+R24 CLOSEOUT (2026-11-16, jobs req_81a9776af221 Loop 01 /
+req_7a5ef702f385 Loop 02; Loop 02's first job req_fb0b37a31a39 was
+interrupted mid-render by a runtime restart -- server died at stage
+14/25, no job.json, partial draft.mp4 -- and was re-submitted fresh;
+Loop 01 completed before the restart and was NOT re-run). Server
+restarted 20:05 PID 1724 on R24 code (start time after all edits).
+Suite GREEN 3408 (r23_modules.txt) + 21 new R24 tests OK. Drive
+auto-upload OK (Loop 01 1ZmOnLcajTOOim-kXdePF6s12ObLiqP_X, Loop 02
+1r8AbaMVp1VVHsceQ5MvXOw0LqpDpn0br). Frame-diff R23->R24 (thresholded
+streaming, dev>30, >200px): Loop 01 0/1426 differ -- CORRECT no-op
+(all R24 video changes no-op for Loop 01 content; freshness proven
+by the R24-only suppressed_sway field in foley_sync.json, 80->35
+placed, no over-suppression: shots 12/13 head drift <=33px vs a
+real walk's 323px); Loop 02 727/2312 differ, frames 898-2227 (the
+Chu Sau + SC06 region, expected). Foley gate verified on both
+renders (Loop 02 128->45, ECU/holds 0, walks kept).
+TESTER R24 (strict absolute rubric; files loop01_r24_scorecard.md,
+loop02_r24_coverage.md): Camera 82, Character 87, Animation 88,
+Environment 83, Effects 85, Subtitles 84, Audio 76 -- NO category
+at 90. D1/D2/D3 + brim-clip VERIFIED; face floor PARTIAL (234px
+delivered, 320 not reached). R24-D4 REFUTED: the brass key + padlock
++ chest ARE visible in ALL 29 delivered pipeline ECU frames
+(ATLAS confirmed by eye on f0014) -- the probe-render "face only"
+finding was a probe-path artifact; PROBE LESSON: probe framing
+findings need pipeline confirmation before being flagged. NEW:
+R24-D1 (moderate-low) -- #23 face-floor refit now solos Be Ti (1
+disc, all 117f; Ba Tu fully out, was a two-shot); refit spends the
+partner for +16px (218->234), head clears subtitle band by ~6px.
+R24-D2 (low) -- wave has no recovery: arm holds raised ~3.6s past
+the window. R25 ORDER (tester): (1) R24-D1 refit must preserve the
+partner / 320px needs the _standing_box rework or honest
+restatement; (2) R24-D2 wave recovery; (3) carried polish unchanged;
+(4) awaiting Mai (BGM, listening, fingers).
+
+## Round 25 -- R24-D1 + R24-D2 -- IMPLEMENTED 2026-11-16 (closeout pending)
+
+R25 ORDER (tester R24): (1) R24-D1 refit must preserve the partner;
+(2) R24-D2 wave recovery; (3) carried polish unchanged (deferred,
+see R24-5 triage).
+
+### R25-1 R24-D1 partner-preserving refit guard -- DONE + frame-verified
+
+R24's face-floor refit for Loop 02 #23 (SC06_SH02) satisfied the R23
+fully-in-or-fully-out gate by pushing both An and Ba Tu fully OUT,
+turning the two-shot into a Be Ti solo for +16px delivered
+(218->234px, still short of 320). Fix: new helper `_box_fully_in`
+(bare 2px-inset containment, same "in" branch as _box_in_or_out);
+the refit is now kept only when every other head fully inside the
+FIRST fit's crop stays fully inside the refit crop, else rejected
+with "dropped_visible_partner" and the first fit stands. Heads
+already out/straddling in the first fit impose no constraint, so
+the good two-shot refit (R19 job shot 22) still applies (R22/R23
+guard tests pass unmodified). Frame proof (r25_probes/d1_shot23):
+wide first fit, all 3 characters readable, chest + padlock visible,
+subtitle clears all heads; record rejected/dropped=[An, Ba Tu].
+Tests: test_facefloor_partner_round25.py (5 tests).
+
+### R25-2 R24-D2 wave release (v10) -- DONE + frame-verified
+
+Root cause: `_sequence_fns` freezes a window's fn at its end pose
+after the window ("gaps hold the previous window's end pose"), and
+the v9 wave settles at the RAISED position -- so the arm held raised
+~3.6 s past the window in SC06_SH03. The cross-shot POSE_HELD
+mechanism was NOT involved (_HELD_POSE_PRIMITIVES = {sit_down}
+only). Fix: the wave primitive now RELEASES -- for t > duration the
+hand lowers back to the captured start over _WAVE_RELEASE_S = 0.7 s
+(same as the rise, so the v6 elbow budget holds in reverse), the
+sway damps out, and lean / look / elbow return to the captured
+incoming values (elbow capture added alongside the v9 lean/look
+capture + re-capture guards). The fn carries `_release_after` and
+`_sequence_fns` advances marked fns into the release tail in the
+gap and tail cases (min(t-start, duration+release)); unmarked fns
+behave byte-identically (min() reduces to the old freeze). The
+compiled WAVE duration stays 1.2 s (event times are cursor-
+sequential; extending it would shift all later events in the
+scene). In-window motion (t <= duration) is unchanged: v5/v6/v8
+motion pins pass unmodified. Frame proof
+(r25_probes/wave_shot27): f036 arm raised mid-wave (fingers
+spread), f135 both arms down at rest. Tests:
+test_wave_recovery_round25.py (7 tests: release, pose restore,
+elbow budget, sequencer gap/tail, unmarked-freeze control).
+
+## R25 closeout (2026-11-16)
+
+Suite GREEN: 3441 tests OK (skipped=2), 235 modules (r25_modules.txt),
+2490s. Server restarted fresh on R25 code (PID 24806, 21:24:05; edits
+20:39). Renders: Loop 01 req_9022781f3e99 (Drive
+1CBOYAJ5skyZoDNCHSE8PeQ6Yfa5yGxKD, 25/25 stages), Loop 02
+req_e6108a8a5c70 (Drive 1tqABzUVz8xyuU2nN5oZ_wN1fjZrqiG_0, 23/25, 2
+known non-gating audits). Frame-diff R24->R25 (thresholded streaming
+diff): Loop 01 0/1426 differ (correct no-op); Loop 02 245/2312,
+frames 1553-2227, exactly #19 (41) + #23 (117) + #27 (87) per the
+tester diffmap — the two wave releases + the refit rejection, nothing
+else. Audio sample-identical; subtitles byte-identical.
+
+Tester R25 (strict absolute rubric): Camera 82, Character 87,
+Animation 89 (+1), Environment 83, Effects 85, Subtitles 84, Audio
+76. NO category at 90. R24-D1 VERIFIED FIXED: #23 shows 3 discs on
+all 117 frames (An ~150px, Ba Tu ~134px, Be Ti 148px median),
+315px subtitle clearance — but Be Ti's face is now 148px, further
+than ever from the 320px floor; the shot reads as a group wide, not
+a reaction close-up (floor still needs the _standing_box rework).
+R24-D2 VERIFIED FIXED in #27 and #19 (generalizes: Ba Tu's key
+lowers too). NEW DEFECT R25-D1 (low): An's raised-hand fingertips
+clip the left frame edge on 84/117 frames of #23 — staging-fit
+margins cover heads/hats but not gesture extremities.

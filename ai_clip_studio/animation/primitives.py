@@ -725,11 +725,17 @@ def point_at(char, target, duration):
     call), never from a fixed offset -- the old fixed start teleported
     the hand whenever the previous segment had left it elsewhere
     (audit: 100-240 px single-frame hand jumps at segment boundaries).
+
+    The raise completes in at most 0.8 s (the compiled POINT
+    duration) and then HOLDS: a long window (e.g. a 3 s pop-up
+    point) must not smear the raise across the whole window --
+    the arm rises promptly and stays aimed at the target.
     """
     _start = {}
+    _raise = min(max(duration, 0.01), 0.8)
 
     def fn(t):
-        u = smoothstep(t / max(duration, 0.01))
+        u = smoothstep(t / _raise)
         if "hand" not in _start:
             _start["hand"] = char.joints()["hand_r"]
             _start["last"] = None
@@ -747,6 +753,13 @@ def point_at(char, target, duration):
         char.set_pose(head_look=-0.35 * u, torso_lean=-0.06 * u)
         return char
     return fn
+
+
+# v10 (Round 25, R24-D2): the wave's release tail. The hand lowers
+# back to the hang position over this long after the window ends;
+# equal to the 0.7 s rise so the elbow step budget of v6 holds in
+# reverse. The sequencer reads it off the fn as _release_after.
+_WAVE_RELEASE_S = 0.7
 
 
 def wave(char, duration, freq=1.8):
@@ -793,6 +806,20 @@ def wave(char, duration, freq=1.8):
     the rise progresses -- the head starts still and the body
     counter-leans gently as the arm rises, which is also the more
     natural motion. A standalone wave (incoming lean 0) is unchanged.
+
+    v10 (Round 25, R24-D2): the wave RELEASES. The sequencer freezes
+    a window's fn at its end pose after the window, so the v9 wave
+    held the arm raised indefinitely past its window (3.6 s in Loop
+    02 SC06_SH03). For t > duration the hand now lowers back to the
+    captured start position over _WAVE_RELEASE_S (0.7 s, the same
+    duration as the rise, so the elbow step budget of v6 holds in
+    reverse), the sway damps out, and lean / look / elbow return to
+    the captured incoming values. At t >= duration + release the
+    hand rests exactly at the hang position. The fn carries
+    ``_release_after`` so the sequencer advances it into the release
+    tail instead of freezing at the raised pose; callers that never
+    advance past ``duration`` (cue waves, motion tests) see byte-
+    identical behaviour for t <= duration.
     """
     _start = {}
 
@@ -805,12 +832,15 @@ def wave(char, duration, freq=1.8):
             # v9: inherit the incoming lean / head look (see docstring).
             _start["lean"] = char.pose.get("torso_lean", 0.0)
             _start["look"] = char.pose.get("head_look", 0.0)
+            # v10: inherit the incoming elbow for the release.
+            _start["elbow"] = char.pose.get("elbow_r", 0.0)
         elif (_start["last"] is not None and t < 0.25
                 and _start_moved(char, "hand_r", _start["last"])):
             # stale pre-warm capture -- re-capture (see _start_moved)
             _start["hand"] = char.joints()["hand_r"]
             _start["lean"] = char.pose.get("torso_lean", 0.0)
             _start["look"] = char.pose.get("head_look", 0.0)
+            _start["elbow"] = char.pose.get("elbow_r", 0.0)
         elif t < 0.25 and abs(char.pose.get("torso_lean", 0.0)
                               - _start.get("lean", 0.0)) > 0.02:
             # the hand did not move (the guard above did not fire)
@@ -820,6 +850,7 @@ def wave(char, duration, freq=1.8):
             # incoming lean instead of snapping to 0.
             _start["lean"] = char.pose.get("torso_lean", 0.0)
             _start["look"] = char.pose.get("head_look", 0.0)
+            _start["elbow"] = char.pose.get("elbow_r", 0.0)
         sx, sy = _start["hand"]
         rise = smoothstep(min(1.0, t / 0.7))
         sway = math.sin(2 * math.pi * freq * max(0.0, t - 0.7))
@@ -827,6 +858,13 @@ def wave(char, duration, freq=1.8):
         # at the raised position instead of stopping mid-swing.
         if t > duration - 0.3:
             sway *= 1.0 - smoothstep((t - (duration - 0.3)) / 0.3)
+        # v10 release: for t > duration the hand lowers back to the
+        # captured start over _WAVE_RELEASE_S (see docstring). The
+        # release progress is 0 throughout the window, so the
+        # in-window motion is unchanged.
+        release = smoothstep(min(
+            1.0, max(0.0, t - duration) / _WAVE_RELEASE_S))
+        sway *= 1.0 - release
         tx = hx + f * _s(char, 80)
         ty = hy - _s(char, 225)
         # Quadratic Bezier rise: P0 = hang, P1 = shoulder height,
@@ -839,15 +877,23 @@ def wave(char, duration, freq=1.8):
         x = (1 - q) ** 2 * sx + 2 * (1 - q) * q * cx + q * q * tx
         y = (1 - q) ** 2 * sy + 2 * (1 - q) * q * cy + q * q * ty
         x += _s(char, 22) * sway * rise
+        # v10: lower back to the hang position during the release.
+        x = lerp(x, sx, release)
+        y = lerp(y, sy, release)
         char.hand_target_r = (x, y)
         _start["last"] = char.hand_target_r
         # v9: lean / look lerp from the INCOMING values (captured
         # above) to the wave's values as the rise progresses -- no
-        # snap at t=0 (see docstring).
-        char.set_pose(elbow_r=0.6,
-                      torso_lean=lerp(_start["lean"], -0.05, rise),
-                      head_look=lerp(_start["look"], -0.10, rise))
+        # snap at t=0 (see docstring). v10: the release lerps them
+        # (and the elbow) back to the incoming values.
+        char.set_pose(
+            elbow_r=lerp(0.6, _start["elbow"], release),
+            torso_lean=lerp(lerp(_start["lean"], -0.05, rise),
+                            _start["lean"], release),
+            head_look=lerp(lerp(_start["look"], -0.10, rise),
+                           _start["look"], release))
         return char
+    fn._release_after = _WAVE_RELEASE_S
     return fn
 
 
@@ -3578,13 +3624,19 @@ def fire_ranged(char, target, duration, hand="r"):
     return fn
 
 
-def hit_react(char, duration, from_x=None):
+def hit_react(char, duration, from_x=None, knockback_px=0.0):
     """Hit reaction (auto-paired by the compiler on the target of a
     contact strike): the head snaps back, the torso recoils over
     PLANTED feet (no slide), impact squash peaks at the hit, then
-    the body settles. In place -- the travelling knockback step is
-    phase 2. ``from_x`` is the attacker's x (knockback leans away
-    from it); None assumes the threat is in front (facing side)."""
+    the body settles. ``from_x`` is the attacker's x (knockback
+    leans away from it); None assumes the threat is in front
+    (facing side). ``knockback_px`` (phase 2, staging px, NOT
+    height-scaled -- the dodge convention) adds a travelling
+    knockback: the root is shoved away from the attacker and
+    STAYS displaced, the feet shuffling with the body. 0.0 keeps
+    the phase-1 in-place recoil byte-identical. The renderer
+    updates the staging tracker by the same amount so chained
+    events start at the displaced position."""
     state = {}
 
     def fn(t):
@@ -3594,8 +3646,8 @@ def hit_react(char, duration, from_x=None):
             state["lean"] = char.pose.get("torso_lean", 0.0)
             state["look"] = char.pose.get("head_look", 0.0)
             joints = char.joints()
-            char.foot_target_l = joints["foot_l"]
-            char.foot_target_r = joints["foot_r"]
+            state["foot_l"] = joints["foot_l"]
+            state["foot_r"] = joints["foot_r"]
             f = char.pose.get("facing", 1)
             if from_x is None:
                 state["away"] = -f
@@ -3607,12 +3659,21 @@ def hit_react(char, duration, from_x=None):
             state["flail_l"] = (sh_x - _s(char, 90), sh_y + _s(char, 60))
             state["flail_r"] = (sh_x + _s(char, 90), sh_y + _s(char, 60))
         away = state["away"]
+        kb = float(knockback_px or 0.0)
         # Excursion envelope: 0 -> 1 by u 0.15 (the hit), hold to
         # 0.50, ease back to 0 by u 1 (in place -- see docstring).
         env = _combat_track(
             [(0.0, 0.0), (0.15, 1.0), (0.50, 1.0), (1.0, 0.0)], u)
+        # Travel envelope: the shove carries the body away from
+        # the hit and HOLDS the displacement (travelling knockback).
+        travel = _combat_track(
+            [(0.0, 0.0), (0.15, 0.0), (0.50, 1.0), (1.0, 1.0)], u)
         squash = 0.08 * _combat_track(
             [(0.0, 0.0), (0.15, 1.0), (0.40, 0.3), (1.0, 0.0)], u)
+        char.foot_target_l = (state["foot_l"][0] + away * kb * travel,
+                              state["foot_l"][1])
+        char.foot_target_r = (state["foot_r"][0] + away * kb * travel,
+                              state["foot_r"][1])
         for side in ("l", "r"):
             arm_pos = _combat_track(
                 [(0.0, state["hand_" + side]),
@@ -3621,7 +3682,8 @@ def hit_react(char, duration, from_x=None):
                  (1.0, state["hand_" + side])], u)
             _set_hand(char, side, arm_pos, state)
         char.set_pose(
-            root_x=state["root"][0] + away * _s(char, 30) * env,
+            root_x=state["root"][0] + away * (
+                _s(char, 30) * env + kb * travel),
             root_y=state["root"][1] + _s(char, 12) * env,
             torso_lean=state["lean"] + 0.20 * away
             * char.pose.get("facing", 1) * env,
@@ -3629,6 +3691,1966 @@ def hit_react(char, duration, from_x=None):
             squash=squash)
         return char
     return fn
+
+# --- Action-system phase 2 (Round 27, Mai order 2026-11-16) ---------
+# The compiler maps 51 more verbs (JUMP/SOMERSAULT/ROLL/CLIMB/FLY/
+# RIDE/STEP_BACK/RETREAT/TRIP/FALL/STAGGER/LEAD/HEADBUTT/PUSH/GRAB/
+# GRAPPLE/GRAPPLED/IMMOBILIZE/FREEZE/TRANSFORM/VANISH/APPEAR/
+# SHRINK_PROP/EAT/DRINK/POUR/SWEEP/SLIDE/TAP/GENTLE_TOUCH/TRACE/
+# GRIND/STIR/SPIN_PROP/SCRATCH/WIPE/BRUSH_OFF/BOW/KNEEL/FOLD_ARMS/
+# HANDS_ON_HIPS/LAUGH/CRY/LIE_DOWN/CHEER/EXAMINE/READ/GESTURE/
+# COUNT/SURROUND/ADJUST/BALANCE/SWALLOW/FLIP_HAND). Every primitive
+# here follows the combat-section conventions: targets fixed from
+# the captured start pose, incoming lean/look inherited, hands/feet
+# through IK targets, all offsets via _s, facing-aware, and an
+# ANTICIPATE -> ACTION -> RECOVER shape with the beat at a defined
+# fraction. Movers travel from_x -> to_x (the renderer sets the
+# distance from _LOCOMOTION_STEP_PX and updates the staging
+# tracker); in-place beats keep the root.
+#
+# Whole-body rotation: the rig has no body-rotation parameter, so a
+# somersault/roll sweeps torso_lean 0 -> 2*pi (the head/shoulder
+# joints derive from lean, so the figure genuinely inverts) with a
+# ballistic root arc (somersault) or at ground height (roll),
+# tucked feet that rotate WITH the frame, and a landing squash.
+# The sweep wraps exactly at 2*pi == 0 so the next primitive never
+# inherits a spun lean.
+#
+# Honest limits (documented, not silent gaps):
+#   * climb elevation persists only within its window; fly ends
+#     hovering and a following walker snaps down to the ground
+#     (capture-based followers inherit the pose; _locomote
+#     re-grounds the root). ride_prop poses the rider; the ridden
+#     prop follows its own machine. fall_down/lie_down end low.
+#   * vanish_fade/appear_fade drive the pose key ``vanish_u``; the
+#     renderer composites the character's alpha from it. Characters
+#     are fresh per shot, so a vanish never leaks across shots.
+#   * TRANSFORM gets no burst: bursts are prop-anchored and a
+#     transform has no prop anchor. The beat reads through the
+#     crouch-flare-squash pose. SHRINK_PROP/SPIN_PROP drive the
+#     hand gesture; the prop scale/spin tracks are the renderer's.
+#   * headbutt/push_shove/grab_hold have NO COMBAT_CONTACT_U entry
+#     and no auto-paired hit-react: the pairing loop and the impact
+#     overlay are gated on PUNCH/KICK/SLASH/THRUST/FIRE action
+#     types, so entries would be dead data. Their targets react
+#     only when the script says so.
+
+GAIT_STAGGER = dict(GAIT_DEFAULT, lean=0.18, arm_amp=0.70,
+                    step_length_frac=0.12, stride_frac=0.12,
+                    stride_length_frac=0.24, bob_frac=0.045,
+                    lift_frac=0.08, overlap=0.30)
+GAIT_LEAD = dict(GAIT_DEFAULT, lean=0.06, arm_amp=0.30,
+                 step_length_frac=0.25, stride_frac=0.25,
+                 stride_length_frac=0.50, bob_frac=0.012,
+                 lift_frac=0.05, overlap=0.20)
+GAIT_SURROUND = dict(GAIT_DEFAULT, lean=0.08, arm_amp=0.55,
+                     step_length_frac=0.18, stride_frac=0.18,
+                     stride_length_frac=0.36, bob_frac=0.02,
+                     lift_frac=0.06, overlap=0.25)
+GAIT_STEP_BACK = dict(GAIT_DEFAULT, lean=0.05, arm_amp=0.35,
+                      step_length_frac=0.14, stride_frac=0.14,
+                      stride_length_frac=0.28, bob_frac=0.012,
+                      lift_frac=0.04, overlap=0.25)
+
+
+def _phase2_capture(char, state, t, hands=("l", "r")):
+    """Light capture for phase-2 beats: root/lean/look/joints/facing
+    + hand starts + planted feet. No guard spots (those belong to
+    the combat strikes)."""
+    if "joints" not in state:
+        state["root"] = (char.pose["root_x"], char.pose["root_y"])
+        state["lean"] = char.pose.get("torso_lean", 0.0)
+        state["look"] = char.pose.get("head_look", 0.0)
+        joints = char.joints()
+        state["joints"] = joints
+        state["facing0"] = char.pose.get("facing", 1)
+        state["foot_l"] = joints["foot_l"]
+        state["foot_r"] = joints["foot_r"]
+    for hand in hands:
+        _hand_start(char, hand, state, t)
+    return state["joints"]
+
+
+def _plant_feet(char, state):
+    char.foot_target_l = state["foot_l"]
+    char.foot_target_r = state["foot_r"]
+
+
+def _air_arc(u):
+    """Ballistic arc: 0 at the ends, 1 at mid-flight."""
+    return 4.0 * u * (1.0 - u)
+
+
+def _tucked_feet(char, hip, lean):
+    """Foot targets tucked against the rotating chest: the tuck
+    rotates WITH the body frame, so the feet stay tucked while
+    the figure inverts (somersault/roll)."""
+    sx, sy = math.sin(lean), -math.cos(lean)
+    px, py = math.cos(lean), math.sin(lean)
+    chest = (hip[0] + sx * char.torso * 0.55,
+             hip[1] + sy * char.torso * 0.55)
+    f = char.pose.get("facing", 1)
+    spread = _s(char, 22)
+    return ((chest[0] + px * f * spread - sx * _s(char, 18),
+             chest[1] + py * f * spread - sy * _s(char, 18)),
+            (chest[0] - px * f * spread - sx * _s(char, 18),
+             chest[1] - py * f * spread - sy * _s(char, 18)))
+
+
+def jump_leap(char, from_x, to_x, duration, ground_y):
+    """Leap: crouch, launch into a ballistic arc, land with squash.
+    Feet tuck mid-flight, arms swing up; the root travels from_x
+    to to_x across the flight window."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        if u < 0.20:
+            c = smoothstep(u / 0.20)
+            root_x = from_x
+            root_y = stand_y + _s(char, 45) * c
+            lean = state["lean"] + 0.18 * c
+            squash = 0.04 * c
+            _plant_feet(char, state)
+            arm_up = 0.0
+        elif u < 0.80:
+            v = (u - 0.20) / 0.60
+            root_x = lerp(from_x, to_x, smoothstep(v))
+            root_y = stand_y - _s(char, 170) * _air_arc(v)
+            lean = state["lean"] + 0.10 * math.sin(math.pi * v)
+            squash = -0.03 * _air_arc(v)
+            hip = (root_x, root_y)
+            fl, fr = _tucked_feet(char, hip, lean)
+            char.foot_target_l = fl
+            char.foot_target_r = fr
+            arm_up = smoothstep(min(1.0, v * 2.0))
+        else:
+            w = (u - 0.80) / 0.20
+            root_x = to_x
+            root_y = stand_y + _s(char, 30) * (1.0 - w)
+            lean = state["lean"] + 0.12 * (1.0 - w)
+            squash = 0.08 * (1.0 - w)
+            span = _s(char, 45)
+            char.foot_target_l = (to_x - span, ground_y)
+            char.foot_target_r = (to_x + span, ground_y)
+            arm_up = 1.0 - w
+        sh_x, sh_y = joints["shoulder"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            up = (sh_x + sgn * _s(char, 60),
+                  sh_y - _s(char, 150))
+            pos = (lerp(state["hand_" + side][0], up[0], arm_up),
+                   lerp(state["hand_" + side][1], up[1], arm_up))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=root_x, root_y=root_y,
+                      torso_lean=lean, head_look=state["look"],
+                      facing=f, squash=squash)
+        return char
+    return fn
+
+
+def somersault(char, from_x, to_x, duration, ground_y):
+    """Forward somersault: crouch, launch, one full torso rotation
+    (lean 0 -> 2*pi) on a ballistic arc with tucked feet, land
+    with squash. The lean wraps exactly at 2*pi == 0."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        if u < 0.15:
+            c = smoothstep(u / 0.15)
+            root_x = from_x
+            root_y = stand_y + _s(char, 50) * c
+            lean = state["lean"] + 0.20 * c
+            squash = 0.05 * c
+            _plant_feet(char, state)
+            tuck = c
+        elif u < 0.85:
+            v = (u - 0.15) / 0.70
+            s = smoothstep(v)
+            root_x = lerp(from_x, to_x, s)
+            root_y = stand_y - _s(char, 200) * _air_arc(v)
+            lean = state["lean"] + 2.0 * math.pi * s
+            if s >= 1.0:
+                lean = state["lean"]
+            squash = -0.02 * _air_arc(v)
+            hip = (root_x, root_y)
+            fl, fr = _tucked_feet(char, hip, lean)
+            char.foot_target_l = fl
+            char.foot_target_r = fr
+            tuck = 1.0
+        else:
+            w = (u - 0.85) / 0.15
+            root_x = to_x
+            root_y = stand_y + _s(char, 35) * (1.0 - w)
+            lean = state["lean"] + 0.10 * (1.0 - w)
+            squash = 0.09 * (1.0 - w)
+            span = _s(char, 45)
+            char.foot_target_l = (to_x - span, ground_y)
+            char.foot_target_r = (to_x + span, ground_y)
+            tuck = 1.0 - w
+        joints = char.joints()
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        for side, sgn in (("l", -1), ("r", 1)):
+            tuck_pos = (chest_x + sgn * _s(char, 30),
+                        chest_y + _s(char, 30))
+            pos = (lerp(state["hand_" + side][0], tuck_pos[0], tuck),
+                   lerp(state["hand_" + side][1], tuck_pos[1], tuck))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=root_x, root_y=root_y,
+                      torso_lean=lean, head_look=state["look"],
+                      facing=f, squash=squash)
+        return char
+    return fn
+
+
+def roll_tumble(char, from_x, to_x, duration, ground_y):
+    """Ground roll: tuck low, one full torso rotation at ground
+    height with a small hop at mid-roll, rise back to standing.
+    Same lean sweep as the somersault, no ballistic arc."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        low_y = ground_y - leg * 0.55
+        if u < 0.15:
+            c = smoothstep(u / 0.15)
+            root_x = from_x
+            root_y = lerp(stand_y, low_y, c)
+            lean = state["lean"] + 0.25 * c
+            _plant_feet(char, state)
+            tuck = c
+        elif u < 0.90:
+            v = (u - 0.15) / 0.75
+            s = smoothstep(v)
+            root_x = lerp(from_x, to_x, s)
+            root_y = low_y - _s(char, 25) * _air_arc(v)
+            lean = state["lean"] + 2.0 * math.pi * s
+            if s >= 1.0:
+                lean = state["lean"]
+            hip = (root_x, root_y)
+            fl, fr = _tucked_feet(char, hip, lean)
+            char.foot_target_l = fl
+            char.foot_target_r = fr
+            tuck = 1.0
+        else:
+            w = (u - 0.90) / 0.10
+            root_x = to_x
+            root_y = lerp(low_y, stand_y, w)
+            lean = state["lean"] + 0.10 * (1.0 - w)
+            span = _s(char, 45)
+            char.foot_target_l = (to_x - span, ground_y)
+            char.foot_target_r = (to_x + span, ground_y)
+            tuck = 1.0 - w
+        joints = char.joints()
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        for side, sgn in (("l", -1), ("r", 1)):
+            tuck_pos = (chest_x + sgn * _s(char, 30),
+                        chest_y + _s(char, 30))
+            pos = (lerp(state["hand_" + side][0], tuck_pos[0], tuck),
+                   lerp(state["hand_" + side][1], tuck_pos[1], tuck))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=root_x, root_y=root_y,
+                      torso_lean=lean, head_look=state["look"],
+                      facing=f)
+        return char
+    return fn
+
+
+def climb_steps(char, from_x, to_x, duration, ground_y):
+    """Climb: the root rises 0.35H across the window while the feet
+    alternate up a four-step staircase and the hands reach up in
+    turn. Elevation persists only within the window (the next
+    primitive re-grounds or inherits the pose)."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        rise = _s(char, 200)
+        root_x = lerp(from_x, to_x, _ease_profile(u))
+        root_y = stand_y - rise * smoothstep(u)
+        # Four steps: each foot climbs to the next tread in turn.
+        phase = u * 4.0
+        step = min(3, int(phase))
+        frac = phase - int(phase)
+        lift = math.sin(math.pi * min(1.0, frac * 1.4)) * _s(char, 40)
+        for side, off in (("l", 0), ("r", 1)):
+            k = step + (1 if (step + off) % 2 == 0 else 0)
+            k = min(4, k)
+            tread_y = ground_y - (rise / 4.0) * k
+            tx = lerp(from_x, to_x, _ease_profile(u)) \
+                + (f * _s(char, 30) if side == "r" else -f * _s(char, 10))
+            moving = ((step + off) % 2 == 0)
+            ty = tread_y - (lift if moving else 0.0)
+            if side == "l":
+                char.foot_target_l = (tx, ty)
+            else:
+                char.foot_target_r = (tx, ty)
+        sh_x, sh_y = joints["shoulder"]
+        for side, off in (("l", 0), ("r", 1)):
+            reach = (root_x + f * _s(char, 90),
+                     root_y - _s(char, 190) - _s(char, 30) * off)
+            hold = (root_x + f * _s(char, 60),
+                    root_y - _s(char, 120))
+            pos = reach if ((step + off) % 2 == 0) else hold
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=root_x, root_y=root_y,
+                      torso_lean=state["lean"] + 0.15,
+                      head_look=state["look"] - 0.15, facing=f)
+        return char
+    return fn
+
+
+def fly_hover(char, from_x, to_x, duration, ground_y):
+    """Fly: rise to a hover 0.35H above the ground, travel with
+    dangling kicking legs and spread arms, gentle bob. Ends
+    hovering -- a following walker snaps down (documented)."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        hover = _s(char, 200)
+        if u < 0.25:
+            c = smoothstep(u / 0.25)
+            root_x = from_x
+            root_y = stand_y - hover * c
+        else:
+            v = (u - 0.25) / 0.75
+            root_x = lerp(from_x, to_x, _ease_profile(v))
+            root_y = stand_y - hover + _s(char, 12) * math.sin(
+                2.0 * math.pi * 2.0 * v)
+        lean = state["lean"] + 0.12
+        kick = math.sin(2.0 * math.pi * 3.0 * u) * _s(char, 28)
+        char.foot_target_l = (root_x - _s(char, 25),
+                              root_y + leg * 0.85 + kick)
+        char.foot_target_r = (root_x + _s(char, 25),
+                              root_y + leg * 0.85 - kick)
+        sh_x, sh_y = joints["shoulder"]
+        _set_hand(char, "l", (root_x - _s(char, 190),
+                              root_y - _s(char, 120)), state)
+        _set_hand(char, "r", (root_x + _s(char, 190),
+                              root_y - _s(char, 120)), state)
+        char.set_pose(root_x=root_x, root_y=root_y,
+                      torso_lean=lean, head_look=state["look"] - 0.05,
+                      facing=f)
+        return char
+    return fn
+
+
+def ride_prop(char, from_x, to_x, duration, ground_y):
+    """Ride: seated on the ridden prop (cloud, horse, raft) -- the
+    root rides 0.38H above the ground, legs bent forward-down,
+    hands gripping forward, travelling with a steady bob. The
+    ridden prop itself follows its own machine; this primitive
+    only poses the rider."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        ride_y = ground_y - leg * 0.55
+        root_x = lerp(from_x, to_x, _ease_profile(u))
+        root_y = lerp(stand_y, ride_y, smoothstep(min(1.0, u * 3.0))) \
+            + _s(char, 8) * math.sin(2.0 * math.pi * 3.0 * u)
+        char.foot_target_l = (root_x + f * _s(char, 70),
+                              root_y + leg * 0.62)
+        char.foot_target_r = (root_x + f * _s(char, 95),
+                              root_y + leg * 0.62)
+        grip = (root_x + f * _s(char, 130), root_y - _s(char, 90))
+        _set_hand(char, "l", (grip[0], grip[1] + _s(char, 18)), state)
+        _set_hand(char, "r", grip, state)
+        char.set_pose(root_x=root_x, root_y=root_y,
+                      torso_lean=state["lean"] + 0.10,
+                      head_look=state["look"] - 0.05, facing=f,
+                      thigh_l=0.9, thigh_r=0.9,
+                      knee_l=1.1, knee_r=1.1)
+        return char
+    return fn
+
+
+def step_back(char, from_x, to_x, duration, ground_y):
+    """Step back: short backward steps on the planted-foot core,
+    facing UNCHANGED (the character backs away while still facing
+    the other character -- the astonished step-back). The dispatch
+    sets the distance from params["steps"]."""
+    inner = _locomote(char, from_x, to_x, duration, ground_y,
+                      dict(GAIT_STEP_BACK), phase_name="step_back")
+    state = {}
+
+    def fn(t):
+        if "facing0" not in state:
+            state["facing0"] = char.pose.get("facing", 1)
+            state["lean"] = char.pose.get("torso_lean", 0.0)
+        inner(t)
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        char.set_pose(facing=state["facing0"], turn_u=0.0,
+                      torso_lean=state["lean"] - 0.06 * math.sin(
+                          math.pi * u))
+        return char
+    return fn
+
+
+def stagger_walk(char, from_x, to_x, duration, ground_y):
+    """Stagger: short unsteady steps with a weaving lean and wide
+    arm swing -- the drunk / wounded / dazed walk."""
+    inner = _locomote(char, from_x, to_x, duration, ground_y,
+                      dict(GAIT_STAGGER), phase_name="stagger")
+
+    def fn(t):
+        inner(t)
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        wobble = math.sin(2.0 * math.pi * 2.0 * u)
+        char.set_pose(
+            root_x=char.pose["root_x"] + _s(char, 18) * wobble,
+            torso_lean=char.pose.get("torso_lean", 0.0)
+            + 0.12 * wobble,
+            head_look=char.pose.get("head_look", 0.0)
+            + 0.08 * math.sin(2.0 * math.pi * 2.0 * u + 0.7))
+        return char
+    return fn
+
+
+def lead_walk(char, from_x, to_x, duration, ground_y):
+    """Lead: a calm guiding walk, upright, one arm extended forward
+    toward the destination (\"mời đi trước\" / showing the way)."""
+    inner = _locomote(char, from_x, to_x, duration, ground_y,
+                      dict(GAIT_LEAD), phase_name="lead")
+    state = {}
+
+    def fn(t):
+        inner(t)
+        if "hand_r" not in state:
+            state["hand_r"] = char.joints()["hand_r"]
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = char.joints()
+        sh_x, sh_y = joints["shoulder"]
+        f = char.pose.get("facing", 1)
+        extend = smoothstep(min(1.0, u * 3.0))
+        target = (sh_x + f * _s(char, 150), sh_y + _s(char, 40))
+        pos = (lerp(state["hand_r"][0], target[0], extend),
+               lerp(state["hand_r"][1], target[1], extend))
+        _set_hand(char, "r", pos, state)
+        char.set_pose(torso_lean=0.05)
+        return char
+    return fn
+
+
+def surround_stance(char, from_x, to_x, duration, ground_y):
+    """Surround step: a slow encircling advance with both arms
+    spread wide, herding / closing in."""
+    inner = _locomote(char, from_x, to_x, duration, ground_y,
+                      dict(GAIT_SURROUND), phase_name="surround")
+    state = {}
+
+    def fn(t):
+        inner(t)
+        if "hand_l" not in state:
+            joints = char.joints()
+            state["hand_l"] = joints["hand_l"]
+            state["hand_r"] = joints["hand_r"]
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = char.joints()
+        sh_x, sh_y = joints["shoulder"]
+        spread = smoothstep(min(1.0, u * 2.5))
+        for side, sgn in (("l", -1), ("r", 1)):
+            target = (sh_x + sgn * _s(char, 170),
+                      sh_y + _s(char, 50))
+            pos = (lerp(state["hand_" + side][0], target[0], spread),
+                   lerp(state["hand_" + side][1], target[1], spread))
+            _set_hand(char, side, pos, state)
+        return char
+    return fn
+
+
+def headbutt(char, target, duration):
+    """Headbutt: pull the head back, then lunge -- the root steps
+    ~0.10H toward the target and the torso leans hard so the head
+    (derived from lean + head_look, not IK) drives into the target
+    point at u 0.50. No auto-paired hit-react (see section note)."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.30 * duration)
+        lunge = _combat_track(
+            [(0.0, 0.0), (0.30, -0.03), (0.50, 0.10),
+             (0.65, 0.10), (1.0, 0.0)], u)
+        lean = _combat_track(
+            [(0.0, state["lean"]), (0.30, state["lean"] - 0.18),
+             (0.50, state["lean"] + 0.55), (0.65, state["lean"] + 0.55),
+             (1.0, state["lean"])], u) + turn_lean
+        look = _combat_track(
+            [(0.0, state["look"]), (0.30, state["look"] - 0.25),
+             (0.50, state["look"] + 0.15), (1.0, state["look"])], u)
+        _plant_feet(char, state)
+        joints = state["joints"]
+        sh_x, sh_y = joints["shoulder"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            back = (sh_x + sgn * _s(char, 70) - f * _s(char, 60),
+                    sh_y + _s(char, 90))
+            pos = _combat_track(
+                [(0.0, state["hand_" + side]), (0.30, back),
+                 (0.65, back), (1.0, state["hand_" + side])], u)
+            _set_hand(char, side, pos, state)
+        char.set_pose(
+            root_x=state["root"][0] + f * _s(char, 560) * lunge,
+            root_y=state["root"][1], torso_lean=lean,
+            head_look=look, facing=facing, turn_u=turn_u)
+        return char
+    return fn
+
+
+def push_shove(char, target, duration, hand="r"):
+    """Two-handed shove: both palms drive to the target with a root
+    lunge, hold one beat, recover. Feet planted throughout."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.30 * duration)
+        _plant_feet(char, state)
+        for side, sgn in (("l", -1), ("r", 1)):
+            palm = (target[0] + sgn * _s(char, 25), target[1])
+            pullback = (state["hand_" + side][0] - f * _s(char, 40),
+                        state["hand_" + side][1] + _s(char, 15))
+            pos = _combat_track(
+                [(0.0, state["hand_" + side]), (0.30, pullback),
+                 (0.50, palm), (0.65, palm),
+                 (1.0, state["hand_" + side])], u)
+            _set_hand(char, side, pos, state)
+        lean = _combat_track(
+            [(0.0, state["lean"]), (0.30, state["lean"] - 0.06),
+             (0.50, state["lean"] + 0.28), (0.65, state["lean"] + 0.28),
+             (1.0, state["lean"])], u) + turn_lean
+        lunge = _combat_track(
+            [(0.0, 0.0), (0.30, 0.0), (0.50, 1.0), (0.65, 1.0),
+             (1.0, 0.0)], u)
+        char.set_pose(
+            root_x=state["root"][0] + f * _s(char, 34) * lunge,
+            root_y=state["root"][1], torso_lean=lean,
+            head_look=state["look"] - 0.05, facing=facing,
+            turn_u=turn_u)
+        return char
+    return fn
+
+
+def grab_hold(char, target, duration, hand="r"):
+    """Grab and hold: reach to the target, grasp, pull slightly
+    toward the chest and hold. The off hand guards."""
+    state = {}
+    other = "l" if hand == "r" else "r"
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.25 * duration)
+        _plant_feet(char, state)
+        pull = (target[0] - f * _s(char, 35),
+                target[1] + _s(char, 20))
+        hand_pos = _combat_track(
+            [(0.0, state["hand_" + hand]), (0.40, target),
+             (0.70, pull), (1.0, pull)], u)
+        _set_hand(char, hand, hand_pos, state)
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        guard = (chest_x + f * _s(char, 50), chest_y + _s(char, 60))
+        other_pos = _combat_track(
+            [(0.0, state["hand_" + other]), (0.40, guard),
+             (1.0, guard)], u)
+        _set_hand(char, other, other_pos, state)
+        lean = _combat_track(
+            [(0.0, state["lean"]), (0.40, state["lean"] + 0.12),
+             (0.70, state["lean"] + 0.18), (1.0, state["lean"] + 0.18)],
+            u) + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.05,
+                      facing=facing, turn_u=turn_u,
+                      **{"elbow_" + hand: 0.4,
+                         "elbow_" + other: 0.7})
+        return char
+    return fn
+
+
+def grapple_clinch(char, target, duration, hand="r"):
+    """Grapple clinch: step in, wrap both arms around the target
+    point and hold the clinch with squeezing pressure. The paired
+    GRAPPLED event on the target runs grappled_hold."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.25 * duration)
+        _plant_feet(char, state)
+        squeeze = _combat_track(
+            [(0.0, 0.0), (0.25, 0.0), (0.50, 1.0), (1.0, 1.0)], u)
+        for side, sgn in (("l", -1), ("r", 1)):
+            wrap = (target[0] + sgn * _s(char, 30)
+                    - sgn * _s(char, 12) * squeeze,
+                    target[1] + _s(char, 20))
+            pos = _combat_track(
+                [(0.0, state["hand_" + side]), (0.25, wrap),
+                 (1.0, wrap)], u)
+            _set_hand(char, side, pos, state)
+        lean = _combat_track(
+            [(0.0, state["lean"]), (0.25, state["lean"] + 0.20),
+             (1.0, state["lean"] + 0.20)], u) + turn_lean \
+            + 0.03 * math.sin(2.0 * math.pi * 2.0 * u) * squeeze
+        step = _combat_track(
+            [(0.0, 0.0), (0.25, 1.0), (1.0, 1.0)], u)
+        char.set_pose(
+            root_x=state["root"][0] + f * _s(char, 28) * step,
+            root_y=state["root"][1] + _s(char, 10) * step,
+            torso_lean=lean, head_look=state["look"] - 0.05,
+            facing=facing, turn_u=turn_u,
+            elbow_l=0.9, elbow_r=0.9)
+        return char
+    return fn
+
+
+def tap_target(char, target, duration, hand="r", count=1):
+    """Tap: the hand reaches the target, then bounces off and back
+    ``count`` times (default 1), evenly spaced, and recovers."""
+    state = {}
+    count = max(1, int(count))
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.20 * duration)
+        _plant_feet(char, state)
+        if u < 0.30:
+            c = smoothstep(u / 0.30)
+            pos = (lerp(state["hand_" + hand][0], target[0], c),
+                   lerp(state["hand_" + hand][1], target[1], c))
+        elif u < 0.80:
+            v = (u - 0.30) / 0.50
+            bounce = abs(math.sin(math.pi * count * v)) \
+                * _s(char, 22)
+            pos = (target[0] - f * bounce * 0.4,
+                   target[1] - bounce)
+        else:
+            w = smoothstep((u - 0.80) / 0.20)
+            pos = (lerp(target[0], state["hand_" + hand][0], w),
+                   lerp(target[1], state["hand_" + hand][1], w))
+        _set_hand(char, hand, pos, state)
+        lean = state["lean"] + 0.06 * _combat_track(
+            [(0.0, 0.0), (0.30, 1.0), (0.80, 1.0), (1.0, 0.0)], u) \
+            + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"], facing=facing,
+                      turn_u=turn_u)
+        return char
+    return fn
+
+
+def gentle_touch(char, target, duration, hand="r", style="touch"):
+    """Gentle touch: a slow reach, then the style beat -- ``pat``
+    (two soft bounces), ``stroke`` (a slow downward slide and
+    back) or ``touch`` (a still hold) -- then recover."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.25 * duration)
+        _plant_feet(char, state)
+        if u < 0.40:
+            c = smoothstep(u / 0.40)
+            pos = (lerp(state["hand_" + hand][0], target[0], c),
+                   lerp(state["hand_" + hand][1], target[1], c))
+        elif u < 0.80:
+            v = (u - 0.40) / 0.40
+            if style == "pat":
+                bounce = abs(math.sin(math.pi * 2.0 * v)) \
+                    * _s(char, 14)
+                pos = (target[0], target[1] - bounce)
+            elif style == "stroke":
+                pos = (target[0],
+                       target[1] + _s(char, 40) * math.sin(
+                           math.pi * v))
+            else:
+                pos = target
+        else:
+            w = smoothstep((u - 0.80) / 0.20)
+            pos = (lerp(target[0], state["hand_" + hand][0], w),
+                   lerp(target[1], state["hand_" + hand][1], w))
+        _set_hand(char, hand, pos, state)
+        lean = state["lean"] + 0.08 * _combat_track(
+            [(0.0, 0.0), (0.40, 1.0), (0.80, 1.0), (1.0, 0.0)], u) \
+            + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.05,
+                      facing=facing, turn_u=turn_u)
+        return char
+    return fn
+
+
+def immobilize_cast(char, target, duration, hand="r"):
+    """Immobilize cast: both hands rise, palms toward the target,
+    and hold with a trembling focus while the body leans in. The
+    paired FREEZE event on the target runs freeze_hold."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.30 * duration)
+        _plant_feet(char, state)
+        sh_x, sh_y = joints["shoulder"]
+        rise = _combat_track(
+            [(0.0, 0.0), (0.35, 1.0), (0.85, 1.0), (1.0, 0.0)], u)
+        tremble = math.sin(2.0 * math.pi * 9.0 * u) * _s(char, 4)
+        for side, sgn in (("l", -1), ("r", 1)):
+            cast = (sh_x + f * _s(char, 110),
+                    sh_y + _s(char, 30) + sgn * _s(char, 25))
+            pos = (lerp(state["hand_" + side][0], cast[0], rise),
+                   lerp(state["hand_" + side][1], cast[1], rise)
+                   + tremble * rise)
+            _set_hand(char, side, pos, state)
+        lean = state["lean"] + 0.16 * rise + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.10,
+                      facing=facing, turn_u=turn_u,
+                      elbow_l=0.3, elbow_r=0.3)
+        return char
+    return fn
+
+
+def trace_mark(char, target, duration, hand="r"):
+    """Trace: the hand reaches the target and draws one small
+    circle around it (a mark, a rune, a finger drawing in dust)."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.20 * duration)
+        _plant_feet(char, state)
+        if u < 0.30:
+            c = smoothstep(u / 0.30)
+            pos = (lerp(state["hand_" + hand][0], target[0], c),
+                   lerp(state["hand_" + hand][1], target[1], c))
+        elif u < 0.80:
+            v = (u - 0.30) / 0.50
+            ang = 2.0 * math.pi * v - math.pi / 2.0
+            pos = (target[0] + math.cos(ang) * _s(char, 26),
+                   target[1] + math.sin(ang) * _s(char, 26))
+        else:
+            w = smoothstep((u - 0.80) / 0.20)
+            pos = (lerp(target[0], state["hand_" + hand][0], w),
+                   lerp(target[1], state["hand_" + hand][1], w))
+        _set_hand(char, hand, pos, state)
+        lean = state["lean"] + 0.10 * _combat_track(
+            [(0.0, 0.0), (0.30, 1.0), (0.80, 1.0), (1.0, 0.0)], u) \
+            + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.05,
+                      facing=facing, turn_u=turn_u)
+        return char
+    return fn
+
+
+def examine_lean(char, target, duration):
+    """Examine: lean in toward the target, one hand to the chin,
+    head tilting side to side as if studying something closely."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.25 * duration)
+        _plant_feet(char, state)
+        head_x, head_y = joints["head"]
+        chin = (head_x + f * _s(char, 8),
+                head_y + _s(char, 42))
+        lean_in = _combat_track(
+            [(0.0, 0.0), (0.35, 1.0), (0.80, 1.0), (1.0, 0.0)], u)
+        pos = (lerp(state["hand_r"][0], chin[0], lean_in),
+               lerp(state["hand_r"][1], chin[1], lean_in))
+        _set_hand(char, "r", pos, state)
+        lean = state["lean"] + 0.28 * lean_in + turn_lean
+        look = state["look"] - 0.05 + 0.12 * lean_in * math.sin(
+            2.0 * math.pi * 1.5 * u)
+        step = lean_in * _s(char, 18)
+        char.set_pose(root_x=state["root"][0] + f * step,
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=look, facing=facing, turn_u=turn_u,
+                      elbow_r=0.9)
+        return char
+    return fn
+
+
+def gesture_hand(char, target, duration, hand="r"):
+    """Open-hand gesture: the hand rises palm-up at chest height,
+    sweeps toward the target (\"as you see\", presenting an idea),
+    holds, and recovers."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.25 * duration)
+        _plant_feet(char, state)
+        sh_x, sh_y = joints["shoulder"]
+        raised = (sh_x + f * _s(char, 80), sh_y + _s(char, 60))
+        sweep = (lerp(raised[0], target[0], 0.7),
+                 lerp(raised[1], target[1], 0.7))
+        pos = _combat_track(
+            [(0.0, state["hand_" + hand]), (0.30, raised),
+             (0.60, sweep), (0.85, sweep),
+             (1.0, state["hand_" + hand])], u)
+        _set_hand(char, hand, pos, state)
+        lean = state["lean"] + 0.05 * _combat_track(
+            [(0.0, 0.0), (0.30, 1.0), (0.85, 1.0), (1.0, 0.0)], u) \
+            + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"], facing=facing,
+                      turn_u=turn_u, **{"elbow_" + hand: 0.35})
+        return char
+    return fn
+
+
+def slide_prop(char, target, duration, hand="r"):
+    """Slide: the hand meets the target and pushes it along a
+    horizontal line (a cup across the table, a box along the
+    floor). The prop follows the hand when the machine has it
+    attached; otherwise the pushing gesture reads alone."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.20 * duration)
+        _plant_feet(char, state)
+        pushed = (target[0] + f * _s(char, 70), target[1])
+        pos = _combat_track(
+            [(0.0, state["hand_" + hand]), (0.30, target),
+             (0.70, pushed), (0.85, pushed),
+             (1.0, state["hand_" + hand])], u)
+        _set_hand(char, hand, pos, state)
+        lean = _combat_track(
+            [(0.0, state["lean"]), (0.30, state["lean"] + 0.10),
+             (0.70, state["lean"] + 0.20), (0.85, state["lean"] + 0.20),
+             (1.0, state["lean"])], u) + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.05,
+                      facing=facing, turn_u=turn_u)
+        return char
+    return fn
+
+
+def pour_liquid(char, target, duration, hand="r"):
+    """Pour: the hand rises above the target vessel, tilts (the
+    elbow snaps and the hand shakes gently, the pouring read),
+    holds, and lowers. The liquid stream is an effect, not a
+    primitive; the gesture carries the beat."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.25 * duration)
+        _plant_feet(char, state)
+        above = (target[0], target[1] - _s(char, 95))
+        if u < 0.35:
+            c = smoothstep(u / 0.35)
+            pos = (lerp(state["hand_" + hand][0], above[0], c),
+                   lerp(state["hand_" + hand][1], above[1], c))
+        elif u < 0.80:
+            shake = math.sin(2.0 * math.pi * 6.0 * u) * _s(char, 5)
+            pos = (above[0] + shake, above[1])
+        else:
+            w = smoothstep((u - 0.80) / 0.20)
+            pos = (lerp(above[0], state["hand_" + hand][0], w),
+                   lerp(above[1], state["hand_" + hand][1], w))
+        _set_hand(char, hand, pos, state)
+        elbow = _combat_track(
+            [(0.0, 0.6), (0.35, 0.9), (0.80, 0.9), (1.0, 0.6)], u)
+        lean = state["lean"] + 0.08 * _combat_track(
+            [(0.0, 0.0), (0.35, 1.0), (0.80, 1.0), (1.0, 0.0)], u) \
+            + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.05,
+                      facing=facing, turn_u=turn_u,
+                      **{"elbow_" + hand: elbow})
+        return char
+    return fn
+
+
+def grind_mortar(char, target, duration, hand="r"):
+    """Grind: the hand presses down on the target and circles
+    slowly with body weight behind it (pestle in a mortar)."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.20 * duration)
+        _plant_feet(char, state)
+        if u < 0.25:
+            c = smoothstep(u / 0.25)
+            pos = (lerp(state["hand_" + hand][0], target[0], c),
+                   lerp(state["hand_" + hand][1], target[1], c))
+        elif u < 0.85:
+            v = (u - 0.25) / 0.60
+            ang = 2.0 * math.pi * 2.0 * v
+            pos = (target[0] + math.cos(ang) * _s(char, 30),
+                   target[1] + math.sin(ang) * _s(char, 18))
+        else:
+            w = smoothstep((u - 0.85) / 0.15)
+            pos = (lerp(target[0], state["hand_" + hand][0], w),
+                   lerp(target[1], state["hand_" + hand][1], w))
+        _set_hand(char, hand, pos, state)
+        lean = state["lean"] + 0.22 * _combat_track(
+            [(0.0, 0.0), (0.25, 1.0), (0.85, 1.0), (1.0, 0.0)], u) \
+            + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.05,
+                      facing=facing, turn_u=turn_u)
+        return char
+    return fn
+
+
+def stir_pot(char, target, duration, hand="r"):
+    """Stir: the hand circles steadily inside the target (a spoon
+    in a pot), wider and faster than the grind, body still."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.20 * duration)
+        _plant_feet(char, state)
+        if u < 0.25:
+            c = smoothstep(u / 0.25)
+            pos = (lerp(state["hand_" + hand][0], target[0], c),
+                   lerp(state["hand_" + hand][1], target[1], c))
+        elif u < 0.85:
+            v = (u - 0.25) / 0.60
+            ang = 2.0 * math.pi * 2.5 * v
+            pos = (target[0] + math.cos(ang) * _s(char, 45),
+                   target[1] + math.sin(ang) * _s(char, 28))
+        else:
+            w = smoothstep((u - 0.85) / 0.15)
+            pos = (lerp(target[0], state["hand_" + hand][0], w),
+                   lerp(target[1], state["hand_" + hand][1], w))
+        _set_hand(char, hand, pos, state)
+        lean = state["lean"] + 0.10 * _combat_track(
+            [(0.0, 0.0), (0.25, 1.0), (0.85, 1.0), (1.0, 0.0)], u) \
+            + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.05,
+                      facing=facing, turn_u=turn_u)
+        return char
+    return fn
+
+
+def shrink_prop(char, target, duration, hand="r"):
+    """Shrink gesture: the hand reaches toward the target prop and
+    holds a pinching focus while leaning in. The prop's scale
+    track (1.0 -> 0.15, held) is the renderer's job; this
+    primitive carries the caster's beat."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        turn_u, facing, turn_lean = _combat_face(
+            char, state, target[0], t, 0.25 * duration)
+        _plant_feet(char, state)
+        pinch = (target[0] - f * _s(char, 45),
+                 target[1] - _s(char, 15))
+        pos = _combat_track(
+            [(0.0, state["hand_" + hand]), (0.35, pinch),
+             (0.80, pinch), (1.0, state["hand_" + hand])], u)
+        _set_hand(char, hand, pos, state)
+        lean = state["lean"] + 0.14 * _combat_track(
+            [(0.0, 0.0), (0.35, 1.0), (0.80, 1.0), (1.0, 0.0)], u) \
+            + turn_lean
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.08,
+                      facing=facing, turn_u=turn_u,
+                      **{"elbow_" + hand: 0.5})
+        return char
+    return fn
+
+
+def trip_stumble(char, duration, ground_y):
+    """Trip and stumble: a sudden forward pitch, arms flailing,
+    stuttering shuffle steps in place, then recovery. In place --
+    the root lurches forward and comes back."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        if u < 0.25:
+            c = smoothstep(u / 0.25)
+            lean = state["lean"] + 0.45 * c
+            lurch = _s(char, 24) * c
+            shuffle = 0.0
+        elif u < 0.60:
+            v = (u - 0.25) / 0.35
+            lean = state["lean"] + 0.45 - 0.20 * v \
+                + 0.06 * math.sin(2.0 * math.pi * 4.0 * v)
+            lurch = _s(char, 24) * (1.0 - 0.5 * v)
+            shuffle = math.sin(2.0 * math.pi * 4.0 * v) * _s(char, 20)
+        else:
+            w = smoothstep((u - 0.60) / 0.40)
+            lean = state["lean"] + 0.25 * (1.0 - w)
+            lurch = _s(char, 12) * (1.0 - w)
+            shuffle = 0.0
+        char.foot_target_l = (state["foot_l"][0] + shuffle,
+                              state["foot_l"][1])
+        char.foot_target_r = (state["foot_r"][0] - shuffle,
+                              state["foot_r"][1])
+        sh_x, sh_y = joints["shoulder"]
+        flail = _combat_track(
+            [(0.0, 0.0), (0.25, 1.0), (0.60, 1.0), (1.0, 0.0)], u)
+        for side, sgn in (("l", -1), ("r", 1)):
+            up = (sh_x + sgn * _s(char, 110), sh_y - _s(char, 60))
+            pos = (lerp(state["hand_" + side][0], up[0], flail),
+                   lerp(state["hand_" + side][1], up[1], flail))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0] + f * lurch,
+                      root_y=state["root"][1], torso_lean=lean,
+                      head_look=state["look"] - 0.10, facing=f)
+        return char
+    return fn
+
+
+def fall_down(char, duration, ground_y):
+    """Fall: the body topples forward, arms sprawling, and lands
+    on the ground with an impact squash. Ends low -- capture-based
+    followers inherit the fallen pose."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        down_y = ground_y - leg * 0.22
+        if u < 0.45:
+            c = smoothstep(u / 0.45)
+            root_y = lerp(stand_y, down_y, c)
+            lean = state["lean"] + 1.35 * c
+            squash = 0.0
+        else:
+            w = (u - 0.45) / 0.55
+            root_y = down_y
+            lean = state["lean"] + 1.35
+            squash = 0.10 * (1.0 - w) * (1.0 if w < 0.3 else 0.3)
+        sprawl = smoothstep(min(1.0, u / 0.45))
+        char.foot_target_l = (
+            lerp(state["foot_l"][0], state["root"][0] - _s(char, 60),
+                 sprawl),
+            lerp(state["foot_l"][1], ground_y, sprawl))
+        char.foot_target_r = (
+            lerp(state["foot_r"][0], state["root"][0] + f * _s(char, 120),
+                 sprawl),
+            lerp(state["foot_r"][1], ground_y, sprawl))
+        sh_x, sh_y = joints["shoulder"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            out = (state["root"][0] + sgn * _s(char, 150),
+                   down_y - _s(char, 40))
+            pos = (lerp(state["hand_" + side][0], out[0], sprawl),
+                   lerp(state["hand_" + side][1], out[1], sprawl))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0] + f * _s(char, 30) * sprawl,
+                      root_y=root_y, torso_lean=lean,
+                      head_look=state["look"], facing=f, squash=squash)
+        return char
+    return fn
+
+
+def bow_pose(char, duration):
+    """Bow: a deep forward bow, held one beat, rising back up.
+    Feet planted; the hands slide down toward the knees."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        d = _combat_track(
+            [(0.0, 0.0), (0.35, 1.0), (0.65, 1.0), (1.0, 0.0)], u)
+        hip_x, hip_y = joints["hip"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            knee = (hip_x + sgn * _s(char, 30) + f * _s(char, 40),
+                    hip_y + _s(char, 130))
+            pos = (lerp(state["hand_" + side][0], knee[0], d),
+                   lerp(state["hand_" + side][1], knee[1], d))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1] + _s(char, 12) * d,
+                      torso_lean=state["lean"] + 0.95 * d,
+                      head_look=state["look"] + 0.15 * d, facing=f)
+        return char
+    return fn
+
+
+def kneel_pose(char, duration, ground_y):
+    """Kneel: sink onto one knee, hold, rise back to standing.
+    The front foot stays planted; the rear knee drops to the
+    ground behind."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        kneel_y = ground_y - leg * 0.55
+        d = _combat_track(
+            [(0.0, 0.0), (0.40, 1.0), (0.80, 1.0), (1.0, 0.0)], u)
+        char.foot_target_l = state["foot_l"]
+        char.foot_target_r = (
+            lerp(state["foot_r"][0],
+                 state["root"][0] - f * _s(char, 90), d),
+            lerp(state["foot_r"][1], ground_y, d))
+        char.set_pose(root_x=state["root"][0],
+                      root_y=lerp(stand_y, kneel_y, d),
+                      torso_lean=state["lean"] + 0.15 * d,
+                      head_look=state["look"], facing=f)
+        return char
+    return fn
+
+
+def fold_arms(char, duration):
+    """Fold arms: both hands cross to the opposite elbows, held
+    with a slight lean back, then recover."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        d = _combat_track(
+            [(0.0, 0.0), (0.40, 1.0), (0.85, 1.0), (1.0, 0.0)], u)
+        targets = {"l": (chest_x + _s(char, 55), chest_y + _s(char, 30)),
+                   "r": (chest_x - _s(char, 55), chest_y + _s(char, 50))}
+        for side in ("l", "r"):
+            pos = (lerp(state["hand_" + side][0], targets[side][0], d),
+                   lerp(state["hand_" + side][1], targets[side][1], d))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] - 0.08 * d,
+                      head_look=state["look"] - 0.05 * d, facing=f,
+                      elbow_l=0.95, elbow_r=0.95)
+        return char
+    return fn
+
+
+def hands_on_hips(char, duration):
+    """Hands on hips: both hands plant on the hips, elbows out,
+    chest out -- the defiant / waiting stance."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        hip_x, hip_y = joints["hip"]
+        d = _combat_track(
+            [(0.0, 0.0), (0.35, 1.0), (0.85, 1.0), (1.0, 0.0)], u)
+        for side, sgn in (("l", -1), ("r", 1)):
+            hip_pt = (hip_x + sgn * _s(char, 42), hip_y - _s(char, 10))
+            pos = (lerp(state["hand_" + side][0], hip_pt[0], d),
+                   lerp(state["hand_" + side][1], hip_pt[1], d))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] - 0.08 * d,
+                      head_look=state["look"] - 0.05 * d, facing=f,
+                      elbow_l=0.85, elbow_r=0.85)
+        return char
+    return fn
+
+
+def laugh_shake(char, duration):
+    """Laugh: head back, torso shaking with laughter, hands to
+    the belly. The shake envelope rises, sustains, and settles."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        env = _combat_track(
+            [(0.0, 0.0), (0.20, 1.0), (0.80, 1.0), (1.0, 0.0)], u)
+        shake = math.sin(2.0 * math.pi * 4.0 * u) * env
+        hip_x, hip_y = joints["hip"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            belly = (hip_x + sgn * _s(char, 25),
+                     hip_y - _s(char, 60))
+            pos = (lerp(state["hand_" + side][0], belly[0], env),
+                   lerp(state["hand_" + side][1], belly[1], env))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1] + _s(char, 8) * env,
+                      torso_lean=state["lean"] - 0.12 * env
+                      + 0.10 * shake,
+                      head_look=state["look"] - 0.20 * env, facing=f,
+                      squash=0.03 * shake)
+        return char
+    return fn
+
+
+def cry_shake(char, duration):
+    """Cry: head bowed, shoulders shaking softly, hands pressed
+    to the cheeks. Slower and smaller than the laugh shake."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        env = _combat_track(
+            [(0.0, 0.0), (0.25, 1.0), (0.80, 1.0), (1.0, 0.0)], u)
+        shake = math.sin(2.0 * math.pi * 2.5 * u) * env
+        head_x, head_y = joints["head"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            cheek = (head_x + sgn * _s(char, 34),
+                     head_y + _s(char, 30))
+            pos = (lerp(state["hand_" + side][0], cheek[0], env),
+                   lerp(state["hand_" + side][1], cheek[1], env))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1] + _s(char, 6) * env,
+                      torso_lean=state["lean"] + 0.15 * env
+                      + 0.05 * shake,
+                      head_look=state["look"] + 0.18 * env, facing=f)
+        return char
+    return fn
+
+
+def lie_down(char, duration, ground_y):
+    """Lie down: lower the body to the ground and extend flat,
+    legs straight, arms at the sides. Ends lying -- followers
+    inherit the prone pose."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        down_y = ground_y - leg * 0.20
+        if u < 0.50:
+            c = smoothstep(u / 0.50)
+        else:
+            c = 1.0
+        root_y = lerp(stand_y, down_y, c)
+        lean = state["lean"] + 1.50 * c
+        char.foot_target_l = (
+            lerp(state["foot_l"][0], state["root"][0] + f * _s(char, 150),
+                 c),
+            lerp(state["foot_l"][1], ground_y, c))
+        char.foot_target_r = (
+            lerp(state["foot_r"][0], state["root"][0] + f * _s(char, 170),
+                 c),
+            lerp(state["foot_r"][1], ground_y, c))
+        for side, sgn in (("l", -1), ("r", 1)):
+            rest = (state["root"][0] + sgn * _s(char, 40),
+                    down_y + _s(char, 20))
+            pos = (lerp(state["hand_" + side][0], rest[0], c),
+                   lerp(state["hand_" + side][1], rest[1], c))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0] + f * _s(char, 20) * c,
+                      root_y=root_y, torso_lean=lean,
+                      head_look=state["look"], facing=f)
+        return char
+    return fn
+
+
+def cheer_jump(char, duration, ground_y):
+    """Cheer: a small joyful jump with both arms thrown up,
+    landing with a squash and settling back to standing."""
+    state = {}
+    leg = char.u_leg + char.l_leg
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        stand_y = ground_y - leg * 0.93
+        if u < 0.25:
+            c = smoothstep(u / 0.25)
+            root_y = stand_y + _s(char, 30) * c
+            squash = 0.04 * c
+            air = 0.0
+        elif u < 0.70:
+            v = (u - 0.25) / 0.45
+            root_y = stand_y - _s(char, 85) * _air_arc(v)
+            squash = -0.02 * _air_arc(v)
+            air = smoothstep(min(1.0, v * 2.0))
+        else:
+            w = (u - 0.70) / 0.30
+            root_y = stand_y + _s(char, 20) * (1.0 - w)
+            squash = 0.07 * (1.0 - w)
+            air = 1.0 - w
+        if 0.25 <= u < 0.70:
+            hip = (state["root"][0], root_y)
+            fl, fr = _tucked_feet(char, hip, state["lean"])
+            char.foot_target_l = fl
+            char.foot_target_r = fr
+        else:
+            _plant_feet(char, state)
+        sh_x, sh_y = joints["shoulder"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            up = (sh_x + sgn * _s(char, 90), sh_y - _s(char, 170))
+            pos = (lerp(state["hand_" + side][0], up[0], air),
+                   lerp(state["hand_" + side][1], up[1], air))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0], root_y=root_y,
+                      torso_lean=state["lean"] - 0.06 * air,
+                      head_look=state["look"] - 0.10 * air,
+                      facing=f, squash=squash)
+        return char
+    return fn
+
+
+def read_pose(char, duration, hand="r"):
+    """Read: both hands hold the book at chest height, head bowed
+    over it, with one page-turn flick midway through."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        hold = _combat_track(
+            [(0.0, 0.0), (0.25, 1.0), (0.90, 1.0), (1.0, 0.0)], u)
+        book_l = (chest_x + f * _s(char, 55) - _s(char, 45),
+                  chest_y + _s(char, 70))
+        book_r = (chest_x + f * _s(char, 55) + _s(char, 45),
+                  chest_y + _s(char, 70))
+        _set_hand(char, "l",
+                  (lerp(state["hand_l"][0], book_l[0], hold),
+                   lerp(state["hand_l"][1], book_l[1], hold)), state)
+        flick = 0.0
+        if 0.50 <= u < 0.65:
+            flick = math.sin(math.pi * (u - 0.50) / 0.15)
+        _set_hand(char, "r",
+                  (lerp(state["hand_r"][0], book_r[0], hold)
+                   + f * _s(char, 40) * flick,
+                   lerp(state["hand_r"][1], book_r[1], hold)
+                   - _s(char, 30) * flick), state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] + 0.10 * hold,
+                      head_look=state["look"] + 0.25 * hold, facing=f)
+        return char
+    return fn
+
+
+def count_fingers(char, duration, hand="r"):
+    """Count: the hand rises to chest height and dips in three
+    small counting beats, the head nodding along."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        raised = (chest_x + f * _s(char, 90), chest_y + _s(char, 30))
+        if u < 0.25:
+            c = smoothstep(u / 0.25)
+            pos = (lerp(state["hand_" + hand][0], raised[0], c),
+                   lerp(state["hand_" + hand][1], raised[1], c))
+        elif u < 0.85:
+            v = (u - 0.25) / 0.60
+            dip = abs(math.sin(math.pi * 3.0 * v)) * _s(char, 18)
+            pos = (raised[0], raised[1] + dip)
+        else:
+            w = smoothstep((u - 0.85) / 0.15)
+            pos = (lerp(raised[0], state["hand_" + hand][0], w),
+                   lerp(raised[1], state["hand_" + hand][1], w))
+        _set_hand(char, hand, pos, state)
+        nod = 0.0
+        if 0.25 <= u < 0.85:
+            v = (u - 0.25) / 0.60
+            nod = abs(math.sin(math.pi * 3.0 * v)) * 0.08
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"],
+                      head_look=state["look"] + nod, facing=f)
+        return char
+    return fn
+
+
+def adjust_clothing(char, duration):
+    """Adjust clothing: both hands brush down the torso, then
+    straighten the collar, then recover."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        hip_x, hip_y = joints["hip"]
+        neck_x, neck_y = joints["neck"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            top = (chest_x + sgn * _s(char, 45), chest_y)
+            bottom = (hip_x + sgn * _s(char, 45), hip_y - _s(char, 20))
+            collar = (neck_x + sgn * _s(char, 25), neck_y + _s(char, 10))
+            pos = _combat_track(
+                [(0.0, state["hand_" + side]), (0.20, top),
+                 (0.50, bottom), (0.70, collar),
+                 (1.0, state["hand_" + side])], u)
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] - 0.04 * _combat_track(
+                          [(0.0, 0.0), (0.20, 1.0), (0.70, 1.0),
+                           (1.0, 0.0)], u),
+                      head_look=state["look"], facing=f)
+        return char
+    return fn
+
+
+def regain_balance(char, duration):
+    """Regain balance: the body wobbles with decaying amplitude,
+    arms windmilling, feet planted wide, settling to still."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        decay = (1.0 - u) * (1.0 - u)
+        wobble = math.sin(2.0 * math.pi * 2.5 * u) * decay
+        span = _s(char, 70)
+        char.foot_target_l = (state["root"][0] - span,
+                              state["foot_l"][1])
+        char.foot_target_r = (state["root"][0] + span,
+                              state["foot_r"][1])
+        sh_x, sh_y = joints["shoulder"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            mill = (sh_x + sgn * _s(char, 130),
+                    sh_y + _s(char, 60)
+                    + sgn * _s(char, 50) * wobble)
+            pos = (lerp(state["hand_" + side][0], mill[0],
+                        min(1.0, u * 4.0)),
+                   lerp(state["hand_" + side][1], mill[1],
+                        min(1.0, u * 4.0)))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0]
+                      + _s(char, 20) * wobble,
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] + 0.25 * wobble,
+                      head_look=state["look"] - 0.10 * wobble,
+                      facing=f)
+        return char
+    return fn
+
+
+def swallow(char, duration):
+    """Swallow: a small head dip with a throat pulse (a brief
+    squash) -- deliberately subtle; the beat is 0.6 s."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        dip = _combat_track(
+            [(0.0, 0.0), (0.40, 1.0), (0.60, 1.0), (1.0, 0.0)], u)
+        pulse = _combat_track(
+            [(0.0, 0.0), (0.45, 1.0), (0.70, 0.0), (1.0, 0.0)], u)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] + 0.05 * dip,
+                      head_look=state["look"] + 0.20 * dip,
+                      facing=f, squash=0.03 * pulse)
+        return char
+    return fn
+
+
+def flip_hand(char, duration, hand="r"):
+    """Flip hand: the hand rises and flips over in a quick arc
+    (palm turning, dismissing / showing the empty hand). No wrist
+    keys exist, so the flip reads through the arc + elbow snap."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        sh_x, sh_y = joints["shoulder"]
+        raised = (sh_x + f * _s(char, 90), sh_y + _s(char, 50))
+        flipped = (sh_x + f * _s(char, 130), sh_y - _s(char, 20))
+        pos = _combat_track(
+            [(0.0, state["hand_" + hand]), (0.30, raised),
+             (0.55, flipped), (0.80, flipped),
+             (1.0, state["hand_" + hand])], u)
+        _set_hand(char, hand, pos, state)
+        elbow = _combat_track(
+            [(0.0, 0.6), (0.30, 0.5), (0.55, 0.15), (0.80, 0.15),
+             (1.0, 0.6)], u)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"], head_look=state["look"],
+                      facing=f, **{"elbow_" + hand: elbow})
+        return char
+    return fn
+
+
+def eat_cycle(char, duration, hand="r"):
+    """Eat: two hand-to-mouth cycles with head dips and chewing
+    bobs. A held food prop rides the hand through the machine."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        head_x, head_y = joints["head"]
+        mouth = (head_x + f * _s(char, 12),
+                 head_y + _s(char, 34))
+        cyc = u * 2.0
+        k = cyc - int(cyc)
+        if k < 0.35:
+            c = smoothstep(k / 0.35)
+            pos = (lerp(state["hand_" + hand][0], mouth[0], c),
+                   lerp(state["hand_" + hand][1], mouth[1], c))
+            chew = 0.0
+        elif k < 0.70:
+            chew = math.sin(math.pi * (k - 0.35) / 0.35 * 3.0) \
+                * _s(char, 6)
+            pos = (mouth[0], mouth[1] + chew)
+        else:
+            w = smoothstep((k - 0.70) / 0.30)
+            pos = (lerp(mouth[0], state["hand_" + hand][0], w),
+                   lerp(mouth[1], state["hand_" + hand][1], w))
+            chew = 0.0
+        _set_hand(char, hand, pos, state)
+        dip = 0.0
+        if 0.35 <= k < 0.70:
+            dip = math.sin(math.pi * (k - 0.35) / 0.35) * 0.12
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] + 0.06,
+                      head_look=state["look"] + dip, facing=f)
+        return char
+    return fn
+
+
+def drink_cycle(char, duration, hand="r"):
+    """Drink: the hand rises to the mouth, the head tilts back
+    for a long swallow, then the hand lowers. One full cycle."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        head_x, head_y = joints["head"]
+        mouth = (head_x + f * _s(char, 12),
+                 head_y + _s(char, 34))
+        pos = _combat_track(
+            [(0.0, state["hand_" + hand]), (0.30, mouth),
+             (0.75, mouth), (1.0, state["hand_" + hand])], u)
+        _set_hand(char, hand, pos, state)
+        tilt = _combat_track(
+            [(0.0, 0.0), (0.30, 1.0), (0.75, 1.0), (1.0, 0.0)], u)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] - 0.05 * tilt,
+                      head_look=state["look"] - 0.25 * tilt, facing=f)
+        return char
+    return fn
+
+
+def sweep_floor(char, duration, ground_y, hand="r"):
+    """Sweep: both hands grip low and sweep side to side across
+    the floor in front, the torso following the broom. A held
+    broom prop rides the hands through the machine."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        sweep = math.sin(2.0 * math.pi * 1.5 * u)
+        env = _combat_track(
+            [(0.0, 0.0), (0.15, 1.0), (0.90, 1.0), (1.0, 0.0)], u)
+        base_x = state["root"][0] + f * _s(char, 110)
+        base_y = ground_y - _s(char, 60)
+        for side, sgn in (("l", -1), ("r", 1)):
+            grip = (base_x + sgn * _s(char, 45) * sweep,
+                    base_y - _s(char, 25) * (1 if side == "r" else 0))
+            pos = (lerp(state["hand_" + side][0], grip[0], env),
+                   lerp(state["hand_" + side][1], grip[1], env))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] + 0.30 * env
+                      + 0.06 * sweep * env,
+                      head_look=state["look"] - 0.05 * env, facing=f)
+        return char
+    return fn
+
+
+def groom_self(char, duration, zone="back", motion="scratch"):
+    """Groom: the hand works a body zone -- ``scratch`` (rapid
+    small circles), ``wipe`` (back-and-forth slides) or ``brush``
+    (downward flicks). Zones: head / arm / back / surface / face
+    / clothes. The zone is the body part acted ON (see the
+    compiler's _groom_params)."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        head_x, head_y = joints["head"]
+        hip_x, hip_y = joints["hip"]
+        sh_x, sh_y = joints["shoulder"]
+        if zone == "head":
+            target = (head_x, head_y - _s(char, 30))
+        elif zone == "arm":
+            target = (sh_x - f * _s(char, 60), sh_y + _s(char, 90))
+        elif zone == "surface":
+            target = (state["root"][0] + f * _s(char, 150),
+                      hip_y + _s(char, 60))
+        elif zone == "face":
+            target = (head_x + f * _s(char, 20),
+                      head_y + _s(char, 20))
+        elif zone == "clothes":
+            target = ((head_x + hip_x) / 2.0 + f * _s(char, 30),
+                      (head_y + hip_y) / 2.0 + _s(char, 40))
+        else:  # back
+            target = (sh_x - f * _s(char, 40), sh_y + _s(char, 70))
+        if u < 0.25:
+            c = smoothstep(u / 0.25)
+            pos = (lerp(state["hand_r"][0], target[0], c),
+                   lerp(state["hand_r"][1], target[1], c))
+        elif u < 0.85:
+            v = (u - 0.25) / 0.60
+            if motion == "scratch":
+                ang = 2.0 * math.pi * 4.0 * v
+                pos = (target[0] + math.cos(ang) * _s(char, 14),
+                       target[1] + math.sin(ang) * _s(char, 14))
+            elif motion == "wipe":
+                pos = (target[0]
+                       + math.sin(2.0 * math.pi * 2.0 * v)
+                       * _s(char, 45),
+                       target[1])
+            else:  # brush
+                pos = (target[0],
+                       target[1] + abs(math.sin(
+                           math.pi * 3.0 * v)) * _s(char, 35))
+        else:
+            w = smoothstep((u - 0.85) / 0.15)
+            pos = (lerp(target[0], state["hand_r"][0], w),
+                   lerp(target[1], state["hand_r"][1], w))
+        _set_hand(char, "r", pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] + 0.06,
+                      head_look=state["look"], facing=f)
+        return char
+    return fn
+
+
+def transform_flash(char, duration):
+    """Transform: crouch-dip, then a flare -- arms thrown wide,
+    torso arched back, a stretch pulse -- held, then settle.
+    Pose-only: bursts are prop-anchored and a transform has no
+    prop anchor (see the section note)."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        dip = _combat_track(
+            [(0.0, 0.0), (0.30, 1.0), (0.55, 0.0), (1.0, 0.0)], u)
+        flare = _combat_track(
+            [(0.0, 0.0), (0.30, 0.0), (0.55, 1.0), (0.80, 1.0),
+             (1.0, 0.0)], u)
+        sh_x, sh_y = joints["shoulder"]
+        for side, sgn in (("l", -1), ("r", 1)):
+            wide = (sh_x + sgn * _s(char, 170), sh_y - _s(char, 40))
+            pos = (lerp(state["hand_" + side][0], wide[0], flare),
+                   lerp(state["hand_" + side][1], wide[1], flare))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1] + _s(char, 40) * dip,
+                      torso_lean=state["lean"] + 0.25 * dip
+                      - 0.20 * flare,
+                      head_look=state["look"] - 0.20 * flare,
+                      facing=f, squash=0.06 * dip - 0.05 * flare)
+        return char
+    return fn
+
+
+def vanish_fade(char, duration):
+    """Vanish: the body fades out (pose key ``vanish_u`` 0 -> 1,
+    composited by the renderer) with a slight crouch and shimmer.
+    The pose key persists until an appear or the shot ends."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        fade = smoothstep(min(1.0, u / 0.70))
+        shimmer = math.sin(2.0 * math.pi * 6.0 * u) * 0.03 * fade
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1] + _s(char, 15) * fade,
+                      torso_lean=state["lean"] + shimmer,
+                      head_look=state["look"], facing=f,
+                      vanish_u=fade)
+        return char
+    return fn
+
+
+def appear_fade(char, duration):
+    """Appear: the reverse of vanish_fade -- ``vanish_u`` 1 -> 0
+    with a rise from a slight crouch. Starts fully faded."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        fade = 1.0 - smoothstep(min(1.0, u / 0.70))
+        shimmer = math.sin(2.0 * math.pi * 6.0 * u) * 0.03 * fade
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1] + _s(char, 15) * fade,
+                      torso_lean=state["lean"] + shimmer,
+                      head_look=state["look"], facing=f,
+                      vanish_u=fade)
+        return char
+    return fn
+
+
+def spin_prop(char, duration, hand="r"):
+    """Spin: the hand circles fast at chest height, spinning the
+    held prop (a staff flourish, a twirling blade). The prop's
+    spin-angle track is the renderer's job; the hand circles
+    3 times across the window."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        centre = (chest_x + f * _s(char, 80), chest_y + _s(char, 20))
+        if u < 0.15:
+            c = smoothstep(u / 0.15)
+            pos = (lerp(state["hand_" + hand][0], centre[0], c),
+                   lerp(state["hand_" + hand][1], centre[1], c))
+        elif u < 0.90:
+            v = (u - 0.15) / 0.75
+            ang = 2.0 * math.pi * 3.0 * v
+            pos = (centre[0] + math.cos(ang) * _s(char, 34),
+                   centre[1] + math.sin(ang) * _s(char, 34))
+        else:
+            w = smoothstep((u - 0.90) / 0.10)
+            pos = (lerp(centre[0], state["hand_" + hand][0], w),
+                   lerp(centre[1], state["hand_" + hand][1], w))
+        _set_hand(char, hand, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1],
+                      torso_lean=state["lean"] + 0.05,
+                      head_look=state["look"], facing=f)
+        return char
+    return fn
+
+
+def grappled_hold(char, duration):
+    """Grappled: pinned and struggling -- hands trembling near
+    the chest, the body straining side to side, feet planted.
+    The hold spans only the paired window (the compiler pairs it
+    gap-only against the grappler's window)."""
+    state = {}
+
+    def fn(t):
+        u = min(1.0, max(0.0, t / max(duration, 0.01)))
+        joints = _phase2_capture(char, state, t)
+        f = state["facing0"]
+        _plant_feet(char, state)
+        chest_x = (joints["head"][0] + joints["hip"][0]) / 2.0
+        chest_y = (joints["head"][1] + joints["hip"][1]) / 2.0
+        tremble = math.sin(2.0 * math.pi * 8.0 * u) * _s(char, 5)
+        strain = math.sin(2.0 * math.pi * 1.0 * u) * 0.06
+        for side, sgn in (("l", -1), ("r", 1)):
+            pinned = (chest_x + sgn * _s(char, 35),
+                      chest_y + _s(char, 40) + tremble)
+            pos = (lerp(state["hand_" + side][0], pinned[0],
+                        min(1.0, u * 4.0)),
+                   lerp(state["hand_" + side][1], pinned[1],
+                        min(1.0, u * 4.0)))
+            _set_hand(char, side, pos, state)
+        char.set_pose(root_x=state["root"][0],
+                      root_y=state["root"][1] + _s(char, 8),
+                      torso_lean=state["lean"] + 0.10 + strain,
+                      head_look=state["look"] + strain, facing=f)
+        return char
+    return fn
+
+
+def freeze_hold(char, duration):
+    """Freeze: absolute stillness -- the captured pose is
+    re-asserted every frame (no breathing, no drift). The
+    immobilized character holds exactly the pose it was caught
+    in until the window ends."""
+    state = {}
+
+    def fn(t):
+        if "pose" not in state:
+            state["pose"] = dict(char.pose)
+            joints = char.joints()
+            state["foot_l"] = joints["foot_l"]
+            state["foot_r"] = joints["foot_r"]
+            state["hand_l"] = joints["hand_l"]
+            state["hand_r"] = joints["hand_r"]
+        char.foot_target_l = state["foot_l"]
+        char.foot_target_r = state["foot_r"]
+        char.hand_target_l = state["hand_l"]
+        char.hand_target_r = state["hand_r"]
+        char.set_pose(**state["pose"])
+        return char
+    return fn
+
+
+# Phase-2 registration: PRIMITIVES stays total over the compiler
+# map. This update runs here (after the definitions above) because
+# the dict literal is evaluated at import time.
+PRIMITIVES.update({
+    "jump_leap": jump_leap, "somersault": somersault,
+    "roll_tumble": roll_tumble, "climb_steps": climb_steps,
+    "fly_hover": fly_hover, "ride_prop": ride_prop,
+    "step_back": step_back, "stagger_walk": stagger_walk,
+    "lead_walk": lead_walk, "surround_stance": surround_stance,
+    "headbutt": headbutt, "push_shove": push_shove,
+    "grab_hold": grab_hold, "grapple_clinch": grapple_clinch,
+    "grappled_hold": grappled_hold,
+    "immobilize_cast": immobilize_cast, "freeze_hold": freeze_hold,
+    "transform_flash": transform_flash, "vanish_fade": vanish_fade,
+    "appear_fade": appear_fade, "shrink_prop": shrink_prop,
+    "eat_cycle": eat_cycle, "drink_cycle": drink_cycle,
+    "pour_liquid": pour_liquid, "sweep_floor": sweep_floor,
+    "slide_prop": slide_prop, "tap_target": tap_target,
+    "gentle_touch": gentle_touch, "trace_mark": trace_mark,
+    "grind_mortar": grind_mortar, "stir_pot": stir_pot,
+    "spin_prop": spin_prop, "groom_self": groom_self,
+    "bow_pose": bow_pose, "kneel_pose": kneel_pose,
+    "fold_arms": fold_arms, "hands_on_hips": hands_on_hips,
+    "laugh_shake": laugh_shake, "cry_shake": cry_shake,
+    "lie_down": lie_down, "cheer_jump": cheer_jump,
+    "examine_lean": examine_lean, "read_pose": read_pose,
+    "gesture_hand": gesture_hand, "count_fingers": count_fingers,
+    "adjust_clothing": adjust_clothing,
+    "regain_balance": regain_balance, "swallow": swallow,
+    "flip_hand": flip_hand, "trip_stumble": trip_stumble,
+    "fall_down": fall_down,
+})
+
 
 def compile_actions(action_list, chars, fps=24):
     """Compile a data-driven action list into a frame timeline.
