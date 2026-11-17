@@ -83,6 +83,17 @@ from .animation.primitives import (
     stand_from_chair, stand_up, standing, turn_to, walk_mud, walk_to, wave,
     write_on_paper, block, charge, dodge, fire_ranged, hit_react,
     kick, punch, slash, thrust, throw_prop,
+    adjust_clothing, appear_fade, bow_pose, cheer_jump, climb_steps,
+    count_fingers, cry_shake, drink_cycle, eat_cycle, examine_lean,
+    fall_down, flip_hand, fly_hover, fold_arms, freeze_hold,
+    gentle_touch, gesture_hand, grab_hold, grapple_clinch,
+    grappled_hold, grind_mortar, groom_self, hands_on_hips,
+    headbutt, immobilize_cast, jump_leap, kneel_pose, laugh_shake,
+    lead_walk, lie_down, pour_liquid, push_shove, read_pose,
+    regain_balance, ride_prop, roll_tumble, shrink_prop, slide_prop,
+    somersault, spin_prop, stagger_walk, step_back, stir_pot,
+    surround_stance, swallow, sweep_floor, tap_target, trace_mark,
+    transform_flash, trip_stumble, vanish_fade,
 )
 from .animation.rig import (
     EAR_SHAPES, FACE_MARKING_STYLES, HORN_SHAPES, TAIL_SHAPES,
@@ -93,7 +104,19 @@ from .expression_library import (
     blink_envelope, blink_times_for, gaze_for_target, gaze_wander,
     interpret as interpret_expression,
     interpret_params as interpret_expression_params,
+    phrase_spans,
     speech_mouth_envelope,
+)
+from .reference_popups import (
+    POPUP_TARGET_MARKER,
+    aim_point as _popup_aim_point,
+    card_rect as _popup_card_rect,
+    popup_scale_alpha as _popup_scale_alpha,
+    popup_window as _popup_window,
+)
+from .costume_system import (
+    costume_kwargs_for_art,
+    resolve_package_costumes,
 )
 from .camera_planner import (
     ANGLES, CAMERA_MOVEMENT, FULL_BODY_SHOT_TYPES,
@@ -183,6 +206,15 @@ _REACTION_FACE_FLOOR_PX = 320.0
 # subtitle overlap) is the best safe outcome until
 # _standing_box models DRAWN geometry. Do not re-add fine rungs
 # without fixing that box first.
+# Round 24 restatement (probe evidence, Loop 02 SC06_SH02): the
+# refit now delivers model 282px / drawn ~236px fill (~260px
+# with outline) for the child lead at 1.6x, head whole, head
+# bottom ~6px above the subtitle band. 320px is STILL not
+# reached: the next rung would push the head into the subtitle
+# band or cut the posed head (R23 findings stand). The floor
+# remains a trigger; reaching 320 needs the _standing_box
+# drawn-geometry rework (pose travel + projection), a
+# framing-wide change for its own round.
 
 # Map-shot subtitle lift (RicksClips loop round 1, D4): map_renderer
 # burns the CC BY attribution at H-104 (22 px font) and the boundary
@@ -274,7 +306,7 @@ _PROP_KIND_KEYWORDS = (
     (("búa", "hammer", "mallet"), "hammer"),
     (("đinh ba", "trident"), "trident"),
     (("mũ tàng hình", "mũ sắt", "mũ giáp", "helmet"), "helmet"),
-    (("kiếm", "sword"), "sword"),
+    (("kiếm", "sword", "đao", "blade", "sabre", "saber"), "sword"),
     (("khiên", "shield"), "shield"),
     (("vương miện", "crown"), "crown"),
     (("nhẫn", "ring"), "ring"),
@@ -1183,7 +1215,7 @@ _STOOP_LOOK_BIAS = -0.16
 
 
 def map_character(char: dict, index: int, costume_override=None,
-                height_px=None):
+                height_px=None, costume_variant=None):
     """Package character dict -> Stickman. The engine ships a small
     registry of locked instances (make_character_instance); any name
     in that registry is used as-is, and EVERY other name is built
@@ -1212,6 +1244,12 @@ def map_character(char: dict, index: int, costume_override=None,
     * costume_override (Stage 3, per-scene garment): when a valid
       garment ("none"|"dress"|"uniform") is given it replaces the
       character's own costume for this shot only.
+    * costume_variant (costume system, per-shot art spec): when a
+      resolved variant art spec is given it wins over
+      costume_override and the character's own costume/hat for
+      this shot only — it is the script's most specific costume
+      declaration. Locked registry instances ignore it (their
+      locked behaviour is the contract).
     """
     name = str(char.get("name", f"char{index}"))
     key = name.strip().lower()
@@ -1308,13 +1346,13 @@ def map_character(char: dict, index: int, costume_override=None,
     elif _has_any_word(desc, _GLASSES_PHRASES):
         kwargs["glasses"] = True
     # Eye count (general face trait): explicit contract data only --
-    # a value outside {1, 2} fails loudly, never silently defaults.
+    # a value outside {1, 2, 3} fails loudly, never silently defaults.
     if "eye_count" in char:
         _eye_count = char["eye_count"]
-        if isinstance(_eye_count, bool) or _eye_count not in (1, 2):
+        if isinstance(_eye_count, bool) or _eye_count not in (1, 2, 3):
             raise ValueError(
                 f"unknown eye_count for {name!r}: {_eye_count!r} "
-                "(expected 1 or 2)")
+                "(expected 1, 2 or 3)")
         kwargs["eye_count"] = int(_eye_count)
     # Species features (generic visual profile): explicit contract data
     # first, then flat trait fields. A value outside the drawing
@@ -1331,6 +1369,11 @@ def map_character(char: dict, index: int, costume_override=None,
             value = char.get(key)
         if value in allowed and value != "none":
             kwargs[key] = value
+    # Costume-variant art spec (per-shot): the most specific costume
+    # declaration wins over the scene override and the character's
+    # own costume/hat. Only keys the art spec determines are set.
+    if isinstance(costume_variant, dict) and costume_variant:
+        kwargs.update(costume_kwargs_for_art(costume_variant))
     return make_character(**kwargs)
 
 
@@ -2574,6 +2617,47 @@ def _graph_shot_events(scene_graph: dict | None
     return by_shot
 
 
+def _shot_visible_with_actors(base_visible, nodes, id_to_name,
+                            char_names, extra_names=()):
+    """A shot's staged cast: the scene cast plus every actor of the
+    shot's compiled events, plus ``extra_names`` (the shot's resolved
+    cue performer).
+
+    R24 (R23-D2): the scene's CHARACTERS list is an override for the
+    scene, not a veto on a shot's own events. A character with
+    compiled action events in a shot (SH03's Chú Sáu, waving) must be
+    staged in that shot even when the scene list omits them --
+    otherwise the events drive nobody and the shot renders the
+    subject's action with no subject. The same holds for a lead
+    shot's cue performer (R23-D1's fragment: actor Chú Sáu, no
+    events, cue 'wave'). The union is shot-scoped: the actor joins
+    only the shots whose events/cues name them, never the whole
+    scene. New actors append in char_names order so staging
+    positions stay deterministic. Unknown actor ids/names resolve
+    to nothing and are skipped; with no events and no extras the
+    base list is returned unchanged (legacy planning is
+    unaffected).
+    """
+    seen = set(base_visible)
+    extra = []
+    for node in nodes or []:
+        actor_id = node.get("actor_id")
+        name = None
+        if actor_id is not None:
+            name = id_to_name.get(str(actor_id))
+            if name is None and str(actor_id) in char_names:
+                name = str(actor_id)
+        if name and name not in seen and name not in extra:
+            extra.append(name)
+    for name in extra_names or []:
+        if name in char_names and name not in seen \
+                and name not in extra:
+            extra.append(str(name))
+    order = {n: i for i, n in enumerate(char_names)}
+    extra.sort(key=lambda n: order.get(n, len(order)))
+    return list(base_visible) + extra
+
+
 def _directive_event_span(nodes: list[dict]) -> float:
     """How long a directive's compiled events take to perform.
 
@@ -2777,6 +2861,15 @@ PACING_MERGE_MAX_TOTAL_SEC = 6.5
 _INSERT_SHOT_TYPES = frozenset(
     {"object_insert", "graphic_insert"})
 
+# R24 (R23-D1): shot types the pacing merge must never touch, in
+# either direction. Inserts frame a prop at a fixed duration, and an
+# extreme close-up frames one frozen crop: merging a 2.2 s fragment
+# into a 1.2 s ECU produced a 3.4 s shot whose action ended at ~f29
+# and whose crop loosened, with the fragment's actor/cues polluting
+# the record. Kept separate from _INSERT_SHOT_TYPES on purpose: the
+# render-time insert-idle rule must NOT start idling ECU gestures.
+_NO_MERGE_SHOT_TYPES = _INSERT_SHOT_TYPES | {"extreme_close_up"}
+
 # Round 9 (R2-C4): reach-without-grasp gestures. In an insert the
 # frozen crop amputates these into a disembodied frozen claw (EMIT ->
 # present_prop pinned at the reach limit inside the 5x crop, the hand
@@ -2832,8 +2925,8 @@ def _merge_short_shots(shots):
         mergeable = (
             dur < PACING_MERGE_MAX_SHORT_SEC
             and not shot.get("directive_shot_id")
-            and shot.get("shot_type") not in _INSERT_SHOT_TYPES
-            and prev.get("shot_type") not in _INSERT_SHOT_TYPES
+            and shot.get("shot_type") not in _NO_MERGE_SHOT_TYPES
+            and prev.get("shot_type") not in _NO_MERGE_SHOT_TYPES
             and shot.get("scene") == prev.get("scene")
             and shot.get("v1_location") == prev.get("v1_location")
             and set(shot.get("visible") or [])
@@ -3036,6 +3129,10 @@ def plan_shots(package: dict, timeline: list[dict],
     shots: list[dict] = []
     line_no = 0
     char_names = [str(c["name"]) for c in package["characters"]]
+    # R24 (R23-D2): compiled event nodes name actors by character id;
+    # the staged cast uses display names.
+    char_id_to_name = {str(c.get("id")): str(c["name"])
+                       for c in package["characters"] if c.get("id")}
     # First appearance: a character is visible only from the first
     # scene where they speak or act (a character who runs in during
     # scene 2 must not be standing in scene 1). Once introduced they
@@ -3257,11 +3354,12 @@ def plan_shots(package: dict, timeline: list[dict],
             for seg_idx, (cue, seg_directive, dur, dur_source) in \
                     enumerate(lead_shots):
                 seg_event_ids: list[str] = []
+                seg_nodes: list[dict] = []
                 if seg_directive and seg_directive.get("shot_id"):
+                    seg_nodes = graph_events.get(
+                        str(seg_directive["shot_id"]), [])
                     seg_event_ids = [
-                        str(n.get("action_id"))
-                        for n in graph_events.get(
-                            str(seg_directive["shot_id"]), [])]
+                        str(n.get("action_id")) for n in seg_nodes]
                 actor = action_actor(scene.get("action_text", ""),
                                      [cue] if cue else cues, char_names) \
                     if cue else None
@@ -3286,6 +3384,18 @@ def plan_shots(package: dict, timeline: list[dict],
                         + "scripted movement requested; the renderer "
                         "executes static until scripted execution "
                         "lands (§5.3)")
+                # R24 (R23-D2/D1): stage the shot's event actors and,
+                # for non-insert shots, its cue performer -- otherwise
+                # the cue drives nobody visible. Inserts/ECUs frame
+                # the prop, never the performer, so the performer
+                # stays out of their cast (the ECU crop is computed
+                # from the staged cast; adding the performer would
+                # loosen it).
+                _seg_extra = [actor] if (
+                    actor and st not in _NO_MERGE_SHOT_TYPES) else []
+                seg_visible = _shot_visible_with_actors(
+                    visible, seg_nodes, char_id_to_name, char_names,
+                    extra_names=_seg_extra)
                 if cue in LOCOMOTION_CUES:
                     # Direction toward the other visible character
                     # (staging order mirrors the renderer); +1 when
@@ -3294,15 +3404,17 @@ def plan_shots(package: dict, timeline: list[dict],
                     # could not resolve a name (first-person text).
                     # Recorded for A-S4: direction changes happen
                     # only at cuts between shots.
-                    _actor = actor or (visible[0] if visible else None)
+                    _actor = actor or (seg_visible[0]
+                                     if seg_visible else None)
                     if _actor is None:
                         _dir = None
                     else:
-                        _a_idx = visible.index(_actor) \
-                            if _actor in visible else 0
-                        _others = [n for n in visible if n != _actor]
+                        _a_idx = seg_visible.index(_actor) \
+                            if _actor in seg_visible else 0
+                        _others = [n for n in seg_visible
+                                   if n != _actor]
                         if _others:
-                            _o_idx = visible.index(_others[0])
+                            _o_idx = seg_visible.index(_others[0])
                             _dir = 1 if STAGING_X[
                                 _o_idx % len(STAGING_X)] > STAGING_X[
                                 _a_idx % len(STAGING_X)] else -1
@@ -3338,7 +3450,7 @@ def plan_shots(package: dict, timeline: list[dict],
                     "scene_cues": cues,
                     "actor": actor,
                     "action_text": scene.get("action_text", ""),
-                    "visible": list(visible),
+                    "visible": list(seg_visible),
                     "shot_type": st,
                     "shot_type_source": st_source,
                     "camera_movement": movement_v,
@@ -3459,11 +3571,15 @@ def plan_shots(package: dict, timeline: list[dict],
             # the unified timeline carries each event once, by time).
             # Cue filtering stays with the stage-2b semantic pass.
             line_event_ids: list[str] = []
+            line_nodes: list[dict] = []
             if directive and directive.get("shot_id"):
+                line_nodes = graph_events.get(
+                    str(directive["shot_id"]), [])
                 line_event_ids = [
-                    str(n.get("action_id"))
-                    for n in graph_events.get(
-                        str(directive["shot_id"]), [])]
+                    str(n.get("action_id")) for n in line_nodes]
+            # R24 (R23-D2): stage the shot's event actors.
+            line_visible = _shot_visible_with_actors(
+                visible, line_nodes, char_id_to_name, char_names)
             is_twist_line = bool(twist_text) \
                 and line_no == total_lines \
                 and line.get("text", "").strip() == twist_text
@@ -3475,7 +3591,7 @@ def plan_shots(package: dict, timeline: list[dict],
                     st, st_source = st0, st0_source
                 else:
                     st = _progression_type(
-                        seg_idx, n_seg, cues, len(visible),
+                        seg_idx, n_seg, cues, len(line_visible),
                         expr_non_neutral, prev_type,
                         active_prop is not None)
                     st_source = "progression"
@@ -3520,7 +3636,7 @@ def plan_shots(package: dict, timeline: list[dict],
                     "segment_count": n_seg,
                     "action_cues": cues,
                     "scene_cues": cues,
-                    "visible": list(visible),
+                    "visible": list(line_visible),
                     "shot_type": st,
                     "shot_type_source": st_source,
                     "camera_movement": movement_v,
@@ -3783,6 +3899,30 @@ def plan_shots(package: dict, timeline: list[dict],
             _used.add(_side)
             _s["viewpoint_azimuth_side"] = _side
         _prev_sig, _prev_type = _sig, _s["shot_type"]
+    # Costume-variant attachment (costume system): every shot
+    # carries the resolved art spec per character for its directive
+    # shot id (scene-start state when a shot has no directive id --
+    # a merged fragment belongs to its predecessor's span). Shots
+    # render the variant through map_character; packages without
+    # costume variants get no key and render exactly as before.
+    _costume_plan = resolve_package_costumes(package)
+    if _costume_plan["by_name"]:
+        _scene_first: dict = {}
+        for _d in package.get("shot_directives") or []:
+            if isinstance(_d, dict) and _d.get("shot_id"):
+                _scene_first.setdefault(_d.get("scene"), _d["shot_id"])
+        for _s in shots:
+            _sid = _s.get("directive_shot_id") \
+                or _scene_first.get(_s.get("scene"))
+            if not _sid:
+                continue
+            _per_name = {}
+            for _name, _by_shot in _costume_plan["by_name"].items():
+                _art = _by_shot.get(_sid)
+                if _art:
+                    _per_name[_name] = _art
+            if _per_name:
+                _s["costume_variants"] = _per_name
     return shots
 def _font(size: int, bold: bool = False):
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
@@ -5342,6 +5482,12 @@ def _sequence_fns(windows, overlays, idle_fn, blocks=()):
     ANOTHER character's pair fn (a handover): the base fn is skipped
     there so it cannot overwrite the pair fn's pose. With no windows
     and no block, ``idle_fn`` runs.
+
+    Round 25 (R24-D2): a window fn carrying ``_release_after``
+    (seconds) is a TRANSIENT gesture (the wave): instead of freezing
+    at its end pose, it keeps advancing into its release tail for up
+    to that long past the window end, then freezes at the released
+    pose. Fns without the marker behave exactly as before.
     """
     ordered = sorted(windows, key=lambda w: (w[0], w[1]))
     overlay_list = sorted(overlays, key=lambda w: (w[0], w[1]))
@@ -5358,14 +5504,23 @@ def _sequence_fns(windows, overlays, idle_fn, blocks=()):
                             chosen = (active_fn, 0.0)
                         else:
                             pstart, pend, pfn = ordered[i - 1]
-                            chosen = (pfn, pend - pstart)
+                            _rel = float(
+                                getattr(pfn, "_release_after", 0.0)
+                                or 0.0)
+                            chosen = (pfn, min(
+                                t - pstart,
+                                (pend - pstart) + _rel))
                         break
                     if t < end:
                         chosen = (active_fn, t - start)
                         break
                 if chosen is None:
                     start, end, active_fn = ordered[-1]
-                    chosen = (active_fn, end - start)
+                    _rel = float(
+                        getattr(active_fn, "_release_after", 0.0)
+                        or 0.0)
+                    chosen = (active_fn, min(
+                        t - start, (end - start) + _rel))
                 chosen[0](chosen[1])
             elif idle_fn is not None:
                 idle_fn(t)
@@ -5400,7 +5555,17 @@ def _walk_direction(ctx, event):
 
 
 _LOCOMOTION_STEP_PX = {"walk_to": 320.0, "run_to": 380.0,
-                       "walk_mud": 300.0, "charge": 380.0}
+                       "walk_mud": 300.0, "charge": 380.0,
+                       # Round 27 (action phase 2): mover steps in
+                       # staging px, shared by _event_fn and the
+                       # swept replay below. step_back is PER STEP
+                       # (params["steps"] multiplies it, in both
+                       # places -- the replay must match the render).
+                       "jump_leap": 260.0, "somersault": 240.0,
+                       "roll_tumble": 220.0, "climb_steps": 200.0,
+                       "fly_hover": 340.0, "ride_prop": 340.0,
+                       "step_back": 90.0, "stagger_walk": 240.0,
+                       "lead_walk": 320.0, "surround_stance": 200.0}
 
 
 def _swept_x_for_actor(windows, start_x, direction):
@@ -5433,9 +5598,27 @@ def _swept_x_for_actor(windows, start_x, direction):
             _lo = min(_lo, _pos - 90.0)
             _hi = max(_hi, _pos + 90.0)
             continue
+        if _rp.get("primitive") == "hit_react":
+            # Round 27: a travelling knockback shoves the root
+            # away from the attacker and HOLDS the displacement.
+            # The replay cannot know the attacker position, so
+            # widen both bounds by the knockback and leave _pos
+            # (the dodge precedent above).
+            _kb = float((_rp.get("params") or {}).get(
+                "knockback_px", 0.0) or 0.0)
+            if _kb:
+                _lo = min(_lo, _pos - _kb)
+                _hi = max(_hi, _pos + _kb)
+            continue
         _step = _LOCOMOTION_STEP_PX.get(_rp.get("primitive"))
         if _step is None:
             continue
+        if _rp.get("primitive") == "step_back":
+            # Per-step distance: the compiler's steps param (1 for
+            # STEP_BACK, 3 for RETREAT) multiplies the 90 px step,
+            # exactly as _event_fn computes to_x.
+            _step = _step * max(
+                1, int((_rp.get("params") or {}).get("steps", 1)))
         _d = direction
         if ((_rp.get("params") or {}).get("retreat")):
             _d = -_d
@@ -5443,6 +5626,35 @@ def _swept_x_for_actor(windows, start_x, direction):
         _lo = min(_lo, _pos)
         _hi = max(_hi, _pos)
     return _lo, _hi
+
+
+def _shrink_scale_at(windows, now, floor=0.15):
+    """Drawn scale for a prop with SHRINK_PROP windows at absolute
+    time ``now``: 1.0 before the first window, easing to ``floor``
+    across each window, held at ``floor`` after (Round 27)."""
+    scale = 1.0
+    for (s, e) in sorted(windows):
+        if now < s:
+            break
+        if now <= e:
+            u = (now - s) / max(e - s, 1e-6)
+            return scale + (floor - scale) * smoothstep(u)
+        scale = floor
+    return scale
+
+
+_SPIN_REVOLUTIONS = 3.5
+
+
+def _spin_angle_at(windows, now):
+    """Drawn rotation in degrees for a prop with SPIN_PROP windows
+    at absolute time ``now``: 3.5 revolutions across each window,
+    None outside (the prop draws upright -- Round 27)."""
+    for (s, e) in sorted(windows):
+        if s <= now <= e:
+            u = (now - s) / max(e - s, 1e-6)
+            return 360.0 * _SPIN_REVOLUTIONS * u
+    return None
 
 
 _HEAD_LEAN_ALLOWANCE_FRAC = 0.09
@@ -5649,9 +5861,22 @@ def _event_fn(primitive, params, event, ctx, window_dur):
     dur = max(0.05, float(window_dur))
 
     def _target():
+        # Reference pop-up aim: POINT events synthesized for a
+        # pop-up carry the marker as target_id / contact point.
+        # The aim point is the card edge nearest the speaker,
+        # solved once per shot (ctx["popup_aim"]). Without a card
+        # the chain below applies (the synthesis guards make
+        # that unreachable, but the fallback stays honest).
+        if ctx.get("popup_aim") is not None:
+            if event.get("target_id") == POPUP_TARGET_MARKER:
+                return ctx["popup_aim"]
+            for cp in event.get("contact_points") or []:
+                if cp.get("target_id") == POPUP_TARGET_MARKER:
+                    return ctx["popup_aim"]
         if primitive not in ("punch", "kick", "slash", "thrust",
                              "throw_prop", "fire_ranged", "dodge",
-                             "hit_react"):
+                             "hit_react", "headbutt", "push_shove",
+                             "grapple_clinch", "immobilize_cast"):
             pid = event.get("prop_id")
             if pid and str(pid) in ctx["rests"]:
                 return ctx["rests"][str(pid)]
@@ -5840,9 +6065,135 @@ def _event_fn(primitive, params, event, ctx, window_dur):
         return charge(char, from_x, to_x, dur, ground_y)
     if primitive == "hit_react":
         # target_id is the attacker (the compiler's pairing); the
-        # reaction leans away from the attacker's x.
+        # reaction leans away from the attacker's x. Round 27: a
+        # paired knockback_px travels -- the staging tracker moves
+        # by the same amount so chained events start where the
+        # shoved body ended (the primitive holds the displacement).
         _ax, _ay = _target()
-        return hit_react(char, dur, from_x=_ax)
+        _kb = float(params.get("knockback_px", 0.0) or 0.0)
+        if _kb:
+            _away = 1 if ctx["pos"]["x"] >= _ax else -1
+            ctx["pos"]["x"] = ctx["pos"]["x"] + _away * _kb
+        return hit_react(char, dur, from_x=_ax, knockback_px=_kb)
+    # Round 27 (action phase 2): movers travel the
+    # _LOCOMOTION_STEP_PX distance along the shot direction (a
+    # retreat flips it, matching _walk_direction and the swept
+    # replay); step_back multiplies its 90 px step by the
+    # compiler's steps param. All movers update ctx["pos"].
+    if primitive in ("jump_leap", "somersault", "roll_tumble",
+                     "climb_steps", "fly_hover", "ride_prop",
+                     "stagger_walk", "lead_walk", "surround_stance"):
+        _movers = {"jump_leap": jump_leap, "somersault": somersault,
+                   "roll_tumble": roll_tumble,
+                   "climb_steps": climb_steps, "fly_hover": fly_hover,
+                   "ride_prop": ride_prop,
+                   "stagger_walk": stagger_walk, "lead_walk": lead_walk,
+                   "surround_stance": surround_stance}
+        from_x = ctx["pos"]["x"]
+        to_x = from_x + _LOCOMOTION_STEP_PX[primitive] * _walk_direction(
+            ctx, event)
+        ctx["pos"]["x"] = to_x
+        return _movers[primitive](char, from_x, to_x, dur, ground_y)
+    if primitive == "step_back":
+        from_x = ctx["pos"]["x"]
+        _steps = max(1, int(params.get("steps", 1)))
+        to_x = from_x + _LOCOMOTION_STEP_PX["step_back"] * _steps \
+            * _walk_direction(ctx, event)
+        ctx["pos"]["x"] = to_x
+        return step_back(char, from_x, to_x, dur, ground_y)
+    # Round 27: target-aimed beats. headbutt/push_shove/
+    # grapple_clinch/immobilize_cast aim at the character (the
+    # _target chain skips the prop rest for them, like the
+    # strikes); the rest aim at the prop rest / contact point /
+    # target head like the other hand primitives.
+    if primitive == "headbutt":
+        return headbutt(char, _target(), dur)
+    if primitive == "push_shove":
+        return push_shove(char, _target(), dur, hand=hand)
+    if primitive == "grab_hold":
+        return grab_hold(char, _target(), dur, hand=hand)
+    if primitive == "grapple_clinch":
+        return grapple_clinch(char, _target(), dur, hand=hand)
+    if primitive == "immobilize_cast":
+        return immobilize_cast(char, _target(), dur, hand=hand)
+    if primitive == "tap_target":
+        return tap_target(char, _target(), dur, hand=hand,
+                          count=params.get("count", 1))
+    if primitive == "gentle_touch":
+        return gentle_touch(char, _target(), dur, hand=hand,
+                            style=params.get("style", "touch"))
+    if primitive == "trace_mark":
+        return trace_mark(char, _target(), dur, hand=hand)
+    if primitive == "examine_lean":
+        return examine_lean(char, _target(), dur)
+    if primitive == "gesture_hand":
+        return gesture_hand(char, _target(), dur, hand=hand)
+    if primitive == "slide_prop":
+        return slide_prop(char, _target(), dur, hand=hand)
+    if primitive == "pour_liquid":
+        return pour_liquid(char, _target(), dur, hand=hand)
+    if primitive == "grind_mortar":
+        return grind_mortar(char, _target(), dur, hand=hand)
+    if primitive == "stir_pot":
+        return stir_pot(char, _target(), dur, hand=hand)
+    if primitive == "shrink_prop":
+        return shrink_prop(char, _target(), dur, hand=hand)
+    # Round 27: in-place beats. The ground_y beats plant feet
+    # against the shot ground; the rest hold the root.
+    if primitive == "trip_stumble":
+        return trip_stumble(char, dur, ground_y)
+    if primitive == "fall_down":
+        return fall_down(char, dur, ground_y)
+    if primitive == "bow_pose":
+        return bow_pose(char, dur)
+    if primitive == "kneel_pose":
+        return kneel_pose(char, dur, ground_y)
+    if primitive == "fold_arms":
+        return fold_arms(char, dur)
+    if primitive == "hands_on_hips":
+        return hands_on_hips(char, dur)
+    if primitive == "laugh_shake":
+        return laugh_shake(char, dur)
+    if primitive == "cry_shake":
+        return cry_shake(char, dur)
+    if primitive == "lie_down":
+        return lie_down(char, dur, ground_y)
+    if primitive == "cheer_jump":
+        return cheer_jump(char, dur, ground_y)
+    if primitive == "read_pose":
+        return read_pose(char, dur, hand=hand)
+    if primitive == "count_fingers":
+        return count_fingers(char, dur, hand=hand)
+    if primitive == "adjust_clothing":
+        return adjust_clothing(char, dur)
+    if primitive == "regain_balance":
+        return regain_balance(char, dur)
+    if primitive == "swallow":
+        return swallow(char, dur)
+    if primitive == "flip_hand":
+        return flip_hand(char, dur, hand=hand)
+    if primitive == "eat_cycle":
+        return eat_cycle(char, dur, hand=hand)
+    if primitive == "drink_cycle":
+        return drink_cycle(char, dur, hand=hand)
+    if primitive == "sweep_floor":
+        return sweep_floor(char, dur, ground_y, hand=hand)
+    if primitive == "groom_self":
+        return groom_self(char, dur,
+                          zone=params.get("zone", "back"),
+                          motion=params.get("motion", "scratch"))
+    if primitive == "transform_flash":
+        return transform_flash(char, dur)
+    if primitive == "vanish_fade":
+        return vanish_fade(char, dur)
+    if primitive == "appear_fade":
+        return appear_fade(char, dur)
+    if primitive == "spin_prop":
+        return spin_prop(char, dur, hand=hand)
+    if primitive == "grappled_hold":
+        return grappled_hold(char, dur)
+    if primitive == "freeze_hold":
+        return freeze_hold(char, dur)
     if primitive == "present_prop":
         # Light-payoff pose: the prop is presented steady at chest
         # height while the renderer paints the burst on it. hand
@@ -6146,6 +6497,26 @@ def _box_in_or_out(box, rect):
     if sr <= l or sl >= r or sb <= t or st >= b:
         return True
     return False
+
+
+def _box_fully_in(box, rect):
+    """True when a standing box is fully inside the crop rect.
+
+    Round 25 (R24-D1): the partner-preservation gate for the
+    reaction face-floor refit. Same bare 2px-inset containment
+    as the "in" branch of _box_in_or_out (deliberately NOT the
+    composition margins of safe_frame's _other_status -- see
+    _box_in_or_out). A head that was fully visible in the first
+    fit must stay fully visible in the refit; otherwise the
+    refit spends the partner for a few face pixels (Loop 02
+    #23: Ba Tu fully out, was a two-shot, +16px delivered).
+    """
+    l, t, r, b = (float(v) for v in rect)
+    sl = float(box["cx"]) - float(box["half_w"])
+    sr = float(box["cx"]) + float(box["half_w"])
+    st, sb = float(box["head_y"]), float(box["foot_y"])
+    return (sl >= l + 2.0 and sr <= r - 2.0
+            and st >= t + 2.0 and sb <= b - 2.0)
 
 
 def _deferred_insert_shot(shot, shot_events):
@@ -6512,6 +6883,30 @@ def _top_accessory_frac(char) -> float:
     return frac
 
 
+def _half_width_px(gh: float, char) -> float:
+    """Half the drawn silhouette width at head height, in px.
+
+    R24: frame-margin checks must cover the drawn silhouette, not
+    just the head circle -- the horizontal mirror of
+    _top_accessory_frac. A straw hat's brim reaches 1.62r and other
+    hats' brim lines 1.15r (draw code, character_art), so a hatted
+    character the head-only width passed lost their brim at the
+    frame edge (Loop 02 fragment: Chú Sáu's straw brim clipped
+    after the dressing push moved him 0.2 left). ``char`` is a
+    package character dict or a Stickman (or None: head-only
+    width). Used at every frame-margin check that moves or fits
+    characters; neighbour-gap math keeps the head-only width
+    (brims may overlap in depth without clipping the frame).
+    """
+    hw = max(0.34 * gh / 2.0 + 20.0, 0.15 * gh)
+    hat = _trait_value(char, "hat") if char is not None else None
+    if hat == "straw":
+        hw = max(hw, 1.62 * (0.34 * gh / 2.0))
+    elif hat and hat != "none":
+        hw = max(hw, 1.15 * (0.34 * gh / 2.0))
+    return hw
+
+
 def _render_shot(args: dict) -> dict:
     """One shot -> PNG frames (+ optional single still). Top-level so
     multiprocessing can pickle it. Pure in the shot: every boundary
@@ -6625,6 +7020,7 @@ def _render_shot(args: dict) -> dict:
     if _visible is None:
         _visible = [str(c["name"]) for c in package["characters"]]
     _costume_overrides = shot.get("costume_overrides") or {}
+    _costume_variants = shot.get("costume_variants") or {}
     _char_by_name = {str(c["name"]): (i, c)
                      for i, c in enumerate(package["characters"])}
     names = [n for n in _char_by_name if n in _visible]
@@ -6717,6 +7113,45 @@ def _render_shot(args: dict) -> dict:
     (_per_actor, _shot_events, _face_keyframes, _blink_times,
      _id_to_name, _name_to_id) = _shot_action_events(
          package, shot, duration)
+    # Round 27: prop scale/spin tracks from SHRINK_PROP / SPIN_PROP
+    # events. transform_at has no scale, so the shrink scale lives
+    # here: a shrink window lerps the prop 1.0 -> 0.15 and HOLDS
+    # 0.15 to the shot end (a pocketed prop stops drawing, so the
+    # hold never outlives visibility). A spin window overrides
+    # the drawn angle with 3.5 revolutions. Both are read by the
+    # two prop draw loops in _build_frame (absolute time, _t0+t).
+    # An event without a resolved prop_id gets no track: the hand
+    # gesture carries the beat alone (honest fallback).
+    _prop_shrink_windows: dict[str, list] = {}
+    _prop_spin_windows: dict[str, list] = {}
+    for _ev in _shot_events:
+        _pid = _ev.get("prop_id")
+        if not _pid:
+            continue
+        _atype = str(_ev.get("action_type", "")).upper()
+        _win = (float(_ev.get("start_time", 0.0)),
+                float(_ev.get("end_time", 0.0)))
+        if _atype == "SHRINK_PROP":
+            _prop_shrink_windows.setdefault(str(_pid), []).append(_win)
+        elif _atype == "SPIN_PROP":
+            _prop_spin_windows.setdefault(str(_pid), []).append(_win)
+    # Round 26: phrase-gated lip sync, computed once per shot.
+    # The speech envelope used to run one unbroken sine across the
+    # whole line (no closures between phrases -- the mechanical
+    # flap). Phrase spans come from the line text + the measured
+    # voice duration (real data, no invented word timings); the
+    # existing word-gating in speech_mouth_envelope closes the
+    # mouth between phrases. Single-phrase lines keep the exact
+    # ungated behaviour. _build_frame closes over this.
+    _mouth_segments = []
+    if shot.get("kind") in ("narration", "dialogue"):
+        _voice_dur = float(shot.get("voice_duration", duration))
+        _mouth_segments = [{
+            "start": 0.0,
+            "end": _voice_dur,
+            "words": phrase_spans(
+                str(shot.get("text") or ""), _voice_dur),
+        }]
     _t0 = float(shot.get("start_sec", 0.0))
     # Round 8 (R4-A5): micro-saccade seeds, one per character per
     # RENDERED shot -- the same seed-base scheme as the ambient
@@ -7119,7 +7554,9 @@ def _render_shot(args: dict) -> dict:
         for _s, _e, _ev in _per_actor.get(_n, []):
             _pose = _ev.get("required_pose") or {}
             if _pose.get("primitive") not in ("punch", "kick",
-                                              "slash", "thrust"):
+                                              "slash", "thrust",
+                                              "headbutt", "push_shove",
+                                              "grapple_clinch"):
                 continue
             _tid = _ev.get("target_id")
             if _tid is None or str(_tid) not in _cb_id_to_name:
@@ -7461,7 +7898,9 @@ def _render_shot(args: dict) -> dict:
                 base_scale=char_scales[_n])
             if _gh <= 0:
                 continue
-            _hw = max(0.34 * _gh / 2.0 + 20.0, 0.15 * _gh)
+            _hw = _half_width_px(
+                _gh, _char_by_name[_n][1]
+                if _n in _char_by_name else None)
             if not (40.0 + _hw <= _gx <= W - 40.0 - _hw):
                 _all_fit = False
                 break
@@ -7551,7 +7990,9 @@ def _render_shot(args: dict) -> dict:
                 _ngx, _ngy, _ngh = char_metrics(
                     shot_cam, world_xs[_b], world_zs[_b],
                     base_scale=char_scales[_b])
-                _nhw = max(0.34 * _ngh / 2.0 + 20.0, 0.15 * _ngh)
+                _nhw = _half_width_px(
+                    _ngh, _char_by_name[_b][1]
+                    if _b in _char_by_name else None)
                 if not (40.0 + _nhw <= _ngx <= W - 40.0 - _nhw):
                     world_xs[_b] -= _dir * 0.1
                     _blocked = True
@@ -7690,8 +8131,9 @@ def _render_shot(args: dict) -> dict:
                     _ngx, _ngy, _ngh = char_metrics(
                         shot_cam, world_xs[_m], world_zs[_m],
                         base_scale=char_scales[_m])
-                    _nhw = max(0.34 * _ngh / 2.0 + 20.0,
-                               0.15 * _ngh)
+                    _nhw = _half_width_px(
+                        _ngh, _char_by_name[_m][1]
+                        if _m in _char_by_name else None)
                     if not (40.0 + _nhw <= _ngx
                             <= W - 40.0 - _nhw):
                         world_xs[_m] -= _dir * 0.1
@@ -7856,8 +8298,9 @@ def _render_shot(args: dict) -> dict:
                             shot_cam, _cand, world_zs[_n],
                             base_scale=char_scales[_n])
                         _cgh = _cgh * _drawn_factors.get(_n, 1.0)
-                        _chw = max(0.34 * _cgh / 2.0 + 20.0,
-                                   0.15 * _cgh)
+                        _chw = _half_width_px(
+                            _cgh, _char_by_name[_n][1]
+                            if _n in _char_by_name else None)
                         if not (40.0 + _chw <= _cgx
                                 <= W - 40.0 - _chw):
                             continue
@@ -7938,6 +8381,7 @@ def _render_shot(args: dict) -> dict:
         _i, _c = _char_by_name[n]
         chars[n] = map_character(
             _c, _i, costume_override=_costume_overrides.get(n),
+            costume_variant=_costume_variants.get(n),
             height_px=char_heights[n])
     # F6: the bus shows only when this shot stages a boarding
     # (_shot_has_bus: shot-level cues or a compiled BOARD event).
@@ -8255,7 +8699,24 @@ def _render_shot(args: dict) -> dict:
                     _other_names, _other_boxes)
                     if not _box_in_or_out(
                         _box, _frozen_crop_b["crop_rect"])]
-                if _face_px_b > _face_px and not _clipped:
+                # Round 25 (R24-D1): fully-out satisfies the
+                # R23 gate, but a refit that drops a head that
+                # was fully visible in the first fit destroys
+                # the shot's composition (Loop 02 #23: the
+                # two-shot becomes a solo for +16px delivered).
+                # The refit is kept only when every other head
+                # fully inside the first fit's crop stays fully
+                # inside the refit crop. Heads already out (or
+                # straddling) in the first fit impose no
+                # constraint.
+                _dropped = [n for n, _box in zip(
+                    _other_names, _other_boxes)
+                    if _box_fully_in(
+                        _box, _frozen_crop_a["crop_rect"])
+                    and not _box_fully_in(
+                        _box, _frozen_crop_b["crop_rect"])]
+                if (_face_px_b > _face_px and not _clipped
+                        and not _dropped):
                     _frozen = (_safe_shot_b, _safe_focus_b,
                                _frozen_crop_b)
                     _crop_notes = _notes_b
@@ -8266,6 +8727,11 @@ def _render_shot(args: dict) -> dict:
                     _reaction_face_floor.update({
                         "rejected": "partial_other_heads",
                         "clipped": _clipped,
+                        "face_px_refit": round(_face_px_b, 1)})
+                elif _dropped:
+                    _reaction_face_floor.update({
+                        "rejected": "dropped_visible_partner",
+                        "dropped": _dropped,
                         "face_px_refit": round(_face_px_b, 1)})
     # The frozen crop rect the FG passes target (None for
     # object_insert / ECU prop-action: the crop defers to
@@ -8543,6 +9009,76 @@ def _render_shot(args: dict) -> dict:
     _direction = 1
     if actor is not None and other is not None:
         _direction = 1 if staging[other] > staging[actor] else -1
+    # ---- Reference pop-up card (crawl feature) ----------------------
+    # At most one card per shot, from package["reference_popups"],
+    # matched by render index (both render entry points set
+    # shot["index"]). The card image is loaded + framed ONCE per
+    # shot; the frame loop only scales/fades it. No image, no
+    # speaker on screen, or no window -> no card and no aim point
+    # (the POINT-event synthesis has the same guards, so the two
+    # can never disagree about whether a card exists). A corrupt
+    # image degrades to no card, never a failed shot.
+    _popup_card = None
+    _popup_aim = None
+    _popup_win = None
+    _popup_for_shot = None
+    for _pp in package.get("reference_popups") or []:
+        if _pp.get("shot_index") == shot.get("index") \
+                and _pp.get("image_path"):
+            _popup_for_shot = _pp
+            break
+    if _popup_for_shot is not None and speaker in joints0:
+        _popup_win = _popup_window(
+            str(shot.get("text") or ""),
+            float(shot.get("voice_duration", duration)),
+            str(_popup_for_shot.get("trigger") or ""), duration)
+    if _popup_for_shot is not None and _popup_win is not None:
+        try:
+            _photo = Image.open(
+                _popup_for_shot["image_path"]).convert("RGB")
+            _speaker_cx = float(joints0[speaker]["hip"][0])
+            _aspect = _photo.width / max(_photo.height, 1)
+            # Occlusion-aware placement: staged head centers
+            # (radius = head_ratio 0.34 * H / 2) so the card
+            # never hides a face when a free side exists.
+            _heads = []
+            for _n in names:
+                _hj = joints0[_n]["head"]
+                _heads.append((float(_hj[0]), float(_hj[1]),
+                               0.17 * float(chars[_n].H)))
+            _rect = _popup_card_rect(W, H, _speaker_cx, _aspect,
+                                     head_points=_heads)
+            _rw, _rh = _rect[2] - _rect[0], _rect[3] - _rect[1]
+            _pad, _shadow, _radius = 14, 16, 18
+            _photo = _photo.resize((_rw, _rh), Image.LANCZOS)
+            _card = Image.new(
+                "RGBA",
+                (_rw + 2 * _pad + _shadow, _rh + 2 * _pad + _shadow),
+                (0, 0, 0, 0))
+            _sh = Image.new("RGBA", _card.size, (0, 0, 0, 0))
+            _sd = ImageDraw.Draw(_sh)
+            _sd.rounded_rectangle(
+                [_pad + _shadow, _pad + _shadow,
+                 _pad + _shadow + _rw, _pad + _shadow + _rh],
+                radius=_radius, fill=(0, 0, 0, 110))
+            _card.alpha_composite(
+                _sh.filter(ImageFilter.GaussianBlur(8)))
+            _cd = ImageDraw.Draw(_card)
+            _cd.rounded_rectangle(
+                [_pad, _pad, _pad + _rw, _pad + _rh],
+                radius=_radius, fill=(255, 255, 255, 255),
+                outline=(120, 120, 120, 255), width=2)
+            _card.paste(_photo, (_pad, _pad))
+            _popup_card = {
+                "image": _card,
+                "cx": _rect[0] - _pad + _card.width / 2.0,
+                "cy": _rect[1] - _pad + _card.height / 2.0,
+            }
+            _popup_aim = _popup_aim_point(_rect, _speaker_cx)
+        except Exception:
+            _popup_card = None
+            _popup_aim = None
+            _popup_win = None
     _anchors = {n: _furniture_anchors(
         _env_pkg, shot_cam, (W, H), staging[n], ground_ys[n],
         chars[n].H, facings[n]) for n in names}
@@ -8829,6 +9365,7 @@ def _render_shot(args: dict) -> dict:
             "joints0": joints0, "id_to_name": _id_to_name,
             "lock_anchor": _lock_anchors.get(_name),
             "name_to_id": _name_to_id,
+            "popup_aim": _popup_aim,
         }
 
     if _per_actor:
@@ -9491,8 +10028,16 @@ def _render_shot(args: dict) -> dict:
                         if d[5] != "WORLD_STATIC"]
         for (_pid, _dx, _dy, _dkind, _open_u, _st, _tip) \
                 in _behind_draws:
-            _draw_prop(d, _dx, _dy, kind=_dkind, open_u=_open_u,
-                       tip=_tip)
+            # Round 27: a shrunk prop stays small at rest too.
+            _scale = _shrink_scale_at(
+                _prop_shrink_windows.get(str(_pid), ()), _t0 + t)
+            if _scale < 1.0:
+                _fw, _fh = geometry_footprint(_dkind)
+                _draw_prop(d, _dx, _dy, kind=_dkind, open_u=_open_u,
+                           tip=_tip, w=_fw * _scale, h=_fh * _scale)
+            else:
+                _draw_prop(d, _dx, _dy, kind=_dkind, open_u=_open_u,
+                           tip=_tip)
             if _pid in _crack_now:
                 _fw, _fh = geometry_footprint(_dkind)
                 _alpha = int(220 * _crack_now[_pid])
@@ -9673,9 +10218,7 @@ def _render_shot(args: dict) -> dict:
                 _mouth = 0.0
                 if n == shot.get("speaker") and shot["kind"] in (
                         "narration", "dialogue"):
-                    _mouth = speech_mouth_envelope(
-                        t, [{"start": 0.0, "end": float(
-                            shot.get("voice_duration", duration))}])
+                    _mouth = speech_mouth_envelope(t, _mouth_segments)
                 if _params is not None or _blink_mult < 1.0 \
                         or _mouth > _base_params.get("mouth_open", 0.0):
                     if _params is None:
@@ -9732,8 +10275,24 @@ def _render_shot(args: dict) -> dict:
             # else keeps the pose-derived view (shot-level default).
             _view = "back" if n == _ots_listener \
                 else resolve_view(ch, default=_shot_view)
+            # Round 27: vanish/appear -- the fade primitives drive
+            # the pose key ``vanish_u``; a fading character is
+            # drawn on a temp full-frame layer whose alpha is
+            # scaled by (1 - vanish_u), then pasted. Characters
+            # are fresh per shot, so a vanish never leaks across
+            # shots; within a shot the key persists until an
+            # appear (vanished stays vanished). vanish_u <= 0.001
+            # draws directly (pixel-identical to before).
+            _vanish = min(1.0, max(0.0, float(
+                ch.pose.get("vanish_u", 0.0) or 0.0)))
+            _vlayer = None
+            if _vanish > 0.001:
+                _vlayer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+                _draw_target = ImageDraw.Draw(_vlayer, "RGBA")
+            else:
+                _draw_target = d
             joints_now[n] = draw_character_v4(
-                d, ch,
+                _draw_target, ch,
                 expression=(_expr_params
                             if _expr_params is not None else expr),
                 view=_view, gaze=_gaze,
@@ -9741,6 +10300,12 @@ def _render_shot(args: dict) -> dict:
                 ground_kind=((_env_fitted or {}).get("ground")
                             or {}).get("kind"),
                 elevation_deg=_char_elev_deg)
+            if _vlayer is not None:
+                _alpha = _vlayer.getchannel("A").point(
+                    lambda a: int(a * (1.0 - _vanish)))
+                _vlayer.putalpha(_alpha)
+                img.paste(_vlayer, (0, 0), _vlayer)
+                d = ImageDraw.Draw(img, "RGBA")
         if fg_layer is not None:
             # Foreground boxes occlude the characters behind them.
             img.paste(fg_layer, (0, 0), fg_layer)
@@ -9810,8 +10375,46 @@ def _render_shot(args: dict) -> dict:
                             if _holder else None
                         if _m is not None and _m[2] > 0:
                             _pw = _ph = 0.34 * float(_m[2])
-                    _draw_prop(d, _dx, _dy, kind=_dkind, open_u=_open_u,
-                               tip=_tip, w=_pw, h=_ph)
+                    # Round 27: shrink scale + spin override. The
+                    # scale multiplies the drawn size (the shield
+                    # override included); the spin draws the prop
+                    # on a temp layer and rotates it about its
+                    # centre (_draw_prop has no angle). The tip is
+                    # dropped for the spin draw: it is a screen-
+                    # space point, and the rotation IS the spin.
+                    _scale = _shrink_scale_at(
+                        _prop_shrink_windows.get(str(_pid), ()),
+                        _t0 + t)
+                    _spin = _spin_angle_at(
+                        _prop_spin_windows.get(str(_pid), ()),
+                        _t0 + t)
+                    if _scale < 1.0:
+                        _fw, _fh = geometry_footprint(_dkind)
+                        _pw = (_pw if _pw is not None else _fw) * _scale
+                        _ph = (_ph if _ph is not None else _fh) * _scale
+                    if _spin is None:
+                        _draw_prop(d, _dx, _dy, kind=_dkind,
+                                   open_u=_open_u, tip=_tip,
+                                   w=_pw, h=_ph)
+                    else:
+                        _fw, _fh = geometry_footprint(_dkind)
+                        _ww = _pw if _pw is not None else _fw
+                        _hh = _ph if _ph is not None else _fh
+                        _pad = max(_ww, _hh)
+                        _lw = int(_ww + 2 * _pad)
+                        _lh = int(_hh + 2 * _pad)
+                        _layer = Image.new(
+                            "RGBA", (_lw, _lh), (0, 0, 0, 0))
+                        _dl = ImageDraw.Draw(_layer, "RGBA")
+                        _draw_prop(_dl, _lw / 2.0, _lh / 2.0,
+                                   kind=_dkind, open_u=_open_u,
+                                   tip=None, w=_ww, h=_hh)
+                        _rot = _layer.rotate(
+                            -_spin, resample=Image.BICUBIC,
+                            center=(_lw / 2.0, _lh / 2.0))
+                        img.paste(_rot, (int(_dx - _lw / 2.0),
+                                         int(_dy - _lh / 2.0)), _rot)
+                        d = ImageDraw.Draw(img, "RGBA")
                     if _pid in _crack_now:
                         _fw, _fh = geometry_footprint(_dkind)
                         _alpha = int(220 * _crack_now[_pid])
@@ -10470,6 +11073,29 @@ def _render_shot(args: dict) -> dict:
                           if _exposure_floor_opt_in else 1.0)
             _exposure_gains.append(_shot_gain)
         img = apply_gain(img, _shot_gain)
+        # ---- reference pop-up card (crawl feature) --------------------
+        # Scene content, not a caption: it draws even under
+        # deferred framing (it crops with the picture) and always
+        # under the subtitles. The card scales/fades by the zoom
+        # envelope about its own center.
+        if _popup_card is not None and _popup_win is not None:
+            _scale, _alpha = _popup_scale_alpha(
+                t, _popup_win[0], _popup_win[1])
+            if _alpha > 0.0:
+                _card_img = _popup_card["image"]
+                _cw, _ch = _card_img.size
+                _sw = max(1, round(_cw * _scale))
+                _sh2 = max(1, round(_ch * _scale))
+                _scaled = _card_img.resize(
+                    (_sw, _sh2), Image.LANCZOS) \
+                    if _scale < 1.0 else _card_img
+                if _alpha < 1.0:
+                    _scaled = _scaled.copy()
+                    _scaled.putalpha(_scaled.getchannel("A").point(
+                        lambda v: int(v * _alpha)))
+                img.paste(_scaled, (
+                    round(_popup_card["cx"] - _sw / 2.0),
+                    round(_popup_card["cy"] - _sh2 / 2.0)), _scaled)
         # ---- subtitles last, always at fixed 64 px --------------------
         if windows and not _defer_framing:
             d = ImageDraw.Draw(img, "RGBA")
