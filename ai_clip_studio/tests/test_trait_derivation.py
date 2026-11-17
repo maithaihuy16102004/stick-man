@@ -283,6 +283,16 @@ class TestPropKinds(unittest.TestCase):
         self.assertEqual(derive_prop_kind("Cây Bút", "bút viết"), "pen")
         self.assertEqual(derive_prop_kind("Vật Lạ", "không rõ"), "generic")
 
+    def test_blade_words_are_swords(self):
+        # Wukong V4: Erlang's "Tam tiêm lưỡng nhận đao" inferred
+        # "generic" and rendered as a box-with-X until "đao" /
+        # "blade" joined the sword row (both inference tables).
+        self.assertEqual(
+            derive_prop_kind("Tam tiêm lưỡng nhận đao", ""), "sword")
+        self.assertEqual(
+            derive_prop_kind("Three-pointed blade", ""), "sword")
+        self.assertEqual(derive_prop_kind("Thanh Kiếm", ""), "sword")
+
 
 class TestSfxMapping(unittest.TestCase):
     def test_mapped(self):
@@ -644,10 +654,13 @@ class TestValidateTraitBlocks(unittest.TestCase):
             blocks, dropped = validate_trait_blocks(garbage)
             self.assertIsInstance(blocks, dict)
             self.assertIsInstance(dropped, list)
+            # "reference_popups" is a legitimate ninth key since
+            # the crawl feature (Slice 2): the validator carries
+            # Gemini's pop-up decisions through, validated.
             self.assertEqual(
                 set(blocks),
                 {"characters", "locations", "shots", "sfx", "music",
-                 "actions", "hook", "twist"})
+                 "actions", "hook", "twist", "reference_popups"})
 
     def test_directive_params_validated(self):
         blocks, dropped = validate_trait_blocks({
@@ -705,7 +718,10 @@ class TestSyncWithEngine(unittest.TestCase):
         # 37 = 35 + crouch + receive_prop (A2 semantic props, 2026-11-12).
         # 39 = 38 + present_prop (round-2 light payoff).
         # 40 = 39 + insert_key (round 16, key-into-lock ECU).
-        self.assertEqual(len(PRIMITIVE_NAMES), 40)
+        # 91 = 40 + 51 Phase-2 action primitives (2026-11-16),
+        # synced in cycle 7 after the registry grew without this
+        # list (the sync assertion above is the contract).
+        self.assertEqual(len(PRIMITIVE_NAMES), 91)
 
     def test_expressions_match_face_system(self):
         from ai_clip_studio.animation.character_art import EXPRESSIONS
@@ -720,14 +736,20 @@ class TestSyncWithEngine(unittest.TestCase):
                          set(EVENT_SFX_MAP) - {"crowd murmur"})
 
     def test_prop_kinds_match_renderer_when_defined(self):
-        # 26 kinds: 25 since wiring item 7 (2026-11-12) + lock
-        # (round 16, key-into-lock ECU), kept identical in both
+        # 41 kinds: 25 since wiring item 7 (2026-11-12) + lock
+        # (round 16, key-into-lock ECU) + 7 cycle-7 kinds
+        # (peach, raft, gourd, furnace, cloud, plaque, pill)
+        # + 8 cycle-15 kinds (broom, bottle, talisman, pillar,
+        # palm, table, spear, horse), kept identical in both
         # constants.
         own = {"wallet", "umbrella", "newspaper", "letter", "ticket",
                "cup", "bag", "key", "book", "flower", "pen", "generic",
                "bolt", "hammer", "trident", "helmet", "sword", "staff",
                "shield", "crown", "ring", "hat", "chain", "stone",
-               "boulder", "lock"}
+               "boulder", "lock", "peach", "raft", "gourd", "furnace",
+               "cloud", "plaque", "pill", "broom", "bottle",
+               "talisman", "pillar", "palm", "table", "spear",
+               "horse"}
         self.assertEqual(set(PROP_KINDS), own)
         try:
             import ai_clip_studio.product_renderer as renderer

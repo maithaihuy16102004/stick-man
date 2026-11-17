@@ -59,7 +59,7 @@ class ResolveShotPopupsTest(unittest.TestCase):
         records, dropped = resolve_shot_popups(
             [{"line_index": 1, "trigger": "sáng sớm để leo",
               "query": "Morning climb", "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: _manifest(q),
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: _manifest(q),
             cache_dir="/tmp/popup_cache")
         self.assertEqual(dropped, [])
         self.assertEqual(len(records), 1)
@@ -75,7 +75,7 @@ class ResolveShotPopupsTest(unittest.TestCase):
         records, dropped = resolve_shot_popups(
             [{"line_index": 1, "trigger": "sớm để leo lên",
               "query": "Morning climb", "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: _manifest(q),
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: _manifest(q),
             cache_dir="/tmp/popup_cache")
         self.assertEqual(dropped, [])
         self.assertEqual(records[0]["shot_index"], 0)
@@ -86,7 +86,7 @@ class ResolveShotPopupsTest(unittest.TestCase):
         records, dropped = resolve_shot_popups(
             [{"line_index": 1, "trigger": "núi Ngũ Hành",
               "query": "Marble Mountains Da Nang", "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: _manifest(q),
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: _manifest(q),
             cache_dir="/tmp/popup_cache")
         self.assertEqual(dropped, [])
         self.assertEqual(len(records), 1)
@@ -109,7 +109,7 @@ class ResolveShotPopupsTest(unittest.TestCase):
         records, dropped = resolve_shot_popups(
             [{"line_index": 2, "trigger": "núi Ngũ Hành",
               "query": "Marble Mountains", "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: _manifest(q),
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: _manifest(q),
             cache_dir="/tmp/popup_cache")
         self.assertEqual(records, [])
         self.assertEqual(dropped[0]["reason"], "trigger_not_in_line")
@@ -118,7 +118,7 @@ class ResolveShotPopupsTest(unittest.TestCase):
         records, dropped = resolve_shot_popups(
             [{"line_index": 9, "trigger": "x", "query": "y",
               "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: _manifest(q),
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: _manifest(q),
             cache_dir="/tmp/popup_cache")
         self.assertEqual(records, [])
         self.assertEqual(dropped[0]["reason"], "line_has_no_shots")
@@ -127,14 +127,14 @@ class ResolveShotPopupsTest(unittest.TestCase):
         records, dropped = resolve_shot_popups(
             [{"line_index": 0, "trigger": "x", "query": "y",
               "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: _manifest(q),
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: _manifest(q),
             cache_dir="/tmp/popup_cache")
         self.assertEqual(dropped[0]["reason"], "bad_line_index")
 
     def test_trigger_passed_to_fetch_fn(self):
         seen = {}
 
-        def _capture(query, cache_dir, trigger=None, query_variants=None):
+        def _capture(query, cache_dir, trigger=None, query_variants=None, forbidden=None):
             seen["query"] = query
             seen["trigger"] = trigger
             seen["query_variants"] = query_variants
@@ -156,7 +156,7 @@ class ResolveShotPopupsTest(unittest.TestCase):
         self.assertIsInstance(seen["query_variants"], list)
 
     def test_crawl_failure_drops_never_raises(self):
-        def _boom(query, cache_dir, trigger=None, query_variants=None):
+        def _boom(query, cache_dir, trigger=None, query_variants=None, forbidden=None):
             raise RuntimeError("network down")
         records, dropped = resolve_shot_popups(
             [{"line_index": 1, "trigger": "núi Ngũ Hành",
@@ -169,7 +169,7 @@ class ResolveShotPopupsTest(unittest.TestCase):
         records, dropped = resolve_shot_popups(
             [{"line_index": 1, "trigger": "núi Ngũ Hành",
               "query": "Marble Mountains", "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: None,
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: None,
             cache_dir="/tmp/popup_cache")
         self.assertEqual(records, [])
         self.assertEqual(dropped[0]["reason"], "crawl_no_image")
@@ -180,7 +180,7 @@ class ResolveShotPopupsTest(unittest.TestCase):
               "query": "Marble Mountains", "source": "gemini"},
              {"line_index": 1, "trigger": "mặt trời",
               "query": "Sunrise", "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: _manifest(q),
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: _manifest(q),
             cache_dir="/tmp/popup_cache")
         self.assertEqual(len(records), 1)
         self.assertEqual(len(dropped), 1)
@@ -297,7 +297,7 @@ class PopupPopSegmentsTest(unittest.TestCase):
         records, _ = resolve_shot_popups(
             [{"line_index": 1, "trigger": "núi Ngũ Hành",
               "query": "Marble Mountains", "source": "gemini"}],
-            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None: _manifest(q),
+            _shots(), fetch_fn=lambda q, d, trigger=None, query_variants=None, forbidden=None: _manifest(q),
             cache_dir="/tmp/popup_cache")
         segs = _popup_pop_segments(
             records, _shots(),
@@ -391,6 +391,185 @@ class TestResolveSpeakerIds(unittest.TestCase):
             shots, ids, {1: 3.0})
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["actor_id"], "CHAR_MINH")
+
+
+class PopupSpecConsumptionTest(unittest.TestCase):
+    def _decision(self):
+        return [{"line_index": 1, "trigger": "núi Ngũ Hành",
+                 "query": "Marble Mountains Vietnam",
+                 "caption": "Ngũ Hành Sơn",
+                 "location_id": "LOC_015"}]
+
+    def test_explicit_query_replaces_derived_query(self):
+        seen = {}
+
+        def _capture(query, cache_dir, trigger=None,
+                     query_variants=None, forbidden=None):
+            seen["query"] = query
+            return _manifest(query)
+
+        records, dropped = resolve_shot_popups(
+            self._decision(), _shots(), fetch_fn=_capture,
+            cache_dir="/tmp/popup_cache",
+            popup_specs={"SC01_SH02": {
+                "query": "Huaguoshan Lianyungang mountain"}})
+        self.assertEqual(dropped, [])
+        self.assertEqual(seen["query"], "Huaguoshan Lianyungang mountain")
+        self.assertEqual(records[0]["query"],
+                         "Huaguoshan Lianyungang mountain")
+
+    def test_explicit_duration_overrides_dwell_for_one_card(self):
+        records, dropped = resolve_shot_popups(
+            self._decision(), _shots(),
+            fetch_fn=lambda q, d, trigger=None, query_variants=None,
+            forbidden=None: _manifest(q),
+            cache_dir="/tmp/popup_cache",
+            popup_specs={"SC01_SH02": {"duration_s": 2.0}})
+        self.assertEqual(dropped, [])
+        window = records[0]["window"]
+        self.assertAlmostEqual(window[1] - window[0], 2.0, places=2)
+        self.assertEqual(records[0]["duration_source"], "script")
+
+    def test_explicit_caption_overrides_and_flags(self):
+        records, _ = resolve_shot_popups(
+            self._decision(), _shots(),
+            fetch_fn=lambda q, d, trigger=None, query_variants=None,
+            forbidden=None: _manifest(q),
+            cache_dir="/tmp/popup_cache",
+            popup_specs={"SC01_SH02": {
+                "caption": "Hoa Quả Sơn, Liên Vân Cảng"}})
+        self.assertEqual(records[0]["caption"],
+                         "Hoa Quả Sơn, Liên Vân Cảng")
+        self.assertTrue(records[0]["caption_explicit"])
+
+    def test_no_popup_drops_without_fetch(self):
+        calls = []
+
+        def _capture(query, cache_dir, trigger=None,
+                     query_variants=None, forbidden=None):
+            calls.append(query)
+            return _manifest(query)
+
+        _, dropped = resolve_shot_popups(
+            self._decision(), _shots(), fetch_fn=_capture,
+            cache_dir="/tmp/popup_cache",
+            popup_specs={"SC01_SH02": {"no_popup": True}})
+        self.assertEqual(calls, [])
+        self.assertEqual([d["reason"] for d in dropped],
+                         ["shot_no_popup"])
+
+    def test_reference_only_drops_without_fetch(self):
+        _, dropped = resolve_shot_popups(
+            self._decision(), _shots(),
+            fetch_fn=lambda q, d, trigger=None, query_variants=None,
+            forbidden=None: _manifest(q),
+            cache_dir="/tmp/popup_cache",
+            popup_specs={"SC01_SH02": {"reference_only": True}})
+        self.assertEqual([d["reason"] for d in dropped],
+                         ["reference_only"])
+
+    def test_forbidden_bullets_threaded_to_fetch(self):
+        seen = {}
+
+        def _capture(query, cache_dir, trigger=None,
+                     query_variants=None, forbidden=None):
+            seen["forbidden"] = forbidden
+            return _manifest(query)
+
+        locations = [{"id": "LOC_015", "name": "Ngũ Hành Sơn",
+                      "forbidden": [
+                          "Do not use images of Marble Mountains in Da Nang."]}]
+        resolve_shot_popups(
+            self._decision(), _shots(), fetch_fn=_capture,
+            cache_dir="/tmp/popup_cache", locations=locations)
+        self.assertEqual(seen["forbidden"], [
+            "Do not use images of Marble Mountains in Da Nang."])
+
+    def test_spec_for_unmapped_shot_is_inert(self):
+        records, dropped = resolve_shot_popups(
+            self._decision(), _shots(),
+            fetch_fn=lambda q, d, trigger=None, query_variants=None,
+            forbidden=None: _manifest(q),
+            cache_dir="/tmp/popup_cache",
+            popup_specs={"SC99_SH99": {"no_popup": True}})
+        self.assertEqual(dropped, [])
+        self.assertEqual(len(records), 1)
+
+
+class ComplexityDwellTest(unittest.TestCase):
+    """The fetched image's measured complexity sets the dwell
+    (second pass in resolve_shot_popups); an unmeasurable image
+    keeps the default 3.0 s window."""
+
+    def _shots(self):
+        return [{"line_index": 1,
+                 "text": "núi Ngũ Hành hiện ra trước mắt",
+                 "duration": 8.0, "voice_duration": 6.0,
+                 "start_sec": 0.0, "speaker": "CHAR_A",
+                 "scene_number": 1,
+                 "directive_shot_id": "SC01_SH01"}]
+
+    def _resolve(self, tmp, filename):
+        manifest = dict(_manifest(), file=filename)
+        records, dropped = resolve_shot_popups(
+            [{"line_index": 1, "trigger": "núi Ngũ Hành",
+              "query": "Marble Mountains Da Nang",
+              "source": "gemini"}],
+            self._shots(),
+            fetch_fn=lambda q, d, trigger=None, query_variants=None,
+            forbidden=None: manifest,
+            cache_dir=tmp)
+        self.assertEqual(dropped, [])
+        self.assertEqual(len(records), 1)
+        return records[0]
+
+    def test_flat_image_earns_floor(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.new("RGB", (200, 150),
+                      (120, 160, 200)).save(Path(tmp) / "flat.png")
+            rec = self._resolve(tmp, "flat.png")
+        self.assertEqual(rec["window"], [0.0, 2.0])
+        self.assertEqual(rec["complexity"], 0.0)
+
+    def test_noise_image_earns_near_cap(self):
+        import random
+        from PIL import Image
+        rng = random.Random(7)
+        img = Image.new("L", (200, 150))
+        img.putdata([rng.randint(0, 255) for _ in range(200 * 150)])
+        with tempfile.TemporaryDirectory() as tmp:
+            img.save(Path(tmp) / "noise.png")
+            rec = self._resolve(tmp, "noise.png")
+        self.assertGreater(rec["complexity"], 0.8)
+        self.assertAlmostEqual(rec["window"][0], 0.0, places=3)
+        self.assertGreater(rec["window"][1], 3.6)
+        self.assertLessEqual(rec["window"][1], 4.0)
+
+    def test_missing_image_keeps_default_dwell(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rec = self._resolve(tmp, "absent.jpg")
+        self.assertEqual(rec["window"], [0.0, 3.0])
+        self.assertNotIn("complexity", rec)
+
+    def test_script_duration_still_wins_over_complexity(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.new("RGB", (200, 150),
+                      (120, 160, 200)).save(Path(tmp) / "flat.png")
+            manifest = dict(_manifest(), file="flat.png")
+            records, dropped = resolve_shot_popups(
+                [{"line_index": 1, "trigger": "núi Ngũ Hành",
+                  "query": "Marble Mountains Da Nang",
+                  "source": "gemini"}],
+                self._shots(),
+                fetch_fn=lambda q, d, trigger=None,
+                query_variants=None, forbidden=None: manifest,
+                cache_dir=tmp,
+                popup_specs={"SC01_SH01": {"duration_s": 2.5}})
+        self.assertEqual(dropped, [])
+        self.assertEqual(records[0]["window"], [0.0, 2.5])
+        self.assertEqual(records[0]["duration_source"], "script")
 
 
 if __name__ == "__main__":

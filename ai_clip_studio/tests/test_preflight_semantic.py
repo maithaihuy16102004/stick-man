@@ -33,7 +33,8 @@ class TestSemanticPreflightRealScripts(unittest.TestCase):
             self.assertEqual(
                 set(by_name),
                 {"semantic_conflicts", "scene_graph", "prop_states",
-                 "prop_kinds", "actor_resolution"})
+                 "prop_state_validation", "prop_kinds",
+                 "actor_resolution"})
             # actor_resolution is the 5th check (sprint section 6):
             # a classified action with no resolvable actor fails
             # preflight; both real scripts resolve every actor.
@@ -151,6 +152,48 @@ class TestSemanticPreflightFailures(unittest.TestCase):
         self.assertFalse(by_name["scene_graph"].passed)
         self.assertIn("GraphValidationError",
                       by_name["scene_graph"].detail)
+
+
+class TestPropStateValidation(unittest.TestCase):
+    """prop_state_validation (CYCLE_14): declared initials must
+    be members of their supported sets. Built on the real Ep1
+    package with patched prop fields, so the check runs through
+    the real compile."""
+
+    def _check(self, fields):
+        pkg = _package("hitler_ep01_munich_1914")
+        prop = pkg["props"][0]
+        prop.setdefault("fields", {}).update(fields)
+        checks = semantic_preflight_checks(pkg)
+        by_name = {c.name: c for c in checks}
+        return by_name["prop_state_validation"]
+
+    def test_matching_declaration_passes(self):
+        check = self._check({
+            "INITIAL_STATE": "Held",
+            "SUPPORTED_STATES": "Held, resting"})
+        self.assertTrue(check.passed, check.detail)
+        self.assertIn("1 prop(s) declare states", check.detail)
+
+    def test_mismatch_fails_with_prop_id(self):
+        check = self._check({
+            "INITIAL_STATE": "Burning",
+            "SUPPORTED_STATES": "Held, resting"})
+        self.assertFalse(check.passed)
+        pkg = _package("hitler_ep01_munich_1914")
+        self.assertIn(pkg["props"][0]["id"], check.detail)
+
+    def test_undeclared_props_skip(self):
+        pkg = _package("hitler_ep01_munich_1914")
+        checks = semantic_preflight_checks(pkg)
+        by_name = {c.name: c for c in checks}
+        check = by_name["prop_state_validation"]
+        self.assertTrue(check.passed, check.detail)
+        self.assertIn("0 prop(s) declare states", check.detail)
+
+    def test_half_declared_skips(self):
+        check = self._check({"INITIAL_STATE": "Held"})
+        self.assertTrue(check.passed, check.detail)
 
 
 if __name__ == "__main__":

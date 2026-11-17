@@ -25,6 +25,7 @@ from .action_compiler import (
     UnauthorizedStoryChange, compile_actions, detect_conflicts)
 from .production_errors import ACTOR_RESOLUTION_FAILED
 from .production_request import ProductionRequest
+from .prop_state_specs import declared_fields, initial_state_matches
 from .prop_system import ForbiddenPropTransition, SemanticPropTracker
 from .scene_graph import (
     GraphValidationError, build_scene_graph, validate_or_raise)
@@ -251,6 +252,35 @@ def _semantic_preflight_checks_inner(package: dict
         checks.append(PreflightCheck(
             "prop_states", True,
             f"{len(by_scene)} scene(s), no prop-state contradiction"))
+    # Declared prop-state validation (QA block:
+    # PROP_STATE_VALIDATION REQUIRED): every prop declaring both
+    # INITIAL_STATE and SUPPORTED_STATES must start in a
+    # supported state. Props declaring neither (legacy scripts)
+    # skip the check -- validation applies to declarations, and
+    # an undeclared prop is not a violation. A mismatch fails
+    # preflight: staging would start the prop in a state the
+    # script says it can never be in.
+    violations = []
+    declared = 0
+    for prop in props:
+        initial, supported = declared_fields(prop)
+        if not initial or not supported:
+            continue
+        declared += 1
+        if not initial_state_matches(initial, supported):
+            violations.append(
+                f"{prop.get('id') or prop.get('name')}: "
+                f"INITIAL_STATE {initial!r} not in SUPPORTED_STATES "
+                f"{supported}")
+    if violations:
+        checks.append(PreflightCheck(
+            "prop_state_validation", False,
+            "; ".join(violations)[:400]))
+    else:
+        checks.append(PreflightCheck(
+            "prop_state_validation", True,
+            f"{declared} prop(s) declare states, all initials "
+            f"in their supported sets"))
     # Prop kinds (directive section 8): an unknown mandatory prop
     # fails preflight -- the renderer must never silently draw a
     # generic fallback for a script-declared prop. "generic" is

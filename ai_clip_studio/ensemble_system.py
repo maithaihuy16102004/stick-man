@@ -100,11 +100,14 @@ _FREE_TEXT_MARKERS = (
 # (BODY_TYPE / DISTINCTIVE_FEATURES).
 _BODY_PLURAL_MARKERS = ("bodies", "silhouettes", "figures")
 # A pair is an ensemble of exactly two, staged side by side. Checked
-# on structured + body text only: "cap" (a hat) and "twin" (twin
-# blades) in costume text must never declare a pair.
+# on structured + body + CONSTRAINT text only: "cap" (a hat) and
+# "twin" (twin blades) in costume text must never declare a pair.
+# CONSTRAINT text joins the pair scan ONLY (never the ensemble
+# scans): "Render two distinct characters" declares a pair, while
+# "No crowd scenes" in a CONSTRAINT must never declare a crowd.
 _PAIR_MARKERS = (
     "pair", "cap doi", "song sinh", "dual", "two figures",
-    "two contrasting", "twin",
+    "two contrasting", "two distinct", "twin",
 )
 # "Background extras" groups are crowds by role definition.
 _EXTRA_ROLES = ("background extras", "background extra", "extras",
@@ -224,6 +227,7 @@ def _scan_texts(char: dict, v1_entry: dict | None) -> dict[str, str]:
     if char.get("description"):
         free += " " + str(char["description"])
     body = " ".join(_field_text(fields, k) for k in _BODY_KEYS)
+    constraint = _field_text(fields, "CONSTRAINT")
     # Costume-variant slots (VARIATION / MATERIAL) are free text too:
     # "Elder, adult and child silhouettes" lives there for the troop.
     variants = char.get("costume_variants")
@@ -237,6 +241,7 @@ def _scan_texts(char: dict, v1_entry: dict | None) -> dict[str, str]:
         "structured": fold_text(structured),
         "free": fold_text(free),
         "body": fold_text(body),
+        "constraint": fold_text(constraint),
         "all": fold_text(structured + " " + free),
     }
 
@@ -261,7 +266,7 @@ def ensemble_kind(char: dict, v1_entry: dict | None = None) -> str | None:
         texts["structured"], texts["free"], texts["body"])
     if is_extra_group(char, v1_entry):
         return "ensemble"
-    pair_text = structured + " " + body
+    pair_text = structured + " " + body + " " + texts["constraint"]
     if any(_matches(pair_text, m) for m in _PAIR_MARKERS):
         return "pair"
     if any(_matches(structured, m) for m in _STRUCTURED_MARKERS):

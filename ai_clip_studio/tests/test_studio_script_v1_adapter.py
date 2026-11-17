@@ -372,6 +372,219 @@ class TestGrammarShapes(unittest.TestCase):
         self.assertEqual(char["costume_text"], "Áo dài vàng")
 
 
+class TestSubjectLocations(unittest.TestCase):
+    def test_location_subject_carried_not_cast(self):
+        text = """# STUDIO SCRIPT V1
+PROJECT: T
+CHARACTER: Khoa
+LOCATION: LOC_015
+NAME: Núi Ngũ Hành
+SCENE 1: Mở
+SHOT SH01:
+TYPE: medium
+SUBJECT: Khoa, LOC_015
+DIALOGUE: Khoa: Chào.
+END_SCENE
+END_SCRIPT
+"""
+        doc = parse_studio_script_v1(text)
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        pkg = adapt_document(doc)
+        directives = [d for d in pkg["shot_directives"]
+                      if d.get("shot_id") == "SH01"]
+        self.assertEqual(len(directives), 1)
+        self.assertEqual(directives[0]["subject_locations"],
+                         ["LOC_015"])
+        self.assertIn("LOC_015", directives[0]["subject"])
+        names = [c.get("name") for c in pkg["characters"]]
+        self.assertNotIn("Núi Ngũ Hành", names)
+        self.assertNotIn("LOC_015", names)
+
+    def test_no_location_subject_gives_empty_list(self):
+        text = """# STUDIO SCRIPT V1
+PROJECT: T
+CHARACTER: Khoa
+SCENE 1: Mở
+SHOT SH01:
+TYPE: medium
+SUBJECT: Khoa
+DIALOGUE: Khoa: Chào.
+END_SCENE
+END_SCRIPT
+"""
+        doc = parse_studio_script_v1(text)
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        pkg = adapt_document(doc)
+        directives = [d for d in pkg["shot_directives"]
+                      if d.get("shot_id") == "SH01"]
+        self.assertEqual(len(directives), 1)
+        self.assertEqual(directives[0]["subject_locations"], [])
+
+
+class TestMemeModeForwarding(unittest.TestCase):
+    def test_effective_mode_recorded_in_package(self):
+        text = """# STUDIO SCRIPT V1
+PROJECT: T
+MEME_MODE: NONE
+CHARACTER: Khoa
+SCENE 1: Mở
+NARRATION: Chào.
+END_SCENE
+END_SCRIPT
+"""
+        doc = parse_studio_script_v1(text)
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        pkg = adapt_document(doc)
+        self.assertEqual(pkg["v1_meta"]["meme_mode"], "NONE")
+        # Policy untouched: NONE mode does not prohibit
+        # script-marked slots (that is MEME_POLICY's job).
+        self.assertEqual(pkg["v1_meta"]["meme_policy"], "CONTEXTUAL")
+
+    def test_default_mode_recorded_when_undeclared(self):
+        text = """# STUDIO SCRIPT V1
+PROJECT: T
+CHARACTER: Khoa
+SCENE 1: Mở
+NARRATION: Chào.
+END_SCENE
+END_SCRIPT
+"""
+        pkg = adapt_document(parse_studio_script_v1(text))
+        self.assertEqual(pkg["v1_meta"]["meme_mode"], "CONTEXT_AWARE")
+
+
+class TestConstraintBulletOverrideForwarding(unittest.TestCase):
+    def test_bullet_override_reaches_directive(self):
+        text = """# STUDIO SCRIPT V1
+## PROJECT
+PROJECT_ID: T
+## LOCATION: LOC_001
+NAME: Núi Ngũ Hành
+## LOCATION: LOC_004
+NAME: Hoa Quả Sơn
+## CHARACTER: CHAR_001
+NAME: Tôn Ngộ Không
+## SCENE: SC01
+LOCATION: LOC_001
+### SHOT: SC01_SH01
+CAMERA: MEDIUM
+CONSTRAINT:
+- Shot location override: LOC_004.
+NARRATION:
+LINE_ID: L001
+SPEAKER: CHAR_001
+TEXT: "Chào."
+"""
+        doc = parse_studio_script_v1(text)
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        pkg = adapt_document(doc)
+        directives = [d for d in pkg["shot_directives"]
+                      if d.get("shot_id") == "SC01_SH01"]
+        self.assertEqual(len(directives), 1)
+        self.assertEqual(directives[0]["location_override"], "LOC_004")
+
+
+class TestConstraintSpecForwarding(unittest.TestCase):
+    _TEXT = """# STUDIO SCRIPT V1
+## PROJECT
+PROJECT_ID: T
+## LOCATION: LOC_001
+NAME: Hoa Quả Sơn
+## CHARACTER: CHAR_001
+NAME: Tôn Ngộ Không
+## CHARACTER: CHAR_011
+NAME: Như Lai
+CONSTRAINT:
+- No meme distortion.
+## SCENE: SC01
+LOCATION: LOC_001
+### SHOT: SC01_SH01
+CAMERA: WIDE_ESTABLISHING
+CONSTRAINT:
+- QUERY: Huaguoshan Lianyungang mountain landscape.
+- CAPTION: Hoa Quả Sơn, Liên Vân Cảng.
+- POPUP_DURATION: 2s.
+NARRATION:
+LINE_ID: L001
+SPEAKER: CHAR_001
+TEXT: "Ta sinh ra trên Hoa Quả Sơn."
+### SHOT: SC01_SH02
+CAMERA: MEDIUM
+CONSTRAINT:
+- OPTIONAL_MEME_001.
+- Preferred original caption: VÒNG THỬ VIỆC.
+- Maximum duration 1.2s.
+- No meme audio required.
+NARRATION:
+LINE_ID: L002
+SPEAKER: CHAR_001
+TEXT: "Vòng thử việc bắt đầu."
+### SHOT: SC01_SH03
+CAMERA: MEDIUM
+CONSTRAINT:
+- Inscription: 齊天大聖到此一遊.
+- Store inscription texture for SC02.
+NARRATION:
+LINE_ID: L003
+SPEAKER: CHAR_001
+TEXT: "Ta viết lên cột giữa."
+## SCENE: SC02
+LOCATION: LOC_001
+### SHOT: SC02_SH01
+CAMERA: OBJECT_INSERT
+CONSTRAINT:
+- Exact same inscription as SC01_SH03.
+- No meme.
+NARRATION:
+LINE_ID: L004
+SPEAKER: CHAR_001
+TEXT: "Nét chữ này của ta mà?"
+"""
+
+    def _directives(self):
+        doc = parse_studio_script_v1(self._TEXT)
+        self.assertTrue(doc.is_valid, doc.validation_errors)
+        pkg = adapt_document(doc)
+        by_id = {d.get("shot_id"): d for d in pkg["shot_directives"]}
+        return pkg, by_id
+
+    def test_popup_spec_on_directive(self):
+        _, by_id = self._directives()
+        spec = by_id["SC01_SH01"]["popup_spec"]
+        self.assertEqual(spec["query"],
+                         "Huaguoshan Lianyungang mountain landscape")
+        self.assertEqual(spec["caption"], "Hoa Quả Sơn, Liên Vân Cảng")
+        self.assertEqual(spec["duration_s"], 2.0)
+
+    def test_meme_slot_and_no_false_veto(self):
+        _, by_id = self._directives()
+        slot = by_id["SC01_SH02"]["meme_slot"]
+        self.assertEqual(slot["slot_id"], "OPTIONAL_MEME_001")
+        self.assertEqual(slot["fallback_caption"], "VÒNG THỬ VIỆC")
+        self.assertEqual(slot["max_duration_s"], 1.2)
+        self.assertIsNone(by_id["SC01_SH02"]["popup_spec"])
+        self.assertFalse(by_id["SC01_SH02"]["meme_veto"])
+
+    def test_shot_meme_veto(self):
+        _, by_id = self._directives()
+        self.assertTrue(by_id["SC02_SH01"]["meme_veto"])
+
+    def test_character_meme_veto_forwarded(self):
+        pkg, _ = self._directives()
+        vetoed = {c["name"]: c.get("meme_veto")
+                  for c in pkg["v1_characters"]}
+        self.assertTrue(vetoed["Như Lai"])
+        self.assertFalse(vetoed["Tôn Ngộ Không"])
+
+    def test_inscription_same_as_resolves_verbatim(self):
+        _, by_id = self._directives()
+        first = by_id["SC01_SH03"]["inscription"]
+        second = by_id["SC02_SH01"]["inscription"]
+        self.assertEqual(first["text"], "齊天大聖到此一遊")
+        self.assertEqual(second["text"], "齊天大聖到此一遊")
+        self.assertEqual(second["resolved_from"], "SC01_SH03")
+
+
 class TestRefusalAndRouting(unittest.TestCase):
     def test_invalid_document_refused_with_line_and_code(self):
         text = """# STUDIO SCRIPT V1

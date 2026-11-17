@@ -455,5 +455,97 @@ class KindInferenceTest(unittest.TestCase):
         self.assertNotIn("glass", _KIND_INFERENCE_NOUNS["cup"])
 
 
+class DeclaredInitialTest(unittest.TestCase):
+    """Declared INITIAL_STATE seeds the tracker initial location
+    (CYCLE_14). Direct construction: no compiler involved."""
+
+    def _prop(self, pid, initial=None):
+        prop = {"id": pid, "name": pid, "kind": "stone", "owner": ""}
+        if initial is not None:
+            prop["fields"] = {"INITIAL_STATE": initial}
+        return prop
+
+    def _event(self, action, sem, start=0.0, end=1.0, aid="A1"):
+        return {"action_type": action,
+                "semantic_action_type": sem,
+                "start_time": start, "end_time": end,
+                "action_id": aid, "shot_id": "SC01_SH01",
+                "actor_id": "CHAR_A", "prop_id": "p1",
+                "required_pose": {"params": {"hand": "r"}}}
+
+    def test_world_initial_seeds_on_ground(self):
+        tracker = SemanticPropTracker([self._prop("p1", "Resting")],
+                                      [])
+        self.assertEqual(tracker.initial_location("p1"), "ON_GROUND")
+        self.assertTrue(tracker.initial_declared("p1"))
+        self.assertFalse(tracker.initial_inferred("p1"))
+
+    def test_hidden_and_held_initials(self):
+        tracker = SemanticPropTracker(
+            [self._prop("p1", "Absent"),
+             self._prop("p2", "Held")], [])
+        self.assertEqual(tracker.initial_location("p1"), "IN_POCKET")
+        self.assertEqual(tracker.initial_location("p2"), "HELD_BOTH")
+
+    def test_unknown_initial_seeds_nothing(self):
+        tracker = SemanticPropTracker([self._prop("p1", "Stored")],
+                                      [])
+        self.assertIsNone(tracker.initial_location("p1"))
+        self.assertFalse(tracker.initial_declared("p1"))
+
+    def test_undeclared_prop_unchanged(self):
+        tracker = SemanticPropTracker([self._prop("p1")], [])
+        self.assertIsNone(tracker.initial_location("p1"))
+
+    def test_take_from_declared_ground_is_clean(self):
+        tracker = SemanticPropTracker(
+            [self._prop("p1", "Resting")],
+            [self._event("BEND_PICK", "BEND_PICK")])
+        self.assertEqual(tracker.initial_location("p1"), "ON_GROUND")
+        self.assertEqual(tracker.warnings, [])
+        self.assertEqual(
+            [(t["action"], t["from"], t["to"], t["gap"])
+             for t in tracker.transitions],
+            [("BEND_PICK", "ON_GROUND", "HELD_RIGHT", False)])
+
+    def test_first_revision_from_declaration_is_silent(self):
+        # A HOLD verb with no take: the running state revises to
+        # held without a warning (the declaration is the story
+        # start; the event is now), and the recorded initial
+        # stays the declaration.
+        tracker = SemanticPropTracker(
+            [self._prop("p1", "Resting")],
+            [self._event("HOLD", None)])
+        self.assertEqual(tracker.warnings, [])
+        self.assertEqual(tracker.initial_location("p1"), "ON_GROUND")
+
+    def test_declared_gap_recorded_without_warning(self):
+        # TAKE_FROM_POCKET against a declared ground rest: the
+        # assumption is recorded as a gap, not warned.
+        tracker = SemanticPropTracker(
+            [self._prop("p1", "Resting")],
+            [self._event("TAKE_OUT", "TAKE_FROM_POCKET")])
+        self.assertEqual(tracker.warnings, [])
+        self.assertTrue(tracker.transitions[0]["gap"])
+        self.assertEqual(tracker.initial_location("p1"), "ON_GROUND")
+
+    def test_event_inference_unchanged_without_declaration(self):
+        tracker = SemanticPropTracker(
+            [self._prop("p1")],
+            [self._event("TAKE_OUT", "TAKE_FROM_POCKET")])
+        self.assertEqual(tracker.initial_location("p1"), "IN_POCKET")
+        self.assertTrue(tracker.initial_inferred("p1"))
+        self.assertFalse(tracker.initial_declared("p1"))
+
+    def test_definitive_contradiction_still_raises(self):
+        with self.assertRaises(ForbiddenPropTransition):
+            SemanticPropTracker(
+                [self._prop("p1", "Resting")],
+                [self._event("BEND_PICK", "BEND_PICK",
+                             start=0.0, end=1.0, aid="A1"),
+                 self._event("TAKE_OUT", "TAKE_FROM_POCKET",
+                             start=2.0, end=3.0, aid="A2")])
+
+
 if __name__ == "__main__":
     unittest.main()

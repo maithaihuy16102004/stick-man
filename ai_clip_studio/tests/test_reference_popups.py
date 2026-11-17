@@ -1,14 +1,20 @@
 """Reference pop-ups: contract, validation, timing, POINT events."""
 
+import tempfile
 import unittest
+from pathlib import Path
 
 from ai_clip_studio.animation.primitives import point_at
 from ai_clip_studio.reference_popups import (
+    CRAWL_DWELL_DEFAULT_COMPLEXITY,
+    CRAWL_DWELL_MAX_S,
+    CRAWL_DWELL_MIN_S,
     POPUP_MAX_S,
     POPUP_MIN_S,
     POPUP_TARGET_MARKER,
     aim_point,
     card_rect,
+    image_complexity,
     popup_point_events,
     popup_query_variants,
     popup_scale_alpha,
@@ -107,9 +113,9 @@ class TestTiming(unittest.TestCase):
         at = SHOTS[0]["text"].find("đấu trường Hy Lạp")
         expect = 4.0 * at / len(SHOTS[0]["text"])
         self.assertAlmostEqual(window[0], expect, places=3)
-        # Rest of the line (4.0 s of speech) + the absorb floor
-        # both run past the 5.0 s shot: clipped at the cut.
-        self.assertAlmostEqual(window[1], 5.0, places=3)
+        # Default (unmeasured) complexity: the middle of the
+        # dwell range, 3.0 s, inside the 5.0 s shot.
+        self.assertAlmostEqual(window[1], expect + 3.0, places=3)
 
     def test_trigger_missing_returns_none(self):
         self.assertIsNone(popup_window(SHOTS[0]["text"], 4.0,
@@ -121,48 +127,59 @@ class TestTiming(unittest.TestCase):
 
 
 class TestDwell(unittest.TestCase):
-    """The dwell rule (2026-11-17, Mai's crawl-proof verdict):
-    rest of the spoken line, floor POPUP_MIN_S, cap POPUP_MAX_S,
-    never past the shot end."""
+    """The complexity-aware dwell rule (standing criteria
+    2026-11-17 15:46, superseding the CYCLE_05 rest-of-line
+    5.0s-floor/8.0s-cap rule): dwell in [2.0, 4.0] s by image
+    complexity, never past the shot end."""
 
-    def test_rest_of_line_dwell(self):
-        # Trigger at the start of a 6 s line in a 7 s shot: the
-        # card stays until the speaker finishes the line.
+    def test_default_complexity_mid_range(self):
+        # Unmeasured image: the middle of the range, 3.0 s.
         window = popup_window("Núi Ngũ Hành đẹp lắm, ta đứng nhìn mãi.",
                               6.0, "Núi Ngũ Hành", 7.0)
-        self.assertEqual(window, (0.0, 6.0))
+        self.assertEqual(window, (0.0, 3.0))
 
-    def test_floor_honored_when_shot_allows(self):
-        # Trigger near the end of a short line in a long shot:
-        # only ~0.4 s of speech remains, but the card stays the
-        # full floor so the viewer can absorb the photo.
-        text = "Ta đã tới nơi rồi, đây là núi Ngũ Hành."
-        voice, shot = 4.0, 12.0
-        window = popup_window(text, voice, "núi Ngũ Hành", shot)
-        at = text.casefold().find("núi ngũ hành")
-        start = voice * at / len(text)
-        self.assertAlmostEqual(window[0], start, places=3)
-        self.assertAlmostEqual(window[1], start + POPUP_MIN_S,
-                               places=3)
+    def test_complexity_zero_earns_floor(self):
+        window = popup_window("Núi Ngũ Hành đẹp.", 6.0,
+                              "Núi Ngũ Hành", 7.0, complexity=0.0)
+        self.assertEqual(window, (0.0, CRAWL_DWELL_MIN_S))
 
-    def test_cap_honored(self):
-        # A 10 s line: the card must not overstay past the cap.
-        window = popup_window("Núi Ngũ Hành " + "rất đẹp " * 20,
-                              10.0, "Núi Ngũ Hành", 12.0)
-        self.assertEqual(window, (0.0, POPUP_MAX_S))
+    def test_complexity_one_earns_cap(self):
+        window = popup_window("Núi Ngũ Hành đẹp.", 6.0,
+                              "Núi Ngũ Hành", 7.0, complexity=1.0)
+        self.assertEqual(window, (0.0, CRAWL_DWELL_MAX_S))
 
-    def test_short_shot_clips_floor(self):
-        # The floor cannot outlive the shot: a card never spans
+    def test_complexity_midpoint(self):
+        window = popup_window("Núi Ngũ Hành đẹp.", 6.0,
+                              "Núi Ngũ Hành", 7.0, complexity=0.5)
+        self.assertEqual(window, (0.0, 3.0))
+
+    def test_complexity_clamped(self):
+        low = popup_window("Núi Ngũ Hành đẹp.", 6.0,
+                           "Núi Ngũ Hành", 7.0, complexity=-2.0)
+        high = popup_window("Núi Ngũ Hành đẹp.", 6.0,
+                            "Núi Ngũ Hành", 7.0, complexity=2.0)
+        self.assertEqual(low, (0.0, CRAWL_DWELL_MIN_S))
+        self.assertEqual(high, (0.0, CRAWL_DWELL_MAX_S))
+
+    def test_short_shot_clips_dwell(self):
+        # The dwell cannot outlive the shot: a card never spans
         # a shot boundary.
         window = popup_window("Núi Ngũ Hành kia rồi.", 2.0,
-                              "Núi Ngũ Hành", 2.5)
+                              "Núi Ngũ Hành", 2.5, complexity=1.0)
         self.assertEqual(window, (0.0, 2.5))
 
     def test_dwell_never_exceeds_cap(self):
         for voice, shot in [(3.0, 20.0), (9.0, 20.0), (15.0, 20.0)]:
             window = popup_window("Núi Ngũ Hành đẹp.", voice,
-                                  "Núi Ngũ Hành", shot)
+                                  "Núi Ngũ Hành", shot, complexity=1.0)
             self.assertLessEqual(window[1] - window[0], POPUP_MAX_S)
+
+    def test_dwell_bounds_constants(self):
+        self.assertEqual(CRAWL_DWELL_MIN_S, 2.0)
+        self.assertEqual(CRAWL_DWELL_MAX_S, 4.0)
+        self.assertEqual(POPUP_MIN_S, CRAWL_DWELL_MIN_S)
+        self.assertEqual(POPUP_MAX_S, CRAWL_DWELL_MAX_S)
+        self.assertEqual(CRAWL_DWELL_DEFAULT_COMPLEXITY, 0.5)
 
     def test_sliver_returns_none(self):
         # Trigger in the last 0.1 s of the shot: no usable card.
@@ -182,7 +199,9 @@ class TestDwell(unittest.TestCase):
 
     def test_point_hold_uses_new_dwell_window(self):
         # Without a stored window the event is built from the
-        # (new-rule) computed window, not the old 3 s cap.
+        # complexity-aware computed window (default complexity:
+        # 3.0 s dwell), not the old 3 s cap or the superseded
+        # rest-of-line rule.
         shot = dict(SHOTS[0], start_sec=0.0)
         events = popup_point_events(
             [_popup()], [shot], {0: "CHAR_A"}, {0: 0.0})
@@ -192,7 +211,7 @@ class TestDwell(unittest.TestCase):
                                places=3)
         self.assertAlmostEqual(events[0]["end_time"], window[1],
                                places=3)
-        self.assertGreater(window[1] - window[0], 3.0)
+        self.assertAlmostEqual(window[1] - window[0], 3.0, places=3)
 
     def test_consecutive_cards_never_overlap(self):
         # Windows are shot-local and one card per shot: global
@@ -290,6 +309,41 @@ class TestCardGeometry(unittest.TestCase):
         rect = card_rect(1920, 1080, 1100.0, 1.5, head_points=[])
         self.assertLess(rect[2], 960)
 
+    def test_card_drops_lower_when_both_upper_sides_blocked(self):
+        # Heads high on both sides: both upper rects hit, the
+        # lower anchor is free -- the card drops, still clear
+        # of the subtitle band, opposite-speaker side kept.
+        heads = [(300.0, 200.0, 60.0), (1600.0, 200.0, 60.0)]
+        rect = card_rect(1920, 1080, 1100.0, 1.5,
+                         head_points=heads)
+        clear = card_rect(1920, 1080, 1100.0, 1.5)
+        self.assertGreater(rect[1], clear[1])
+        self.assertLess(rect[2], 960)
+        self.assertLessEqual(rect[3], 1080 * 0.62 + 1)
+
+    def test_card_prefers_free_upper_side_over_blocked_lower(self):
+        # Heads block the upper-left and the lower-left; the
+        # upper-right is free and must win over any lower rect.
+        heads = [(300.0, 200.0, 60.0), (300.0, 500.0, 60.0)]
+        rect = card_rect(1920, 1080, 1100.0, 1.5,
+                         head_points=heads)
+        clear = card_rect(1920, 1080, 1100.0, 1.5)
+        self.assertGreater(rect[0], 960)
+        self.assertEqual(rect[1], clear[1])
+
+    def test_fewest_hits_wins_with_tie_preference(self):
+        # Every candidate covers a head: the fewest-hits rect
+        # wins; the lower-left/lower-right tie resolves to the
+        # opposite-speaker side (speaker right -> left).
+        heads = [(300.0, 200.0, 60.0), (450.0, 200.0, 60.0),
+                 (1600.0, 200.0, 60.0),
+                 (300.0, 500.0, 60.0), (1600.0, 500.0, 60.0)]
+        rect = card_rect(1920, 1080, 1100.0, 1.5,
+                         head_points=heads)
+        clear = card_rect(1920, 1080, 1100.0, 1.5)
+        self.assertGreater(rect[1], clear[1])
+        self.assertLess(rect[2], 960)
+
 
 class TestPointAtHold(unittest.TestCase):
     """point_at raises in <=0.8s and holds for long windows."""
@@ -373,6 +427,66 @@ class TestPopupQueryVariants(unittest.TestCase):
     def test_no_name_no_variants(self):
         self.assertEqual(popup_query_variants({"query": "q"}, None), [])
         self.assertEqual(popup_query_variants({}, {}), [])
+
+
+class TestImageComplexity(unittest.TestCase):
+    """image_complexity: flat ~0, busy ~1, unreadable None."""
+
+    def _write(self, tmp, name, image):
+        path = Path(tmp) / name
+        image.save(path)
+        return str(path)
+
+    def test_flat_image_scores_zero(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp, "flat.png",
+                               Image.new("RGB", (200, 150),
+                                         (120, 160, 200)))
+            self.assertEqual(image_complexity(path), 0.0)
+
+    def test_noise_scores_high(self):
+        import random
+        from PIL import Image
+        rng = random.Random(7)
+        img = Image.new("L", (200, 150))
+        img.putdata([rng.randint(0, 255) for _ in range(200 * 150)])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp, "noise.png", img)
+            score = image_complexity(path)
+        self.assertIsNotNone(score)
+        self.assertGreater(score, 0.8)
+
+    def test_checkerboard_between_flat_and_noise(self):
+        from PIL import Image
+        img = Image.new("L", (200, 150), 0)
+        px = img.load()
+        for y in range(150):
+            for x in range(200):
+                if (x // 10 + y // 10) % 2:
+                    px[x, y] = 255
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp, "check.png", img)
+            score = image_complexity(path)
+        self.assertIsNotNone(score)
+        self.assertGreater(score, 0.0)
+        self.assertLessEqual(score, 1.0)
+
+    def test_missing_file_returns_none(self):
+        self.assertIsNone(image_complexity("/tmp/no_such_image.png"))
+
+    def test_non_image_returns_none(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "text.txt"
+            path.write_text("not an image", encoding="utf-8")
+            self.assertIsNone(image_complexity(str(path)))
+
+    def test_tiny_image_returns_none(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(tmp, "tiny.png",
+                               Image.new("RGB", (1, 1), (9, 9, 9)))
+            self.assertIsNone(image_complexity(path))
 
 
 if __name__ == "__main__":

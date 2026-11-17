@@ -71,6 +71,45 @@ class TestDerivePropKind(unittest.TestCase):
         self.assertEqual(derive_prop_kind("Quantum Flux Capacitor", ""),
                          "generic")
 
+    def test_cycle7_kinds(self):
+        # The nine Wukong V4 props that resolved to "generic"
+        # (NAME + TYPE + MATERIAL, as the adapter feeds them).
+        cases = [
+            ("Quả đào rừng", "Fruit Organic", "peach"),
+            ("Bè gỗ", "Raft Wood", "raft"),
+            ("Sổ sinh tử", "Ledger Paper", "book"),
+            ("Đào tiên", "Fruit Organic", "peach"),
+            ("Hồ lô tiên đan", "Gourd vessel Gourd", "gourd"),
+            ("Lò bát quái", "Magical furnace Mythic bronze", "furnace"),
+            ("Cân Đẩu Vân", "Magical cloud Magic", "cloud"),
+            ("Bảng chức quan", "Official plaque Wood", "plaque"),
+            ("Tiên đan", "Magical pills Mythic material", "pill"),
+            ("Lò rèn của Ông Ba", "", "furnace"),
+            ("Kim đan", "", "pill"),
+            ("Đan dược", "", "pill"),
+            ("Magical furnace", "", "furnace"),
+            ("Official plaque", "", "plaque"),
+            ("Somersault cloud", "", "cloud"),
+        ]
+        for name, desc, want in cases:
+            with self.subTest(name=name):
+                self.assertEqual(derive_prop_kind(name, desc), want)
+
+    def test_container_beats_content_and_peach_not_blade(self):
+        # "Giỏ đào": the basket (container) is the drawable
+        # identity, not the peach inside it -- the tie between
+        # 1-word "giỏ" and 1-word "đào" breaks by dict order.
+        self.assertEqual(derive_prop_kind("Giỏ đào", ""), "bag")
+        self.assertEqual(derive_prop_kind("Giỏ hái đào", ""), "bag")
+        # "Hồ lô tiên đan": the gourd beats the pills it holds
+        # (3-word compound beats 2-word "tiên đan").
+        self.assertEqual(derive_prop_kind("Hồ lô tiên đan", ""),
+                         "gourd")
+        # Exact orthography: "đào" (peach) never claims "đao"
+        # (blade), and vice versa.
+        self.assertEqual(derive_prop_kind("Thanh đao", ""), "sword")
+        self.assertEqual(derive_prop_kind("Quả đào", ""), "peach")
+
 
 class TestInferPropKindAgrees(unittest.TestCase):
     def test_keyword_fallback_for_kindless_props(self):
@@ -100,6 +139,25 @@ class TestInferPropKindAgrees(unittest.TestCase):
         self.assertEqual(
             infer_prop_kind({"kind": "nonsense", "name": "Xyzzy"}),
             "generic")
+
+    def test_cycle7_keyword_fallback(self):
+        cases = [
+            ({"name": "Quả đào rừng"}, "peach"),
+            ({"name": "Bè gỗ"}, "raft"),
+            ({"name": "Sổ sinh tử"}, "book"),
+            ({"name": "Hồ lô tiên đan"}, "gourd"),
+            ({"name": "Lò bát quái"}, "furnace"),
+            ({"name": "Cân Đẩu Vân"}, "cloud"),
+            ({"name": "Bảng chức quan"}, "plaque"),
+            ({"name": "Tiên đan"}, "pill"),
+            # Container rows precede content rows (first match).
+            ({"name": "Giỏ đào"}, "bag"),
+            ({"name": "Hồ lô tiên đan"}, "gourd"),
+            ({"name": "Thanh đao"}, "sword"),
+        ]
+        for prop, want in cases:
+            with self.subTest(prop=prop):
+                self.assertEqual(infer_prop_kind(prop), want)
 
 
 class TestAdapterPropKinds(unittest.TestCase):
