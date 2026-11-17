@@ -1,0 +1,319 @@
+[
+ {
+  "change_set": "CYCLE_01 defect 1: close-up framing head-crop (shots 44 + 48)",
+  "date": "2026-11-17",
+  "description": "Shift-only insert head-straddle guard on drawn-space head discs (project_drawn_point + head_drawn telemetry); article-less English support phrases; red-lacquer pen barrel; fallback paper never hosts a visible rest. Shot 44: 0/83 frames, shot 48: 0/149 frames with face pixels in top 4 rows.",
+  "files": [
+   "ai_clip_studio/product_renderer.py",
+   "ai_clip_studio/action_compiler.py",
+   "ai_clip_studio/animation/character_art.py",
+   "ai_clip_studio/tests/test_prop_support_rest.py",
+   "ai_clip_studio/tests/test_ecu_exclusion_round17.py",
+   "ai_clip_studio/tests/test_w4_rendering.py",
+   "ai_clip_studio/tests/test_drawn_projection.py"
+  ],
+  "frame_evidence": [
+   "~/workspace/acceptance_loop/probe_insert_recompile/shot_44/shot_044/f0012.png",
+   "~/workspace/acceptance_loop/probe_insert_recompile/shot_48/shot_048/f0032.png",
+   "~/workspace/acceptance_loop/probe_insert_staging2/shot_48/shot_048/f0000.png"
+  ],
+  "tests": "168 tests OK (11 modules: test_ecu_exclusion_round17, test_hero_prop_insert, test_prop_support_rest, test_w4_rendering, test_drawn_projection, test_renderer_geometry_props, test_action_compiler, test_prop_kinds, test_prop_small_sizes, test_prop_chain, test_lift_arc_round8)"
+ },
+ {
+  "change_set": "CYCLE_02 redirect #1a: no burned-in subtitles (burn_subtitles default OFF)",
+  "date": "2026-11-17",
+  "description": "Renderer burn_subtitles flag (default OFF) gating both draw_phrase sites + parity captions; SRT sidecar exporter (subs_to_srt) written by stage 9; stage 10 flag plumbing; stage 14 sidecar_only QA evidence with verifier timing validation; qa_gates sidecar contract; server config key.",
+  "files": [
+   "ai_clip_studio/product_renderer.py",
+   "ai_clip_studio/product_flow.py",
+   "ai_clip_studio/subtitles.py",
+   "ai_clip_studio/qa_gates.py",
+   "ai_clip_studio/server.py",
+   "ai_clip_studio/tests/test_subtitles.py",
+   "ai_clip_studio/tests/test_qa_gates.py",
+   "ai_clip_studio/tests/test_burn_subtitles.py"
+  ],
+  "frame_evidence": [
+   "~/workspace/acceptance_loop/probe_insert_recompile/shot_48/shot_048/f0032.png",
+   "~/workspace/acceptance_loop/probe_insert_staging2/shot_48/shot_048/f0000.png"
+  ],
+  "tests": "50 OK (test_subtitles + test_qa_gates) + 4 OK (test_burn_subtitles) + 245 OK/1 skipped (13-module wider set) + 168 OK (CYCLE_01 render set re-run)"
+ },
+ {
+  "change_set": "CYCLE_03 redirects #1b+#5: crawl-only pop-ups + 30s crawl proof",
+  "date": "2026-11-17",
+  "description": "Crawl-only rewire (illustrate_fn unwired; query variants via fetch_reference, gate always on primary query+trigger); diacritic-aware relevance gate (Hoa kho qua collision fixed); photo-over-map ranking; segment-boundary trigger fallback (resolution + validator); stored-window consumption via record_window (renderer + POINT synthesis). Proof job req_cf3236eb80d3: 3 crawl records with provider/license, 0 illustrated, 2 honest crawl_no_image drops, no burned subtitles.",
+  "files": [
+   "ai_clip_studio/reference_crawl.py",
+   "ai_clip_studio/reference_popups.py",
+   "ai_clip_studio/product_flow.py",
+   "ai_clip_studio/product_renderer.py",
+   "ai_clip_studio/tests/test_reference_crawl.py",
+   "ai_clip_studio/tests/test_reference_popups.py",
+   "ai_clip_studio/tests/test_reference_popup_stage.py",
+   "ai_clip_studio/tests/test_reference_illustration.py",
+   "examples/crawl_proof_01.studio.md"
+  ],
+  "frame_evidence": [
+   "~/workspace/agent/jobs/req_cf3236eb80d3/flat_frames/f0300.png",
+   "~/workspace/agent/jobs/req_cf3236eb80d3/flat_frames/f0831.png",
+   "~/workspace/agent/jobs/req_8841ed3637fd/flat_frames/f0300.png",
+   "~/workspace/agent/jobs/req_e8bfb7fea8e7/flat_frames/f0676.png"
+  ],
+  "tests": "123 tests OK (test_reference_crawl + test_reference_popups + test_reference_popup_stage + test_reference_illustration) + 30 OK (test_product_flow)"
+ },
+ {
+  "change_set": "CYCLE_05 redirect (Mai 14:27): pop-up card dwell 3.0s cap -> rest-of-line dwell, floor 5.0s, cap 8.0s",
+  "date": "2026-11-17",
+  "description": "popup_window dwell rule: card stays for the rest of the spoken line, at least POPUP_MIN_S=5.0 (absorb floor), at most POPUP_MAX_S=8.0, never past the shot end; POINT hold already spans the full window (point_at raises <=0.8s then holds). Proof re-render dwell_proof_01: shot-3 card [1.017,5.23] dwell 4.213s (was 3.0s cap); shots 1/9 honestly shot-end-clipped; same 2 honest crawl_no_image drops; frame-hash check vs req_cf3236eb80d3: controls byte-identical, 14.2/14.9 differ on ~186k px (card+point persist). No Drive upload (upload=False test-run path).",
+  "files": [
+   "ai_clip_studio/reference_popups.py",
+   "ai_clip_studio/animation/primitives.py",
+   "ai_clip_studio/tests/test_reference_popups.py",
+   "ai_clip_studio/tests/test_reference_popup_stage.py"
+  ],
+  "frame_evidence": [
+   "~/workspace/acceptance_loop/dwell_proof_frames/new_14.2.png",
+   "~/workspace/acceptance_loop/dwell_proof_frames/new_14.9.png",
+   "~/workspace/acceptance_loop/dwell_proof_frames/new_13.0.png"
+  ],
+  "tests": "66 tests OK (test_reference_popups + test_reference_popup_stage, incl. 9 new TestDwell) + 36 OK (test_animation_primitives + test_dead_primitive_wiring + test_primitives_recovery)"
+ },
+ {
+  "change_set": "CYCLE_04 redirect #1c: ensemble/crowd system (MANY varied bodies)",
+  "date": "2026-11-17",
+  "description": "ensemble_system.py (detection from declaration data, adaptive counts by shot scale, deterministic varied satellite specs, extras-group builders) + _ensemble_staging renderer wiring (cast ensembles gain satellites; extras groups acting in a shot gain lead + satellites; map shots excluded). Troop probe: shot 17 establishing 8 heads by eye (was 2), shot 20 medium 6 heads (was 2). CHAR_014 pair staging partly closes the VT01 one-body gap (black/white contrast still open).",
+  "files": [
+   "ai_clip_studio/ensemble_system.py",
+   "ai_clip_studio/product_renderer.py",
+   "ai_clip_studio/tests/test_ensemble_system.py"
+  ],
+  "frame_evidence": [
+   "~/workspace/acceptance_loop/probe_troop/shot_17/shot_017/f0039.png",
+   "~/workspace/acceptance_loop/probe_troop/shot_20/shot_020/f0032.png"
+  ],
+  "tests": "59 tests OK (test_ensemble_system: detection incl. false-positive guards, counts, age classes, colour shift, member specs, extras builders, _ensemble_staging integration)"
+ },
+ {
+  "change_set": "CYCLE_06 standing policy: MEME_AND_CRAWL_POLICY (Mai 2026-11-17 14:42 + 14:52 resolution)",
+  "date": "2026-11-17",
+  "description": "meme_crawl_policy.py (modes, license allowlist, quality floor, forbidden-context veto, beat kinds, two-regime relevance gate, 0.5-2.5s meme window, fallback chain with punch-in-as-cut); crawl gating enforces license+quality on candidates and cached records; meme validation gains window-range/forbidden/relevance/no-repeat guards; card_rect 4-candidate face avoidance (2686-case property check: 0 regressions); huge-image pixel cap verified on the real 13668x8184 template; two window rules encoded separately (MEME_WINDOW_* vs CRAWL_DWELL_*, POPUP_* kept as aliases) per Mai's 14:52 resolution.",
+  "files": [
+   "ai_clip_studio/meme_crawl_policy.py",
+   "ai_clip_studio/reference_crawl.py",
+   "ai_clip_studio/meme_overlays.py",
+   "ai_clip_studio/reference_popups.py",
+   "ai_clip_studio/product_flow.py",
+   "ai_clip_studio/tests/test_meme_crawl_policy.py",
+   "ai_clip_studio/tests/test_meme_overlays.py",
+   "ai_clip_studio/tests/test_reference_crawl.py",
+   "ai_clip_studio/tests/test_reference_popups.py",
+   "docs/MEME_AND_CRAWL_POLICY.md"
+  ],
+  "frame_evidence": [],
+  "tests": "220 tests OK (test_meme_crawl_policy 43 new + test_meme_overlays + test_reference_popups + test_reference_crawl + test_reference_popup_stage + test_reference_illustration) + 30 OK (test_product_flow); card_rect property check 2686 zero-hit cases 0 mismatches; real 111MP template loads to 2584x1547 under the 4Mpx cap"
+ },
+ {
+  "change_set": "CYCLE_07 nine generic props -> real drawable kinds + _safe_rounded_rectangle fix + PRIMITIVE_NAMES sync",
+  "date": "2026-11-17",
+  "description": "7 new prop kinds (peach/raft/gourd/furnace/cloud/plaque/pill) with keyword rows in both inference tables and hand-drawn _draw_prop shapes; book gains so/ledger keywords; container-beats-content ordering (Gio dao->bag, ho lo tien dan->gourd); _safe_rounded_rectangle draws a plain rectangle at zero radius (Pillow one-dimension-degenerate crash); PRIMITIVE_NAMES synced to the 91-key registry (pre-existing Phase-2 drift, directives were being dropped). V4 preflight prop_kinds now passes (19 props).",
+  "files": [
+   "ai_clip_studio/trait_derivation.py",
+   "ai_clip_studio/product_renderer.py",
+   "ai_clip_studio/tests/test_trait_derivation.py",
+   "ai_clip_studio/tests/test_prop_kinds.py",
+   "ai_clip_studio/tests/test_prop_small_sizes.py"
+  ],
+  "frame_evidence": [
+   "acceptance_loop/cycle07_props_sheet.png"
+  ],
+  "tests": "136 tests OK (test_prop_kinds + test_trait_derivation + test_prop_small_sizes + test_engine_stage3_locations_props + test_prop_support_rest + test_renderer_geometry_props) + 51 OK on re-run after cloud redraw; V4 semantic preflight prop_kinds True"
+ },
+ {
+  "change_set": "CYCLE_08 V5 unblocker: SUBJECT may name declared locations",
+  "date": "2026-11-17",
+  "description": "Parser V1E018 SUBJECT check accepts declared LOCATION ids/names; adapter adds subject_locations to shot directives (locations never join the cast); V5 parses with 0 errors (21 scenes/54 shots/54 lines/14 chars/16 locs/24 props). Full V5 baseline (costumes/actions/SFX gaps) documented in CYCLE_08.md.",
+  "files": [
+   "ai_clip_studio/studio_script_v1.py",
+   "ai_clip_studio/studio_script_v1_adapter.py",
+   "ai_clip_studio/tests/test_studio_script_v1.py",
+   "ai_clip_studio/tests/test_studio_script_v1_adapter.py",
+   "acceptance_loop/validate_v5.py"
+  ],
+  "frame_evidence": [],
+  "tests": "122 tests OK (test_studio_script_v1 + test_studio_script_v1_adapter); validate_v5.py end-to-end: PARSE errors 0"
+ },
+ {
+  "change_set": "CYCLE_09 V5 gap (a): MEME_MODE wiring (mode vs policy)",
+  "date": "2026-11-17",
+  "description": "Parser recognizes MEME_MODE in both dialects (vocabulary + dispatch + V1E007); effective mode recorded in v1_meta and meme_overlays.json; automatic_memes_allowed gate helper (NONE blocks invention only, script-marked slots still validate); schema + policy doc updated. V5 reads meme_mode NONE.",
+  "files": [
+   "ai_clip_studio/studio_script_v1.py",
+   "ai_clip_studio/meme_crawl_policy.py",
+   "ai_clip_studio/product_flow.py",
+   "ai_clip_studio/tests/test_studio_script_v1.py",
+   "ai_clip_studio/tests/test_studio_script_v1_adapter.py",
+   "ai_clip_studio/tests/test_meme_crawl_policy.py",
+   "docs/studio_script_v1.schema.json",
+   "docs/MEME_AND_CRAWL_POLICY.md"
+  ],
+  "frame_evidence": [],
+  "tests": "232 tests OK (test_studio_script_v1 + test_studio_script_v1_adapter + test_meme_crawl_policy + test_meme_overlays + test_product_flow); schema JSON valid; V5 probe meme_mode NONE"
+ },
+ {
+  "change_set": "CYCLE_10 V5 gap (b): CONSTRAINT-bullet location overrides",
+  "date": "2026-11-17",
+  "description": "Parser interprets 'Shot location override: <id-or-name>' CONSTRAINT bullets into shot.location_override (explicit key wins; V1E018 validates); no adapter/renderer change needed. V5 SC05_SH02->LOC_004, SC14_SH02->LOC_011; scene-split fallback not needed.",
+  "files": [
+   "ai_clip_studio/studio_script_v1.py",
+   "ai_clip_studio/tests/test_studio_script_v1.py",
+   "ai_clip_studio/tests/test_studio_script_v1_adapter.py"
+  ],
+  "frame_evidence": [],
+  "tests": "133 tests OK (test_studio_script_v1 + test_studio_script_v1_adapter); V5 probe: 0 parse errors, both overrides resolve"
+ },
+ {
+  "change_set": "CYCLE_11 V5 gap (c): CONSTRAINT consumers (specs, crawl veto, meme vetoes, caption bar)",
+  "date": "2026-11-17",
+  "description": "New constraint_specs interpreter; parser captures character CONSTRAINT; adapter forwards popup/meme/inscription specs + vetoes; LOC_015 image ban hard-vetoes crawl candidates and cached records; explicit per-card POPUP_DURATION/caption/query honored; meme validator shot_meme_veto guard; ensemble pair via 'two distinct' + CONSTRAINT (fixes V5 CHAR_014 None regression); renderer caption strip for explicit captions only. Inscription texture rendering is CYCLE_12 (parse+resolve done, nothing draws yet).",
+  "files": [
+   "ai_clip_studio/constraint_specs.py",
+   "ai_clip_studio/studio_script_v1.py",
+   "ai_clip_studio/studio_script_v1_adapter.py",
+   "ai_clip_studio/reference_crawl.py",
+   "ai_clip_studio/reference_popups.py",
+   "ai_clip_studio/meme_overlays.py",
+   "ai_clip_studio/ensemble_system.py",
+   "ai_clip_studio/product_flow.py",
+   "ai_clip_studio/product_renderer.py",
+   "ai_clip_studio/tests/test_constraint_specs.py",
+   "ai_clip_studio/tests/test_studio_script_v1.py",
+   "ai_clip_studio/tests/test_studio_script_v1_adapter.py",
+   "ai_clip_studio/tests/test_reference_crawl.py",
+   "ai_clip_studio/tests/test_reference_popup_stage.py",
+   "ai_clip_studio/tests/test_meme_overlays.py",
+   "ai_clip_studio/tests/test_ensemble_system.py"
+  ],
+  "frame_evidence": [
+   "acceptance_loop/popup_caption_probe/captioned/shot_010/f0036.png",
+   "acceptance_loop/popup_caption_probe/plain/shot_010/f0036.png"
+  ],
+  "tests": "474 tests OK across 10 modules; V5 probe (pair/ensemble, 6 popup specs, 2 slots, 11+1 vetoes, identical inscription text, LOC_015 ban); caption frame probe eye-verified"
+ },
+ {
+  "change_set": "CYCLE_12 V5 gap (c) part 3: inscription texture rendering",
+  "date": "2026-11-17",
+  "description": "New inscription_textures module (CJK font resolution, deterministic cropped RGBA textures, cross-shot identity via shared cache); plan_shots attaches resolved inscription specs; renderer pastes the shared texture on the anchor prop in the correct depth pass, fitted to the prop visible shape via _prop_ink_fit (measured ink bbox). Unresolved same_as draws nothing; no CJK font draws nothing (never tofu).",
+  "files": [
+   "ai_clip_studio/inscription_textures.py",
+   "ai_clip_studio/tests/test_inscription_textures.py",
+   "ai_clip_studio/tests/test_prop_ink_fit.py",
+   "ai_clip_studio/product_renderer.py",
+   "acceptance_loop/probe_inscription.py",
+   "acceptance_loop/cinematic_cycles/CYCLE_12.md"
+  ],
+  "tests": "test_inscription_textures (8) + test_prop_ink_fit (5) OK; regression slice test_constraint_specs/test_prop_kinds/test_renderer_geometry_props/test_prop_support_rest OK (96 total, 1 failure found+fixed mid-cycle: degenerate-size clamp)",
+  "frame_evidence": [
+   "acceptance_loop/inscription_probe/twin_a/shot_044/f0006.png",
+   "acceptance_loop/inscription_probe/cand_44_PROP_005/shot_044/f0006.png"
+  ]
+ },
+ {
+  "change_set": "CYCLE_13 Standing criteria: complexity-aware crawl dwell 2-4s + meme window 0.5-1.5s",
+  "date": "2026-11-17",
+  "description": "Supersedes CYCLE_05 dwell rule (rest-of-line 5s/8s) and CYCLE_06 meme window (0.5-2.5s) per Mai 2026-11-17 15:46. image_complexity measures mean gradient on a thumbnail (calibrated on live cache); popup_window takes complexity (default 0.5 -> 3.0s); resolve_shot_popups recomputes the window after fetch (provisional window still gates the network); script-explicit durations still win per card. MEME_WINDOW_MAX_S 1.5. Policy doc updated with supersession record.",
+  "files": [
+   "ai_clip_studio/reference_popups.py",
+   "ai_clip_studio/meme_crawl_policy.py",
+   "ai_clip_studio/meme_overlays.py",
+   "ai_clip_studio/product_flow.py",
+   "ai_clip_studio/tests/test_reference_popups.py",
+   "ai_clip_studio/tests/test_reference_popup_stage.py",
+   "ai_clip_studio/tests/test_meme_crawl_policy.py",
+   "ai_clip_studio/tests/test_meme_overlays.py",
+   "docs/MEME_AND_CRAWL_POLICY.md",
+   "acceptance_loop/cycle13_crawl_proof.py",
+   "acceptance_loop/cinematic_cycles/CYCLE_13.md"
+  ],
+  "tests": "262 OK across test_reference_popups, test_reference_popup_stage, test_meme_crawl_policy, test_meme_overlays, test_reference_crawl, test_product_flow",
+  "frame_evidence": [
+   "acceptance_loop/cycle13_card_frame.png"
+  ]
+ },
+ {
+  "change_set": "CYCLE_14 V5 gap (d): prop INITIAL_STATE/SUPPORTED_STATES wired (parse, validate, tracker seeding, initial scale)",
+  "date": "2026-11-17",
+  "description": "New prop_state_specs interpreter (folded word-boundary membership + rest/scale/worn/condition classification); parser captures INITIAL_STATE/SUPPORTED_STATES/INITIAL_LOCATION; SemanticPropTracker seeds declared initials (world->ON_GROUND, held->HELD_BOTH, hidden->IN_POCKET) with silent first revision; preflight prop_state_validation check; renderer initial draw scale from size words. V5: 24/24 validate, preflight passes.",
+  "files": [
+   "ai_clip_studio/prop_state_specs.py",
+   "ai_clip_studio/tests/test_prop_state_specs.py",
+   "ai_clip_studio/studio_script_v1.py",
+   "ai_clip_studio/prop_system.py",
+   "ai_clip_studio/preflight.py",
+   "ai_clip_studio/product_renderer.py",
+   "ai_clip_studio/tests/test_semantic_props.py",
+   "ai_clip_studio/tests/test_preflight_semantic.py",
+   "ai_clip_studio/tests/test_studio_script_v1.py",
+   "acceptance_loop/probe_prop_states.py",
+   "acceptance_loop/cinematic_cycles/CYCLE_14.md"
+  ],
+  "tests": "171 OK (test_prop_state_specs, test_semantic_props, test_preflight_semantic, test_studio_script_v1) + 183 OK regression slice (test_product_flow, test_action_system_round27, test_prop_kinds, test_renderer_geometry_props, test_prop_support_rest, test_constraint_specs, test_studio_script_v1_adapter)",
+  "frame_evidence": [
+   "acceptance_loop/prop_state_probe/stone_world_1/shot_001/f0006.png",
+   "acceptance_loop/prop_state_probe/ledger_giant/shot_044/f0006.png"
+  ]
+ },
+ {
+  "change_set": "CYCLE_15 V5 prop kinds: 8 new drawable kinds (broom, bottle, talisman, pillar, palm, table, spear, horse)",
+  "date": "2026-11-17",
+  "description": "PROP_KINDS 33->41 in both modules; keyword rows in trait_derivation.PROP_KEYWORDS and renderer _PROP_KIND_KEYWORDS (palm-before-table, pillar-above-stone in first-match table); 8 legacy _draw_prop branches + footprints + 0.5 bottom offsets. V5 prop_kinds passes (24/24 renderable); zero steals in V4/Zeus/Ep1.",
+  "files": [
+   "ai_clip_studio/trait_derivation.py",
+   "ai_clip_studio/product_renderer.py",
+   "ai_clip_studio/prop_system.py",
+   "ai_clip_studio/tests/test_prop_kinds_v5.py",
+   "ai_clip_studio/tests/test_trait_derivation.py",
+   "acceptance_loop/cycle15_props_sheet.png",
+   "acceptance_loop/cinematic_cycles/CYCLE_15.md"
+  ],
+  "tests": "136 OK (test_prop_kinds_v5, test_trait_derivation, test_engine_stage3_locations_props, test_prop_support_rest, test_prop_kinds, test_renderer_geometry_props) + 43 OK re-run after palm redraw",
+  "frame_evidence": [
+   "acceptance_loop/cycle15_props_sheet.png"
+  ]
+ },
+ {
+  "change_set": "CYCLE_16 V5 gap (e): end-card TITLE/SUBTITLE/DISCLAIMER render generally",
+  "date": "2026-11-17",
+  "description": "Parser captures TITLE/SUBTITLE/DISCLAIMER (schema updated); planner carries end_card_text/secondary/disclaimer/background (legacy TEXT wins); renderer draws title + subtitle + bottom-anchored disclaimer on the script background colour with luminance-aware text colours and a main-block shrink guard. V5 end card verified verbatim.",
+  "files": [
+   "ai_clip_studio/studio_script_v1.py",
+   "ai_clip_studio/product_renderer.py",
+   "docs/studio_script_v1.schema.json",
+   "ai_clip_studio/tests/test_end_card_title_block.py",
+   "acceptance_loop/cycle16_end_card.png",
+   "acceptance_loop/cinematic_cycles/CYCLE_16.md"
+  ],
+  "tests": "300 OK (test_end_card_title_block 9 new + test_studio_script_v1, test_studio_script_v1_adapter, test_product_flow, test_ai_clip_studio, test_p8_audio, test_audio_v1_wiring)",
+  "frame_evidence": [
+   "acceptance_loop/cycle16_end_card.png"
+  ]
+ },
+ {
+  "change_set": "CYCLE_17 V5 gap (f) part 1: first-person primary resolution (PROTAGONIST/STORY_MODE/NARRATION_ROLE, subject fallback, object-state guard)",
+  "date": "2026-11-17",
+  "description": "Parser captures PROTAGONIST/STORY_MODE/NARRATION_ROLE; adapter resolves primary (explicit > narrator > protagonist) to identity form; compiler honours enabled flag; single-character shot-subject fallback before elision; CRACK/ACTIVATE/EMIT skip fallbacks. V5: 39->157 events, NO_ACTOR 119->0, 54/54 shots covered.",
+  "files": [
+   "ai_clip_studio/studio_script_v1.py",
+   "ai_clip_studio/studio_script_v1_adapter.py",
+   "ai_clip_studio/action_compiler.py",
+   "docs/studio_script_v1.schema.json",
+   "ai_clip_studio/tests/test_first_person_primary.py",
+   "acceptance_loop/probe_primary_elision.py",
+   "acceptance_loop/cinematic_cycles/CYCLE_17.md"
+  ],
+  "tests": "280 OK (test_first_person_primary 18 new + test_studio_script_v1, test_studio_script_v1_adapter, test_studio_script_v1_markdown, test_action_system_round27, test_semantic_props, test_preflight_semantic, test_product_flow)",
+  "frame_evidence": [
+   "acceptance_loop/primary_probe/sc01_sh01/shot_000/f0030.png"
+  ]
+ }
+]
