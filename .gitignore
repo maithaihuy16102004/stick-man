@@ -19,3 +19,16 @@ output/
 *.sqlite3
 *.sqlite3-*
 *.log
+
+# Tests and test runners
+tests/
+**/tests/
+test_*.py
+test_*.mjs
+backend/test_*.py
+# Samples, episodes, artifacts, and reference evidence
+episodes/
+artifacts/
+fixtures/
+docs/reference_evidence/
+# Runtime caches and databases

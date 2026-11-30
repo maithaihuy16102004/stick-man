@@ -1,8 +1,0 @@
-{
-  "schema": "vebay.render-cache.v1",
-  "signature": "ad0fcc1c1d36d55ac72a8455daa5b9c324287efb67012231c3417037de29b1f8",
-  "cache_hit": false,
-  "cache_miss": true,
-  "renderer_entry_point": "engine.production_pipeline.render",
-  "status": "RENDERING"
-}

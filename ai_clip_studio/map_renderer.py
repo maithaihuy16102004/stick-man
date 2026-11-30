@@ -187,6 +187,200 @@ def _iter_rings(geometry: dict):
                 yield poly[0], poly[1:]
 
 
+def _compute_perspective_matrices(w: int, h: int, pitch_deg: float) -> tuple[np.ndarray | None, list[float] | None, float]:
+    """Compute 3x3 homography H and PIL 8-tuple coeffs for camera tilt.
+
+    pitch_deg is tilt from nadir (0 = flat 2D, 15-45 = 3D perspective).
+    Returns (H, pil_coeffs, top_y).
+    """
+    if pitch_deg <= 0.001:
+        return None, None, 0.0
+    pitch = np.radians(min(55.0, max(2.0, float(pitch_deg))))
+    top_y = float(h) * np.sin(pitch) * 0.22
+    src_pts = np.float32([
+        [0.0, 0.0],
+        [float(w), 0.0],
+        [float(w), float(h)],
+        [0.0, float(h)]
+    ])
+    dst_pts = np.float32([
+        [-0.08 * float(w), top_y],
+        [1.08 * float(w), top_y],
+        [1.22 * float(w), float(h)],
+        [-0.22 * float(w), float(h)]
+    ])
+    A = []
+    for (sx, sy), (dx, dy) in zip(src_pts, dst_pts):
+        A.append([-sx, -sy, -1, 0, 0, 0, dx * sx, dx * sy, dx])
+        A.append([0, 0, 0, -sx, -sy, -1, dy * sx, dy * sy, dy])
+    A = np.asarray(A, dtype=np.float64)
+    _, _, Vh = np.linalg.svd(A)
+    H = Vh[-1].reshape((3, 3))
+    if abs(H[2, 2]) > 1e-9:
+        H = H / H[2, 2]
+    H_inv = np.linalg.inv(H)
+    if abs(H_inv[2, 2]) > 1e-9:
+        H_inv = H_inv / H_inv[2, 2]
+    return H, [float(c) for c in H_inv.flatten()[:8]], float(top_y)
+
+
+def _project_point_perspective(x: float, y: float, H: np.ndarray | None) -> tuple[float, float]:
+    """Transform ground coordinate (x, y) into screen coordinate using H."""
+    if H is None:
+        return float(x), float(y)
+    pt = np.array([float(x), float(y), 1.0], dtype=np.float64)
+    dst = H @ pt
+    if abs(dst[2]) < 1e-9:
+        return float(x), float(y)
+    return float(dst[0] / dst[2]), float(dst[1] / dst[2])
+
+
+def _apply_atmospheric_horizon(canvas: Image.Image, size: tuple[int, int], top_y: float) -> Image.Image:
+    """Atmospheric haze gradient and glowing limb above top_y horizon."""
+    w, h = size
+    if top_y <= 2.0:
+        return canvas
+    haze = Image.new("RGBA", size, (0, 0, 0, 0))
+    haze_draw = ImageDraw.Draw(haze)
+    space_h = int(min(h, top_y + h * 0.14))
+    for y in range(space_h):
+        frac = y / max(1, space_h)
+        alpha = int(255 * (1.0 - frac ** 0.6))
+        haze_draw.line([(0, y), (w, y)], fill=(4, 10, 22, alpha))
+
+    limb = Image.new("RGBA", size, (0, 0, 0, 0))
+    limb_draw = ImageDraw.Draw(limb)
+    limb_draw.line([(0, int(top_y)), (w, int(top_y))], fill=(80, 185, 255, 190), width=max(3, h // 240))
+    limb = limb.filter(ImageFilter.GaussianBlur(max(3, h // 120)))
+
+    comp = Image.alpha_composite(canvas, haze)
+    return Image.alpha_composite(comp, limb)
+
+
+def _draw_glass_marker(canvas: Image.Image, x: float, y: float, marker: dict,
+                       size: tuple[int, int], *, opacity: float = 1.0,
+                       font: ImageFont.ImageFont | None = None,
+                       subfont: ImageFont.ImageFont | None = None,
+                       ground_tilt: bool = False) -> tuple[float, float, str]:
+    """Render a modern glassmorphic floating marker card with ground radar pulse."""
+    opacity = max(0.0, min(1.0, float(opacity)))
+    if opacity <= 0.01:
+        return x, y, ""
+
+    reveal = max(0.0, min(1.0, float(marker.get("reveal_t", 1.0))))
+    pin_t = _smooth((reveal - 0.10) / 0.50) if reveal < 1.0 else 1.0
+    label_t = _smooth((reveal - 0.45) / 0.45) if reveal < 1.0 else 1.0
+    current_opacity = opacity * pin_t
+    if current_opacity <= 0.01:
+        return x, y, ""
+
+    color = tuple(marker.get("color", (56, 189, 248)))[:3]
+    pulse = float(marker.get("pulse_phase", 0.0)) % 1.0
+
+    overlay = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+
+    # 1. Ground radar pulse rings
+    base_r = max(14, size[1] // 55)
+    tilt_ratio = 0.45 if ground_tilt else 1.0
+    for i in range(2):
+        phase = (pulse + i * 0.42) % 1.0
+        r = base_r * (0.8 + 2.1 * phase)
+        alpha = int(180 * (1.0 - phase) * current_opacity)
+        d.ellipse([x - r, y - r * tilt_ratio, x + r, y + r * tilt_ratio],
+                  outline=color + (alpha,), width=max(1, size[1] // 600))
+
+    # Core anchor dot
+    dot_r = max(3, size[1] // 240)
+    d.ellipse([x - dot_r, y - dot_r * tilt_ratio, x + dot_r, y + dot_r * tilt_ratio],
+              fill=color + (round(255 * current_opacity),),
+              outline=(255, 255, 255, round(240 * current_opacity)),
+              width=1)
+
+    # 2. Vertical luminous stem
+    stem_h = max(28.0, size[1] * 0.055) * pin_t
+    top_y = y - stem_h
+    d.line([(x, y), (x, top_y)], fill=color + (round(210 * current_opacity),),
+           width=max(2, size[1] // 480))
+    d.ellipse([x - 2, top_y - 2, x + 2, top_y + 2],
+              fill=(255, 255, 255, round(255 * current_opacity)))
+
+    # 3. Glass Card
+    title = str(marker.get("label", "")).strip().upper()
+    subtitle = str(marker.get("subtitle", "")).strip()
+    if not title:
+        canvas.alpha_composite(overlay)
+        return x, y, ""
+
+    card_opacity = current_opacity * label_t
+    if card_opacity <= 0.02:
+        canvas.alpha_composite(overlay)
+        return x, y, title
+
+    if font is None:
+        font = _load_font(max(18, size[0] // 26), bold=True)
+    if subfont is None:
+        subfont = _load_font(max(12, size[0] // 42), bold=False)
+
+    tb = d.textbbox((0, 0), title, font=font)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+
+    sw, sh = 0, 0
+    if subtitle:
+        sb = d.textbbox((0, 0), subtitle, font=subfont)
+        sw, sh = sb[2] - sb[0], sb[3] - sb[1]
+
+    pad_x = max(14, round(size[0] * 0.025))
+    pad_y = max(8, round(size[1] * 0.010))
+    dot_space = max(16, round(size[0] * 0.035))
+    content_w = max(tw, sw) + dot_space
+    card_w = content_w + pad_x * 2
+    card_h = th + (sh + 4 if subtitle else 0) + pad_y * 2
+
+    offset = marker.get("label_offset", [0.0, 0.0])
+    cx0 = x - card_w / 2 + float(offset[0])
+    cy0 = top_y - card_h - 6 + float(offset[1])
+
+    cx0 = min(max(cx0, 12.0), max(12.0, size[0] - card_w - 12.0))
+    cy0 = min(max(cy0, 12.0), max(12.0, size[1] - card_h - 12.0))
+    cx1 = cx0 + card_w
+    cy1 = cy0 + card_h
+
+    shadow = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    sd.rounded_rectangle([cx0 + 2, cy0 + 5, cx1 + 2, cy1 + 7], radius=12,
+                         fill=(0, 0, 0, round(165 * card_opacity)))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(max(4, size[1] // 160)))
+
+    d.rounded_rectangle([cx0, cy0, cx1, cy1], radius=12,
+                         fill=(10, 18, 32, round(228 * card_opacity)),
+                         outline=(255, 255, 255, round(65 * card_opacity)),
+                         width=1)
+    d.line([(cx0 + 12, cy0 + 1), (cx1 - 12, cy0 + 1)],
+           fill=(255, 255, 255, round(120 * card_opacity)), width=1)
+
+    dot_x = cx0 + pad_x + 5
+    dot_y = cy0 + pad_y + th / 2
+    ind_r = max(3, size[1] // 260)
+    d.ellipse([dot_x - ind_r, dot_y - ind_r, dot_x + ind_r, dot_y + ind_r],
+              fill=color + (round(255 * card_opacity),))
+
+    text_x = dot_x + ind_r + 8
+    text_y = cy0 + pad_y - tb[1]
+    d.text((text_x, text_y), title, font=font,
+           fill=(252, 254, 255, round(255 * card_opacity)),
+           stroke_width=1, stroke_fill=(0, 0, 0, round(200 * card_opacity)))
+
+    if subtitle:
+        sub_y = text_y + th + 4
+        d.text((text_x, sub_y), subtitle, font=subfont,
+               fill=(160, 205, 235, round(220 * card_opacity)))
+
+    canvas.alpha_composite(shadow)
+    canvas.alpha_composite(overlay)
+    return cx0, cy0, title
+
+
 def _draw_map_label(draw, x, y, text, font, label_color, size, *, anchor=None, opacity=1.0):
     """Centred editorial label with a soft shadow, clamped in-frame.
 
