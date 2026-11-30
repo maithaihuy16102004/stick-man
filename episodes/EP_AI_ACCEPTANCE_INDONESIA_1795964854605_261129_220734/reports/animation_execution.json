@@ -1,0 +1,390 @@
+{
+  "schema": "vebay.animation-execution.v1",
+  "engine_version": "7.3.0",
+  "director_model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "events": [
+    {
+      "id": "beat_01_camera_001",
+      "kind": "camera",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.0,
+        "action": "earth_reveal",
+        "target": "Indonesia globe",
+        "duration": 1.5
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_camera_002",
+      "kind": "camera",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.6,
+        "action": "fly_to",
+        "target": "Indonesia",
+        "duration": 3.4
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_border_trace_003",
+      "kind": "border_trace",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.6,
+        "kind": "border_trace",
+        "target": "Indonesia boundary",
+        "country": "Indonesia",
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "line_draw",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_geographic_measurement_004",
+      "kind": "geographic_measurement",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 3.0,
+        "kind": "geographic_measurement",
+        "target": "Indonesia span",
+        "country": "Indonesia",
+        "label": "5.000 KM",
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "count_up",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": [
+          0.5,
+          0.2
+        ],
+        "size": [
+          0.6,
+          0.1
+        ],
+        "stagger": 0.2,
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_audio_005",
+      "kind": "audio",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.0,
+        "cue": "riser",
+        "volume_db": -12.0,
+        "purpose": "Intro atmospheric riser",
+        "resolved_sfx": "riser_short"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_audio_006",
+      "kind": "audio",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.6,
+        "cue": "whoosh",
+        "volume_db": -10.0,
+        "purpose": "Fly-in transition",
+        "resolved_sfx": "whoosh_transition"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_camera_007",
+      "kind": "camera",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 5.0,
+        "action": "pan",
+        "target": "Jakarta",
+        "duration": 5.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_marker_008",
+      "kind": "marker",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 5.2,
+        "kind": "marker",
+        "target": "Jakarta location",
+        "country": "Indonesia",
+        "label": "JAKARTA",
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "fade",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": [
+          0.3,
+          0.6
+        ],
+        "size": [
+          0.1,
+          0.1
+        ],
+        "stagger": 0.0,
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_photo_popup_009",
+      "kind": "photo_popup",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 7.5,
+        "kind": "photo_popup",
+        "target": "jakarta_photo",
+        "country": null,
+        "label": null,
+        "title": "Trung tâm Jakarta",
+        "ratio_label": null,
+        "items": null,
+        "style": "mask_reveal",
+        "easing": "smoothstep",
+        "mask": "iris",
+        "position": [
+          0.5,
+          0.5
+        ],
+        "size": [
+          0.4,
+          0.3
+        ],
+        "stagger": 0.0,
+        "duration": 2.5,
+        "asset_path": "assets/research/jakarta_photo.jpg"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_audio_010",
+      "kind": "audio",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 5.0,
+        "cue": "soft_pop",
+        "volume_db": -16.0,
+        "purpose": "Marker appearance",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_audio_011",
+      "kind": "audio",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 7.5,
+        "cue": "image_reveal",
+        "volume_db": -14.0,
+        "purpose": "Photo popup reveal",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_camera_012",
+      "kind": "camera",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 10.0,
+        "action": "match_cut",
+        "target": "Indonesia map view",
+        "duration": 1.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_camera_013",
+      "kind": "camera",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 11.0,
+        "action": "pull_back",
+        "target": "Full archipelago",
+        "duration": 4.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_marker_014",
+      "kind": "marker",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 10.2,
+        "kind": "marker",
+        "target": "Volcano 1",
+        "country": "Indonesia",
+        "label": "Núi lửa",
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "fade",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": [
+          0.6,
+          0.4
+        ],
+        "size": [
+          0.05,
+          0.05
+        ],
+        "stagger": 0.1,
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_marker_015",
+      "kind": "marker",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 10.5,
+        "kind": "marker",
+        "target": "Volcano 2",
+        "country": "Indonesia",
+        "label": "Núi lửa",
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "fade",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": [
+          0.7,
+          0.5
+        ],
+        "size": [
+          0.05,
+          0.05
+        ],
+        "stagger": 0.1,
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_kinetic_headline_016",
+      "kind": "kinetic_headline",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 12.0,
+        "kind": "kinetic_headline",
+        "target": "Vành đai lửa",
+        "country": null,
+        "label": null,
+        "title": "VÀNH ĐAI LỬA THÁI BÌNH DƯƠNG",
+        "ratio_label": null,
+        "items": null,
+        "style": "slide",
+        "easing": "back",
+        "mask": "wipe",
+        "position": [
+          0.5,
+          0.85
+        ],
+        "size": [
+          0.8,
+          0.15
+        ],
+        "stagger": 0.0,
+        "duration": 3.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_audio_017",
+      "kind": "audio",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 10.2,
+        "cue": "data_accent",
+        "volume_db": -14.0,
+        "purpose": "Volcano markers accent",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_audio_018",
+      "kind": "audio",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 12.0,
+        "cue": "impact_low",
+        "volume_db": -10.0,
+        "purpose": "Headline conclusion impact",
+        "resolved_sfx": "impact_low"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    }
+  ],
+  "counts": {
+    "PLANNED": 0,
+    "RESOLVED": 0,
+    "COMPILED": 0,
+    "RENDERED": 18,
+    "SKIPPED": 0,
+    "FAILED": 0
+  },
+  "output": "renders/prototype_2shots.mp4",
+  "output_sha256": "2978098d3d016d0ef7d1585ad745099ac891e1c687f41a89a7166f67e16b58a1"
+}

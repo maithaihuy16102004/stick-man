@@ -1,0 +1,23 @@
+{
+  "schema": "vebay.asset-usage.v1",
+  "output": "renders/prototype_2shots.mp4",
+  "assets": [
+    {
+      "shot_id": "SHOT_01",
+      "overlay_type": "reference_photo",
+      "path": "assets/research/asset_mt_fuji.jpg",
+      "exists": true,
+      "sha256": "64c9f2b56de418efb79fed5406d165d4cffeded9e37903db46f430e6664089f4",
+      "status": "RENDERED"
+    },
+    {
+      "shot_id": "SHOT_02",
+      "overlay_type": "reference_photo",
+      "path": "assets/research/asset_shinkansen.jpg",
+      "exists": true,
+      "sha256": "3460e0c21f576bedcc23831cbbf3530e1ec3745724e143b8cb1f1573b19d4244",
+      "status": "RENDERED"
+    }
+  ],
+  "used_count": 2
+}

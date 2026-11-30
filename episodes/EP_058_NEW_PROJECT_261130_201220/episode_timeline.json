@@ -1,0 +1,1325 @@
+{
+  "episode_id": "EP_058_NEW_PROJECT_261130_201220",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "requested_fps": 60,
+  "fps_override_reason": null,
+  "total_frames": 3600,
+  "scene": {
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "globe",
+          "center_lon": -0.5,
+          "center_lat": 49.3,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.5,
+            "lon_max": 4.5,
+            "lat_min": 40.0,
+            "lat_max": 58.0
+          },
+          "framing_end": {
+            "lon_min": -5.5,
+            "lon_max": 4.5,
+            "lat_min": 40.25,
+            "lat_max": 58.25
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 0.0,
+              "action": "earth_reveal",
+              "target": "Normandy Coast Region",
+              "duration": 6.0
+            }
+          ],
+          "globe_radius_start": 0.34,
+          "globe_radius_end": 1.05,
+          "center_lon_start": -45.5,
+          "center_lon_end": -0.5,
+          "center_lat_start": 31.299999999999997,
+          "center_lat_end": 49.3,
+          "globe_to_map_start": 0.225,
+          "globe_to_map_end": 0.2916666666666667
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": -1.0,
+          "center_lat": 50.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -8.0,
+            "lon_max": 4.0,
+            "lat_min": 40.5,
+            "lat_max": 58.5
+          },
+          "framing_end": {
+            "lon_min": -6.0200000000000005,
+            "lon_max": 3.1000000000000005,
+            "lat_min": 42.66,
+            "lat_max": 56.34
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 6.0,
+              "action": "fly_to",
+              "target": "Pas-de-Calais and Normandy",
+              "duration": 7.0
+            }
+          ]
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "center_lon": -0.8000000000000114,
+          "center_lat": 49.5,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -6.0,
+            "lon_max": 4.0,
+            "lat_min": 40.5,
+            "lat_max": 58.5
+          },
+          "framing_end": {
+            "lon_min": -5.55,
+            "lon_max": 4.45,
+            "lat_min": 40.5,
+            "lat_max": 58.5
+          },
+          "camera_motion": "track",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 13.0,
+              "action": "hold",
+              "target": "Landing Fleet",
+              "duration": 7.0
+            }
+          ]
+        },
+        "SHOT_04": {
+          "projection": "equirectangular",
+          "center_lon": -0.8000000000000114,
+          "center_lat": 49.35,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.75,
+            "lon_max": 4.25,
+            "lat_min": 40.35,
+            "lat_max": 58.35
+          },
+          "framing_end": {
+            "lon_min": -2.199999999999999,
+            "lon_max": 7.199999999999999,
+            "lat_min": 40.89,
+            "lat_max": 57.81
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 20.0,
+              "action": "pan",
+              "target": "5 Normandy Beaches",
+              "duration": 7.0
+            }
+          ]
+        },
+        "SHOT_05": {
+          "projection": "equirectangular",
+          "center_lon": -0.8700000000000045,
+          "center_lat": 49.36,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.85,
+            "lon_max": 4.15,
+            "lat_min": 40.3,
+            "lat_max": 58.3
+          },
+          "framing_end": {
+            "lon_min": -4.499999999999999,
+            "lon_max": 3.7,
+            "lat_min": 41.919999999999995,
+            "lat_max": 56.68
+          },
+          "camera_motion": "track",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 27.0,
+              "action": "push_in",
+              "target": "Omaha Beach Sector",
+              "duration": 8.0
+            }
+          ]
+        },
+        "SHOT_06": {
+          "projection": "equirectangular",
+          "center_lon": -0.5999999999999943,
+          "center_lat": 49.25,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.7,
+            "lon_max": 4.3,
+            "lat_min": 40.25,
+            "lat_max": 58.25
+          },
+          "framing_end": {
+            "lon_min": -7.0,
+            "lon_max": 6.5,
+            "lat_min": 37.1,
+            "lat_max": 61.4
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 35.0,
+              "action": "pull_back",
+              "target": "Normandy Beachhead",
+              "duration": 8.0
+            }
+          ]
+        },
+        "SHOT_07": {
+          "projection": "equirectangular",
+          "center_lon": -0.9000000000000057,
+          "center_lat": 49.2,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.9,
+            "lon_max": 4.1,
+            "lat_min": 40.2,
+            "lat_max": 58.2
+          },
+          "framing_end": {
+            "lon_min": -2.349999999999999,
+            "lon_max": 7.049999999999999,
+            "lat_min": 40.74,
+            "lat_max": 57.660000000000004
+          },
+          "camera_motion": "track",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 43.0,
+              "action": "pan",
+              "target": "Bocage Countryside",
+              "duration": 9.0
+            }
+          ]
+        },
+        "SHOT_08": {
+          "projection": "equirectangular",
+          "center_lon": -0.5,
+          "center_lat": 49.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.5,
+            "lon_max": 4.5,
+            "lat_min": 40.0,
+            "lat_max": 58.0
+          },
+          "framing_end": {
+            "lon_min": -5.05,
+            "lon_max": 4.95,
+            "lat_min": 40.0,
+            "lat_max": 58.0
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 52.0,
+              "action": "hold",
+              "target": "Western Europe Liberation",
+              "duration": 8.0
+            }
+          ]
+        }
+      },
+      "markers": [
+        {
+          "id": "gemini_focal_shot_01_01",
+          "label": "Normandy",
+          "lon": -0.5,
+          "lat": 49.3,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_02",
+          "reveal_start": 0.07142857142857142,
+          "reveal_end": 0.9285714285714286,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_02_01",
+          "label": "Pas-de-Calais",
+          "lon": 1.8499999999999943,
+          "lat": 50.95,
+          "visible_shots": [
+            "SHOT_02"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_02_02",
+          "label": "Normandy",
+          "lon": -0.5,
+          "lat": 49.3,
+          "visible_shots": [
+            "SHOT_02"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_03_01",
+          "label": "English Channel",
+          "lon": -1.5,
+          "lat": 50.0,
+          "visible_shots": [
+            "SHOT_03"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_04_01",
+          "label": "Utah",
+          "lon": -1.1999999999999886,
+          "lat": 49.4,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_04",
+          "reveal_start": 0.07142857142857142,
+          "reveal_end": 0.9285714285714286,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_04_02",
+          "label": "Omaha",
+          "lon": -0.8700000000000045,
+          "lat": 49.36,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_04_03",
+          "label": "Gold",
+          "lon": -0.5200000000000102,
+          "lat": 49.34,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_04_04",
+          "label": "Juno",
+          "lon": -0.4000000000000057,
+          "lat": 49.33,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_04_05",
+          "label": "Sword",
+          "lon": -0.28000000000000114,
+          "lat": 49.3,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_05_01",
+          "label": "",
+          "lon": -0.8700000000000045,
+          "lat": 49.36,
+          "visible_shots": [
+            "SHOT_05"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "source_label": "Omaha Beach"
+        },
+        {
+          "id": "gemini_focal_shot_06_01",
+          "label": "Normandy Beachhead",
+          "lon": -0.5999999999999943,
+          "lat": 49.25,
+          "visible_shots": [
+            "SHOT_06"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_07_01",
+          "label": "",
+          "lon": -0.9000000000000057,
+          "lat": 49.2,
+          "visible_shots": [
+            "SHOT_07"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "source_label": "Bocage Region"
+        },
+        {
+          "id": "gemini_focal_shot_08_01",
+          "label": "Western Europe Front",
+          "lon": -0.5,
+          "lat": 49.0,
+          "visible_shots": [
+            "SHOT_08"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 1.02,
+        "contrast": 1.06,
+        "brightness": 1.09,
+        "shadow_gamma": 0.82
+      },
+      "renderer": "SATELLITE_TILE_MAP",
+      "imagery": {
+        "provider": "maptiler_satellite_v2",
+        "gemini_decisions": [
+          {
+            "beat_id": "beat_01",
+            "aoi": "Normandy Coast",
+            "desired_visual_scale": "regional",
+            "narrative_purpose": "Gioi thieu khu vuc bien Normandy trong dem truoc ngay D-Day",
+            "recommended_provider_id": "maptiler_satellite_v2",
+            "expected_ground_detail": "Coastal outline and terrain elevation",
+            "coverage_confidence": 0.95,
+            "licensing_status": "verified_by_local_registry",
+            "attribution_required": true
+          },
+          {
+            "beat_id": "beat_02",
+            "aoi": "Northern France and English Channel",
+            "desired_visual_scale": "continental",
+            "narrative_purpose": "So sanh vi tri giua Pas-de-Calais va Normandy",
+            "recommended_provider_id": "maptiler_satellite_v2",
+            "expected_ground_detail": "Regional geography and coastline",
+            "coverage_confidence": 0.95,
+            "licensing_status": "verified_by_local_registry",
+            "attribution_required": true
+          },
+          {
+            "beat_id": "beat_04",
+            "aoi": "Normandy Landing Beaches",
+            "desired_visual_scale": "local",
+            "narrative_purpose": "Chi tiet nam khu vuc bai do bo",
+            "recommended_provider_id": "maptiler_satellite_v2",
+            "expected_ground_detail": "Beach sectors and coastal geography",
+            "coverage_confidence": 0.95,
+            "licensing_status": "verified_by_local_registry",
+            "attribution_required": true
+          },
+          {
+            "beat_id": "beat_05",
+            "aoi": "Omaha Beach",
+            "desired_visual_scale": "local",
+            "narrative_purpose": "Hien thi dia hinh bai Omaha",
+            "recommended_provider_id": "maptiler_satellite_v2",
+            "expected_ground_detail": "High-resolution coastal topography",
+            "coverage_confidence": 0.95,
+            "licensing_status": "verified_by_local_registry",
+            "attribution_required": true
+          },
+          {
+            "beat_id": "beat_06",
+            "aoi": "Normandy Beachhead Area",
+            "desired_visual_scale": "regional",
+            "narrative_purpose": "Mo rong vung kiem soat dau cau",
+            "recommended_provider_id": "maptiler_satellite_v2",
+            "expected_ground_detail": "Inland expansion routes",
+            "coverage_confidence": 0.95,
+            "licensing_status": "verified_by_local_registry",
+            "attribution_required": true
+          },
+          {
+            "beat_id": "beat_07",
+            "aoi": "Normandy Bocage",
+            "desired_visual_scale": "local",
+            "narrative_purpose": "Minh hoa dia hinh hang rao cay bocage",
+            "recommended_provider_id": "maptiler_satellite_v2",
+            "expected_ground_detail": "Agricultural fields and hedgerows",
+            "coverage_confidence": 0.9,
+            "licensing_status": "verified_by_local_registry",
+            "attribution_required": true
+          },
+          {
+            "beat_id": "beat_08",
+            "aoi": "Western Europe",
+            "desired_visual_scale": "continental",
+            "narrative_purpose": "Tong ket toan canh chien dich va giai phong Tay Au",
+            "recommended_provider_id": "maptiler_satellite_v2",
+            "expected_ground_detail": "Continental scale borders and terrain",
+            "coverage_confidence": 0.95,
+            "licensing_status": "verified_by_local_registry",
+            "attribution_required": true
+          }
+        ],
+        "policy": "local_registry_verifies_provider_metadata_and_blocks_overzoom",
+        "selected_from_beat": "beat_01"
+      },
+      "effect_data_audit": {
+        "schema": "vebay.map-data.v1",
+        "sources": [],
+        "omissions": [
+          {
+            "motion": "route_draw",
+            "shots": [
+              "SHOT_02"
+            ],
+            "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+          }
+        ],
+        "status": "NEEDS_SOURCED_GEOMETRY",
+        "missing_dependencies": [
+          {
+            "motion": "route_draw",
+            "shots": [
+              "SHOT_02"
+            ],
+            "accepted_layers": [
+              "routes"
+            ],
+            "required": "episode-local sourced WGS84 geometry with provenance"
+          }
+        ],
+        "shot_overrides": []
+      },
+      "render_size": [
+        1080,
+        1920
+      ],
+      "asset": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "globe_asset": "assets/nasa/world.200401.3x5400x2700.jpg",
+      "archival_master": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "provenance": "assets/nasa/source.json",
+      "boundary_dataset": "assets/natural_earth/ne_10m_admin_0_countries.geojson",
+      "boundary_provenance": {
+        "dataset": "Natural Earth Vector 1:10m Admin 0 Countries",
+        "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+        "license": "Public domain",
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+        "boundary_policy": "Natural Earth default de facto worldview; disputed-area/POV review is required per project."
+      },
+      "fit_mode": "cover",
+      "draw_attribution": false
+    },
+    "buildings": [],
+    "props": [],
+    "character_identities": {},
+    "character_render_mode": "DISABLED",
+    "content_style": {
+      "tone": "comedy",
+      "distribution": "viral_short",
+      "pacing": "fast",
+      "reaction_emphasis": true,
+      "meme_timing": true
+    },
+    "source_type": "map_studio_stage",
+    "type": "map_studio_stage",
+    "render_pipeline": "SATELLITE_MAP_ONLY",
+    "renderer_ownership": {
+      "geography": "licensed dynamic satellite tiles; NASA BMNG only for globe/continental fallback",
+      "boundaries": "Natural Earth or episode-supplied sourced vector data",
+      "characters": "DISABLED",
+      "blender": "DISABLED_FOR_MAP_GEOMETRY; OPTIONAL_TANK_AIRCRAFT_SHIP_SPRITES_ONLY"
+    }
+  },
+  "shots": [
+    {
+      "id": "SHOT_01",
+      "start_frame": 0,
+      "end_frame": 360,
+      "voice": "Đêm trước cuộc đổ bộ lớn nhất lịch sử, hàng nghìn lính dù đã âm thầm nhảy xuống sau lưng quân Đức.",
+      "visual": "Cảnh đêm 3D trên bầu trời Normandy. Nhiều máy bay vận tải bay thành đội hình qua màn sương. Những chiếc dù lần lượt bung ra, lính dù hạ xuống cánh đồng và khu vực gần các tuyến đường. Camera đặt cố định ở góc thấp, máy bay di chuyển xuyên qua khung hình, dù hạ xuống nhiều lớp chiều sâu.",
+      "popup": "ĐÊM 5/6/1944",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "formation_flight, parachute_deploy, descent, landing",
+      "camera_rule": "locked_off_wide",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "normandy_airborne_night",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_headline",
+          "text": "Dem 5/6/1944",
+          "accent_words": [
+            1
+          ],
+          "delay": 0.08333333333333333,
+          "end": 0.9166666666666666,
+          "reveal": 0.2,
+          "easing": "smoothstep",
+          "mask": "none",
+          "stagger": 0.0
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_02",
+      "start_frame": 360,
+      "end_frame": 780,
+      "voice": "Quân Đức đang chờ một cuộc đổ bộ ở Pas-de-Calais. Nhưng đòn tấn công thật lại nhắm vào Normandy.",
+      "visual": "Bản đồ lịch sử Tây Âu được giữ cố định trên sân khấu 2.5D. Pas-de-Calais được đánh dấu bằng vùng sáng giả nghi binh. Trong khi đó, tuyến hạm đội Đồng Minh di chuyển từ bờ biển nước Anh về Normandy. Hai hướng được thể hiện đồng thời, một hướng giả và một hướng tấn công thật. Không dịch chuyển camera.",
+      "popup": "ĐÁNH LẠC HƯỚNG",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "reveal_decoy_zone, route_draw, fleet_marker_move, highlight_normandy",
+      "camera_rule": "overhead_locked",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "DANH LAC HUNG",
+          "style": "slide",
+          "contrast_boost": false,
+          "delay": 0.07142857142857142,
+          "end": 0.9285714285714286,
+          "reveal": 0.20571428571428568,
+          "easing": "smoothstep",
+          "mask": "none",
+          "stagger": 0.0
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {
+        "transition_in": {
+          "kind": "match_cut",
+          "duration_sec": 0.38,
+          "direction": 1,
+          "audio_cut": "l_cut"
+        }
+      },
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_03",
+      "start_frame": 780,
+      "end_frame": 1200,
+      "voice": "Rạng sáng ngày 6 tháng 6, hàng nghìn tàu chiến và tàu đổ bộ tiến vào bờ biển nước Pháp.",
+      "visual": "Một đoàn tàu đổ bộ 3D tiến qua mặt biển xám xanh. Các tàu di chuyển theo nhiều lớp, sóng nước tương tác với thân tàu. Pháo hạm phía xa khai hỏa vào các công sự ven biển, ánh chớp phản chiếu trên mặt nước. Camera tracking ngang theo đội hình tàu, không zoom.",
+      "popup": "D-DAY — 06/06/1944",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "fleet_advance, water_interaction, naval_bombardment, smoke_rise",
+      "camera_rule": "lateral_tracking",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "normandy_landing_fleet",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "reference_photo",
+          "path": "assets/research/dday_landing_photo.jpg",
+          "asset_id": "dday_landing_photo",
+          "caption": "HANG NGHÌN TÀU CHIẾN VÀ TÀU ĐỔ BỘ TIẾN VÀO BỜ BIỂN",
+          "credit": "Public domain",
+          "draw_credit": false,
+          "width": 0.82,
+          "height": 0.34,
+          "fit_mode": "cover",
+          "presentation": "split_screen_top",
+          "transition_out": "fade_to_map",
+          "anchor_to": "Normandy Coast",
+          "crop_anchor": [
+            1.0,
+            0.0
+          ],
+          "motion_model": "documentary_parallax",
+          "reveal_style": "fade",
+          "x": 0.5,
+          "y": 0.22,
+          "delay": 0.07142857142857142,
+          "end": 0.9285714285714286,
+          "reveal": 0.24,
+          "easing": "smoothstep",
+          "mask": "none",
+          "stagger": 0.0
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {
+        "transition_in": {
+          "kind": "match_cut",
+          "duration_sec": 0.38,
+          "direction": 1,
+          "audio_cut": "j_cut"
+        }
+      },
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "j_cut"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_04",
+      "start_frame": 1200,
+      "end_frame": 1620,
+      "voice": "Họ chia lực lượng thành năm bãi đổ bộ: Utah, Omaha, Gold, Juno và Sword.",
+      "visual": "Bản đồ bờ biển Normandy giữ nguyên góc nhìn. Năm khu vực đổ bộ lần lượt sáng lên bằng năm màu phân biệt. Biểu tượng tàu đổ bộ di chuyển vào đúng khu vực, các mũi tên tiến từ biển lên bờ. Các nhãn địa danh được bố trí rõ ràng, không chồng lên nhau.",
+      "popup": "5 BÃI ĐỔ BỘ",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "beach_sector_reveal, route_progress, landing_marker_move",
+      "camera_rule": "overhead_locked",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {
+        "transition_in": {
+          "kind": "match_cut",
+          "duration_sec": 0.38,
+          "direction": 1,
+          "audio_cut": "l_cut"
+        }
+      },
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_05",
+      "start_frame": 1620,
+      "end_frame": 2100,
+      "voice": "Nhưng tại Omaha, quân Mỹ gặp sức kháng cự cực kỳ dữ dội. Binh lính phải tìm cách vượt qua bãi biển dưới hỏa lực phòng thủ.",
+      "visual": "ALLIED_SOLDIER_060 là stickman 2D phẳng, mặc quân phục Mỹ năm 1944, nằm thấp sau chướng ngại vật chống đổ bộ trên bãi cát. Nhân vật nhìn về phía trước, chuyển trọng lượng, rồi chạy thấp người từ vật chắn này sang vật chắn khác. Phía sau là tàu đổ bộ, khói và sóng biển. Môi trường 3D có chiều sâu, ánh sáng tự nhiên, bóng tiếp xúc rõ. Không có máu me.",
+      "popup": "OMAHA BEACH",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "crouch, notice, anticipate, low_run, seek_cover, react",
+      "camera_rule": "ground_level_lateral_tracking",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "normandy_omaha_beach",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [
+        "ALLIED_SOLDIER_060"
+      ],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "data_callout",
+          "text": "Omaha Beach Resistance",
+          "style": "fade",
+          "contrast_boost": true,
+          "delay": 0.0625,
+          "end": 0.9375,
+          "reveal": 0.21,
+          "easing": "smoothstep",
+          "mask": "none",
+          "stagger": 0.0
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {
+        "transition_in": {
+          "kind": "match_cut",
+          "duration_sec": 0.38,
+          "direction": 1,
+          "audio_cut": "l_cut"
+        }
+      },
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_06",
+      "start_frame": 2100,
+      "end_frame": 2580,
+      "voice": "Dù gặp tổn thất lớn, quân Đồng Minh vẫn thiết lập được đầu cầu trên cả năm khu vực đổ bộ.",
+      "visual": "Bản đồ giữ nguyên camera overhead. Các khu vực Utah, Omaha, Gold, Juno và Sword bắt đầu nối thành những vùng đầu cầu ven biển. Các tuyến tiếp tế từ biển vào bờ được vẽ dần. Các mũi tiến quân dịch chuyển khỏi bãi biển về phía trong đất liền. Vùng kiểm soát thay đổi từng bước theo timeline.",
+      "popup": "ĐẦU CẦU ĐƯỢC THIẾT LẬP",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "beachhead_expand, supply_route_draw, frontline_advance, control_zone_update",
+      "camera_rule": "overhead_locked",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {
+        "transition_in": {
+          "kind": "match_cut",
+          "duration_sec": 0.38,
+          "direction": 1,
+          "audio_cut": "l_cut"
+        }
+      },
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_07",
+      "start_frame": 2580,
+      "end_frame": 3120,
+      "voice": "Nhưng tiến sâu vào đất liền cũng chẳng dễ dàng. Những hàng rào cây dày đặc ở Normandy biến mỗi con đường thành một thử thách.",
+      "visual": "ALLIED_SOLDIER_060 di chuyển trong địa hình bocage Normandy. Hai bên là hàng rào cây và bờ đất cao, tạo thành những hành lang hẹp. Nhân vật dừng lại quan sát, cúi thấp người và bước chậm qua khoảng trống giữa hai hàng rào. Phía xa có khói và bóng công sự phòng thủ. Camera tracking ngang, giữ nhân vật trong cùng một khung hình.",
+      "popup": "CUỘC CHIẾN TRONG BOCAGE",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "cautious_walk, notice, crouch, scan_environment, advance",
+      "camera_rule": "side_tracking",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "normandy_bocage_1944",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [
+        "ALLIED_SOLDIER_060"
+      ],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "DIA HINH BOCAGE",
+          "style": "slide",
+          "contrast_boost": false,
+          "delay": 0.05555555555555555,
+          "end": 0.9444444444444444,
+          "reveal": 0.21333333333333332,
+          "easing": "smoothstep",
+          "mask": "none",
+          "stagger": 0.0
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          4.0,
+          -0.4,
+          2.5
+        ],
+        "target": [
+          0,
+          0,
+          1.15
+        ],
+        "end_position": [
+          4.0,
+          -0.4,
+          2.5
+        ],
+        "end_target": [
+          0,
+          0,
+          1.15
+        ],
+        "lens": 48
+      },
+      "actions": {},
+      "editorial": {
+        "transition_in": {
+          "kind": "match_cut",
+          "duration_sec": 0.38,
+          "direction": 1,
+          "audio_cut": "l_cut"
+        }
+      },
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_08",
+      "start_frame": 3120,
+      "end_frame": 3600,
+      "voice": "D-Day không kết thúc Thế chiến thứ hai. Nhưng nó mở ra một mặt trận mới, đặt nền móng cho cuộc giải phóng Tây Âu.",
+      "visual": "Cắt về bản đồ chiến dịch Normandy. Các đầu cầu ven biển được kết nối, tuyến tiến quân hướng vào nội địa hiện rõ. Một timeline chạy từ ngày 6 tháng 6 đến cuối tháng 6 năm 1944, thể hiện lực lượng và tiếp tế tiếp tục đổ bộ. Camera đứng yên, nội dung bản đồ tự chuyển động. Kết thúc bằng toàn cảnh chiến trường và dòng thời gian dừng lại.",
+      "popup": "CÁNH CỬA GIẢI PHÓNG",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "beachhead_connect, supply_progress, frontline_advance, timeline_reveal, final_hold",
+      "camera_rule": "overhead_locked",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_headline",
+          "text": "CANH CUA GIAI PHONG",
+          "accent_words": [
+            3
+          ],
+          "delay": 0.0625,
+          "end": 0.9375,
+          "reveal": 0.21,
+          "easing": "smoothstep",
+          "mask": "none",
+          "stagger": 0.0
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {
+        "transition_in": {
+          "kind": "match_cut",
+          "duration_sec": 0.38,
+          "direction": 1,
+          "audio_cut": "l_cut"
+        }
+      },
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      },
+      "media_labels": []
+    }
+  ],
+  "scene_type_aliases": {},
+  "characters": {},
+  "pose_library": {},
+  "audio": {
+    "bgm": "audio/bgm_documentary_original.wav",
+    "bgm_gain_db": -23.0,
+    "sfx_offsets": {
+      "SHOT_01": {},
+      "SHOT_02": {},
+      "SHOT_03": {},
+      "SHOT_04": {},
+      "SHOT_05": {},
+      "SHOT_06": {},
+      "SHOT_07": {},
+      "SHOT_08": {}
+    }
+  },
+  "content_policy": {
+    "serious_subject": false,
+    "automatic_memes": false
+  },
+  "editorial": {
+    "preset": "vertical_map_retention_v1",
+    "safe_text_zone": {
+      "top": 0.08,
+      "bottom": 0.18,
+      "left": 0.07,
+      "right": 0.07
+    },
+    "transition_policy": "match_cut_primary_whip_and_speed_ramp_on_motivated_beats"
+  },
+  "render_scale": 50,
+  "quality_profile": {
+    "version": "8.3.0",
+    "character": {
+      "stroke_width_ratio": 0.042,
+      "joint_cap_rounding": true,
+      "contact_shadow_alpha": 135,
+      "contact_shadow_blur_divisor": 16,
+      "contact_shadow_width_ratio": 0.44,
+      "default_ink": [
+        19,
+        17,
+        19
+      ],
+      "head_torso_gap_ratio": 0.035,
+      "preserve_identity_colors": true
+    },
+    "animation": {
+      "disable_alpha_ghosting": true,
+      "transition_window": 0.08,
+      "anticipation_squash": 0.07,
+      "follow_through_stretch": 0.05,
+      "idle_breath_amp": 0.015,
+      "idle_breath_hz": 0.85,
+      "idle_head_nod_deg": 1.6,
+      "blink_interval_sec": 3.4,
+      "blink_duration_sec": 0.14,
+      "walk_cycle_hz": 2.1,
+      "walk_bob_ratio": 0.016,
+      "walk_stride_ratio": 0.18,
+      "walk_arm_swing_deg": 28.0,
+      "walk_lean_deg": 5.5,
+      "body_lean_max_deg": 11.0,
+      "facial_lip_sync": true,
+      "eye_tracking": true,
+      "foot_locking": true
+    },
+    "cinematography": {
+      "default_lens": 34.0,
+      "micro_breath_amp": 0.008,
+      "safe_margin_top": 0.08,
+      "safe_margin_bottom": 0.12,
+      "allow_auto_reaction_framing": true
+    },
+    "environment": {
+      "floor_seams": true,
+      "foreground_framing": true,
+      "bevel_ratio": 0.025,
+      "bevel_segments": 3
+    },
+    "lighting": {
+      "character_tint_max_gain": 0.32,
+      "rim_light_boost": 1.15,
+      "ambient_occlusion": true,
+      "soft_shadows": true
+    },
+    "material": {
+      "default_roughness": 0.55,
+      "metal_roughness": 0.28,
+      "noise_bump_strength": 0.09,
+      "emission_bloom_threshold": 0.85,
+      "emission_bloom_radius": 14,
+      "emission_bloom_intensity": 0.28
+    },
+    "motion_graphics": {
+      "min_contrast_ratio": 4.5,
+      "popup_top_default": 0.1,
+      "popup_bg_alpha": 225,
+      "popup_border_color": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "popup_text_color": [
+        250,
+        247,
+        238
+      ],
+      "popup_stroke_width": 1,
+      "popup_stroke_color": [
+        5,
+        8,
+        12,
+        210
+      ],
+      "popup_shadow_offset": [
+        0,
+        4
+      ],
+      "kinetic_overshoot": 1.08
+    },
+    "audio": {
+      "sfx_volume": 0.42,
+      "bgm_gain_db_default": -22.0,
+      "duck_threshold": 0.018,
+      "duck_ratio": 8.0,
+      "duck_attack_ms": 20.0,
+      "duck_release_ms": 280.0,
+      "limiter_ceiling": 0.92
+    },
+    "rendering": {
+      "video_codec": "libx264",
+      "crf": 17,
+      "preset": "slow",
+      "preview_preset": "fast",
+      "master_bitrate": "16M",
+      "master_maxrate": "20M",
+      "master_bufsize": "32M",
+      "h264_profile": "high",
+      "h264_level": "4.2",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709",
+      "color_space": "bt709",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "eevee_samples": 32
+    }
+  },
+  "voice_timeline_lock": {
+    "schema": "vebay.voice-timeline-lock.v1",
+    "fps": 60,
+    "tail_padding_seconds": 0.15,
+    "authored_total_frames": 3600,
+    "locked_total_frames": 3600,
+    "shots": [
+      {
+        "shot_id": "SHOT_01",
+        "voice_seconds": 5.31,
+        "authored_frames": 360,
+        "locked_frames": 360,
+        "extended_frames": 0,
+        "start_frame": 0,
+        "end_frame": 360
+      },
+      {
+        "shot_id": "SHOT_02",
+        "voice_seconds": 5.76,
+        "authored_frames": 420,
+        "locked_frames": 420,
+        "extended_frames": 0,
+        "start_frame": 360,
+        "end_frame": 780
+      },
+      {
+        "shot_id": "SHOT_03",
+        "voice_seconds": 4.97,
+        "authored_frames": 420,
+        "locked_frames": 420,
+        "extended_frames": 0,
+        "start_frame": 780,
+        "end_frame": 1200
+      },
+      {
+        "shot_id": "SHOT_04",
+        "voice_seconds": 4.53,
+        "authored_frames": 420,
+        "locked_frames": 420,
+        "extended_frames": 0,
+        "start_frame": 1200,
+        "end_frame": 1620
+      },
+      {
+        "shot_id": "SHOT_05",
+        "voice_seconds": 7.28,
+        "authored_frames": 480,
+        "locked_frames": 480,
+        "extended_frames": 0,
+        "start_frame": 1620,
+        "end_frame": 2100
+      },
+      {
+        "shot_id": "SHOT_06",
+        "voice_seconds": 4.9,
+        "authored_frames": 480,
+        "locked_frames": 480,
+        "extended_frames": 0,
+        "start_frame": 2100,
+        "end_frame": 2580
+      },
+      {
+        "shot_id": "SHOT_07",
+        "voice_seconds": 7.13,
+        "authored_frames": 540,
+        "locked_frames": 540,
+        "extended_frames": 0,
+        "start_frame": 2580,
+        "end_frame": 3120
+      },
+      {
+        "shot_id": "SHOT_08",
+        "voice_seconds": 6.56,
+        "authored_frames": 480,
+        "locked_frames": 480,
+        "extended_frames": 0,
+        "start_frame": 3120,
+        "end_frame": 3600
+      }
+    ]
+  }
+}

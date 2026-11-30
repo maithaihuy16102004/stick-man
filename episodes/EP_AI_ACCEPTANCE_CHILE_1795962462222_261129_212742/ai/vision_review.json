@@ -1,0 +1,52 @@
+{
+  "schema": "vebay.vision-review-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "video_sha256": "76a38b448ac4137640f0c106a3d73497aabfae7d63d229e2ea7f24b50ea29df5",
+  "contact_sheet_sha256": "82641dddb498acec3472751652e654cb727483fd3e183219a8917622b578d616",
+  "usage": {
+    "promptTokenCount": 2941,
+    "candidatesTokenCount": 334,
+    "totalTokenCount": 3275,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1080
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 587
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 1274
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "review": {
+    "schema_version": "vebay.vision-review.v1",
+    "verdict": "IMPROVED_NOT_RELEASE_READY",
+    "strongest_improvement": "Smooth zooming transitions from global earth view into the South American continent and down to Chile provide a logical geographical anchor.",
+    "highest_priority_fix": "Fix the jarring jump and formatting glitch in the map overlay between 00:01 and 00:02 where map scale elements load abruptly.",
+    "issues": [
+      {
+        "category": "bad_timing",
+        "severity": "medium",
+        "timestamp_start": 0.0,
+        "timestamp_end": 2.0,
+        "evidence": "The initial earth zoom starts slowly, leaving a brief dead air moment before narration kicks in strongly.",
+        "recommendation": "Trim the beginning by 0.5 seconds to synchronize the voiceover 'Chile kéo dài' directly with the visual zoom."
+      },
+      {
+        "category": "irrelevant_popup",
+        "severity": "low",
+        "timestamp_start": 10.0,
+        "timestamp_end": 13.0,
+        "evidence": "The popup displaying text 'Minh họa đài quan sát và cảnh quan khô hạn' appears small and feels slightly tacked on without dynamic entrance animation.",
+        "recommendation": "Add a smooth slide-in or fade animation to the text box and slightly increase font contrast against the map background."
+      }
+    ]
+  }
+}

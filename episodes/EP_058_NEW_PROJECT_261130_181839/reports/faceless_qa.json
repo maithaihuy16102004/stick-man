@@ -1,0 +1,40 @@
+{
+  "schema": "vebay.faceless-qa.v1",
+  "status": "PASS",
+  "checks": {
+    "sync_zero_frame_error": true,
+    "no_black_frames": true,
+    "no_dead_visual_over_2_5s": true,
+    "constant_frame_rate": true,
+    "portrait_or_landscape_delivery": true,
+    "loudness_short_form": true,
+    "true_peak_safe": true
+  },
+  "evidence": {
+    "specs": {
+      "width": 540,
+      "height": 960,
+      "r_frame_rate": "30/1",
+      "nb_frames": "600",
+      "duration": 20.0,
+      "audio": [
+        {
+          "codec": "aac",
+          "sample_rate": "48000",
+          "channels": 1
+        }
+      ]
+    },
+    "expected_frames": 600,
+    "measured_frames": 600,
+    "black_frames": [],
+    "dark_but_visible_frames": [],
+    "long_freezes": [],
+    "motion_mean_diff": 2.044295681846287,
+    "held_fraction": 0.2587646076794658,
+    "loudness": {
+      "integrated_lufs": -13.8,
+      "true_peak_dbtp": -1.6
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "schema": "vebay.map-data.v1",
+  "generated_by": "map_effect_data.safe_preflight",
+  "status": "NEEDS_SOURCED_GEOMETRY",
+  "sources": [],
+  "layers": {},
+  "omissions": [
+    {
+      "motion": "army_advance",
+      "shots": [
+        "SHOT_01",
+        "SHOT_05"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "army_movement",
+      "shots": [
+        "SHOT_02"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "control_zone_fade",
+      "shots": [
+        "SHOT_08"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "control_zone_reveal",
+      "shots": [
+        "SHOT_06"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "control_zone_shrink",
+      "shots": [
+        "SHOT_07"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "dual_route_draw",
+      "shots": [
+        "SHOT_05"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "encirclement_close",
+      "shots": [
+        "SHOT_06"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "flank_breakthrough",
+      "shots": [
+        "SHOT_05"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "link_up",
+      "shots": [
+        "SHOT_06"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "reveal_control_zones",
+      "shots": [
+        "SHOT_04"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "route_converge",
+      "shots": [
+        "SHOT_06"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "route_draw",
+      "shots": [
+        "SHOT_02"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    },
+    {
+      "motion": "urban_combat_pulse",
+      "shots": [
+        "SHOT_03"
+      ],
+      "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+    }
+  ],
+  "missing_dependencies": [
+    {
+      "motion": "army_advance",
+      "shots": [
+        "SHOT_01",
+        "SHOT_05"
+      ],
+      "accepted_layers": [
+        "military_assets",
+        "routes"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "army_movement",
+      "shots": [
+        "SHOT_02"
+      ],
+      "accepted_layers": [
+        "military_assets"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "control_zone_fade",
+      "shots": [
+        "SHOT_08"
+      ],
+      "accepted_layers": [
+        "control_zones"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "control_zone_reveal",
+      "shots": [
+        "SHOT_06"
+      ],
+      "accepted_layers": [
+        "control_zones"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "control_zone_shrink",
+      "shots": [
+        "SHOT_07"
+      ],
+      "accepted_layers": [
+        "control_zones"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "dual_route_draw",
+      "shots": [
+        "SHOT_05"
+      ],
+      "accepted_layers": [
+        "routes"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "encirclement_close",
+      "shots": [
+        "SHOT_06"
+      ],
+      "accepted_layers": [
+        "control_zones",
+        "front_lines",
+        "routes"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "flank_breakthrough",
+      "shots": [
+        "SHOT_05"
+      ],
+      "accepted_layers": [
+        "routes",
+        "front_lines"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "link_up",
+      "shots": [
+        "SHOT_06"
+      ],
+      "accepted_layers": [
+        "events",
+        "routes"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "reveal_control_zones",
+      "shots": [
+        "SHOT_04"
+      ],
+      "accepted_layers": [
+        "control_zones"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "route_converge",
+      "shots": [
+        "SHOT_06"
+      ],
+      "accepted_layers": [
+        "routes"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "route_draw",
+      "shots": [
+        "SHOT_02"
+      ],
+      "accepted_layers": [
+        "routes"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    },
+    {
+      "motion": "urban_combat_pulse",
+      "shots": [
+        "SHOT_03"
+      ],
+      "accepted_layers": [
+        "events",
+        "control_zones"
+      ],
+      "required": "episode-local sourced WGS84 geometry with provenance"
+    }
+  ]
+}

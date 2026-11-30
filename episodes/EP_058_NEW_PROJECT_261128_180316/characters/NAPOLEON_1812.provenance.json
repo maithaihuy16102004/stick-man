@@ -1,0 +1,92 @@
+{
+  "schema": "vebay.generated-asset.v2",
+  "character_id": "NAPOLEON_1812",
+  "identity_fingerprint": "50b1ce898fd9b5a812e13e42b64ee9f204fe661e4c61e891d5aee39a5cf5c0af",
+  "design_analysis": {
+    "provider": "Google Gemini API",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "render_method": "VEBAY local Pillow character-design library",
+  "created_at": "2026-11-28T11:03:26.052864+00:00",
+  "rights": {
+    "status": "UNVERIFIED",
+    "commercial_use": null
+  },
+  "technical_status": "INTERNAL_PREVIEW",
+  "source_description": {
+    "description": "Napoleon Bonaparte in 1812 iconic bicorne hat and long coat, authoritative yet increasingly frustrated",
+    "silhouette": "slim_adult",
+    "hair_shape": "round",
+    "personality": "Ambitious, impatient, contemplative",
+    "acting_notes": [
+      "Places round hand firmly on map table edge",
+      "Glances up toward window waiting for messengers",
+      "Shifts weight impatiently"
+    ],
+    "default_emotion": "confident",
+    "proportions": {
+      "head_scale": 0.95,
+      "shoulder_width": 0.52,
+      "torso_width": 0.5,
+      "torso_length": 0.65,
+      "arm_length": 0.8,
+      "leg_length": 0.9,
+      "limb_thickness": 0.045
+    },
+    "face": {
+      "eye_spacing": 0.15,
+      "eye_height": 0.04,
+      "eye_shape": "oval",
+      "brow_style": "soft",
+      "mouth_style": "simple_curve"
+    },
+    "hair": {
+      "shape": "round",
+      "fringe": "side_swept",
+      "spike_count": 0,
+      "volume": 0.9
+    },
+    "outfit": {
+      "garment": "tapered_shirt",
+      "collar": "accent_ring",
+      "shoe_shape": "rounded"
+    },
+    "signature_features": [
+      "Bicorne hat silhouette",
+      "Authoritarian posture",
+      "Command coat"
+    ],
+    "colors": {
+      "skin": [
+        1,
+        0.78,
+        0.62
+      ],
+      "hair": [
+        0.04,
+        0.04,
+        0.05
+      ],
+      "shirt": [
+        0.12,
+        0.12,
+        0.15
+      ],
+      "accent": [
+        0.85,
+        0.75,
+        0.2
+      ],
+      "limbs": [
+        0.04,
+        0.04,
+        0.05
+      ],
+      "shoes": [
+        0.03,
+        0.03,
+        0.04
+      ]
+    }
+  }
+}

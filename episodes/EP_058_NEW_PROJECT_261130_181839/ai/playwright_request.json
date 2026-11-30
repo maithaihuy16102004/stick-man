@@ -1,0 +1,7 @@
+{
+  "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "urls": [
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+    "https://commons.wikimedia.org/wiki/File:D-day_Normandy_Nara_26-G-2343.jpg"
+  ]
+}

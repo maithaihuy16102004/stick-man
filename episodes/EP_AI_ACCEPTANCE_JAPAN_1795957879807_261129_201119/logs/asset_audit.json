@@ -1,0 +1,73 @@
+{
+  "episode_id": "EP_AI_ACCEPTANCE_JAPAN_1795957879807_261129_201119",
+  "duration_seconds": 12.9,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "rows": [
+    {
+      "shot": "SHOT_01",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {
+        "whoosh_transition": true,
+        "AUTO_SHOT_01_reveal_1dff2a": true
+      },
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "reference_photo"
+      ]
+    },
+    {
+      "shot": "SHOT_02",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {
+        "pop_ui": true
+      },
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "reference_photo",
+        "kinetic_popup"
+      ]
+    }
+  ],
+  "continuity": [],
+  "bgm": {
+    "path": "audio/bgm_documentary_original.wav",
+    "exists": true
+  },
+  "map_effects": {
+    "status": "NEEDS_SOURCED_GEOMETRY",
+    "omissions": [
+      {
+        "motion": "boundary_reveal",
+        "shots": [
+          "SHOT_01"
+        ],
+        "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+      }
+    ],
+    "missing_dependencies": [
+      {
+        "motion": "boundary_reveal",
+        "shots": [
+          "SHOT_01"
+        ],
+        "accepted_layers": [
+          "countries",
+          "front_lines"
+        ],
+        "required": "episode-local sourced WGS84 geometry with provenance"
+      }
+    ],
+    "verified_sources": 0
+  }
+}

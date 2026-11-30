@@ -1,0 +1,109 @@
+{
+  "mode": "nasa_raster",
+  "render_source": "PIL raster compositor",
+  "blender_map_geometry": false,
+  "projection": "equirectangular",
+  "raster_path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\assets\\nasa\\regional_proxy.png",
+  "dataset": {
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+    "credit_line": "NASA Earth Observatory",
+    "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+    "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+  },
+  "framing": {
+    "lon_min": 123.25471801946462,
+    "lon_max": 132.0026113636535,
+    "lat_min": 30.21741826296071,
+    "lat_max": 45.769228652629835
+  },
+  "size": [
+    720,
+    1280
+  ],
+  "routes": [
+    {
+      "id": "route_ground_column",
+      "type": "movement",
+      "progress_t": 0.4202,
+      "schematic": true,
+      "smooth": true,
+      "authored_points": 4,
+      "render_points": 55
+    },
+    {
+      "id": "route_air_operation",
+      "type": "movement",
+      "progress_t": 0.2317,
+      "schematic": true,
+      "smooth": true,
+      "authored_points": 4,
+      "render_points": 55
+    }
+  ],
+  "control_zones": [],
+  "countries_drawn": [
+    {
+      "name": "People's Republic of China",
+      "adm0_a3": "CHN",
+      "filled": false
+    },
+    {
+      "name": "South Korea",
+      "adm0_a3": "KOR",
+      "filled": true
+    },
+    {
+      "name": "North Korea",
+      "adm0_a3": "PRK",
+      "filled": true
+    },
+    {
+      "name": "Russia",
+      "adm0_a3": "RUS",
+      "filled": false
+    },
+    {
+      "name": "Japan",
+      "adm0_a3": "JPN",
+      "filled": false
+    }
+  ],
+  "territory_spreads": [],
+  "military_assets": [
+    {
+      "id": "ground_column",
+      "kind": "tank",
+      "progress_t": 0.4202,
+      "fact_status": "hypothetical",
+      "motion_clock_t": 0.525,
+      "speed": 0.0747,
+      "stopped": false,
+      "bank_angle": 0.0,
+      "lod": "3d_sprite",
+      "render_mode": "blender_transparent_sprite",
+      "sprite_sha256_verified": true
+    },
+    {
+      "id": "air_operation",
+      "kind": "aircraft",
+      "progress_t": 0.2317,
+      "fact_status": "hypothetical",
+      "motion_clock_t": 0.2941,
+      "speed": 0.2329,
+      "stopped": false,
+      "bank_angle": 1.05,
+      "lod": "3d_sprite",
+      "render_mode": "blender_transparent_sprite",
+      "sprite_sha256_verified": true
+    }
+  ],
+  "front_lines": [],
+  "events": [],
+  "labels_drawn": [
+    "PYONGYANG",
+    "SEOUL",
+    "DMZ"
+  ],
+  "attribution": "NASA Earth Observatory",
+  "rectangular_cards": false
+}

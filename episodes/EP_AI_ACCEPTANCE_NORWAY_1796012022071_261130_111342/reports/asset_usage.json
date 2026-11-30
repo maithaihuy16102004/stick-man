@@ -1,0 +1,25 @@
+{
+  "schema": "vebay.asset-usage.v1",
+  "output": "renders/prototype_3shots.mp4",
+  "assets": [
+    {
+      "shot_id": "SHOT_01",
+      "overlay_type": "flag_badge",
+      "asset_id": "norway_flag",
+      "path": "assets/research/norway_flag.png",
+      "exists": true,
+      "sha256": "f290a300e02abe169ac29da63a0514841bde40afbd6d1ac0832f64c6d8eba287",
+      "status": "RENDERED"
+    },
+    {
+      "shot_id": "SHOT_02",
+      "overlay_type": "reference_photo",
+      "asset_id": "geiranger_img",
+      "path": "assets/research/geiranger_img.jpg",
+      "exists": true,
+      "sha256": "7c6fea6ce512befb4173750a3cf4e046ea586579db285b231cda28ef6091ccd1",
+      "status": "RENDERED"
+    }
+  ],
+  "used_count": 2
+}

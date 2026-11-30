@@ -1,0 +1,124 @@
+{
+  "schema": "vebay.production-trace.v1",
+  "engine_version": "8.3.0",
+  "renderer_entry_point": "engine.ai_production_orchestrator",
+  "mode": "PRODUCTION",
+  "started_at": "2026-11-30T13:38:54.060477+00:00",
+  "stages": [
+    {
+      "name": "SCRIPT_INPUT",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:38:54.061477+00:00",
+      "script_sha256": "9666b9e94b13a1f0de0448ef572e291381bfdaec329d77f5e9fe97ccccfeb4f9",
+      "completed_at": "2026-11-30T13:38:54.064479+00:00"
+    },
+    {
+      "name": "GEMINI_ANALYSIS",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:38:54.064479+00:00",
+      "quality_mode": "FAST",
+      "routing": {
+        "fast": "gemini-3.5-flash-lite",
+        "reasoning": "gemini-3.5-flash-lite",
+        "multimodal": "gemini-3.5-flash-lite",
+        "image": "gemini-3.1-flash-image"
+      },
+      "request_budget": 4,
+      "completed_at": "2026-11-30T13:39:03.198473+00:00"
+    },
+    {
+      "name": "RESEARCH",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:03.198473+00:00",
+      "questions": 2,
+      "completed_at": "2026-11-30T13:39:03.199953+00:00"
+    },
+    {
+      "name": "ASSET_CRAWL",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:03.199953+00:00",
+      "requests": 2,
+      "completed_at": "2026-11-30T13:39:31.910687+00:00"
+    },
+    {
+      "name": "ASSET_VERIFICATION",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:31.910687+00:00",
+      "ready_assets": 1,
+      "missing_required": [],
+      "playwright_status": "COMPLETE",
+      "completed_at": "2026-11-30T13:39:31.911688+00:00"
+    },
+    {
+      "name": "CREATIVE_DIRECTION",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:31.911688+00:00",
+      "beats": 8,
+      "completed_at": "2026-11-30T13:39:31.911688+00:00"
+    },
+    {
+      "name": "EDITING_PLAN",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:31.911688+00:00",
+      "typography": "documentary_clean",
+      "completed_at": "2026-11-30T13:39:31.912696+00:00"
+    },
+    {
+      "name": "ANIMATION_COMPILER",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:31.912696+00:00",
+      "completed_at": "2026-11-30T13:39:33.797226+00:00"
+    },
+    {
+      "name": "VOICEOVER",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:33.797226+00:00",
+      "completed_at": "2026-11-30T13:39:33.815242+00:00"
+    },
+    {
+      "name": "SOUND_DESIGN",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:33.815242+00:00",
+      "sfx_events": 0,
+      "bgm": "audio/bgm_documentary_original.wav",
+      "bgm_license": "ORIGINAL",
+      "completed_at": "2026-11-30T13:39:33.816234+00:00"
+    },
+    {
+      "name": "MAP_RENDERING",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:33.816234+00:00",
+      "renderer": "SOURCED_SATELLITE_RASTER",
+      "base_provenance": "assets/nasa/source.json",
+      "completed_at": "2026-11-30T13:39:33.817235+00:00"
+    },
+    {
+      "name": "MOTION_GRAPHICS",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T13:39:33.817235+00:00",
+      "compiled_events": 15,
+      "completed_at": "2026-11-30T13:39:33.818236+00:00"
+    },
+    {
+      "name": "FINAL_EXPORT",
+      "status": "RUNNING",
+      "started_at": "2026-11-30T13:39:33.818236+00:00",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 60
+    }
+  ],
+  "status": "RUNNING",
+  "gemini": {
+    "model": "gemini-3.5-flash-lite",
+    "fallback_used": false,
+    "usage": {
+      "prompt_tokens": 7981,
+      "candidates_tokens": 2687,
+      "total_tokens": 10668
+    },
+    "cache_hit": true
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "auto_generate_assets": true,
+  "character_render_mode": "STICKMAN_LIBRARY",
+  "render_pipeline": "HYBRID_NASA_MAP_BLENDER",
+  "content_style": {
+    "tone": "serious_geopolitical_explainer",
+    "distribution": "viral_short",
+    "pacing": "fast",
+    "reaction_emphasis": true,
+    "meme_timing": false,
+    "map_first": true
+  },
+  "scene": {
+    "type": "urban_street_parallax",
+    "slope_degrees": 0,
+    "world_color": [
+      0.05,
+      0.06,
+      0.1
+    ],
+    "palette": {
+      "ground": [
+        0.15,
+        0.16,
+        0.2
+      ]
+    },
+    "buildings": [
+      {
+        "name": "subway_pillar_left",
+        "position": [
+          -2.0,
+          3.0,
+          0.0
+        ],
+        "id": "building_0",
+        "center": [
+          -8.0,
+          3.0,
+          2.5
+        ],
+        "size": [
+          3.2,
+          2.4,
+          5.0
+        ],
+        "color": [
+          0.44,
+          0.31,
+          0.23
+        ]
+      },
+      {
+        "name": "subway_bench",
+        "position": [
+          0.0,
+          2.5,
+          0.0
+        ],
+        "id": "building_1",
+        "center": [
+          8.0,
+          2.5,
+          2.5
+        ],
+        "size": [
+          3.2,
+          2.4,
+          5.0
+        ],
+        "color": [
+          0.44,
+          0.31,
+          0.23
+        ]
+      }
+    ],
+    "props": [
+      {
+        "name": "emergency_light",
+        "position": [
+          -1.0,
+          2.8,
+          2.0
+        ],
+        "id": "prop_0",
+        "model": "block",
+        "center": [
+          -1.0,
+          2.8,
+          2.0
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "color": [
+          0.7,
+          0.2,
+          0.2
+        ]
+      }
+    ],
+    "lights": [
+      {
+        "type": "point",
+        "color": [
+          0.9,
+          0.2,
+          0.2
+        ],
+        "energy": 5.0,
+        "position": [
+          -1.0,
+          2.0,
+          2.5
+        ]
+      },
+      {
+        "type": "sun",
+        "color": [
+          0.7,
+          0.8,
+          1.0
+        ],
+        "energy": 1.5,
+        "position": [
+          5.0,
+          -5.0,
+          8.0
+        ]
+      }
+    ],
+    "depth_layers": [
+      "foreground",
+      "action",
+      "background"
+    ],
+    "camera": {
+      "projection": "PERSP",
+      "position": [
+        0,
+        -4,
+        1.5
+      ],
+      "target": [
+        0,
+        0,
+        1.0
+      ],
+      "lens": 35
+    },
+    "character_world_positions": {
+      "MINH_057": [
+        0,
+        2.5,
+        0
+      ]
+    },
+    "character_positions": {
+      "MINH_057": {
+        "width": 0.22,
+        "reference_distance": 9
+      }
+    },
+    "map_layer": {
+      "renderer": "NASA_RASTER_WAR_MAP",
+      "asset": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "archival_master": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "provenance": "assets/nasa/source.json",
+      "boundary_dataset": "assets/natural_earth/ne_10m_admin_0_countries.geojson",
+      "boundary_provenance": {
+        "dataset": "Natural Earth Vector 1:10m Admin 0 Countries",
+        "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+        "license": "Public domain",
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+        "boundary_policy": "Natural Earth default de facto worldview; disputed-area/POV review required"
+      },
+      "render_size": [
+        2160,
+        3840
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 0.9,
+        "contrast": 1.18,
+        "brightness": 0.84
+      },
+      "countries": [
+        {
+          "iso_a3": "PRK",
+          "color": [216, 66, 58],
+          "alpha": 62,
+          "border_color": [255, 174, 138],
+          "border_width": 5,
+          "visible_shots": ["SHOT_02", "SHOT_03", "SHOT_06", "SHOT_07"]
+        },
+        {
+          "iso_a3": "KOR",
+          "color": [45, 135, 226],
+          "alpha": 58,
+          "border_color": [132, 218, 255],
+          "border_width": 5,
+          "visible_shots": ["SHOT_02", "SHOT_03", "SHOT_05", "SHOT_07"]
+        }
+      ],
+      "markers": [
+        {
+          "id": "seoul",
+          "lon": 126.978,
+          "lat": 37.5665,
+          "label": "SEOUL",
+          "label_offset": [140, 130],
+          "color": [95, 205, 255],
+          "visible_shots": ["SHOT_02", "SHOT_03", "SHOT_05", "SHOT_07"]
+        },
+        {
+          "id": "pyongyang",
+          "lon": 125.7625,
+          "lat": 39.0392,
+          "label": "PYONGYANG",
+          "label_offset": [-150, -140],
+          "color": [255, 118, 76],
+          "visible_shots": ["SHOT_02", "SHOT_03", "SHOT_06", "SHOT_07"]
+        },
+        {
+          "id": "dmz_label",
+          "lon": 127.05,
+          "lat": 38.08,
+          "label": "DMZ",
+          "label_offset": [180, 0],
+          "color": [255, 220, 96],
+          "visible_shots": ["SHOT_02", "SHOT_03"]
+        }
+      ],
+      "events": [
+        {
+          "id": "hypothetical_dmz_incident",
+          "lon": 127.05,
+          "lat": 38.08,
+          "event_shot": "SHOT_03",
+          "start": 0.18,
+          "end": 0.82,
+          "hold_after": false,
+          "fact_status": "hypothetical",
+          "color": [255, 176, 54],
+          "radius": 0.042
+        },
+        {
+          "id": "hypothetical_nuclear_warning",
+          "lon": 125.7625,
+          "lat": 39.0392,
+          "event_shot": "SHOT_06",
+          "start": 0.2,
+          "end": 0.88,
+          "hold_after": false,
+          "fact_status": "hypothetical",
+          "color": [255, 84, 62],
+          "radius": 0.052
+        },
+        {
+          "id": "hypothetical_regional_warning",
+          "lon": 127.05,
+          "lat": 38.08,
+          "event_shot": "SHOT_07",
+          "start": 0.12,
+          "end": 0.92,
+          "hold_after": false,
+          "fact_status": "hypothetical",
+          "color": [255, 156, 62],
+          "radius": 0.09
+        }
+      ],
+      "shots": {
+        "SHOT_01": {
+          "projection": "globe",
+          "center_lon": 127.2,
+          "center_lat": 37.8,
+          "globe_radius": 0.42,
+          "framing_start": {"lon_min": -180, "lon_max": 180, "lat_min": -90, "lat_max": 90},
+          "framing_end": {"lon_min": 100, "lon_max": 150, "lat_min": 18, "lat_max": 55},
+          "panel": {"width_start": 0.88, "width_end": 1.26, "x": 0.5, "y_start": 0.48, "y_end": 0.5, "perspective_start": 0.08, "perspective_end": 0.035, "rotation_start": -1.2, "rotation_end": 0.0}
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "framing_start": {"lon_min": 121.5, "lon_max": 133.5, "lat_min": 33.0, "lat_max": 45.0},
+          "framing_end": {"lon_min": 124.0, "lon_max": 130.5, "lat_min": 35.5, "lat_max": 42.2},
+          "draw_all_boundaries": true,
+          "panel": {"width_start": 1.15, "width_end": 1.42, "x": 0.5, "y": 0.48, "perspective_start": 0.055, "perspective_end": 0.02, "rotation_start": -0.5, "rotation_end": 0.15}
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "framing_start": {"lon_min": 123.8, "lon_max": 130.8, "lat_min": 35.6, "lat_max": 42.2},
+          "framing_end": {"lon_min": 125.0, "lon_max": 129.2, "lat_min": 36.8, "lat_max": 40.4},
+          "draw_all_boundaries": true,
+          "panel": {"width_start": 1.32, "width_end": 1.48, "x": 0.5, "y": 0.49, "perspective_start": 0.025, "perspective_end": 0.012, "rotation_start": 0.15, "rotation_end": -0.18}
+        },
+        "SHOT_05": {
+          "projection": "equirectangular",
+          "framing_start": {"lon_min": 104.0, "lon_max": 148.0, "lat_min": 20.0, "lat_max": 50.0},
+          "framing_end": {"lon_min": 118.0, "lon_max": 137.0, "lat_min": 29.0, "lat_max": 45.0},
+          "draw_all_boundaries": true,
+          "panel": {"width_start": 1.08, "width_end": 1.38, "x_start": 0.48, "x_end": 0.52, "y": 0.49, "perspective_start": 0.065, "perspective_end": 0.025, "rotation_start": 0.45, "rotation_end": -0.15}
+        },
+        "SHOT_06": {
+          "projection": "equirectangular",
+          "framing_start": {"lon_min": 122.0, "lon_max": 132.5, "lat_min": 35.5, "lat_max": 44.5},
+          "framing_end": {"lon_min": 124.0, "lon_max": 129.5, "lat_min": 37.2, "lat_max": 42.4},
+          "draw_all_boundaries": true,
+          "panel": {"width_start": 1.18, "width_end": 1.47, "x": 0.5, "y": 0.49, "perspective_start": 0.05, "perspective_end": 0.015, "rotation_start": -0.35, "rotation_end": 0.12}
+        },
+        "SHOT_07": {
+          "projection": "equirectangular",
+          "framing_start": {"lon_min": 113.0, "lon_max": 142.0, "lat_min": 27.0, "lat_max": 49.0},
+          "framing_end": {"lon_min": 92.0, "lon_max": 158.0, "lat_min": 14.0, "lat_max": 59.0},
+          "draw_all_boundaries": true,
+          "panel": {"width_start": 1.44, "width_end": 1.02, "x": 0.5, "y_start": 0.48, "y_end": 0.5, "perspective_start": 0.018, "perspective_end": 0.065, "rotation_start": 0.1, "rotation_end": -0.55}
+        }
+      }
+    }
+  },
+  "auto_generated_by": "gemini_analysis_plus_local_renderer",
+  "asset_generation": {
+    "analysis_provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "image_generation": "LOCAL_ONLY",
+    "video_generation": "LOCAL_ONLY",
+    "rights_status": "UNVERIFIED",
+    "scope": "INTERNAL_PREVIEW"
+  }
+}

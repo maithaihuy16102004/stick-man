@@ -1,0 +1,52 @@
+{
+  "schema": "vebay.vision-review-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "video_sha256": "48b738fdcaff33bd663f9788b994f0f1e2369657703c4e984280ab932a1586b8",
+  "contact_sheet_sha256": "5c60fbbe88cad37f9355171c2f1efd0a507d100b8a463e532ae060963fbd5a99",
+  "usage": {
+    "promptTokenCount": 2849,
+    "candidatesTokenCount": 321,
+    "totalTokenCount": 3170,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 1182
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 587
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1080
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "review": {
+    "schema_version": "vebay.vision-review.v1",
+    "verdict": "IMPROVED_NOT_RELEASE_READY",
+    "strongest_improvement": "The zoom-in sequence from the global Earth view down to regional Japan maintains good visual continuity and geographical context.",
+    "highest_priority_fix": "Eliminate static map framing issues and integrate dynamic camera movements or varied cropping to prevent visual stagnation.",
+    "issues": [
+      {
+        "category": "static_map",
+        "severity": "high",
+        "timestamp_start": 0.0,
+        "timestamp_end": 3.0,
+        "evidence": "The initial global Earth shot from 00:00 to 00:03 relies on a static globe render with minimal movement, leading to visual drag.",
+        "recommendation": "Add a continuous slow rotational drift or dynamic lighting shift to keep the globe engaging."
+      },
+      {
+        "category": "irrelevant_popup",
+        "severity": "medium",
+        "timestamp_start": 4.0,
+        "timestamp_end": 5.0,
+        "evidence": "Popup card 'Minh họa núi lửa Phú Sĩ và địa hình Nhật Bản' appears abruptly over the map at 00:04 with standard framing.",
+        "recommendation": "Incorporate a smoother fade-in with slight scaling animation to match documentary standards."
+      }
+    ]
+  }
+}

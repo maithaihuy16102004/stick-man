@@ -1,0 +1,37 @@
+{
+  "schema": "vebay.artistic-qa.v1",
+  "status": "REVISE",
+  "human_approval_required": true,
+  "checks": {
+    "three_visual_storytelling_methods": true,
+    "camera_not_zoom_only": true,
+    "camera_action_diversity": true,
+    "photos_integrated_not_cards": true,
+    "photos_have_lifetime_motion": true,
+    "vision_review_release_candidate": false
+  },
+  "evidence": {
+    "compositions": [
+      "country_isolation",
+      "photo_cutaway",
+      "satellite"
+    ],
+    "camera_actions": [
+      "fly_to",
+      "hold",
+      "pan",
+      "match_cut",
+      "hold"
+    ],
+    "photo_presentations": [
+      "full_bleed_cutaway",
+      "full_bleed_cutaway"
+    ],
+    "photo_motion_models": [
+      "documentary_parallax",
+      "documentary_parallax"
+    ],
+    "gemini_verdict": "IMPROVED_NOT_RELEASE_READY",
+    "highest_priority_fix": "Eliminate the prolonged static hold on the Aoraki photo from 05.500 to 08.000 by introducing dynamic map callouts and spatial zoom coordination matching the benchmark style."
+  }
+}

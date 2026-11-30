@@ -1,0 +1,21 @@
+{
+  "schema": "vebay.production-trace.v1",
+  "engine_version": "7.1.0",
+  "renderer_entry_point": "engine.ai_production_orchestrator",
+  "mode": "PREVIEW",
+  "started_at": "2026-11-29T12:48:48.810662+00:00",
+  "stages": [
+    {
+      "name": "SCRIPT_INPUT",
+      "status": "FAILED",
+      "started_at": "2026-11-29T12:48:48.810662+00:00",
+      "script_sha256": "cefd19fe6b607b3593bdbe10339a92691679618f5e054580d14a348c718602d8",
+      "completed_at": "2026-11-29T12:48:50.399747+00:00",
+      "error": "Gemini visual analysis must be a JSON object"
+    }
+  ],
+  "status": "FAILED",
+  "failed_at": "2026-11-29T12:48:50.399747+00:00",
+  "error_type": "ValueError",
+  "error": "Gemini visual analysis must be a JSON object"
+}

@@ -1,0 +1,12 @@
+{
+  "props": [
+    {
+      "id": "prop_0",
+      "model": "plane",
+      "hero": false,
+      "mesh_parts": 0,
+      "missing_material": [],
+      "primitive_hero": false
+    }
+  ]
+}

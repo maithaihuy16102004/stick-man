@@ -1,0 +1,60 @@
+{
+  "schema": "vebay.vision-review-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "video_sha256": "bb2d1f1a3de0cd50f0d9fa30f8ef953b8f84d0b51ab80b176d51c6f6c5ddfe9c",
+  "contact_sheet_sha256": "0862c62a7caeb39d7e343e5685a22971ae76566d97818b9f700acdca51184c9b",
+  "usage": {
+    "promptTokenCount": 2759,
+    "candidatesTokenCount": 472,
+    "totalTokenCount": 3231,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1080
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 587
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 1092
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "review": {
+    "schema_version": "vebay.vision-review.v1",
+    "verdict": "ARTISTIC_REVIEW_REQUIRED",
+    "strongest_improvement": "Ensure smooth, non-jerky zoom transitions on the globe and properly timed pop-up windows to maintain viewer immersion.",
+    "highest_priority_fix": "Fix the jarring and abrupt zoom-in on the globe from 00:00 to 00:03 to create a smoother visual transition into the Iceland map.",
+    "issues": [
+      {
+        "category": "repetitive_transition",
+        "severity": "medium",
+        "timestamp_start": 0.0,
+        "timestamp_end": 3.0,
+        "evidence": "The globe shot from 00:00 to 00:03 features a static start with a sudden, unpolished scale zoom before transitioning to the map view.",
+        "recommendation": "Apply a continuous, slow cinematic zoom-in from the very beginning of the video rather than a delayed abrupt scaling."
+      },
+      {
+        "category": "irrelevant_popup",
+        "severity": "high",
+        "timestamp_start": 4.0,
+        "timestamp_end": 5.0,
+        "evidence": "The 'iceland volcanic landscape' popup window appears abruptly over the map at 00:04 without smooth easing or contextual tracking.",
+        "recommendation": "Introduce the popup with a subtle slide-up and fade-in animation synchronized with the narration."
+      },
+      {
+        "category": "poor_crop",
+        "severity": "medium",
+        "timestamp_start": 5.0,
+        "timestamp_end": 8.0,
+        "evidence": "The Krafla Geothermal Power Station card at 00:06-00:08 overlays the landscape awkwardly, slightly cutting off the top mountain ridge.",
+        "recommendation": "Reposition the image card slightly lower in the vertical frame to give the landscape breathing room and avoid overlapping key geographic features."
+      }
+    ]
+  }
+}

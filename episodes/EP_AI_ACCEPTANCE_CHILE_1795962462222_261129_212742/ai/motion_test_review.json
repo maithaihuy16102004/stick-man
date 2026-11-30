@@ -1,0 +1,67 @@
+{
+  "schema": "vebay.motion-test-review-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "usage": {
+    "promptTokenCount": 2583,
+    "candidatesTokenCount": 477,
+    "totalTokenCount": 3060,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1083
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 510
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 990
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "review": {
+    "schema_version": "vebay.motion-test-review.v1",
+    "tests": [
+      {
+        "name": "geographic_measurement",
+        "score": 92,
+        "verdict": "PASS",
+        "strongest_quality": "Clean line extension with snappy easing and clear numerical counter matching length.",
+        "highest_priority_fix": "Slight adjustment needed on the font kerning for the measurement unit label."
+      },
+      {
+        "name": "flag_reveal",
+        "score": 88,
+        "verdict": "PASS",
+        "strongest_quality": "Clever use of national colors sweeping into the country mask silhouette.",
+        "highest_priority_fix": "Refine the alpha mask feathering along the country borders to avoid harsh edges."
+      },
+      {
+        "name": "documentary_image_transition",
+        "score": 85,
+        "verdict": "PASS",
+        "strongest_quality": "Smooth card slide-in and scaling from thumbnail to full header panel.",
+        "highest_priority_fix": "Add a subtle drop shadow to the image card for better separation from the map background."
+      },
+      {
+        "name": "data_comparison",
+        "score": 90,
+        "verdict": "PASS",
+        "strongest_quality": "Intuitive scaling animation of comparison circles with synchronized counter numbers.",
+        "highest_priority_fix": "Increase contrast of the secondary circle text for better readability on mobile screens."
+      },
+      {
+        "name": "kinetic_typography",
+        "score": 94,
+        "verdict": "PASS",
+        "strongest_quality": "Dynamic text stagger and energetic counter increment perfectly paced for shorts.",
+        "highest_priority_fix": "Ensure the final number settles without a tiny overshoot bounce."
+      }
+    ],
+    "integration_recommendation": "All five documentary animation primitives meet professional standards for vertical short-form video and are ready for integration. Proceed with pipeline deployment after minor contrast and padding adjustments."
+  }
+}

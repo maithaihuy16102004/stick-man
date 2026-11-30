@@ -1,0 +1,1030 @@
+{
+  "status": "TECHNICAL_PASS_ARTISTIC_REVIEW_REQUIRED",
+  "render_path": "NASA raster/Pillow war-map layer -> 2D overlays -> composite PNG",
+  "frames": [
+    0,
+    120,
+    240,
+    270,
+    285,
+    299,
+    300,
+    650,
+    900,
+    2300,
+    2800,
+    3300,
+    3599
+  ],
+  "checks": {
+    "nasa_source_hash_present": true,
+    "blender_map_geometry_disabled": true,
+    "panel_visible_each_sample": true,
+    "route_reveal_monotonic": true,
+    "zoom_in_and_zoom_out": true,
+    "control_zone": true,
+    "front_line": true,
+    "event": true
+  },
+  "longitude_spans": [
+    17.0,
+    17.0,
+    17.0,
+    17.0,
+    17.0,
+    17.0,
+    11.0,
+    16.555555555555557,
+    15.819241982507293,
+    12.56423611111111,
+    14.76944571457603,
+    27.673022460937503,
+    55.01197997131348
+  ],
+  "globe_radii": [
+    0.46,
+    0.67824,
+    1.01552,
+    1.06264,
+    1.07551,
+    1.07998
+  ],
+  "route_progress": {
+    "minard_advance_division_1": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9902,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "minard_retreat_division_1": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.3762,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "verified_nasa_assets": [
+    {
+      "path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "role": "archival_master",
+      "bytes": 23716627,
+      "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d"
+    },
+    {
+      "path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x5400x2700.jpg",
+      "role": "render_proxy",
+      "bytes": 1884678,
+      "sha256": "99f5faad74efe985fbf1714c8be7296ca9999759a1215b65f99b7f1df278dde5"
+    }
+  ],
+  "contact_sheet": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\renders\\nasa_war_map_review\\contact_sheet.png",
+  "composed_dir": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\renders\\nasa_war_map_review\\composed",
+  "audits": [
+    {
+      "frame": 0,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "globe",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "globe_radius": 0.46,
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_01",
+      "local_progress": 0.0,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 120,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "globe",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "globe_radius": 0.67824,
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_01",
+      "local_progress": 0.4,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 240,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "globe",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "globe_radius": 1.01552,
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_01",
+      "local_progress": 0.8,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 270,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "globe",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "globe_radius": 1.06264,
+      "globe_to_map": {
+        "progress_t": 0.417,
+        "target_projection": "equirectangular",
+        "target_framing": {
+          "lon_min": 22.5,
+          "lon_max": 39.5,
+          "lat_min": 39.888888888888886,
+          "lat_max": 70.11111111111111
+        }
+      },
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_01",
+      "local_progress": 0.9,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 285,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "globe",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "globe_radius": 1.07551,
+      "globe_to_map": {
+        "progress_t": 0.8114,
+        "target_projection": "equirectangular",
+        "target_framing": {
+          "lon_min": 22.5,
+          "lon_max": 39.5,
+          "lat_min": 39.888888888888886,
+          "lat_max": 70.11111111111111
+        }
+      },
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_01",
+      "local_progress": 0.95,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 299,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "globe",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "globe_radius": 1.07998,
+      "globe_to_map": {
+        "progress_t": 0.999,
+        "target_projection": "equirectangular",
+        "target_framing": {
+          "lon_min": 22.5,
+          "lon_max": 39.5,
+          "lat_min": 39.888888888888886,
+          "lat_max": 70.11111111111111
+        }
+      },
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_01",
+      "local_progress": 0.9967,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 300,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "equirectangular",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 32.0,
+        "lon_max": 43.0,
+        "lat_min": 46.22222222222222,
+        "lat_max": 65.77777777777777
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [
+        {
+          "id": "minard_advance_division_1",
+          "type": "advance",
+          "progress_t": 0.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 15,
+          "render_points": 113
+        }
+      ],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [
+        {
+          "id": "french_army_advance",
+          "kind": "troops",
+          "progress_t": 0.0,
+          "fact_status": "historical",
+          "lod": "far",
+          "render_mode": "tactical_silhouette"
+        }
+      ],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [
+        "Kowno",
+        "Smolensk",
+        "Moscow"
+      ],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_02",
+      "local_progress": 0.0,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 650,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "equirectangular",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 23.203703703703702,
+        "lon_max": 39.75925925925926,
+        "lat_min": 40.35802469135802,
+        "lat_max": 69.79012345679013
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [
+        {
+          "id": "minard_advance_division_1",
+          "type": "advance",
+          "progress_t": 0.9902,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 15,
+          "render_points": 113
+        }
+      ],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [
+        {
+          "id": "french_army_advance",
+          "kind": "troops",
+          "progress_t": 0.9902,
+          "fact_status": "historical",
+          "lod": "far",
+          "render_mode": "tactical_silhouette"
+        }
+      ],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [
+        "Kowno",
+        "Smolensk",
+        "Moscow"
+      ],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_02",
+      "local_progress": 0.8333,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 900,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "equirectangular",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 23.483965014577258,
+        "lon_max": 39.30320699708455,
+        "lat_min": 40.93845157110463,
+        "lat_max": 69.06154842889538
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [
+        {
+          "id": "minard_advance_division_1",
+          "type": "advance",
+          "progress_t": 1.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 15,
+          "render_points": 113
+        }
+      ],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [
+        {
+          "id": "french_army_advance",
+          "kind": "troops",
+          "progress_t": 1.0,
+          "fact_status": "historical",
+          "lod": "far",
+          "render_mode": "tactical_silhouette"
+        }
+      ],
+      "front_lines": [],
+      "events": [
+        "supply_warning_witebsk",
+        "supply_warning_smolensk"
+      ],
+      "labels_drawn": [
+        "Smolensk",
+        "Moscow"
+      ],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "shot_effects": {
+        "cold_grade": 0.12,
+        "animate_cold": true
+      },
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_03",
+      "local_progress": 0.4286,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 2300,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "equirectangular",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 28.49537037037037,
+        "lon_max": 41.05960648148148,
+        "lat_min": 43.83179012345679,
+        "lat_max": 66.16820987654322
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [
+        {
+          "id": "minard_advance_division_1",
+          "type": "advance",
+          "progress_t": 1.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 15,
+          "render_points": 113
+        },
+        {
+          "id": "minard_retreat_division_1",
+          "type": "retreat",
+          "progress_t": 0.3762,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 12,
+          "render_points": 89
+        }
+      ],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [
+        {
+          "id": "french_army_retreat",
+          "kind": "troops",
+          "progress_t": 0.3762,
+          "fact_status": "historical",
+          "lod": "far",
+          "render_mode": "tactical_silhouette"
+        }
+      ],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [
+        "Smolensk",
+        "Moscow"
+      ],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "shot_effects": {
+        "cold_grade": 0.52,
+        "animate_cold": true,
+        "snow_particles": 70
+      },
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_06",
+      "local_progress": 0.4167,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 2800,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "equirectangular",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 24.73055428542397,
+        "lon_max": 39.5,
+        "lat_min": 41.87160380926575,
+        "lat_max": 68.12839619073425
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [
+        {
+          "id": "minard_advance_division_1",
+          "type": "advance",
+          "progress_t": 1.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 15,
+          "render_points": 113
+        },
+        {
+          "id": "minard_retreat_division_1",
+          "type": "retreat",
+          "progress_t": 1.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 12,
+          "render_points": 89
+        }
+      ],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [
+        {
+          "id": "french_army_retreat",
+          "kind": "troops",
+          "progress_t": 1.0,
+          "fact_status": "historical",
+          "lod": "far",
+          "render_mode": "tactical_silhouette"
+        }
+      ],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [
+        "-37.5°C · 06 Dec 1812"
+      ],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "shot_effects": {
+        "cold_grade": 0.78,
+        "animate_cold": false,
+        "snow_particles": 180,
+        "snow_drift": 0.18
+      },
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_07",
+      "local_progress": 0.4074,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 3300,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "equirectangular",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 22.97989501953125,
+        "lon_max": 50.65291748046875,
+        "lat_min": 26.9265625,
+        "lat_max": 76.123046875
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [
+        {
+          "id": "minard_advance_division_1",
+          "type": "advance",
+          "progress_t": 1.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 15,
+          "render_points": 113
+        },
+        {
+          "id": "minard_retreat_division_1",
+          "type": "retreat",
+          "progress_t": 1.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 12,
+          "render_points": 89
+        }
+      ],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [
+        "Kowno",
+        "Smolensk",
+        "Moscow",
+        "-37.5°C · 06 Dec 1812"
+      ],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "shot_effects": {
+        "cold_grade": 0.3,
+        "animate_cold": false
+      },
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_08",
+      "local_progress": 0.375,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    },
+    {
+      "frame": 3599,
+      "mode": "nasa_raster",
+      "render_source": "PIL raster compositor",
+      "blender_map_geometry": false,
+      "projection": "equirectangular",
+      "raster_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+      "dataset": {
+        "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+        "credit_line": "NASA Earth Observatory",
+        "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+        "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+        "usage_guidelines": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "framing": {
+        "lon_min": 9.993997011594416,
+        "lon_max": 65.0059769829079,
+        "lat_min": -7.799339460358794,
+        "lat_max": 89.9997360441985
+      },
+      "size": [
+        2160,
+        3840
+      ],
+      "routes": [
+        {
+          "id": "minard_advance_division_1",
+          "type": "advance",
+          "progress_t": 1.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 15,
+          "render_points": 113
+        },
+        {
+          "id": "minard_retreat_division_1",
+          "type": "retreat",
+          "progress_t": 1.0,
+          "schematic": true,
+          "smooth": true,
+          "authored_points": 12,
+          "render_points": 89
+        }
+      ],
+      "control_zones": [],
+      "countries_drawn": [],
+      "territory_spreads": [],
+      "military_assets": [],
+      "front_lines": [],
+      "events": [],
+      "labels_drawn": [
+        "Kowno",
+        "Smolensk",
+        "Moscow",
+        "-37.5°C · 06 Dec 1812"
+      ],
+      "attribution": "NASA Earth Observatory",
+      "rectangular_cards": false,
+      "shot_effects": {
+        "cold_grade": 0.3,
+        "animate_cold": false
+      },
+      "asset_role": "archival_master",
+      "asset_sha256_verified": true,
+      "provenance_manifest": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\source.json",
+      "shot_id": "SHOT_08",
+      "local_progress": 0.9979,
+      "panel": {
+        "fullscreen": true
+      },
+      "panel_bbox": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "panel_in_frame": true,
+      "fullscreen_map": true,
+      "fit_mode": "cover",
+      "delivery_fill_ratio": 1.0
+    }
+  ]
+}

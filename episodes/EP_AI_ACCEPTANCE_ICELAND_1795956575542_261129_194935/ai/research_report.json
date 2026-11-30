@@ -1,0 +1,73 @@
+{
+  "schema": "vebay.research-report.v1",
+  "director_model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "assets": [
+    {
+      "id": "iceland_volcano_photo",
+      "status": "READY",
+      "path": "assets/research/iceland_volcano_photo.jpg",
+      "query": "Iceland volcanic landscape or",
+      "file": "ref_0c4c0298f2d66e3a.jpg",
+      "provider": "commons",
+      "title": "File:Iceland volcanic landscape.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Iceland_volcanic_landscape.jpg/1920px-Iceland_volcanic_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Iceland_volcanic_landscape.jpg",
+      "license": "CC BY 4.0",
+      "author": "Delahanty",
+      "width": 1600,
+      "height": 2133,
+      "sha256": "a57475ec0814cc8c92a451ed6ee55cb2a2a3b60816f7e21460b0e8c70248bd6a",
+      "fetched_at": "2026-11-29T12:50:42"
+    },
+    {
+      "id": "iceland_geothermal_plant",
+      "status": "READY",
+      "path": "assets/research/iceland_geothermal_plant.jpg",
+      "query": "Iceland geothermal power plant aerial",
+      "file": "ref_ed5d343832bb9ad7.jpg",
+      "provider": "commons",
+      "title": "File:Krafla Geothermal Power Station 21.05.2008 15-31-09.JPG",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Krafla_Geothermal_Power_Station_21.05.2008_15-31-09.JPG/1920px-Krafla_Geothermal_Power_Station_21.05.2008_15-31-09.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Krafla_Geothermal_Power_Station_21.05.2008_15-31-09.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Hansueli Krapf",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "c85cc581a68c8d23a3c92750377f034d38b0b6ce6930895992abfd327e0d2c38",
+      "fetched_at": "2026-11-29T12:49:49"
+    },
+    {
+      "id": "iceland_boundary",
+      "status": "DEFERRED_TO_SPECIALIZED_RESOLVER",
+      "kind": "boundary"
+    }
+  ],
+  "playwright_discovery": {
+    "status": "COMPLETE",
+    "browser": "chrome.exe",
+    "schema": "vebay.playwright-discovery.v1",
+    "results": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Iceland_volcanic_landscape.jpg",
+        "status": "HTTP_ERROR",
+        "httpStatus": 403,
+        "title": "Wikimedia Error",
+        "canonical": "https://commons.wikimedia.org/wiki/File:Iceland_volcanic_landscape.jpg",
+        "description": "",
+        "image": "",
+        "robots": ""
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Krafla_Geothermal_Power_Station_21.05.2008_15-31-09.JPG",
+        "status": "HTTP_ERROR",
+        "httpStatus": 403,
+        "title": "Wikimedia Error",
+        "canonical": "https://commons.wikimedia.org/wiki/File:Krafla_Geothermal_Power_Station_21.05.2008_15-31-09.JPG",
+        "description": "",
+        "image": "",
+        "robots": ""
+      }
+    ]
+  }
+}

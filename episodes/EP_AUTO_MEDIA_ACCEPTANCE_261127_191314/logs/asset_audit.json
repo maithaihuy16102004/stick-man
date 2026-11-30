@@ -1,0 +1,44 @@
+{
+  "episode_id": "EP_AUTO_MEDIA_ACCEPTANCE_261127_191314",
+  "duration_seconds": 10.0,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "rows": [
+    {
+      "shot": "SHOT_01",
+      "script": true,
+      "voice": false,
+      "characters": {},
+      "poses": {},
+      "sfx": {
+        "AUTO_SHOT_01_movement_bf8243": true,
+        "AUTO_SHOT_01_surprise_ff7947": true
+      },
+      "action_contract": {},
+      "scene_type": "void_stage_explainer",
+      "overlays": [
+        "meme_asset"
+      ]
+    },
+    {
+      "shot": "SHOT_02",
+      "script": true,
+      "voice": false,
+      "characters": {},
+      "poses": {},
+      "sfx": {
+        "AUTO_SHOT_02_impact_526ef8": true,
+        "AUTO_SHOT_02_awkward_0657d2": true
+      },
+      "action_contract": {},
+      "scene_type": "void_stage_explainer",
+      "overlays": [
+        "meme_asset"
+      ]
+    }
+  ],
+  "continuity": [],
+  "bgm": null
+}

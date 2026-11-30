@@ -1,0 +1,929 @@
+{
+  "schema": "vebay.ai-director-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "script_sha256": "0d0e000ea5a5530d53c450ce2eaeabe02149a100de85853782f09017e831bc74",
+  "director_prompt_version": "8.3.0",
+  "generated_at": "2026-11-30T13:39:02.971442+00:00",
+  "usage": {
+    "prompt_tokens": 7981,
+    "candidates_tokens": 2687,
+    "total_tokens": 10668
+  },
+  "fallback_used": false,
+  "normalization_notes": [],
+  "function_calling": {
+    "used": true,
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt_tokens": 399,
+      "candidates_tokens": 242,
+      "total_tokens": 641
+    },
+    "output": "{\n  \"renderer\": \"NASA satellite/globe + 2D/2.5D editorial graphics\",\n  \"capabilities\": {\n    \"camera\": [\n      \"earth_reveal\",\n      \"fly_to\",\n      \"hold\",\n      \"match_cut\",\n      \"pan\",\n      \"pull_back\",\n      \"push_in\"\n    ],\n    \"graphics\": [\n      \"area_comparison\",\n      \"border_trace\",\n      \"control_zone\",\n      \"data_callout\",\n      \"flag_territory\",\n      \"frontline\",\n      \"geographic_measurement\",\n      \"kinetic_headline\",\n      \"kinetic_text\",\n      \"marker\",\n      \"photo_popup\",\n      \"route\",\n      \"territory_fill\",\n      \"territory_spread\",\n      \"timeline\"\n    ]\n  },\n  \"unsupported_policy\": \"never replace an unsupported capability with generic zoom/fade\"\n}",
+    "trace": [
+      {
+        "name": "inspect_production_context",
+        "arguments": {
+          "focus": "engine"
+        },
+        "result": {
+          "camera": [
+            "earth_reveal",
+            "fly_to",
+            "hold",
+            "match_cut",
+            "pan",
+            "pull_back",
+            "push_in"
+          ],
+          "graphics": [
+            "area_comparison",
+            "border_trace",
+            "control_zone",
+            "data_callout",
+            "flag_territory",
+            "frontline",
+            "geographic_measurement",
+            "kinetic_headline",
+            "kinetic_text",
+            "marker",
+            "photo_popup",
+            "route",
+            "territory_fill",
+            "territory_spread",
+            "timeline"
+          ],
+          "renderer": "NASA satellite/globe + 2D/2.5D editorial graphics",
+          "unsupported_policy": "never replace an unsupported capability with generic zoom/fade"
+        }
+      }
+    ],
+    "all_calls": [
+      {
+        "name": "inspect_production_context",
+        "arguments": {
+          "focus": "engine"
+        },
+        "result": {
+          "camera": [
+            "earth_reveal",
+            "fly_to",
+            "hold",
+            "match_cut",
+            "pan",
+            "pull_back",
+            "push_in"
+          ],
+          "graphics": [
+            "area_comparison",
+            "border_trace",
+            "control_zone",
+            "data_callout",
+            "flag_territory",
+            "frontline",
+            "geographic_measurement",
+            "kinetic_headline",
+            "kinetic_text",
+            "marker",
+            "photo_popup",
+            "route",
+            "territory_fill",
+            "territory_spread",
+            "timeline"
+          ],
+          "renderer": "NASA satellite/globe + 2D/2.5D editorial graphics",
+          "unsupported_policy": "never replace an unsupported capability with generic zoom/fade"
+        }
+      }
+    ],
+    "failed_models": []
+  },
+  "selection": {
+    "strategy": "best_of_valid_1_integrated_editing",
+    "selected_variant": 0,
+    "candidates": [
+      {
+        "variant": 0,
+        "score": 33.75,
+        "metrics": {
+          "useful_graphic_kinds": 3.0,
+          "graphic_density": 0.35,
+          "camera_only_beats": 0.0,
+          "photo_events": 1.0,
+          "globe_seconds": 0,
+          "repeated_compositions": 5.0,
+          "late_measurements": 0.0,
+          "integrated_photos": 1.0,
+          "coordinated_beats": 0.0,
+          "clustered_beats": 0.0,
+          "composition_diversity": 2.0,
+          "zoom_actions": 2.0,
+          "zoom_reversals": 1.0,
+          "orphan_required_assets": 0.0
+        },
+        "usage": {
+          "prompt_tokens": 7981,
+          "candidates_tokens": 2687,
+          "total_tokens": 10668
+        }
+      }
+    ],
+    "failures": []
+  },
+  "capability_allowlist": [
+    "area_comparison",
+    "border_trace",
+    "control_zone",
+    "data_callout",
+    "earth_reveal",
+    "flag_territory",
+    "fly_to",
+    "frontline",
+    "geographic_measurement",
+    "hold",
+    "kinetic_headline",
+    "kinetic_text",
+    "marker",
+    "match_cut",
+    "pan",
+    "photo_popup",
+    "pull_back",
+    "push_in",
+    "route",
+    "territory_fill",
+    "territory_spread",
+    "timeline"
+  ],
+  "geometry_catalog": {
+    "status": "NEEDS_SOURCED_GEOMETRY",
+    "sources": [],
+    "layers": {}
+  },
+  "imagery_provider_catalog": [
+    {
+      "provider_id": "maptiler_satellite_v2",
+      "display_name": "MapTiler Satellite v2",
+      "access_mode": "official_tiles_api",
+      "tile_size": 512,
+      "min_zoom": 0,
+      "max_zoom": 22,
+      "tile_format": "jpg",
+      "tile_url": null,
+      "metadata_url": "https://api.maptiler.com/tiles/satellite-v2/tiles.json?key={key}",
+      "credential_env": "MAPTILER_API_KEY",
+      "attribution": "© MapTiler © imagery providers",
+      "license_status": "account_terms_must_allow_intended_output",
+      "caching_policy": "obey MapTiler account/API cache terms; episode cache is content-addressed",
+      "commercial_usage": "depends_on_account_plan",
+      "availability": "requires_api_key_and_network",
+      "allowed_scales": [
+        "earth",
+        "continental",
+        "regional",
+        "city",
+        "local"
+      ],
+      "programmatic": true,
+      "credential_configured": true
+    },
+    {
+      "provider_id": "esri_arcgis_imagery",
+      "display_name": "ArcGIS Imagery",
+      "access_mode": "official_basemap_styles_service",
+      "tile_size": 512,
+      "min_zoom": 0,
+      "max_zoom": 23,
+      "tile_format": "jpg",
+      "tile_url": null,
+      "metadata_url": "https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/arcgis/imagery",
+      "credential_env": "ARCGIS_API_KEY",
+      "attribution": "Attribution returned by ArcGIS service",
+      "license_status": "account_and_service_terms_must_allow_intended_output",
+      "caching_policy": "service response controls caching; bulk scraping forbidden",
+      "commercial_usage": "depends_on_account_and_service_terms",
+      "availability": "adapter_registered_metadata_resolution_required",
+      "allowed_scales": [
+        "earth",
+        "continental",
+        "regional",
+        "city",
+        "local"
+      ],
+      "programmatic": true,
+      "credential_configured": false
+    },
+    {
+      "provider_id": "google_earth_studio",
+      "display_name": "Google Earth Studio",
+      "access_mode": "manual_render_import",
+      "tile_size": 0,
+      "min_zoom": 0,
+      "max_zoom": 0,
+      "tile_format": "rendered_sequence",
+      "tile_url": null,
+      "metadata_url": "https://earth.google.com/studio/docs/attribution/",
+      "credential_env": null,
+      "attribution": "Per-frame attribution generated by Google Earth Studio",
+      "license_status": "manual_render_with_visible_attribution",
+      "caching_policy": "no tile harvesting; import an authorized rendered sequence",
+      "commercial_usage": "verify project use against Google permissions",
+      "availability": "manual_only",
+      "allowed_scales": [
+        "earth",
+        "continental",
+        "regional",
+        "city",
+        "local"
+      ],
+      "programmatic": false,
+      "credential_configured": false
+    },
+    {
+      "provider_id": "nasa_bmng_legacy",
+      "display_name": "NASA Blue Marble Next Generation",
+      "access_mode": "episode_local_verified_raster",
+      "tile_size": 0,
+      "min_zoom": 0,
+      "max_zoom": 3,
+      "tile_format": "jpg",
+      "tile_url": null,
+      "metadata_url": "https://earthobservatory.nasa.gov/features/BlueMarble",
+      "credential_env": null,
+      "attribution": "NASA Earth Observatory — Blue Marble Next Generation",
+      "license_status": "source_manifest_required",
+      "caching_policy": "episode-local verified copy",
+      "commercial_usage": "follow NASA media usage guidelines and source manifest",
+      "availability": "bundled_global_raster",
+      "allowed_scales": [
+        "earth",
+        "continental"
+      ],
+      "programmatic": true,
+      "credential_configured": false
+    }
+  ],
+  "editorial_policy": {
+    "schema": "vebay.editorial-policy.v1",
+    "profile": "FACELESS_DISCOVERY_MAP_SHORTS",
+    "numeric": {
+      "policy_version": "8.0",
+      "hook_visual_interval_min": 1.2,
+      "hook_visual_interval_max": 2.0,
+      "body_visual_interval_min": 1.8,
+      "body_visual_interval_max": 3.0,
+      "max_principal_picture_inactivity": 2.5,
+      "minimum_shot_seconds": 0.8,
+      "top_safe_zone": 0.15,
+      "bottom_safe_zone": 0.2,
+      "side_safe_zone": 0.1,
+      "max_fonts": 2,
+      "max_palette_colors": 3,
+      "min_asset_height": 720,
+      "asset_reuse_cooldown_seconds": 30.0,
+      "target_lufs_min": -14.0,
+      "target_lufs_max": -13.0,
+      "true_peak_max_dbtp": -1.0,
+      "max_consecutive_complex_transitions": 1,
+      "third_party_clip_max_continuous_seconds": 3.0
+    },
+    "asset_priority": [
+      "exact_entity",
+      "literal_physical_action",
+      "conceptual_metaphor"
+    ],
+    "asset_gate": [
+      "licensed_or_approved",
+      "no_watermark",
+      "min_720p",
+      "relevant_to_narration",
+      "checksum_and_provenance_required"
+    ],
+    "fallback_chain": [
+      "exact_search",
+      "semantic_broadening",
+      "honest_motion_graphic_or_generated_illustration"
+    ],
+    "motion": [
+      "meaningful_change_not_camera_only",
+      "ease_in_out",
+      "cut_on_action_or_clause_boundary",
+      "eye_trace_continuity",
+      "screen_direction_continuity",
+      "no_black_frame_gap"
+    ],
+    "map_location_sequence": [
+      "halo",
+      "pin_anchor",
+      "connector",
+      "safe_label",
+      "evidence_expansion"
+    ],
+    "typography": [
+      "single_focal_hierarchy",
+      "one_or_two_highlight_words",
+      "safe_zone_clamp",
+      "no_overflow",
+      "ocr_collision_avoidance_when_source_text_exists"
+    ],
+    "audio": [
+      "voice_first",
+      "action_synchronized_sfx",
+      "short_crossfades",
+      "bgm_ducking",
+      "no_effect_spam",
+      "licensed_audio_only"
+    ],
+    "retention": [
+      "hook_payoff_within_3s",
+      "pattern_interrupt_by_meaning",
+      "visual_loop_only_when_story_supports_it"
+    ],
+    "negative_constraints": [
+      "no_literal_metaphor_trap",
+      "no_unrelated_asset_filler",
+      "no_repeated_zoom_cycle",
+      "no_forced_ken_burns_as_only_motion",
+      "no_micro_cut_under_0_8s",
+      "no_license_claim_from_visual_transformation",
+      "no_fake_historical_evidence"
+    ],
+    "disabled_for_map_only": [
+      "face_eye_line",
+      "lip_sync",
+      "180_degree_dialogue_axis",
+      "talking_head_punch_in"
+    ]
+  },
+  "plan": {
+    "schema_version": "vebay.ai-director.v1",
+    "language": "vi",
+    "visual_thesis": "Tai hien chien dich D-Day Normandy 1944 qua ban do chien su 2.5D, cac mốc du lieu, hinh anh tu lieu thuc te va chuyen dong phan tich chuyen sau.",
+    "research_questions": [
+      {
+        "id": "rq_dday_landing",
+        "question": "Cac thong tin chinh xac ve 5 bai do bo Normandy: Utah, Omaha, Gold, Juno, Sword?",
+        "preferred_sources": [
+          "government",
+          "wikimedia"
+        ],
+        "required_for_claim": true
+      },
+      {
+        "id": "rq_normandy_bocage",
+        "question": "Dac diem dia hinh bocage Normandy anh huong the nao den tien do cua quan Dong Minh?",
+        "preferred_sources": [
+          "wikimedia",
+          "government"
+        ],
+        "required_for_claim": true
+      }
+    ],
+    "asset_requests": [
+      {
+        "id": "dday_landing_photo",
+        "kind": "historical_photo",
+        "query": "Normandy landing D-Day 1944 historical archive",
+        "spoken_trigger": "hang nghìn tàu chiến và tàu đổ bộ tiến vào bờ biển",
+        "purpose": "Minh hoa hinh anh tu lieu ve cuoc do bo lich su",
+        "required": true
+      },
+      {
+        "id": "allied_flag",
+        "kind": "flag",
+        "query": "Allied forces flag World War II",
+        "spoken_trigger": "giai phong Tay Au",
+        "purpose": "Bieu tuong luc luong Dong Minh",
+        "required": false
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat_01",
+        "start": 0.0,
+        "end": 6.0,
+        "narration_anchor": "Dem truoc cuoc do bo lon nhat lich su",
+        "purpose": "hook",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 0.0,
+            "action": "earth_reveal",
+            "target": "Normandy Coast Region",
+            "duration": 6.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 0.5,
+            "kind": "kinetic_headline",
+            "target": "Dem 5/6/1944",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "orientation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 5.0,
+            "geometry_id": null,
+            "visualization_type": null,
+            "direction": "forward",
+            "start_label": null,
+            "end_label": null,
+            "glow_profile": "subtle",
+            "confidence": 1.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 0.0,
+            "cue": "riser",
+            "volume_db": -12.0,
+            "purpose": "Atmospheric intro"
+          }
+        ]
+      },
+      {
+        "id": "beat_02",
+        "start": 6.0,
+        "end": 13.0,
+        "narration_anchor": "Quan Duc dang cho mot cuoc do bo o Pas-de-Calais",
+        "purpose": "context",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 6.0,
+            "action": "fly_to",
+            "target": "Pas-de-Calais and Normandy",
+            "duration": 7.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 6.5,
+            "kind": "kinetic_text",
+            "target": "DANH LAC HUNG",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "slide",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 6.0,
+            "geometry_id": null,
+            "visualization_type": null,
+            "direction": "forward",
+            "start_label": null,
+            "end_label": null,
+            "glow_profile": "subtle",
+            "confidence": 1.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 6.0,
+            "cue": "soft_pop",
+            "volume_db": -16.0,
+            "purpose": "Map transition cue"
+          }
+        ]
+      },
+      {
+        "id": "beat_03",
+        "start": 13.0,
+        "end": 20.0,
+        "narration_anchor": "Rang sang ngay 6 thang 6, hang nghin tau chien",
+        "purpose": "reveal",
+        "composition": "photo_cutaway",
+        "camera": [
+          {
+            "at": 13.0,
+            "action": "hold",
+            "target": "Landing Fleet",
+            "duration": 7.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 13.5,
+            "kind": "photo_popup",
+            "target": "D-Day Landing Fleet",
+            "asset_id": "dday_landing_photo",
+            "anchor_to": "Normandy Coast",
+            "role": "evidence",
+            "presentation": "side_card",
+            "transition_out": "fade_to_map",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 6.0,
+            "geometry_id": null,
+            "visualization_type": null,
+            "direction": "forward",
+            "start_label": null,
+            "end_label": null,
+            "glow_profile": "subtle",
+            "confidence": 1.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 13.0,
+            "cue": "image_reveal",
+            "volume_db": -10.0,
+            "purpose": "Historical photo reveal accent"
+          }
+        ]
+      },
+      {
+        "id": "beat_04",
+        "start": 20.0,
+        "end": 27.0,
+        "narration_anchor": "Ho chia luc luong thanh nam bai do bo",
+        "purpose": "explain",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 20.0,
+            "action": "pan",
+            "target": "5 Normandy Beaches",
+            "duration": 7.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 20.5,
+            "kind": "marker",
+            "target": "Utah, Omaha, Gold, Juno, Sword",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "count_up",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 6.0,
+            "geometry_id": null,
+            "visualization_type": null,
+            "direction": "forward",
+            "start_label": null,
+            "end_label": null,
+            "glow_profile": "subtle",
+            "confidence": 1.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 20.0,
+            "cue": "data_accent",
+            "volume_db": -14.0,
+            "purpose": "Data highlight"
+          }
+        ]
+      },
+      {
+        "id": "beat_05",
+        "start": 27.0,
+        "end": 35.0,
+        "narration_anchor": "Nhung tai Omaha, quan My gap suc khang cu",
+        "purpose": "context",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 27.0,
+            "action": "push_in",
+            "target": "Omaha Beach Sector",
+            "duration": 8.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 27.5,
+            "kind": "data_callout",
+            "target": "Omaha Beach Resistance",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0,
+            "geometry_id": null,
+            "visualization_type": null,
+            "direction": "forward",
+            "start_label": null,
+            "end_label": null,
+            "glow_profile": "subtle",
+            "confidence": 1.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 27.0,
+            "cue": "soft_pop",
+            "volume_db": -15.0,
+            "purpose": "Sector focus accent"
+          }
+        ]
+      },
+      {
+        "id": "beat_06",
+        "start": 35.0,
+        "end": 43.0,
+        "narration_anchor": "Du gap ton that lon, quan Dong Minh van thiet lap",
+        "purpose": "explain",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 35.0,
+            "action": "pull_back",
+            "target": "Normandy Beachhead",
+            "duration": 8.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 35.5,
+            "kind": "control_zone",
+            "target": "Allied Beachheads",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "soft_fill",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0,
+            "geometry_id": null,
+            "visualization_type": null,
+            "direction": "forward",
+            "start_label": null,
+            "end_label": null,
+            "glow_profile": "subtle",
+            "confidence": 1.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 35.0,
+            "cue": "territory_reveal",
+            "volume_db": -12.0,
+            "purpose": "Control zone expansion"
+          }
+        ]
+      },
+      {
+        "id": "beat_07",
+        "start": 43.0,
+        "end": 52.0,
+        "narration_anchor": "Nhung tien sau vao dat lien cung chang de dang",
+        "purpose": "context",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 43.0,
+            "action": "pan",
+            "target": "Bocage Countryside",
+            "duration": 9.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 43.5,
+            "kind": "kinetic_text",
+            "target": "DIA HINH BOCAGE",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "slide",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 8.0,
+            "geometry_id": null,
+            "visualization_type": null,
+            "direction": "forward",
+            "start_label": null,
+            "end_label": null,
+            "glow_profile": "subtle",
+            "confidence": 1.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 43.0,
+            "cue": "soft_pop",
+            "volume_db": -16.0,
+            "purpose": "Terrain focus cue"
+          }
+        ]
+      },
+      {
+        "id": "beat_08",
+        "start": 52.0,
+        "end": 60.0,
+        "narration_anchor": "D-Day khong ket thuc The chien thu hai",
+        "purpose": "conclusion",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 52.0,
+            "action": "hold",
+            "target": "Western Europe Liberation",
+            "duration": 8.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 52.5,
+            "kind": "kinetic_headline",
+            "target": "CANH CUA GIAI PHONG",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "conclusion",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0,
+            "geometry_id": null,
+            "visualization_type": null,
+            "direction": "forward",
+            "start_label": null,
+            "end_label": null,
+            "glow_profile": "subtle",
+            "confidence": 1.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 52.0,
+            "cue": "impact_low",
+            "volume_db": -10.0,
+            "purpose": "Conclusion impact"
+          }
+        ]
+      }
+    ],
+    "imagery_decisions": [
+      {
+        "beat_id": "beat_01",
+        "aoi": "Normandy Coast",
+        "desired_visual_scale": "regional",
+        "narrative_purpose": "Gioi thieu khu vuc bien Normandy trong dem truoc ngay D-Day",
+        "recommended_provider_id": "maptiler_satellite_v2",
+        "expected_ground_detail": "Coastal outline and terrain elevation",
+        "coverage_confidence": 0.95,
+        "licensing_status": "verified_by_local_registry",
+        "attribution_required": true
+      },
+      {
+        "beat_id": "beat_02",
+        "aoi": "Northern France and English Channel",
+        "desired_visual_scale": "continental",
+        "narrative_purpose": "So sanh vi tri giua Pas-de-Calais va Normandy",
+        "recommended_provider_id": "maptiler_satellite_v2",
+        "expected_ground_detail": "Regional geography and coastline",
+        "coverage_confidence": 0.95,
+        "licensing_status": "verified_by_local_registry",
+        "attribution_required": true
+      },
+      {
+        "beat_id": "beat_04",
+        "aoi": "Normandy Landing Beaches",
+        "desired_visual_scale": "local",
+        "narrative_purpose": "Chi tiet nam khu vuc bai do bo",
+        "recommended_provider_id": "maptiler_satellite_v2",
+        "expected_ground_detail": "Beach sectors and coastal geography",
+        "coverage_confidence": 0.95,
+        "licensing_status": "verified_by_local_registry",
+        "attribution_required": true
+      },
+      {
+        "beat_id": "beat_05",
+        "aoi": "Omaha Beach",
+        "desired_visual_scale": "local",
+        "narrative_purpose": "Hien thi dia hinh bai Omaha",
+        "recommended_provider_id": "maptiler_satellite_v2",
+        "expected_ground_detail": "High-resolution coastal topography",
+        "coverage_confidence": 0.95,
+        "licensing_status": "verified_by_local_registry",
+        "attribution_required": true
+      },
+      {
+        "beat_id": "beat_06",
+        "aoi": "Normandy Beachhead Area",
+        "desired_visual_scale": "regional",
+        "narrative_purpose": "Mo rong vung kiem soat dau cau",
+        "recommended_provider_id": "maptiler_satellite_v2",
+        "expected_ground_detail": "Inland expansion routes",
+        "coverage_confidence": 0.95,
+        "licensing_status": "verified_by_local_registry",
+        "attribution_required": true
+      },
+      {
+        "beat_id": "beat_07",
+        "aoi": "Normandy Bocage",
+        "desired_visual_scale": "local",
+        "narrative_purpose": "Minh hoa dia hinh hang rao cay bocage",
+        "recommended_provider_id": "maptiler_satellite_v2",
+        "expected_ground_detail": "Agricultural fields and hedgerows",
+        "coverage_confidence": 0.9,
+        "licensing_status": "verified_by_local_registry",
+        "attribution_required": true
+      },
+      {
+        "beat_id": "beat_08",
+        "aoi": "Western Europe",
+        "desired_visual_scale": "continental",
+        "narrative_purpose": "Tong ket toan canh chien dich va giai phong Tay Au",
+        "recommended_provider_id": "maptiler_satellite_v2",
+        "expected_ground_detail": "Continental scale borders and terrain",
+        "coverage_confidence": 0.95,
+        "licensing_status": "verified_by_local_registry",
+        "attribution_required": true
+      }
+    ],
+    "typography": "documentary_clean",
+    "bgm_intensity": "building",
+    "review_focus": [
+      "geography",
+      "text",
+      "continuity"
+    ]
+  }
+}

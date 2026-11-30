@@ -1,0 +1,663 @@
+{
+  "schema": "vebay.map-data.v1",
+  "sources": [
+    {
+      "id": "minard_army",
+      "path": "assets/minard/army.json",
+      "sha256": "d4faf320e007df5766cd930e6ff2c0b80a07341a418b70d0e50f9aaed8bfe02b",
+      "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+      "license": "CC0-1.0 / ODC PDDL-1.0",
+      "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+    },
+    {
+      "id": "minard_cities",
+      "path": "assets/minard/cities.json",
+      "sha256": "ef4d144d795ab3802add055443a99645827d6803d7fb1cd7e83122878f761a27",
+      "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+      "license": "CC0-1.0 / ODC PDDL-1.0",
+      "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+    },
+    {
+      "id": "minard_temperature",
+      "path": "assets/minard/temperature.json",
+      "sha256": "0cf0568f91c4ec2bfa6b2a1c354be4eb9ad9cfe2647fd5770dc540d93f88b445",
+      "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+      "license": "CC0-1.0 / ODC PDDL-1.0",
+      "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+    }
+  ],
+  "shot_overrides": {
+    "SHOT_01": {
+      "projection": "globe",
+      "center_lon": 37.6173,
+      "center_lat": 55.7558,
+      "globe_radius_start": 0.46,
+      "globe_radius_end": 1.08,
+      "globe_to_map_start": 0.82,
+      "framing_start": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      },
+      "framing_end": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      }
+    },
+    "SHOT_02": {
+      "projection": "equirectangular",
+      "framing_end": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      }
+    },
+    "SHOT_03": {
+      "projection": "equirectangular",
+      "framing_start": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      },
+      "framing_end": {
+        "lon_min": 25.0,
+        "lon_max": 39.0,
+        "lat_min": 42.6,
+        "lat_max": 67.4
+      }
+    },
+    "SHOT_04": {
+      "projection": "equirectangular"
+    },
+    "SHOT_05": {
+      "projection": "equirectangular"
+    },
+    "SHOT_06": {
+      "projection": "equirectangular",
+      "framing_end": {
+        "lon_min": 26.0,
+        "lon_max": 39.5,
+        "lat_min": 43.0,
+        "lat_max": 67.0
+      }
+    },
+    "SHOT_07": {
+      "projection": "equirectangular",
+      "framing_start": {
+        "lon_min": 26.0,
+        "lon_max": 39.5,
+        "lat_min": 43.0,
+        "lat_max": 67.0
+      },
+      "framing_end": {
+        "lon_min": 22.5,
+        "lon_max": 39.5,
+        "lat_min": 39.9,
+        "lat_max": 70.1
+      }
+    },
+    "SHOT_08": {
+      "projection": "equirectangular",
+      "framing_start": {
+        "lon_min": 29.0,
+        "lon_max": 44.0,
+        "lat_min": 43.0,
+        "lat_max": 69.7
+      },
+      "framing_end": {
+        "lon_min": 10.0,
+        "lon_max": 65.0,
+        "lat_min": -7.8,
+        "lat_max": 90.0
+      }
+    }
+  },
+  "layers": {
+    "routes": [
+      {
+        "id": "minard_advance_division_1",
+        "fact_status": "historical",
+        "source_id": "minard_army",
+        "type": "advance",
+        "points": [
+          [
+            24.0,
+            54.9
+          ],
+          [
+            24.5,
+            55.0
+          ],
+          [
+            25.5,
+            54.5
+          ],
+          [
+            26.0,
+            54.7
+          ],
+          [
+            27.0,
+            54.8
+          ],
+          [
+            28.0,
+            54.9
+          ],
+          [
+            28.5,
+            55.0
+          ],
+          [
+            29.0,
+            55.1
+          ],
+          [
+            30.0,
+            55.2
+          ],
+          [
+            30.3,
+            55.3
+          ],
+          [
+            32.0,
+            54.8
+          ],
+          [
+            33.2,
+            54.9
+          ],
+          [
+            34.4,
+            55.5
+          ],
+          [
+            35.5,
+            55.4
+          ],
+          [
+            36.0,
+            55.5
+          ]
+        ],
+        "width_values": [
+          340000,
+          340000,
+          340000,
+          320000,
+          300000,
+          280000,
+          240000,
+          210000,
+          180000,
+          175000,
+          145000,
+          140000,
+          127100,
+          100000,
+          100000
+        ],
+        "width_min_ratio": 0.004,
+        "width_max_ratio": 0.022,
+        "color": [
+          244,
+          177,
+          65
+        ],
+        "untraveled_alpha": 38,
+        "smooth": true,
+        "smooth_samples": 8,
+        "head_marker": true,
+        "reveal_shot": "SHOT_02",
+        "reveal_start": 0.08,
+        "reveal_end": 0.88,
+        "visible_shots": [
+          "SHOT_02",
+          "SHOT_03",
+          "SHOT_04",
+          "SHOT_05",
+          "SHOT_06",
+          "SHOT_07",
+          "SHOT_08"
+        ],
+        "shot_styles": {
+          "SHOT_06": {
+            "color": [
+              116,
+              130,
+              145
+            ],
+            "untraveled_alpha": 18,
+            "head_marker": false
+          },
+          "SHOT_07": {
+            "color": [
+              91,
+              109,
+              128
+            ],
+            "untraveled_alpha": 16,
+            "head_marker": false
+          }
+        }
+      },
+      {
+        "id": "minard_retreat_division_1",
+        "fact_status": "historical",
+        "source_id": "minard_army",
+        "type": "retreat",
+        "points": [
+          [
+            37.6,
+            55.8
+          ],
+          [
+            37.5,
+            55.7
+          ],
+          [
+            37.0,
+            55.0
+          ],
+          [
+            36.8,
+            55.0
+          ],
+          [
+            35.4,
+            55.3
+          ],
+          [
+            34.3,
+            55.2
+          ],
+          [
+            33.3,
+            54.8
+          ],
+          [
+            32.0,
+            54.6
+          ],
+          [
+            30.4,
+            54.4
+          ],
+          [
+            29.2,
+            54.4
+          ],
+          [
+            28.5,
+            54.3
+          ],
+          [
+            28.3,
+            54.4
+          ]
+        ],
+        "width_values": [
+          100000,
+          98000,
+          97000,
+          96000,
+          87000,
+          55000,
+          37000,
+          24000,
+          20000,
+          20000,
+          20000,
+          20000
+        ],
+        "width_min_ratio": 0.0035,
+        "width_max_ratio": 0.014,
+        "color": [
+          91,
+          211,
+          244
+        ],
+        "untraveled_alpha": 32,
+        "smooth": true,
+        "smooth_samples": 8,
+        "head_marker": true,
+        "reveal_shot": "SHOT_06",
+        "reveal_start": 0.1,
+        "reveal_end": 0.86,
+        "visible_shots": [
+          "SHOT_06",
+          "SHOT_07",
+          "SHOT_08"
+        ]
+      }
+    ],
+    "military_assets": [
+      {
+        "id": "french_army_advance",
+        "kind": "troops",
+        "fact_status": "historical",
+        "source_id": "minard_army",
+        "path": [
+          [
+            24.0,
+            54.9
+          ],
+          [
+            24.5,
+            55.0
+          ],
+          [
+            25.5,
+            54.5
+          ],
+          [
+            26.0,
+            54.7
+          ],
+          [
+            27.0,
+            54.8
+          ],
+          [
+            28.0,
+            54.9
+          ],
+          [
+            28.5,
+            55.0
+          ],
+          [
+            29.0,
+            55.1
+          ],
+          [
+            30.0,
+            55.2
+          ],
+          [
+            30.3,
+            55.3
+          ],
+          [
+            32.0,
+            54.8
+          ],
+          [
+            33.2,
+            54.9
+          ],
+          [
+            34.4,
+            55.5
+          ],
+          [
+            35.5,
+            55.4
+          ],
+          [
+            36.0,
+            55.5
+          ]
+        ],
+        "color": [
+          255,
+          221,
+          116
+        ],
+        "size": 28,
+        "lod": "far",
+        "reveal_shot": "SHOT_02",
+        "reveal_start": 0.08,
+        "reveal_end": 0.88,
+        "visible_shots": [
+          "SHOT_02",
+          "SHOT_03"
+        ]
+      },
+      {
+        "id": "french_army_retreat",
+        "kind": "troops",
+        "fact_status": "historical",
+        "source_id": "minard_army",
+        "path": [
+          [
+            37.6,
+            55.8
+          ],
+          [
+            37.5,
+            55.7
+          ],
+          [
+            37.0,
+            55.0
+          ],
+          [
+            36.8,
+            55.0
+          ],
+          [
+            35.4,
+            55.3
+          ],
+          [
+            34.3,
+            55.2
+          ],
+          [
+            33.3,
+            54.8
+          ],
+          [
+            32.0,
+            54.6
+          ],
+          [
+            30.4,
+            54.4
+          ],
+          [
+            29.2,
+            54.4
+          ],
+          [
+            28.5,
+            54.3
+          ],
+          [
+            28.3,
+            54.4
+          ]
+        ],
+        "color": [
+          166,
+          232,
+          255
+        ],
+        "size": 25,
+        "lod": "far",
+        "reveal_shot": "SHOT_06",
+        "reveal_start": 0.1,
+        "reveal_end": 0.86,
+        "visible_shots": [
+          "SHOT_06",
+          "SHOT_07"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "moscow_pulse",
+        "lon": 37.6,
+        "lat": 55.8,
+        "fact_status": "historical",
+        "source_id": "minard_cities",
+        "event_shot": "SHOT_01",
+        "start": 0.12,
+        "end": 0.45,
+        "visible_shots": [
+          "SHOT_01"
+        ],
+        "color": [
+          255,
+          198,
+          52
+        ],
+        "radius": 0.032,
+        "rings": 4,
+        "pulse_cycles": 3.2
+      },
+      {
+        "id": "supply_warning_witebsk",
+        "lon": 30.2,
+        "lat": 55.3,
+        "fact_status": "historical",
+        "source_id": "minard_cities",
+        "event_shot": "SHOT_03",
+        "start": 0.18,
+        "end": 0.48,
+        "visible_shots": [
+          "SHOT_03"
+        ],
+        "color": [
+          255,
+          92,
+          72
+        ],
+        "radius": 0.024,
+        "rings": 3,
+        "pulse_cycles": 2.6
+      },
+      {
+        "id": "supply_warning_smolensk",
+        "lon": 32.0,
+        "lat": 54.8,
+        "fact_status": "historical",
+        "source_id": "minard_cities",
+        "event_shot": "SHOT_03",
+        "start": 0.42,
+        "end": 0.72,
+        "visible_shots": [
+          "SHOT_03"
+        ],
+        "color": [
+          255,
+          92,
+          72
+        ],
+        "radius": 0.024,
+        "rings": 3,
+        "pulse_cycles": 2.2
+      }
+    ],
+    "markers": [
+      {
+        "id": "minard_kowno",
+        "label": "Kowno",
+        "lon": 24.0,
+        "lat": 55.0,
+        "fact_status": "historical",
+        "source_id": "minard_cities",
+        "visible_shots": [
+          "SHOT_02",
+          "SHOT_08"
+        ],
+        "color": [
+          244,
+          177,
+          65
+        ]
+      },
+      {
+        "id": "minard_smolensk",
+        "label": "Smolensk",
+        "lon": 32.0,
+        "lat": 54.8,
+        "fact_status": "historical",
+        "source_id": "minard_cities",
+        "visible_shots": [
+          "SHOT_02",
+          "SHOT_03",
+          "SHOT_06",
+          "SHOT_08"
+        ],
+        "color": [
+          255,
+          208,
+          94
+        ]
+      },
+      {
+        "id": "minard_moscow",
+        "label": "Moscow",
+        "lon": 37.6,
+        "lat": 55.8,
+        "fact_status": "historical",
+        "source_id": "minard_cities",
+        "visible_shots": [
+          "SHOT_02",
+          "SHOT_03",
+          "SHOT_04",
+          "SHOT_05",
+          "SHOT_06",
+          "SHOT_08"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ]
+      },
+      {
+        "id": "minard_coldest",
+        "label": "-37.5°C · 06 Dec 1812",
+        "lon": 26.7,
+        "lat": 54.3,
+        "fact_status": "historical",
+        "source_id": "minard_temperature",
+        "visible_shots": [
+          "SHOT_07",
+          "SHOT_08"
+        ],
+        "color": [
+          114,
+          220,
+          255
+        ]
+      }
+    ]
+  },
+  "shot_effects": {
+    "SHOT_03": {
+      "cold_grade": 0.12,
+      "animate_cold": true
+    },
+    "SHOT_06": {
+      "cold_grade": 0.52,
+      "animate_cold": true,
+      "snow_particles": 70
+    },
+    "SHOT_07": {
+      "cold_grade": 0.78,
+      "animate_cold": false,
+      "snow_particles": 180,
+      "snow_drift": 0.18
+    },
+    "SHOT_08": {
+      "cold_grade": 0.3,
+      "animate_cold": false
+    }
+  },
+  "omissions": [
+    {
+      "motion": "boundary_reveal",
+      "reason": "No verified 1812 border dataset supplied; modern Natural Earth borders must not be presented as 1812."
+    }
+  ]
+}

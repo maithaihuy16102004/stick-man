@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "script_sha256": "68d4b2d225b3cbd96df74817da12d626dc808e99bcd02a77718a73127dadc1b3",
+  "provider": "Google Gemini API",
+  "planning_model": "gemini-3.5-flash-lite",
+  "shots": {
+    "SHOT_01": {
+      "projection": "globe",
+      "center_lon": 174.8859,
+      "center_lat": -40.9006,
+      "globe_radius": 0.41,
+      "framing_start": {
+        "lon_min": 130.0,
+        "lon_max": 180.0,
+        "lat_min": -60.0,
+        "lat_max": -10.0
+      },
+      "framing_end": {
+        "lon_min": 155.0,
+        "lon_max": 180.0,
+        "lat_min": -50.0,
+        "lat_max": -30.0
+      },
+      "camera_motion": "hook_zoom",
+      "panel": {
+        "fullscreen": true
+      }
+    },
+    "SHOT_02": {
+      "projection": "equirectangular",
+      "center_lon": 170.1413,
+      "center_lat": -43.5951,
+      "globe_radius": 0.41,
+      "framing_start": {
+        "lon_min": 165.0,
+        "lon_max": 175.0,
+        "lat_min": -52.5,
+        "lat_max": -34.5
+      },
+      "framing_end": {
+        "lon_min": 165.45,
+        "lon_max": 175.45,
+        "lat_min": -52.5,
+        "lat_max": -34.5
+      },
+      "camera_motion": "track",
+      "panel": {
+        "fullscreen": true
+      }
+    },
+    "SHOT_03": {
+      "projection": "equirectangular",
+      "center_lon": 174.76329999999996,
+      "center_lat": -36.8485,
+      "globe_radius": 0.41,
+      "framing_start": {
+        "lon_min": 170.0,
+        "lon_max": 180.0,
+        "lat_min": -46.0,
+        "lat_max": -28.0
+      },
+      "framing_end": {
+        "lon_min": 169.75,
+        "lon_max": 179.75,
+        "lat_min": -46.0,
+        "lat_max": -28.0
+      },
+      "camera_motion": "push_in",
+      "panel": {
+        "fullscreen": true
+      }
+    }
+  },
+  "markers": [
+    {
+      "id": "gemini_focal_shot_01",
+      "label": "New Zealand",
+      "lon": 174.8859,
+      "lat": -40.9006,
+      "visible_shots": [
+        "SHOT_01"
+      ],
+      "color": [
+        255,
+        206,
+        66
+      ],
+      "label_color": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "id": "gemini_focal_shot_02",
+      "label": "Aoraki",
+      "lon": 170.1413,
+      "lat": -43.5951,
+      "visible_shots": [
+        "SHOT_02"
+      ],
+      "color": [
+        255,
+        206,
+        66
+      ],
+      "label_color": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "id": "gemini_focal_shot_03",
+      "label": "Auckland",
+      "lon": 174.76329999999996,
+      "lat": -36.8485,
+      "visible_shots": [
+        "SHOT_03"
+      ],
+      "color": [
+        255,
+        206,
+        66
+      ],
+      "label_color": [
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "fact_policy": "camera framing only; sourced geometry required for historical/military claims"
+}

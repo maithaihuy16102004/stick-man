@@ -1,0 +1,182 @@
+{
+  "schema": "vebay.animation-execution.v1",
+  "engine_version": "7.1.0",
+  "director_model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "events": [
+    {
+      "id": "beat_01_camera_001",
+      "kind": "camera",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.0,
+        "action": "earth_reveal",
+        "target": "North Atlantic Iceland",
+        "duration": 3.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_camera_002",
+      "kind": "camera",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 3.0,
+        "action": "fly_to",
+        "target": "Iceland",
+        "duration": 3.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_border_trace_003",
+      "kind": "border_trace",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.5,
+        "kind": "border_trace",
+        "target": "Iceland",
+        "style": "line_draw",
+        "duration": 2.5
+      },
+      "status": "SKIPPED",
+      "reason": "no sourced front_lines geometry; zoom fallback forbidden"
+    },
+    {
+      "id": "beat_01_photo_popup_004",
+      "kind": "photo_popup",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 3.5,
+        "kind": "photo_popup",
+        "target": "iceland_volcano_photo",
+        "style": "fade",
+        "duration": 2.5,
+        "asset_path": "assets/research/iceland_volcano_photo.jpg"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_audio_005",
+      "kind": "audio",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.0,
+        "cue": "whoosh",
+        "volume_db": -12.0,
+        "purpose": "Hiệu ứng mở đầu quả địa cầu",
+        "resolved_sfx": "whoosh_transition"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_audio_006",
+      "kind": "audio",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 3.0,
+        "cue": "border_reveal",
+        "volume_db": -15.0,
+        "purpose": "Nhấn mạnh ranh giới Iceland",
+        "resolved_sfx": "whoosh_transition"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_camera_007",
+      "kind": "camera",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 6.0,
+        "action": "push_in",
+        "target": "Reykjavik Geothermal Plant",
+        "duration": 6.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_photo_popup_008",
+      "kind": "photo_popup",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 6.2,
+        "kind": "photo_popup",
+        "target": "iceland_geothermal_plant",
+        "style": "mask_reveal",
+        "duration": 3.0,
+        "asset_path": "assets/research/iceland_geothermal_plant.jpg"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_data_callout_009",
+      "kind": "data_callout",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 9.5,
+        "kind": "data_callout",
+        "target": "Reykjavik Geothermal Energy",
+        "style": "tracking_label",
+        "duration": 2.5
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_audio_010",
+      "kind": "audio",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 6.0,
+        "cue": "image_reveal",
+        "volume_db": -14.0,
+        "purpose": "Chuyển cảnh sang ảnh nhà máy địa nhiệt",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_audio_011",
+      "kind": "audio",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 9.5,
+        "cue": "data_accent",
+        "volume_db": -16.0,
+        "purpose": "Xuất hiện dữ liệu năng lượng",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    }
+  ],
+  "counts": {
+    "PLANNED": 0,
+    "RESOLVED": 0,
+    "COMPILED": 0,
+    "RENDERED": 10,
+    "SKIPPED": 1,
+    "FAILED": 0
+  },
+  "output": "renders/prototype_2shots.mp4",
+  "output_sha256": "bb2d1f1a3de0cd50f0d9fa30f8ef953b8f84d0b51ab80b176d51c6f6c5ddfe9c"
+}

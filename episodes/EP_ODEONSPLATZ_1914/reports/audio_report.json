@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "checks": {
+    "duration": true,
+    "sample_rate": true,
+    "channels": true,
+    "loudness": true,
+    "clipping": true,
+    "speech_intelligibility": true,
+    "timeline_sync": true
+  },
+  "evidence": {
+    "voice": [
+      {
+        "path": "audio\\voice_parts\\line_01.wav",
+        "text": "Năm 1914, tôi hai mươi lăm tuổi. Sự nghiệp chưa có gì đáng kể. Tiền cũng chẳng có bao nhiêu. Tương lai khá mù mịt.",
+        "start_sec": 0.0,
+        "source_duration_sec": 10.6,
+        "placed_duration_sec": 10.6,
+        "time_stretch_ratio": 1.0
+      },
+      {
+        "path": "audio\\voice_parts\\line_02.wav",
+        "text": "Và đúng lúc tôi đang không biết đời mình sẽ đi đâu, cả châu Âu quyết định lao vào một cuộc chiến tranh khổng lồ. Một cách giải quyết vấn đề rất châu Âu năm 1914.",
+        "start_sec": 11.62,
+        "source_duration_sec": 14.25,
+        "placed_duration_sec": 14.25,
+        "time_stretch_ratio": 1.0
+      }
+    ],
+    "sfx": [
+      {
+        "event": "FOOTSTEP_COBBLESTONE",
+        "time_sec": 0.8,
+        "generator": "engine.audio_production._foley",
+        "seed": 1914
+      },
+      {
+        "event": "PAPER_POST_AND_RUSTLE",
+        "time_sec": 6.2,
+        "generator": "engine.audio_production._foley",
+        "seed": 3828
+      },
+      {
+        "event": "CROWD_MURMUR_SWELL",
+        "time_sec": 11.8,
+        "generator": "engine.audio_production._foley",
+        "seed": 5742
+      },
+      {
+        "event": "FABRIC_RUSTLE_AND_BREATH",
+        "time_sec": 16.2,
+        "generator": "engine.audio_production._foley",
+        "seed": 7656
+      },
+      {
+        "event": "PAPER_LEAFLET_FLUTTER",
+        "time_sec": 20.1,
+        "generator": "engine.audio_production._foley",
+        "seed": 9570
+      },
+      {
+        "event": "DISTANT_CHEER_BELL",
+        "time_sec": 24.0,
+        "generator": "engine.audio_production._foley",
+        "seed": 11484
+      }
+    ],
+    "bgm": {
+      "generator": "engine.audio_production._score",
+      "seed": 1914,
+      "license": "original"
+    },
+    "media_probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "26.500000"
+      }
+    },
+    "loudness": {
+      "integrated_lufs": -16.4,
+      "loudness_range_lu": 2.2,
+      "true_peak_dbfs": -4.6
+    },
+    "asr_model": "faster-whisper/small",
+    "transcriptions": [
+      {
+        "path": "audio\\voice_parts\\line_01.wav",
+        "expected": "Năm 1914, tôi hai mươi lăm tuổi. Sự nghiệp chưa có gì đáng kể. Tiền cũng chẳng có bao nhiêu. Tương lai khá mù mịt.",
+        "transcript": "Năm 1914, tôi 25 tuổi, sự nghiệp chưa có gì đáng kể, tiền cũng chẳng có bao nhiêu. Tương lai khá mù mịt.",
+        "language": "vi",
+        "language_probability": 1,
+        "word_error_rate": 0.0,
+        "duration_seconds": 10.6,
+        "start_seconds": 0.0,
+        "inside_declared_slot": true
+      },
+      {
+        "path": "audio\\voice_parts\\line_02.wav",
+        "expected": "Và đúng lúc tôi đang không biết đời mình sẽ đi đâu, cả châu Âu quyết định lao vào một cuộc chiến tranh khổng lồ. Một cách giải quyết vấn đề rất châu Âu năm 1914.",
+        "transcript": "Và đúng lúc tôi đang không biết đời mình sẽ đi đâu, cả châu Âu quyết định lau vào một cuộc chiến tranh khổng lồ, một cách giải quyết vấn đề rất châu Âu năm 1914.",
+        "language": "vi",
+        "language_probability": 1,
+        "word_error_rate": 0.0244,
+        "duration_seconds": 14.25,
+        "start_seconds": 11.62,
+        "inside_declared_slot": true
+      }
+    ]
+  },
+  "voice_provider": "VieNeu",
+  "voice_model": "v3nano",
+  "voice_id": "Đức Trí"
+}

@@ -1,0 +1,162 @@
+{
+  "episode_id": "EP_056",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "total_frames": 300,
+  "scene": {
+    "type": "planetary_cutaway",
+    "world_color": [
+      0.006,
+      0.01,
+      0.02
+    ],
+    "layers": [
+      {
+        "id": "shell",
+        "radius": 3.15,
+        "color": [
+          0.08,
+          0.22,
+          0.3
+        ]
+      },
+      {
+        "id": "layer_a",
+        "radius": 2.72,
+        "color": [
+          0.65,
+          0.18,
+          0.05
+        ],
+        "emission": 0.6
+      },
+      {
+        "id": "layer_b",
+        "radius": 1.75,
+        "color": [
+          0.74,
+          0.37,
+          0.11
+        ]
+      },
+      {
+        "id": "center",
+        "radius": 0.82,
+        "color": [
+          1,
+          0.75,
+          0.26
+        ],
+        "emission": 2.5
+      }
+    ],
+    "tunnel_radius": 0.17,
+    "camera": {
+      "position": [
+        6,
+        -11,
+        5
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "ortho_scale": 9,
+      "orbit_degrees": 4,
+      "dolly": 0.08
+    },
+    "light": {
+      "position": [
+        -6,
+        -6,
+        8
+      ],
+      "energy": 900,
+      "size": 7
+    },
+    "character_positions": {
+      "MINH_056": {
+        "x": 0.52,
+        "y": 0.68,
+        "width": 0.22
+      }
+    }
+  },
+  "shots": [
+    {
+      "id": "SHOT_01",
+      "start_frame": 0,
+      "end_frame": 60,
+      "voice": "Nếu bạn nhảy xuyên qua Trái Đất thì sao?",
+      "visual": "MINH_056 nhìn xuống miệng đường hầm; camera tiến gần.",
+      "popup": "",
+      "sfx": [
+        "pebble"
+      ],
+      "motion_rule": "notice, prepare, contact, reaction",
+      "camera_rule": "dolly_in",
+      "scene_type": "planetary_cutaway",
+      "characters": [
+        "MINH_056"
+      ],
+      "overlays": [],
+      "camera": {}
+    },
+    {
+      "id": "SHOT_02",
+      "start_frame": 60,
+      "end_frame": 180,
+      "voice": "Bạn sẽ tăng tốc, rồi nhanh nhất đúng tại tâm Trái Đất.",
+      "visual": "MINH_056 rơi qua các lớp địa chất và tâm.",
+      "popup": "TỐC ĐỘ LỚN NHẤT Ở TÂM",
+      "sfx": [
+        "bass_rise"
+      ],
+      "motion_rule": "fall_panic, accelerate, contact, reaction",
+      "camera_rule": "dive",
+      "scene_type": "planetary_cutaway",
+      "characters": [
+        "MINH_056"
+      ],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "TỐC ĐỘ LỚN NHẤT Ở TÂM"
+        }
+      ],
+      "camera": {}
+    },
+    {
+      "id": "SHOT_03",
+      "start_frame": 180,
+      "end_frame": 300,
+      "voice": "Không ai bắt lại? Bạn sẽ rơi qua lại mãi như con lắc.",
+      "visual": "MINH_056 gần chạm miệng hầm bên kia rồi rơi ngược.",
+      "popup": "VẬT LÝ THẬT — ĐƯỜNG HẦM LÀ GIẢ ĐỊNH",
+      "sfx": [
+        "missed_grab"
+      ],
+      "motion_rule": "slow, stop, reverse, fall",
+      "camera_rule": "dolly_out",
+      "scene_type": "planetary_cutaway",
+      "characters": [
+        "MINH_056"
+      ],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "VẬT LÝ THẬT — ĐƯỜNG HẦM LÀ GIẢ ĐỊNH"
+        }
+      ],
+      "camera": {}
+    }
+  ],
+  "characters": {
+    "MINH_056": "characters/MINH_056.png"
+  },
+  "audio": {},
+  "render_scale": 50
+}

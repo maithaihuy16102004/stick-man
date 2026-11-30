@@ -547,3 +547,79 @@ def fetch_reference(query: str, cache_dir,
         if record is not None:
             return record
     return None
+
+
+def fetch_reference_candidates(query: str, cache_dir, *, trigger: str,
+                               query_variants=None, providers=("commons", "openverse"),
+                               min_width: int = MIN_WIDTH_PX,
+                               min_height: int = MIN_HEIGHT_PX,
+                               timeout: float = DEFAULT_TIMEOUT_S,
+                               limit: int = 20, max_candidates: int = 4) -> list[dict]:
+    """Download distinct licensed candidates for Gemini Vision selection.
+
+    Unlike :func:`fetch_reference`, this does not stop at the first passing
+    search result. Every returned record retains source, rights and checksum.
+    """
+    cache = Path(cache_dir)
+    cache.mkdir(parents=True, exist_ok=True)
+    manifest_path = cache / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    attempts = []
+    seen_queries = set()
+    for value in [query, *(query_variants or [])]:
+        value = " ".join(str(value or "").split()).strip()
+        key = _query_key(value) if value else ""
+        if value and key not in seen_queries:
+            attempts.append(value)
+            seen_queries.add(key)
+    results: list[dict] = []
+    seen_hashes: set[str] = set()
+    for attempt in attempts:
+        for provider in providers:
+            searcher = _SEARCHERS.get(provider)
+            if searcher is None:
+                continue
+            try:
+                candidates = searcher(attempt, limit=limit, timeout=timeout)
+            except Exception:
+                continue
+            candidates = sorted(candidates, key=lambda item: _looks_like_map(str(item.get("title") or "")))
+            for candidate in candidates:
+                if not title_is_relevant(str(candidate.get("title") or ""), query, trigger):
+                    continue
+                if not license_allows_commercial(candidate.get("license")):
+                    continue
+                if not meets_quality_floor(candidate.get("width"), candidate.get("height"),
+                                           min_width, min_height):
+                    continue
+                image_url = str(candidate.get("image_url") or "")
+                if not image_url:
+                    continue
+                cache_key = _query_key(attempt + "\n" + image_url)
+                ext = Path(urllib.parse.urlparse(image_url).path).suffix.lower()
+                if ext not in (".jpg", ".jpeg", ".png", ".webp"):
+                    ext = ".jpg"
+                filename = f"candidate_{cache_key}{ext}"
+                dest = cache / filename
+                if not dest.is_file() and not _download(image_url, dest, timeout):
+                    continue
+                if not _valid_image(dest, min_width, min_height):
+                    dest.unlink(missing_ok=True)
+                    continue
+                digest = hashlib.sha256(dest.read_bytes()).hexdigest()
+                if digest in seen_hashes:
+                    continue
+                seen_hashes.add(digest)
+                record = {"query": attempt, "file": filename, **candidate,
+                          "sha256": digest,
+                          "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime())}
+                manifest[f"candidate:{cache_key}"] = record
+                results.append(record)
+                if len(results) >= max_candidates:
+                    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+                    return results
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    return results

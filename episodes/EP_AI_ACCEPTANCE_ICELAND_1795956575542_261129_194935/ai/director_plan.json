@@ -1,0 +1,191 @@
+{
+  "schema": "vebay.ai-director-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "script_sha256": "1c0f01a3d33e6dc291d0901d49d89e461e3e7527022fc9838b50b66e87269546",
+  "generated_at": "2026-11-29T12:49:42.652089+00:00",
+  "usage": {
+    "prompt_tokens": 2391,
+    "candidates_tokens": 1345,
+    "total_tokens": 3736
+  },
+  "fallback_used": false,
+  "normalization_notes": [],
+  "capability_allowlist": [
+    "border_trace",
+    "data_callout",
+    "earth_reveal",
+    "flag_territory",
+    "fly_to",
+    "hold",
+    "kinetic_text",
+    "marker",
+    "match_cut",
+    "pan",
+    "photo_popup",
+    "pull_back",
+    "push_in",
+    "route",
+    "territory_fill",
+    "timeline"
+  ],
+  "plan": {
+    "schema_version": "vebay.ai-director.v1",
+    "language": "vi",
+    "visual_thesis": "Khám phá địa lý Iceland qua ranh giới kiến tạo và năng lượng địa nhiệt trên nền bản đồ vệ tinh NASA kết hợp ảnh tư liệu lịch sử.",
+    "research_questions": [
+      {
+        "id": "iceland_tectonics",
+        "question": "Vị trí chính xác của ranh giới mảng kiến tạo Bắc Mỹ và Á-Âu tại Iceland là gì?",
+        "preferred_sources": [
+          "nasa",
+          "usgs",
+          "natural_earth"
+        ],
+        "required_for_claim": true
+      },
+      {
+        "id": "iceland_geothermal",
+        "question": "Ảnh tư liệu hoặc nhà máy điện địa nhiệt tiêu biểu nào ở Iceland phù hợp để minh họa?",
+        "preferred_sources": [
+          "wikimedia",
+          "openverse"
+        ],
+        "required_for_claim": true
+      }
+    ],
+    "asset_requests": [
+      {
+        "id": "iceland_volcano_photo",
+        "kind": "historical_photo",
+        "query": "Iceland volcanic landscape 18th century or archival",
+        "spoken_trigger": "lửa và băng cùng tạo nên một hòn đảo",
+        "purpose": "Minh họa cảnh quan núi lửa và băng hà lịch sử của Iceland",
+        "required": true
+      },
+      {
+        "id": "iceland_geothermal_plant",
+        "kind": "documentary_photo",
+        "query": "Iceland geothermal power plant aerial",
+        "spoken_trigger": "Năng lượng địa nhiệt sưởi ấm thành phố",
+        "purpose": "Hiển thị nhà máy địa nhiệt cung cấp năng lượng",
+        "required": true
+      },
+      {
+        "id": "iceland_boundary",
+        "kind": "boundary",
+        "query": "Iceland country boundary vector",
+        "spoken_trigger": "Iceland nằm trên ranh giới",
+        "purpose": "Vẽ đường biên giới và ranh giới mảng kiến tạo",
+        "required": true
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat_01",
+        "start": 0.0,
+        "end": 6.0,
+        "narration_anchor": "Iceland nằm trên ranh giới hai mảng kiến tạo, nơi lửa và băng cùng tạo nên một hòn đảo đặc biệt.",
+        "purpose": "hook",
+        "composition": "globe",
+        "camera": [
+          {
+            "at": 0.0,
+            "action": "earth_reveal",
+            "target": "North Atlantic Iceland",
+            "duration": 3.0
+          },
+          {
+            "at": 3.0,
+            "action": "fly_to",
+            "target": "Iceland",
+            "duration": 3.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 0.5,
+            "kind": "border_trace",
+            "target": "Iceland",
+            "style": "line_draw",
+            "duration": 2.5
+          },
+          {
+            "at": 3.5,
+            "kind": "photo_popup",
+            "target": "iceland_volcano_photo",
+            "style": "fade",
+            "duration": 2.5
+          }
+        ],
+        "audio": [
+          {
+            "at": 0.0,
+            "cue": "whoosh",
+            "volume_db": -12.0,
+            "purpose": "Hiệu ứng mở đầu quả địa cầu"
+          },
+          {
+            "at": 3.0,
+            "cue": "border_reveal",
+            "volume_db": -15.0,
+            "purpose": "Nhấn mạnh ranh giới Iceland"
+          }
+        ]
+      },
+      {
+        "id": "beat_02",
+        "start": 6.0,
+        "end": 12.0,
+        "narration_anchor": "Năng lượng địa nhiệt sưởi ấm thành phố và biến sức nóng dưới lòng đất thành điện năng cho người dân.",
+        "purpose": "explain",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 6.0,
+            "action": "push_in",
+            "target": "Reykjavik Geothermal Plant",
+            "duration": 6.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 6.2,
+            "kind": "photo_popup",
+            "target": "iceland_geothermal_plant",
+            "style": "mask_reveal",
+            "duration": 3.0
+          },
+          {
+            "at": 9.5,
+            "kind": "data_callout",
+            "target": "Reykjavik Geothermal Energy",
+            "style": "tracking_label",
+            "duration": 2.5
+          }
+        ],
+        "audio": [
+          {
+            "at": 6.0,
+            "cue": "image_reveal",
+            "volume_db": -14.0,
+            "purpose": "Chuyển cảnh sang ảnh nhà máy địa nhiệt"
+          },
+          {
+            "at": 9.5,
+            "cue": "data_accent",
+            "volume_db": -16.0,
+            "purpose": "Xuất hiện dữ liệu năng lượng"
+          }
+        ]
+      }
+    ],
+    "typography": "documentary_clean",
+    "bgm_intensity": "building",
+    "review_focus": [
+      "geography",
+      "text",
+      "rhythm"
+    ]
+  }
+}

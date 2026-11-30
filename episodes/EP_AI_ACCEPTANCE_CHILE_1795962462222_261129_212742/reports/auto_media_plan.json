@@ -1,0 +1,49 @@
+{
+  "episode_id": "EP_AI_ACCEPTANCE_CHILE_1795962462222_261129_212742",
+  "status": "READY",
+  "shots": [
+    {
+      "shot": "SHOT_01",
+      "intents": [
+        "reveal"
+      ],
+      "labels": [
+        "sfx:reveal"
+      ],
+      "assets": [
+        {
+          "label": "sfx:reveal",
+          "asset_id": "sfx_ac5c6a1dff2a",
+          "path": "audio/sfx/AUTO_SHOT_01_reveal_1dff2a.wav",
+          "offset_sec": 2.4
+        }
+      ]
+    },
+    {
+      "shot": "SHOT_02",
+      "intents": [
+        "movement"
+      ],
+      "labels": [
+        "sfx:movement"
+      ],
+      "assets": [
+        {
+          "label": "sfx:movement",
+          "asset_id": "sfx_d832e59c935a",
+          "path": "audio/sfx/AUTO_SHOT_02_movement_9c935a.wav",
+          "offset_sec": 2.4
+        }
+      ]
+    },
+    {
+      "shot": "SHOT_03",
+      "intents": [
+        "reveal"
+      ],
+      "labels": [],
+      "assets": []
+    }
+  ],
+  "missing_labels": []
+}

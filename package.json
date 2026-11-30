@@ -9,12 +9,15 @@
     "motioncanvas": "vite",
     "build": "tsc && vite build",
     "render": "vite --mode render",
+    "render:production": "node scripts/motion_canvas_render_runner.mjs",
     "render:scene": "node scripts/render_scene.mjs",
     "render:proof": "python scripts/render_odeonsplatz_proof.py"
   },
   "dependencies": {
     "@motion-canvas/2d": "^3.17.2",
     "@motion-canvas/core": "^3.17.2",
+    "@motion-canvas/ffmpeg": "^3.17.2",
+    "playwright-core": "^1.65.1",
     "puppeteer-core": "^25.16.0",
     "three": "^0.170.0"
   },

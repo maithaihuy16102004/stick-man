@@ -1,0 +1,21 @@
+{
+  "schema": "vebay.ai-production-manifest.v1",
+  "engine_version": "7.3.0",
+  "renderer_entry_point": "engine.ai_production_orchestrator",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_call_status": "COMPLETE",
+  "fallback_used": false,
+  "editing_plan_sha256": "aec5564ce9ec827d3c192f5f8ec514a7fbd2c02b6f9d9147d705e5c42eb685a9",
+  "asset_manifest_sha256": "a08f7c677fb58486f3a29e0b895a5d3386a5c5e5b613a84ac415907af859439e",
+  "animation_report_sha256": "713b23c5ac0bc55520569b011cab8216cd06c4757dfc50413dea023dfc3a5453",
+  "asset_usage_sha256": "89023d42dbdd332666c2d6f09760891fa52516423e5f2d63398ce38f7bcd56f1",
+  "timeline_sha256": "b3724866282fa04cf2695e7bda047fa4ba6b425a9735fdaa3bc9315ef54b958b",
+  "animation_events_planned": 18,
+  "animation_events_rendered": 18,
+  "assets_used": 0,
+  "review_verdict": "IMPROVED_NOT_RELEASE_READY",
+  "repair_pass_applied": true,
+  "repair_passes": 1,
+  "output": "renders/prototype_2shots.mp4",
+  "output_sha256": "2978098d3d016d0ef7d1585ad745099ac891e1c687f41a89a7166f67e16b58a1"
+}

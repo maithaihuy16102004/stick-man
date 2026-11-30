@@ -1,0 +1,60 @@
+{
+  "auto_generate_assets": false,
+  "media_auto": false,
+  "character_render_mode": "STICKMAN_LIBRARY",
+  "render_scale": 40,
+  "content_style": {"tone": "war_map_explainer", "distribution": "viral_short", "pacing": "fast", "map_first": true},
+  "scene": {
+    "type": "map_studio_stage",
+    "world_color": [0.004, 0.008, 0.018],
+    "exposure": 0.05,
+    "width": 9,
+    "depth": 12,
+    "height": 5.5,
+    "palette": {"floor": [0.012, 0.026, 0.045], "wall": [0.008, 0.016, 0.032], "accent": [0.04, 0.35, 0.58], "trim": [0.025, 0.07, 0.12], "grid": [0.04, 0.17, 0.28]},
+    "camera": {"projection": "PERSP", "position": [0, -8.5, 4.2], "target": [0, 1.2, 1.5], "lens": 42},
+    "lights": [
+      {"id": "stage_key", "type": "AREA", "position": [-3.5, -3, 7], "target": [0, 1, 1], "color": [0.35, 0.65, 1.0], "intensity": 1.15, "size": 7},
+      {"id": "stage_rim", "type": "AREA", "position": [4, 2, 5], "target": [0, 0, 1], "color": [1.0, 0.34, 0.12], "intensity": 0.65, "size": 5}
+    ],
+    "map_layer": {
+      "renderer": "NASA_RASTER_WAR_MAP",
+      "asset": "assets/nasa/world.200401.3x5400x2700.jpg",
+      "provenance": "assets/nasa/source.json",
+      "render_size": [1600, 800],
+      "grade": {"saturation": 0.78, "contrast": 1.18, "brightness": 0.72},
+      "routes": [
+        {"id": "east_to_west_advance", "type": "advance", "points": [[105.8342, 21.0278], [83, 31], [57, 40], [31, 46], [2.3522, 48.8566]], "color": [255, 78, 42], "width": 12, "reveal_shot": "SHOT_02", "reveal_start": 0.08, "reveal_end": 0.88, "schematic": true},
+        {"id": "western_advance", "type": "advance", "points": [[2.3522, 48.8566], [-24, 53], [-51, 48], [-74.006, 40.7128]], "color": [58, 188, 255], "width": 11, "reveal_shot": "SHOT_03", "reveal_start": 0.14, "reveal_end": 0.82, "schematic": true},
+        {"id": "northern_supply", "type": "supply", "points": [[2.3522, 48.8566], [19, 56], [37.6173, 55.7558]], "color": [255, 211, 92], "width": 8, "reveal_shot": "SHOT_03", "reveal_start": 0.28, "reveal_end": 0.94, "schematic": true}
+      ],
+      "markers": [
+        {"id": "hanoi", "lon": 105.8342, "lat": 21.0278, "label": "HÀ NỘI", "label_offset": [-10, 28], "color": [255, 96, 58], "visible_shots": ["SHOT_01", "SHOT_02", "SHOT_04"]},
+        {"id": "paris", "lon": 2.3522, "lat": 48.8566, "label": "PARIS", "label_offset": [0, 28], "color": [255, 218, 95]},
+        {"id": "new_york", "lon": -74.006, "lat": 40.7128, "label": "NEW YORK", "label_offset": [20, 28], "color": [80, 195, 255], "visible_shots": ["SHOT_01", "SHOT_03", "SHOT_04"]},
+        {"id": "moscow", "lon": 37.6173, "lat": 55.7558, "label": "MOSCOW", "label_offset": [18, -28], "color": [255, 211, 92], "visible_shots": ["SHOT_03", "SHOT_04"]}
+      ],
+      "control_zones": [
+        {"id": "demonstration_theater", "polygon": [[-8, 36], [18, 35], [34, 47], [24, 61], [3, 59], [-8, 48]], "color": [230, 65, 48], "alpha": 58, "reveal_shot": "SHOT_02", "reveal_start": 0.12, "reveal_end": 0.58}
+      ],
+      "front_lines": [
+        {"id": "demonstration_front", "points": [[7, 38], [13, 44], [17, 50], [22, 56]], "color": [255, 220, 105], "width": 8, "reveal_shot": "SHOT_03", "reveal_start": 0.08, "reveal_end": 0.7}
+      ],
+      "events": [
+        {"id": "demonstration_impact", "lon": 18.5, "lat": 50.0, "event_shot": "SHOT_03", "start": 0.42, "end": 0.72, "hold_after": false, "color": [255, 176, 54], "radius": 0.045}
+      ],
+      "shots": {
+        "SHOT_01": {"framing_start": {"lon_min": -180, "lon_max": 180, "lat_min": -90, "lat_max": 90}, "framing_end": {"lon_min": -160, "lon_max": 160, "lat_min": -80, "lat_max": 80}, "panel": {"width_start": 0.92, "width_end": 1.02, "y": 0.5, "perspective_start": 0.08, "perspective_end": 0.06, "rotation_start": -1.0, "rotation_end": 0.0}},
+        "SHOT_02": {"framing_start": {"lon_min": -20, "lon_max": 130, "lat_min": 0, "lat_max": 75}, "framing_end": {"lon_min": -5, "lon_max": 115, "lat_min": 10, "lat_max": 70}, "panel": {"width_start": 1.08, "width_end": 1.34, "y_start": 0.5, "y_end": 0.48, "perspective_start": 0.07, "perspective_end": 0.035, "rotation_start": -0.6, "rotation_end": 0.4}},
+        "SHOT_03": {"framing_start": {"lon_min": -90, "lon_max": 90, "lat_min": 0, "lat_max": 90}, "framing_end": {"lon_min": -85, "lon_max": 35, "lat_min": 20, "lat_max": 80}, "panel": {"width_start": 1.25, "width_end": 1.42, "x_start": 0.5, "x_end": 0.47, "y": 0.5, "perspective_start": 0.05, "perspective_end": 0.02, "rotation_start": 0.5, "rotation_end": -0.4}},
+        "SHOT_04": {"framing_start": {"lon_min": -100, "lon_max": 120, "lat_min": -10, "lat_max": 80}, "framing_end": {"lon_min": -180, "lon_max": 180, "lat_min": -90, "lat_max": 90}, "panel": {"width_start": 1.28, "width_end": 0.92, "y_start": 0.48, "y_end": 0.5, "perspective_start": 0.035, "perspective_end": 0.08, "rotation_start": -0.4, "rotation_end": 0.8}}
+      }
+    }
+  },
+  "cameras": {
+    "SHOT_01": {"projection": "PERSP", "position": [0, -8.5, 4.2], "target": [0, 1.2, 1.5], "end_position": [0.4, -8.0, 4.0], "end_target": [0, 1.4, 1.4], "lens": 42, "end_lens": 46},
+    "SHOT_02": {"projection": "PERSP", "position": [0.3, -8.0, 4.0], "target": [0, 1.2, 1.4], "end_position": [-0.5, -7.4, 3.7], "end_target": [0.2, 1.2, 1.3], "lens": 45, "end_lens": 50},
+    "SHOT_03": {"projection": "PERSP", "position": [-0.5, -7.5, 3.8], "target": [0, 1.3, 1.4], "end_position": [0.5, -7.8, 4.1], "end_target": [0, 1.3, 1.4], "lens": 47, "end_lens": 44},
+    "SHOT_04": {"projection": "PERSP", "position": [0.4, -7.8, 4.1], "target": [0, 1.2, 1.4], "end_position": [0, -8.8, 4.5], "end_target": [0, 1.0, 1.5], "lens": 45, "end_lens": 40}
+  }
+}

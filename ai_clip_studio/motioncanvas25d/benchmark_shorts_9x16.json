@@ -1,0 +1,30 @@
+{
+  "duration_seconds": 14,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "world": {
+    "sky_top": "#263c58",
+    "sky_bottom": "#8da5ad",
+    "ground_color": "#41484e",
+    "ground_size": 40,
+    "boxes": [
+      {"name":"distant_tower","center":[-8,7,-28],"size":[7,14,5],"color":"#697886"},
+      {"name":"street_shop","center":[5,3,-13],"size":[5,6,5],"color":"#a9785b"},
+      {"name":"hero_prop","center":[2,1,-4],"size":[1.4,2,1.4],"color":"#e3ad46"}
+    ],
+    "key_light": {"color":"#ffe2b0","intensity":2,"position":[8,12,6]},
+    "ambient_sky": "#b1d1e4",
+    "ambient_ground": "#37333a",
+    "ambient_intensity": 0.8,
+    "camera_initial": {"position":[0,3,13],"target":[0,1,-6],"fov":58},
+    "camera_keyframes": [
+      {"t":0,"position":[-0.6,3,13],"target":[0,1,-6],"fov":58},
+      {"t":2.5,"position":[0.6,3,12],"target":[1,1,-6],"fov":56},
+      {"t":3.5,"position":[0.6,3,12],"target":[1,1,-6],"fov":56,"cut":true},
+      {"t":7,"position":[1.2,2.8,11],"target":[1,1,-5],"fov":53},
+      {"t":10.5,"position":[1.2,2.8,11],"target":[1,1,-5],"fov":53,"cut":true},
+      {"t":14,"position":[0.8,2.5,10],"target":[1,1,-5],"fov":49}
+    ]
+  }
+}

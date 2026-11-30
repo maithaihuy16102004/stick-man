@@ -1,0 +1,66 @@
+{
+  "schema": "vebay.research-report.v1",
+  "director_model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "assets": [
+    {
+      "id": "chile_flag_texture",
+      "status": "READY",
+      "kind": "flag",
+      "path": "assets/research/chile_flag_texture.png",
+      "provider": "wikimedia_commons",
+      "title": "File:Flag of Chile.svg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_Chile.svg/1280px-Flag_of_Chile.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "Public domain",
+      "author": "See file history below for details.",
+      "width": 1200,
+      "height": 800,
+      "sha256": "8ddd685cf0fed0098e2ae7f87a0076ed6326862a02cba4f5eb1af0a0b0d56b06"
+    },
+    {
+      "id": "atacama_photo",
+      "status": "READY",
+      "path": "assets/research/atacama_photo.jpg",
+      "query": "Atacama desert landscape ALMA observatory",
+      "file": "ref_1c8b8c29843d7f0e.jpg",
+      "provider": "commons",
+      "title": "File:ALMA’s dishes huddle together in the desolate landscape of Chile’s Atacama Desert (ann16035b).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/ALMA%E2%80%99s_dishes_huddle_together_in_the_desolate_landscape_of_Chile%E2%80%99s_Atacama_Desert_%28ann16035b%29.jpg/1920px-ALMA%E2%80%99s_dishes_huddle_together_in_the_desolate_landscape_of_Chile%E2%80%99s_Atacama_Desert_%28ann16035b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page_url": "https://commons.wikimedia.org/wiki/File:ALMA%E2%80%99s_dishes_huddle_together_in_the_desolate_landscape_of_Chile%E2%80%99s_Atacama_Desert_(ann16035b).jpg",
+      "license": "CC BY 4.0",
+      "author": "A. Caproni/ESO",
+      "width": 1600,
+      "height": 1065,
+      "sha256": "4f324a112bcc10688519c88b2cfae983ba40a412559d0be9c75390e3acc70a86",
+      "fetched_at": "2026-11-29T14:27:58"
+    }
+  ],
+  "playwright_discovery": {
+    "status": "COMPLETE",
+    "browser": "chrome.exe",
+    "schema": "vebay.playwright-discovery.v1",
+    "results": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+        "status": "HTTP_ERROR",
+        "httpStatus": 403,
+        "title": "Wikimedia Error",
+        "canonical": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+        "description": "",
+        "image": "",
+        "robots": ""
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:ALMA%E2%80%99s_dishes_huddle_together_in_the_desolate_landscape_of_Chile%E2%80%99s_Atacama_Desert_(ann16035b).jpg",
+        "status": "HTTP_ERROR",
+        "httpStatus": 403,
+        "title": "Wikimedia Error",
+        "canonical": "https://commons.wikimedia.org/wiki/File:ALMA%E2%80%99s_dishes_huddle_together_in_the_desolate_landscape_of_Chile%E2%80%99s_Atacama_Desert_(ann16035b).jpg",
+        "description": "",
+        "image": "",
+        "robots": ""
+      }
+    ]
+  }
+}

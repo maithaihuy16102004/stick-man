@@ -1,0 +1,41 @@
+{
+  "schema": "vebay.equipment-sprite-library.v1",
+  "allowed_3d_kinds": [
+    "aircraft",
+    "ship",
+    "tank"
+  ],
+  "terrain_or_scene_geometry": false,
+  "assets": [
+    {
+      "id": "generic_aircraft_3d_v1",
+      "kind": "aircraft",
+      "path": "aircraft_3d.png",
+      "sha256": "9e7faec4e088b64657fd2a2952b70a1bfd896064996485f96e47b4a4f3b4a4eb",
+      "render_mode": "blender_transparent_sprite",
+      "provenance": "locally generated procedural model",
+      "license": "project-authored procedural geometry",
+      "historical_accuracy": "illustrative generic equipment; episode must label fact_status"
+    },
+    {
+      "id": "generic_ship_3d_v1",
+      "kind": "ship",
+      "path": "ship_3d.png",
+      "sha256": "62994093a5c7796a9de0aac456c039129733f8c72acedbc987593ca1d60d3dd2",
+      "render_mode": "blender_transparent_sprite",
+      "provenance": "locally generated procedural model",
+      "license": "project-authored procedural geometry",
+      "historical_accuracy": "illustrative generic equipment; episode must label fact_status"
+    },
+    {
+      "id": "generic_tank_3d_v1",
+      "kind": "tank",
+      "path": "tank_3d.png",
+      "sha256": "a627ae1b076649bc8deea865319ae1045766f9142513cae48b2a47b73fbe33c3",
+      "render_mode": "blender_transparent_sprite",
+      "provenance": "locally generated procedural model",
+      "license": "project-authored procedural geometry",
+      "historical_accuracy": "illustrative generic equipment; episode must label fact_status"
+    }
+  ]
+}

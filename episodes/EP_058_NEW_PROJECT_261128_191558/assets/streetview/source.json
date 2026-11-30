@@ -1,0 +1,15 @@
+{
+  "schema": "vebay.street-view-asset.v1",
+  "provider": "kartaview",
+  "photo_id": "1450517897",
+  "asset": "assets/streetview/kartaview_1450517897.jpg",
+  "sha256": "b5ab24043762a5bda7ff8adb0710c7110311ae2b57bdb1544568e52d435c2cdf",
+  "source_url": "https://api.kartaview.org/2.0/photo/?lat=55.7558&lng=37.6173&radius=500",
+  "license": "CC BY-SA 4.0",
+  "attribution": "KartaView contributor 59005 · CC BY-SA 4.0 · photo 1450517897",
+  "latitude": 55.756705,
+  "longitude": 37.61478,
+  "heading": 14.63,
+  "capture_date": "2022-03-14 14:39:09",
+  "label": "MOSCOW HIỆN TẠI · KARTAVIEW 2022"
+}

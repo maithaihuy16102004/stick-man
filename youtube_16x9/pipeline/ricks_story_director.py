@@ -174,6 +174,13 @@ class RicksStyleDirector:
                         "action_description": sentence,
                         "ideas_per_shot": 1,
                         "caption": sentence,
+                        "causal_motion": {
+                            "notice": "character notices the story object or threat",
+                            "prepare": "whole-body preparation makes the intent readable",
+                            "contact_or_change": "the character or prop visibly changes state",
+                            "reaction": "hold a readable reaction before the cut",
+                        },
+                        "environment_layers": ["foreground", "midground", "background"],
                     },
                 )
             )
@@ -215,6 +222,12 @@ class RicksStyleDirector:
                 problems.append(f"{shot.shot_id} is too short: {shot.duration_sec}s (min {self.shot_min}s)")
             if len(shot.script_line) > 120:
                 problems.append(f"{shot.shot_id} packs more than one idea into a shot")
+            motion = shot.staging.get("causal_motion", {})
+            missing_motion = sorted({"notice", "prepare", "contact_or_change", "reaction"} - set(motion))
+            if missing_motion:
+                problems.append(f"{shot.shot_id} missing causal motion beats: {', '.join(missing_motion)}")
+            if shot.staging.get("environment_layers") != ["foreground", "midground", "background"]:
+                problems.append(f"{shot.shot_id} must declare foreground/midground/background staging")
         if package.total_duration_sec > 0:
             twist_at = self._twist_position(package)
             if twist_at is not None and not (self.twist_min <= twist_at <= self.twist_max):

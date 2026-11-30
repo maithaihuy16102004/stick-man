@@ -1,0 +1,39 @@
+{
+  "status": "FAIL",
+  "evidence": {
+    "acceptance_stage": "ARTISTIC_REVIEW",
+    "artistic_verdict": "FAIL",
+    "reviewed_full_video": false,
+    "review_scope": "Encoded 12-second Blender Master preview with four three-second source ranges.",
+    "preview": {
+      "path": "renders/blender_master_visual_preview/visual_preview_12s.mp4",
+      "sha256": "2fe70e80f010f32833ab9f526132cd21ff174f53cf5b6cec260035a7abe2ce51",
+      "duration_seconds": 12.0,
+      "resolution": [960, 540],
+      "fps": 30,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "source_ranges_frames": [[1, 90], [166, 255], [466, 555], [586, 675]],
+      "shot_functions": ["establishing", "document_insert", "reaction", "over_the_shoulder"]
+    },
+    "contact_sheet": "renders/blender_master_visual_preview/contact_sheet.png",
+    "passed_findings": [
+      "Characters are layered vector cutouts in Blender world space; mannequin sphere/cylinder anatomy is no longer used.",
+      "The primary likeness preserves package DNA cues: oval head, side-parted hair, period moustache, civilian coat, and artist portfolio.",
+      "Crowd variation covers height, silhouette width, hat, motion phase, gait, gaze, and idle motion.",
+      "The preview has four distinct shot functions; the over-the-shoulder shot shows observer and document together.",
+      "The sourced document wording renders with a Unicode-capable font and remains readable.",
+      "The encoded preview contains real episode audio, continuous Blender motion, depth, occlusion, and camera movement."
+    ],
+    "blocking_findings": [
+      "No approved character sheet image exists, so source-sheet identity parity cannot be claimed.",
+      "Environment detail and material richness remain below the three-channel reference bar.",
+      "Crowd needs more costume layers, hair silhouettes, and independent foreground/background activity.",
+      "Acting still needs stronger anticipation, torso overlap, follow-through, and recovery.",
+      "The full 26.5-second Blender Master and Motion Canvas final export do not exist."
+    ],
+    "decision": "Keep full production blocked; continue character-sheet integration, acting polish, environment/crowd enrichment, then repeat artistic review."
+  }
+}

@@ -12,6 +12,7 @@ export interface StickCharacterProps extends NodeProps {
   actor: ActorEntity;
   groundY?: number;
   initialAction?: string;
+  timeSignal?: () => number;
 }
 
 /**
@@ -29,15 +30,23 @@ export class StickCharacter extends Node {
   public readonly eyelineOffset: SimpleSignal<number>;
 
   private actorData: ActorEntity;
+  private timeGetter: () => number;
 
   public constructor(props: StickCharacterProps) {
     super(props);
     this.actorData = props.actor;
-    this.action = createSignal(props.initialAction ?? 'idle');
-    this.walkPhase = createSignal(0);
-    this.torsoLean = createSignal(0);
-    this.headTurn = createSignal(0);
-    this.eyelineOffset = createSignal(0);
+    this.timeGetter = props.timeSignal ?? (() => 0);
+    const cue = () => this.sampleCue(this.timeGetter());
+    this.action = createSignal(() => cue().action ?? props.initialAction ?? 'idle');
+    this.walkPhase = createSignal(() => {
+      const current = cue();
+      return /WALK|APPROACH|SLOW/.test(current.action ?? '')
+        ? this.timeGetter() * 5.2
+        : current.time * 5.2;
+    });
+    this.torsoLean = createSignal(() => cue().torso_lean ?? 0);
+    this.headTurn = createSignal(() => cue().head_angle ?? 0);
+    this.eyelineOffset = createSignal(() => /PILLAR|READING|HORIZON/.test(cue().eyeline ?? '') ? 0.55 : 0);
 
     const dna = this.actorData.dna;
     const prop = this.actorData.proportions;
@@ -288,14 +297,41 @@ export class StickCharacter extends Node {
       );
     }
 
-    // Deep-set Intense Eyes
+    // Deep-set eyes, brows and mouth.  Expression follows the declared action
+    // instead of relying on a static face while the body moves.
+    for (const side of [-1, 1]) {
+      headGroup.add(
+        new Circle({
+          x: () => side * 9 + this.eyelineOffset() * 7,
+          y: -4,
+          width: 5.5,
+          height: 6.5,
+          fill: ink,
+        })
+      );
+      headGroup.add(
+        new Line({
+          points: () => {
+            const intent = /NOTICE|READ|RESOLVE|ATTENTION|TURN/.test(this.action()) ? 3 : 0;
+            return [[side * 14, -14 + side * intent], [side * 4, -12 - side * intent]];
+          },
+          stroke: ink,
+          lineWidth: 2.8,
+          lineCap: 'round',
+        })
+      );
+    }
     headGroup.add(
-      new Circle({
-        x: () => 6 + this.eyelineOffset() * 8,
-        y: -4,
-        width: 5,
-        height: 5,
-        fill: ink,
+      new Line({
+        points: () => /RESOLVE|HORIZON/.test(this.action())
+          ? [[-8, 18], [0, 21], [9, 16]]
+          : /NOTICE|READ|ATTENTION|TURN/.test(this.action())
+            ? [[-7, 18], [7, 18]]
+            : [[-8, 20], [0, 17], [8, 20]],
+        stroke: ink,
+        lineWidth: 2.8,
+        lineCap: 'round',
+        lineJoin: 'round',
       })
     );
 
@@ -317,5 +353,31 @@ export class StickCharacter extends Node {
     }
 
     this.add(headGroup);
+  }
+
+  private sampleCue(time: number) {
+    const cues = this.actorData.performance_cues ?? [];
+    if (!cues.length) {
+      return {time: 0, action: 'idle', pos: [0, 0, 0] as [number, number, number], torso_lean: 0, head_angle: 0, eyeline: 'FORWARD'};
+    }
+    let left = cues[0];
+    let right = cues[cues.length - 1];
+    for (let index = 0; index < cues.length; index++) {
+      if (cues[index].time <= time) left = cues[index];
+      if (cues[index].time >= time) {
+        right = cues[index];
+        break;
+      }
+    }
+    if (left === right) return left;
+    const progress = Math.max(0, Math.min(1, (time - left.time) / Math.max(.001, right.time - left.time)));
+    const smooth = progress * progress * (3 - 2 * progress);
+    return {
+      ...left,
+      time,
+      pos: left.pos.map((value, index) => value + (right.pos[index] - value) * smooth) as [number, number, number],
+      torso_lean: left.torso_lean + (right.torso_lean - left.torso_lean) * smooth,
+      head_angle: left.head_angle + (right.head_angle - left.head_angle) * smooth,
+    };
   }
 }

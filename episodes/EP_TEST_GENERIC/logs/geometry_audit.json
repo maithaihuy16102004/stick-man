@@ -1,0 +1,20 @@
+{
+  "props": [
+    {
+      "id": "bar_low",
+      "model": "block",
+      "hero": false,
+      "mesh_parts": 1,
+      "missing_material": [],
+      "primitive_hero": false
+    },
+    {
+      "id": "bar_high",
+      "model": "block",
+      "hero": false,
+      "mesh_parts": 1,
+      "missing_material": [],
+      "primitive_hero": false
+    }
+  ]
+}

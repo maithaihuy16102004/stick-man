@@ -1,0 +1,16 @@
+{
+ "ba57f051c2c7ad37": {
+  "query": "Greenland ice sheet aerial view",
+  "file": "ref_ba57f051c2c7ad37.jpg",
+  "provider": "commons",
+  "title": "File:New View of the “City Under the Ice” (153616 - aerial radar lrg).jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/New_View_of_the_%E2%80%9CCity_Under_the_Ice%E2%80%9D_%28153616_-_aerial_radar_lrg%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "page_url": "https://commons.wikimedia.org/wiki/File:New_View_of_the_%E2%80%9CCity_Under_the_Ice%E2%80%9D_(153616_-_aerial_radar_lrg).jpg",
+  "license": "Public domain",
+  "author": "NASA Earth Observatory images by Michala Garrison and Jesse Allen, using UAVSAR data and imagery provided by Chad Greene (NASA/JPL-Caltech) and IceBridge UHF ice-penetrating radar data provided by Joseph MacGregor (NASA/GSFC). Story by Kathryn Hansen.",
+  "width": 1600,
+  "height": 1468,
+  "sha256": "0db8d6f641c0c9696b6efd7285ba5e365c7823f5658c6f4f8b72521fde3a9e82",
+  "fetched_at": "2026-11-29T09:17:46"
+ }
+}

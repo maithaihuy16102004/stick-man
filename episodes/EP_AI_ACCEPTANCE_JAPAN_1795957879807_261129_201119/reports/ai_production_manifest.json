@@ -1,0 +1,19 @@
+{
+  "schema": "vebay.ai-production-manifest.v1",
+  "engine_version": "7.1.0",
+  "renderer_entry_point": "engine.ai_production_orchestrator",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_call_status": "COMPLETE",
+  "fallback_used": false,
+  "editing_plan_sha256": "d86c6cb5beeed039fe65d6ddbcaef751f09eded1bf7cf1468b232dafbbcefd3b",
+  "asset_manifest_sha256": "95e1baa91082e2c8b6ea611e69829eb9aad976fd04d87d55548fef3f33e04e6f",
+  "animation_report_sha256": "93190ba2f716726065d4b4e816bb5e6c9389ddcca418f0db7d9da57e82e197a1",
+  "asset_usage_sha256": "f00b39fbc07893a3857d8f9e0902f99fa1641be88bfde9c07dbe8db52e157152",
+  "timeline_sha256": "4ba461b3c8019b2009b976ae7ca104135630db18110e6c51286fb5d5f3e50a7e",
+  "animation_events_planned": 12,
+  "animation_events_rendered": 10,
+  "assets_used": 2,
+  "review_verdict": "IMPROVED_NOT_RELEASE_READY",
+  "output": "renders/prototype_2shots.mp4",
+  "output_sha256": "48b738fdcaff33bd663f9788b994f0f1e2369657703c4e984280ab932a1586b8"
+}

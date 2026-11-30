@@ -1,0 +1,37 @@
+{
+  "schema": "vebay.artistic-qa.v1",
+  "status": "REVISE",
+  "human_approval_required": true,
+  "checks": {
+    "three_visual_storytelling_methods": false,
+    "camera_not_zoom_only": true,
+    "camera_action_diversity": true,
+    "photos_use_supported_evidence_layout": true,
+    "photos_have_lifetime_motion": true,
+    "vision_review_release_candidate": false
+  },
+  "evidence": {
+    "compositions": [
+      "photo_cutaway",
+      "satellite"
+    ],
+    "camera_actions": [
+      "earth_reveal",
+      "pan",
+      "push_in",
+      "hold",
+      "match_cut",
+      "push_in",
+      "pan",
+      "pull_back"
+    ],
+    "photo_presentations": [
+      "split_screen_top"
+    ],
+    "photo_motion_models": [
+      "geographic_parallax"
+    ],
+    "gemini_verdict": "IMPROVED_NOT_RELEASE_READY",
+    "highest_priority_fix": "Eliminate long periods of static map compositions (e.g., between 00:13 and 00:20, and 00:35 to 00:42) by introducing dynamic camera zooms, panning, or secondary visual markers to maintain viewer engagement."
+  }
+}

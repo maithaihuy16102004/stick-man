@@ -56,6 +56,7 @@ const WORLD_BUNDLE = join(SCRIPT_DIR, 'World25D.js');
 const THREE_MODULE = join(
   SCRIPT_DIR, 'node_modules', 'three', 'build', 'three.module.js',
 );
+const OVERLAY_MODULE = join(SCRIPT_DIR, 'benchmark_overlay.mjs');
 
 const KNOWN_WINDOWS_PATHS = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -201,20 +202,28 @@ function blocked(message) {
 }
 
 function renderPageHtml(specJson) {
+  const width = specJson.width ?? 1920;
+  const height = specJson.height ?? 1080;
   // The page is generated from the spec so the render is data-driven.
   // World25D.js is the esbuild bundle (npm run build-world); the
   // import map covers a non-bundled build that still imports 'three'.
   return `<!doctype html><html><body style="margin:0">
-<canvas id="c" width="1920" height="1080"></canvas>
+<canvas id="c" width="${width}" height="${height}"></canvas><canvas id="overlay" width="${width}" height="${height}" style="position:absolute;left:0;top:0"></canvas>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 <script type="module">
 import { World25D } from './World25D.js';
+import { drawOverlay } from './benchmark_overlay.mjs';
 const spec = ${JSON.stringify(specJson.world)};
-const world = new World25D(spec, 1920, 1080);
+const amplitude = ${JSON.stringify(specJson.speech_amplitude ?? [])};
+const fps = ${JSON.stringify(specJson.fps ?? 30)};
+const world = new World25D(spec, ${width}, ${height});
 window.__world = world;
 window.__renderAt = (t) => {
   world.updateCamera(t);
   world.render(document.getElementById('c'));
+  const canvas = document.getElementById('overlay');
+  const ctx = canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height);
+  drawOverlay(ctx, t, canvas.width, canvas.height, amplitude[Math.min(amplitude.length-1,Math.floor(t*fps))] ?? 0);
   return world.characterScreenBoxes();
 };
 </script></body></html>`;
@@ -280,6 +289,11 @@ async function main() {
   }
 
   const duration = specJson.duration_seconds ?? 5;
+  const width = specJson.width ?? 1920;
+  const height = specJson.height ?? 1080;
+  if (![width, height].every(v => Number.isInteger(v) && v > 0 && v <= 3840)) {
+    blocked('RENDER BLOCKED: width/height must be positive integer pixels, at most 3840');
+  }
   if (!Number.isFinite(duration) || duration <= 0) {
     blocked(`RENDER BLOCKED: spec duration_seconds must be positive, got ${duration}.`);
   }
@@ -290,6 +304,7 @@ async function main() {
   const pageHtml = renderPageHtml(specJson);
   const serveFiles = new Map([
     ['/World25D.js', { file: WORLD_BUNDLE, type: 'text/javascript' }],
+    ['/benchmark_overlay.mjs', { file: OVERLAY_MODULE, type: 'text/javascript' }],
     ['/node_modules/three/build/three.module.js',
      { file: THREE_MODULE, type: 'text/javascript' }],
   ]);
@@ -324,7 +339,7 @@ async function main() {
     page.on('pageerror', (error) => {
       console.error('PAGE ERROR: ' + error.message);
     });
-    await page.setViewport({ width: 1920, height: 1080 });
+    await page.setViewport({ width, height });
     await page.goto(`http://127.0.0.1:${port}/_render_page.html`, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => window.__renderAt, { timeout: 30000 });
     for (let f = 0; f < totalFrames; f++) {

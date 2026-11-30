@@ -1,0 +1,1316 @@
+{
+  "episode_id": "EP_058_NEW_PROJECT_261128_191558",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "requested_fps": 30,
+  "fps_override_reason": "map shots require a constant 60fps delivery",
+  "total_frames": 3600,
+  "scene": {
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "globe",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 22.5,
+            "lon_max": 39.5,
+            "lat_min": 39.9,
+            "lat_max": 70.1
+          },
+          "framing_end": {
+            "lon_min": 22.5,
+            "lon_max": 39.5,
+            "lat_min": 39.9,
+            "lat_max": 70.1
+          },
+          "camera_motion": "hook_zoom",
+          "panel": {
+            "fullscreen": true
+          },
+          "globe_radius_start": 0.46,
+          "globe_radius_end": 1.08,
+          "globe_to_map_start": 0.82
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": 25.0,
+          "center_lat": 52.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 32.0,
+            "lon_max": 43.0,
+            "lat_min": 47.0,
+            "lat_max": 65.0
+          },
+          "framing_end": {
+            "lon_min": 22.5,
+            "lon_max": 39.5,
+            "lat_min": 39.9,
+            "lat_max": 70.1
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "center_lon": 31.0,
+          "center_lat": 54.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 22.5,
+            "lon_max": 39.5,
+            "lat_min": 39.9,
+            "lat_max": 70.1
+          },
+          "framing_end": {
+            "lon_min": 25.0,
+            "lon_max": 39.0,
+            "lat_min": 42.6,
+            "lat_max": 67.4
+          },
+          "camera_motion": "track",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_04": {
+          "projection": "equirectangular",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 25.0,
+            "lon_max": 40.0,
+            "lat_min": 44.0,
+            "lat_max": 62.0
+          },
+          "framing_end": {
+            "lon_min": 32.6,
+            "lon_max": 42.6,
+            "lat_min": 46.7,
+            "lat_max": 64.7
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_05": {
+          "projection": "equirectangular",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 32.6,
+            "lon_max": 42.6,
+            "lat_min": 46.7,
+            "lat_max": 64.7
+          },
+          "framing_end": {
+            "lon_min": 33.050000000000004,
+            "lon_max": 43.050000000000004,
+            "lat_min": 46.7,
+            "lat_max": 64.7
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_06": {
+          "projection": "equirectangular",
+          "center_lon": 33.0,
+          "center_lat": 55.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 30.0,
+            "lon_max": 42.0,
+            "lat_min": 46.0,
+            "lat_max": 64.0
+          },
+          "framing_end": {
+            "lon_min": 26.0,
+            "lon_max": 39.5,
+            "lat_min": 43.0,
+            "lat_max": 67.0
+          },
+          "camera_motion": "pan",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_07": {
+          "projection": "equirectangular",
+          "center_lon": 35.0,
+          "center_lat": 55.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 26.0,
+            "lon_max": 39.5,
+            "lat_min": 43.0,
+            "lat_max": 67.0
+          },
+          "framing_end": {
+            "lon_min": 22.5,
+            "lon_max": 39.5,
+            "lat_min": 39.9,
+            "lat_max": 70.1
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_08": {
+          "projection": "equirectangular",
+          "center_lon": 30.0,
+          "center_lat": 53.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 29.0,
+            "lon_max": 44.0,
+            "lat_min": 43.0,
+            "lat_max": 69.7
+          },
+          "framing_end": {
+            "lon_min": 10.0,
+            "lon_max": 65.0,
+            "lat_min": -7.8,
+            "lat_max": 90.0
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        }
+      },
+      "markers": [
+        {
+          "id": "minard_kowno",
+          "label": "Kowno",
+          "lon": 24.0,
+          "lat": 55.0,
+          "fact_status": "historical",
+          "source_id": "minard_cities",
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_08"
+          ],
+          "color": [
+            244,
+            177,
+            65
+          ],
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        },
+        {
+          "id": "minard_smolensk",
+          "label": "Smolensk",
+          "lon": 32.0,
+          "lat": 54.8,
+          "fact_status": "historical",
+          "source_id": "minard_cities",
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03",
+            "SHOT_06",
+            "SHOT_08"
+          ],
+          "color": [
+            255,
+            208,
+            94
+          ],
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        },
+        {
+          "id": "minard_moscow",
+          "label": "Moscow",
+          "lon": 37.6,
+          "lat": 55.8,
+          "fact_status": "historical",
+          "source_id": "minard_cities",
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03",
+            "SHOT_04",
+            "SHOT_05",
+            "SHOT_06",
+            "SHOT_08"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        },
+        {
+          "id": "minard_coldest",
+          "label": "-37.5°C · 06 Dec 1812",
+          "lon": 26.7,
+          "lat": 54.3,
+          "fact_status": "historical",
+          "source_id": "minard_temperature",
+          "visible_shots": [
+            "SHOT_07",
+            "SHOT_08"
+          ],
+          "color": [
+            114,
+            220,
+            255
+          ],
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 0.94,
+        "contrast": 1.18,
+        "brightness": 0.88
+      },
+      "renderer": "NASA_RASTER_WAR_MAP",
+      "asset": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "archival_master": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "provenance": "assets/nasa/source.json",
+      "boundary_dataset": "assets/natural_earth/ne_10m_admin_0_countries.geojson",
+      "boundary_provenance": {
+        "dataset": "Natural Earth Vector 1:10m Admin 0 Countries",
+        "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+        "license": "Public domain",
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+        "boundary_policy": "Natural Earth default de facto worldview; disputed-area/POV review is required per project."
+      },
+      "render_size": [
+        2160,
+        3840
+      ],
+      "fit_mode": "cover",
+      "routes": [
+        {
+          "id": "minard_advance_division_1",
+          "fact_status": "historical",
+          "source_id": "minard_army",
+          "type": "advance",
+          "points": [
+            [
+              24.0,
+              54.9
+            ],
+            [
+              24.5,
+              55.0
+            ],
+            [
+              25.5,
+              54.5
+            ],
+            [
+              26.0,
+              54.7
+            ],
+            [
+              27.0,
+              54.8
+            ],
+            [
+              28.0,
+              54.9
+            ],
+            [
+              28.5,
+              55.0
+            ],
+            [
+              29.0,
+              55.1
+            ],
+            [
+              30.0,
+              55.2
+            ],
+            [
+              30.3,
+              55.3
+            ],
+            [
+              32.0,
+              54.8
+            ],
+            [
+              33.2,
+              54.9
+            ],
+            [
+              34.4,
+              55.5
+            ],
+            [
+              35.5,
+              55.4
+            ],
+            [
+              36.0,
+              55.5
+            ]
+          ],
+          "width_values": [
+            340000,
+            340000,
+            340000,
+            320000,
+            300000,
+            280000,
+            240000,
+            210000,
+            180000,
+            175000,
+            145000,
+            140000,
+            127100,
+            100000,
+            100000
+          ],
+          "width_min_ratio": 0.004,
+          "width_max_ratio": 0.022,
+          "color": [
+            244,
+            177,
+            65
+          ],
+          "untraveled_alpha": 38,
+          "smooth": true,
+          "smooth_samples": 8,
+          "head_marker": true,
+          "reveal_shot": "SHOT_02",
+          "reveal_start": 0.08,
+          "reveal_end": 0.88,
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03",
+            "SHOT_04",
+            "SHOT_05",
+            "SHOT_06",
+            "SHOT_07",
+            "SHOT_08"
+          ],
+          "shot_styles": {
+            "SHOT_06": {
+              "color": [
+                116,
+                130,
+                145
+              ],
+              "untraveled_alpha": 18,
+              "head_marker": false
+            },
+            "SHOT_07": {
+              "color": [
+                91,
+                109,
+                128
+              ],
+              "untraveled_alpha": 16,
+              "head_marker": false
+            }
+          },
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        },
+        {
+          "id": "minard_retreat_division_1",
+          "fact_status": "historical",
+          "source_id": "minard_army",
+          "type": "retreat",
+          "points": [
+            [
+              37.6,
+              55.8
+            ],
+            [
+              37.5,
+              55.7
+            ],
+            [
+              37.0,
+              55.0
+            ],
+            [
+              36.8,
+              55.0
+            ],
+            [
+              35.4,
+              55.3
+            ],
+            [
+              34.3,
+              55.2
+            ],
+            [
+              33.3,
+              54.8
+            ],
+            [
+              32.0,
+              54.6
+            ],
+            [
+              30.4,
+              54.4
+            ],
+            [
+              29.2,
+              54.4
+            ],
+            [
+              28.5,
+              54.3
+            ],
+            [
+              28.3,
+              54.4
+            ]
+          ],
+          "width_values": [
+            100000,
+            98000,
+            97000,
+            96000,
+            87000,
+            55000,
+            37000,
+            24000,
+            20000,
+            20000,
+            20000,
+            20000
+          ],
+          "width_min_ratio": 0.0035,
+          "width_max_ratio": 0.014,
+          "color": [
+            91,
+            211,
+            244
+          ],
+          "untraveled_alpha": 32,
+          "smooth": true,
+          "smooth_samples": 8,
+          "head_marker": true,
+          "reveal_shot": "SHOT_06",
+          "reveal_start": 0.1,
+          "reveal_end": 0.86,
+          "visible_shots": [
+            "SHOT_06",
+            "SHOT_07",
+            "SHOT_08"
+          ],
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        }
+      ],
+      "events": [
+        {
+          "id": "moscow_pulse",
+          "lon": 37.6,
+          "lat": 55.8,
+          "fact_status": "historical",
+          "source_id": "minard_cities",
+          "event_shot": "SHOT_01",
+          "start": 0.12,
+          "end": 0.45,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            198,
+            52
+          ],
+          "radius": 0.032,
+          "rings": 4,
+          "pulse_cycles": 3.2,
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        },
+        {
+          "id": "supply_warning_witebsk",
+          "lon": 30.2,
+          "lat": 55.3,
+          "fact_status": "historical",
+          "source_id": "minard_cities",
+          "event_shot": "SHOT_03",
+          "start": 0.18,
+          "end": 0.48,
+          "visible_shots": [
+            "SHOT_03"
+          ],
+          "color": [
+            255,
+            92,
+            72
+          ],
+          "radius": 0.024,
+          "rings": 3,
+          "pulse_cycles": 2.6,
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        },
+        {
+          "id": "supply_warning_smolensk",
+          "lon": 32.0,
+          "lat": 54.8,
+          "fact_status": "historical",
+          "source_id": "minard_cities",
+          "event_shot": "SHOT_03",
+          "start": 0.42,
+          "end": 0.72,
+          "visible_shots": [
+            "SHOT_03"
+          ],
+          "color": [
+            255,
+            92,
+            72
+          ],
+          "radius": 0.024,
+          "rings": 3,
+          "pulse_cycles": 2.2,
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        }
+      ],
+      "military_assets": [
+        {
+          "id": "french_army_advance",
+          "kind": "troops",
+          "fact_status": "historical",
+          "source_id": "minard_army",
+          "path": [
+            [
+              24.0,
+              54.9
+            ],
+            [
+              24.5,
+              55.0
+            ],
+            [
+              25.5,
+              54.5
+            ],
+            [
+              26.0,
+              54.7
+            ],
+            [
+              27.0,
+              54.8
+            ],
+            [
+              28.0,
+              54.9
+            ],
+            [
+              28.5,
+              55.0
+            ],
+            [
+              29.0,
+              55.1
+            ],
+            [
+              30.0,
+              55.2
+            ],
+            [
+              30.3,
+              55.3
+            ],
+            [
+              32.0,
+              54.8
+            ],
+            [
+              33.2,
+              54.9
+            ],
+            [
+              34.4,
+              55.5
+            ],
+            [
+              35.5,
+              55.4
+            ],
+            [
+              36.0,
+              55.5
+            ]
+          ],
+          "color": [
+            255,
+            221,
+            116
+          ],
+          "size": 28,
+          "lod": "far",
+          "reveal_shot": "SHOT_02",
+          "reveal_start": 0.08,
+          "reveal_end": 0.88,
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03"
+          ],
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        },
+        {
+          "id": "french_army_retreat",
+          "kind": "troops",
+          "fact_status": "historical",
+          "source_id": "minard_army",
+          "path": [
+            [
+              37.6,
+              55.8
+            ],
+            [
+              37.5,
+              55.7
+            ],
+            [
+              37.0,
+              55.0
+            ],
+            [
+              36.8,
+              55.0
+            ],
+            [
+              35.4,
+              55.3
+            ],
+            [
+              34.3,
+              55.2
+            ],
+            [
+              33.3,
+              54.8
+            ],
+            [
+              32.0,
+              54.6
+            ],
+            [
+              30.4,
+              54.4
+            ],
+            [
+              29.2,
+              54.4
+            ],
+            [
+              28.5,
+              54.3
+            ],
+            [
+              28.3,
+              54.4
+            ]
+          ],
+          "color": [
+            166,
+            232,
+            255
+          ],
+          "size": 25,
+          "lod": "far",
+          "reveal_shot": "SHOT_06",
+          "reveal_start": 0.1,
+          "reveal_end": 0.86,
+          "visible_shots": [
+            "SHOT_06",
+            "SHOT_07"
+          ],
+          "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+          "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)"
+        }
+      ],
+      "shot_effects": {
+        "SHOT_03": {
+          "cold_grade": 0.12,
+          "animate_cold": true
+        },
+        "SHOT_06": {
+          "cold_grade": 0.52,
+          "animate_cold": true,
+          "snow_particles": 70
+        },
+        "SHOT_07": {
+          "cold_grade": 0.78,
+          "animate_cold": false,
+          "snow_particles": 180,
+          "snow_drift": 0.18
+        },
+        "SHOT_08": {
+          "cold_grade": 0.3,
+          "animate_cold": false
+        }
+      },
+      "effect_data_audit": {
+        "schema": "vebay.map-data.v1",
+        "sources": [
+          {
+            "id": "minard_army",
+            "path": "assets/minard/army.json",
+            "sha256": "d4faf320e007df5766cd930e6ff2c0b80a07341a418b70d0e50f9aaed8bfe02b",
+            "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+            "license": "CC0-1.0 / ODC PDDL-1.0",
+            "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)",
+            "sha256_verified": true
+          },
+          {
+            "id": "minard_cities",
+            "path": "assets/minard/cities.json",
+            "sha256": "ef4d144d795ab3802add055443a99645827d6803d7fb1cd7e83122878f761a27",
+            "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+            "license": "CC0-1.0 / ODC PDDL-1.0",
+            "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)",
+            "sha256_verified": true
+          },
+          {
+            "id": "minard_temperature",
+            "path": "assets/minard/temperature.json",
+            "sha256": "0cf0568f91c4ec2bfa6b2a1c354be4eb9ad9cfe2647fd5770dc540d93f88b445",
+            "source_url": "https://github.com/stdlib-js/datasets-minard-napoleons-march",
+            "license": "CC0-1.0 / ODC PDDL-1.0",
+            "citation": "Charles Joseph Minard, Tableaux graphiques et cartes figuratives (1869)",
+            "sha256_verified": true
+          }
+        ],
+        "omissions": [
+          {
+            "motion": "boundary_reveal",
+            "reason": "No verified 1812 border dataset supplied; modern Natural Earth borders must not be presented as 1812."
+          }
+        ],
+        "shot_overrides": [
+          "SHOT_01",
+          "SHOT_02",
+          "SHOT_03",
+          "SHOT_04",
+          "SHOT_05",
+          "SHOT_06",
+          "SHOT_07",
+          "SHOT_08"
+        ]
+      }
+    },
+    "buildings": [],
+    "props": [],
+    "character_identities": {},
+    "character_render_mode": "DISABLED",
+    "content_style": {
+      "tone": "comedy",
+      "distribution": "viral_short",
+      "pacing": "fast",
+      "reaction_emphasis": true,
+      "meme_timing": true
+    },
+    "source_type": "map_studio_stage",
+    "type": "map_studio_stage",
+    "render_pipeline": "NASA_MAP_ONLY",
+    "renderer_ownership": {
+      "geography": "NASA Blue Marble satellite raster + depth-styled globe view",
+      "boundaries": "Natural Earth or episode-supplied sourced vector data",
+      "characters": "DISABLED",
+      "blender": "DISABLED_FOR_MAP_GEOMETRY; OPTIONAL_TANK_AIRCRAFT_SHIP_SPRITES_ONLY"
+    }
+  },
+  "shots": [
+    {
+      "id": "SHOT_01",
+      "start_frame": 0,
+      "end_frame": 300,
+      "voice": "Napoleon đã chiếm được Moscow. Vậy tại sao ông vẫn thua thảm hại?",
+      "visual": "Mở đầu bằng bản đồ NASA khu vực châu Âu năm 1812. Camera zoom nhanh về Moscow. Biểu tượng quân Pháp xuất hiện, thành phố được đánh dấu bằng vòng xung màu vàng. Camera đột ngột dừng lại, tạo cảm giác chiến thắng trước khi chuyển sang câu chuyện quá khứ.",
+      "popup": "CHIẾM ĐƯỢC MOSCOW, VẪN THUA?",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "zoom_in, event_pulse, highlight, sudden_stop",
+      "camera_rule": "cinematic_fast_push_in",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "CHIẾM ĐƯỢC MOSCOW, VẪN THUA?"
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "transition_in": null,
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_02",
+      "start_frame": 300,
+      "end_frame": 720,
+      "voice": "Tháng sáu năm 1812, Napoleon đưa một đội quân khổng lồ tiến vào Đế quốc Nga.",
+      "visual": "Camera zoom out về Đông Âu. Hiển thị biên giới lịch sử năm 1812. Quân Pháp màu xanh lam, quân Nga màu đỏ sẫm. Tuyến chiến dịch lịch sử xuất hiện dần trên bản đồ, biểu tượng đội quân di chuyển theo thời gian. Timeline tháng 6 năm 1812 hiện ở góc trên.",
+      "popup": "THÁNG 6/1812",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "zoom_out, boundary_reveal, route_draw, army_movement",
+      "camera_rule": "oblique_map_tracking",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "THÁNG 6/1812"
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "transition_in": {
+        "kind": "speed_ramp",
+        "duration_frames": 14,
+        "audio_cut": "j_cut",
+        "j_cut_sec": 0.16,
+        "direction": "right",
+        "strength": 0.12,
+        "source": "automatic_map_editorial_v1"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_03",
+      "start_frame": 720,
+      "end_frame": 1140,
+      "voice": "Nhưng càng tiến sâu, quân Pháp càng thiếu lương thực, kiệt sức và mắc bệnh.",
+      "visual": "Camera theo chuyển động chiến dịch trên bản đồ. Dải biểu diễn binh lực Pháp thu hẹp dần theo dữ liệu lịch sử. Các biểu tượng lương thực và hậu cần chuyển từ vàng sang đỏ. Địa hình rừng, đồng bằng và sông hồ giữ nguyên theo nền NASA.",
+      "popup": "HẬU CẦN SUY KIỆT",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "route_follow, strength_decrease, supply_warning, pan",
+      "camera_rule": "continuous_map_tracking",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "HẬU CẦN SUY KIỆT"
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_frames": 12,
+        "audio_cut": "l_cut",
+        "j_cut_sec": 0.0,
+        "direction": "left",
+        "strength": 0.12,
+        "source": "automatic_map_editorial_v1"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_04",
+      "start_frame": 1140,
+      "end_frame": 1620,
+      "voice": "Đến tháng chín, Napoleon vào Moscow. Nhưng phần lớn cư dân đã rời đi, và thành phố chìm trong hỏa hoạn.",
+      "visual": "Camera fly-to Moscow rồi chuyển từ bản đồ sang thành phố 3D năm 1812. Những mái nhà gỗ, đường đá và khói bao phủ không gian. SOLDIER_FR_1812 đứng giữa con phố vắng, đầu quay sang hai bên, vai hạ xuống, tay chấm tròn giữ chiếc túi hành quân. Ánh lửa phản chiếu lên môi trường nhưng nhân vật vẫn là stickman 2D phẳng.",
+      "popup": "MOSCOW — 9/1812",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "fly_to, reveal, head_turn, weight_shift, confused_reaction",
+      "camera_rule": "map_to_street_match_cut",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "moscow_1812_burning_city",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [
+        "SOLDIER_FR_1812"
+      ],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "MOSCOW — 9/1812"
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_frames": 12,
+        "audio_cut": "l_cut",
+        "j_cut_sec": 0.0,
+        "direction": "right",
+        "strength": 0.12,
+        "source": "automatic_map_editorial_v1"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_05",
+      "start_frame": 1620,
+      "end_frame": 2100,
+      "voice": "Napoleon chờ Nga đầu hàng. Nhưng lời đề nghị hòa bình mà ông mong đợi không bao giờ đến.",
+      "visual": "NAPOLEON_1812 đứng cạnh bàn gỗ trong phòng chỉ huy, nhìn bản đồ giấy. Nhân vật chuyển trọng lượng, đặt bàn tay chấm lên mép bàn rồi ngước nhìn cửa sổ. Chuyển cảnh sang lịch thời gian trên bản đồ, các ngày trôi qua và biểu tượng hậu cần suy giảm.",
+      "popup": "NGA KHÔNG ĐẦU HÀNG",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "wait, look_down, prop_contact, head_turn, time_lapse",
+      "camera_rule": "slow_three_quarter_dolly",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "napoleon_command_room",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [
+        "NAPOLEON_1812"
+      ],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "NGA KHÔNG ĐẦU HÀNG"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          3.2,
+          -5.4,
+          3.0
+        ],
+        "target": [
+          0,
+          0,
+          1.15
+        ],
+        "end_position": [
+          3.2,
+          -4.8,
+          2.7
+        ],
+        "end_target": [
+          0,
+          0,
+          1.05
+        ],
+        "lens": 38,
+        "dolly": 0.06
+      },
+      "actions": {},
+      "editorial": {},
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_frames": 12,
+        "audio_cut": "l_cut",
+        "j_cut_sec": 0.0,
+        "direction": "left",
+        "strength": 0.12,
+        "source": "automatic_map_editorial_v1"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_06",
+      "start_frame": 2100,
+      "end_frame": 2580,
+      "voice": "Tháng mười, quân Pháp buộc phải rút lui. Nhưng mùa đông đang đến gần.",
+      "visual": "Trở lại bản đồ NASA. Tuyến tiến quân cũ chuyển thành màu xám mờ. Tuyến rút lui lịch sử xuất hiện bằng màu xanh nhạt. Màu sắc môi trường chuyển dần từ mùa thu sang mùa đông. Dải binh lực tiếp tục thu hẹp, camera bám theo diễn biến chiến dịch ở cấp độ tổng quan.",
+      "popup": "THÁNG 10/1812",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "route_fade, retreat_route_draw, seasonal_transition, strength_decrease",
+      "camera_rule": "reverse_map_tracking",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "THÁNG 10/1812"
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_frames": 12,
+        "audio_cut": "l_cut",
+        "j_cut_sec": 0.0,
+        "direction": "right",
+        "strength": 0.12,
+        "source": "automatic_map_editorial_v1"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_07",
+      "start_frame": 2580,
+      "end_frame": 3120,
+      "voice": "Cái đói, bệnh tật, những đợt giao tranh và giá rét khiến đội quân ngày càng tan rã.",
+      "visual": "SOLDIER_FR_1812 bước khó nhọc qua con đường phủ tuyết. Thân nghiêng về trước, chân lún nhẹ, hai tay ôm sát người. Một chiếc xe hành quân bỏ lại nằm bên đường. Gió thổi tuyết qua nhiều lớp chiều sâu. Camera lùi ra, chuyển trở lại bản đồ với dải binh lực thu hẹp rõ rệt.",
+      "popup": "ĐÓI — BỆNH — GIÁ RÉT",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "slow_walk, weight_shift, shiver, fatigue, pull_back",
+      "camera_rule": "ground_level_tracking_to_map",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "winter_retreat_1812",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [
+        "SOLDIER_FR_1812"
+      ],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "ĐÓI — BỆNH — GIÁ RÉT"
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_frames": 12,
+        "audio_cut": "l_cut",
+        "j_cut_sec": 0.0,
+        "direction": "left",
+        "strength": 0.12,
+        "source": "automatic_map_editorial_v1"
+      },
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_08",
+      "start_frame": 3120,
+      "end_frame": 3600,
+      "voice": "Napoleon chiếm được thành phố, nhưng đánh mất phần lớn đội quân. Chiếm được đất không có nghĩa là thắng cuộc chiến.",
+      "visual": "Camera zoom out toàn bộ khu vực chiến dịch. Hai tuyến tiến quân và rút lui hiện đồng thời, độ rộng thể hiện sự suy giảm binh lực theo dữ liệu Minard. Timeline dừng tại tháng 12 năm 1812. Ánh sáng sân khấu giảm dần, chỉ còn bản đồ và hai dải chiến dịch tương phản.",
+      "popup": "CHIẾM ĐẤT KHÔNG CÓ NGHĨA LÀ THẮNG",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "zoom_out, route_compare, timeline_stop, final_hold",
+      "camera_rule": "dramatic_wide_reveal",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "CHIẾM ĐẤT KHÔNG CÓ NGHĨA LÀ THẮNG"
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "transition_in": {
+        "kind": "speed_ramp",
+        "duration_frames": 14,
+        "audio_cut": "j_cut",
+        "j_cut_sec": 0.16,
+        "direction": "right",
+        "strength": 0.12,
+        "source": "automatic_map_editorial_v1"
+      },
+      "media_labels": []
+    }
+  ],
+  "scene_type_aliases": {},
+  "characters": {},
+  "pose_library": {},
+  "audio": {
+    "sfx_offsets": {
+      "SHOT_01": {},
+      "SHOT_02": {},
+      "SHOT_03": {},
+      "SHOT_04": {},
+      "SHOT_05": {},
+      "SHOT_06": {},
+      "SHOT_07": {},
+      "SHOT_08": {}
+    }
+  },
+  "content_policy": {
+    "serious_subject": true,
+    "automatic_memes": false
+  },
+  "editorial": {
+    "preset": "vertical_map_retention_v1",
+    "safe_text_zone": {
+      "top": 0.08,
+      "bottom": 0.18,
+      "left": 0.07,
+      "right": 0.07
+    },
+    "transition_policy": "match_cut_primary_whip_and_speed_ramp_on_motivated_beats"
+  },
+  "render_scale": 50,
+  "quality_profile": {
+    "version": "2.3.0",
+    "character": {
+      "stroke_width_ratio": 0.042,
+      "joint_cap_rounding": true,
+      "contact_shadow_alpha": 135,
+      "contact_shadow_blur_divisor": 16,
+      "contact_shadow_width_ratio": 0.44,
+      "default_ink": [
+        19,
+        17,
+        19
+      ],
+      "head_torso_gap_ratio": 0.035,
+      "preserve_identity_colors": true
+    },
+    "animation": {
+      "disable_alpha_ghosting": true,
+      "transition_window": 0.08,
+      "anticipation_squash": 0.07,
+      "follow_through_stretch": 0.05,
+      "idle_breath_amp": 0.015,
+      "idle_breath_hz": 0.85,
+      "idle_head_nod_deg": 1.6,
+      "blink_interval_sec": 3.4,
+      "blink_duration_sec": 0.14,
+      "walk_cycle_hz": 2.1,
+      "walk_bob_ratio": 0.016,
+      "walk_stride_ratio": 0.18,
+      "walk_arm_swing_deg": 28.0,
+      "walk_lean_deg": 5.5,
+      "body_lean_max_deg": 11.0,
+      "facial_lip_sync": true,
+      "eye_tracking": true,
+      "foot_locking": true
+    },
+    "cinematography": {
+      "default_lens": 34.0,
+      "micro_breath_amp": 0.008,
+      "safe_margin_top": 0.08,
+      "safe_margin_bottom": 0.12,
+      "allow_auto_reaction_framing": true
+    },
+    "environment": {
+      "floor_seams": true,
+      "foreground_framing": true,
+      "bevel_ratio": 0.025,
+      "bevel_segments": 3
+    },
+    "lighting": {
+      "character_tint_max_gain": 0.32,
+      "rim_light_boost": 1.15,
+      "ambient_occlusion": true,
+      "soft_shadows": true
+    },
+    "material": {
+      "default_roughness": 0.55,
+      "metal_roughness": 0.28,
+      "noise_bump_strength": 0.09,
+      "emission_bloom_threshold": 0.85,
+      "emission_bloom_radius": 14,
+      "emission_bloom_intensity": 0.28
+    },
+    "motion_graphics": {
+      "min_contrast_ratio": 4.5,
+      "popup_top_default": 0.1,
+      "popup_bg_alpha": 225,
+      "popup_border_color": [
+        91,
+        239,
+        235,
+        220
+      ],
+      "popup_text_color": [
+        255,
+        245,
+        210
+      ],
+      "popup_stroke_width": 3,
+      "popup_stroke_color": [
+        8,
+        14,
+        22,
+        240
+      ],
+      "popup_shadow_offset": [
+        0,
+        4
+      ],
+      "kinetic_overshoot": 1.08
+    },
+    "audio": {
+      "sfx_volume": 0.42,
+      "bgm_gain_db_default": -22.0,
+      "duck_threshold": 0.018,
+      "duck_ratio": 8.0,
+      "duck_attack_ms": 20.0,
+      "duck_release_ms": 280.0,
+      "limiter_ceiling": 0.92
+    },
+    "rendering": {
+      "video_codec": "libx264",
+      "crf": 20,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "160k",
+      "eevee_samples": 32
+    }
+  }
+}

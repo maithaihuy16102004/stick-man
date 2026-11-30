@@ -1,0 +1,81 @@
+{
+  "schema": "vebay.voice-timeline-lock.v1",
+  "fps": 60,
+  "tail_padding_seconds": 0.15,
+  "authored_total_frames": 3600,
+  "locked_total_frames": 3600,
+  "shots": [
+    {
+      "shot_id": "SHOT_01",
+      "voice_seconds": 5.31,
+      "authored_frames": 360,
+      "locked_frames": 360,
+      "extended_frames": 0,
+      "start_frame": 0,
+      "end_frame": 360
+    },
+    {
+      "shot_id": "SHOT_02",
+      "voice_seconds": 5.76,
+      "authored_frames": 420,
+      "locked_frames": 420,
+      "extended_frames": 0,
+      "start_frame": 360,
+      "end_frame": 780
+    },
+    {
+      "shot_id": "SHOT_03",
+      "voice_seconds": 4.97,
+      "authored_frames": 420,
+      "locked_frames": 420,
+      "extended_frames": 0,
+      "start_frame": 780,
+      "end_frame": 1200
+    },
+    {
+      "shot_id": "SHOT_04",
+      "voice_seconds": 4.53,
+      "authored_frames": 420,
+      "locked_frames": 420,
+      "extended_frames": 0,
+      "start_frame": 1200,
+      "end_frame": 1620
+    },
+    {
+      "shot_id": "SHOT_05",
+      "voice_seconds": 7.28,
+      "authored_frames": 480,
+      "locked_frames": 480,
+      "extended_frames": 0,
+      "start_frame": 1620,
+      "end_frame": 2100
+    },
+    {
+      "shot_id": "SHOT_06",
+      "voice_seconds": 4.9,
+      "authored_frames": 480,
+      "locked_frames": 480,
+      "extended_frames": 0,
+      "start_frame": 2100,
+      "end_frame": 2580
+    },
+    {
+      "shot_id": "SHOT_07",
+      "voice_seconds": 7.13,
+      "authored_frames": 540,
+      "locked_frames": 540,
+      "extended_frames": 0,
+      "start_frame": 2580,
+      "end_frame": 3120
+    },
+    {
+      "shot_id": "SHOT_08",
+      "voice_seconds": 6.56,
+      "authored_frames": 480,
+      "locked_frames": 480,
+      "extended_frames": 0,
+      "start_frame": 3120,
+      "end_frame": 3600
+    }
+  ]
+}

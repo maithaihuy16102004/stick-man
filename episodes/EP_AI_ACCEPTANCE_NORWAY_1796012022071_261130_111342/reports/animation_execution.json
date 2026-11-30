@@ -1,0 +1,375 @@
+{
+  "schema": "vebay.animation-execution.v1",
+  "engine_version": "7.4.0",
+  "director_model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "events": [
+    {
+      "id": "beat_01_camera_001",
+      "kind": "camera",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.0,
+        "action": "earth_reveal",
+        "target": "Scandinavia",
+        "duration": 1.5
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_border_trace_002",
+      "kind": "border_trace",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.5,
+        "kind": "border_trace",
+        "target": "Norway",
+        "asset_id": null,
+        "anchor_to": null,
+        "role": "explanation",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": "Norway",
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "line_draw",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 1.5
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_flag_territory_003",
+      "kind": "flag_territory",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 2.5,
+        "kind": "flag_territory",
+        "target": "Norway",
+        "asset_id": "norway_flag",
+        "anchor_to": null,
+        "role": "identity",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": "Norway",
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "soft_fill",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_geographic_measurement_004",
+      "kind": "geographic_measurement",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 3.0,
+        "kind": "geographic_measurement",
+        "target": "Norway",
+        "asset_id": null,
+        "anchor_to": null,
+        "role": "explanation",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": "Norway",
+        "label": "2.532 KM",
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "count_up",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_audio_005",
+      "kind": "audio",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.0,
+        "cue": "whoosh",
+        "volume_db": -12.0,
+        "purpose": "Chuyển cảnh từ không gian",
+        "resolved_sfx": "whoosh_transition"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_audio_006",
+      "kind": "audio",
+      "beat_id": "beat_01",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.5,
+        "cue": "border_reveal",
+        "volume_db": -10.0,
+        "purpose": "Hiệu ứng vẽ biên giới Na Uy",
+        "resolved_sfx": "whoosh_transition"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_camera_007",
+      "kind": "camera",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 5.0,
+        "action": "pan",
+        "target": "Geirangerfjord",
+        "duration": 5.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_marker_008",
+      "kind": "marker",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 5.2,
+        "kind": "marker",
+        "target": "Geirangerfjord",
+        "asset_id": null,
+        "anchor_to": null,
+        "role": "orientation",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": null,
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "fade",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 1.5
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_photo_popup_009",
+      "kind": "photo_popup",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 6.5,
+        "kind": "photo_popup",
+        "target": "Geirangerfjord",
+        "asset_id": "geiranger_img",
+        "anchor_to": "Geirangerfjord",
+        "role": "evidence",
+        "presentation": "marker_expansion",
+        "transition_out": "match_cut_to_map",
+        "country": null,
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "slide",
+        "easing": "smoothstep",
+        "mask": "iris",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 3.5,
+        "asset_path": "assets/research/geiranger_img.jpg"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_audio_010",
+      "kind": "audio",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 5.0,
+        "cue": "soft_pop",
+        "volume_db": -14.0,
+        "purpose": "Tiếng đánh dấu vị trí",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_audio_011",
+      "kind": "audio",
+      "beat_id": "beat_02",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 6.5,
+        "cue": "image_reveal",
+        "volume_db": -10.0,
+        "purpose": "Mở rộng ảnh vịnh hẹp",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_camera_012",
+      "kind": "camera",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 10.0,
+        "action": "match_cut",
+        "target": "Oslo",
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_camera_013",
+      "kind": "camera",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 12.0,
+        "action": "pull_back",
+        "target": "Norway",
+        "duration": 3.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_marker_014",
+      "kind": "marker",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 10.2,
+        "kind": "marker",
+        "target": "Oslo",
+        "asset_id": null,
+        "anchor_to": null,
+        "role": "orientation",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": null,
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "fade",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 4.8
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_kinetic_headline_015",
+      "kind": "kinetic_headline",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 11.5,
+        "kind": "kinetic_headline",
+        "target": "Oslo Thủ Đô Na Uy",
+        "asset_id": null,
+        "anchor_to": null,
+        "role": "conclusion",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": null,
+        "label": null,
+        "title": "OSLO - TRÁI TIM PHƯƠNG BẮC",
+        "ratio_label": null,
+        "items": null,
+        "style": "slide",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 3.5
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_audio_016",
+      "kind": "audio",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 10.0,
+        "cue": "data_accent",
+        "volume_db": -12.0,
+        "purpose": "Khớp nối bản đồ",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_audio_017",
+      "kind": "audio",
+      "beat_id": "beat_03",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 11.5,
+        "cue": "impact_low",
+        "volume_db": -8.0,
+        "purpose": "Điểm nhấn kết luận",
+        "resolved_sfx": "impact_low"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    }
+  ],
+  "counts": {
+    "PLANNED": 0,
+    "RESOLVED": 0,
+    "COMPILED": 0,
+    "RENDERED": 17,
+    "SKIPPED": 0,
+    "FAILED": 0
+  },
+  "output": "renders/prototype_3shots.mp4",
+  "output_sha256": "720f7335b6072be0ff4e4891916a4495c4fe48342ff652e4260f538d4a148eaa"
+}

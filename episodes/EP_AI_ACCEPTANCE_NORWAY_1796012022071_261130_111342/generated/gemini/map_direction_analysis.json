@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "script_sha256": "db3a1fc35d49913bd9180372090c19e4eafa5c9d2ab110146a424dfde4d545a7",
+  "provider": "Google Gemini API",
+  "planning_model": "gemini-3.5-flash-lite",
+  "shots": {
+    "SHOT_01": {
+      "projection": "globe",
+      "center_lon": 15.0,
+      "center_lat": 65.0,
+      "globe_radius": 0.41,
+      "framing_start": {
+        "lon_min": -20.0,
+        "lon_max": 50.0,
+        "lat_min": 40.0,
+        "lat_max": 80.0
+      },
+      "framing_end": {
+        "lon_min": 4.0,
+        "lon_max": 31.0,
+        "lat_min": 55.5,
+        "lat_max": 73.5
+      },
+      "camera_motion": "hook_zoom",
+      "panel": {
+        "fullscreen": true
+      }
+    },
+    "SHOT_02": {
+      "projection": "equirectangular",
+      "center_lon": 7.2,
+      "center_lat": 62.1,
+      "globe_radius": 0.41,
+      "framing_start": {
+        "lon_min": 2.0,
+        "lon_max": 12.0,
+        "lat_min": 53.0,
+        "lat_max": 71.0
+      },
+      "framing_end": {
+        "lon_min": 2.45,
+        "lon_max": 12.45,
+        "lat_min": 53.0,
+        "lat_max": 71.0
+      },
+      "camera_motion": "pan",
+      "panel": {
+        "fullscreen": true
+      }
+    },
+    "SHOT_03": {
+      "projection": "equirectangular",
+      "center_lon": 10.7,
+      "center_lat": 60.0,
+      "globe_radius": 0.41,
+      "framing_start": {
+        "lon_min": 5.5,
+        "lon_max": 15.5,
+        "lat_min": 51.0,
+        "lat_max": 69.0
+      },
+      "framing_end": {
+        "lon_min": 4.0,
+        "lon_max": 31.0,
+        "lat_min": 55.5,
+        "lat_max": 73.5
+      },
+      "camera_motion": "pull_out",
+      "panel": {
+        "fullscreen": true
+      }
+    }
+  },
+  "markers": [
+    {
+      "id": "gemini_focal_shot_01",
+      "label": "Norway",
+      "lon": 15.0,
+      "lat": 65.0,
+      "visible_shots": [
+        "SHOT_01"
+      ],
+      "color": [
+        255,
+        206,
+        66
+      ],
+      "label_color": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "id": "gemini_focal_shot_02",
+      "label": "Geirangerfjord",
+      "lon": 7.206,
+      "lat": 62.101,
+      "visible_shots": [
+        "SHOT_02"
+      ],
+      "color": [
+        255,
+        206,
+        66
+      ],
+      "label_color": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "id": "gemini_focal_shot_03",
+      "label": "Oslo",
+      "lon": 10.7522,
+      "lat": 59.9139,
+      "visible_shots": [
+        "SHOT_03"
+      ],
+      "color": [
+        255,
+        206,
+        66
+      ],
+      "label_color": [
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "fact_policy": "camera framing only; sourced geometry required for historical/military claims"
+}

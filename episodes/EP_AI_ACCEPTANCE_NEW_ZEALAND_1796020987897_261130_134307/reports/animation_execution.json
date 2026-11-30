@@ -1,0 +1,456 @@
+{
+  "schema": "vebay.animation-execution.v1",
+  "engine_version": "8.1.0",
+  "director_model": "gemini-3.5-flash",
+  "fallback_used": false,
+  "events": [
+    {
+      "id": "beat_01_country_intro_camera_001",
+      "kind": "camera",
+      "beat_id": "beat_01_country_intro",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.0,
+        "action": "fly_to",
+        "target": "New Zealand Archipelago",
+        "duration": 1.5
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_country_intro_camera_002",
+      "kind": "camera",
+      "beat_id": "beat_01_country_intro",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.5,
+        "action": "hold",
+        "target": "New Zealand Archipelago",
+        "duration": 2.5
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_country_intro_border_trace_003",
+      "kind": "border_trace",
+      "beat_id": "beat_01_country_intro",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.4,
+        "kind": "border_trace",
+        "target": "New Zealand Coastline",
+        "asset_id": null,
+        "anchor_to": null,
+        "role": "orientation",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": "New Zealand Coastline",
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "line_draw",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.2,
+        "duration": 1.4
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_country_intro_flag_territory_004",
+      "kind": "flag_territory",
+      "beat_id": "beat_01_country_intro",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.2,
+        "kind": "flag_territory",
+        "target": "New Zealand Island Territory",
+        "asset_id": "nz_flag",
+        "anchor_to": null,
+        "role": "identity",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": "New Zealand Island",
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "soft_fill",
+        "easing": "smoothstep",
+        "mask": "none",
+        "position": null,
+        "size": null,
+        "stagger": 0.0,
+        "duration": 2.2
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_country_intro_kinetic_headline_005",
+      "kind": "kinetic_headline",
+      "beat_id": "beat_01_country_intro",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.8,
+        "kind": "kinetic_headline",
+        "target": "Header Text",
+        "asset_id": null,
+        "anchor_to": null,
+        "role": "orientation",
+        "presentation": "split_screen_top",
+        "transition_out": "fade_to_map",
+        "country": null,
+        "label": null,
+        "title": "QUỐC ĐẢO PHƯƠNG NAM",
+        "ratio_label": null,
+        "items": null,
+        "style": "slide",
+        "easing": "ease_out",
+        "mask": "none",
+        "position": [
+          0.5,
+          0.22
+        ],
+        "size": [
+          0.8,
+          0.1
+        ],
+        "stagger": 0.0,
+        "duration": 2.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_country_intro_audio_006",
+      "kind": "audio",
+      "beat_id": "beat_01_country_intro",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 0.2,
+        "cue": "whoosh",
+        "volume_db": -12.0,
+        "purpose": "Fly-in satellite view transition accent",
+        "resolved_sfx": "whoosh_transition"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_01_country_intro_audio_007",
+      "kind": "audio",
+      "beat_id": "beat_01_country_intro",
+      "shot_id": "SHOT_01",
+      "payload": {
+        "at": 1.2,
+        "cue": "border_reveal",
+        "volume_db": -10.0,
+        "purpose": "Highlight country boundary line draw",
+        "resolved_sfx": "whoosh_transition"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_southern_alps_camera_008",
+      "kind": "camera",
+      "beat_id": "beat_02_southern_alps",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 4.0,
+        "action": "pan",
+        "target": "South Island Southern Alps",
+        "duration": 3.8
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_southern_alps_marker_009",
+      "kind": "marker",
+      "beat_id": "beat_02_southern_alps",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 4.4,
+        "kind": "marker",
+        "target": "Aoraki Summit",
+        "asset_id": null,
+        "anchor_to": "South Island Southern Alps",
+        "role": "explanation",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": null,
+        "label": "AORAKI 3.724M",
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "tracking_label",
+        "easing": "ease_out",
+        "mask": "none",
+        "position": [
+          0.48,
+          0.62
+        ],
+        "size": [
+          0.35,
+          0.08
+        ],
+        "stagger": 0.0,
+        "duration": 3.2
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_southern_alps_photo_popup_010",
+      "kind": "photo_popup",
+      "beat_id": "beat_02_southern_alps",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 5.4,
+        "kind": "photo_popup",
+        "target": "Aoraki Mountain Visual",
+        "asset_id": "photo_aoraki",
+        "anchor_to": "Aoraki Summit",
+        "role": "evidence",
+        "presentation": "marker_expansion",
+        "transition_out": "match_cut_to_map",
+        "country": null,
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "mask_reveal",
+        "easing": "smoothstep",
+        "mask": "iris",
+        "position": [
+          0.5,
+          0.5
+        ],
+        "size": [
+          0.75,
+          0.55
+        ],
+        "stagger": 0.0,
+        "duration": 2.4,
+        "asset_path": "assets/research/photo_aoraki.jpg"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_southern_alps_audio_011",
+      "kind": "audio",
+      "beat_id": "beat_02_southern_alps",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 4.4,
+        "cue": "soft_pop",
+        "volume_db": -14.0,
+        "purpose": "Marker pin sound on Aoraki summit",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_02_southern_alps_audio_012",
+      "kind": "audio",
+      "beat_id": "beat_02_southern_alps",
+      "shot_id": "SHOT_02",
+      "payload": {
+        "at": 5.4,
+        "cue": "image_reveal",
+        "volume_db": -10.0,
+        "purpose": "Photo expansion accent for Aoraki peak",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_auckland_metropolis_camera_013",
+      "kind": "camera",
+      "beat_id": "beat_03_auckland_metropolis",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 8.0,
+        "action": "match_cut",
+        "target": "Auckland Harbour Isthmus",
+        "duration": 1.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_auckland_metropolis_camera_014",
+      "kind": "camera",
+      "beat_id": "beat_03_auckland_metropolis",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 9.0,
+        "action": "hold",
+        "target": "Auckland City Center",
+        "duration": 3.0
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_auckland_metropolis_marker_015",
+      "kind": "marker",
+      "beat_id": "beat_03_auckland_metropolis",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 8.3,
+        "kind": "marker",
+        "target": "Auckland City Center",
+        "asset_id": null,
+        "anchor_to": "Auckland Harbour Isthmus",
+        "role": "explanation",
+        "presentation": "map_layer",
+        "transition_out": "none",
+        "country": null,
+        "label": "AUCKLAND",
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "tracking_label",
+        "easing": "ease_out",
+        "mask": "none",
+        "position": [
+          0.52,
+          0.42
+        ],
+        "size": [
+          0.3,
+          0.08
+        ],
+        "stagger": 0.0,
+        "duration": 3.2
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_auckland_metropolis_photo_popup_016",
+      "kind": "photo_popup",
+      "beat_id": "beat_03_auckland_metropolis",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 9.0,
+        "kind": "photo_popup",
+        "target": "Auckland Landscape Cutaway",
+        "asset_id": "photo_auckland",
+        "anchor_to": "Auckland City Center",
+        "role": "evidence",
+        "presentation": "full_bleed_cutaway",
+        "transition_out": "hold",
+        "country": null,
+        "label": null,
+        "title": null,
+        "ratio_label": null,
+        "items": null,
+        "style": "mask_reveal",
+        "easing": "smoothstep",
+        "mask": "wipe",
+        "position": [
+          0.5,
+          0.5
+        ],
+        "size": [
+          1.0,
+          1.0
+        ],
+        "stagger": 0.0,
+        "duration": 2.8,
+        "asset_path": "assets/research/photo_auckland.jpg"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_auckland_metropolis_kinetic_headline_017",
+      "kind": "kinetic_headline",
+      "beat_id": "beat_03_auckland_metropolis",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 9.5,
+        "kind": "kinetic_headline",
+        "target": "Auckland Metro Title",
+        "asset_id": null,
+        "anchor_to": null,
+        "role": "conclusion",
+        "presentation": "split_screen_top",
+        "transition_out": "hold",
+        "country": null,
+        "label": null,
+        "title": "ĐÔ THỊ LỚN NHẤT",
+        "ratio_label": null,
+        "items": null,
+        "style": "fade",
+        "easing": "ease_out",
+        "mask": "none",
+        "position": [
+          0.5,
+          0.22
+        ],
+        "size": [
+          0.8,
+          0.1
+        ],
+        "stagger": 0.0,
+        "duration": 2.3
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_auckland_metropolis_audio_018",
+      "kind": "audio",
+      "beat_id": "beat_03_auckland_metropolis",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 8.3,
+        "cue": "soft_pop",
+        "volume_db": -14.0,
+        "purpose": "Marker pin sound on Auckland location",
+        "resolved_sfx": "pop_ui"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    },
+    {
+      "id": "beat_03_auckland_metropolis_audio_019",
+      "kind": "audio",
+      "beat_id": "beat_03_auckland_metropolis",
+      "shot_id": "SHOT_03",
+      "payload": {
+        "at": 9.5,
+        "cue": "impact_low",
+        "volume_db": -8.0,
+        "purpose": "Final conclusion headline punch cue",
+        "resolved_sfx": "impact_low"
+      },
+      "status": "RENDERED",
+      "reason": ""
+    }
+  ],
+  "counts": {
+    "PLANNED": 0,
+    "RESOLVED": 0,
+    "COMPILED": 0,
+    "RENDERED": 19,
+    "SKIPPED": 0,
+    "FAILED": 0
+  },
+  "output": "renders/prototype_3shots.mp4",
+  "output_sha256": "dc9ee61ce78f99cee64610f77adae5eb4a6a32516d32a656c6a3c29568537da6"
+}

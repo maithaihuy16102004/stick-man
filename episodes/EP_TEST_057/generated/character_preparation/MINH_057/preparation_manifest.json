@@ -1,0 +1,587 @@
+{
+  "schema": "vebay.auto-character-prep.v1",
+  "character_id": "MINH_057",
+  "status": "NEEDS_REVIEW",
+  "source_sheet": "D:\\stick-man\\episodes\\EP_TEST_057\\assets\\MINH_057_character_sheet.png",
+  "source_sha256": "2ba6fb3b64ed99cd68145badbe8f6230aa92a32ee52550e9acfd8c91c6e71700",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "provenance": {
+    "source": "user-supplied attachment",
+    "version": "TEST_057_v1",
+    "creation_method": "GPT-generated artwork",
+    "evidence": "user attestation in current request"
+  },
+  "rights": {
+    "copyright_owner": null,
+    "license": null,
+    "commercial_use": null,
+    "internal_preview": true
+  },
+  "poses": [
+    {
+      "pose_id": "pose_01",
+      "source_box": [
+        17,
+        21,
+        423,
+        971
+      ],
+      "source": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_01\\source.png",
+      "pose_label": "UNKNOWN",
+      "view": "UNKNOWN",
+      "anchors": {
+        "root": {
+          "point": [
+            205.0,
+            946.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.72,
+          "method": "silhouette_bottom_center",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "head": {
+          "point": [
+            205.0,
+            153.88
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "neck": {
+          "point": [
+            205.0,
+            295.33
+          ],
+          "space": "source_pixels",
+          "confidence": 0.42,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "hip": {
+          "point": [
+            205.0,
+            587.66
+          ],
+          "space": "source_pixels",
+          "confidence": 0.42,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_shoulder": {
+          "point": [
+            141.16,
+            323.62
+          ],
+          "space": "source_pixels",
+          "confidence": 0.32,
+          "method": "bilateral_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_shoulder": {
+          "point": [
+            268.84,
+            323.62
+          ],
+          "space": "source_pixels",
+          "confidence": 0.32,
+          "method": "bilateral_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_elbow": {
+          "point": [
+            108.58,
+            621.31
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "shoulder_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_elbow": {
+          "point": [
+            257.92,
+            634.81
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "shoulder_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_wrist": {
+          "point": [
+            76.0,
+            919.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.46,
+          "method": "silhouette_upper_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_wrist": {
+          "point": [
+            247.0,
+            946.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.46,
+          "method": "silhouette_upper_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_knee": {
+          "point": [
+            127.5,
+            750.33
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "hip_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_knee": {
+          "point": [
+            294.0,
+            761.33
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "hip_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_ankle": {
+          "point": [
+            50.0,
+            913.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_lower_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_ankle": {
+          "point": [
+            383.0,
+            935.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_lower_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        }
+      },
+      "anchor_review": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_01\\anchor_review.png",
+      "layers": {
+        "head": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_01\\layers\\head.png",
+        "torso": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_01\\layers\\torso.png",
+        "left_arm": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_01\\layers\\left_arm.png",
+        "right_arm": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_01\\layers\\right_arm.png",
+        "left_leg": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_01\\layers\\left_leg.png",
+        "right_leg": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_01\\layers\\right_leg.png"
+      },
+      "status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "pose/view label not machine-verified",
+        "geometric layer masks may cross occluded limbs",
+        "anatomy-prior pivots require visual confirmation"
+      ]
+    },
+    {
+      "pose_id": "pose_02",
+      "source_box": [
+        425,
+        20,
+        1288,
+        995
+      ],
+      "source": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_02\\source.png",
+      "pose_label": "UNKNOWN",
+      "view": "UNKNOWN",
+      "anchors": {
+        "root": {
+          "point": [
+            367.0,
+            971.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.72,
+          "method": "silhouette_bottom_center",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "head": {
+          "point": [
+            367.0,
+            157.88
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "neck": {
+          "point": [
+            367.0,
+            303.08
+          ],
+          "space": "source_pixels",
+          "confidence": 0.42,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "hip": {
+          "point": [
+            367.0,
+            603.16
+          ],
+          "space": "source_pixels",
+          "confidence": 0.42,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_shoulder": {
+          "point": [
+            229.56,
+            332.12
+          ],
+          "space": "source_pixels",
+          "confidence": 0.32,
+          "method": "bilateral_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_shoulder": {
+          "point": [
+            504.44,
+            332.12
+          ],
+          "space": "source_pixels",
+          "confidence": 0.32,
+          "method": "bilateral_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_elbow": {
+          "point": [
+            161.78,
+            649.56
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "shoulder_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_elbow": {
+          "point": [
+            683.22,
+            643.06
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "shoulder_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_wrist": {
+          "point": [
+            94.0,
+            967.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.46,
+          "method": "silhouette_upper_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_wrist": {
+          "point": [
+            862.0,
+            954.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.46,
+          "method": "silhouette_upper_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_knee": {
+          "point": [
+            190.5,
+            769.58
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "hip_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_knee": {
+          "point": [
+            614.5,
+            778.58
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "hip_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_ankle": {
+          "point": [
+            14.0,
+            936.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_lower_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_ankle": {
+          "point": [
+            862.0,
+            954.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_lower_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        }
+      },
+      "anchor_review": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_02\\anchor_review.png",
+      "layers": {
+        "head": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_02\\layers\\head.png",
+        "torso": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_02\\layers\\torso.png",
+        "left_arm": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_02\\layers\\left_arm.png",
+        "right_arm": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_02\\layers\\right_arm.png",
+        "left_leg": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_02\\layers\\left_leg.png",
+        "right_leg": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_02\\layers\\right_leg.png"
+      },
+      "status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "pose/view label not machine-verified",
+        "geometric layer masks may cross occluded limbs",
+        "anatomy-prior pivots require visual confirmation"
+      ]
+    },
+    {
+      "pose_id": "pose_03",
+      "source_box": [
+        1284,
+        368,
+        1518,
+        988
+      ],
+      "source": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_03\\source.png",
+      "pose_label": "UNKNOWN",
+      "view": "UNKNOWN",
+      "anchors": {
+        "root": {
+          "point": [
+            100.0,
+            616.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.72,
+          "method": "silhouette_bottom_center",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "head": {
+          "point": [
+            100.0,
+            101.08
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "neck": {
+          "point": [
+            100.0,
+            193.03
+          ],
+          "space": "source_pixels",
+          "confidence": 0.42,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "hip": {
+          "point": [
+            100.0,
+            383.06
+          ],
+          "space": "source_pixels",
+          "confidence": 0.42,
+          "method": "silhouette_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_shoulder": {
+          "point": [
+            63.2,
+            211.42
+          ],
+          "space": "source_pixels",
+          "confidence": 0.32,
+          "method": "bilateral_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_shoulder": {
+          "point": [
+            136.8,
+            211.42
+          ],
+          "space": "source_pixels",
+          "confidence": 0.32,
+          "method": "bilateral_anatomy_prior",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_elbow": {
+          "point": [
+            37.1,
+            413.71
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "shoulder_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_elbow": {
+          "point": [
+            164.9,
+            401.21
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "shoulder_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_wrist": {
+          "point": [
+            11.0,
+            616.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.46,
+          "method": "silhouette_upper_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_wrist": {
+          "point": [
+            193.0,
+            591.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.46,
+          "method": "silhouette_upper_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_knee": {
+          "point": [
+            55.5,
+            499.53
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "hip_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_knee": {
+          "point": [
+            146.5,
+            487.03
+          ],
+          "space": "source_pixels",
+          "confidence": 0.34,
+          "method": "hip_extremity_midpoint",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "left_ankle": {
+          "point": [
+            11.0,
+            616.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_lower_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        },
+        "right_ankle": {
+          "point": [
+            193.0,
+            591.0
+          ],
+          "space": "source_pixels",
+          "confidence": 0.48,
+          "method": "silhouette_lower_extremity",
+          "verified": false,
+          "status": "NEEDS_REVIEW"
+        }
+      },
+      "anchor_review": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_03\\anchor_review.png",
+      "layers": {
+        "head": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_03\\layers\\head.png",
+        "torso": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_03\\layers\\torso.png",
+        "left_arm": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_03\\layers\\left_arm.png",
+        "right_arm": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_03\\layers\\right_arm.png",
+        "left_leg": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_03\\layers\\left_leg.png",
+        "right_leg": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\character_preparation\\MINH_057\\pose_03\\layers\\right_leg.png"
+      },
+      "status": "NEEDS_REVIEW",
+      "review_reasons": [
+        "pose/view label not machine-verified",
+        "geometric layer masks may cross occluded limbs",
+        "anatomy-prior pivots require visual confirmation"
+      ]
+    }
+  ],
+  "missing_dependencies": [
+    "rights.copyright_owner",
+    "rights.license",
+    "rights.commercial_use"
+  ],
+  "production_eligible": false,
+  "review_checklist": [
+    "confirm identity against source sheet",
+    "label each pose and view",
+    "repair layer masks around occlusions",
+    "place pivots on actual joints",
+    "confirm copyright and commercial-use evidence"
+  ]
+}

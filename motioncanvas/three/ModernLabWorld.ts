@@ -14,10 +14,10 @@ import * as THREE from 'three';
 export class ModernLabWorld {
   public scene: THREE.Scene;
   public camera: THREE.PerspectiveCamera;
-  private robotLegL: THREE.Mesh;
-  private robotLegR: THREE.Mesh;
-  private statusLed1: THREE.PointLight;
-  private statusLed2: THREE.PointLight;
+  private robotLegL!: THREE.Mesh;
+  private robotLegR!: THREE.Mesh;
+  private statusLed1!: THREE.PointLight;
+  private statusLed2!: THREE.PointLight;
   private width: number;
   private height: number;
 

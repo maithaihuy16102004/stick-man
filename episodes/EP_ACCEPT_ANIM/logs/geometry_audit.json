@@ -1,0 +1,36 @@
+{
+  "props": [
+    {
+      "id": "console body",
+      "model": "control_console",
+      "hero": true,
+      "mesh_parts": 16,
+      "missing_material": [],
+      "primitive_hero": false
+    },
+    {
+      "id": "console button",
+      "model": "push_button",
+      "hero": true,
+      "mesh_parts": 4,
+      "missing_material": [],
+      "primitive_hero": false
+    },
+    {
+      "id": "lit display",
+      "model": "display",
+      "hero": true,
+      "mesh_parts": 3,
+      "missing_material": [],
+      "primitive_hero": false
+    },
+    {
+      "id": "reactor column",
+      "model": "reactor",
+      "hero": true,
+      "mesh_parts": 5,
+      "missing_material": [],
+      "primitive_hero": false
+    }
+  ]
+}

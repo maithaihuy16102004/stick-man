@@ -1,0 +1,34 @@
+{
+  "schema": "vebay.asset-usage.v1",
+  "output": "renders/prototype_3shots.mp4",
+  "assets": [
+    {
+      "shot_id": "SHOT_01",
+      "overlay_type": "flag_badge",
+      "asset_id": "nz_flag",
+      "path": "assets/research/nz_flag.png",
+      "exists": true,
+      "sha256": "1243ec576311b9f1cb8937df86804bbea86adcbdf7f354d9c016f7a5cd88e6a8",
+      "status": "RENDERED"
+    },
+    {
+      "shot_id": "SHOT_02",
+      "overlay_type": "reference_photo",
+      "asset_id": "photo_aoraki",
+      "path": "assets/research/photo_aoraki.jpg",
+      "exists": true,
+      "sha256": "40b0181d3ec064670dd53cd3eea9a319b190ca091d05d4e3d238ffbf5f8609cd",
+      "status": "RENDERED"
+    },
+    {
+      "shot_id": "SHOT_03",
+      "overlay_type": "reference_photo",
+      "asset_id": "photo_auckland",
+      "path": "assets/research/photo_auckland.jpg",
+      "exists": true,
+      "sha256": "2a124109a763c8caf860d9621e7c881bb927ba42a22f2e2c5f09cc49ed7bfedd",
+      "status": "RENDERED"
+    }
+  ],
+  "used_count": 3
+}

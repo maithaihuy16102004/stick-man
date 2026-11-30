@@ -1,0 +1,10 @@
+{
+  "schema": "vebay.original-bgm.v1",
+  "path": "audio/bgm_documentary_original.wav",
+  "generator": "engine.original_bgm.generate_documentary_bed",
+  "license": "ORIGINAL",
+  "seed": 1063419543,
+  "duration_seconds": 15.0,
+  "sample_rate": 48000,
+  "sha256": "de904eec1bc3f4bee8ec515d62775e458d3407e2817f8776ae0c9b04eaeeb1cb"
+}

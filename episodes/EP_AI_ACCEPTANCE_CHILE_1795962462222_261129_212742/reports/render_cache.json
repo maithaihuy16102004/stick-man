@@ -1,0 +1,9 @@
+{
+  "schema": "vebay.render-cache.v1",
+  "signature": "3ec225ef24aafca016f7e606901ce7682413cfe2b63bb72802ab5cfad6bfb171",
+  "cache_hit": false,
+  "cache_miss": true,
+  "renderer_entry_point": "engine.production_pipeline.render",
+  "status": "FRAMES_READY",
+  "frames": 419
+}

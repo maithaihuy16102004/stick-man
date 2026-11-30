@@ -1,0 +1,46 @@
+{
+  "mode": "nasa_raster",
+  "render_source": "PIL raster compositor",
+  "blender_map_geometry": false,
+  "projection": "equirectangular",
+  "raster_path": "D:\\stick-man\\episodes\\EP_GREENLAND_EDIT_ACCEPTANCE\\assets\\nasa\\regional_proxy.png",
+  "dataset": {
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+    "credit_line": "NASA Earth Observatory",
+    "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+    "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+  },
+  "framing": {
+    "lon_min": -48.89711934156379,
+    "lon_max": -39.96570644718793,
+    "lat_min": 65.06096631611035,
+    "lat_max": 80.93903368388965
+  },
+  "size": [
+    720,
+    1280
+  ],
+  "routes": [],
+  "control_zones": [],
+  "countries_drawn": [
+    {
+      "name": "Greenland",
+      "adm0_a3": "GRL",
+      "filled": true,
+      "flag_clipped": false,
+      "flag_reveal_t": null
+    }
+  ],
+  "territory_spreads": [],
+  "military_assets": [],
+  "front_lines": [],
+  "events": [
+    "projection_reveal"
+  ],
+  "labels_drawn": [
+    "DẢI BĂNG"
+  ],
+  "attribution": "",
+  "rectangular_cards": false,
+  "composition_id": "ice_sheet_event"
+}

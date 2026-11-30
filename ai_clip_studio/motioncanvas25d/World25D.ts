@@ -227,7 +227,7 @@ export class World25D {
         }
         // smoothstep easing, not linear: the camera must ease in/out
         const raw = (t - a.t) / Math.max(b.t - a.t, 1e-6);
-        const k = raw * raw * (3 - 2 * raw);
+        const k = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
         const lerp = (u: number, v: number) => u + (v - u) * k;
         this.camera.position.set(
           lerp(a.position[0], b.position[0]),

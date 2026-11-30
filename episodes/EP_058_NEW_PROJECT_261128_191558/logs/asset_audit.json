@@ -1,0 +1,116 @@
+{
+  "episode_id": "EP_058_NEW_PROJECT_261128_191558",
+  "duration_seconds": 60.0,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "rows": [
+    {
+      "shot": "SHOT_01",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    },
+    {
+      "shot": "SHOT_02",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    },
+    {
+      "shot": "SHOT_03",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    },
+    {
+      "shot": "SHOT_04",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    },
+    {
+      "shot": "SHOT_05",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    },
+    {
+      "shot": "SHOT_06",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    },
+    {
+      "shot": "SHOT_07",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    },
+    {
+      "shot": "SHOT_08",
+      "script": true,
+      "voice": true,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "map_studio_stage",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    }
+  ],
+  "continuity": [],
+  "bgm": null
+}

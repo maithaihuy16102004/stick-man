@@ -1,0 +1,207 @@
+{
+  "episode_id": "EP_AUTO_MEDIA_ACCEPTANCE_261127_191314",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "total_frames": 300,
+  "scene": {
+    "type": "void_stage_explainer"
+  },
+  "shots": [
+    {
+      "id": "SHOT_01",
+      "start_frame": 0,
+      "end_frame": 150,
+      "voice": "Minh nhìn thấy chiếc vali bất ngờ lăn nhanh xuống dốc.",
+      "visual": "Minh hoảng hốt chạy theo, tăng tốc và lao về phía chiếc vali.",
+      "popup": "",
+      "sfx": [
+        "AUTO_SHOT_01_movement_bf8243",
+        "AUTO_SHOT_01_surprise_1d4bc2"
+      ],
+      "motion_rule": "acting_keyposes",
+      "camera_rule": "purposeful_tracking",
+      "scene_type": "void_stage_explainer",
+      "characters": [],
+      "overlays": [
+        {
+          "type": "meme_asset",
+          "path": "assets/memes/meme_e79885f8e7b3.png",
+          "label": "meme:surprise",
+          "delay": 0.46,
+          "reveal": 0.12,
+          "width": 0.28,
+          "x": 0.76,
+          "y": 0.24
+        }
+      ],
+      "camera": {},
+      "actions": {},
+      "media_labels": [
+        "sfx:movement",
+        "sfx:surprise",
+        "meme:surprise"
+      ]
+    },
+    {
+      "id": "SHOT_02",
+      "start_frame": 150,
+      "end_frame": 300,
+      "voice": "Chiếc vali va chạm vỉa hè, Minh ngã rồi đứng dậy ngơ ngác.",
+      "visual": "Vali dừng gấp, Minh lấy lại thăng bằng và bối rối.",
+      "popup": "",
+      "sfx": [
+        "AUTO_SHOT_02_impact_d52b89",
+        "AUTO_SHOT_02_awkward_93d6f4"
+      ],
+      "motion_rule": "recovery",
+      "camera_rule": "reaction_closeup",
+      "scene_type": "void_stage_explainer",
+      "characters": [],
+      "overlays": [
+        {
+          "type": "meme_asset",
+          "path": "assets/memes/meme_8e8c30b9de3e.png",
+          "label": "meme:impact",
+          "delay": 0.46,
+          "reveal": 0.12,
+          "width": 0.28,
+          "x": 0.76,
+          "y": 0.24
+        }
+      ],
+      "camera": {},
+      "actions": {},
+      "media_labels": [
+        "sfx:impact",
+        "sfx:awkward",
+        "meme:impact"
+      ]
+    }
+  ],
+  "characters": {},
+  "pose_library": {},
+  "audio": {
+    "sfx_offsets": {
+      "SHOT_01": {
+        "AUTO_SHOT_01_movement_bf8243": 2.4,
+        "AUTO_SHOT_01_surprise_1d4bc2": 3.3
+      },
+      "SHOT_02": {
+        "AUTO_SHOT_02_impact_d52b89": 2.4,
+        "AUTO_SHOT_02_awkward_93d6f4": 3.3
+      }
+    }
+  },
+  "render_scale": 50,
+  "quality_profile": {
+    "version": "2.3.0",
+    "character": {
+      "stroke_width_ratio": 0.042,
+      "joint_cap_rounding": true,
+      "contact_shadow_alpha": 135,
+      "contact_shadow_blur_divisor": 16,
+      "contact_shadow_width_ratio": 0.44,
+      "default_ink": [
+        19,
+        17,
+        19
+      ],
+      "head_torso_gap_ratio": 0.035,
+      "preserve_identity_colors": true
+    },
+    "animation": {
+      "disable_alpha_ghosting": true,
+      "transition_window": 0.08,
+      "anticipation_squash": 0.07,
+      "follow_through_stretch": 0.05,
+      "idle_breath_amp": 0.015,
+      "idle_breath_hz": 0.85,
+      "idle_head_nod_deg": 1.6,
+      "blink_interval_sec": 3.4,
+      "blink_duration_sec": 0.14,
+      "walk_cycle_hz": 2.1,
+      "walk_bob_ratio": 0.016,
+      "walk_stride_ratio": 0.18,
+      "walk_arm_swing_deg": 28.0,
+      "walk_lean_deg": 5.5,
+      "body_lean_max_deg": 11.0,
+      "facial_lip_sync": true,
+      "eye_tracking": true,
+      "foot_locking": true
+    },
+    "cinematography": {
+      "default_lens": 34.0,
+      "micro_breath_amp": 0.008,
+      "safe_margin_top": 0.08,
+      "safe_margin_bottom": 0.12,
+      "allow_auto_reaction_framing": true
+    },
+    "environment": {
+      "floor_seams": true,
+      "foreground_framing": true,
+      "bevel_ratio": 0.025,
+      "bevel_segments": 3
+    },
+    "lighting": {
+      "character_tint_max_gain": 0.32,
+      "rim_light_boost": 1.15,
+      "ambient_occlusion": true,
+      "soft_shadows": true
+    },
+    "material": {
+      "default_roughness": 0.55,
+      "metal_roughness": 0.28,
+      "noise_bump_strength": 0.09,
+      "emission_bloom_threshold": 0.85,
+      "emission_bloom_radius": 14,
+      "emission_bloom_intensity": 0.28
+    },
+    "motion_graphics": {
+      "min_contrast_ratio": 4.5,
+      "popup_top_default": 0.1,
+      "popup_bg_alpha": 225,
+      "popup_border_color": [
+        91,
+        239,
+        235,
+        220
+      ],
+      "popup_text_color": [
+        255,
+        245,
+        210
+      ],
+      "popup_stroke_width": 3,
+      "popup_stroke_color": [
+        8,
+        14,
+        22,
+        240
+      ],
+      "popup_shadow_offset": [
+        0,
+        4
+      ],
+      "kinetic_overshoot": 1.08
+    },
+    "audio": {
+      "sfx_volume": 0.68,
+      "bgm_gain_db_default": -22.0,
+      "duck_threshold": 0.018,
+      "duck_ratio": 8.0,
+      "duck_attack_ms": 20.0,
+      "duck_release_ms": 280.0,
+      "limiter_ceiling": 0.92
+    },
+    "rendering": {
+      "video_codec": "libx264",
+      "crf": 20,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "160k",
+      "eevee_samples": 32
+    }
+  }
+}

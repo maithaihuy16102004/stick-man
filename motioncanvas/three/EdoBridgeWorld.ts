@@ -18,10 +18,10 @@ export class EdoBridgeWorld {
   public foregroundElements: THREE.Object3D[] = [];
   public hasForegroundLayer = true;
   private originalVisibilities: Map<THREE.Object3D, boolean> = new Map();
-  private rainParticles: THREE.Points;
-  private waterMesh: THREE.Mesh;
-  private brokenPlank: THREE.Mesh;
-  public fallingSandalMesh: THREE.Mesh;
+  private rainParticles!: THREE.Points;
+  private waterMesh!: THREE.Mesh;
+  private brokenPlank!: THREE.Mesh;
+  public fallingSandalMesh!: THREE.Mesh;
   private width: number;
   private height: number;
 

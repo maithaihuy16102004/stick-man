@@ -215,25 +215,27 @@ export class CrowdField extends Node {
   private getCitizenPosition(cit: CitizenEntity, t: number): [number, number, number] {
     const px = this.pillarPos[0];
     const pz = this.pillarPos[2];
-
-    if (t < 5.5) {
-      // Phase 1: Unhurried passing
-      return [cit.base_x, 0.0, cit.base_z];
-    } else if (t < 11.12) {
-      // Phase 2: Noticing / slowing down
-      return [cit.base_x, 0.0, cit.base_z];
-    } else if (t < 15.5) {
-      // Phase 3: Surging / converging toward pillar
-      const alpha = Math.min(1.0, (t - 11.12) / 3.5);
-      const ease = alpha * alpha * (3 - 2 * alpha);
-      const targetX = px + (cit.base_x - px) * 0.45;
-      const targetZ = pz + (cit.base_z - pz) * 0.45;
-      return [cit.base_x + (targetX - cit.base_x) * ease, 0.0, cit.base_z + (targetZ - cit.base_z) * ease];
-    } else {
-      // Phase 4-6: Clustered around pillar
-      const targetX = px + (cit.base_x - px) * 0.40;
-      const targetZ = pz + (cit.base_z - pz) * 0.40;
-      return [targetX, 0.0, targetZ];
+    let stateIndex = 0;
+    for (let index = 0; index < this.states.length; index++) {
+      if (this.states[index].t_start <= t) stateIndex = index;
     }
+    const current = this.states[stateIndex];
+    const previous = this.states[Math.max(0, stateIndex - 1)];
+    const positionAtRadius = (radius: number) => {
+      const dx = cit.base_x - px;
+      const dz = cit.base_z - pz;
+      const distance = Math.max(.001, Math.hypot(dx, dz));
+      const variation = .82 + ((cit.id.charCodeAt(cit.id.length - 1) || 0) % 7) * .045;
+      return [px + dx / distance * radius * variation, pz + dz / distance * radius * variation] as const;
+    };
+    const from = stateIndex === 0 ? [cit.base_x, cit.base_z] as const : positionAtRadius(previous.cluster_radius);
+    const to = current.state === 'PASSING'
+      ? [cit.base_x, cit.base_z] as const
+      : positionAtRadius(current.cluster_radius);
+    const transition = stateIndex === 0 ? 1 : Math.max(0, Math.min(1, (t - current.t_start) / 1.25));
+    const eased = transition * transition * (3 - 2 * transition);
+    const energy = /SURGING|EXCITED|CHEER/.test(current.state) ? .035 : .012;
+    const bob = Math.sin(t * 5.5 + cit.base_x * 1.7) * energy;
+    return [from[0] + (to[0] - from[0]) * eased, bob, from[1] + (to[1] - from[1]) * eased];
   }
 }

@@ -1,0 +1,8 @@
+# VEBAY production Python runtime — Python 3.12.x
+numpy==2.2.6
+Pillow==11.3.0
+fastapi==0.162.1
+uvicorn==0.54.0
+pydantic==2.14.3
+websockets==15.0.1
+vieneu==3.8.3

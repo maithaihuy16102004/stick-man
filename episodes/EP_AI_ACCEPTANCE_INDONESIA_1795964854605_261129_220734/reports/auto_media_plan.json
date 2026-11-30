@@ -1,0 +1,83 @@
+{
+  "episode_id": "EP_AI_ACCEPTANCE_INDONESIA_1795964854605_261129_220734",
+  "status": "READY",
+  "shots": [
+    {
+      "shot": "SHOT_01",
+      "intents": [
+        "movement",
+        "reveal",
+        "bounce"
+      ],
+      "labels": [
+        "sfx:movement",
+        "sfx:reveal"
+      ],
+      "assets": [
+        {
+          "label": "sfx:movement",
+          "asset_id": "sfx_ebe85abf8243",
+          "path": "audio/sfx/AUTO_SHOT_01_movement_bf8243.wav",
+          "offset_sec": 2.4
+        },
+        {
+          "label": "sfx:reveal",
+          "asset_id": "sfx_ac5c6a1dff2a",
+          "path": "audio/sfx/AUTO_SHOT_01_reveal_1dff2a.wav",
+          "offset_sec": 3.3
+        }
+      ]
+    },
+    {
+      "shot": "SHOT_02",
+      "intents": [
+        "movement",
+        "reveal"
+      ],
+      "labels": [
+        "sfx:movement",
+        "sfx:reveal"
+      ],
+      "assets": [
+        {
+          "label": "sfx:movement",
+          "asset_id": "sfx_d832e59c935a",
+          "path": "audio/sfx/AUTO_SHOT_02_movement_9c935a.wav",
+          "offset_sec": 2.4
+        },
+        {
+          "label": "sfx:reveal",
+          "asset_id": "sfx_ee5ecee21e5a",
+          "path": "audio/sfx/AUTO_SHOT_02_reveal_e21e5a.wav",
+          "offset_sec": 3.3
+        }
+      ]
+    },
+    {
+      "shot": "SHOT_03",
+      "intents": [
+        "reveal",
+        "bounce"
+      ],
+      "labels": [
+        "sfx:reveal",
+        "sfx:bounce"
+      ],
+      "assets": [
+        {
+          "label": "sfx:reveal",
+          "asset_id": "sfx_5f00b5712890",
+          "path": "audio/sfx/AUTO_SHOT_03_reveal_712890.wav",
+          "offset_sec": 2.4
+        },
+        {
+          "label": "sfx:bounce",
+          "asset_id": "sfx_2aaba3697960",
+          "path": "audio/sfx/AUTO_SHOT_03_bounce_697960.wav",
+          "offset_sec": 3.3
+        }
+      ]
+    }
+  ],
+  "missing_labels": []
+}

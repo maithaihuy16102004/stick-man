@@ -1,0 +1,112 @@
+{
+  "schema": "vebay.research-report.v1",
+  "director_model": "gemini-flash-lite-latest",
+  "fallback_used": false,
+  "assets": [
+    {
+      "id": "ast_normandy_map",
+      "status": "READY",
+      "kind": "boundary",
+      "required": true,
+      "path": "assets/natural_earth/ne_10m_admin_0_countries.geojson",
+      "provider": "natural_earth",
+      "license": "Public domain",
+      "page_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson"
+    },
+    {
+      "id": "ast_dday_archive",
+      "status": "READY",
+      "required": true,
+      "path": "assets/research/ast_dday_archive.jpg",
+      "query": "Normandy landing historical archive D-Day 1944",
+      "file": "candidate_e5b32b83e638cfd2.jpg",
+      "provider": "commons",
+      "title": "File:D-day Normandy Nara 26-G-2343.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/D-day_Normandy_Nara_26-G-2343.jpg/1920px-D-day_Normandy_Nara_26-G-2343.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page_url": "https://commons.wikimedia.org/wiki/File:D-day_Normandy_Nara_26-G-2343.jpg",
+      "width": 1600,
+      "height": 1268,
+      "license": "Public domain",
+      "author": "Chief Photographer's Mate (CPHOM) Robert F. Sargent, U.S. Coast Guard",
+      "sha256": "834b4118d1c07a3e34dedba51f56cba1c6c68e4938db42279f7455a48f75859d",
+      "fetched_at": "2026-11-30T11:36:37",
+      "selection": {
+        "selected_index": 2,
+        "reason": "Candidate 2 depicts iconic historical archival footage of troops landing on the beaches of Normandy during D-Day (1944), directly matching the spoken term 'bờ biển' (coastline/beach). It is watermark-free, highly relevant, and suitable for a 9:16 crop.",
+        "watermark_free": true,
+        "exact_entity_match": true,
+        "crop_anchor": [
+          1.0,
+          1.0
+        ],
+        "presentation": "full_bleed_cutaway",
+        "model_used": "gemini-3.5-flash-lite",
+        "failed_models": [],
+        "provider": "gemini_vision",
+        "model": "gemini-3.5-flash-lite",
+        "candidate_count": 4,
+        "candidates": [
+          {
+            "title": "File:80-G-235595 - Inspecting bombardment damage, Normandy (June 1944).jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:80-G-235595_-_Inspecting_bombardment_damage,_Normandy_(June_1944).jpg",
+            "license": "Public domain",
+            "width": 1600,
+            "height": 1291,
+            "sha256": "8c227243844e6a8d46b90a77f4c1811d24498e509c6c674a371e8bbf45dd59cf"
+          },
+          {
+            "title": "File:D-Day 70th anniversary 140529-F-YC884-052.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:D-Day_70th_anniversary_140529-F-YC884-052.jpg",
+            "license": "Public domain",
+            "width": 1600,
+            "height": 736,
+            "sha256": "3de54cdd399354fb9dd7b7b6118e4c8bf3657ca78d48e749dbc68781a8ddfc5b"
+          },
+          {
+            "title": "File:D-day Normandy Nara 26-G-2343.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:D-day_Normandy_Nara_26-G-2343.jpg",
+            "license": "Public domain",
+            "width": 1600,
+            "height": 1268,
+            "sha256": "834b4118d1c07a3e34dedba51f56cba1c6c68e4938db42279f7455a48f75859d"
+          },
+          {
+            "title": "File:'D-Day' Normandy Landings, 6 June 1944 (42410920432).jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:%27D-Day%27_Normandy_Landings,_6_June_1944_(42410920432).jpg",
+            "license": "CC BY 2.0",
+            "width": 1600,
+            "height": 789,
+            "sha256": "13b3dc2422fb149f4540d95e476db7c889efe9fc6ba68cbe4b7539848d07252d"
+          }
+        ]
+      }
+    }
+  ],
+  "playwright_discovery": {
+    "status": "COMPLETE",
+    "browser": "chrome.exe",
+    "schema": "vebay.playwright-discovery.v1",
+    "results": [
+      {
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+        "status": "OK",
+        "httpStatus": 200,
+        "title": "",
+        "canonical": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+        "description": "",
+        "image": "",
+        "robots": ""
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:D-day_Normandy_Nara_26-G-2343.jpg",
+        "status": "HTTP_ERROR",
+        "httpStatus": 403,
+        "title": "Wikimedia Error",
+        "canonical": "https://commons.wikimedia.org/wiki/File:D-day_Normandy_Nara_26-G-2343.jpg",
+        "description": "",
+        "image": "",
+        "robots": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "SHOT_01",
+    "scene_type": "science_laboratory",
+    "start_frame": 0,
+    "end_frame": 420,
+    "camera": {},
+    "actions": {
+      "ACTOR_A": [
+        {
+          "at": 0.0,
+          "action": "idle",
+          "world": [
+            -1.95,
+            -1.55,
+            0
+          ]
+        },
+        {
+          "at": 0.12,
+          "action": "walk",
+          "world": [
+            -1.95,
+            -1.55,
+            0
+          ]
+        },
+        {
+          "at": 0.34,
+          "action": "look",
+          "world": [
+            -0.56,
+            -0.95,
+            0
+          ],
+          "target": "console button"
+        },
+        {
+          "at": 0.48,
+          "action": "reach",
+          "world": [
+            -0.56,
+            -0.95,
+            0
+          ],
+          "target": "console button"
+        },
+        {
+          "at": 0.58,
+          "action": "press",
+          "world": [
+            -0.56,
+            -0.95,
+            0
+          ],
+          "target": "console button",
+          "interaction": "press"
+        },
+        {
+          "at": 0.72,
+          "action": "react",
+          "world": [
+            -0.56,
+            -0.95,
+            0
+          ],
+          "target": "lit display"
+        },
+        {
+          "at": 0.86,
+          "action": "recover",
+          "world": [
+            -0.56,
+            -0.95,
+            0
+          ],
+          "target": "lit display"
+        }
+      ]
+    },
+    "voice": "Áp suất đang giảm mạnh. Hãy kiểm tra bảng điều khiển, vươn tay nhấn nút kích hoạt và xem toàn bộ hệ thống phản ứng ngay lập tức!"
+  }
+]

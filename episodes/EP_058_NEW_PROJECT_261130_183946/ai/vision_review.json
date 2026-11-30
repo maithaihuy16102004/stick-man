@@ -1,0 +1,62 @@
+{
+  "schema": "vebay.vision-review-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "video_sha256": "be22ed9df090f7d6508971196df29e7670321d3f66d0aac3a9d56b6b7827e80f",
+  "contact_sheet_sha256": "df6e36bfee4f5fb42b6d762baa985aa24144c8b50cf6baea318281806d7e9bca",
+  "review_sampling_fps": 1.0,
+  "failed_models": [],
+  "usage": {
+    "promptTokenCount": 10829,
+    "candidatesTokenCount": 462,
+    "totalTokenCount": 11291,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 5460
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 998
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 4371
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "review": {
+    "schema_version": "vebay.vision-review.v1",
+    "verdict": "IMPROVED_NOT_RELEASE_READY",
+    "strongest_improvement": "Successfully incorporated the required D-Day archive photo at 00:27 with clear thematic relevance to the Normandy beachhead defenses.",
+    "highest_priority_fix": "Eliminate long periods of static map compositions (e.g., between 00:13 and 00:20, and 00:35 to 00:42) by introducing dynamic camera zooms, panning, or secondary visual markers to maintain viewer engagement.",
+    "issues": [
+      {
+        "category": "unmotivated_empty_hold",
+        "severity": "medium",
+        "timestamp_start": 13.0,
+        "timestamp_end": 20.0,
+        "evidence": "Extended static overhead map view of the English Channel with minimal camera movement or visual variation for 7 seconds.",
+        "recommendation": "Add subtle push-in camera motion or animate tactical overlay lines to match the naval deployment narration."
+      },
+      {
+        "category": "slideshow_composition",
+        "severity": "high",
+        "timestamp_start": 35.0,
+        "timestamp_end": 42.0,
+        "evidence": "Static map frame persists with minimal action while narration discusses establishing beachheads across five sectors.",
+        "recommendation": "Synchronize individual sector pins flashing or expanding sequentially to match the spoken list of beachheads."
+      },
+      {
+        "category": "weak_visual_explanation",
+        "severity": "low",
+        "timestamp_start": 52.0,
+        "timestamp_end": 60.0,
+        "evidence": "Final sequence relies on a generic frontline label without illustrating the broader strategic breakout into Western Europe.",
+        "recommendation": "Introduce a concluding regional push arrow or expanding front boundary to visually underscore the opening of the new campaign front."
+      }
+    ]
+  }
+}

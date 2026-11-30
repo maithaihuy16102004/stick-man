@@ -1,0 +1,596 @@
+{
+  "auto_generate_assets": true,
+  "character_render_mode": "DISABLED",
+  "render_pipeline": "NASA_MAP_ONLY",
+  "content_style": {
+    "tone": "comedy",
+    "distribution": "viral_short",
+    "pacing": "fast",
+    "reaction_emphasis": true,
+    "meme_timing": true
+  },
+  "scene": {
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "globe",
+          "center_lon": 174.8859,
+          "center_lat": -40.9006,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 130.0,
+            "lon_max": 180.0,
+            "lat_min": -60.0,
+            "lat_max": -10.0
+          },
+          "framing_end": {
+            "lon_min": 158.0,
+            "lon_max": 177.0,
+            "lat_min": -47.6,
+            "lat_max": -32.4
+          },
+          "camera_motion": "hook_zoom",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 0.0,
+              "action": "fly_to",
+              "target": "New Zealand Archipelago",
+              "duration": 1.5
+            },
+            {
+              "at": 1.5,
+              "action": "hold",
+              "target": "New Zealand Archipelago",
+              "duration": 2.5
+            }
+          ],
+          "globe_radius_start": 0.34,
+          "globe_radius_end": 1.05,
+          "center_lon_start": 129.8859,
+          "center_lon_end": 174.8859,
+          "center_lat_start": -45.0,
+          "center_lat_end": -40.9006,
+          "globe_to_map_start": 0.2875,
+          "globe_to_map_end": 0.39249999999999996
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": 170.1413,
+          "center_lat": -43.5951,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 165.0,
+            "lon_max": 175.0,
+            "lat_min": -52.5,
+            "lat_max": -34.5
+          },
+          "framing_end": {
+            "lon_min": 168.55,
+            "lon_max": 177.95,
+            "lat_min": -51.96,
+            "lat_max": -35.04
+          },
+          "camera_motion": "track",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 4.0,
+              "action": "pan",
+              "target": "South Island Southern Alps",
+              "duration": 3.8
+            }
+          ]
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "center_lon": 174.76329999999996,
+          "center_lat": -36.8485,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 170.0,
+            "lon_max": 180.0,
+            "lat_min": -46.0,
+            "lat_max": -28.0
+          },
+          "framing_end": {
+            "lon_min": 169.75,
+            "lon_max": 179.75,
+            "lat_min": -46.0,
+            "lat_max": -28.0
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 8.0,
+              "action": "match_cut",
+              "target": "Auckland Harbour Isthmus",
+              "duration": 1.0
+            },
+            {
+              "at": 9.0,
+              "action": "hold",
+              "target": "Auckland City Center",
+              "duration": 3.0
+            }
+          ]
+        }
+      },
+      "markers": [
+        {
+          "id": "gemini_focal_shot_01",
+          "label": "New Zealand",
+          "lon": 174.8859,
+          "lat": -40.9006,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_02",
+          "reveal_start": 0.050000000000000044,
+          "reveal_end": 0.98,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_02",
+          "label": "Aoraki",
+          "lon": 170.1413,
+          "lat": -43.5951,
+          "visible_shots": [
+            "SHOT_02"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_02",
+          "reveal_start": 0.0,
+          "reveal_end": 0.98,
+          "director_reveal_assigned": true,
+          "label_hide_after": 0.3500000000000001
+        },
+        {
+          "id": "gemini_focal_shot_03",
+          "label": "Auckland",
+          "lon": 174.76329999999996,
+          "lat": -36.8485,
+          "visible_shots": [
+            "SHOT_03"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_03",
+          "reveal_start": 0.0,
+          "reveal_end": 0.98,
+          "director_reveal_assigned": true,
+          "label_hide_after": 0.2750000000000002
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 1.02,
+        "contrast": 1.06,
+        "brightness": 1.09,
+        "shadow_gamma": 0.82
+      },
+      "countries": [
+        {
+          "name": "New Zealand",
+          "color": [
+            110,
+            162,
+            147
+          ],
+          "alpha": 74,
+          "border_color": [
+            255,
+            236,
+            172
+          ],
+          "border_alpha": 245,
+          "border_width": 4,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "focus_dim_alpha": 30,
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.0,
+          "reveal_end": 0.375,
+          "border_reveal": true,
+          "fill_reveal": true,
+          "flag_path": "assets/research/nz_flag.png",
+          "flag_sha256": "1243ec576311b9f1cb8937df86804bbea86adcbdf7f354d9c016f7a5cd88e6a8",
+          "flag_license": "Public domain",
+          "flag_source_url": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg",
+          "flag_alpha": 176,
+          "flag_scale_mode": "contain"
+        },
+        {
+          "name": "New Zealand Coastline",
+          "color": [
+            95,
+            136,
+            117
+          ],
+          "alpha": 74,
+          "border_color": [
+            255,
+            236,
+            172
+          ],
+          "border_alpha": 245,
+          "border_width": 4,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "focus_dim_alpha": 30,
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.125,
+          "reveal_end": 0.5,
+          "border_reveal": true,
+          "fill_reveal": false
+        },
+        {
+          "name": "New Zealand Island",
+          "color": [
+            116,
+            129,
+            174
+          ],
+          "alpha": 74,
+          "border_color": [
+            255,
+            236,
+            172
+          ],
+          "border_alpha": 245,
+          "border_width": 4,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "focus_dim_alpha": 30,
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.3,
+          "reveal_end": 0.8500000000000001,
+          "flag_path": "assets/research/nz_flag.png",
+          "flag_sha256": "1243ec576311b9f1cb8937df86804bbea86adcbdf7f354d9c016f7a5cd88e6a8",
+          "flag_license": "Public domain",
+          "flag_source_url": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg",
+          "flag_alpha": 176,
+          "flag_scale_mode": "contain",
+          "border_reveal": true,
+          "fill_reveal": true
+        }
+      ],
+      "render_size": [
+        1080,
+        1920
+      ]
+    }
+  },
+  "map_direction_plan": {
+    "schema_version": 2,
+    "script_sha256": "68d4b2d225b3cbd96df74817da12d626dc808e99bcd02a77718a73127dadc1b3",
+    "provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "shots": {
+      "SHOT_01": {
+        "projection": "globe",
+        "center_lon": 174.8859,
+        "center_lat": -40.9006,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 130.0,
+          "lon_max": 180.0,
+          "lat_min": -60.0,
+          "lat_max": -10.0
+        },
+        "framing_end": {
+          "lon_min": 155.0,
+          "lon_max": 180.0,
+          "lat_min": -50.0,
+          "lat_max": -30.0
+        },
+        "camera_motion": "hook_zoom",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_02": {
+        "projection": "equirectangular",
+        "center_lon": 170.1413,
+        "center_lat": -43.5951,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 165.0,
+          "lon_max": 175.0,
+          "lat_min": -52.5,
+          "lat_max": -34.5
+        },
+        "framing_end": {
+          "lon_min": 165.45,
+          "lon_max": 175.45,
+          "lat_min": -52.5,
+          "lat_max": -34.5
+        },
+        "camera_motion": "track",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_03": {
+        "projection": "equirectangular",
+        "center_lon": 174.76329999999996,
+        "center_lat": -36.8485,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 170.0,
+          "lon_max": 180.0,
+          "lat_min": -46.0,
+          "lat_max": -28.0
+        },
+        "framing_end": {
+          "lon_min": 169.75,
+          "lon_max": 179.75,
+          "lat_min": -46.0,
+          "lat_max": -28.0
+        },
+        "camera_motion": "push_in",
+        "panel": {
+          "fullscreen": true
+        }
+      }
+    },
+    "markers": [
+      {
+        "id": "gemini_focal_shot_01",
+        "label": "New Zealand",
+        "lon": 174.8859,
+        "lat": -40.9006,
+        "visible_shots": [
+          "SHOT_01"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_02",
+        "label": "Aoraki",
+        "lon": 170.1413,
+        "lat": -43.5951,
+        "visible_shots": [
+          "SHOT_02"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_03",
+        "label": "Auckland",
+        "lon": 174.76329999999996,
+        "lat": -36.8485,
+        "visible_shots": [
+          "SHOT_03"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "fact_policy": "camera framing only; sourced geometry required for historical/military claims"
+  },
+  "audio": {
+    "sfx_offsets": {
+      "SHOT_01": {
+        "whoosh_transition": 1.2
+      },
+      "SHOT_02": {
+        "pop_ui": 1.4000000000000004
+      },
+      "SHOT_03": {
+        "impact_low": 1.5,
+        "pop_ui": 0.3000000000000007
+      }
+    },
+    "bgm": "audio/bgm_documentary_original.wav",
+    "bgm_gain_db": -23.0
+  },
+  "overlays": {
+    "SHOT_01": [
+      {
+        "type": "flag_badge",
+        "path": "assets/research/nz_flag.png",
+        "asset_id": "nz_flag",
+        "label": "NEW ZEALAND",
+        "x": 0.5,
+        "y": 0.12,
+        "width": 0.23,
+        "delay": 0.25,
+        "end": 0.98,
+        "reveal": 0.18,
+        "easing": "back"
+      },
+      {
+        "type": "kinetic_headline",
+        "text": "QUỐC ĐẢO PHƯƠNG NAM",
+        "accent_words": [
+          3
+        ],
+        "delay": 0.45,
+        "end": 0.95,
+        "reveal": 0.22,
+        "easing": "ease_out",
+        "mask": "none",
+        "stagger": 0.0,
+        "font_ratio": 0.068,
+        "top": 0.135
+      }
+    ],
+    "SHOT_02": [
+      {
+        "type": "reference_photo",
+        "path": "assets/research/photo_aoraki.jpg",
+        "asset_id": "photo_aoraki",
+        "caption": "AORAKI",
+        "credit": "CC0",
+        "draw_credit": false,
+        "width": 1.0,
+        "height": 1.0,
+        "fit_mode": "cover",
+        "presentation": "full_bleed_cutaway",
+        "transition_out": "match_cut_to_map",
+        "anchor_to": "Aoraki Summit",
+        "crop_anchor": [
+          1.0,
+          1.0
+        ],
+        "motion_model": "documentary_parallax",
+        "reveal_style": "mask_reveal",
+        "x": 0.5,
+        "y": 0.5,
+        "delay": 0.3500000000000001,
+        "end": 0.9500000000000002,
+        "reveal": 0.28,
+        "easing": "smoothstep",
+        "mask": "wipe",
+        "stagger": 0.0
+      }
+    ],
+    "SHOT_03": [
+      {
+        "type": "reference_photo",
+        "path": "assets/research/photo_auckland.jpg",
+        "asset_id": "photo_auckland",
+        "caption": "AUCKLAND",
+        "credit": "CC BY-SA 2.0",
+        "draw_credit": false,
+        "width": 1.0,
+        "height": 1.0,
+        "fit_mode": "cover",
+        "presentation": "full_bleed_cutaway",
+        "transition_out": "hold",
+        "anchor_to": "Auckland City Center",
+        "crop_anchor": [
+          1.0,
+          1.0
+        ],
+        "motion_model": "documentary_parallax",
+        "reveal_style": "mask_reveal",
+        "x": 0.5,
+        "y": 0.5,
+        "delay": 0.2750000000000002,
+        "end": 0.9750000000000003,
+        "reveal": 0.28,
+        "easing": "smoothstep",
+        "mask": "wipe",
+        "stagger": 0.0
+      },
+      {
+        "type": "kinetic_headline",
+        "text": "ĐÔ THỊ LỚN NHẤT",
+        "accent_words": [
+          3
+        ],
+        "delay": 0.375,
+        "end": 0.9500000000000002,
+        "reveal": 0.22,
+        "easing": "ease_out",
+        "mask": "none",
+        "stagger": 0.0,
+        "font_ratio": 0.068,
+        "top": 0.135
+      }
+    ]
+  },
+  "shot_sfx": {
+    "SHOT_01": [
+      "whoosh_transition"
+    ],
+    "SHOT_02": [
+      "pop_ui"
+    ],
+    "SHOT_03": [
+      "pop_ui",
+      "impact_low"
+    ]
+  },
+  "shot_editorial": {
+    "SHOT_02": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    },
+    "SHOT_03": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    }
+  },
+  "editorial_auto": false,
+  "allow_automatic_memes": false,
+  "ai_production": {
+    "engine_version": "8.1.0",
+    "director_plan_sha256": "37ccfd5bebe0417d5039f2738d8e767685c6f1c014406949ca4e917ccf5d328b",
+    "research_report_sha256": "3be7953f07106d889c1af6140f29f9e5893b9cfe8f2acb11686bdc13a23f2d66",
+    "compiled_at": "2026-11-30T08:32:15.836491+00:00"
+  }
+}

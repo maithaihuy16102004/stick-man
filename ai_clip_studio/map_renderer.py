@@ -8,6 +8,11 @@ presented as a map).
 
 Modes:
 
+* ``"nasa_raster"`` — provenance-locked NASA Blue Marble (or another
+  explicitly supplied equirectangular NASA raster). The image is cropped and
+  graded in Pillow; war routes, control zones, fronts, events and labels are
+  composited in 2D. Blender map geometry is never involved.
+
 * ``"modern"`` — Natural Earth 1:110m Admin 0 Countries, public
   domain, shipped under ``ai_clip_studio/data/``. The report and
   the frame itself state "modern boundaries — not 1914". Modern
@@ -55,8 +60,18 @@ import json
 import math
 import os
 import re
+from functools import lru_cache
 
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+
+from ai_clip_studio.topdown_military_assets import TOPDOWN_DESIGNS, render_topdown_asset
+from engine.map_geometry import equipment_motion_state
+
+
+def _smooth(t: float) -> float:
+    t = max(0.0, min(1.0, float(t)))
+    return t * t * (3.0 - 2.0 * t)
 
 _DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "data")
@@ -99,6 +114,8 @@ DATASETS = {
 MODERN_BOUNDARY_NOTE = "modern boundaries — not 1914"
 
 _FONT_PATHS = (
+    "C:/Windows/Fonts/arialbd.ttf",
+    "C:/Windows/Fonts/arial.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
@@ -116,6 +133,12 @@ class MissingHistoricalMapData(Exception):
 
 class MapSpecError(Exception):
     """The map_spec is malformed (missing mode, bad framing, ...)."""
+
+
+@lru_cache(maxsize=8)
+def _load_json_cached(path: str, mtime_ns: int) -> dict:
+    with open(path, encoding="utf-8") as stream:
+        return json.load(stream)
 
 
 def _load_font(size: int, bold: bool = True):
@@ -136,8 +159,8 @@ def load_dataset(dataset_ref: str | None = None,
     ``provenance`` member when present). Raises MapSpecError for
     unknown refs and FileNotFoundError for missing files."""
     if dataset_path:
-        with open(dataset_path, encoding="utf-8") as fh:
-            return json.load(fh)
+        absolute = os.path.abspath(dataset_path)
+        return _load_json_cached(absolute, os.stat(absolute).st_mtime_ns)
     if dataset_ref is None:
         raise MapSpecError("no dataset_ref or dataset_path given")
     entry = DATASETS.get(dataset_ref)
@@ -148,8 +171,8 @@ def load_dataset(dataset_ref: str | None = None,
             f"dataset {dataset_ref} is not embedded: {entry['name']} "
             f"({entry['license']}). Supply dataset_path + provenance.")
     path = os.path.join(_DATA_DIR, entry["file"])
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
+    absolute = os.path.abspath(path)
+    return _load_json_cached(absolute, os.stat(absolute).st_mtime_ns)
 
 
 def _iter_rings(geometry: dict):
@@ -164,8 +187,8 @@ def _iter_rings(geometry: dict):
                 yield poly[0], poly[1:]
 
 
-def _draw_map_label(draw, x, y, text, font, label_color, size):
-    """Centred label with a white halo, clamped inside the frame.
+def _draw_map_label(draw, x, y, text, font, label_color, size, *, anchor=None, opacity=1.0):
+    """Centred editorial label with a soft shadow, clamped in-frame.
 
     Returns ``(tx, ty, clamped)``: the top-left actually drawn and
     whether clamping moved it. A region centroid can fall outside
@@ -177,14 +200,36 @@ def _draw_map_label(draw, x, y, text, font, label_color, size):
     bbox = draw.textbbox((0, 0), text, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     tx, ty = x - tw / 2 - bbox[0], y - th / 2 - bbox[1]
-    clamped_tx = min(max(tx, 8.0), max(8.0, size[0] - tw - 8.0))
-    clamped_ty = min(max(ty, 8.0), max(8.0, size[1] - th - 8.0))
+    font_size = int(getattr(font, "size", 24))
+    pad_x = max(8, round(font_size * .18))
+    pad_y = max(5, round(font_size * .10))
+    clamped_tx = min(max(tx, pad_x + 8.0), max(pad_x + 8.0, size[0] - tw - pad_x - 8.0))
+    clamped_ty = min(max(ty, pad_y + 8.0), max(pad_y + 8.0, size[1] - th - pad_y - 8.0))
     clamped = (clamped_tx != tx) or (clamped_ty != ty)
-    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-        draw.text((clamped_tx + dx, clamped_ty + dy), text, font=font,
-                  fill=(255, 255, 255))
+    # A compact high-contrast pill survives bright snow, clouds and desert
+    # without expanding into a lower-third banner.
+    shadow = (clamped_tx - pad_x, clamped_ty - pad_y,
+              clamped_tx + tw + pad_x, clamped_ty + th + pad_y)
+    opacity = max(0.0, min(1.0, float(opacity)))
+    if anchor is not None:
+        ax, ay = anchor
+        edge_x = min(max(ax, shadow[0]), shadow[2])
+        edge_y = min(max(ay, shadow[1]), shadow[3])
+        draw.line((ax, ay, edge_x, edge_y),
+                  fill=tuple(label_color[:3]) + (round(190 * opacity),),
+                  width=max(2, font_size // 13))
+        dot = max(2, font_size // 10)
+        draw.ellipse((ax - dot, ay - dot, ax + dot, ay + dot),
+                     fill=tuple(label_color[:3]) + (round(245 * opacity),))
+    draw.rounded_rectangle(shadow, radius=max(6, round(font_size * .14)),
+                           fill=(2, 7, 13, round(205 * opacity)))
     draw.text((clamped_tx, clamped_ty), text, font=font,
-              fill=label_color)
+              fill=tuple(label_color[:3]) + (round(255 * opacity),),
+              stroke_width=max(2, font_size // 22),
+              stroke_fill=(0, 0, 0, round(245 * opacity)))
+    accent_y = clamped_ty + th + max(3, font_size * .08)
+    draw.line((clamped_tx + tw * .24, accent_y, clamped_tx + tw * .76, accent_y),
+              fill=tuple(label_color[:3]) + (round(175 * opacity),), width=max(1, font_size // 22))
     return clamped_tx, clamped_ty, clamped
 
 
@@ -364,6 +409,1124 @@ def _route_points_up_to(points, t: float):
     return out
 
 
+def _catmull_rom_route(points, samples_per_segment: int = 18):
+    """Return a smooth route while preserving every supplied waypoint.
+
+    Catmull-Rom interpolation is local, deterministic and passes through the
+    authored coordinates.  It is used only for visual motion; the report keeps
+    the original points and therefore never turns a schematic path into a
+    surveyed or historical route.
+    """
+    pts = [(float(point[0]), float(point[1])) for point in points]
+    if len(pts) < 3:
+        return pts
+    padded = [pts[0], *pts, pts[-1]]
+    result = []
+    count = max(4, int(samples_per_segment))
+    for index in range(1, len(padded) - 2):
+        p0, p1, p2, p3 = padded[index - 1:index + 3]
+        for sample in range(count):
+            t = sample / count
+            t2, t3 = t * t, t * t * t
+            x = .5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t
+                      + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2
+                      + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3)
+            y = .5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t
+                      + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2
+                      + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+            result.append((x, y))
+    result.append(pts[-1])
+    return result
+
+
+def _raster_project(lon: float, lat: float, framing: dict, size: tuple[int, int]) -> tuple[float, float]:
+    lon0, lon1 = float(framing["lon_min"]), float(framing["lon_max"])
+    lat0, lat1 = float(framing["lat_min"]), float(framing["lat_max"])
+    return ((float(lon) - lon0) / (lon1 - lon0) * size[0],
+            (lat1 - float(lat)) / (lat1 - lat0) * size[1])
+
+
+def _validate_world_framing(framing: dict) -> dict:
+    result = {key: float(framing[key]) for key in ("lon_min", "lon_max", "lat_min", "lat_max")}
+    # Camera choreography may scale or drift a valid crop slightly past the
+    # dateline. Preserve the angular span and slide it back into the raster's
+    # non-wrapping world window. This is the final renderer boundary: no
+    # upstream Gemini/compiler value may crash an otherwise valid map render.
+    lon_min, lon_max = result["lon_min"], result["lon_max"]
+    if lon_max <= lon_min:
+        lon_max += 360.0
+    lon_span = lon_max - lon_min
+    if 0.0 < lon_span <= 360.0:
+        if lon_max > 180.0:
+            lon_min -= lon_max - 180.0
+            lon_max = 180.0
+        if lon_min < -180.0:
+            lon_max += -180.0 - lon_min
+            lon_min = -180.0
+        result["lon_min"], result["lon_max"] = lon_min, lon_max
+    if not -180 <= result["lon_min"] < result["lon_max"] <= 180:
+        raise MapSpecError("NASA raster framing longitude must satisfy -180 <= min < max <= 180")
+    if not -90 <= result["lat_min"] < result["lat_max"] <= 90:
+        raise MapSpecError("NASA raster framing latitude must satisfy -90 <= min < max <= 90")
+    return result
+
+
+def _fit_framing_aspect(framing: dict, size: tuple[int, int]) -> dict:
+    """Expand a geographic crop to the output aspect without stretching it."""
+    result = dict(framing)
+    target = float(size[0]) / float(size[1])
+    lon_span = result["lon_max"] - result["lon_min"]
+    lat_span = result["lat_max"] - result["lat_min"]
+
+    def bounds(center: float, span: float, minimum: float, maximum: float) -> tuple[float, float]:
+        span = min(maximum - minimum, span)
+        low = center - span / 2
+        high = center + span / 2
+        if low < minimum:
+            high += minimum - low
+            low = minimum
+        if high > maximum:
+            low -= high - maximum
+            high = maximum
+        return max(minimum, low), min(maximum, high)
+
+    if lon_span / lat_span < target:
+        center = (result["lon_min"] + result["lon_max"]) / 2
+        result["lon_min"], result["lon_max"] = bounds(
+            center, lat_span * target, -180.0, 180.0,
+        )
+    else:
+        center = (result["lat_min"] + result["lat_max"]) / 2
+        result["lat_min"], result["lat_max"] = bounds(
+            center, lon_span / target, -90.0, 90.0,
+        )
+    return result
+
+
+@lru_cache(maxsize=4)
+def _load_raster_cached(path: str, mtime_ns: int) -> Image.Image:
+    previous_limit = Image.MAX_IMAGE_PIXELS
+    Image.MAX_IMAGE_PIXELS = None
+    try:
+        with Image.open(path) as opened:
+            return opened.convert("RGB")
+    finally:
+        Image.MAX_IMAGE_PIXELS = previous_limit
+
+
+def _crop_equirectangular(path: str, framing: dict, size: tuple[int, int],
+                          raster_bounds: dict | None = None) -> Image.Image:
+    stat = os.stat(path)
+    source = _load_raster_cached(os.path.abspath(path), stat.st_mtime_ns)
+    width, height = source.size
+    bounds = raster_bounds or {"lon_min": -180.0, "lon_max": 180.0,
+                               "lat_min": -90.0, "lat_max": 90.0}
+    bounds = _validate_world_framing(bounds)
+    tolerance = 1e-6
+    if (framing["lon_min"] < bounds["lon_min"] - tolerance or
+            framing["lon_max"] > bounds["lon_max"] + tolerance or
+            framing["lat_min"] < bounds["lat_min"] - tolerance or
+            framing["lat_max"] > bounds["lat_max"] + tolerance):
+        raise MapSpecError(f"map framing {framing} escapes regional raster bounds {bounds}")
+    lon_span = bounds["lon_max"] - bounds["lon_min"]
+    lat_span = bounds["lat_max"] - bounds["lat_min"]
+    left = (framing["lon_min"] - bounds["lon_min"]) / lon_span * width
+    right = (framing["lon_max"] - bounds["lon_min"]) / lon_span * width
+    top = (bounds["lat_max"] - framing["lat_max"]) / lat_span * height
+    bottom = (bounds["lat_max"] - framing["lat_min"]) / lat_span * height
+    if right - left < 2 or bottom - top < 2:
+        raise MapSpecError("NASA raster framing is too small to crop")
+    crop = source.crop((round(left), round(top), round(right), round(bottom)))
+    return crop.resize(size, Image.Resampling.LANCZOS)
+
+
+def _draw_dashed(draw: ImageDraw.ImageDraw, points: list[tuple[float, float]],
+                 fill: tuple, width: int, dash: float = 20, gap: float = 12) -> None:
+    for start, end in zip(points, points[1:]):
+        dx, dy = end[0] - start[0], end[1] - start[1]
+        length = math.hypot(dx, dy)
+        if length <= 1e-6:
+            continue
+        cursor = 0.0
+        while cursor < length:
+            stop = min(length, cursor + dash)
+            draw.line((start[0] + dx * cursor / length, start[1] + dy * cursor / length,
+                       start[0] + dx * stop / length, start[1] + dy * stop / length),
+                      fill=fill, width=width)
+            cursor += dash + gap
+
+
+def _draw_arrowhead(draw: ImageDraw.ImageDraw, before: tuple[float, float], tip: tuple[float, float],
+                    color: tuple, size: float) -> None:
+    dx, dy = tip[0] - before[0], tip[1] - before[1]
+    length = max(1e-6, math.hypot(dx, dy))
+    ux, uy = dx / length, dy / length
+    px, py = -uy, ux
+    base_x, base_y = tip[0] - ux * size, tip[1] - uy * size
+    draw.polygon((tip,
+                  (base_x + px * size * .48, base_y + py * size * .48),
+                  (base_x - px * size * .48, base_y - py * size * .48)), fill=color)
+
+
+def _point_on_polyline(points: list[tuple[float, float]], fraction: float) -> tuple[float, float]:
+    """Return a stable point on a polyline by travelled length."""
+    if not points:
+        return 0.0, 0.0
+    if len(points) == 1:
+        return points[0]
+    fraction = max(0.0, min(1.0, float(fraction)))
+    lengths = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(points, points[1:])]
+    target = sum(lengths) * fraction
+    walked = 0.0
+    for start, end, length in zip(points, points[1:], lengths):
+        if walked + length >= target:
+            phase = (target - walked) / max(1e-9, length)
+            return (start[0] + (end[0] - start[0]) * phase,
+                    start[1] + (end[1] - start[1]) * phase)
+        walked += length
+    return points[-1]
+
+
+def _draw_route_endpoint(draw: ImageDraw.ImageDraw, point: tuple[float, float], label: str,
+                         color: tuple, width: int, size: tuple[int, int], *, end: bool,
+                         label_offset: tuple[float, float] = (0.0, 0.0),
+                         occupied: list[tuple[float, float, float, float]] | None = None) -> None:
+    radius = max(5, width * (1.35 if end else 1.0))
+    draw.ellipse((point[0] - radius, point[1] - radius,
+                  point[0] + radius, point[1] + radius),
+                 fill=(3, 10, 17, 235), outline=color + (250,), width=max(2, width // 3))
+    if not label:
+        return
+    face = _load_font(max(18, size[0] // 42))
+    box = draw.textbbox((0, 0), label, font=face)
+    text_width, text_height = box[2] - box[0], box[3] - box[1]
+    preferred_x = point[0] + radius + 8 + float(label_offset[0])
+    preferred_y = point[1] - text_height / 2 + float(label_offset[1])
+    candidates = [
+        (preferred_x, preferred_y),
+        (point[0] - radius - text_width - 18, preferred_y),
+        (preferred_x, point[1] + radius + 10),
+        (point[0] - text_width / 2, point[1] - radius - text_height - 12),
+        (point[0] - radius - text_width - 18, point[1] + radius + 10),
+    ]
+    occupied = occupied if occupied is not None else []
+    chosen = None
+    for candidate_x, candidate_y in candidates:
+        x = max(8, min(size[0] - text_width - 16, candidate_x))
+        y = max(8, min(size[1] - text_height - 16, candidate_y))
+        candidate = (x - 9, y - 7, x + text_width + 10, y + text_height + 9)
+        if not any(not (candidate[2] < box[0] or candidate[0] > box[2] or
+                           candidate[3] < box[1] or candidate[1] > box[3])
+                   for box in occupied):
+            chosen = (x, y, candidate)
+            break
+    if chosen is None:
+        x, y = max(8, candidates[0][0]), max(8, candidates[0][1])
+        x = min(size[0] - text_width - 16, x)
+        y = min(size[1] - text_height - 16, y)
+        chosen = (x, y, (x - 9, y - 7, x + text_width + 10, y + text_height + 9))
+    x, y, bounds = chosen
+    occupied.append(bounds)
+    draw.rounded_rectangle((x - 7, y - 5, x + text_width + 8, y + text_height + 7),
+                           radius=7, fill=(3, 10, 17, 218))
+    draw.text((x, y), label, font=face, fill=(248, 250, 246, 255),
+              stroke_width=1, stroke_fill=(0, 0, 0, 235))
+
+
+def _resample_values(values: list[float], count: int) -> list[float]:
+    if count <= 0 or not values:
+        return []
+    if len(values) == 1:
+        return [float(values[0])] * count
+    result = []
+    for index in range(count):
+        position = index * (len(values) - 1) / max(1, count - 1)
+        left = min(len(values) - 1, int(position))
+        right = min(len(values) - 1, left + 1)
+        phase = position - left
+        result.append(float(values[left]) + (float(values[right]) - float(values[left])) * phase)
+    return result
+
+
+def _geometry_intersects_framing(geometry: dict, framing: dict) -> bool:
+    for ring, _holes in _iter_rings(geometry or {}):
+        if not ring:
+            continue
+        xs = [float(point[0]) for point in ring]
+        ys = [float(point[1]) for point in ring]
+        if (max(xs) >= framing["lon_min"] and min(xs) <= framing["lon_max"]
+                and max(ys) >= framing["lat_min"] and min(ys) <= framing["lat_max"]):
+            return True
+    return False
+
+
+def _draw_country_layer(canvas: Image.Image, spec: dict, framing: dict,
+                        size: tuple[int, int]) -> list[dict]:
+    """Draw sourced country polygons above NASA imagery.
+
+    The raster is physical imagery and contains no political borders.  This
+    layer therefore requires an explicit GeoJSON path and provenance.  Only
+    requested countries are drawn by default so a 10m dataset remains fast at
+    60 fps.  ``draw_all_boundaries`` is available for static overview frames.
+    """
+    dataset_path = str(spec.get("boundary_dataset_path", "")).strip()
+    requested = list(spec.get("countries") or [])
+    draw_all = bool(spec.get("draw_all_boundaries", False))
+    if not dataset_path and not requested and not draw_all:
+        return []
+    if not dataset_path or not os.path.isfile(dataset_path):
+        raise FileNotFoundError(
+            f"country boundary GeoJSON missing: {dataset_path or '<unset>'}")
+    provenance = dict(spec.get("boundary_provenance") or {})
+    missing = [key for key in ("dataset", "source_url", "license", "sha256")
+               if not provenance.get(key)]
+    if missing:
+        raise MapSpecError(f"country boundary provenance missing: {missing}")
+    data = load_dataset(dataset_path=dataset_path)
+    styles = {}
+    for item in requested:
+        keys = {str(item.get(key, "")).strip().lower()
+                for key in ("iso_a3", "adm0_a3", "name", "region")}
+        styles.update({key: item for key in keys if key})
+    layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer, "RGBA")
+    rendered = []
+    for feature in data.get("features", []):
+        geometry = feature.get("geometry") or {}
+        if not _geometry_intersects_framing(geometry, framing):
+            continue
+        props = feature.get("properties") or {}
+        candidates = {
+            str(props.get(key, "")).strip().lower()
+            for key in ("ADM0_A3", "ISO_A3", "SOV_A3", "NAME", "NAME_EN", "ADMIN")
+        }
+        style = next((styles[key] for key in candidates if key in styles), None)
+        if style is None and not draw_all:
+            continue
+        style = style or {}
+        fill = tuple(style.get("color", (80, 150, 210)))
+        alpha = int(style.get("alpha", 38))
+        border = tuple(style.get("border_color", spec.get("boundary_color", (230, 238, 246))))
+        border_alpha = int(style.get("border_alpha", 205))
+        border_width = max(1, int(style.get("border_width", max(1, size[1] // 520))))
+        feature_mask = Image.new("L", size, 0)
+        feature_mask_draw = ImageDraw.Draw(feature_mask)
+        border_rings = []
+        for exterior, holes in _iter_rings(geometry):
+            polygon = [_raster_project(point[0], point[1], framing, size)
+                       for point in exterior]
+            if len(polygon) < 3:
+                continue
+            if style:
+                feature_mask_draw.polygon(polygon, fill=255)
+                for hole in holes:
+                    hole_points = [_raster_project(point[0], point[1], framing, size)
+                                   for point in hole]
+                    if len(hole_points) >= 3:
+                        feature_mask_draw.polygon(hole_points, fill=0)
+            border_rings.append(polygon)
+
+        flag_path = str(style.get("flag_path", "")).strip()
+        reveal = max(0.0, min(1.0, float(style.get("flag_reveal_t", 1.0))))
+        fill_reveal = max(0.0, min(1.0, float(style.get("fill_reveal_t", 1.0))))
+        border_reveal = max(0.0, min(1.0, float(style.get("border_reveal_t", 1.0))))
+        flag_drawn = False
+        if style and feature_mask.getbbox() and reveal > 0:
+            focus_dim = int(style.get("focus_dim_alpha", 0))
+            if focus_dim > 0:
+                outside = ImageChops.invert(feature_mask)
+                dim = Image.new("RGBA", size, (2, 8, 15, focus_dim))
+                dim.putalpha(outside.point(
+                    lambda value: round(value * focus_dim * reveal / 255)))
+                layer.alpha_composite(dim)
+            if flag_path:
+                if not bool(style.get("flag_sha256_verified")):
+                    raise MapSpecError(f"flag checksum was not verified for {flag_path}")
+                if not os.path.isfile(flag_path):
+                    raise FileNotFoundError(f"country flag asset missing: {flag_path}")
+                left, top, right, bottom = feature_mask.getbbox()
+                with Image.open(flag_path) as opened:
+                    flag = opened.convert("RGBA")
+                box_w, box_h = max(1, right - left), max(1, bottom - top)
+                # A solid national tint owns the whole territory. The official
+                # flag is then fitted without distortion inside the polygon's
+                # bounds; using cover here made emblems enormous on tall or
+                # narrow countries.
+                fill_mask = feature_mask.copy()
+                if fill_reveal < 1:
+                    left, top, right, bottom = feature_mask.getbbox()
+                    edge = left + round((right - left) * fill_reveal)
+                    ImageDraw.Draw(fill_mask).rectangle((edge, top, right, bottom), fill=0)
+                color_layer = Image.new("RGBA", size, fill + (alpha,))
+                color_layer.putalpha(fill_mask.point(lambda value: round(value * alpha / 255)))
+                layer.alpha_composite(color_layer)
+                scale_mode = str(style.get("flag_scale_mode", "contain"))
+                scale = (min(box_w / flag.width, box_h / flag.height)
+                         if scale_mode == "contain" else max(box_w / flag.width, box_h / flag.height))
+                if scale_mode == "contain":
+                    scale = min(scale,
+                                size[0] * float(style.get("flag_max_width_ratio", .48)) / flag.width,
+                                size[1] * float(style.get("flag_max_height_ratio", .22)) / flag.height)
+                fitted = flag.resize((max(1, round(flag.width * scale)),
+                                      max(1, round(flag.height * scale))),
+                                     Image.Resampling.LANCZOS)
+                flag_layer = Image.new("RGBA", size, (0, 0, 0, 0))
+                if scale_mode == "contain":
+                    paste_x = left + (box_w - fitted.width) // 2
+                    paste_y = top + (box_h - fitted.height) // 2
+                else:
+                    fx = (fitted.width - box_w) // 2
+                    fy = (fitted.height - box_h) // 2
+                    fitted = fitted.crop((fx, fy, fx + box_w, fy + box_h))
+                    paste_x, paste_y = left, top
+                flag_layer.paste(fitted, (paste_x, paste_y))
+                reveal_mask = feature_mask.copy()
+                if reveal < 1:
+                    reveal_edge = left + round((right - left) * reveal)
+                    ImageDraw.Draw(reveal_mask).rectangle(
+                        (reveal_edge, top, right, bottom), fill=0)
+                opacity = int(style.get("flag_alpha", 168))
+                mask_array = np.asarray(reveal_mask, dtype=np.float32)
+                flag_alpha = np.asarray(flag_layer.getchannel("A"), dtype=np.float32)
+                combined = np.uint8(mask_array * flag_alpha / 255.0 * opacity / 255.0)
+                flag_layer.putalpha(Image.fromarray(combined))
+                layer.alpha_composite(flag_layer)
+                flag_drawn = True
+            else:
+                fill_mask = feature_mask.copy()
+                if fill_reveal < 1:
+                    left, top, right, bottom = feature_mask.getbbox()
+                    edge = left + round((right - left) * fill_reveal)
+                    ImageDraw.Draw(fill_mask).rectangle((edge, top, right, bottom), fill=0)
+                color_layer = Image.new("RGBA", size, fill + (alpha,))
+                color_layer.putalpha(fill_mask.point(lambda value: round(value * alpha / 255)))
+                layer.alpha_composite(color_layer)
+
+        # Draw borders last so the exact sourced geometry stays crisp over the
+        # clipped flag texture and satellite imagery.
+        draw = ImageDraw.Draw(layer, "RGBA")
+        for polygon in border_rings:
+            traced = _route_points_up_to(polygon + [polygon[0]], border_reveal)
+            if len(traced) >= 2:
+                draw.line(traced, fill=border + (border_alpha,),
+                          width=border_width, joint="curve")
+        rendered.append({
+            "name": props.get("NAME_EN", props.get("NAME", props.get("ADMIN", ""))),
+            "adm0_a3": props.get("ADM0_A3", ""),
+            "filled": bool(style),
+            "flag_clipped": flag_drawn,
+            "flag_reveal_t": reveal if flag_drawn else None,
+            "border_reveal_t": round(border_reveal, 4),
+            "fill_reveal_t": round(fill_reveal, 4),
+        })
+    canvas.alpha_composite(layer)
+    return rendered
+
+
+def _draw_geographic_measurements(canvas: Image.Image, spec: dict, framing: dict,
+                                  size: tuple[int, int]) -> list[dict]:
+    """Animate sourced country extents as explanatory measurement graphics."""
+    measurements = list(spec.get("measurements") or [])
+    if not measurements:
+        return []
+    dataset_path = str(spec.get("boundary_dataset_path", "")).strip()
+    if not dataset_path or not os.path.isfile(dataset_path):
+        raise FileNotFoundError("geographic measurement requires sourced boundary GeoJSON")
+    data = load_dataset(dataset_path=dataset_path)
+    layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer, "RGBA")
+    reports = []
+    for index, item in enumerate(measurements):
+        name = str(item.get("country", "")).strip().casefold()
+        feature = next((feature for feature in data.get("features", []) if name in {
+            str((feature.get("properties") or {}).get(key, "")).strip().casefold()
+            for key in ("NAME", "NAME_EN", "ADMIN", "ADM0_A3", "ISO_A3")}), None)
+        if feature is None:
+            raise MapSpecError(f"measurement country not found in sourced boundary data: {name}")
+        rings = [ring for ring, _holes in _iter_rings(feature.get("geometry") or {}) if len(ring) >= 3]
+        def ring_area(ring):
+            return abs(sum(float(ring[i][0]) * float(ring[(i + 1) % len(ring)][1]) -
+                           float(ring[(i + 1) % len(ring)][0]) * float(ring[i][1])
+                           for i in range(len(ring))) / 2.0)
+        # Measurements explain the main contiguous territory by default.
+        # Remote islands otherwise create a long industrial-looking ruler
+        # unrelated to the visual subject in frame.
+        main_ring = max(rings, key=ring_area) if rings else []
+        world_points = [point for ring in (rings if item.get("include_all_territories") else [main_ring])
+                        for point in ring]
+        if len(world_points) < 2:
+            raise MapSpecError(f"measurement country has no usable geometry: {name}")
+        north = max(world_points, key=lambda point: float(point[1]))
+        south = min(world_points, key=lambda point: float(point[1]))
+        east = max(world_points, key=lambda point: float(point[0]))
+        west = min(world_points, key=lambda point: float(point[0]))
+        lon_span = float(east[0]) - float(west[0])
+        lat_span = float(north[1]) - float(south[1])
+        mean_lat = sum(float(point[1]) for point in world_points) / len(world_points)
+        horizontal_span = abs(lon_span * math.cos(math.radians(mean_lat)))
+        orientation = str(item.get("orientation", "auto"))
+        if orientation == "auto":
+            orientation = "horizontal" if horizontal_span > abs(lat_span) else "vertical"
+        offset = float(item.get("offset_px", size[0] * .055))
+        if orientation == "horizontal":
+            start = _raster_project(float(west[0]), float(west[1]), framing, size)
+            end = _raster_project(float(east[0]), float(east[1]), framing, size)
+            y = min(size[1] - size[1] * .08, max(start[1], end[1]) + offset)
+            start, end = (start[0], y), (end[0], y)
+        else:
+            start = _raster_project(float(north[0]), float(north[1]), framing, size)
+            end = _raster_project(float(south[0]), float(south[1]), framing, size)
+            x = min(size[0] - size[0] * .08, max(start[0], end[0]) + offset)
+            start, end = (x, start[1]), (x, end[1])
+        progress = max(0.0, min(1.0, float(item.get("progress_t", 1))))
+        tip = (start[0] + (end[0] - start[0]) * progress,
+               start[1] + (end[1] - start[1]) * progress)
+        color = tuple(item.get("color", (255, 214, 76)))
+        width = max(2, int(item.get("line_width", size[0] * .007)))
+        glow = Image.new("RGBA", size, (0, 0, 0, 0))
+        glow_draw = ImageDraw.Draw(glow, "RGBA")
+        glow_draw.line((start, tip), fill=color + (105,), width=width * 4)
+        layer.alpha_composite(glow.filter(ImageFilter.GaussianBlur(max(2, width * 2))))
+        draw.line((start, tip), fill=color + (238,), width=width)
+        tick = max(8, size[0] * .025)
+        for px, py in (start, tip):
+            if orientation == "horizontal":
+                draw.line((px, py - tick, px, py + tick), fill=color + (245,), width=width)
+            else:
+                draw.line((px - tick, py, px + tick, py), fill=color + (245,), width=width)
+            draw.ellipse((px - width * 1.4, py - width * 1.4,
+                          px + width * 1.4, py + width * 1.4), fill=(255, 255, 255, 255))
+        label = str(item.get("label", "")).strip()
+        if label and progress > .35:
+            face = _load_font(max(22, size[0] // 18))
+            shown = label[:max(1, round(len(label) * min(1.0, (progress - .35) / .4)))]
+            box = draw.textbbox((0, 0), shown, font=face)
+            if orientation == "horizontal":
+                tx = (start[0] + tip[0]) / 2 - (box[2] - box[0]) / 2
+                ty = max(12, start[1] - (box[3] - box[1]) - tick - 14)
+            else:
+                tx = min(size[0] - (box[2] - box[0]) - 18, start[0] + tick + 10)
+                ty = (start[1] + tip[1]) / 2 - (box[3] - box[1]) / 2
+            draw.rounded_rectangle((tx - 9, ty - 6, tx + box[2] - box[0] + 9,
+                                    ty + box[3] - box[1] + 7), radius=8, fill=(3, 9, 17, 225))
+            draw.text((tx, ty), shown, font=face, fill=color + (255,),
+                      stroke_width=1, stroke_fill=(0, 0, 0, 230))
+            descriptor = str(item.get("descriptor", "")).strip().upper()
+            if descriptor:
+                small = _load_font(max(15, size[0] // 31), bold=True)
+                draw.text((tx, ty - small.size - 8), descriptor, font=small,
+                          fill=(240, 244, 247, 235), stroke_width=1,
+                          stroke_fill=(0, 0, 0, 220))
+        reports.append({"id": item.get("id", f"measurement_{index}"),
+                        "country": name, "progress_t": round(progress, 4),
+                        "derived_from_boundary": True, "orientation": orientation})
+    canvas.alpha_composite(layer)
+    return reports
+
+
+def _territory_spread_layer(size: tuple[int, int], spread: dict, framing: dict) -> Image.Image:
+    """Softly reveal an authored polygon from an authored origin.
+
+    This is a visualisation primitive, not a military simulation.  A spread is
+    rejected unless the script labels it historical-with-source or explicitly
+    hypothetical; the compiler owns that fact gate.
+    """
+    polygon = [_raster_project(point[0], point[1], framing, size)
+               for point in spread.get("polygon", [])]
+    if len(polygon) < 3:
+        raise MapSpecError(f"territory spread {spread.get('id', '')} needs at least three points")
+    progress = max(0.0, min(1.0, float(spread.get("progress_t", 0))))
+    polygon_mask = Image.new("L", size, 0)
+    ImageDraw.Draw(polygon_mask).polygon(polygon, fill=255)
+    origin = spread.get("origin")
+    if origin:
+        ox, oy = _raster_project(origin[0], origin[1], framing, size)
+    else:
+        ox = sum(point[0] for point in polygon) / len(polygon)
+        oy = sum(point[1] for point in polygon) / len(polygon)
+    yy, xx = np.mgrid[0:size[1], 0:size[0]]
+    distance = np.sqrt((xx - ox) ** 2 + (yy - oy) ** 2)
+    inside = np.asarray(polygon_mask, dtype=np.float32) / 255.0
+    max_distance = max(1.0, float(distance[inside > 0].max()) if np.any(inside > 0) else 1.0)
+    feather = max(3.0, float(spread.get("feather_px", size[1] * .018)))
+    threshold = progress * (max_distance + feather) - feather
+    reveal = np.clip((threshold - distance + feather) / feather, 0.0, 1.0) * inside
+    alpha = np.uint8(reveal * int(spread.get("alpha", 92)))
+    color = tuple(spread.get("color", (220, 62, 48)))
+    rgba = np.empty((size[1], size[0], 4), dtype=np.uint8)
+    rgba[..., :3] = color
+    rgba[..., 3] = alpha
+    return Image.fromarray(rgba)
+
+
+def _vehicle_icon(kind: str, size_px: int, color: tuple) -> Image.Image:
+    icon = Image.new("RGBA", (size_px * 3, size_px * 3), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(icon, "RGBA")
+    c = size_px * 1.5
+    s = float(size_px)
+    ink = color + (255,)
+    shadow = (2, 8, 14, 210)
+    if kind == "aircraft":
+        points = [(c + s * 1.05, c), (c + s * .08, c - s * .16),
+                  (c - s * .38, c - s * .82), (c - s * .56, c - s * .78),
+                  (c - s * .32, c - s * .1), (c - s * .95, c - s * .22),
+                  (c - s * 1.06, c), (c - s * .95, c + s * .22),
+                  (c - s * .32, c + s * .1), (c - s * .56, c + s * .78),
+                  (c - s * .38, c + s * .82), (c + s * .08, c + s * .16)]
+        draw.polygon([(x + 3, y + 4) for x, y in points], fill=shadow)
+        draw.polygon(points, fill=ink)
+    elif kind == "tank":
+        draw.rounded_rectangle((c - s, c - s * .42, c + s, c + s * .42),
+                               radius=s * .22, fill=shadow)
+        draw.rounded_rectangle((c - s, c - s * .5, c + s * .78, c + s * .3),
+                               radius=s * .18, fill=ink)
+        draw.ellipse((c - s * .25, c - s * .48, c + s * .35, c + s * .12), fill=ink)
+        draw.line((c + s * .1, c - s * .2, c + s * 1.15, c - s * .45),
+                  fill=ink, width=max(2, size_px // 6))
+    else:  # troop marker
+        draw.ellipse((c - s * .22, c - s * .82, c + s * .22, c - s * .38), fill=ink)
+        draw.line((c, c - s * .35, c, c + s * .58), fill=ink, width=max(2, size_px // 5))
+        draw.line((c, c, c - s * .55, c + s * .38), fill=ink, width=max(2, size_px // 5))
+        draw.line((c, c, c + s * .55, c + s * .38), fill=ink, width=max(2, size_px // 5))
+        draw.line((c, c + s * .55, c - s * .42, c + s), fill=ink, width=max(2, size_px // 5))
+        draw.line((c, c + s * .55, c + s * .42, c + s), fill=ink, width=max(2, size_px // 5))
+    return icon
+
+
+def _weapon_lod(asset: dict, framing: dict, kind: str) -> str:
+    requested = str(asset.get("lod", "auto")).lower()
+    if requested in {"3d", "3d_sprite", "sprite"}:
+        if kind not in {"tank", "aircraft", "ship"}:
+            raise MapSpecError(f"3D map equipment is limited to tank, aircraft, or ship; got {kind}")
+        if not asset.get("sprite_path"):
+            raise MapSpecError(f"3D equipment sprite missing for {asset.get('id', kind)}")
+        return "3d_sprite"
+    if requested in {"far", "icon", "silhouette"}:
+        return "far"
+    if requested in {"topdown", "vector", "medium", "close"}:
+        if kind not in TOPDOWN_DESIGNS and not asset.get("design"):
+            raise MapSpecError(f"no top-down military design registered for kind: {kind}")
+        return "topdown"
+    if requested != "auto":
+        raise MapSpecError(f"unsupported weapon LOD: {requested}")
+    span = max(abs(float(framing["lon_max"]) - float(framing["lon_min"])),
+               abs(float(framing["lat_max"]) - float(framing["lat_min"])))
+    threshold = float(asset.get("far_lod_span_deg", 26.0))
+    return "topdown" if (kind in TOPDOWN_DESIGNS or asset.get("design")) and span <= threshold else "far"
+
+
+def _draw_military_assets(canvas: Image.Image, assets: list[dict], framing: dict,
+                          size: tuple[int, int]) -> list[dict]:
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    reports = []
+    for index, asset in enumerate(assets):
+        kind = str(asset.get("kind", "troops")).lower()
+        raw_progress = max(0.0, min(1.0, float(asset.get("progress_t", 0))))
+        try:
+            motion = equipment_motion_state(asset, float(asset.get("motion_clock_t", raw_progress)))
+        except ValueError as exc:
+            raise MapSpecError(f"military asset {asset.get('id', index)}: {exc}") from exc
+        progress = float(motion["progress"])
+        path = _catmull_rom_route(asset.get("path", []), int(asset.get("smooth_samples", 20)))
+        if len(path) < 2:
+            raise MapSpecError(f"military asset {asset.get('id', index)} needs a two-point path")
+        traveled = _route_points_up_to(path, progress)
+        location = _raster_project(*traveled[-1], framing, size)
+        previous = _raster_project(*traveled[-2], framing, size) if len(traveled) > 1 else location
+        angle = math.degrees(math.atan2(location[1] - previous[1], location[0] - previous[0]))
+        bank_angle = 0.0
+        if kind == "aircraft" and len(path) >= 3:
+            behind = _route_points_up_to(path, max(0.0, progress - .025))[-1]
+            ahead = _route_points_up_to(path, min(1.0, progress + .025))[-1]
+            p0 = _raster_project(*behind, framing, size)
+            p1 = _raster_project(*ahead, framing, size)
+            a0 = math.degrees(math.atan2(location[1] - p0[1], location[0] - p0[0]))
+            a1 = math.degrees(math.atan2(p1[1] - location[1], p1[0] - location[0]))
+            turn = (a1 - a0 + 180) % 360 - 180
+            bank_angle = max(-32.0, min(32.0, turn * float(asset.get("bank_gain", 2.25))))
+        color = tuple(asset.get("color", (250, 226, 135)))
+        icon_size = max(10, int(asset.get("size", size[1] * .025)))
+        lod = _weapon_lod(asset, framing, kind)
+        design = None
+        if lod == "3d_sprite":
+            sprite_path = str(asset["sprite_path"])
+            if not os.path.isfile(sprite_path):
+                raise MapSpecError(f"3D equipment sprite missing: {sprite_path}")
+            with Image.open(sprite_path) as source:
+                icon = source.convert("RGBA")
+            bounds = icon.getchannel("A").getbbox()
+            if bounds is None:
+                raise MapSpecError(f"3D equipment sprite has no visible alpha content: {sprite_path}")
+            icon = icon.crop(bounds)
+            width = max(52, int(asset.get("asset_width", size[0] * .15)))
+            height = max(1, round(icon.height * width / icon.width))
+            icon = icon.resize((width, height), Image.Resampling.LANCZOS)
+            if kind == "aircraft" and abs(bank_angle) > .1:
+                compressed = max(.82, math.cos(math.radians(abs(bank_angle))))
+                bank_height = max(1, round(icon.height * compressed))
+                icon = icon.resize((icon.width, bank_height), Image.Resampling.LANCZOS)
+            icon = icon.rotate(angle, Image.Resampling.BICUBIC, expand=True)
+        elif lod == "topdown":
+            try:
+                icon, design = render_topdown_asset(
+                    kind=kind,
+                    width=max(52, int(asset.get("asset_width", size[0] * .12))),
+                    color=tuple(asset.get("body_color", (77, 96, 65))),
+                    accent=tuple(asset.get("accent_color", color)),
+                    design=str(asset.get("design", "")),
+                    animation_phase=float(asset.get("animation_phase", progress * 4)),
+                )
+            except ValueError as exc:
+                raise MapSpecError(str(exc)) from exc
+            icon = icon.rotate(angle, Image.Resampling.BICUBIC, expand=True)
+        else:
+            icon = _vehicle_icon(kind, icon_size, color).rotate(
+                angle, Image.Resampling.BICUBIC, expand=True
+            )
+        if kind == "ship" and progress > 0 and float(motion["speed"]) > .01:
+            wake_world = traveled[max(0, len(traveled) - max(4, int(asset.get("wake_samples", 14)))):]
+            wake = [_raster_project(*point, framing, size) for point in wake_world]
+            if len(wake) >= 2:
+                wake_width = max(2, round(icon_size * .18))
+                draw.line(wake, fill=(185, 230, 245, 105), width=wake_width, joint="curve")
+                for offset in (-wake_width * 1.2, wake_width * 1.2):
+                    shifted = [(x, y + offset) for x, y in wake]
+                    draw.line(shifted, fill=(150, 215, 238, 55), width=max(1, wake_width // 2), joint="curve")
+        px = round(location[0] - icon.width / 2)
+        py = round(location[1] - icon.height / 2)
+        if lod == "3d_sprite":
+            alpha_mask = icon.getchannel("A").filter(ImageFilter.GaussianBlur(max(2, icon.width * .025)))
+            shadow = Image.new("RGBA", icon.size, (0, 0, 0, 118))
+            shadow.putalpha(alpha_mask.point(lambda value: round(value * .46)))
+            canvas.alpha_composite(shadow, (px + max(2, icon.width // 30),
+                                            py + max(3, icon.width // 24)))
+        canvas.alpha_composite(icon, (px, py))
+        if kind == "aircraft" and asset.get("drop_target") and progress >= float(asset.get("release_at", .58)):
+            target = _raster_project(*asset["drop_target"], framing, size)
+            release = float(asset.get("release_at", .58))
+            fall_t = max(0.0, min(1.0, (progress - release) / max(.001, 1 - release)))
+            bx = location[0] + (target[0] - location[0]) * fall_t
+            by = location[1] + (target[1] - location[1]) * (fall_t ** 1.35)
+            radius = max(3, icon_size * .16)
+            draw.ellipse((bx - radius, by - radius, bx + radius, by + radius),
+                         fill=(30, 28, 24, 255), outline=(255, 210, 90, 220), width=2)
+            if fall_t > .93:
+                blast = icon_size * (1.4 + 2.6 * (fall_t - .93) / .07)
+                draw.ellipse((target[0] - blast, target[1] - blast,
+                              target[0] + blast, target[1] + blast),
+                             outline=(255, 170, 48, 240), width=max(2, icon_size // 6))
+        report = {"id": asset.get("id", f"asset_{index}"), "kind": kind,
+                  "progress_t": round(progress, 4), "fact_status": asset.get("fact_status"),
+                  "motion_clock_t": round(float(asset.get("motion_clock_t", raw_progress)), 4),
+                  "speed": round(float(motion["speed"]), 4),
+                  "stopped": bool(motion["stopped"]),
+                  "bank_angle": round(bank_angle, 3),
+                  "lod": lod,
+                  "render_mode": ("blender_transparent_sprite" if lod == "3d_sprite" else
+                                  "procedural_topdown" if design else "tactical_silhouette")}
+        if lod == "3d_sprite":
+            report["sprite_sha256_verified"] = bool(asset.get("sprite_sha256_verified"))
+        if design:
+            report["design"] = design
+        reports.append(report)
+    return reports
+
+
+def _render_nasa_globe(raster_path: str, spec: dict, size: tuple[int, int]) -> Image.Image:
+    """Cinematic orthographic NASA globe rendered in Pillow/numpy.
+
+    This is the only depth-styled view in the map-only pipeline.  It keeps the
+    source raster intact while adding physically motivated limb darkening,
+    directional light and a soft atmosphere.  It is not a terrain mesh.
+    """
+    stat = os.stat(raster_path)
+    texture = np.asarray(_load_raster_cached(os.path.abspath(raster_path), stat.st_mtime_ns), dtype=np.uint8)
+    width, height = size
+    output = np.zeros((height, width, 4), dtype=np.uint8)
+    space = np.array(spec.get("space_color", (1, 4, 12)), dtype=np.float32)
+    vertical = np.linspace(0, 1, height, dtype=np.float32)[:, None, None]
+    space_gradient = space[None, None, :] + vertical * np.array([1.5, 3.0, 7.0], dtype=np.float32)
+    output[..., :3] = np.clip(space_gradient, 0, 255).astype(np.uint8)
+    output[..., 3] = 255
+    rng = np.random.default_rng(417)
+    for index in range(max(100, width * height // 14500)):
+        sx, sy = int(rng.integers(0, width)), int(rng.integers(0, height))
+        value = int(rng.integers(105, 230))
+        output[sy, sx, :3] = (round(value * .72), round(value * .82), value)
+        if index % 17 == 0 and sx + 1 < width:
+            output[sy, sx + 1, :3] = (round(value * .35), round(value * .45), round(value * .7))
+    radius = int(min(width, height) * float(spec.get("globe_radius", .39)))
+    cx = int(width * float(spec.get("globe_x", .5)))
+    cy = int(height * float(spec.get("globe_y", .5)))
+    yy, xx = np.mgrid[max(0, cy - radius):min(height, cy + radius + 1),
+                      max(0, cx - radius):min(width, cx + radius + 1)]
+    nx = (xx - cx) / radius
+    ny = -(yy - cy) / radius
+    rho = np.sqrt(nx * nx + ny * ny)
+    mask = rho <= 1
+    c = np.arcsin(np.clip(rho, 0, 1))
+    sinc, cosc = np.sin(c), np.cos(c)
+    lat0 = math.radians(float(spec.get("center_lat", 25)))
+    lon0 = math.radians(float(spec.get("center_lon", 110)))
+    safe_rho = np.where(rho == 0, 1, rho)
+    lat = np.arcsin(np.clip(cosc * math.sin(lat0) + ny * sinc * math.cos(lat0) / safe_rho, -1, 1))
+    lon = lon0 + np.arctan2(nx * sinc,
+                            safe_rho * math.cos(lat0) * cosc - ny * math.sin(lat0) * sinc)
+    tx = ((lon + math.pi) / (2 * math.pi) * texture.shape[1]).astype(np.int32) % texture.shape[1]
+    ty = ((math.pi / 2 - lat) / math.pi * texture.shape[0]).astype(np.int32)
+    ty = np.clip(ty, 0, texture.shape[0] - 1)
+    sampled = texture[ty, tx].astype(np.float32)
+    nz = np.sqrt(np.clip(1 - nx * nx - ny * ny, 0, 1))
+    light_direction = np.asarray(spec.get("light_direction", (-.42, .23, .88)), dtype=np.float32)
+    light_direction /= max(1e-6, float(np.linalg.norm(light_direction)))
+    light = np.clip(nx * light_direction[0] + ny * light_direction[1] + nz * light_direction[2], 0, 1)
+    limb = np.clip(nz, 0, 1)
+    illumination = .16 + .94 * np.power(light, .72)
+    illumination *= .74 + .26 * np.power(limb, .42)
+    sampled *= illumination[..., None]
+    # A cool atmospheric scatter is strongest toward the limb and the lit side.
+    scatter = np.power(np.clip(1 - limb, 0, 1), 1.8) * (.18 + .82 * light)
+    sampled += scatter[..., None] * np.array([18, 55, 105], dtype=np.float32)
+    region = output[max(0, cy - radius):min(height, cy + radius + 1),
+                    max(0, cx - radius):min(width, cx + radius + 1)]
+    region[mask, :3] = np.clip(sampled[mask], 0, 255).astype(np.uint8)
+    atmosphere = Image.new("RGBA", size, (0, 0, 0, 0))
+    adraw = ImageDraw.Draw(atmosphere, "RGBA")
+    scale = max(1, round(min(width, height) / 1080))
+    for extra, alpha, line_width in (
+        (18 * scale, 24, 8 * scale),
+        (10 * scale, 52, 5 * scale),
+        (4 * scale, 130, 3 * scale),
+        (1 * scale, 220, 2 * scale),
+    ):
+        adraw.ellipse((cx - radius - extra, cy - radius - extra,
+                       cx + radius + extra, cy + radius + extra),
+                      outline=(64, 157, 255, alpha), width=line_width)
+    atmosphere = atmosphere.filter(ImageFilter.GaussianBlur(max(1, 1.5 * scale)))
+    return Image.alpha_composite(Image.fromarray(output), atmosphere)
+
+
+def _render_nasa_raster(spec: dict, size: tuple[int, int]):
+    raster_path = str(spec.get("raster_path", ""))
+    raster_image = spec.get("raster_image")
+    if raster_image is None and (not raster_path or not os.path.isfile(raster_path)):
+        raise FileNotFoundError(f"satellite raster asset missing: {raster_path or '<unset>'}")
+    if raster_image is not None and not isinstance(raster_image, Image.Image):
+        raise MapSpecError("raster_image must be a PIL Image supplied by the tile readiness engine")
+    provenance = dict(spec.get("provenance") or {})
+    required = [key for key in ("source_url", "credit_line", "sha256") if not provenance.get(key)]
+    if required:
+        raise MapSpecError(f"NASA raster provenance missing: {required}")
+    framing = _validate_world_framing(spec.get("framing") or {
+        "lon_min": -180, "lon_max": 180, "lat_min": -90, "lat_max": 90,
+    })
+    projection = str(spec.get("projection", "equirectangular")).lower()
+    if projection not in ("equirectangular", "globe"):
+        raise MapSpecError(
+            "NASA raster projection must be equirectangular or globe; "
+            "terrain_3d was removed because this pipeline renders sourced satellite imagery only"
+        )
+    if projection == "globe":
+        unsupported = [name for name in ("routes", "control_zones", "front_lines",
+                                          "territory_spreads", "military_assets")
+                       if spec.get(name)]
+        if unsupported:
+            raise MapSpecError(f"globe projection does not accept flat overlays: {unsupported}")
+        if raster_image is not None:
+            raise MapSpecError("globe projection requires an authorized global raster asset")
+        image = _render_nasa_globe(raster_path, spec, size).convert("RGB")
+    else:
+        framing = _fit_framing_aspect(framing, size)
+        if raster_image is not None:
+            if raster_image.size != size:
+                raise MapSpecError(
+                    f"tile viewport size {raster_image.size} does not match render canvas {size}"
+                )
+            image = raster_image.convert("RGB")
+        else:
+            image = _crop_equirectangular(raster_path, framing, size, spec.get("raster_bounds"))
+    grade = dict(spec.get("grade") or {})
+    if grade:
+        gamma = float(grade.get("shadow_gamma", 1.0))
+        if abs(gamma - 1.0) > .001:
+            lut = [max(0, min(255, round(255 * ((value / 255) ** gamma))))
+                   for value in range(256)]
+            image = image.point(lut * 3)
+        image = ImageEnhance.Color(image).enhance(float(grade.get("saturation", .82)))
+        image = ImageEnhance.Contrast(image).enhance(float(grade.get("contrast", 1.12)))
+        image = ImageEnhance.Brightness(image).enhance(float(grade.get("brightness", .82)))
+    canvas = image.convert("RGBA")
+
+    countries_drawn = []
+    if projection == "equirectangular":
+        countries_drawn = _draw_country_layer(canvas, spec, framing, size)
+    measurement_reports = (_draw_geographic_measurements(canvas, spec, framing, size)
+                           if projection == "equirectangular" else [])
+
+    zones = spec.get("control_zones") or []
+    zone_layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    zone_draw = ImageDraw.Draw(zone_layer)
+    for zone in zones:
+        points = [_raster_project(point[0], point[1], framing, size) for point in zone.get("polygon", [])]
+        if len(points) < 3:
+            raise MapSpecError(f"control zone {zone.get('id', '')} needs at least three points")
+        color = tuple(zone.get("color", (220, 56, 48)))
+        progress = max(0.0, min(1.0, float(zone.get("progress_t", 1))))
+        zone_draw.polygon(points, fill=color + (round(float(zone.get("alpha", 72)) * progress),),
+                          outline=color + (round(220 * progress),), width=max(2, size[1] // 260))
+    canvas.alpha_composite(zone_layer)
+
+    spread_reports = []
+    for spread in spec.get("territory_spreads") or []:
+        canvas.alpha_composite(_territory_spread_layer(size, spread, framing))
+        spread_reports.append({
+            "id": spread.get("id", ""),
+            "progress_t": round(float(spread.get("progress_t", 0)), 4),
+            "fact_status": spread.get("fact_status"),
+        })
+
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    route_reports = []
+    route_label_boxes: list[tuple[float, float, float, float]] = []
+    routes = list(spec.get("routes") or [])
+    if spec.get("route"):
+        routes.insert(0, spec["route"])
+    for index, route in enumerate(routes):
+        points = [(float(point[0]), float(point[1])) for point in route.get("points", [])]
+        if len(points) < 2:
+            raise MapSpecError(f"war-map route {route.get('id', index)} needs at least two points")
+        authored_points = list(points)
+        if route.get("smooth", True):
+            points = _catmull_rom_route(points, int(route.get("smooth_samples", 18)))
+        progress = _resolve_progress(route)
+        traveled = _route_points_up_to(points, progress)
+        projected_full = [_raster_project(lon, lat, framing, size) for lon, lat in points]
+        projected = [_raster_project(lon, lat, framing, size) for lon, lat in traveled]
+        color = tuple(route.get("color", (255, 83, 55)))
+        width = max(3, int(route.get("width", size[1] * .008)))
+        faint = color + (int(route.get("untraveled_alpha", 52)),)
+        if progress > 0 or route.get("show_plan", False):
+            draw.line(projected_full, fill=faint, width=max(2, width // 2), joint="curve")
+        route_type = str(route.get("type", "advance"))
+        route_layer = Image.new("RGBA", size, (0, 0, 0, 0))
+        route_draw = ImageDraw.Draw(route_layer, "RGBA")
+        glow_layer = Image.new("RGBA", size, (0, 0, 0, 0))
+        glow_draw = ImageDraw.Draw(glow_layer, "RGBA")
+        width_values = [float(value) for value in route.get("width_values") or []]
+        sampled_widths = _resample_values(width_values, len(points))
+        if len(projected) >= 2:
+            if route_type == "supply":
+                _draw_dashed(route_draw, projected, color + (240,), width, width * 2.5, width * 1.5)
+            elif route_type in {"pipeline", "shipping", "transport"}:
+                # Infrastructure routes read as flow rather than attack. A
+                # narrow double core preserves the satellite image and avoids
+                # reusing military arrow styling for geography stories.
+                route_draw.line(projected, fill=(2, 9, 16, 235), width=width + max(2, width // 2), joint="curve")
+                route_draw.line(projected, fill=color + (248,), width=width, joint="curve")
+            elif sampled_widths:
+                low, high = min(sampled_widths), max(sampled_widths)
+                min_width = max(3, int(size[1] * float(route.get("width_min_ratio", .0035))))
+                max_width = max(min_width + 1, int(size[1] * float(route.get("width_max_ratio", .020))))
+                for segment in range(1, len(projected)):
+                    value = sampled_widths[min(segment, len(sampled_widths) - 1)]
+                    normalized = (value - low) / max(1e-9, high - low)
+                    segment_width = round(min_width + normalized * (max_width - min_width))
+                    route_draw.line((projected[segment - 1], projected[segment]),
+                                    fill=color + (245,), width=segment_width)
+            else:
+                route_draw.line(projected, fill=color + (245,), width=width, joint="curve")
+            head_width = width
+            if sampled_widths:
+                low, high = min(sampled_widths), max(sampled_widths)
+                value = sampled_widths[min(len(projected) - 1, len(sampled_widths) - 1)]
+                normalized = (value - low) / max(1e-9, high - low)
+                head_width = round(size[1] * (.004 + normalized * .012))
+            glow_profile = str(route.get("glow_profile", "subtle"))
+            if glow_profile != "none":
+                glow_alpha = 76 if glow_profile == "subtle" else 120
+                glow_draw.line(projected, fill=color + (glow_alpha,),
+                               width=max(width * 3, width + 8), joint="curve")
+            arrow_enabled = route_type not in {"pipeline"} or bool(route.get("arrowhead", False))
+            if arrow_enabled:
+                _draw_arrowhead(route_draw, projected[-2], projected[-1], color + (255,), head_width * 2.5)
+            if route.get("head_marker", route_type not in {"pipeline"}):
+                radius = max(6, head_width * 1.15)
+                route_draw.ellipse((projected[-1][0] - radius, projected[-1][1] - radius,
+                                    projected[-1][0] + radius, projected[-1][1] + radius),
+                                   fill=color + (235,), outline=(255, 255, 255, 245),
+                                   width=max(2, round(radius * .22)))
+            pulse_count = max(0, min(5, int(route.get("flow_pulses", 0))))
+            pulse_phase = float(route.get("pulse_phase", progress)) % 1.0
+            for pulse_index in range(pulse_count):
+                route_fraction = (pulse_phase + pulse_index / max(1, pulse_count)) % 1.0
+                if route_fraction > progress:
+                    continue
+                px, py = _point_on_polyline(projected_full, route_fraction)
+                radius = max(4, width * .72)
+                glow_draw.ellipse((px - radius * 2.5, py - radius * 2.5,
+                                   px + radius * 2.5, py + radius * 2.5),
+                                  fill=color + (90,))
+                route_draw.ellipse((px - radius, py - radius, px + radius, py + radius),
+                                   fill=(255, 252, 226, 255), outline=color + (255,),
+                                   width=max(2, width // 3))
+            if glow_layer.getbbox():
+                canvas.alpha_composite(glow_layer.filter(
+                    ImageFilter.GaussianBlur(max(2, width * (1.25 if glow_profile == "subtle" else 1.8)))))
+            _draw_route_endpoint(route_draw, projected_full[0], str(route.get("start_label", "")),
+                                 color, width, size, end=False,
+                                 label_offset=tuple(route.get("start_label_offset", (0, 0))),
+                                 occupied=route_label_boxes)
+            if progress >= .94:
+                _draw_route_endpoint(route_draw, projected_full[-1], str(route.get("end_label", "")),
+                                     color, width, size, end=True,
+                                     label_offset=tuple(route.get("end_label_offset", (0, 0))),
+                                     occupied=route_label_boxes)
+            canvas.alpha_composite(route_layer)
+            draw = ImageDraw.Draw(canvas, "RGBA")
+            disclosure = str(route.get("disclosure_label", "")).strip()
+            if disclosure:
+                face = _load_font(max(16, size[0] // 50))
+                box = draw.textbbox((0, 0), disclosure, font=face)
+                tw, th = box[2] - box[0], box[3] - box[1]
+                # Disclosure is editorial metadata, not route geometry. Keep
+                # it in a stable safe-zone band so it never obscures the path,
+                # endpoints or geographic labels as camera framing changes.
+                tx = max(8, min(size[0] - tw - 18, (size[0] - tw) / 2))
+                ty = max(8, min(size[1] - th - 18, size[1] * .78))
+                draw.rounded_rectangle((tx - 7, ty - 4, tx + tw + 8, ty + th + 6),
+                                       radius=6, fill=(3, 9, 16, 210))
+                draw.text((tx, ty), disclosure, font=face,
+                          fill=(238, 231, 205, 245))
+        route_reports.append({"id": route.get("id", f"route_{index}"), "type": route_type,
+                              "progress_t": round(progress, 4),
+                              "schematic": bool(route.get("schematic", True)),
+                              "fact_status": route.get("fact_status"),
+                              "glow_profile": route.get("glow_profile", "subtle"),
+                              "flow_pulses": int(route.get("flow_pulses", 0)),
+                              "endpoints_labelled": bool(route.get("start_label") or route.get("end_label")),
+                              "smooth": bool(route.get("smooth", True)),
+                              "authored_points": len(authored_points),
+                              "render_points": len(points)})
+
+    front_reports = []
+    for index, front in enumerate(spec.get("front_lines") or []):
+        world_points = [(float(point[0]), float(point[1])) for point in front.get("points", [])]
+        if len(world_points) < 2:
+            raise MapSpecError(f"front line {front.get('id', index)} needs at least two points")
+        progress = max(0.0, min(1.0, float(front.get("progress_t", 1))))
+        traveled = _route_points_up_to(world_points, progress)
+        points = [_raster_project(point[0], point[1], framing, size) for point in traveled]
+        color = tuple(front.get("color", (255, 218, 100))) + (235,)
+        width = max(2, int(front.get("width", size[1] * .006)))
+        if len(points) >= 2:
+            _draw_dashed(draw, points, color, width, width * 2, width * 1.2)
+        front_reports.append({"id": front.get("id", f"front_{index}"),
+                              "progress_t": round(progress, 4)})
+
+    event_reports = []
+    for index, event in enumerate(spec.get("events") or []):
+        progress = max(0.0, min(1.0, float(event.get("progress_t", 1))))
+        if progress <= 0:
+            continue
+        x, y = _raster_project(float(event["lon"]), float(event["lat"]), framing, size)
+        color = tuple(event.get("color", (255, 190, 65)))
+        pulse = max(0.0, min(1.0, float(event.get("pulse_phase", progress))))
+        base_radius = max(8, size[1] * float(event.get("radius", .035)))
+        for ring in range(max(1, int(event.get("rings", 3)))):
+            phase = (pulse + ring / max(1, int(event.get("rings", 3)))) % 1.0
+            radius = base_radius * (.45 + 1.35 * phase)
+            draw.ellipse((x - radius, y - radius, x + radius, y + radius),
+                         outline=color + (round(230 * (1 - phase)),),
+                         width=max(2, size[1] // 280))
+        radius = base_radius * (.75 + pulse * .45)
+        for ray in range(8):
+            angle = ray * math.tau / 8
+            draw.line((x + math.cos(angle) * radius * .28, y + math.sin(angle) * radius * .28,
+                       x + math.cos(angle) * radius, y + math.sin(angle) * radius),
+                      fill=color + (220,), width=max(2, size[1] // 300))
+        event_reports.append(event.get("id", f"event_{index}"))
+
+    asset_reports = _draw_military_assets(
+        canvas, list(spec.get("military_assets") or []), framing, size,
+    ) if projection == "equirectangular" else []
+
+    labels_drawn = []
+    # Phone-safe labels should remain readable without becoming headline-sized
+    # on a portrait map. Scale primarily with width, not the tall 9:16 axis.
+    label_font = _load_font(max(28, size[0] // 20), bold=True)
+    for marker in spec.get("markers") or []:
+        reveal = max(0.0, min(1.0, float(marker.get("reveal_t", 1.0))))
+        if reveal <= 0:
+            continue
+        x, y = _raster_project(float(marker["lon"]), float(marker["lat"]), framing, size)
+        pin_t = _smooth((reveal - .12) / .55)
+        label_t = _smooth((reveal - .52) / .40)
+        radius = max(2, round(max(5, size[1] // 94) * (.24 + .76 * pin_t)))
+        color = tuple(marker.get("color", (255, 214, 88)))
+        pulse = max(0.0, min(1.0, float(marker.get("pulse_phase", 0.0))))
+        for ring_index in range(2):
+            ring_phase = (pulse + ring_index * .34) % 1.0
+            ring_radius = radius * (1.25 + ring_phase * 2.6)
+            draw.ellipse((x - ring_radius, y - ring_radius, x + ring_radius, y + ring_radius),
+                         outline=color + (round(115 * (1 - ring_phase) * pin_t),),
+                         width=max(1, radius // 5))
+        stem = radius * 2.2 * pin_t
+        draw.line((x, y - stem, x, y - radius * .25),
+                  fill=color + (round(220 * pin_t),), width=max(2, radius // 3))
+        draw.ellipse((x - radius, y - radius, x + radius, y + radius),
+                     fill=color + (round(255 * pin_t),), outline=(255, 255, 255, round(245 * pin_t)),
+                     width=max(1, radius // 3))
+        label = str(marker.get("label", "")).strip()
+        if label and label_t > 0 and float(marker.get("label_alpha", 1.0)) > .05:
+            default_x = radius * (3.0 if x < size[0] * .58 else -3.0)
+            offset = marker.get("label_offset", [default_x, -radius * 3.0])
+            _draw_map_label(draw, x + float(offset[0]), y + float(offset[1]), label.upper(),
+                            label_font, tuple(marker.get("label_color", (245, 248, 250))), size,
+                            anchor=(x, y - stem), opacity=label_t)
+            labels_drawn.append(label)
+
+    attribution = (str(spec.get("attribution") or provenance["credit_line"]).strip()
+                   if spec.get("draw_attribution", True) else "")
+    if attribution:
+        small = _load_font(max(18, size[1] // 120), bold=False)
+        text = f"Source: {attribution}"
+        draw.text((12, size[1] - max(24, size[1] // 24)), text, font=small,
+                  fill=(242, 246, 250, 220), stroke_width=2, stroke_fill=(5, 10, 16, 220))
+
+    vignette = Image.new("L", size, 0)
+    vignette_draw = ImageDraw.Draw(vignette)
+    margin = max(20, size[1] // 12)
+    vignette_draw.rounded_rectangle((margin, margin, size[0] - margin, size[1] - margin),
+                                    radius=margin, fill=210)
+    vignette = vignette.filter(ImageFilter.GaussianBlur(margin * 1.8))
+    shade = Image.new("RGBA", size, (0, 4, 12, 100))
+    shade.putalpha(vignette.point(lambda value: 100 - round(value * 100 / 255)))
+    canvas.alpha_composite(shade)
+
+    return canvas.convert("RGB"), {
+        "mode": "satellite_raster",
+        "render_source": "PIL raster compositor",
+        "blender_map_geometry": False,
+        "projection": projection,
+        "raster_path": os.path.abspath(raster_path) if raster_path else None,
+        "dataset": provenance,
+        "framing": framing,
+        "size": list(size),
+        "routes": route_reports,
+        "control_zones": [{"id": zone.get("id", ""),
+                           "progress_t": round(float(zone.get("progress_t", 1)), 4)} for zone in zones],
+        "countries_drawn": countries_drawn,
+        "territory_spreads": spread_reports,
+        "military_assets": asset_reports,
+        "front_lines": front_reports,
+        "events": event_reports,
+        "labels_drawn": labels_drawn,
+        "measurements": measurement_reports,
+        "attribution": attribution,
+        "rectangular_cards": False,
+    }
+
+
 def render_map(map_spec: dict):
     """Render a map frame from real polygon data.
 
@@ -374,11 +1537,16 @@ def render_map(map_spec: dict):
     note, regions/labels drawn, and route schematic status."""
     spec = dict(map_spec or {})
     mode = str(spec.get("mode", "")).lower()
-    if mode not in ("modern", "historical", "supplied"):
+    if mode not in ("modern", "historical", "supplied", "nasa_raster"):
         raise MapSpecError(
-            f"mode must be 'modern', 'historical' or 'supplied', "
+            f"mode must be 'modern', 'historical', 'supplied' or 'nasa_raster', "
             f"got {spec.get('mode')!r}")
     size = tuple(spec.get("size", (1920, 1080)))
+    if len(size) != 2 or min(size) <= 0:
+        raise MapSpecError("size must contain two positive integers")
+    size = (int(size[0]), int(size[1]))
+    if mode == "nasa_raster":
+        return _render_nasa_raster(spec, size)
     style = dict(spec.get("style") or {})
     land = tuple(style.get("land", (214, 206, 184)))
     water = tuple(style.get("water", (168, 196, 220)))

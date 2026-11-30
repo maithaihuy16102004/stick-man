@@ -1,0 +1,129 @@
+{
+  "schema": "vebay.production-trace.v1",
+  "engine_version": "7.1.0",
+  "renderer_entry_point": "engine.ai_production_orchestrator",
+  "mode": "PRODUCTION",
+  "started_at": "2026-11-29T14:09:21.755099+00:00",
+  "stages": [
+    {
+      "name": "SCRIPT_INPUT",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:21.755099+00:00",
+      "script_sha256": "50f8a8e4016eaa980a6aaae8ed0ae8359c22e3fac1bf2bdba8c22e4df1128dbf",
+      "completed_at": "2026-11-29T14:09:21.755099+00:00"
+    },
+    {
+      "name": "GEMINI_ANALYSIS",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:21.755099+00:00",
+      "completed_at": "2026-11-29T14:09:21.894192+00:00"
+    },
+    {
+      "name": "RESEARCH",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:21.894192+00:00",
+      "questions": 2,
+      "completed_at": "2026-11-29T14:09:21.894192+00:00"
+    },
+    {
+      "name": "ASSET_CRAWL",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:21.894192+00:00",
+      "requests": 3,
+      "completed_at": "2026-11-29T14:09:23.560441+00:00"
+    },
+    {
+      "name": "ASSET_VERIFICATION",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.560441+00:00",
+      "ready_assets": 2,
+      "missing_required": [],
+      "playwright_status": "COMPLETE",
+      "completed_at": "2026-11-29T14:09:23.560441+00:00"
+    },
+    {
+      "name": "CREATIVE_DIRECTION",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.560441+00:00",
+      "beats": 2,
+      "completed_at": "2026-11-29T14:09:23.560441+00:00"
+    },
+    {
+      "name": "EDITING_PLAN",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.560441+00:00",
+      "typography": "documentary_clean",
+      "completed_at": "2026-11-29T14:09:23.560441+00:00"
+    },
+    {
+      "name": "ANIMATION_COMPILER",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.560441+00:00",
+      "completed_at": "2026-11-29T14:09:23.932924+00:00"
+    },
+    {
+      "name": "VOICEOVER",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.932924+00:00",
+      "completed_at": "2026-11-29T14:09:23.932924+00:00"
+    },
+    {
+      "name": "SOUND_DESIGN",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.932924+00:00",
+      "sfx_events": 3,
+      "bgm": "audio/bgm_documentary_original.wav",
+      "bgm_license": "ORIGINAL",
+      "completed_at": "2026-11-29T14:09:23.932924+00:00"
+    },
+    {
+      "name": "MAP_RENDERING",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.932924+00:00",
+      "renderer": "NASA_RASTER_WAR_MAP",
+      "completed_at": "2026-11-29T14:09:23.932924+00:00"
+    },
+    {
+      "name": "MOTION_GRAPHICS",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.932924+00:00",
+      "compiled_events": 10,
+      "completed_at": "2026-11-29T14:09:23.932924+00:00"
+    },
+    {
+      "name": "FINAL_EXPORT",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:23.932924+00:00",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 60,
+      "completed_at": "2026-11-29T14:09:46.997908+00:00"
+    },
+    {
+      "name": "AI_REVIEW",
+      "status": "COMPLETE",
+      "started_at": "2026-11-29T14:09:46.997908+00:00",
+      "completed_at": "2026-11-29T14:09:56.963214+00:00"
+    }
+  ],
+  "status": "SUCCESS",
+  "gemini": {
+    "model": "gemini-3.5-flash-lite",
+    "fallback_used": false,
+    "usage": {
+      "prompt_tokens": 2390,
+      "candidates_tokens": 1415,
+      "total_tokens": 3805
+    },
+    "cache_hit": true
+  },
+  "completed_at": "2026-11-29T14:09:56.963214+00:00",
+  "output": "renders/prototype_2shots.mp4",
+  "output_sha256": "48b738fdcaff33bd663f9788b994f0f1e2369657703c4e984280ab932a1586b8",
+  "animation_events_rendered": 10,
+  "assets_used": 2,
+  "review_verdict": "IMPROVED_NOT_RELEASE_READY",
+  "production_manifest_sha256": "817a4efdfa07bb3b0f9b1b0238581a099f206aad8427e5e883ef534cddf9d307"
+}

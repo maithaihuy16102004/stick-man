@@ -1,0 +1,1287 @@
+{
+  "auto_generate_assets": true,
+  "character_render_mode": "DISABLED",
+  "render_pipeline": "NASA_MAP_ONLY",
+  "content_style": {
+    "tone": "comedy",
+    "distribution": "viral_short",
+    "pacing": "fast",
+    "reaction_emphasis": true,
+    "meme_timing": true
+  },
+  "scene": {
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "globe",
+          "center_lon": -0.5,
+          "center_lat": 49.3,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.5,
+            "lon_max": 4.5,
+            "lat_min": 40.0,
+            "lat_max": 58.0
+          },
+          "framing_end": {
+            "lon_min": -5.5,
+            "lon_max": 4.5,
+            "lat_min": 40.25,
+            "lat_max": 58.25
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 0.0,
+              "action": "earth_reveal",
+              "target": "Normandy, France",
+              "duration": 6.0
+            }
+          ],
+          "globe_radius_start": 0.34,
+          "globe_radius_end": 1.05,
+          "center_lon_start": -45.5,
+          "center_lon_end": -0.5,
+          "center_lat_start": 31.299999999999997,
+          "center_lat_end": 49.3,
+          "globe_to_map_start": 0.225,
+          "globe_to_map_end": 0.2916666666666667
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": -1.0,
+          "center_lat": 50.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -8.0,
+            "lon_max": 5.0,
+            "lat_min": 41.0,
+            "lat_max": 59.0
+          },
+          "framing_end": {
+            "lon_min": -3.384999999999999,
+            "lon_max": 8.835,
+            "lat_min": 41.54,
+            "lat_max": 58.46
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 6.0,
+              "action": "pan",
+              "target": "Pas-de-Calais to Normandy",
+              "duration": 7.0
+            }
+          ]
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "center_lon": -1.1999999999999886,
+          "center_lat": 49.5,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -6.25,
+            "lon_max": 3.75,
+            "lat_min": 40.5,
+            "lat_max": 58.5
+          },
+          "framing_end": {
+            "lon_min": -4.8999999999999995,
+            "lon_max": 3.3,
+            "lat_min": 42.12,
+            "lat_max": 56.88
+          },
+          "camera_motion": "pan",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 13.0,
+              "action": "push_in",
+              "target": "English Channel to Normandy Coast",
+              "duration": 7.0
+            }
+          ]
+        },
+        "SHOT_04": {
+          "projection": "equirectangular",
+          "center_lon": -0.6999999999999886,
+          "center_lat": 49.35,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.75,
+            "lon_max": 4.25,
+            "lat_min": 40.25,
+            "lat_max": 58.25
+          },
+          "framing_end": {
+            "lon_min": -5.3,
+            "lon_max": 4.7,
+            "lat_min": 40.25,
+            "lat_max": 58.25
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 20.0,
+              "action": "hold",
+              "target": "Normandy Beaches",
+              "duration": 7.0
+            }
+          ]
+        },
+        "SHOT_05": {
+          "projection": "equirectangular",
+          "center_lon": -0.8700000000000045,
+          "center_lat": 49.36,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.85,
+            "lon_max": 4.15,
+            "lat_min": 40.3,
+            "lat_max": 58.3
+          },
+          "framing_end": {
+            "lon_min": -5.3999999999999995,
+            "lon_max": 4.6000000000000005,
+            "lat_min": 40.3,
+            "lat_max": 58.3
+          },
+          "camera_motion": "track",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 27.0,
+              "action": "match_cut",
+              "target": "Omaha Beach Evidence",
+              "duration": 8.0
+            }
+          ]
+        },
+        "SHOT_06": {
+          "projection": "equirectangular",
+          "center_lon": -0.5999999999999943,
+          "center_lat": 49.2,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.6,
+            "lon_max": 4.4,
+            "lat_min": 40.15,
+            "lat_max": 58.15
+          },
+          "framing_end": {
+            "lon_min": -4.249999999999999,
+            "lon_max": 3.95,
+            "lat_min": 41.769999999999996,
+            "lat_max": 56.53
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 35.0,
+              "action": "push_in",
+              "target": "Normandy Beachheads",
+              "duration": 8.0
+            }
+          ]
+        },
+        "SHOT_07": {
+          "projection": "equirectangular",
+          "center_lon": -0.9000000000000057,
+          "center_lat": 49.2,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.9,
+            "lon_max": 4.1,
+            "lat_min": 40.15,
+            "lat_max": 58.15
+          },
+          "framing_end": {
+            "lon_min": -2.349999999999999,
+            "lon_max": 7.049999999999999,
+            "lat_min": 40.69,
+            "lat_max": 57.61
+          },
+          "camera_motion": "track",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 43.0,
+              "action": "pan",
+              "target": "Normandy Bocage Countryside",
+              "duration": 9.0
+            }
+          ]
+        },
+        "SHOT_08": {
+          "projection": "equirectangular",
+          "center_lon": -0.5,
+          "center_lat": 49.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": -5.5,
+            "lon_max": 4.5,
+            "lat_min": 40.25,
+            "lat_max": 58.25
+          },
+          "framing_end": {
+            "lon_min": -6.8,
+            "lon_max": 6.7,
+            "lat_min": 37.1,
+            "lat_max": 61.4
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 52.0,
+              "action": "pull_back",
+              "target": "Western Europe Liberation Overview",
+              "duration": 8.0
+            }
+          ]
+        }
+      },
+      "markers": [
+        {
+          "id": "gemini_focal_shot_01_01",
+          "label": "Normandy",
+          "lon": -0.5,
+          "lat": 49.3,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_02_01",
+          "label": "Pas-de-Calais",
+          "lon": 1.8499999999999943,
+          "lat": 50.95,
+          "visible_shots": [
+            "SHOT_02"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_02_02",
+          "label": "Normandy",
+          "lon": -0.5,
+          "lat": 49.3,
+          "visible_shots": [
+            "SHOT_02"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_03_01",
+          "label": "English Channel",
+          "lon": -1.0,
+          "lat": 50.0,
+          "visible_shots": [
+            "SHOT_03"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_03",
+          "reveal_start": 0.02857142857142847,
+          "reveal_end": 0.457142857142857,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_04_01",
+          "label": "Utah Beach",
+          "lon": -1.210000000000008,
+          "lat": 49.41,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_04",
+          "reveal_start": 0.02857142857142847,
+          "reveal_end": 0.18857142857142847,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_04_02",
+          "label": "Omaha Beach",
+          "lon": -0.8700000000000045,
+          "lat": 49.36,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_04",
+          "reveal_start": 0.0999999999999999,
+          "reveal_end": 0.2599999999999999,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_04_03",
+          "label": "Gold Beach",
+          "lon": -0.5300000000000011,
+          "lat": 49.34,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_04",
+          "reveal_start": 0.17142857142857132,
+          "reveal_end": 0.3314285714285713,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_04_04",
+          "label": "Juno Beach",
+          "lon": -0.4199999999999875,
+          "lat": 49.33,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_04",
+          "reveal_start": 0.24285714285714274,
+          "reveal_end": 0.40285714285714275,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_04_05",
+          "label": "Sword Beach",
+          "lon": -0.3199999999999932,
+          "lat": 49.29,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "reveal_shot": "SHOT_04",
+          "reveal_start": 0.31428571428571417,
+          "reveal_end": 0.4742857142857142,
+          "director_reveal_assigned": true
+        },
+        {
+          "id": "gemini_focal_shot_05_01",
+          "label": "Omaha Beach",
+          "lon": -0.8700000000000045,
+          "lat": 49.36,
+          "visible_shots": [
+            "SHOT_05"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "label_hide_after": 0.02499999999999991
+        },
+        {
+          "id": "gemini_focal_shot_06_01",
+          "label": "Normandy Beachhead",
+          "lon": -0.5999999999999943,
+          "lat": 49.3,
+          "visible_shots": [
+            "SHOT_06"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_07_01",
+          "label": "",
+          "lon": -0.9000000000000057,
+          "lat": 49.2,
+          "visible_shots": [
+            "SHOT_07"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "source_label": "Normandy Bocage"
+        },
+        {
+          "id": "gemini_focal_shot_08_01",
+          "label": "Western Europe Frontline",
+          "lon": -0.5,
+          "lat": 49.0,
+          "visible_shots": [
+            "SHOT_08"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 1.02,
+        "contrast": 1.06,
+        "brightness": 1.09,
+        "shadow_gamma": 0.82
+      },
+      "countries": [
+        {
+          "name": "Normandy Sector",
+          "color": [
+            141,
+            138,
+            170
+          ],
+          "alpha": 74,
+          "border_color": [
+            255,
+            236,
+            172
+          ],
+          "border_alpha": 245,
+          "border_width": 4,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "focus_dim_alpha": 30,
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.03333333333333333,
+          "reveal_end": 0.3666666666666667,
+          "border_reveal": true,
+          "fill_reveal": false
+        },
+        {
+          "name": "Utah Omaha Gold Juno Sword",
+          "color": [
+            162,
+            132,
+            192
+          ],
+          "alpha": 74,
+          "border_color": [
+            255,
+            236,
+            172
+          ],
+          "border_alpha": 245,
+          "border_width": 4,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "focus_dim_alpha": 30,
+          "reveal_shot": "SHOT_04",
+          "reveal_start": 0.02857142857142847,
+          "reveal_end": 0.457142857142857,
+          "border_reveal": false,
+          "fill_reveal": true
+        },
+        {
+          "name": "Allied Beachheads",
+          "color": [
+            76,
+            163,
+            189
+          ],
+          "alpha": 74,
+          "border_color": [
+            255,
+            236,
+            172
+          ],
+          "border_alpha": 245,
+          "border_width": 4,
+          "visible_shots": [
+            "SHOT_06"
+          ],
+          "focus_dim_alpha": 30,
+          "reveal_shot": "SHOT_06",
+          "reveal_start": 0.025000000000000355,
+          "reveal_end": 0.46250000000000036,
+          "border_reveal": false,
+          "fill_reveal": true
+        }
+      ],
+      "render_size": [
+        1080,
+        1920
+      ]
+    }
+  },
+  "map_direction_plan": {
+    "schema_version": 3,
+    "script_sha256": "189ebbb795c8947530efbb4c1589e85e44209475ae100aa9305e6b1849d8c29f",
+    "provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "shots": {
+      "SHOT_01": {
+        "projection": "equirectangular",
+        "center_lon": -0.5,
+        "center_lat": 49.3,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": -5.5,
+          "lon_max": 4.5,
+          "lat_min": 40.0,
+          "lat_max": 58.0
+        },
+        "framing_end": {
+          "lon_min": -5.5,
+          "lon_max": 4.5,
+          "lat_min": 40.25,
+          "lat_max": 58.25
+        },
+        "camera_motion": "push_in",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_02": {
+        "projection": "equirectangular",
+        "center_lon": -1.0,
+        "center_lat": 50.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": -8.0,
+          "lon_max": 5.0,
+          "lat_min": 41.0,
+          "lat_max": 59.0
+        },
+        "framing_end": {
+          "lon_min": -7.415,
+          "lon_max": 5.585,
+          "lat_min": 41.0,
+          "lat_max": 59.0
+        },
+        "camera_motion": "hold_drift",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_03": {
+        "projection": "equirectangular",
+        "center_lon": -1.1999999999999886,
+        "center_lat": 49.5,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": -6.25,
+          "lon_max": 3.75,
+          "lat_min": 40.5,
+          "lat_max": 58.5
+        },
+        "framing_end": {
+          "lon_min": -5.8,
+          "lon_max": 4.2,
+          "lat_min": 40.5,
+          "lat_max": 58.5
+        },
+        "camera_motion": "pan",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_04": {
+        "projection": "equirectangular",
+        "center_lon": -0.6999999999999886,
+        "center_lat": 49.35,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": -5.75,
+          "lon_max": 4.25,
+          "lat_min": 40.25,
+          "lat_max": 58.25
+        },
+        "framing_end": {
+          "lon_min": -5.3,
+          "lon_max": 4.7,
+          "lat_min": 40.25,
+          "lat_max": 58.25
+        },
+        "camera_motion": "hold_drift",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_05": {
+        "projection": "equirectangular",
+        "center_lon": -0.8700000000000045,
+        "center_lat": 49.36,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": -5.85,
+          "lon_max": 4.15,
+          "lat_min": 40.3,
+          "lat_max": 58.3
+        },
+        "framing_end": {
+          "lon_min": -5.3999999999999995,
+          "lon_max": 4.6000000000000005,
+          "lat_min": 40.3,
+          "lat_max": 58.3
+        },
+        "camera_motion": "track",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_06": {
+        "projection": "equirectangular",
+        "center_lon": -0.5999999999999943,
+        "center_lat": 49.2,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": -5.6,
+          "lon_max": 4.4,
+          "lat_min": 40.15,
+          "lat_max": 58.15
+        },
+        "framing_end": {
+          "lon_min": -5.1499999999999995,
+          "lon_max": 4.8500000000000005,
+          "lat_min": 40.15,
+          "lat_max": 58.15
+        },
+        "camera_motion": "hold_drift",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_07": {
+        "projection": "equirectangular",
+        "center_lon": -0.9000000000000057,
+        "center_lat": 49.2,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": -5.9,
+          "lon_max": 4.1,
+          "lat_min": 40.15,
+          "lat_max": 58.15
+        },
+        "framing_end": {
+          "lon_min": -5.45,
+          "lon_max": 4.55,
+          "lat_min": 40.15,
+          "lat_max": 58.15
+        },
+        "camera_motion": "track",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_08": {
+        "projection": "equirectangular",
+        "center_lon": -0.5,
+        "center_lat": 49.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": -5.5,
+          "lon_max": 4.5,
+          "lat_min": 40.25,
+          "lat_max": 58.25
+        },
+        "framing_end": {
+          "lon_min": -5.05,
+          "lon_max": 4.95,
+          "lat_min": 40.25,
+          "lat_max": 58.25
+        },
+        "camera_motion": "hold_drift",
+        "panel": {
+          "fullscreen": true
+        }
+      }
+    },
+    "markers": [
+      {
+        "id": "gemini_focal_shot_01_01",
+        "label": "Normandy",
+        "lon": -0.5,
+        "lat": 49.3,
+        "visible_shots": [
+          "SHOT_01"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_02_01",
+        "label": "Pas-de-Calais",
+        "lon": 1.8499999999999943,
+        "lat": 50.95,
+        "visible_shots": [
+          "SHOT_02"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_02_02",
+        "label": "Normandy",
+        "lon": -0.5,
+        "lat": 49.3,
+        "visible_shots": [
+          "SHOT_02"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_03_01",
+        "label": "English Channel",
+        "lon": -1.0,
+        "lat": 50.0,
+        "visible_shots": [
+          "SHOT_03"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_04_01",
+        "label": "Utah Beach",
+        "lon": -1.210000000000008,
+        "lat": 49.41,
+        "visible_shots": [
+          "SHOT_04"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_04_02",
+        "label": "Omaha Beach",
+        "lon": -0.8700000000000045,
+        "lat": 49.36,
+        "visible_shots": [
+          "SHOT_04"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_04_03",
+        "label": "Gold Beach",
+        "lon": -0.5300000000000011,
+        "lat": 49.34,
+        "visible_shots": [
+          "SHOT_04"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_04_04",
+        "label": "Juno Beach",
+        "lon": -0.4199999999999875,
+        "lat": 49.33,
+        "visible_shots": [
+          "SHOT_04"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_04_05",
+        "label": "Sword Beach",
+        "lon": -0.3199999999999932,
+        "lat": 49.29,
+        "visible_shots": [
+          "SHOT_04"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_05_01",
+        "label": "Omaha Beach",
+        "lon": -0.8700000000000045,
+        "lat": 49.36,
+        "visible_shots": [
+          "SHOT_05"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_06_01",
+        "label": "Normandy Beachhead",
+        "lon": -0.5999999999999943,
+        "lat": 49.3,
+        "visible_shots": [
+          "SHOT_06"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_07_01",
+        "label": "Normandy Bocage",
+        "lon": -0.9000000000000057,
+        "lat": 49.2,
+        "visible_shots": [
+          "SHOT_07"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_08_01",
+        "label": "Western Europe Frontline",
+        "lon": -0.5,
+        "lat": 49.0,
+        "visible_shots": [
+          "SHOT_08"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "fact_policy": "camera framing only; sourced geometry required for historical/military claims"
+  },
+  "overlays": {
+    "SHOT_01": [
+      {
+        "type": "kinetic_headline",
+        "text": "ĐÊM 5/6/1944",
+        "accent_words": [
+          1
+        ],
+        "delay": 0.19999999999999998,
+        "end": 0.9500000000000001,
+        "reveal": 0.18,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      }
+    ],
+    "SHOT_02": [
+      {
+        "type": "data_callout",
+        "text": "ĐÁNH LẠC HƯỚNG",
+        "style": "slide",
+        "contrast_boost": true,
+        "delay": 0.2857142857142857,
+        "end": 0.9714285714285715,
+        "reveal": 0.16457142857142856,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      }
+    ],
+    "SHOT_03": [
+      {
+        "type": "kinetic_popup",
+        "text": "D-DAY — 06/06/1944",
+        "style": "tracking_label",
+        "contrast_boost": false,
+        "delay": 0.2857142857142857,
+        "end": 0.9714285714285715,
+        "reveal": 0.16457142857142856,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      }
+    ],
+    "SHOT_04": [
+      {
+        "type": "data_callout",
+        "text": "5 BÃI ĐỔ BỘ",
+        "style": "count_up",
+        "contrast_boost": true,
+        "delay": 0.88,
+        "end": 0.98,
+        "reveal": 0.32,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      }
+    ],
+    "SHOT_05": [
+      {
+        "type": "reference_photo",
+        "path": "assets/research/dday_archive_photo.jpg",
+        "asset_id": "dday_archive_photo",
+        "caption": "ĐÊM TRƯỚC CUỘC ĐỔ BỘ",
+        "credit": "Public domain",
+        "draw_credit": false,
+        "width": 0.82,
+        "height": 0.34,
+        "fit_mode": "cover",
+        "presentation": "split_screen_top",
+        "transition_out": "fade_to_map",
+        "anchor_to": "Omaha Sector",
+        "crop_anchor": [
+          1.0,
+          1.0
+        ],
+        "motion_model": "geographic_parallax",
+        "reveal_style": "mask_reveal",
+        "x": 0.5,
+        "y": 0.22,
+        "delay": 0.02499999999999991,
+        "end": 0.9625000000000004,
+        "reveal": 0.24,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      }
+    ],
+    "SHOT_06": [
+      {
+        "type": "kinetic_popup",
+        "text": "ĐẦU CẦU ĐƯỢC THIẾT LẬP",
+        "style": "fade",
+        "contrast_boost": false,
+        "delay": 0.375,
+        "end": 0.9749999999999996,
+        "reveal": 0.144,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      }
+    ],
+    "SHOT_07": [
+      {
+        "type": "data_callout",
+        "text": "CUỘC CHIẾN TRONG BOCAGE",
+        "style": "slide",
+        "contrast_boost": true,
+        "delay": 0.3888888888888889,
+        "end": 0.9777777777777774,
+        "reveal": 0.14133333333333334,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      }
+    ],
+    "SHOT_08": [
+      {
+        "type": "kinetic_popup",
+        "text": "June 1944 Campaign Timeline",
+        "style": "count_up",
+        "contrast_boost": false,
+        "delay": 0.025000000000000355,
+        "end": 0.5250000000000004,
+        "reveal": 0.12,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      },
+      {
+        "type": "kinetic_headline",
+        "text": "CÁNH CỬA GIẢI PHÓNG",
+        "accent_words": [
+          3
+        ],
+        "delay": 0.4375,
+        "end": 0.9749999999999996,
+        "reveal": 0.129,
+        "easing": "smoothstep",
+        "mask": "none",
+        "stagger": 0.0
+      }
+    ]
+  },
+  "shot_sfx": {
+    "SHOT_01": [],
+    "SHOT_02": [],
+    "SHOT_03": [],
+    "SHOT_04": [],
+    "SHOT_05": [],
+    "SHOT_06": [],
+    "SHOT_07": [],
+    "SHOT_08": []
+  },
+  "shot_editorial": {
+    "SHOT_02": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    },
+    "SHOT_03": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    },
+    "SHOT_04": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    },
+    "SHOT_05": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "j_cut"
+      }
+    },
+    "SHOT_06": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    },
+    "SHOT_07": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    },
+    "SHOT_08": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    }
+  },
+  "editorial_auto": false,
+  "allow_automatic_memes": false,
+  "audio": {
+    "bgm": "audio/bgm_documentary_original.wav",
+    "bgm_gain_db": -23.0
+  },
+  "ai_production": {
+    "engine_version": "8.1.0",
+    "director_plan_sha256": "df683ca4d4e3eca71def9d6d69cfe676fc068eb4d6c70f1c682b4e57a8355b75",
+    "research_report_sha256": "944fafde692531d60850386c27c14a8f9a58331a40962cf6ca78de44d0717380",
+    "compiled_at": "2026-11-30T11:52:23.672166+00:00"
+  }
+}

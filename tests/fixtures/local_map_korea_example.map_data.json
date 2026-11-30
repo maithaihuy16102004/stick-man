@@ -1,0 +1,57 @@
+{
+  "fixture_only": true,
+  "note": "Acceptance sidecar for compiler validation; not a production historical dataset.",
+  "sources": [
+    {
+      "id": "unc_armistice",
+      "url": "https://www.unc.mil/History/1951-1953-Armistice-Negotiations/",
+      "purpose": "Armistice, MDL and four-kilometre DMZ factual wording"
+    },
+    {
+      "id": "natural_earth_10m",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "purpose": "Modern de facto country polygons; not an authoritative MDL survey"
+    }
+  ],
+  "events": {
+    "SHOT_02": {
+      "reveal_boundary": {
+        "fact_status": "historical",
+        "source_url": "https://www.unc.mil/History/1951-1953-Armistice-Negotiations/",
+        "geometry_status": "fixture_requires_authoritative_MDL_before_production"
+      },
+      "highlight": {
+        "fact_status": "illustrative",
+        "countries": ["PRK", "KOR"]
+      }
+    },
+    "SHOT_03": {
+      "event_pulse": {
+        "fact_status": "hypothetical",
+        "center": [127.0, 38.2]
+      }
+    },
+    "SHOT_05": {
+      "highlight": {
+        "fact_status": "illustrative",
+        "countries": ["KOR", "USA"]
+      }
+    },
+    "SHOT_06": {
+      "warning_pulse": {
+        "fact_status": "hypothetical",
+        "center": [125.7625, 39.0392]
+      }
+    },
+    "SHOT_07": {
+      "ripple": {
+        "fact_status": "hypothetical",
+        "center": [127.0, 38.2]
+      },
+      "dim_lights": {
+        "fact_status": "hypothetical",
+        "region": "northeast_asia"
+      }
+    }
+  }
+}

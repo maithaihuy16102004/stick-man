@@ -1,0 +1,51 @@
+{
+  "status": "READY",
+  "provider": "vieneu",
+  "config": {
+    "provider": "vieneu",
+    "mode": "v3nano",
+    "voice_id": "Anh Khôi",
+    "speed": 1.0
+  },
+  "shots": [
+    {
+      "path": "D:\\stick-man\\episodes\\EP_AI_ACCEPTANCE_ICELAND_1795956575542_261129_194935\\audio\\SHOT_01.wav",
+      "provider": "vieneu",
+      "library_version": "3.8.3",
+      "mode": "v3nano",
+      "voice_id": "Anh Khôi",
+      "speed": 1.0,
+      "text": "Iceland nằm trên ranh giới hai mảng kiến tạo, nơi lửa và băng cùng tạo nên một hòn đảo đặc biệt.",
+      "duration_seconds": 5.38,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sample_width": 2,
+      "relative_path": "audio/SHOT_01.wav",
+      "shot_id": "SHOT_01",
+      "slot_seconds": 6.0
+    },
+    {
+      "path": "D:\\stick-man\\episodes\\EP_AI_ACCEPTANCE_ICELAND_1795956575542_261129_194935\\audio\\SHOT_02.wav",
+      "provider": "vieneu",
+      "library_version": "3.8.3",
+      "mode": "v3nano",
+      "voice_id": "Anh Khôi",
+      "speed": 1.0,
+      "text": "Năng lượng địa nhiệt sưởi ấm thành phố và biến sức nóng dưới lòng đất thành điện năng cho người dân.",
+      "duration_seconds": 4.64,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sample_width": 2,
+      "relative_path": "audio/SHOT_02.wav",
+      "shot_id": "SHOT_02",
+      "slot_seconds": 6.0
+    }
+  ],
+  "timeline_extensions": [],
+  "policy": "preserve spoken WAV and extend contiguous shot timeline; never truncate voice",
+  "timeline_lock": {
+    "path": "audio/timeline_lock.json",
+    "locked_total_frames": 720,
+    "extended_shots": []
+  }
+}

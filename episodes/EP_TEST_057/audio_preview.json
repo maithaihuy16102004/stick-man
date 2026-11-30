@@ -1,0 +1,31 @@
+{
+  "duration_seconds": 10,
+  "seed": 57057,
+  "music": {"style": "light_comedy_pizzicato", "gain": 0.52},
+  "cues": [
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 0.25, "gain": 0.75},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 0.72, "gain": 0.70},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 1.18, "gain": 0.75},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 1.65, "gain": 0.70},
+    {"event": "SUITCASE_ROLL", "time": 1.8, "duration": 6.35, "gain": 0.36},
+    {"event": "WHEEL_ACCELERATION", "time": 2.15, "duration": 1.35, "gain": 0.46},
+    {"event": "WHOOSH_LIGHT", "time": 3.38, "duration": 0.65, "gain": 0.35},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 3.72, "gain": 0.82},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 4.08, "gain": 0.85},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 4.43, "gain": 0.86},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 4.78, "gain": 0.88},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 5.16, "gain": 0.90},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 5.58, "gain": 0.94},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 6.02, "gain": 0.96},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 6.48, "gain": 0.98},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 6.93, "gain": 0.95},
+    {"event": "FOOTSTEP_COBBLESTONE", "time": 7.42, "gain": 0.92},
+    {"event": "CURB_IMPACT", "time": 8.02, "gain": 0.82},
+    {"event": "FABRIC_RECOVERY", "time": 8.28, "duration": 0.75, "gain": 0.32}
+  ],
+  "narration": {
+    "status": "MISSING_DEPENDENCY",
+    "text": "Minh tưởng kéo vali xuống dốc sẽ nhẹ hơn. Ai ngờ… chiếc vali lại kéo Minh đi!",
+    "missing": "Vietnamese TTS provider/voice endpoint"
+  }
+}

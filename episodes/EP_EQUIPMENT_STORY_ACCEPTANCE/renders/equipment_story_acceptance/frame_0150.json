@@ -1,0 +1,63 @@
+{
+  "mode": "nasa_raster",
+  "render_source": "PIL raster compositor",
+  "blender_map_geometry": false,
+  "projection": "equirectangular",
+  "raster_path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\assets\\nasa\\world.200401.3x21600x10800.jpg",
+  "dataset": {
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+    "credit_line": "NASA Earth Observatory",
+    "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+    "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+  },
+  "framing": {
+    "lon_min": 122.73503554439846,
+    "lon_max": 132.56226941372472,
+    "lat_min": 29.35794340035131,
+    "lat_max": 46.82858139026467
+  },
+  "size": [
+    720,
+    1280
+  ],
+  "routes": [],
+  "control_zones": [],
+  "countries_drawn": [
+    {
+      "name": "People's Republic of China",
+      "adm0_a3": "CHN",
+      "filled": false
+    },
+    {
+      "name": "South Korea",
+      "adm0_a3": "KOR",
+      "filled": true
+    },
+    {
+      "name": "North Korea",
+      "adm0_a3": "PRK",
+      "filled": true
+    },
+    {
+      "name": "Russia",
+      "adm0_a3": "RUS",
+      "filled": false
+    },
+    {
+      "name": "Japan",
+      "adm0_a3": "JPN",
+      "filled": false
+    }
+  ],
+  "territory_spreads": [],
+  "military_assets": [],
+  "front_lines": [],
+  "events": [],
+  "labels_drawn": [
+    "PYONGYANG",
+    "SEOUL",
+    "DMZ"
+  ],
+  "attribution": "NASA Earth Observatory",
+  "rectangular_cards": false
+}

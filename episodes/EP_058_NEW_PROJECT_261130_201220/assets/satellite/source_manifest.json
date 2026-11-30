@@ -1,0 +1,36 @@
+{
+  "schema": "vebay.satellite-source-manifest.v1",
+  "provider": {
+    "provider_id": "maptiler_satellite_v2",
+    "display_name": "MapTiler Satellite v2",
+    "access_mode": "official_tiles_api",
+    "tile_size": 512,
+    "min_zoom": 0,
+    "max_zoom": 22,
+    "tile_format": "jpg",
+    "tile_url": null,
+    "metadata_url": "https://api.maptiler.com/tiles/satellite-v2/tiles.json?key={key}",
+    "credential_env": "MAPTILER_API_KEY",
+    "attribution": "© MapTiler © imagery providers",
+    "license_status": "account_terms_must_allow_intended_output",
+    "caching_policy": "obey MapTiler account/API cache terms; episode cache is content-addressed",
+    "commercial_usage": "depends_on_account_plan",
+    "availability": "requires_api_key_and_network",
+    "allowed_scales": [
+      "earth",
+      "continental",
+      "regional",
+      "city",
+      "local"
+    ],
+    "programmatic": true,
+    "credential_configured": true
+  },
+  "metadata_url": "https://api.maptiler.com/tiles/satellite-v2/tiles.json?key={key}",
+  "attribution": "© MapTiler © imagery providers",
+  "license_status": "account_terms_must_allow_intended_output",
+  "caching_policy": "obey MapTiler account/API cache terms; episode cache is content-addressed",
+  "tile_plan_sha256": "fc679a1de4de802f70b5ced597c8ef9e55e37ca4c4342b7ea7c8cf516d6365c2",
+  "tile_count": 84,
+  "created_unix": 1796045976
+}

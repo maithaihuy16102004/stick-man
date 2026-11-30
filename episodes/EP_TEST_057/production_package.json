@@ -1,0 +1,40 @@
+{
+  "schema": "vebay.hybrid-performance.v1",
+  "episode_id": "EP_TEST_057",
+  "duration_seconds": 10,
+  "fps": 30,
+  "resolution": [1080, 1920],
+  "render_percentage": 100,
+  "actor": {
+    "id": "MINH_057",
+    "parts_manifest": "generated/rig_parts/MINH_057/parts_manifest.json",
+    "height": 2.55,
+    "status": "NEEDS_REVIEW"
+  },
+  "environment": {
+    "type": "stylized_sloped_street",
+    "slope": 0.12,
+    "warm_key": [1.0, 0.55, 0.28],
+    "cool_fill": [0.30, 0.48, 0.72]
+  },
+  "prop": {
+    "type": "rolling_suitcase",
+    "color": [0.04, 0.46, 0.48],
+    "handle_height": 1.42
+  },
+  "shots": [
+    {"start": 0, "end": 2, "action": "walk_pull", "camera": "lateral_tracking"},
+    {"start": 2, "end": 3.5, "action": "alarm", "camera": "wheel_low_angle"},
+    {"start": 3.5, "end": 5.5, "action": "run_reach", "camera": "three_quarter_dolly"},
+    {"start": 5.5, "end": 8, "action": "pulled_stumble", "camera": "reverse_tracking"},
+    {"start": 8, "end": 10, "action": "recover", "camera": "reaction_closeup"}
+  ],
+  "output": {
+    "frames": "renders/blender_master/frames",
+    "blend": "renders/blender_master/EP_TEST_057_blender_master.blend"
+  },
+  "release": {
+    "status": "INTERNAL_PREVIEW",
+    "commercial_release_allowed": false
+  }
+}

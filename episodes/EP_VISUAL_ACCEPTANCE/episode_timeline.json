@@ -1,0 +1,621 @@
+{
+  "episode_id": "EP_VISUAL_ACCEPTANCE",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "total_frames": 240,
+  "scene": {
+    "type": "science_laboratory",
+    "room_width": 8,
+    "room_depth": 9,
+    "wall_height": 4.5,
+    "world_color": [
+      0.007,
+      0.012,
+      0.024
+    ],
+    "foreground_rail": true,
+    "palette": {
+      "floor": [
+        0.08,
+        0.11,
+        0.14
+      ],
+      "wall": [
+        0.08,
+        0.16,
+        0.21
+      ],
+      "trim": [
+        0.07,
+        0.24,
+        0.29
+      ],
+      "accent": [
+        0.1,
+        0.65,
+        0.7
+      ],
+      "panel": [
+        0.025,
+        0.07,
+        0.11
+      ]
+    },
+    "camera": {
+      "projection": "PERSP",
+      "position": [
+        3.2,
+        -8.5,
+        4.1
+      ],
+      "target": [
+        0,
+        0,
+        1.5
+      ],
+      "lens": 32
+    },
+    "lights": [
+      {
+        "id": "warm key",
+        "position": [
+          -3,
+          -4,
+          5
+        ],
+        "target": [
+          0,
+          0,
+          0.8
+        ],
+        "energy": 650,
+        "size": 4,
+        "color": [
+          1,
+          0.73,
+          0.5
+        ]
+      },
+      {
+        "id": "cool fill",
+        "position": [
+          3,
+          -2,
+          3
+        ],
+        "target": [
+          0,
+          0,
+          1
+        ],
+        "energy": 170,
+        "size": 5,
+        "color": [
+          0.48,
+          0.74,
+          1
+        ]
+      },
+      {
+        "id": "rear rim",
+        "position": [
+          0,
+          3,
+          4
+        ],
+        "target": [
+          0,
+          0,
+          1
+        ],
+        "energy": 700,
+        "size": 3,
+        "color": [
+          0.32,
+          0.92,
+          1
+        ]
+      },
+      {
+        "id": "activation wash",
+        "position": [
+          1,
+          -1,
+          3
+        ],
+        "target": [
+          0,
+          0,
+          1
+        ],
+        "energy": 0,
+        "size": 3,
+        "color": [
+          0.14,
+          0.83,
+          1
+        ]
+      }
+    ],
+    "character_world_positions": {
+      "ACTOR_A": [
+        -1.25,
+        -1.8,
+        0
+      ]
+    },
+    "character_positions": {
+      "ACTOR_A": {
+        "width": 0.24,
+        "reference_distance": 8.8
+      }
+    },
+    "props": [
+      {
+        "id": "console body",
+        "center": [
+          0.35,
+          0.2,
+          0.65
+        ],
+        "size": [
+          1.6,
+          1.0,
+          1.25
+        ],
+        "color": [
+          0.1,
+          0.2,
+          0.23
+        ],
+        "metallic": 0.45
+      },
+      {
+        "id": "console button",
+        "center": [
+          -0.48,
+          -0.35,
+          1.3
+        ],
+        "size": [
+          0.35,
+          0.25,
+          0.1
+        ],
+        "color": [
+          0.72,
+          0.2,
+          0.08
+        ],
+        "emission": 0.05
+      },
+      {
+        "id": "lit display",
+        "center": [
+          0.75,
+          -0.35,
+          1.62
+        ],
+        "size": [
+          0.68,
+          0.1,
+          0.38
+        ],
+        "color": [
+          0.06,
+          0.6,
+          0.7
+        ],
+        "emission": 0.03
+      },
+      {
+        "id": "reactor column",
+        "center": [
+          2.2,
+          1.7,
+          1.0
+        ],
+        "size": [
+          0.8,
+          0.8,
+          2.0
+        ],
+        "color": [
+          0.12,
+          0.42,
+          0.53
+        ],
+        "metallic": 0.38
+      },
+      {
+        "id": "overhead conduit",
+        "center": [
+          0,
+          2.8,
+          3.9
+        ],
+        "size": [
+          5.4,
+          0.25,
+          0.18
+        ],
+        "color": [
+          0.2,
+          0.36,
+          0.4
+        ],
+        "metallic": 0.55
+      }
+    ],
+    "effect_timeline": [
+      {
+        "object": "console button",
+        "start_frame": 77,
+        "end_frame": 92,
+        "emission": [
+          0.05,
+          2.0
+        ]
+      },
+      {
+        "object": "lit display",
+        "start_frame": 82,
+        "end_frame": 98,
+        "emission": [
+          0.03,
+          2.6
+        ]
+      },
+      {
+        "object": "reactor column",
+        "start_frame": 90,
+        "end_frame": 115,
+        "emission": [
+          0,
+          0.75
+        ]
+      },
+      {
+        "object": "activation wash",
+        "start_frame": 81,
+        "end_frame": 104,
+        "energy": [
+          0,
+          620
+        ]
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "SHOT_01",
+      "start_frame": 0,
+      "end_frame": 60,
+      "voice": "Phòng thí nghiệm này im lặng quá.",
+      "visual": "ACTOR_A bước vào phòng, thấy bàn điều khiển tối.",
+      "popup": "MỌI THỨ ĐANG TẮT",
+      "sfx": [
+        "step"
+      ],
+      "motion_rule": "notice, walk, look",
+      "camera_rule": "establishing_tracking",
+      "scene_type": "science_laboratory",
+      "characters": [
+        "ACTOR_A"
+      ],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "MỌI THỨ ĐANG TẮT",
+          "top": 0.1,
+          "delay": 0.55
+        }
+      ],
+      "camera": {
+        "position": [
+          3.2,
+          -8.5,
+          4.1
+        ],
+        "end_position": [
+          2.8,
+          -7.8,
+          3.8
+        ],
+        "target": [
+          0,
+          0,
+          1.5
+        ],
+        "lens": 32
+      },
+      "actions": {
+        "ACTOR_A": [
+          {
+            "at": 0,
+            "action": "idle",
+            "world": [
+              -1.25,
+              -1.8,
+              0
+            ]
+          },
+          {
+            "at": 0.28,
+            "action": "walk",
+            "world": [
+              -0.95,
+              -1.6,
+              0
+            ]
+          },
+          {
+            "at": 0.75,
+            "action": "look",
+            "world": [
+              -0.65,
+              -1.4,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SHOT_02",
+      "start_frame": 60,
+      "end_frame": 120,
+      "voice": "Thử bấm nút này xem.",
+      "visual": "ACTOR_A đưa tay chạm nút trên bàn điều khiển.",
+      "popup": "",
+      "sfx": [
+        "click"
+      ],
+      "motion_rule": "anticipate, reach, press",
+      "camera_rule": "push_in_to_action",
+      "scene_type": "science_laboratory",
+      "characters": [
+        "ACTOR_A"
+      ],
+      "overlays": [],
+      "camera": {
+        "position": [
+          1.6,
+          -5.7,
+          2.8
+        ],
+        "end_position": [
+          1.1,
+          -4.9,
+          2.5
+        ],
+        "target": [
+          -0.15,
+          0,
+          1.2
+        ],
+        "lens": 42,
+        "end_lens": 48
+      },
+      "actions": {
+        "ACTOR_A": [
+          {
+            "at": 0,
+            "action": "look",
+            "world": [
+              -0.65,
+              -1.4,
+              0
+            ]
+          },
+          {
+            "at": 0.23,
+            "action": "reach",
+            "world": [
+              -0.8,
+              -0.7,
+              0
+            ],
+            "target": "console button"
+          },
+          {
+            "at": 0.48,
+            "action": "press",
+            "world": [
+              -0.87,
+              -0.05,
+              0
+            ],
+            "target": "console button"
+          },
+          {
+            "at": 0.85,
+            "action": "react",
+            "world": [
+              -0.87,
+              -0.05,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SHOT_03",
+      "start_frame": 120,
+      "end_frame": 180,
+      "voice": "Ồ, cả hệ thống sáng lên!",
+      "visual": "ACTOR_A giật mình khi đèn và màn hình bật sáng.",
+      "popup": "HỆ THỐNG KÍCH HOẠT",
+      "sfx": [
+        "activate"
+      ],
+      "motion_rule": "contact, reaction, follow_through",
+      "camera_rule": "reaction_close_up",
+      "scene_type": "science_laboratory",
+      "characters": [
+        "ACTOR_A"
+      ],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "HỆ THỐNG KÍCH HOẠT",
+          "top": 0.1,
+          "delay": 0.32
+        }
+      ],
+      "camera": {
+        "position": [
+          -1.0,
+          -4.6,
+          2.5
+        ],
+        "end_position": [
+          -1.2,
+          -4.3,
+          2.55
+        ],
+        "target": [
+          -0.8,
+          -0.7,
+          1.3
+        ],
+        "lens": 50
+      },
+      "actions": {
+        "ACTOR_A": [
+          {
+            "at": 0,
+            "action": "react",
+            "world": [
+              -0.87,
+              -0.05,
+              0
+            ]
+          },
+          {
+            "at": 0.62,
+            "action": "look",
+            "world": [
+              -0.87,
+              -0.05,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SHOT_04",
+      "start_frame": 180,
+      "end_frame": 240,
+      "voice": "Một nút nhỏ, cả căn phòng đổi khác.",
+      "visual": "ACTOR_A chỉ vào màn hình; camera lùi để lộ toàn bộ phòng.",
+      "popup": "MỘT TÁC ĐỘNG — NHIỀU THAY ĐỔI",
+      "sfx": [
+        "chime"
+      ],
+      "motion_rule": "point, reveal",
+      "camera_rule": "dolly_out_reveal",
+      "scene_type": "science_laboratory",
+      "characters": [
+        "ACTOR_A"
+      ],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "MỘT TÁC ĐỘNG — NHIỀU THAY ĐỔI",
+          "top": 0.09,
+          "delay": 0.28
+        }
+      ],
+      "camera": {
+        "position": [
+          2.4,
+          -6.4,
+          3.5
+        ],
+        "end_position": [
+          3.7,
+          -9.0,
+          4.4
+        ],
+        "target": [
+          0,
+          0,
+          1.7
+        ],
+        "lens": 36,
+        "end_lens": 30
+      },
+      "actions": {
+        "ACTOR_A": [
+          {
+            "at": 0,
+            "action": "look",
+            "world": [
+              -0.87,
+              -0.05,
+              0
+            ]
+          },
+          {
+            "at": 0.34,
+            "action": "point",
+            "world": [
+              -0.52,
+              0,
+              0
+            ],
+            "target": "lit display"
+          },
+          {
+            "at": 0.9,
+            "action": "idle",
+            "world": [
+              -0.52,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "characters": {
+    "ACTOR_A": "characters/ACTOR_A/idle.png"
+  },
+  "pose_library": {
+    "ACTOR_A": {
+      "idle": "characters/ACTOR_A/idle.png",
+      "look": "characters/ACTOR_A/look.png",
+      "point": "characters/ACTOR_A/point.png",
+      "press": "characters/ACTOR_A/press.png",
+      "reach": "characters/ACTOR_A/reach.png",
+      "react": "characters/ACTOR_A/react.png",
+      "rig_base": "characters/ACTOR_A/rig_base.png",
+      "walk": "characters/ACTOR_A/walk.png"
+    }
+  },
+  "audio": {
+    "bgm": "audio/bgm.wav",
+    "bgm_gain_db": -24,
+    "sfx_offsets": {
+      "SHOT_01": {
+        "step": 0.6
+      },
+      "SHOT_02": {
+        "click": 0.98
+      },
+      "SHOT_03": {
+        "activate": 0.18
+      },
+      "SHOT_04": {
+        "chime": 0.35
+      }
+    }
+  },
+  "render_scale": 48
+}

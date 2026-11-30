@@ -11,3 +11,11 @@ node_modules/
 jobs/
 .venv/
 venv/
+cache/blender-*.zip
+tools/blender-portable/
+
+.vebay/
+output/
+*.sqlite3
+*.sqlite3-*
+*.log

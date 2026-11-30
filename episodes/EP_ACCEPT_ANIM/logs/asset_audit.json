@@ -1,0 +1,48 @@
+{
+  "episode_id": "EP_ACCEPT_ANIM",
+  "duration_seconds": 14.0,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "rows": [
+    {
+      "shot": "SHOT_01",
+      "script": true,
+      "voice": true,
+      "characters": {
+        "ACTOR_A": true
+      },
+      "poses": {
+        "ACTOR_A": {
+          "idle": true,
+          "look": true,
+          "point": true,
+          "press": true,
+          "reach": true,
+          "react": true,
+          "rig_base": true,
+          "walk": true
+        }
+      },
+      "sfx": {
+        "step": true,
+        "click": true,
+        "activate": true,
+        "chime": true
+      },
+      "action_contract": {
+        "ACTOR_A": true
+      },
+      "scene_type": "science_laboratory",
+      "overlays": [
+        "kinetic_popup"
+      ]
+    }
+  ],
+  "continuity": [],
+  "bgm": {
+    "path": "audio/bgm.wav",
+    "exists": true
+  }
+}

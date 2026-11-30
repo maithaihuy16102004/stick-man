@@ -1,0 +1,11 @@
+[
+  {
+    "id": "SHOT_01",
+    "scene_type": "void_stage_explainer",
+    "start_frame": 0,
+    "end_frame": 90,
+    "camera": {},
+    "actions": {},
+    "voice": "Tiền nhiều hơn, giá có thể tăng."
+  }
+]

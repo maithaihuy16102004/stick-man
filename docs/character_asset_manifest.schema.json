@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vebay.character-asset.v2",
+  "title": "VEBAY Universal Character Asset Manifest",
+  "type": "object",
+  "required": ["character_id", "asset_level", "format", "provenance", "rights", "views", "features"],
+  "properties": {
+    "character_id": {"type": "string", "minLength": 1},
+    "asset_level": {"enum": ["STATIC_2D", "CUTOUT_2D", "MULTIVIEW_2D", "RIGGED_2D", "2.5D_CHARACTER"]},
+    "format": {"enum": ["png", "layered_png", "svg", "character_sheet", "multi_view", "rig_manifest"]},
+    "provenance": {
+      "type": "object", "required": ["source", "version"],
+      "properties": {"source": {"type": "string"}, "creator": {"type": "string"}, "version": {"type": "string"}, "source_uri": {"type": "string"}}
+    },
+    "rights": {
+      "type": "object", "required": ["copyright_owner", "license", "internal_preview", "commercial_use"],
+      "properties": {"copyright_owner": {"type": "string"}, "license": {"type": "string"}, "evidence": {"type": "string"}, "internal_preview": {"type": "boolean"}, "commercial_use": {"type": "boolean"}}
+    },
+    "features": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "views": {"$ref": "#/$defs/fileMap"},
+    "layers": {"$ref": "#/$defs/fileMap"},
+    "expressions": {"$ref": "#/$defs/fileMap"},
+    "anchors": {"type": "object", "additionalProperties": {"$ref": "#/$defs/anchor"}},
+    "constraints": {"type": "object"}
+  },
+  "$defs": {
+    "fileMap": {"type": "object", "additionalProperties": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["path"], "properties": {"path": {"type": "string"}}}]}},
+    "anchor": {"type": "object", "required": ["verified"], "properties": {"verified": {"const": true}, "point": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "number"}}, "position": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "number"}}, "space": {"type": "string"}}, "anyOf": [{"required": ["point"]}, {"required": ["position"]}]}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+{
+  "episode_id": "EP_EP_058_UI_VERTICAL_SLICE_261127_183850",
+  "duration_seconds": 5.0,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "rows": [
+    {
+      "shot": "SHOT_01",
+      "script": true,
+      "voice": false,
+      "characters": {},
+      "poses": {},
+      "sfx": {},
+      "action_contract": {},
+      "scene_type": "void_stage_explainer",
+      "overlays": []
+    }
+  ],
+  "continuity": [],
+  "bgm": null
+}

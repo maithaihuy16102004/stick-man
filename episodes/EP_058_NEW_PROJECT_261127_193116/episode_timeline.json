@@ -1,0 +1,876 @@
+{
+  "episode_id": "EP_058_NEW_PROJECT_261127_193116",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "total_frames": 300,
+  "scene": {
+    "type": "stylized_hilly_street",
+    "slope_degrees": 8,
+    "world_color": [
+      0.05,
+      0.07,
+      0.12
+    ],
+    "palette": {
+      "ground": [
+        0.3,
+        0.32,
+        0.35
+      ],
+      "sidewalk": [
+        0.65,
+        0.65,
+        0.68
+      ],
+      "buildings": [
+        0.8,
+        0.75,
+        0.65
+      ],
+      "ball": [
+        0.9,
+        0.2,
+        0.2
+      ]
+    },
+    "buildings": [
+      {
+        "id": "shop_left",
+        "position": [
+          -4,
+          2,
+          0
+        ],
+        "size": [
+          3,
+          6,
+          8
+        ],
+        "color": [
+          0.75,
+          0.65,
+          0.55
+        ],
+        "center": [
+          -7.9,
+          2,
+          4.0
+        ]
+      },
+      {
+        "id": "house_right",
+        "position": [
+          4,
+          4,
+          1
+        ],
+        "size": [
+          3.5,
+          7,
+          9
+        ],
+        "color": [
+          0.6,
+          0.7,
+          0.75
+        ],
+        "center": [
+          8.15,
+          4,
+          5.5
+        ]
+      }
+    ],
+    "props": [
+      {
+        "id": "red_ball",
+        "type": "sphere",
+        "position": [
+          0,
+          -1,
+          0
+        ],
+        "scale": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "model": "sphere",
+        "center": [
+          0,
+          -1,
+          0
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.9,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "id": "street_lamp",
+        "type": "lamp_post",
+        "position": [
+          -2.5,
+          1,
+          0
+        ],
+        "model": "lamp_post",
+        "center": [
+          -2.5,
+          1,
+          0
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "color": [
+          0.9,
+          0.2,
+          0.2
+        ]
+      }
+    ],
+    "lights": [
+      {
+        "type": "SUN",
+        "direction": [
+          0.5,
+          -0.8,
+          0.6
+        ],
+        "color": [
+          1.0,
+          0.95,
+          0.8
+        ],
+        "intensity": 2.2
+      },
+      {
+        "type": "POINT",
+        "position": [
+          0,
+          -3,
+          2
+        ],
+        "color": [
+          0.4,
+          0.5,
+          0.7
+        ],
+        "intensity": 1.0
+      }
+    ],
+    "depth_layers": [
+      "foreground",
+      "action",
+      "background"
+    ],
+    "camera": {
+      "projection": "PERSP",
+      "position": [
+        4,
+        -9,
+        3
+      ],
+      "target": [
+        0,
+        0,
+        1.3
+      ],
+      "lens": 35
+    },
+    "character_world_positions": {
+      "MINH_057": [
+        0,
+        -2,
+        0
+      ]
+    },
+    "character_positions": {
+      "MINH_057": {
+        "width": 0.22,
+        "reference_distance": 9
+      }
+    },
+    "character_identities": {
+      "MINH_057": {
+        "description": "Slim adult 2D stickman with a small oval head, long articulated limbs, round dot hands without fingers, no nose, no ears, and no chibi proportions.",
+        "silhouette": "slim_adult",
+        "hair_shape": "spiky",
+        "personality": "Energetic yet easily surprised, spontaneous, expressive.",
+        "acting_notes": [
+          "Shift weight and anticipate running motion dynamically.",
+          "React visibly with widened eyes and body lean when chasing.",
+          "Show sudden stop, impact recoil, and playful confusion."
+        ],
+        "default_emotion": "curious",
+        "colors": {
+          "skin": [
+            1,
+            0.78,
+            0.62
+          ],
+          "hair": [
+            0.08,
+            0.08,
+            0.1
+          ],
+          "shirt": [
+            0.2,
+            0.5,
+            0.85
+          ],
+          "accent": [
+            0.9,
+            0.3,
+            0.2
+          ],
+          "limbs": [
+            0.08,
+            0.08,
+            0.1
+          ],
+          "shoes": [
+            0.15,
+            0.15,
+            0.18
+          ]
+        }
+      }
+    },
+    "character_render_mode": "STICKMAN_LIBRARY",
+    "content_style": {
+      "tone": "comedy",
+      "distribution": "viral_short",
+      "pacing": "fast",
+      "reaction_emphasis": true,
+      "meme_timing": true
+    }
+  },
+  "shots": [
+    {
+      "id": "SHOT_01",
+      "start_frame": 0,
+      "end_frame": 90,
+      "voice": "Minh nghĩ mình có thể đuổi kịp quả bóng.",
+      "visual": "MINH_057 là stickman 2D thanh mảnh, đứng trên vỉa hè của con phố 3D có độ dốc. Một quả bóng đỏ lăn ngang qua chân. Minh cúi đầu nhìn bóng, bất ngờ mở lớn mắt, chuyển trọng lượng sang chân trước rồi bắt đầu chạy theo. Ánh nắng xiên tạo bóng đổ tiếp xúc trên mặt đường.",
+      "popup": "",
+      "sfx": [
+        "AUTO_SHOT_01_impact_526ef8",
+        "AUTO_SHOT_01_movement_bf8243"
+      ],
+      "motion_rule": "notice, head_turn, weight_shift, anticipate_run, run",
+      "camera_rule": "side_tracking_with_parallax",
+      "scene_type": "stylized_hilly_street",
+      "characters": [
+        "MINH_057"
+      ],
+      "overlays": [
+        {
+          "type": "meme_asset",
+          "path": "assets/memes/meme_8e8c30b9de3e.png",
+          "label": "meme:impact",
+          "delay": 0.46,
+          "reveal": 0.12,
+          "width": 0.28,
+          "x": 0.76,
+          "y": 0.24
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          4.0,
+          -2.4,
+          2.5
+        ],
+        "target": [
+          0.0,
+          -2.0,
+          1.15
+        ],
+        "end_position": [
+          4.0,
+          -0.9500000000000001,
+          2.5
+        ],
+        "end_target": [
+          0.0,
+          -0.55,
+          1.15
+        ],
+        "lens": 48
+      },
+      "actions": {
+        "MINH_057": [
+          {
+            "at": 0.0,
+            "action": "look",
+            "facing": "right",
+            "world": [
+              0.0,
+              -2.0,
+              0.0
+            ],
+            "target": "red_ball"
+          },
+          {
+            "at": 0.25,
+            "action": "look",
+            "facing": "right",
+            "world": [
+              0.0,
+              -2.0,
+              0.0
+            ],
+            "target": "red_ball"
+          },
+          {
+            "at": 0.5,
+            "action": "weight_shift",
+            "facing": "right",
+            "world": [
+              0.0,
+              -2.0,
+              0.0
+            ]
+          },
+          {
+            "at": 0.75,
+            "action": "anticipate_run",
+            "facing": "right",
+            "world": [
+              0.0,
+              -2.0,
+              0.0
+            ]
+          },
+          {
+            "at": 1.0,
+            "action": "run",
+            "facing": "right",
+            "world": [
+              0.0,
+              -0.55,
+              0.0
+            ]
+          }
+        ]
+      },
+      "media_labels": [
+        "sfx:impact",
+        "sfx:movement",
+        "meme:impact"
+      ]
+    },
+    {
+      "id": "SHOT_02",
+      "start_frame": 90,
+      "end_frame": 180,
+      "voice": "Nhưng nó càng lăn càng nhanh.",
+      "visual": "Quả bóng tăng tốc xuống dốc. MINH_057 chạy đuổi theo, thân nghiêng về trước, hai chân thay phiên đạp đất, tay phải vươn ra định chạm bóng. Minh hoảng hốt khi khoảng cách ngày càng lớn. Bóng nảy nhẹ qua một khe đường, hậu cảnh dịch chuyển theo chiều sâu.",
+      "popup": "",
+      "sfx": [
+        "AUTO_SHOT_02_impact_d52b89",
+        "AUTO_SHOT_02_movement_9c935a"
+      ],
+      "motion_rule": "run, acceleration, reach, missed_contact, surprise",
+      "camera_rule": "three_quarter_dolly_tracking",
+      "scene_type": "stylized_hilly_street",
+      "characters": [
+        "MINH_057"
+      ],
+      "overlays": [
+        {
+          "type": "meme_asset",
+          "path": "assets/memes/meme_8e8c30b9de3e.png",
+          "label": "meme:impact",
+          "delay": 0.46,
+          "reveal": 0.12,
+          "width": 0.28,
+          "x": 0.76,
+          "y": 0.24
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          3.2,
+          -5.95,
+          3.0
+        ],
+        "target": [
+          0.0,
+          -0.55,
+          1.15
+        ],
+        "end_position": [
+          3.2,
+          -2.45,
+          2.7
+        ],
+        "end_target": [
+          0.0,
+          2.3499999999999996,
+          1.05
+        ],
+        "lens": 38,
+        "dolly": 0.06
+      },
+      "actions": {
+        "MINH_057": [
+          {
+            "at": 0.0,
+            "action": "run",
+            "facing": "right",
+            "world": [
+              0.0,
+              -0.55,
+              0.0
+            ]
+          },
+          {
+            "at": 0.25,
+            "action": "run",
+            "facing": "right",
+            "world": [
+              0.0,
+              0.8999999999999999,
+              0.0
+            ]
+          },
+          {
+            "at": 0.5,
+            "action": "reach",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ],
+            "target": "red_ball",
+            "interaction": "reach"
+          },
+          {
+            "at": 0.75,
+            "action": "reach",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ],
+            "target": "red_ball",
+            "interaction": "reach"
+          },
+          {
+            "at": 1.0,
+            "action": "surprise",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ],
+            "target": "red_ball"
+          }
+        ]
+      },
+      "media_labels": [
+        "sfx:impact",
+        "sfx:movement",
+        "meme:impact"
+      ]
+    },
+    {
+      "id": "SHOT_03",
+      "start_frame": 180,
+      "end_frame": 240,
+      "voice": "Và rồi...",
+      "visual": "Quả bóng va chạm mép vỉa hè rồi bất ngờ bật ngược lên. MINH_057 dừng gấp, chân trước ghì xuống mặt đường, thân chúi về phía trước. Quả bóng nảy trúng trán khiến đầu Minh giật nhẹ về sau, hai tay dang ra để giữ thăng bằng.",
+      "popup": "",
+      "sfx": [
+        "AUTO_SHOT_03_impact_144587",
+        "AUTO_SHOT_03_surprise_1d4bc2"
+      ],
+      "motion_rule": "bounce, notice, sudden_stop, impact, recoil, lose_balance",
+      "camera_rule": "low_angle_impact_close_up",
+      "scene_type": "stylized_hilly_street",
+      "characters": [
+        "MINH_057"
+      ],
+      "overlays": [
+        {
+          "type": "meme_asset",
+          "path": "assets/memes/meme_2b7cd1ab2c04.png",
+          "label": "meme:impact",
+          "delay": 0.46,
+          "reveal": 0.12,
+          "width": 0.28,
+          "x": 0.76,
+          "y": 0.24
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          2.8,
+          -1.8500000000000005,
+          0.72
+        ],
+        "target": [
+          0.0,
+          2.3499999999999996,
+          0.88
+        ],
+        "end_position": [
+          2.4,
+          -1.3500000000000005,
+          0.9
+        ],
+        "end_target": [
+          0.0,
+          2.3499999999999996,
+          0.94
+        ],
+        "lens": 44,
+        "end_lens": 50
+      },
+      "actions": {
+        "MINH_057": [
+          {
+            "at": 0.0,
+            "action": "surprise",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ],
+            "target": "red_ball"
+          },
+          {
+            "at": 0.2,
+            "action": "look",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ],
+            "target": "red_ball"
+          },
+          {
+            "at": 0.4,
+            "action": "sudden_stop",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ]
+          },
+          {
+            "at": 0.6,
+            "action": "impact",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ],
+            "target": "red_ball"
+          },
+          {
+            "at": 0.8,
+            "action": "recoil",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ]
+          },
+          {
+            "at": 1.0,
+            "action": "lose_balance",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ]
+          }
+        ]
+      },
+      "media_labels": [
+        "sfx:impact",
+        "sfx:surprise",
+        "meme:impact"
+      ]
+    },
+    {
+      "id": "SHOT_04",
+      "start_frame": 240,
+      "end_frame": 300,
+      "voice": "Bóng đuổi lại Minh.",
+      "visual": "MINH_057 lấy lại thăng bằng, lùi một bước, nhìn quả bóng đang tiếp tục nảy về phía mình. Minh ngơ ngác quay đầu nhìn camera rồi lập tức xoay người chạy ngược lên dốc. Quả bóng tiếp tục lăn theo phía sau trong một đoạn ngắn. Giữ nguyên tỷ lệ stickman 2D, tay chấm tròn không ngón, không biến dạng nhân vật.",
+      "popup": "AI ĐUỔI AI?",
+      "sfx": [
+        "AUTO_SHOT_04_movement_9c6179",
+        "AUTO_SHOT_04_awkward_f62950"
+      ],
+      "motion_rule": "recover, awkward_reaction, head_turn, pivot, run",
+      "camera_rule": "medium_reaction_tracking",
+      "scene_type": "stylized_hilly_street",
+      "characters": [
+        "MINH_057"
+      ],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "AI ĐUỔI AI?"
+        },
+        {
+          "type": "meme_asset",
+          "path": "assets/memes/meme_0e1d565c9722.png",
+          "label": "meme:awkward",
+          "delay": 0.46,
+          "reveal": 0.12,
+          "width": 0.28,
+          "x": 0.76,
+          "y": 0.24
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          3.0,
+          -2.6500000000000004,
+          2.15
+        ],
+        "target": [
+          0.0,
+          2.3499999999999996,
+          1.25
+        ],
+        "end_position": [
+          3.4,
+          -4.300000000000001,
+          2.25
+        ],
+        "end_target": [
+          0.0,
+          0.8999999999999997,
+          1.25
+        ],
+        "lens": 50,
+        "orbit_degrees": 4
+      },
+      "actions": {
+        "MINH_057": [
+          {
+            "at": 0.0,
+            "action": "recover",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ]
+          },
+          {
+            "at": 0.25,
+            "action": "react",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ]
+          },
+          {
+            "at": 0.5,
+            "action": "look",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ],
+            "target": "red_ball"
+          },
+          {
+            "at": 0.75,
+            "action": "pivot",
+            "facing": "left",
+            "world": [
+              0.0,
+              2.3499999999999996,
+              0.0
+            ]
+          },
+          {
+            "at": 1.0,
+            "action": "run",
+            "facing": "left",
+            "world": [
+              0.0,
+              0.8999999999999997,
+              0.0
+            ]
+          }
+        ]
+      },
+      "media_labels": [
+        "sfx:movement",
+        "sfx:awkward",
+        "meme:awkward"
+      ]
+    }
+  ],
+  "characters": {
+    "MINH_057": "characters/MINH_057.png"
+  },
+  "pose_library": {},
+  "audio": {
+    "sfx_offsets": {
+      "SHOT_01": {
+        "AUTO_SHOT_01_impact_526ef8": 1.44,
+        "AUTO_SHOT_01_movement_bf8243": 1.98
+      },
+      "SHOT_02": {
+        "AUTO_SHOT_02_impact_d52b89": 1.44,
+        "AUTO_SHOT_02_movement_9c935a": 1.98
+      },
+      "SHOT_03": {
+        "AUTO_SHOT_03_impact_144587": 0.96,
+        "AUTO_SHOT_03_surprise_1d4bc2": 1.32
+      },
+      "SHOT_04": {
+        "AUTO_SHOT_04_movement_9c6179": 0.96,
+        "AUTO_SHOT_04_awkward_f62950": 1.32
+      }
+    }
+  },
+  "render_scale": 50,
+  "quality_profile": {
+    "version": "2.3.0",
+    "character": {
+      "stroke_width_ratio": 0.042,
+      "joint_cap_rounding": true,
+      "contact_shadow_alpha": 135,
+      "contact_shadow_blur_divisor": 16,
+      "contact_shadow_width_ratio": 0.44,
+      "default_ink": [
+        19,
+        17,
+        19
+      ],
+      "head_torso_gap_ratio": 0.035,
+      "preserve_identity_colors": true
+    },
+    "animation": {
+      "disable_alpha_ghosting": true,
+      "transition_window": 0.08,
+      "anticipation_squash": 0.07,
+      "follow_through_stretch": 0.05,
+      "idle_breath_amp": 0.015,
+      "idle_breath_hz": 0.85,
+      "idle_head_nod_deg": 1.6,
+      "blink_interval_sec": 3.4,
+      "blink_duration_sec": 0.14,
+      "walk_cycle_hz": 2.1,
+      "walk_bob_ratio": 0.016,
+      "walk_stride_ratio": 0.18,
+      "walk_arm_swing_deg": 28.0,
+      "walk_lean_deg": 5.5,
+      "body_lean_max_deg": 11.0,
+      "facial_lip_sync": true,
+      "eye_tracking": true,
+      "foot_locking": true
+    },
+    "cinematography": {
+      "default_lens": 34.0,
+      "micro_breath_amp": 0.008,
+      "safe_margin_top": 0.08,
+      "safe_margin_bottom": 0.12,
+      "allow_auto_reaction_framing": true
+    },
+    "environment": {
+      "floor_seams": true,
+      "foreground_framing": true,
+      "bevel_ratio": 0.025,
+      "bevel_segments": 3
+    },
+    "lighting": {
+      "character_tint_max_gain": 0.32,
+      "rim_light_boost": 1.15,
+      "ambient_occlusion": true,
+      "soft_shadows": true
+    },
+    "material": {
+      "default_roughness": 0.55,
+      "metal_roughness": 0.28,
+      "noise_bump_strength": 0.09,
+      "emission_bloom_threshold": 0.85,
+      "emission_bloom_radius": 14,
+      "emission_bloom_intensity": 0.28
+    },
+    "motion_graphics": {
+      "min_contrast_ratio": 4.5,
+      "popup_top_default": 0.1,
+      "popup_bg_alpha": 225,
+      "popup_border_color": [
+        91,
+        239,
+        235,
+        220
+      ],
+      "popup_text_color": [
+        255,
+        245,
+        210
+      ],
+      "popup_stroke_width": 3,
+      "popup_stroke_color": [
+        8,
+        14,
+        22,
+        240
+      ],
+      "popup_shadow_offset": [
+        0,
+        4
+      ],
+      "kinetic_overshoot": 1.08
+    },
+    "audio": {
+      "sfx_volume": 0.68,
+      "bgm_gain_db_default": -22.0,
+      "duck_threshold": 0.018,
+      "duck_ratio": 8.0,
+      "duck_attack_ms": 20.0,
+      "duck_release_ms": 280.0,
+      "limiter_ceiling": 0.92
+    },
+    "rendering": {
+      "video_codec": "libx264",
+      "crf": 20,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "160k",
+      "eevee_samples": 32
+    }
+  }
+}

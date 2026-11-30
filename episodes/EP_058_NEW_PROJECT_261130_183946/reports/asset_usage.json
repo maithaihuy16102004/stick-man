@@ -1,0 +1,16 @@
+{
+  "schema": "vebay.asset-usage.v1",
+  "output": "renders/prototype_8shots.mp4",
+  "assets": [
+    {
+      "shot_id": "SHOT_05",
+      "overlay_type": "reference_photo",
+      "asset_id": "dday_archive_photo",
+      "path": "assets/research/dday_archive_photo.jpg",
+      "exists": true,
+      "sha256": "8c227243844e6a8d46b90a77f4c1811d24498e509c6c674a371e8bbf45dd59cf",
+      "status": "RENDERED"
+    }
+  ],
+  "used_count": 1
+}

@@ -1,0 +1,780 @@
+{
+  "status": "TECHNICAL_PASS_ARTISTIC_REVIEW_REQUIRED",
+  "video": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\renders\\equipment_story_acceptance\\equipment_story_14s_60fps.mp4",
+  "contact_sheet": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\renders\\equipment_story_acceptance\\contact_sheet.jpg",
+  "story_sha256": "93e9c306c9c7631f6b2e8b129a2957e60b23ee7bdd3f059a89c5c87c633d28ac",
+  "fps": 60,
+  "frames": 840,
+  "duration_seconds": 14.0,
+  "locked_architecture": {
+    "satellite_background": true,
+    "terrain_3d": false,
+    "allowed_3d": [
+      "aircraft",
+      "ship",
+      "tank"
+    ],
+    "motion_graphics_2d": true
+  },
+  "audio": {
+    "voice": {
+      "path": "audio/voiceover.wav",
+      "sha256": "95e1985ee20b97f80781830bd61c7a9bb601ab1066da1ee03f278ba4276094bf"
+    },
+    "bgm": {
+      "path": "documentary_bed.wav",
+      "duration_seconds": 14.0,
+      "sample_rate": 48000,
+      "source": "deterministic original synthesis",
+      "voice_content": false,
+      "sha256": "93f42ef25dc802d42ab50cd83f798e96860150c65d0a3b9a92a53c61712feeb8"
+    },
+    "sfx": [
+      {
+        "file": "whoosh_transition.wav",
+        "at": 1.25,
+        "volume": 0.32,
+        "sha256": "e431df9282f4bae63dbacea9a2ae93671f4a639eb822a980edeee21b8958de65"
+      },
+      {
+        "file": "pop_ui.wav",
+        "at": 2.05,
+        "volume": 0.26,
+        "sha256": "523d4f6c322d3e0eb882565bd1b3fd72219284b06cef71ab397825df85aa51b8"
+      },
+      {
+        "file": "tank_rumble_designed.wav",
+        "at": 3.0,
+        "volume": 0.18,
+        "sha256": "ae039c3410f07ab351dbd28f098761079e9ecda5afa6cbaf18b5474de97f91a3"
+      },
+      {
+        "file": "aircraft_pass_designed.wav",
+        "at": 5.4,
+        "volume": 0.22,
+        "sha256": "e5ec36f9e1ae7d39b9b97dcf20ecf0838fa2baf01f17defcb55a65ed5894a21c"
+      },
+      {
+        "file": "impact_low.wav",
+        "at": 10.45,
+        "volume": 0.28,
+        "sha256": "ebe697c4ecc372f848f009861b13dcc32826d947c5344a2580430199a2c3a02a"
+      }
+    ]
+  },
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "nb_frames": "840"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "330"
+      }
+    ],
+    "format": {
+      "duration": "14.000000",
+      "size": "11195058"
+    }
+  },
+  "frame_audits": [
+    {
+      "frame": 0,
+      "seconds": 0.0,
+      "audit": {
+        "mode": "nasa_raster",
+        "render_source": "PIL raster compositor",
+        "blender_map_geometry": false,
+        "projection": "globe",
+        "raster_path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\assets\\nasa\\globe_proxy_4320.jpg",
+        "dataset": {
+          "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+          "credit_line": "NASA Earth Observatory",
+          "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+          "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+        },
+        "framing": {
+          "lon_min": 122.7,
+          "lon_max": 132.6,
+          "lat_min": 32.4,
+          "lat_max": 43.8
+        },
+        "size": [
+          720,
+          1280
+        ],
+        "routes": [],
+        "control_zones": [],
+        "countries_drawn": [],
+        "territory_spreads": [],
+        "military_assets": [],
+        "front_lines": [],
+        "events": [],
+        "labels_drawn": [],
+        "attribution": "",
+        "rectangular_cards": false
+      }
+    },
+    {
+      "frame": 151,
+      "seconds": 2.517,
+      "audit": {
+        "mode": "nasa_raster",
+        "render_source": "PIL raster compositor",
+        "blender_map_geometry": false,
+        "projection": "equirectangular",
+        "raster_path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\assets\\nasa\\regional_proxy.png",
+        "dataset": {
+          "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+          "credit_line": "NASA Earth Observatory",
+          "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+          "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+        },
+        "framing": {
+          "lon_min": 122.73594251001724,
+          "lon_max": 132.5612926815199,
+          "lat_min": 29.359443381951593,
+          "lat_max": 46.826732575734084
+        },
+        "size": [
+          720,
+          1280
+        ],
+        "routes": [],
+        "control_zones": [],
+        "countries_drawn": [
+          {
+            "name": "People's Republic of China",
+            "adm0_a3": "CHN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "South Korea",
+            "adm0_a3": "KOR",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 0.026518561385459542
+          },
+          {
+            "name": "North Korea",
+            "adm0_a3": "PRK",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 0.396503129286694
+          },
+          {
+            "name": "Russia",
+            "adm0_a3": "RUS",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "Japan",
+            "adm0_a3": "JPN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          }
+        ],
+        "territory_spreads": [],
+        "military_assets": [],
+        "front_lines": [],
+        "events": [],
+        "labels_drawn": [
+          "PYONGYANG",
+          "SEOUL",
+          "DMZ"
+        ],
+        "attribution": "",
+        "rectangular_cards": false
+      }
+    },
+    {
+      "frame": 319,
+      "seconds": 5.317,
+      "audit": {
+        "mode": "nasa_raster",
+        "render_source": "PIL raster compositor",
+        "blender_map_geometry": false,
+        "projection": "equirectangular",
+        "raster_path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\assets\\nasa\\regional_proxy.png",
+        "dataset": {
+          "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+          "credit_line": "NASA Earth Observatory",
+          "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+          "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+        },
+        "framing": {
+          "lon_min": 123.01238980504957,
+          "lon_max": 132.2635802099466,
+          "lat_min": 29.816644677581984,
+          "lat_max": 46.263205397398956
+        },
+        "size": [
+          720,
+          1280
+        ],
+        "routes": [
+          {
+            "id": "route_ground_column",
+            "type": "movement",
+            "progress_t": 0.4133,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          },
+          {
+            "id": "route_air_operation",
+            "type": "movement",
+            "progress_t": 0.017,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          }
+        ],
+        "control_zones": [],
+        "countries_drawn": [
+          {
+            "name": "People's Republic of China",
+            "adm0_a3": "CHN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "South Korea",
+            "adm0_a3": "KOR",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 1.0
+          },
+          {
+            "name": "North Korea",
+            "adm0_a3": "PRK",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 1.0
+          },
+          {
+            "name": "Russia",
+            "adm0_a3": "RUS",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "Japan",
+            "adm0_a3": "JPN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          }
+        ],
+        "territory_spreads": [],
+        "military_assets": [
+          {
+            "id": "ground_column",
+            "kind": "tank",
+            "progress_t": 0.4133,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 0.3146,
+            "speed": 0.5126,
+            "stopped": false,
+            "bank_angle": 0.0,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          },
+          {
+            "id": "air_operation",
+            "kind": "aircraft",
+            "progress_t": 0.017,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 0.0466,
+            "speed": 0.6834,
+            "stopped": false,
+            "bank_angle": -1.023,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          }
+        ],
+        "front_lines": [],
+        "events": [],
+        "labels_drawn": [
+          "PYONGYANG",
+          "SEOUL",
+          "DMZ"
+        ],
+        "attribution": "",
+        "rectangular_cards": false
+      }
+    },
+    {
+      "frame": 487,
+      "seconds": 8.117,
+      "audit": {
+        "mode": "nasa_raster",
+        "render_source": "PIL raster compositor",
+        "blender_map_geometry": false,
+        "projection": "equirectangular",
+        "raster_path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\assets\\nasa\\regional_proxy.png",
+        "dataset": {
+          "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+          "credit_line": "NASA Earth Observatory",
+          "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+          "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+        },
+        "framing": {
+          "lon_min": 123.42504698617397,
+          "lon_max": 131.81918016873573,
+          "lat_min": 30.499116169441564,
+          "lat_max": 45.42201960510691
+        },
+        "size": [
+          720,
+          1280
+        ],
+        "routes": [
+          {
+            "id": "route_ground_column",
+            "type": "movement",
+            "progress_t": 0.5462,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          },
+          {
+            "id": "route_air_operation",
+            "type": "movement",
+            "progress_t": 0.4278,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          },
+          {
+            "id": "route_naval_movement",
+            "type": "movement",
+            "progress_t": 0.043,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          }
+        ],
+        "control_zones": [],
+        "countries_drawn": [
+          {
+            "name": "People's Republic of China",
+            "adm0_a3": "CHN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "South Korea",
+            "adm0_a3": "KOR",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 1.0
+          },
+          {
+            "name": "North Korea",
+            "adm0_a3": "PRK",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 1.0
+          },
+          {
+            "name": "Russia",
+            "adm0_a3": "RUS",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "Japan",
+            "adm0_a3": "JPN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          }
+        ],
+        "territory_spreads": [],
+        "military_assets": [
+          {
+            "id": "ground_column",
+            "kind": "tank",
+            "progress_t": 0.5462,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 0.6646,
+            "speed": 1.526,
+            "stopped": false,
+            "bank_angle": 0.0,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          },
+          {
+            "id": "air_operation",
+            "kind": "aircraft",
+            "progress_t": 0.4278,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 0.4583,
+            "speed": 1.8077,
+            "stopped": false,
+            "bank_angle": 0.831,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          },
+          {
+            "id": "naval_movement",
+            "kind": "ship",
+            "progress_t": 0.043,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 0.0923,
+            "speed": 0.8667,
+            "stopped": false,
+            "bank_angle": 0.0,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          }
+        ],
+        "front_lines": [],
+        "events": [],
+        "labels_drawn": [
+          "PYONGYANG",
+          "SEOUL",
+          "DMZ"
+        ],
+        "attribution": "",
+        "rectangular_cards": false
+      }
+    },
+    {
+      "frame": 655,
+      "seconds": 10.917,
+      "audit": {
+        "mode": "nasa_raster",
+        "render_source": "PIL raster compositor",
+        "blender_map_geometry": false,
+        "projection": "equirectangular",
+        "raster_path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\assets\\nasa\\regional_proxy.png",
+        "dataset": {
+          "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+          "credit_line": "NASA Earth Observatory",
+          "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+          "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+        },
+        "framing": {
+          "lon_min": 123.8086919532932,
+          "lon_max": 131.4060240502996,
+          "lat_min": 31.133605922754164,
+          "lat_max": 44.639974095209986
+        },
+        "size": [
+          720,
+          1280
+        ],
+        "routes": [
+          {
+            "id": "route_ground_column",
+            "type": "movement",
+            "progress_t": 1.0,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          },
+          {
+            "id": "route_air_operation",
+            "type": "movement",
+            "progress_t": 0.9019,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          },
+          {
+            "id": "route_naval_movement",
+            "type": "movement",
+            "progress_t": 0.48,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          }
+        ],
+        "control_zones": [],
+        "countries_drawn": [
+          {
+            "name": "People's Republic of China",
+            "adm0_a3": "CHN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "South Korea",
+            "adm0_a3": "KOR",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 1.0
+          },
+          {
+            "name": "North Korea",
+            "adm0_a3": "PRK",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 1.0
+          },
+          {
+            "name": "Russia",
+            "adm0_a3": "RUS",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "Japan",
+            "adm0_a3": "JPN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          }
+        ],
+        "territory_spreads": [
+          {
+            "id": "spread_illustrative_engagement",
+            "progress_t": 0.1566,
+            "fact_status": "hypothetical"
+          }
+        ],
+        "military_assets": [
+          {
+            "id": "ground_column",
+            "kind": "tank",
+            "progress_t": 1.0,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 1.0,
+            "speed": 0.0,
+            "stopped": true,
+            "bank_angle": 0.0,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          },
+          {
+            "id": "air_operation",
+            "kind": "aircraft",
+            "progress_t": 0.9019,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 0.8701,
+            "speed": 1.1724,
+            "stopped": false,
+            "bank_angle": 0.662,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          },
+          {
+            "id": "naval_movement",
+            "kind": "ship",
+            "progress_t": 0.48,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 0.5923,
+            "speed": 0.0,
+            "stopped": true,
+            "bank_angle": 0.0,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          }
+        ],
+        "front_lines": [],
+        "events": [
+          "illustrative_engagement"
+        ],
+        "labels_drawn": [
+          "PYONGYANG",
+          "SEOUL",
+          "DMZ"
+        ],
+        "attribution": "",
+        "rectangular_cards": false
+      }
+    },
+    {
+      "frame": 839,
+      "seconds": 13.983,
+      "audit": {
+        "mode": "nasa_raster",
+        "render_source": "PIL raster compositor",
+        "blender_map_geometry": false,
+        "projection": "equirectangular",
+        "raster_path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\assets\\nasa\\regional_proxy.png",
+        "dataset": {
+          "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x21600x10800.jpg",
+          "credit_line": "NASA Earth Observatory",
+          "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+          "source_page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+        },
+        "framing": {
+          "lon_min": 123.99999334170394,
+          "lon_max": 131.20000717047267,
+          "lat_min": 31.449988988202673,
+          "lat_max": 44.250013572680416
+        },
+        "size": [
+          720,
+          1280
+        ],
+        "routes": [
+          {
+            "id": "route_ground_column",
+            "type": "movement",
+            "progress_t": 1.0,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          },
+          {
+            "id": "route_air_operation",
+            "type": "movement",
+            "progress_t": 1.0,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          },
+          {
+            "id": "route_naval_movement",
+            "type": "movement",
+            "progress_t": 1.0,
+            "schematic": true,
+            "smooth": true,
+            "authored_points": 4,
+            "render_points": 55
+          }
+        ],
+        "control_zones": [],
+        "countries_drawn": [
+          {
+            "name": "People's Republic of China",
+            "adm0_a3": "CHN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "South Korea",
+            "adm0_a3": "KOR",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 1.0
+          },
+          {
+            "name": "North Korea",
+            "adm0_a3": "PRK",
+            "filled": true,
+            "flag_clipped": true,
+            "flag_reveal_t": 1.0
+          },
+          {
+            "name": "Russia",
+            "adm0_a3": "RUS",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          },
+          {
+            "name": "Japan",
+            "adm0_a3": "JPN",
+            "filled": false,
+            "flag_clipped": false,
+            "flag_reveal_t": null
+          }
+        ],
+        "territory_spreads": [],
+        "military_assets": [
+          {
+            "id": "ground_column",
+            "kind": "tank",
+            "progress_t": 1.0,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 1.0,
+            "speed": 0.0,
+            "stopped": true,
+            "bank_angle": 0.0,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          },
+          {
+            "id": "air_operation",
+            "kind": "aircraft",
+            "progress_t": 1.0,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 1.0,
+            "speed": 0.0,
+            "stopped": true,
+            "bank_angle": -32.0,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          },
+          {
+            "id": "naval_movement",
+            "kind": "ship",
+            "progress_t": 1.0,
+            "fact_status": "hypothetical",
+            "motion_clock_t": 1.0,
+            "speed": 0.0,
+            "stopped": true,
+            "bank_angle": 0.0,
+            "lod": "3d_sprite",
+            "render_mode": "blender_transparent_sprite",
+            "sprite_sha256_verified": true
+          }
+        ],
+        "front_lines": [],
+        "events": [],
+        "labels_drawn": [
+          "PYONGYANG",
+          "SEOUL",
+          "DMZ"
+        ],
+        "attribution": "",
+        "rectangular_cards": false
+      }
+    }
+  ],
+  "source_ledger": {
+    "path": "D:\\stick-man\\episodes\\EP_EQUIPMENT_STORY_ACCEPTANCE\\metadata\\sources.json",
+    "attribution_policy": "metadata",
+    "sources": 5
+  }
+}

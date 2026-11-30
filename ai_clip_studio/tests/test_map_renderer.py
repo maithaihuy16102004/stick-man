@@ -9,6 +9,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from PIL import Image, ImageDraw
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ai_clip_studio.map_renderer import (
@@ -187,6 +189,152 @@ class TestRouteAndProjection(unittest.TestCase):
         self.assertGreater(y_south, y_north)  # north is up
         # The map is centred: equal margins left/right.
         self.assertAlmostEqual(x0, size[0] - x1, delta=2.0)
+
+
+class TestNasaRasterWarMap(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.raster = Path(self.temp.name) / "world.jpg"
+        # Equirectangular fixture: ocean-like base with distinct hemispheres.
+        image = Image.new("RGB", (720, 360), (14, 50, 88))
+        for x in range(360):
+            for y in range(80, 280):
+                image.putpixel((x, y), (42, 96, 54))
+        image.save(self.raster)
+        self.provenance = {
+            "source_url": "https://science.nasa.gov/fixture",
+            "credit_line": "NASA Earth Observatory",
+            "sha256": "fixture-sha256",
+        }
+        self.boundaries = Path(self.temp.name) / "countries.geojson"
+        self.boundaries.write_text(json.dumps({
+            "type": "FeatureCollection", "features": [{
+                "type": "Feature",
+                "properties": {"ADMIN": "Fixtureland", "ADM0_A3": "FIX"},
+                "geometry": {"type": "Polygon", "coordinates": [[
+                    [0, 0], [20, 0], [20, 20], [0, 20], [0, 0],
+                ]]},
+            }],
+        }), encoding="utf-8")
+
+    def test_raster_map_owns_geography_not_blender(self):
+        image, report = render_map({
+            "mode": "nasa_raster", "raster_path": str(self.raster),
+            "provenance": self.provenance, "size": [480, 240],
+            "framing": {"lon_min": -180, "lon_max": 180, "lat_min": -90, "lat_max": 90},
+            "routes": [{"id": "advance", "type": "advance", "points": [[10, 20], [60, 40]],
+                        "progress_t": .5, "color": [255, 70, 30]}],
+            "markers": [{"lon": 10, "lat": 20, "label": "A"}],
+        })
+        self.assertEqual(image.size, (480, 240))
+        self.assertEqual(report["render_source"], "PIL raster compositor")
+        self.assertFalse(report["blender_map_geometry"])
+        self.assertEqual(report["routes"][0]["progress_t"], .5)
+        self.assertIn("A", report["labels_drawn"])
+
+    def test_war_map_control_zone_front_and_event(self):
+        _, report = render_map({
+            "mode": "nasa_raster", "raster_path": str(self.raster),
+            "provenance": self.provenance, "size": [480, 240],
+            "framing": {"lon_min": -20, "lon_max": 80, "lat_min": 0, "lat_max": 50},
+            "control_zones": [{"id": "zone_a", "polygon": [[0, 5], [20, 5], [20, 20], [0, 20]]}],
+            "front_lines": [{"id": "front_a", "points": [[10, 5], [20, 30]]}],
+            "events": [{"id": "impact_a", "lon": 15, "lat": 18, "progress_t": .6}],
+        })
+        self.assertEqual(report["control_zones"], [{"id": "zone_a", "progress_t": 1.0}])
+        self.assertEqual(report["front_lines"], [{"id": "front_a", "progress_t": 1.0}])
+        self.assertEqual(report["events"], ["impact_a"])
+
+    def test_raster_requires_provenance(self):
+        with self.assertRaisesRegex(MapSpecError, "provenance"):
+            render_map({"mode": "nasa_raster", "raster_path": str(self.raster)})
+
+    def test_globe_projection_is_nasa_not_blender(self):
+        image, report = render_map({
+            "mode": "nasa_raster", "raster_path": str(self.raster),
+            "provenance": self.provenance, "size": [360, 640],
+            "projection": "globe", "center_lon": 120, "center_lat": 30,
+        })
+        self.assertEqual(image.size, (360, 640))
+        self.assertEqual(report["projection"], "globe")
+        self.assertFalse(report["blender_map_geometry"])
+
+    def test_vectors_splines_spread_and_military_assets(self):
+        _, report = render_map({
+            "mode": "nasa_raster", "raster_path": str(self.raster),
+            "provenance": self.provenance, "size": [480, 360],
+            "framing": {"lon_min": -5, "lon_max": 30, "lat_min": -5, "lat_max": 30},
+            "boundary_dataset_path": str(self.boundaries),
+            "boundary_provenance": {"dataset": "fixture", "source_url": "fixture",
+                                    "license": "fixture", "sha256": "fixture"},
+            "countries": [{"iso_a3": "FIX", "color": [200, 40, 40]}],
+            "routes": [{"id": "curve", "points": [[0, 0], [8, 13], [20, 20]],
+                        "progress_t": .7, "smooth": True}],
+            "territory_spreads": [{"id": "spread", "polygon": [[0, 0], [20, 0], [20, 20], [0, 20]],
+                                   "origin": [5, 5], "progress_t": .65,
+                                   "fact_status": "hypothetical"}],
+            "military_assets": [
+                {"id": "plane", "kind": "aircraft", "path": [[0, 20], [10, 14], [20, 8]],
+                 "drop_target": [18, 6], "progress_t": .8, "fact_status": "hypothetical"},
+                {"id": "tank", "kind": "tank", "path": [[0, 2], [10, 8]],
+                 "progress_t": .5, "fact_status": "hypothetical"},
+            ],
+        })
+        self.assertEqual(report["countries_drawn"][0]["adm0_a3"], "FIX")
+        self.assertGreater(report["routes"][0]["render_points"],
+                           report["routes"][0]["authored_points"])
+        self.assertEqual(report["territory_spreads"][0]["fact_status"], "hypothetical")
+        self.assertEqual({item["kind"] for item in report["military_assets"]},
+                         {"aircraft", "tank"})
+
+    def test_flag_texture_is_clipped_to_sourced_country_polygon(self):
+        flag = Path(self.temp.name) / "flag.png"
+        texture = Image.new("RGB", (300, 180), (210, 30, 40))
+        ImageDraw.Draw(texture).rectangle((0, 90, 300, 180), fill=(20, 80, 190))
+        texture.save(flag)
+        _, report = render_map({
+            "mode": "nasa_raster", "raster_path": str(self.raster),
+            "provenance": self.provenance, "size": [480, 360],
+            "framing": {"lon_min": -5, "lon_max": 30, "lat_min": -5, "lat_max": 30},
+            "boundary_dataset_path": str(self.boundaries),
+            "boundary_provenance": {"dataset": "fixture", "source_url": "fixture",
+                                    "license": "fixture", "sha256": "fixture"},
+            "countries": [{"iso_a3": "FIX", "flag_path": str(flag),
+                           "flag_sha256_verified": True, "flag_reveal_t": .65,
+                           "flag_alpha": 170}],
+        })
+        country = report["countries_drawn"][0]
+        self.assertTrue(country["flag_clipped"])
+        self.assertEqual(country["flag_reveal_t"], .65)
+
+    def test_medium_lod_draws_procedural_topdown_vehicle(self):
+        _, report = render_map({
+            "mode": "nasa_raster", "raster_path": str(self.raster),
+            "provenance": self.provenance, "size": [480, 360],
+            "framing": {"lon_min": -5, "lon_max": 20, "lat_min": -5, "lat_max": 20},
+            "military_assets": [{
+                "id": "tank_drawn", "kind": "tank",
+                "path": [[0, 2], [10, 8]], "progress_t": .5,
+                "fact_status": "hypothetical", "lod": "topdown", "asset_width": 140,
+            }],
+        })
+        rendered = report["military_assets"][0]
+        self.assertEqual(rendered["render_mode"], "procedural_topdown")
+        self.assertEqual(rendered["design"], "tank_modern")
+
+    def test_topdown_lod_rejects_unknown_kind(self):
+        with self.assertRaisesRegex(MapSpecError, "no top-down military design"):
+            render_map({
+                "mode": "nasa_raster", "raster_path": str(self.raster),
+                "provenance": self.provenance, "size": [480, 360],
+                "framing": {"lon_min": -5, "lon_max": 20, "lat_min": -5, "lat_max": 20},
+                "military_assets": [{
+                    "id": "unknown", "kind": "unknown_vehicle",
+                    "path": [[0, 2], [10, 8]], "progress_t": .5,
+                    "fact_status": "hypothetical", "lod": "topdown",
+                }],
+            })
 
 
 if __name__ == "__main__":

@@ -1,0 +1,503 @@
+{
+  "auto_generate_assets": true,
+  "character_render_mode": "DISABLED",
+  "render_pipeline": "NASA_MAP_ONLY",
+  "content_style": {
+    "tone": "comedy",
+    "distribution": "viral_short",
+    "pacing": "fast",
+    "reaction_emphasis": true,
+    "meme_timing": true
+  },
+  "scene": {
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "equirectangular",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 10.0,
+            "lon_max": 65.0,
+            "lat_min": 45.0,
+            "lat_max": 68.0
+          },
+          "framing_end": {
+            "lon_min": 32.0,
+            "lon_max": 43.0,
+            "lat_min": 47.0,
+            "lat_max": 65.0
+          },
+          "camera_motion": "hook_zoom",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": 25.0,
+          "center_lat": 52.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 32.0,
+            "lon_max": 43.0,
+            "lat_min": 47.0,
+            "lat_max": 65.0
+          },
+          "framing_end": {
+            "lon_min": 15.0,
+            "lon_max": 45.0,
+            "lat_min": 44.5,
+            "lat_max": 62.5
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "center_lon": 31.0,
+          "center_lat": 54.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 15.0,
+            "lon_max": 45.0,
+            "lat_min": 44.5,
+            "lat_max": 62.5
+          },
+          "framing_end": {
+            "lon_min": 25.0,
+            "lon_max": 40.0,
+            "lat_min": 44.0,
+            "lat_max": 62.0
+          },
+          "camera_motion": "track",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_04": {
+          "projection": "equirectangular",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 25.0,
+            "lon_max": 40.0,
+            "lat_min": 44.0,
+            "lat_max": 62.0
+          },
+          "framing_end": {
+            "lon_min": 32.6,
+            "lon_max": 42.6,
+            "lat_min": 46.7,
+            "lat_max": 64.7
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_05": {
+          "projection": "equirectangular",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 32.6,
+            "lon_max": 42.6,
+            "lat_min": 46.7,
+            "lat_max": 64.7
+          },
+          "framing_end": {
+            "lon_min": 33.050000000000004,
+            "lon_max": 43.050000000000004,
+            "lat_min": 46.7,
+            "lat_max": 64.7
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_06": {
+          "projection": "equirectangular",
+          "center_lon": 33.0,
+          "center_lat": 55.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 30.0,
+            "lon_max": 42.0,
+            "lat_min": 46.0,
+            "lat_max": 64.0
+          },
+          "framing_end": {
+            "lon_min": 20.0,
+            "lon_max": 42.0,
+            "lat_min": 45.0,
+            "lat_max": 63.0
+          },
+          "camera_motion": "pan",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_07": {
+          "projection": "equirectangular",
+          "center_lon": 35.0,
+          "center_lat": 55.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 20.0,
+            "lon_max": 42.0,
+            "lat_min": 45.0,
+            "lat_max": 63.0
+          },
+          "framing_end": {
+            "lon_min": 18.0,
+            "lon_max": 45.0,
+            "lat_min": 44.5,
+            "lat_max": 62.5
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_08": {
+          "projection": "equirectangular",
+          "center_lon": 30.0,
+          "center_lat": 53.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 18.0,
+            "lon_max": 45.0,
+            "lat_min": 44.5,
+            "lat_max": 62.5
+          },
+          "framing_end": {
+            "lon_min": 10.0,
+            "lon_max": 50.0,
+            "lat_min": 42.0,
+            "lat_max": 65.0
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        }
+      },
+      "markers": [
+        {
+          "id": "gemini_focal_shot_01",
+          "label": "Moscow",
+          "lon": 37.6173,
+          "lat": 55.7558,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_04",
+          "label": "Moscow",
+          "lon": 37.6173,
+          "lat": 55.7558,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_05",
+          "label": "Moscow",
+          "lon": 37.6173,
+          "lat": 55.7558,
+          "visible_shots": [
+            "SHOT_05"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 0.94,
+        "contrast": 1.18,
+        "brightness": 0.88
+      }
+    }
+  },
+  "map_direction_plan": {
+    "schema_version": 2,
+    "script_sha256": "eb5fb54bce178903cab6505185aaf1718d7d4fe0e87c72d6923ec1d32d5baa79",
+    "provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "shots": {
+      "SHOT_01": {
+        "projection": "equirectangular",
+        "center_lon": 37.6173,
+        "center_lat": 55.7558,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 10.0,
+          "lon_max": 65.0,
+          "lat_min": 45.0,
+          "lat_max": 68.0
+        },
+        "framing_end": {
+          "lon_min": 32.0,
+          "lon_max": 43.0,
+          "lat_min": 47.0,
+          "lat_max": 65.0
+        },
+        "camera_motion": "hook_zoom",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_02": {
+        "projection": "equirectangular",
+        "center_lon": 25.0,
+        "center_lat": 52.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 32.0,
+          "lon_max": 43.0,
+          "lat_min": 47.0,
+          "lat_max": 65.0
+        },
+        "framing_end": {
+          "lon_min": 15.0,
+          "lon_max": 45.0,
+          "lat_min": 44.5,
+          "lat_max": 62.5
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_03": {
+        "projection": "equirectangular",
+        "center_lon": 31.0,
+        "center_lat": 54.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 15.0,
+          "lon_max": 45.0,
+          "lat_min": 44.5,
+          "lat_max": 62.5
+        },
+        "framing_end": {
+          "lon_min": 25.0,
+          "lon_max": 40.0,
+          "lat_min": 44.0,
+          "lat_max": 62.0
+        },
+        "camera_motion": "track",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_04": {
+        "projection": "equirectangular",
+        "center_lon": 37.6173,
+        "center_lat": 55.7558,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 25.0,
+          "lon_max": 40.0,
+          "lat_min": 44.0,
+          "lat_max": 62.0
+        },
+        "framing_end": {
+          "lon_min": 32.6,
+          "lon_max": 42.6,
+          "lat_min": 46.7,
+          "lat_max": 64.7
+        },
+        "camera_motion": "push_in",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_05": {
+        "projection": "equirectangular",
+        "center_lon": 37.6173,
+        "center_lat": 55.7558,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 32.6,
+          "lon_max": 42.6,
+          "lat_min": 46.7,
+          "lat_max": 64.7
+        },
+        "framing_end": {
+          "lon_min": 33.050000000000004,
+          "lon_max": 43.050000000000004,
+          "lat_min": 46.7,
+          "lat_max": 64.7
+        },
+        "camera_motion": "hold_drift",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_06": {
+        "projection": "equirectangular",
+        "center_lon": 33.0,
+        "center_lat": 55.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 30.0,
+          "lon_max": 42.0,
+          "lat_min": 46.0,
+          "lat_max": 64.0
+        },
+        "framing_end": {
+          "lon_min": 20.0,
+          "lon_max": 42.0,
+          "lat_min": 45.0,
+          "lat_max": 63.0
+        },
+        "camera_motion": "pan",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_07": {
+        "projection": "equirectangular",
+        "center_lon": 35.0,
+        "center_lat": 55.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 20.0,
+          "lon_max": 42.0,
+          "lat_min": 45.0,
+          "lat_max": 63.0
+        },
+        "framing_end": {
+          "lon_min": 18.0,
+          "lon_max": 45.0,
+          "lat_min": 44.5,
+          "lat_max": 62.5
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_08": {
+        "projection": "equirectangular",
+        "center_lon": 30.0,
+        "center_lat": 53.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 18.0,
+          "lon_max": 45.0,
+          "lat_min": 44.5,
+          "lat_max": 62.5
+        },
+        "framing_end": {
+          "lon_min": 10.0,
+          "lon_max": 50.0,
+          "lat_min": 42.0,
+          "lat_max": 65.0
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      }
+    },
+    "markers": [
+      {
+        "id": "gemini_focal_shot_01",
+        "label": "Moscow",
+        "lon": 37.6173,
+        "lat": 55.7558,
+        "visible_shots": [
+          "SHOT_01"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_04",
+        "label": "Moscow",
+        "lon": 37.6173,
+        "lat": 55.7558,
+        "visible_shots": [
+          "SHOT_04"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_05",
+        "label": "Moscow",
+        "lon": 37.6173,
+        "lat": 55.7558,
+        "visible_shots": [
+          "SHOT_05"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "fact_policy": "camera framing only; sourced geometry required for historical/military claims"
+  }
+}

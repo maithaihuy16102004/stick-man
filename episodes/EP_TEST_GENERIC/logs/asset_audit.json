@@ -1,0 +1,37 @@
+{
+  "episode_id": "EP_TEST_GENERIC",
+  "duration_seconds": 3.0,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "rows": [
+    {
+      "shot": "SHOT_01",
+      "script": true,
+      "voice": true,
+      "characters": {
+        "USER_A": true
+      },
+      "poses": {
+        "USER_A": {}
+      },
+      "sfx": {
+        "click": true
+      },
+      "action_contract": {
+        "USER_A": true
+      },
+      "scene_type": "void_stage_explainer",
+      "overlays": [
+        "kinetic_popup",
+        "split_screen_chart"
+      ]
+    }
+  ],
+  "continuity": [],
+  "bgm": {
+    "path": "audio/bgm.wav",
+    "exists": true
+  }
+}

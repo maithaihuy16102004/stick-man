@@ -15,9 +15,9 @@ import * as THREE from 'three';
 export class EdoHouseWorld {
   public scene: THREE.Scene;
   public camera: THREE.PerspectiveCamera;
-  private lanternLight1: THREE.PointLight;
-  private lanternLight2: THREE.PointLight;
-  private rainParticles: THREE.Points;
+  private lanternLight1!: THREE.PointLight;
+  private lanternLight2!: THREE.PointLight;
+  private rainParticles!: THREE.Points;
   private width: number;
   private height: number;
 

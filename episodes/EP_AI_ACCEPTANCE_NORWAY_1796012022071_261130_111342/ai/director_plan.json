@@ -1,0 +1,413 @@
+{
+  "schema": "vebay.ai-director-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "script_sha256": "efa031ca205c24dfaff75f389a1c2f0252e7b0f3edd11932d8927516bb99f481",
+  "generated_at": "2026-11-30T04:14:02.024337+00:00",
+  "usage": {
+    "prompt_tokens": 3923,
+    "candidates_tokens": 1865,
+    "total_tokens": 5788
+  },
+  "fallback_used": false,
+  "normalization_notes": [],
+  "selection": {
+    "strategy": "best_of_valid_3_integrated_editing",
+    "selected_variant": 1,
+    "candidates": [
+      {
+        "variant": 0,
+        "score": 18.3,
+        "metrics": {
+          "useful_graphic_kinds": 2.0,
+          "graphic_density": 1.0,
+          "camera_only_beats": 0.0,
+          "photo_events": 1.0,
+          "globe_seconds": 5.0,
+          "repeated_compositions": 0.0,
+          "late_measurements": 1.0,
+          "integrated_photos": 1.0,
+          "coordinated_beats": 3.0,
+          "orphan_required_assets": 0.0
+        },
+        "usage": {
+          "prompt_tokens": 3923,
+          "candidates_tokens": 1960,
+          "total_tokens": 5883
+        }
+      },
+      {
+        "variant": 1,
+        "score": 48.5,
+        "metrics": {
+          "useful_graphic_kinds": 3.0,
+          "graphic_density": 1.2,
+          "camera_only_beats": 0.0,
+          "photo_events": 1.0,
+          "globe_seconds": 0,
+          "repeated_compositions": 0.0,
+          "late_measurements": 1.0,
+          "integrated_photos": 1.0,
+          "coordinated_beats": 3.0,
+          "orphan_required_assets": 0.0
+        },
+        "usage": {
+          "prompt_tokens": 3923,
+          "candidates_tokens": 1865,
+          "total_tokens": 5788
+        }
+      },
+      {
+        "variant": 2,
+        "score": 48.5,
+        "metrics": {
+          "useful_graphic_kinds": 3.0,
+          "graphic_density": 1.2,
+          "camera_only_beats": 0.0,
+          "photo_events": 1.0,
+          "globe_seconds": 0,
+          "repeated_compositions": 0.0,
+          "late_measurements": 1.0,
+          "integrated_photos": 1.0,
+          "coordinated_beats": 3.0,
+          "orphan_required_assets": 0.0
+        },
+        "usage": {
+          "prompt_tokens": 3923,
+          "candidates_tokens": 2057,
+          "total_tokens": 5980
+        }
+      }
+    ],
+    "failures": []
+  },
+  "capability_allowlist": [
+    "area_comparison",
+    "border_trace",
+    "data_callout",
+    "earth_reveal",
+    "flag_territory",
+    "fly_to",
+    "geographic_measurement",
+    "hold",
+    "kinetic_headline",
+    "kinetic_text",
+    "marker",
+    "match_cut",
+    "pan",
+    "photo_popup",
+    "pull_back",
+    "push_in",
+    "route",
+    "territory_fill",
+    "timeline"
+  ],
+  "plan": {
+    "schema_version": "vebay.ai-director.v1",
+    "language": "vi",
+    "visual_thesis": "Khám phá địa lý Na Uy từ trên cao, nhấn mạnh chiều dài lãnh thổ, vịnh hẹp Geirangerfjord và thủ đô Oslo bằng lớp bản đồ vệ tinh liên tục.",
+    "research_questions": [
+      {
+        "id": "norway_length",
+        "question": "Chiều dài chính xác của Na Uy từ bắc xuống nam là bao nhiêu km?",
+        "preferred_sources": [
+          "natural_earth",
+          "government"
+        ],
+        "required_for_claim": true
+      },
+      {
+        "id": "geirangerfjord_photo",
+        "question": "Ảnh tư liệu vịnh Geirangerfjord có sẵn trên Wikimedia Commons không?",
+        "preferred_sources": [
+          "wikimedia",
+          "openverse"
+        ],
+        "required_for_claim": true
+      }
+    ],
+    "asset_requests": [
+      {
+        "id": "norway_flag",
+        "kind": "flag",
+        "query": "Norway flag vector",
+        "spoken_trigger": "Na Uy",
+        "purpose": "Hiển thị cờ Na Uy phủ lên lãnh thổ",
+        "required": true
+      },
+      {
+        "id": "geiranger_img",
+        "kind": "documentary_photo",
+        "query": "Geirangerfjord Norway landscape",
+        "spoken_trigger": "Geirangerfjord",
+        "purpose": "Minh họa vịnh hẹp nổi tiếng của Na Uy",
+        "required": true
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat_01",
+        "start": 0.0,
+        "end": 5.0,
+        "narration_anchor": "Na Uy kéo dài dọc rìa bắc châu Âu, từ biển Bắc tới vùng Bắc Cực với hình dáng hẹp và rất dài.",
+        "purpose": "hook",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 0.0,
+            "action": "earth_reveal",
+            "target": "Scandinavia",
+            "duration": 1.5
+          }
+        ],
+        "graphics": [
+          {
+            "at": 1.5,
+            "kind": "border_trace",
+            "target": "Norway",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "line_draw",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 1.5
+          },
+          {
+            "at": 2.5,
+            "kind": "flag_territory",
+            "target": "Norway",
+            "asset_id": "norway_flag",
+            "anchor_to": null,
+            "role": "identity",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "soft_fill",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 2.0
+          },
+          {
+            "at": 3.0,
+            "kind": "geographic_measurement",
+            "target": "Norway",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": "Norway",
+            "label": "2.532 KM",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "count_up",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 2.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 0.0,
+            "cue": "whoosh",
+            "volume_db": -12.0,
+            "purpose": "Chuyển cảnh từ không gian"
+          },
+          {
+            "at": 1.5,
+            "cue": "border_reveal",
+            "volume_db": -10.0,
+            "purpose": "Hiệu ứng vẽ biên giới Na Uy"
+          }
+        ]
+      },
+      {
+        "id": "beat_02",
+        "start": 5.0,
+        "end": 10.0,
+        "narration_anchor": "Những vịnh hẹp khoét sâu vào đất liền tạo nên cảnh quan đặc trưng, trong đó Geirangerfjord nổi tiếng trên toàn thế giới.",
+        "purpose": "explain",
+        "composition": "photo_cutaway",
+        "camera": [
+          {
+            "at": 5.0,
+            "action": "pan",
+            "target": "Geirangerfjord",
+            "duration": 5.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 5.2,
+            "kind": "marker",
+            "target": "Geirangerfjord",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "orientation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 1.5
+          },
+          {
+            "at": 6.5,
+            "kind": "photo_popup",
+            "target": "Geirangerfjord",
+            "asset_id": "geiranger_img",
+            "anchor_to": "Geirangerfjord",
+            "role": "evidence",
+            "presentation": "marker_expansion",
+            "transition_out": "match_cut_to_map",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "slide",
+            "easing": "smoothstep",
+            "mask": "iris",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 3.5
+          }
+        ],
+        "audio": [
+          {
+            "at": 5.0,
+            "cue": "soft_pop",
+            "volume_db": -14.0,
+            "purpose": "Tiếng đánh dấu vị trí"
+          },
+          {
+            "at": 6.5,
+            "cue": "image_reveal",
+            "volume_db": -10.0,
+            "purpose": "Mở rộng ảnh vịnh hẹp"
+          }
+        ]
+      },
+      {
+        "id": "beat_03",
+        "start": 10.0,
+        "end": 15.0,
+        "narration_anchor": "Từ các vịnh hẹp, hình ảnh quay lại bản đồ và kết thúc tại Oslo, thủ đô nằm ở phía nam đất nước.",
+        "purpose": "conclusion",
+        "composition": "data_graphic",
+        "camera": [
+          {
+            "at": 10.0,
+            "action": "match_cut",
+            "target": "Oslo",
+            "duration": 2.0
+          },
+          {
+            "at": 12.0,
+            "action": "pull_back",
+            "target": "Norway",
+            "duration": 3.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 10.2,
+            "kind": "marker",
+            "target": "Oslo",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "orientation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 4.8
+          },
+          {
+            "at": 11.5,
+            "kind": "kinetic_headline",
+            "target": "Oslo Thủ Đô Na Uy",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "conclusion",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": "OSLO - TRÁI TIM PHƯƠNG BẮC",
+            "ratio_label": null,
+            "items": null,
+            "style": "slide",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 3.5
+          }
+        ],
+        "audio": [
+          {
+            "at": 10.0,
+            "cue": "data_accent",
+            "volume_db": -12.0,
+            "purpose": "Khớp nối bản đồ"
+          },
+          {
+            "at": 11.5,
+            "cue": "impact_low",
+            "volume_db": -8.0,
+            "purpose": "Điểm nhấn kết luận"
+          }
+        ]
+      }
+    ],
+    "typography": "documentary_clean",
+    "bgm_intensity": "building",
+    "review_focus": [
+      "geography",
+      "text",
+      "rhythm"
+    ]
+  }
+}

@@ -120,7 +120,8 @@ class GeminiClient:
 
     def generate_json(self, prompt: str, *, model: str = DEFAULT_MODEL,
                       max_tokens: int = 4096,
-                      timeout: int | None = None) -> tuple[str, dict, str]:
+                      timeout: int | None = None,
+                      attempts: int = 2) -> tuple[str, dict, str]:
         """Generate JSON text. Returns (text, usage, model_used).
 
         ``usage`` is {prompt_tokens, candidates_tokens, total_tokens}.
@@ -129,7 +130,7 @@ class GeminiClient:
         effective_timeout = self.timeout if timeout is None else timeout
         if self._api_key:
             return self._generate_direct(
-                prompt, model, self._api_key, max_tokens, effective_timeout)
+                prompt, model, self._api_key, max_tokens, effective_timeout, attempts)
         if self.helper_available():
             return self._generate_via_helper(
                 prompt, model, max_tokens, effective_timeout)
@@ -139,15 +140,93 @@ class GeminiClient:
         env_key = os.environ.get("GEMINI_API_KEY", "")
         if env_key:
             return self._generate_direct(
-                prompt, model, env_key, max_tokens, effective_timeout)
+                prompt, model, env_key, max_tokens, effective_timeout, attempts)
         raise NoGeminiAvailable(
             "no Gemini credential: no explicit key, no connector "
             f"helper at {self._helper_path}, GEMINI_API_KEY not set")
 
+    def generate_json_with_tools(self, prompt: str, *, declarations: list[dict],
+                                 executor, model: str = DEFAULT_MODEL,
+                                 max_tokens: int = 4096, max_tool_calls: int = 4,
+                                 timeout: int | None = None) -> tuple[str, dict, str, list[dict]]:
+        """Run a bounded real function-calling loop, then return strict JSON text.
+
+        The first turn is forced to call one registered tool. Later turns may
+        call another tool or produce the final JSON. Arbitrary shell/code tools
+        cannot appear because only ``declarations`` are sent and every call is
+        dispatched through the supplied allow-listed executor.
+        """
+        key = self._api_key or os.environ.get("GEMINI_API_KEY", "")
+        if not key:
+            raise NoGeminiAvailable("direct API key required for Gemini function calling")
+        effective_timeout = self.timeout if timeout is None else timeout
+        url = f"{GEMINI_API_URL}/{model}:generateContent"
+        contents = [{"role": "user", "parts": [{"text": prompt}]}]
+        trace: list[dict] = []
+        usage_total = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+        for turn in range(max(1, int(max_tool_calls)) + 1):
+            config = {"temperature": .25, "maxOutputTokens": max_tokens}
+            body = {"contents": contents,
+                    "tools": [{"functionDeclarations": declarations}],
+                    "toolConfig": {"functionCallingConfig": {
+                        "mode": "ANY" if turn == 0 else "AUTO",
+                        **({"allowedFunctionNames": [item["name"] for item in declarations]} if turn == 0 else {}),
+                    }},
+                    "generationConfig": config}
+            encoded = json.dumps(body).encode("utf-8")
+            payload = None
+            for attempt in (1, 2):
+                request = urllib.request.Request(url, data=encoded,
+                                                 headers={"Content-Type": "application/json",
+                                                          "x-goog-api-key": key}, method="POST")
+                try:
+                    with urllib.request.urlopen(request, timeout=effective_timeout) as response:
+                        payload = json.loads(response.read().decode("utf-8"))
+                    break
+                except urllib.error.HTTPError as exc:
+                    detail = exc.read().decode("utf-8", "replace")[:500]
+                    if exc.code in {429, 503} and attempt == 1:
+                        time.sleep(2)
+                        continue
+                    raise GeminiError(f"Gemini function calling HTTP {exc.code}: {detail}") from exc
+                except (urllib.error.URLError, TimeoutError) as exc:
+                    if attempt == 1:
+                        time.sleep(2)
+                        continue
+                    raise GeminiError(f"Gemini function calling transport failed: {exc}") from exc
+            if payload is None:
+                raise GeminiError(f"Gemini {model} function calling returned no payload")
+            candidates = payload.get("candidates") or []
+            if not candidates:
+                raise GeminiError(f"Gemini {model} function loop returned no candidates")
+            content = candidates[0].get("content") or {}
+            parts = content.get("parts") or []
+            meta = payload.get("usageMetadata") or {}
+            usage_total["prompt_tokens"] += int(meta.get("promptTokenCount") or 0)
+            usage_total["candidates_tokens"] += int(meta.get("candidatesTokenCount") or 0)
+            usage_total["total_tokens"] += int(meta.get("totalTokenCount") or 0)
+            calls = [part["functionCall"] for part in parts if isinstance(part, dict) and part.get("functionCall")]
+            if not calls:
+                text_parts = [str(part.get("text", "")) for part in parts if isinstance(part, dict) and part.get("text")]
+                text = "".join(text_parts).strip()
+                if not text:
+                    raise GeminiError(f"Gemini {model} function loop returned neither tool call nor JSON text")
+                return text, usage_total, model, trace
+            contents.append({"role": "model", "parts": parts})
+            responses = []
+            for call in calls:
+                name = str(call.get("name", ""))
+                arguments = call.get("args") or {}
+                result = executor(name, arguments)
+                trace.append({"name": name, "arguments": arguments, "result": result})
+                responses.append({"functionResponse": {"name": name, "response": {"result": result}}})
+            contents.append({"role": "user", "parts": responses})
+        raise GeminiError(f"Gemini {model} exceeded bounded function-call loop ({max_tool_calls})")
+
     # -- transports ---------------------------------------------------
 
     def _generate_direct(self, prompt: str, model: str, api_key: str,
-                         max_tokens: int, timeout: int):
+                         max_tokens: int, timeout: int, attempts: int = 2):
         url = f"{GEMINI_API_URL}/{model}:generateContent"
         body = json.dumps({
             "contents": [{"parts": [{"text": prompt}]}],
@@ -158,7 +237,8 @@ class GeminiClient:
             },
         }).encode("utf-8")
         last_error = ""
-        for attempt in (1, 2):
+        attempts = max(1, min(2, int(attempts)))
+        for attempt in range(1, attempts + 1):
             req = urllib.request.Request(
                 url, data=body,
                 headers={"Content-Type": "application/json",
@@ -174,13 +254,13 @@ class GeminiClient:
                         f"Gemini API HTTP 429 (model {model}): {detail}"
                     ) from exc
                 last_error = f"Gemini API HTTP {exc.code}: {detail}"
-                if exc.code == 503 and attempt == 1:
+                if exc.code == 503 and attempt < attempts:
                     time.sleep(5)
                     continue
                 raise GeminiError(last_error) from exc
             except (urllib.error.URLError, TimeoutError) as exc:
                 last_error = f"Gemini API unreachable: {exc}"
-                if attempt == 1:
+                if attempt < attempts:
                     time.sleep(2)
                     continue
                 raise GeminiError(last_error) from exc

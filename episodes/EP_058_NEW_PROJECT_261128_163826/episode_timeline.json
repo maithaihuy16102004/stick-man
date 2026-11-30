@@ -1,0 +1,1185 @@
+{
+  "episode_id": "EP_058_NEW_PROJECT_261128_163826",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "requested_fps": 30,
+  "fps_override_reason": "map shots require a constant 60fps delivery",
+  "total_frames": 3600,
+  "scene": {
+    "type": "korean_peninsula_war_map",
+    "slope_degrees": 0,
+    "world_color": [
+      0.05,
+      0.06,
+      0.1
+    ],
+    "palette": {
+      "ground": [
+        0.15,
+        0.16,
+        0.2
+      ]
+    },
+    "buildings": [
+      {
+        "name": "subway_pillar_left",
+        "position": [
+          -2.0,
+          3.0,
+          0.0
+        ],
+        "id": "building_0",
+        "center": [
+          -8.0,
+          3.0,
+          2.5
+        ],
+        "size": [
+          3.2,
+          2.4,
+          5.0
+        ],
+        "color": [
+          0.44,
+          0.31,
+          0.23
+        ]
+      },
+      {
+        "name": "subway_bench",
+        "position": [
+          0.0,
+          2.5,
+          0.0
+        ],
+        "id": "building_1",
+        "center": [
+          8.0,
+          2.5,
+          2.5
+        ],
+        "size": [
+          3.2,
+          2.4,
+          5.0
+        ],
+        "color": [
+          0.44,
+          0.31,
+          0.23
+        ]
+      }
+    ],
+    "props": [
+      {
+        "name": "emergency_light",
+        "position": [
+          -1.0,
+          2.8,
+          2.0
+        ],
+        "id": "prop_0",
+        "model": "block",
+        "center": [
+          -1.0,
+          2.8,
+          2.0
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "color": [
+          0.7,
+          0.2,
+          0.2
+        ]
+      }
+    ],
+    "lights": [
+      {
+        "type": "point",
+        "color": [
+          0.9,
+          0.2,
+          0.2
+        ],
+        "energy": 5.0,
+        "position": [
+          -1.0,
+          2.0,
+          2.5
+        ]
+      },
+      {
+        "type": "sun",
+        "color": [
+          0.7,
+          0.8,
+          1.0
+        ],
+        "energy": 1.5,
+        "position": [
+          5.0,
+          -5.0,
+          8.0
+        ]
+      }
+    ],
+    "depth_layers": [
+      "foreground",
+      "action",
+      "background"
+    ],
+    "camera": {
+      "projection": "PERSP",
+      "position": [
+        0,
+        -4,
+        1.5
+      ],
+      "target": [
+        0,
+        0,
+        1.0
+      ],
+      "lens": 35
+    },
+    "character_world_positions": {
+      "MINH_057": [
+        0,
+        2.5,
+        0
+      ]
+    },
+    "character_positions": {
+      "MINH_057": {
+        "width": 0.22,
+        "reference_distance": 9
+      }
+    },
+    "map_layer": {
+      "renderer": "NASA_RASTER_WAR_MAP",
+      "asset": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "archival_master": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "provenance": "assets/nasa/source.json",
+      "boundary_dataset": "assets/natural_earth/ne_10m_admin_0_countries.geojson",
+      "boundary_provenance": {
+        "dataset": "Natural Earth Vector 1:10m Admin 0 Countries",
+        "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+        "license": "Public domain",
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+        "boundary_policy": "Natural Earth default de facto worldview; disputed-area/POV review required"
+      },
+      "render_size": [
+        2160,
+        3840
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 0.9,
+        "contrast": 1.18,
+        "brightness": 0.84
+      },
+      "countries": [
+        {
+          "iso_a3": "PRK",
+          "color": [
+            216,
+            66,
+            58
+          ],
+          "alpha": 62,
+          "border_color": [
+            255,
+            174,
+            138
+          ],
+          "border_width": 5,
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03",
+            "SHOT_06",
+            "SHOT_07"
+          ]
+        },
+        {
+          "iso_a3": "KOR",
+          "color": [
+            45,
+            135,
+            226
+          ],
+          "alpha": 58,
+          "border_color": [
+            132,
+            218,
+            255
+          ],
+          "border_width": 5,
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03",
+            "SHOT_05",
+            "SHOT_07"
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "seoul",
+          "lon": 126.978,
+          "lat": 37.5665,
+          "label": "SEOUL",
+          "label_offset": [
+            140,
+            130
+          ],
+          "color": [
+            95,
+            205,
+            255
+          ],
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03",
+            "SHOT_05",
+            "SHOT_07"
+          ]
+        },
+        {
+          "id": "pyongyang",
+          "lon": 125.7625,
+          "lat": 39.0392,
+          "label": "PYONGYANG",
+          "label_offset": [
+            -150,
+            -140
+          ],
+          "color": [
+            255,
+            118,
+            76
+          ],
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03",
+            "SHOT_06",
+            "SHOT_07"
+          ]
+        },
+        {
+          "id": "dmz_label",
+          "lon": 127.05,
+          "lat": 38.08,
+          "label": "DMZ",
+          "label_offset": [
+            180,
+            0
+          ],
+          "color": [
+            255,
+            220,
+            96
+          ],
+          "visible_shots": [
+            "SHOT_02",
+            "SHOT_03"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "hypothetical_dmz_incident",
+          "lon": 127.05,
+          "lat": 38.08,
+          "event_shot": "SHOT_03",
+          "start": 0.18,
+          "end": 0.82,
+          "hold_after": false,
+          "fact_status": "hypothetical",
+          "color": [
+            255,
+            176,
+            54
+          ],
+          "radius": 0.042
+        },
+        {
+          "id": "hypothetical_nuclear_warning",
+          "lon": 125.7625,
+          "lat": 39.0392,
+          "event_shot": "SHOT_06",
+          "start": 0.2,
+          "end": 0.88,
+          "hold_after": false,
+          "fact_status": "hypothetical",
+          "color": [
+            255,
+            84,
+            62
+          ],
+          "radius": 0.052
+        },
+        {
+          "id": "hypothetical_regional_warning",
+          "lon": 127.05,
+          "lat": 38.08,
+          "event_shot": "SHOT_07",
+          "start": 0.12,
+          "end": 0.92,
+          "hold_after": false,
+          "fact_status": "hypothetical",
+          "color": [
+            255,
+            156,
+            62
+          ],
+          "radius": 0.09
+        }
+      ],
+      "shots": {
+        "SHOT_01": {
+          "projection": "globe",
+          "center_lon": 127.2,
+          "center_lat": 37.8,
+          "globe_radius": 0.42,
+          "framing_start": {
+            "lon_min": -180,
+            "lon_max": 180,
+            "lat_min": -90,
+            "lat_max": 90
+          },
+          "framing_end": {
+            "lon_min": 100,
+            "lon_max": 150,
+            "lat_min": 18,
+            "lat_max": 55
+          },
+          "panel": {
+            "width_start": 0.88,
+            "width_end": 1.26,
+            "x": 0.5,
+            "y_start": 0.48,
+            "y_end": 0.5,
+            "perspective_start": 0.08,
+            "perspective_end": 0.035,
+            "rotation_start": -1.2,
+            "rotation_end": 0.0
+          }
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "framing_start": {
+            "lon_min": 121.5,
+            "lon_max": 133.5,
+            "lat_min": 33.0,
+            "lat_max": 45.0
+          },
+          "framing_end": {
+            "lon_min": 124.0,
+            "lon_max": 130.5,
+            "lat_min": 35.5,
+            "lat_max": 42.2
+          },
+          "draw_all_boundaries": true,
+          "panel": {
+            "width_start": 1.15,
+            "width_end": 1.42,
+            "x": 0.5,
+            "y": 0.48,
+            "perspective_start": 0.055,
+            "perspective_end": 0.02,
+            "rotation_start": -0.5,
+            "rotation_end": 0.15
+          }
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "framing_start": {
+            "lon_min": 123.8,
+            "lon_max": 130.8,
+            "lat_min": 35.6,
+            "lat_max": 42.2
+          },
+          "framing_end": {
+            "lon_min": 125.0,
+            "lon_max": 129.2,
+            "lat_min": 36.8,
+            "lat_max": 40.4
+          },
+          "draw_all_boundaries": true,
+          "panel": {
+            "width_start": 1.32,
+            "width_end": 1.48,
+            "x": 0.5,
+            "y": 0.49,
+            "perspective_start": 0.025,
+            "perspective_end": 0.012,
+            "rotation_start": 0.15,
+            "rotation_end": -0.18
+          }
+        },
+        "SHOT_05": {
+          "projection": "equirectangular",
+          "framing_start": {
+            "lon_min": 104.0,
+            "lon_max": 148.0,
+            "lat_min": 20.0,
+            "lat_max": 50.0
+          },
+          "framing_end": {
+            "lon_min": 118.0,
+            "lon_max": 137.0,
+            "lat_min": 29.0,
+            "lat_max": 45.0
+          },
+          "draw_all_boundaries": true,
+          "panel": {
+            "width_start": 1.08,
+            "width_end": 1.38,
+            "x_start": 0.48,
+            "x_end": 0.52,
+            "y": 0.49,
+            "perspective_start": 0.065,
+            "perspective_end": 0.025,
+            "rotation_start": 0.45,
+            "rotation_end": -0.15
+          }
+        },
+        "SHOT_06": {
+          "projection": "equirectangular",
+          "framing_start": {
+            "lon_min": 122.0,
+            "lon_max": 132.5,
+            "lat_min": 35.5,
+            "lat_max": 44.5
+          },
+          "framing_end": {
+            "lon_min": 124.0,
+            "lon_max": 129.5,
+            "lat_min": 37.2,
+            "lat_max": 42.4
+          },
+          "draw_all_boundaries": true,
+          "panel": {
+            "width_start": 1.18,
+            "width_end": 1.47,
+            "x": 0.5,
+            "y": 0.49,
+            "perspective_start": 0.05,
+            "perspective_end": 0.015,
+            "rotation_start": -0.35,
+            "rotation_end": 0.12
+          }
+        },
+        "SHOT_07": {
+          "projection": "equirectangular",
+          "framing_start": {
+            "lon_min": 113.0,
+            "lon_max": 142.0,
+            "lat_min": 27.0,
+            "lat_max": 49.0
+          },
+          "framing_end": {
+            "lon_min": 92.0,
+            "lon_max": 158.0,
+            "lat_min": 14.0,
+            "lat_max": 59.0
+          },
+          "draw_all_boundaries": true,
+          "panel": {
+            "width_start": 1.44,
+            "width_end": 1.02,
+            "x": 0.5,
+            "y_start": 0.48,
+            "y_end": 0.5,
+            "perspective_start": 0.018,
+            "perspective_end": 0.065,
+            "rotation_start": 0.1,
+            "rotation_end": -0.55
+          }
+        }
+      }
+    },
+    "character_identities": {
+      "MINH_057": {
+        "description": "An anxious civilian stickman wearing a utility backpack inside a Seoul subway shelter, reacting with tense body language to crisis alerts.",
+        "silhouette": "slim_adult",
+        "hair_shape": "short",
+        "personality": "Cautious, high-strung, responsive to sudden environmental stress.",
+        "acting_notes": [
+          "Head turn toward the flashing red warning light with stiff neck",
+          "Shoulders hunch inward with hands tightly clutching backpack straps",
+          "Slow weight shift down onto the subway bench with lowered head"
+        ],
+        "default_emotion": "curious",
+        "proportions": {
+          "head_scale": 0.95,
+          "shoulder_width": 0.5,
+          "torso_width": 0.48,
+          "torso_length": 0.68,
+          "arm_length": 0.82,
+          "leg_length": 0.92,
+          "limb_thickness": 0.045
+        },
+        "face": {
+          "eye_spacing": 0.15,
+          "eye_height": 0.04,
+          "eye_shape": "oval",
+          "brow_style": "soft",
+          "mouth_style": "simple_curve"
+        },
+        "hair": {
+          "shape": "short",
+          "fringe": "side_swept",
+          "spike_count": 0,
+          "volume": 0.8
+        },
+        "outfit": {
+          "garment": "tapered_shirt",
+          "collar": "accent_ring",
+          "shoe_shape": "rounded"
+        },
+        "signature_features": [
+          "Carries a prominent utility backpack",
+          "Reflective emergency red lighting on limbs"
+        ],
+        "colors": {
+          "skin": [
+            1.0,
+            0.78,
+            0.62
+          ],
+          "hair": [
+            0.04,
+            0.04,
+            0.05
+          ],
+          "shirt": [
+            0.25,
+            0.45,
+            0.75
+          ],
+          "accent": [
+            0.85,
+            0.25,
+            0.2
+          ],
+          "limbs": [
+            0.04,
+            0.04,
+            0.05
+          ],
+          "shoes": [
+            0.15,
+            0.15,
+            0.18
+          ]
+        }
+      }
+    },
+    "character_render_mode": "STICKMAN_LIBRARY",
+    "content_style": {
+      "tone": "serious_geopolitical_explainer",
+      "distribution": "viral_short",
+      "pacing": "fast",
+      "reaction_emphasis": true,
+      "meme_timing": false,
+      "map_first": true
+    },
+    "hybrid_pipeline": "NASA_MAP_PLUS_BLENDER_SCENE_PLUS_STICKMAN_LIBRARY"
+  },
+  "shots": [
+    {
+      "id": "SHOT_01",
+      "start_frame": 0,
+      "end_frame": 360,
+      "voice": "Nếu Nam và Bắc Triều Tiên nổ súng lần nữa, cuộc khủng hoảng có thể vượt xa bán đảo này.",
+      "visual": "Mở đầu bằng Trái Đất 3D trong không gian tối. Camera lao nhanh về Đông Bắc Á, sau đó dừng tại bán đảo Triều Tiên. Bản đồ NASA Blue Marble hiển thị địa hình, biển và đường bờ thực tế. Hai miền được phân biệt bằng màu sắc nhẹ, không làm sai lệch địa lý.",
+      "popup": "NẾU CHIẾN TRANH?",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "reveal, zoom_in, pan, hold",
+      "camera_rule": "wide_reveal",
+      "scene_type": "map_studio_stage",
+      "characters": [],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "NẾU CHIẾN TRANH?"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          0,
+          -4,
+          1.5
+        ],
+        "target": [
+          0,
+          0,
+          1.0
+        ],
+        "lens": 35,
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_02",
+      "start_frame": 360,
+      "end_frame": 780,
+      "voice": "Năm 1953, chiến sự dừng lại bằng hiệp định đình chiến, không phải hiệp ước hòa bình. DMZ rộng khoảng 4 km.",
+      "visual": "Camera nhìn thẳng từ trên xuống. Đường phân định quân sự MDL xuất hiện trước, tiếp theo là dải DMZ hai bên. Các địa danh Seoul và Pyongyang lần lượt hiện lên. Địa hình được nâng nhẹ theo phối cảnh 2.5D, bóng đổ mềm trên sân khấu.",
+      "popup": "ĐÌNH CHIẾN 1953",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "reveal_boundary, zoom_in, highlight, hold",
+      "camera_rule": "top_down_dolly",
+      "scene_type": "map_studio_stage",
+      "characters": [],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "ĐÌNH CHIẾN 1953"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          0,
+          -4,
+          1.5
+        ],
+        "target": [
+          0,
+          0,
+          1.0
+        ],
+        "lens": 35,
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_03",
+      "start_frame": 780,
+      "end_frame": 1200,
+      "voice": "Trong kịch bản giả định này, một vụ đụng độ tại DMZ châm ngòi cho pháo kích và báo động khẩn cấp.",
+      "visual": "Một vòng xung sự kiện xuất hiện tại khu vực DMZ, sau đó mở rộng dọc vùng biên giới. Các điểm cảnh báo nhấp nháy lần lượt. Bản đồ chuyển động có chiều sâu, không tạo tuyến tiến công giả làm dữ liệu lịch sử.",
+      "popup": "ĐỤNG ĐỘ GIẢ ĐỊNH",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "event_pulse, expand, flash, hold",
+      "camera_rule": "slow_push_in",
+      "scene_type": "map_studio_stage",
+      "characters": [],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "ĐỤNG ĐỘ GIẢ ĐỊNH"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          0,
+          -4,
+          1.5
+        ],
+        "target": [
+          0,
+          0,
+          1.0
+        ],
+        "lens": 35,
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_04",
+      "start_frame": 1200,
+      "end_frame": 1680,
+      "voice": "Ở phía nam, Seoul lập tức thành tâm điểm lo ngại: còi báo động vang lên, người dân tìm nơi trú ẩn.",
+      "visual": "Chuyển cảnh xuống ga tàu điện ngầm Seoul. MINH_057 đứng giữa sân ga, thân người hơi cúi, đầu quay về phía ánh đèn cảnh báo. Tay chấm tròn giữ chặt quai ba lô, vai co lại vì lo lắng. Ánh sáng đỏ phản chiếu lên sàn, người que vẫn hoàn toàn 2D phẳng, môi trường ga tàu 3D điện ảnh.",
+      "popup": "BÁO ĐỘNG",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "notice, head_turn, clutch_bag, recoil, look_around",
+      "camera_rule": "reaction_close_up",
+      "scene_type": "seoul_subway_shelter",
+      "characters": [
+        "MINH_057"
+      ],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "BÁO ĐỘNG"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          3.0,
+          -2.5,
+          2.15
+        ],
+        "target": [
+          0.0,
+          2.5,
+          1.25
+        ],
+        "end_position": [
+          3.4,
+          -2.7,
+          2.25
+        ],
+        "end_target": [
+          0.0,
+          2.5,
+          1.25
+        ],
+        "lens": 50,
+        "orbit_degrees": 4
+      },
+      "actions": {
+        "MINH_057": [
+          {
+            "at": 0.0,
+            "action": "look",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ],
+            "target": "prop_0"
+          },
+          {
+            "at": 0.25,
+            "action": "look",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ],
+            "target": "prop_0"
+          },
+          {
+            "at": 0.5,
+            "action": "clutch_bag",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          },
+          {
+            "at": 0.75,
+            "action": "recoil",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          },
+          {
+            "at": 1.0,
+            "action": "look_around",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          }
+        ]
+      },
+      "editorial": {},
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_05",
+      "start_frame": 1680,
+      "end_frame": 2160,
+      "voice": "Hàn Quốc có hiệp ước phòng thủ chung với Mỹ; liên minh này lập tức trở thành tâm điểm của khủng hoảng.",
+      "visual": "Camera trở lại bản đồ. Hàn Quốc được làm nổi bật. Một lớp đồ họa thể hiện mối liên kết Mỹ-Hàn xuất hiện bên cạnh bản đồ Đông Á. Không dựng đường di chuyển quân đội hoặc mô phỏng điều quân chưa có dữ liệu xác thực.",
+      "popup": "LIÊN MINH MỸ–HÀN",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "highlight, reveal, pulse, hold",
+      "camera_rule": "three_quarter_dolly",
+      "scene_type": "map_studio_stage",
+      "characters": [],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "LIÊN MINH MỸ–HÀN"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          3.2,
+          -5.4,
+          3.0
+        ],
+        "target": [
+          0,
+          0,
+          1.15
+        ],
+        "end_position": [
+          3.2,
+          -4.8,
+          2.7
+        ],
+        "end_target": [
+          0,
+          0,
+          1.05
+        ],
+        "lens": 38,
+        "dolly": 0.06
+      },
+      "actions": {},
+      "editorial": {},
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_06",
+      "start_frame": 2160,
+      "end_frame": 2640,
+      "voice": "Bình Nhưỡng có chương trình tên lửa và hạt nhân; mỗi bước leo thang đều làm nguy cơ vượt khỏi kiểm soát tăng lên.",
+      "visual": "Camera zoom về phía Bắc Triều Tiên. Một lớp cảnh báo chiến lược xuất hiện trên bản đồ, kết hợp các vòng xung và đường viền ánh sáng. Không dựng đầu đạn hoặc mô phỏng tọa độ phóng tên lửa như sự kiện có thật.",
+      "popup": "NGUY CƠ HẠT NHÂN",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "zoom_in, warning_pulse, expand, hold",
+      "camera_rule": "low_angle_insert",
+      "scene_type": "map_studio_stage",
+      "characters": [],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "NGUY CƠ HẠT NHÂN"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          2.8,
+          -4.2,
+          0.72
+        ],
+        "target": [
+          0,
+          0,
+          0.88
+        ],
+        "end_position": [
+          2.4,
+          -3.7,
+          0.9
+        ],
+        "end_target": [
+          0,
+          0,
+          0.94
+        ],
+        "lens": 44,
+        "end_lens": 50
+      },
+      "actions": {},
+      "editorial": {},
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_07",
+      "start_frame": 2640,
+      "end_frame": 3120,
+      "voice": "Nếu vũ khí hạt nhân được sử dụng, hậu quả sẽ không dừng ở hai miền; Đông Bắc Á có thể chao đảo.",
+      "visual": "Camera từ từ zoom out để lộ toàn bộ Đông Bắc Á. Một lớp sóng cảnh báo đồ họa lan rộng từ bán đảo Triều Tiên. Ánh sáng các thành phố giảm dần, không dựng bán kính phá hủy hoặc mô phỏng thiệt hại hạt nhân bằng số liệu không có nguồn.",
+      "popup": "ĐÔNG BẮC Á",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "zoom_out, ripple, dim_lights, hold",
+      "camera_rule": "wide_reveal",
+      "scene_type": "map_studio_stage",
+      "characters": [],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "ĐÔNG BẮC Á"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          0,
+          -4,
+          1.5
+        ],
+        "target": [
+          0,
+          0,
+          1.0
+        ],
+        "lens": 35,
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "media_labels": []
+    },
+    {
+      "id": "SHOT_08",
+      "start_frame": 3120,
+      "end_frame": 3600,
+      "voice": "Và câu hỏi cuối cùng không phải ai thắng… mà là bao nhiêu thường dân sẽ phải trả giá?",
+      "visual": "Trở lại MINH_057 trong ga tàu điện ngầm. Nhân vật ngồi xuống ghế, cúi đầu, hai tay giữ chặt ba lô. Camera từ từ lùi ra, ánh sáng giảm nhẹ. Phía sau chuyển mờ thành hình ảnh bán đảo Triều Tiên trên bản đồ. Kết thúc bằng một khoảng lặng, không có cảnh bạo lực trực diện.",
+      "popup": "AI PHẢI TRẢ GIÁ?",
+      "sfx": [],
+      "sfx_policy": "explicit_none",
+      "motion_rule": "lower_head, weight_shift, clutch_bag, slow_recover, hold",
+      "camera_rule": "reaction_close_up",
+      "scene_type": "seoul_subway_shelter",
+      "characters": [
+        "MINH_057"
+      ],
+      "overlays": [
+        {
+          "type": "kinetic_popup",
+          "text": "AI PHẢI TRẢ GIÁ?"
+        }
+      ],
+      "camera": {
+        "projection": "PERSP",
+        "position": [
+          3.0,
+          -2.5,
+          2.15
+        ],
+        "target": [
+          0.0,
+          2.5,
+          1.25
+        ],
+        "end_position": [
+          3.4,
+          -2.7,
+          2.25
+        ],
+        "end_target": [
+          0.0,
+          2.5,
+          1.25
+        ],
+        "lens": 50,
+        "orbit_degrees": 4
+      },
+      "actions": {
+        "MINH_057": [
+          {
+            "at": 0.0,
+            "action": "lower_head",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          },
+          {
+            "at": 0.25,
+            "action": "weight_shift",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          },
+          {
+            "at": 0.5,
+            "action": "clutch_bag",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          },
+          {
+            "at": 0.75,
+            "action": "slow_recover",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          },
+          {
+            "at": 1.0,
+            "action": "hold",
+            "facing": "right",
+            "world": [
+              0.0,
+              2.5,
+              0.0
+            ]
+          }
+        ]
+      },
+      "editorial": {},
+      "media_labels": []
+    }
+  ],
+  "characters": {
+    "MINH_057": "characters/MINH_057.png"
+  },
+  "pose_library": {},
+  "audio": {
+    "sfx_offsets": {
+      "SHOT_01": {},
+      "SHOT_02": {},
+      "SHOT_03": {},
+      "SHOT_04": {},
+      "SHOT_05": {},
+      "SHOT_06": {},
+      "SHOT_07": {},
+      "SHOT_08": {}
+    }
+  },
+  "content_policy": {
+    "serious_subject": true,
+    "automatic_memes": false
+  },
+  "editorial": {},
+  "render_scale": 50,
+  "quality_profile": {
+    "version": "2.3.0",
+    "character": {
+      "stroke_width_ratio": 0.042,
+      "joint_cap_rounding": true,
+      "contact_shadow_alpha": 135,
+      "contact_shadow_blur_divisor": 16,
+      "contact_shadow_width_ratio": 0.44,
+      "default_ink": [
+        19,
+        17,
+        19
+      ],
+      "head_torso_gap_ratio": 0.035,
+      "preserve_identity_colors": true
+    },
+    "animation": {
+      "disable_alpha_ghosting": true,
+      "transition_window": 0.08,
+      "anticipation_squash": 0.07,
+      "follow_through_stretch": 0.05,
+      "idle_breath_amp": 0.015,
+      "idle_breath_hz": 0.85,
+      "idle_head_nod_deg": 1.6,
+      "blink_interval_sec": 3.4,
+      "blink_duration_sec": 0.14,
+      "walk_cycle_hz": 2.1,
+      "walk_bob_ratio": 0.016,
+      "walk_stride_ratio": 0.18,
+      "walk_arm_swing_deg": 28.0,
+      "walk_lean_deg": 5.5,
+      "body_lean_max_deg": 11.0,
+      "facial_lip_sync": true,
+      "eye_tracking": true,
+      "foot_locking": true
+    },
+    "cinematography": {
+      "default_lens": 34.0,
+      "micro_breath_amp": 0.008,
+      "safe_margin_top": 0.08,
+      "safe_margin_bottom": 0.12,
+      "allow_auto_reaction_framing": true
+    },
+    "environment": {
+      "floor_seams": true,
+      "foreground_framing": true,
+      "bevel_ratio": 0.025,
+      "bevel_segments": 3
+    },
+    "lighting": {
+      "character_tint_max_gain": 0.32,
+      "rim_light_boost": 1.15,
+      "ambient_occlusion": true,
+      "soft_shadows": true
+    },
+    "material": {
+      "default_roughness": 0.55,
+      "metal_roughness": 0.28,
+      "noise_bump_strength": 0.09,
+      "emission_bloom_threshold": 0.85,
+      "emission_bloom_radius": 14,
+      "emission_bloom_intensity": 0.28
+    },
+    "motion_graphics": {
+      "min_contrast_ratio": 4.5,
+      "popup_top_default": 0.1,
+      "popup_bg_alpha": 225,
+      "popup_border_color": [
+        91,
+        239,
+        235,
+        220
+      ],
+      "popup_text_color": [
+        255,
+        245,
+        210
+      ],
+      "popup_stroke_width": 3,
+      "popup_stroke_color": [
+        8,
+        14,
+        22,
+        240
+      ],
+      "popup_shadow_offset": [
+        0,
+        4
+      ],
+      "kinetic_overshoot": 1.08
+    },
+    "audio": {
+      "sfx_volume": 0.68,
+      "bgm_gain_db_default": -22.0,
+      "duck_threshold": 0.018,
+      "duck_ratio": 8.0,
+      "duck_attack_ms": 20.0,
+      "duck_release_ms": 280.0,
+      "limiter_ceiling": 0.92
+    },
+    "rendering": {
+      "video_codec": "libx264",
+      "crf": 20,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "160k",
+      "eevee_samples": 32
+    }
+  }
+}

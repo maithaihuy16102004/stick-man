@@ -1,0 +1,131 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "texture_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\world.200401.3x5400x2700.jpg",
+  "height_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\nasa\\gebco_08_rev_elev_5400x2700.jpg",
+  "framing": {
+    "lon_min": 24.317312,
+    "lon_max": 40.169536,
+    "lat_min": 41.2582016,
+    "lat_max": 69.1243904
+  },
+  "routes": [
+    {
+      "id": "minard_advance_division_1",
+      "points": [
+        [
+          24.0,
+          54.9
+        ],
+        [
+          24.5,
+          55.0
+        ],
+        [
+          25.5,
+          54.5
+        ],
+        [
+          26.0,
+          54.7
+        ],
+        [
+          27.0,
+          54.8
+        ],
+        [
+          28.0,
+          54.9
+        ],
+        [
+          28.5,
+          55.0
+        ],
+        [
+          29.0,
+          55.1
+        ],
+        [
+          30.0,
+          55.2
+        ],
+        [
+          30.3,
+          55.3
+        ],
+        [
+          32.0,
+          54.8
+        ],
+        [
+          33.2,
+          54.9
+        ],
+        [
+          34.4,
+          55.5
+        ],
+        [
+          35.5,
+          55.4
+        ],
+        [
+          36.0,
+          55.5
+        ]
+      ],
+      "progress": 0.8959999999999999,
+      "color": "#f2b447",
+      "radius": 0.035
+    }
+  ],
+  "markers": [
+    {
+      "label": "Kowno",
+      "lon": 24.0,
+      "lat": 55.0
+    },
+    {
+      "label": "Smolensk",
+      "lon": 32.0,
+      "lat": 54.8
+    },
+    {
+      "label": "Moscow",
+      "lon": 37.6,
+      "lat": 55.8
+    }
+  ],
+  "events": [],
+  "credit": "NASA Earth Observatory · 3D terrain from NASA topography",
+  "camera": {
+    "fov": 38,
+    "relief": 0.78,
+    "yaw_deg": -10,
+    "orbit_deg": 13,
+    "distance_start": 7.7,
+    "distance_end": 6.2,
+    "height_start": 6.2,
+    "height_end": 4.7,
+    "segments_x": 220,
+    "segments_y": 320,
+    "look_y": 0.16
+  },
+  "street_view": {
+    "schema": "vebay.street-view-asset.v1",
+    "provider": "kartaview",
+    "photo_id": "1450517897",
+    "asset": "assets/streetview/kartaview_1450517897.jpg",
+    "sha256": "b5ab24043762a5bda7ff8adb0710c7110311ae2b57bdb1544568e52d435c2cdf",
+    "source_url": "https://api.kartaview.org/2.0/photo/?lat=55.7558&lng=37.6173&radius=500",
+    "license": "CC BY-SA 4.0",
+    "attribution": "KartaView contributor 59005 · CC BY-SA 4.0 · photo 1450517897",
+    "latitude": 55.756705,
+    "longitude": 37.61478,
+    "heading": 14.63,
+    "capture_date": "2022-03-14 14:39:09",
+    "label": "MOSCOW HIỆN TẠI · KARTAVIEW 2022",
+    "asset_path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261128_191558\\assets\\streetview\\kartaview_1450517897.jpg",
+    "start": 0.62
+  }
+}

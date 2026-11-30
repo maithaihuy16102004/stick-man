@@ -1,0 +1,649 @@
+{
+  "schema": "vebay.ai-director-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "script_sha256": "6a0278eab24f766d4cee293857ea168a45565e5a7dea1a7ddbcb676a97f26ae6",
+  "director_prompt_version": "8.1.0",
+  "generated_at": "2026-11-30T08:09:13.936912+00:00",
+  "usage": {
+    "prompt_tokens": 4703,
+    "candidates_tokens": 2031,
+    "total_tokens": 9619
+  },
+  "fallback_used": false,
+  "normalization_notes": [],
+  "function_calling": {
+    "used": true,
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt_tokens": 381,
+      "candidates_tokens": 221,
+      "total_tokens": 602
+    },
+    "output": "{\n  \"renderer\": \"NASA satellite/globe + 2D/2.5D editorial graphics\",\n  \"capabilities\": {\n    \"camera\": [\n      \"earth_reveal\",\n      \"fly_to\",\n      \"hold\",\n      \"match_cut\",\n      \"pan\",\n      \"pull_back\",\n      \"push_in\"\n    ],\n    \"graphics\": [\n      \"area_comparison\",\n      \"border_trace\",\n      \"data_callout\",\n      \"flag_territory\",\n      \"geographic_measurement\",\n      \"kinetic_headline\",\n      \"kinetic_text\",\n      \"marker\",\n      \"photo_popup\",\n      \"route\",\n      \"territory_fill\",\n      \"timeline\"\n    ]\n  },\n  \"unsupported_policy\": \"never replace an unsupported capability with generic zoom/fade\"\n}",
+    "trace": [
+      {
+        "name": "inspect_production_context",
+        "arguments": {
+          "focus": "engine"
+        },
+        "result": {
+          "camera": [
+            "earth_reveal",
+            "fly_to",
+            "hold",
+            "match_cut",
+            "pan",
+            "pull_back",
+            "push_in"
+          ],
+          "graphics": [
+            "area_comparison",
+            "border_trace",
+            "data_callout",
+            "flag_territory",
+            "geographic_measurement",
+            "kinetic_headline",
+            "kinetic_text",
+            "marker",
+            "photo_popup",
+            "route",
+            "territory_fill",
+            "timeline"
+          ],
+          "renderer": "NASA satellite/globe + 2D/2.5D editorial graphics",
+          "unsupported_policy": "never replace an unsupported capability with generic zoom/fade"
+        }
+      }
+    ],
+    "all_calls": [
+      {
+        "name": "inspect_production_context",
+        "arguments": {
+          "focus": "engine"
+        },
+        "result": {
+          "camera": [
+            "earth_reveal",
+            "fly_to",
+            "hold",
+            "match_cut",
+            "pan",
+            "pull_back",
+            "push_in"
+          ],
+          "graphics": [
+            "area_comparison",
+            "border_trace",
+            "data_callout",
+            "flag_territory",
+            "geographic_measurement",
+            "kinetic_headline",
+            "kinetic_text",
+            "marker",
+            "photo_popup",
+            "route",
+            "territory_fill",
+            "timeline"
+          ],
+          "renderer": "NASA satellite/globe + 2D/2.5D editorial graphics",
+          "unsupported_policy": "never replace an unsupported capability with generic zoom/fade"
+        }
+      }
+    ],
+    "failed_models": []
+  },
+  "selection": {
+    "strategy": "best_of_valid_2_integrated_editing",
+    "selected_variant": 1,
+    "candidates": [
+      {
+        "variant": 0,
+        "score": 71.55,
+        "metrics": {
+          "useful_graphic_kinds": 3.0,
+          "graphic_density": 1.25,
+          "camera_only_beats": 0.0,
+          "photo_events": 2.0,
+          "globe_seconds": 4.0,
+          "repeated_compositions": 1.0,
+          "late_measurements": 0.0,
+          "integrated_photos": 2.0,
+          "coordinated_beats": 3.0,
+          "clustered_beats": 3.0,
+          "composition_diversity": 2.0,
+          "zoom_actions": 0.0,
+          "zoom_reversals": 0.0,
+          "orphan_required_assets": 0.0
+        },
+        "usage": {
+          "prompt_tokens": 4703,
+          "candidates_tokens": 2827,
+          "total_tokens": 7530
+        }
+      },
+      {
+        "variant": 1,
+        "score": 85.0,
+        "metrics": {
+          "useful_graphic_kinds": 3.0,
+          "graphic_density": 1.5,
+          "camera_only_beats": 0.0,
+          "photo_events": 2.0,
+          "globe_seconds": 0,
+          "repeated_compositions": 0.0,
+          "late_measurements": 0.0,
+          "integrated_photos": 1.0,
+          "coordinated_beats": 3.0,
+          "clustered_beats": 3.0,
+          "composition_diversity": 3.0,
+          "zoom_actions": 0.0,
+          "zoom_reversals": 0.0,
+          "orphan_required_assets": 0.0
+        },
+        "usage": {
+          "prompt_tokens": 4703,
+          "candidates_tokens": 2031,
+          "total_tokens": 9619
+        }
+      }
+    ],
+    "failures": [
+      "variant 1 model gemini-3.5-flash-lite: Expecting property name enclosed in double quotes: line 38 column 7 (char 1447)"
+    ]
+  },
+  "capability_allowlist": [
+    "area_comparison",
+    "border_trace",
+    "data_callout",
+    "earth_reveal",
+    "flag_territory",
+    "fly_to",
+    "geographic_measurement",
+    "hold",
+    "kinetic_headline",
+    "kinetic_text",
+    "marker",
+    "match_cut",
+    "pan",
+    "photo_popup",
+    "pull_back",
+    "push_in",
+    "route",
+    "territory_fill",
+    "timeline"
+  ],
+  "editorial_policy": {
+    "schema": "vebay.editorial-policy.v1",
+    "profile": "FACELESS_DISCOVERY_MAP_SHORTS",
+    "numeric": {
+      "policy_version": "8.0",
+      "hook_visual_interval_min": 1.2,
+      "hook_visual_interval_max": 2.0,
+      "body_visual_interval_min": 1.8,
+      "body_visual_interval_max": 3.0,
+      "max_principal_picture_inactivity": 2.5,
+      "minimum_shot_seconds": 0.8,
+      "top_safe_zone": 0.15,
+      "bottom_safe_zone": 0.2,
+      "side_safe_zone": 0.1,
+      "max_fonts": 2,
+      "max_palette_colors": 3,
+      "min_asset_height": 720,
+      "asset_reuse_cooldown_seconds": 30.0,
+      "target_lufs_min": -14.0,
+      "target_lufs_max": -13.0,
+      "true_peak_max_dbtp": -1.0,
+      "max_consecutive_complex_transitions": 1,
+      "third_party_clip_max_continuous_seconds": 3.0
+    },
+    "asset_priority": [
+      "exact_entity",
+      "literal_physical_action",
+      "conceptual_metaphor"
+    ],
+    "asset_gate": [
+      "licensed_or_approved",
+      "no_watermark",
+      "min_720p",
+      "relevant_to_narration",
+      "checksum_and_provenance_required"
+    ],
+    "fallback_chain": [
+      "exact_search",
+      "semantic_broadening",
+      "honest_motion_graphic_or_generated_illustration"
+    ],
+    "motion": [
+      "meaningful_change_not_camera_only",
+      "ease_in_out",
+      "cut_on_action_or_clause_boundary",
+      "eye_trace_continuity",
+      "screen_direction_continuity",
+      "no_black_frame_gap"
+    ],
+    "map_location_sequence": [
+      "halo",
+      "pin_anchor",
+      "connector",
+      "safe_label",
+      "evidence_expansion"
+    ],
+    "typography": [
+      "single_focal_hierarchy",
+      "one_or_two_highlight_words",
+      "safe_zone_clamp",
+      "no_overflow",
+      "ocr_collision_avoidance_when_source_text_exists"
+    ],
+    "audio": [
+      "voice_first",
+      "action_synchronized_sfx",
+      "short_crossfades",
+      "bgm_ducking",
+      "no_effect_spam",
+      "licensed_audio_only"
+    ],
+    "retention": [
+      "hook_payoff_within_3s",
+      "pattern_interrupt_by_meaning",
+      "visual_loop_only_when_story_supports_it"
+    ],
+    "negative_constraints": [
+      "no_literal_metaphor_trap",
+      "no_unrelated_asset_filler",
+      "no_repeated_zoom_cycle",
+      "no_forced_ken_burns_as_only_motion",
+      "no_micro_cut_under_0_8s",
+      "no_license_claim_from_visual_transformation",
+      "no_fake_historical_evidence"
+    ],
+    "disabled_for_map_only": [
+      "face_eye_line",
+      "lip_sync",
+      "180_degree_dialogue_axis",
+      "talking_head_punch_in"
+    ]
+  },
+  "plan": {
+    "schema_version": "vebay.ai-director.v1",
+    "language": "vi",
+    "visual_thesis": "Kiến tạo thị giác về New Zealand qua hành trình bản đồ số từ toàn cảnh hai đảo Nam–Bắc đến cận cảnh các biểu tượng địa lý Aoraki và Auckland.",
+    "research_questions": [
+      {
+        "id": "rq_nz_geography",
+        "question": "What are the exact spatial dimensions and coordinates of New Zealand's North and South Islands?",
+        "preferred_sources": [
+          "natural_earth",
+          "government"
+        ],
+        "required_for_claim": true
+      },
+      {
+        "id": "rq_aoraki_height",
+        "question": "What is the officially verified elevation of Mount Cook Aoraki in New Zealand?",
+        "preferred_sources": [
+          "government",
+          "wikimedia"
+        ],
+        "required_for_claim": true
+      }
+    ],
+    "asset_requests": [
+      {
+        "id": "nz_flag",
+        "kind": "flag",
+        "query": "Flag of New Zealand official vector clean",
+        "spoken_trigger": "New Zealand",
+        "purpose": "Display national flag overlay on country territory",
+        "required": true
+      },
+      {
+        "id": "photo_aoraki",
+        "kind": "documentary_photo",
+        "query": "Mount Cook Aoraki Southern Alps landscape photography high res",
+        "spoken_trigger": "Aoraki",
+        "purpose": "Show evidence imagery of Aoraki peak",
+        "required": true
+      },
+      {
+        "id": "photo_auckland",
+        "kind": "documentary_photo",
+        "query": "Auckland skyline and twin harbours Waitemata Manukau aerial view",
+        "spoken_trigger": "Auckland",
+        "purpose": "Show evidence imagery of Auckland urban isthmus",
+        "required": true
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat_01_country_intro",
+        "start": 0.0,
+        "end": 4.0,
+        "narration_anchor": "New Zealand biệt lập giữa Nam Thái Bình Dương, gồm hai đảo chính kéo dài.",
+        "purpose": "hook",
+        "composition": "country_isolation",
+        "camera": [
+          {
+            "at": 0.0,
+            "action": "fly_to",
+            "target": "New Zealand Archipelago",
+            "duration": 1.5
+          },
+          {
+            "at": 1.5,
+            "action": "hold",
+            "target": "New Zealand Archipelago",
+            "duration": 2.5
+          }
+        ],
+        "graphics": [
+          {
+            "at": 0.4,
+            "kind": "border_trace",
+            "target": "New Zealand Coastline",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "orientation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "line_draw",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.2,
+            "duration": 1.4
+          },
+          {
+            "at": 1.2,
+            "kind": "flag_territory",
+            "target": "New Zealand Island Territory",
+            "asset_id": "nz_flag",
+            "anchor_to": null,
+            "role": "identity",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": "New Zealand",
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "soft_fill",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 2.2
+          },
+          {
+            "at": 1.8,
+            "kind": "kinetic_headline",
+            "target": "Header Text",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "orientation",
+            "presentation": "split_screen_top",
+            "transition_out": "fade_to_map",
+            "country": null,
+            "label": null,
+            "title": "QUỐC ĐẢO PHƯƠNG NAM",
+            "ratio_label": null,
+            "items": null,
+            "style": "slide",
+            "easing": "ease_out",
+            "mask": "none",
+            "position": [
+              0.5,
+              0.22
+            ],
+            "size": [
+              0.8,
+              0.1
+            ],
+            "stagger": 0.0,
+            "duration": 2.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 0.2,
+            "cue": "whoosh",
+            "volume_db": -12.0,
+            "purpose": "Fly-in satellite view transition accent"
+          },
+          {
+            "at": 1.2,
+            "cue": "border_reveal",
+            "volume_db": -10.0,
+            "purpose": "Highlight country boundary line draw"
+          }
+        ]
+      },
+      {
+        "id": "beat_02_southern_alps",
+        "start": 4.0,
+        "end": 8.0,
+        "narration_anchor": "Đảo Nam có dãy Southern Alps và Aoraki, đỉnh cao nhất đất nước.",
+        "purpose": "explain",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 4.0,
+            "action": "pan",
+            "target": "South Island Southern Alps",
+            "duration": 3.8
+          }
+        ],
+        "graphics": [
+          {
+            "at": 4.4,
+            "kind": "marker",
+            "target": "Aoraki Summit",
+            "asset_id": null,
+            "anchor_to": "South Island Southern Alps",
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": "AORAKI 3.724M",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "tracking_label",
+            "easing": "ease_out",
+            "mask": "none",
+            "position": [
+              0.48,
+              0.62
+            ],
+            "size": [
+              0.35,
+              0.08
+            ],
+            "stagger": 0.0,
+            "duration": 3.2
+          },
+          {
+            "at": 5.4,
+            "kind": "photo_popup",
+            "target": "Aoraki Mountain Visual",
+            "asset_id": "photo_aoraki",
+            "anchor_to": "Aoraki Summit",
+            "role": "evidence",
+            "presentation": "marker_expansion",
+            "transition_out": "match_cut_to_map",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "mask_reveal",
+            "easing": "smoothstep",
+            "mask": "iris",
+            "position": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              0.75,
+              0.55
+            ],
+            "stagger": 0.0,
+            "duration": 2.4
+          }
+        ],
+        "audio": [
+          {
+            "at": 4.4,
+            "cue": "soft_pop",
+            "volume_db": -14.0,
+            "purpose": "Marker pin sound on Aoraki summit"
+          },
+          {
+            "at": 5.4,
+            "cue": "image_reveal",
+            "volume_db": -10.0,
+            "purpose": "Photo expansion accent for Aoraki peak"
+          }
+        ]
+      },
+      {
+        "id": "beat_03_auckland_metropolis",
+        "start": 8.0,
+        "end": 12.0,
+        "narration_anchor": "Auckland là đô thị lớn nhất, nằm giữa hai bến cảng tự nhiên.",
+        "purpose": "conclusion",
+        "composition": "photo_cutaway",
+        "camera": [
+          {
+            "at": 8.0,
+            "action": "match_cut",
+            "target": "Auckland Harbour Isthmus",
+            "duration": 1.0
+          },
+          {
+            "at": 9.0,
+            "action": "hold",
+            "target": "Auckland City Center",
+            "duration": 3.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 8.3,
+            "kind": "marker",
+            "target": "Auckland City Center",
+            "asset_id": null,
+            "anchor_to": "Auckland Harbour Isthmus",
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": "AUCKLAND",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "tracking_label",
+            "easing": "ease_out",
+            "mask": "none",
+            "position": [
+              0.52,
+              0.42
+            ],
+            "size": [
+              0.3,
+              0.08
+            ],
+            "stagger": 0.0,
+            "duration": 3.2
+          },
+          {
+            "at": 9.0,
+            "kind": "photo_popup",
+            "target": "Auckland Landscape Cutaway",
+            "asset_id": "photo_auckland",
+            "anchor_to": "Auckland City Center",
+            "role": "evidence",
+            "presentation": "full_bleed_cutaway",
+            "transition_out": "hold",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "mask_reveal",
+            "easing": "smoothstep",
+            "mask": "wipe",
+            "position": [
+              0.5,
+              0.5
+            ],
+            "size": [
+              1.0,
+              1.0
+            ],
+            "stagger": 0.0,
+            "duration": 2.8
+          },
+          {
+            "at": 9.5,
+            "kind": "kinetic_headline",
+            "target": "Auckland Metro Title",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "conclusion",
+            "presentation": "split_screen_top",
+            "transition_out": "hold",
+            "country": null,
+            "label": null,
+            "title": "ĐÔ THỊ LỚN NHẤT",
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "ease_out",
+            "mask": "none",
+            "position": [
+              0.5,
+              0.22
+            ],
+            "size": [
+              0.8,
+              0.1
+            ],
+            "stagger": 0.0,
+            "duration": 2.3
+          }
+        ],
+        "audio": [
+          {
+            "at": 8.3,
+            "cue": "soft_pop",
+            "volume_db": -14.0,
+            "purpose": "Marker pin sound on Auckland location"
+          },
+          {
+            "at": 9.5,
+            "cue": "impact_low",
+            "volume_db": -8.0,
+            "purpose": "Final conclusion headline punch cue"
+          }
+        ]
+      }
+    ],
+    "typography": "data_editorial",
+    "bgm_intensity": "building",
+    "review_focus": [
+      "geography",
+      "flags",
+      "popups",
+      "rhythm"
+    ]
+  }
+}

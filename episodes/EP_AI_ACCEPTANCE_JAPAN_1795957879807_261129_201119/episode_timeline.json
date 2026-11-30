@@ -1,0 +1,480 @@
+{
+  "episode_id": "EP_AI_ACCEPTANCE_JAPAN_1795957879807_261129_201119",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "requested_fps": 30,
+  "fps_override_reason": "map shots require a constant 60fps delivery",
+  "total_frames": 774,
+  "scene": {
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "globe",
+          "center_lon": 138.2529,
+          "center_lat": 36.2048,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 110.0,
+            "lon_max": 160.0,
+            "lat_min": 10.0,
+            "lat_max": 60.0
+          },
+          "framing_end": {
+            "lon_min": 125.0,
+            "lon_max": 150.0,
+            "lat_min": 25.0,
+            "lat_max": 48.0
+          },
+          "camera_motion": "hook_zoom",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 0.0,
+              "action": "earth_reveal",
+              "target": "Pacific Ocean",
+              "duration": 2.5
+            },
+            {
+              "at": 2.5,
+              "action": "fly_to",
+              "target": "Japan Archipelago",
+              "duration": 3.5
+            }
+          ],
+          "globe_radius_start": 0.34,
+          "globe_radius_end": 1.05,
+          "center_lon_start": 46.25290000000001,
+          "center_lon_end": 138.2529,
+          "center_lat_start": 18.2048,
+          "center_lat_end": 36.2048,
+          "globe_to_map_start": 0.64
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": 139.6917,
+          "center_lat": 35.6895,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 132.0,
+            "lon_max": 147.0,
+            "lat_min": 26.5,
+            "lat_max": 44.5
+          },
+          "framing_end": {
+            "lon_min": 135.5917,
+            "lon_max": 143.7917,
+            "lat_min": 28.309500000000003,
+            "lat_max": 43.069500000000005
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 6.0,
+              "action": "push_in",
+              "target": "Tokyo",
+              "duration": 6.0
+            }
+          ]
+        }
+      },
+      "markers": [
+        {
+          "id": "gemini_focal_shot_01",
+          "label": "Núi Phú Sĩ",
+          "lon": 138.7274,
+          "lat": 35.3606,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_02",
+          "label": "",
+          "lon": 139.6917,
+          "lat": 35.6895,
+          "visible_shots": [
+            "SHOT_02"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ],
+          "source_label": "Tokyo"
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 0.94,
+        "contrast": 1.18,
+        "brightness": 0.88
+      },
+      "render_size": [
+        1080,
+        1920
+      ],
+      "renderer": "NASA_RASTER_WAR_MAP",
+      "asset": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "globe_asset": "assets/nasa/world.200401.3x5400x2700.jpg",
+      "archival_master": "assets/nasa/world.200401.3x21600x10800.jpg",
+      "provenance": "assets/nasa/source.json",
+      "boundary_dataset": "assets/natural_earth/ne_10m_admin_0_countries.geojson",
+      "boundary_provenance": {
+        "dataset": "Natural Earth Vector 1:10m Admin 0 Countries",
+        "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+        "license": "Public domain",
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+        "boundary_policy": "Natural Earth default de facto worldview; disputed-area/POV review is required per project."
+      },
+      "fit_mode": "cover",
+      "effect_data_audit": {
+        "schema": "vebay.map-data.v1",
+        "sources": [],
+        "omissions": [
+          {
+            "motion": "boundary_reveal",
+            "shots": [
+              "SHOT_01"
+            ],
+            "reason": "Safe omission: sourced episode-local geometry was not supplied; the engine will not fabricate historical geography or military movement."
+          }
+        ],
+        "status": "NEEDS_SOURCED_GEOMETRY",
+        "missing_dependencies": [
+          {
+            "motion": "boundary_reveal",
+            "shots": [
+              "SHOT_01"
+            ],
+            "accepted_layers": [
+              "countries",
+              "front_lines"
+            ],
+            "required": "episode-local sourced WGS84 geometry with provenance"
+          }
+        ],
+        "shot_overrides": []
+      }
+    },
+    "buildings": [],
+    "props": [],
+    "character_identities": {},
+    "character_render_mode": "DISABLED",
+    "content_style": {
+      "tone": "comedy",
+      "distribution": "viral_short",
+      "pacing": "fast",
+      "reaction_emphasis": true,
+      "meme_timing": true
+    },
+    "source_type": "map_studio_stage",
+    "type": "map_studio_stage",
+    "render_pipeline": "NASA_MAP_ONLY",
+    "renderer_ownership": {
+      "geography": "NASA Blue Marble satellite raster + depth-styled globe view",
+      "boundaries": "Natural Earth or episode-supplied sourced vector data",
+      "characters": "DISABLED",
+      "blender": "DISABLED_FOR_MAP_GEOMETRY; OPTIONAL_TANK_AIRCRAFT_SHIP_SPRITES_ONLY"
+    }
+  },
+  "shots": [
+    {
+      "id": "SHOT_01",
+      "start_frame": 0,
+      "end_frame": 360,
+      "voice": "Nhật Bản là một chuỗi đảo nằm trên Vành đai lửa Thái Bình Dương, nơi địa hình núi lửa định hình cả đất nước.",
+      "visual": "Quả Đất vệ tinh xoay về Tây Thái Bình Dương rồi bay tới Nhật Bản; ảnh núi Phú Sĩ có nguồn xuất hiện sau đường bờ.",
+      "popup": "VÀNH ĐAI LỬA",
+      "sfx": [
+        "whoosh_transition",
+        "AUTO_SHOT_01_reveal_1dff2a"
+      ],
+      "sfx_policy": "scripted",
+      "motion_rule": "reveal, fly_to, boundary_reveal, photo_reveal",
+      "camera_rule": "wide_reveal",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "reference_photo",
+          "path": "assets/research/asset_mt_fuji.jpg",
+          "caption": "Minh họa núi lửa Phú Sĩ và địa hình Nhật Bản",
+          "credit": "Public domain",
+          "draw_credit": false,
+          "width": 0.86,
+          "height": 0.24157265625000002,
+          "fit_mode": "contain",
+          "reveal_style": "fade",
+          "x": 0.5,
+          "y": 0.42,
+          "delay": 0.68,
+          "end": 0.98,
+          "reveal": 0.24
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {},
+      "media_labels": [
+        "sfx:reveal"
+      ]
+    },
+    {
+      "id": "SHOT_02",
+      "start_frame": 360,
+      "end_frame": 774,
+      "voice": "Từ Tokyo, mạng lưới Shinkansen nối các đô thị bằng những chuyến tàu nhanh, chính xác và nổi tiếng trên thế giới.",
+      "visual": "Camera đẩy vào Tokyo, hiện ảnh tàu Shinkansen có nguồn rồi chuyển sang callout tên thành phố trên bản đồ vệ tinh.",
+      "popup": "SHINKANSEN",
+      "sfx": [
+        "pop_ui"
+      ],
+      "sfx_policy": "scripted",
+      "motion_rule": "push_in, photo_reveal, marker, data_callout",
+      "camera_rule": "slow_push_in",
+      "scene_type": "map_studio_stage",
+      "source_scene_type": "map_studio_stage",
+      "scene_type_resolution": "forced_nasa_map_only",
+      "characters": [],
+      "source_characters": [],
+      "character_policy": "disabled_map_only",
+      "overlays": [
+        {
+          "type": "reference_photo",
+          "path": "assets/research/asset_shinkansen.jpg",
+          "caption": "Minh họa đoàn tàu cao tốc Shinkansen",
+          "credit": "by",
+          "draw_credit": false,
+          "width": 0.86,
+          "height": 0.322657470703125,
+          "fit_mode": "contain",
+          "reveal_style": "slide",
+          "x": 0.5,
+          "y": 0.42,
+          "delay": 0.08333333333333333,
+          "end": 0.39999999999999997,
+          "reveal": 0.24
+        },
+        {
+          "type": "kinetic_popup",
+          "text": "Tokyo Metropolitan Network",
+          "style": "tracking_label",
+          "delay": 0.5,
+          "end": 0.98,
+          "reveal": 0.12
+        }
+      ],
+      "camera": {
+        "orbit_degrees": 3.0
+      },
+      "actions": {},
+      "editorial": {
+        "transition_in": {
+          "kind": "match_cut",
+          "duration_sec": 0.38,
+          "direction": 1,
+          "audio_cut": "l_cut"
+        }
+      },
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      },
+      "media_labels": []
+    }
+  ],
+  "scene_type_aliases": {},
+  "characters": {},
+  "pose_library": {},
+  "audio": {
+    "bgm": "audio/bgm_documentary_original.wav",
+    "bgm_gain_db": -23.0,
+    "sfx_offsets": {
+      "SHOT_01": {
+        "AUTO_SHOT_01_reveal_1dff2a": 2.88
+      },
+      "SHOT_02": {}
+    }
+  },
+  "content_policy": {
+    "serious_subject": false,
+    "automatic_memes": false
+  },
+  "editorial": {
+    "preset": "vertical_map_retention_v1",
+    "safe_text_zone": {
+      "top": 0.08,
+      "bottom": 0.18,
+      "left": 0.07,
+      "right": 0.07
+    },
+    "transition_policy": "match_cut_primary_whip_and_speed_ramp_on_motivated_beats"
+  },
+  "render_scale": 50,
+  "quality_profile": {
+    "version": "7.1.0",
+    "character": {
+      "stroke_width_ratio": 0.042,
+      "joint_cap_rounding": true,
+      "contact_shadow_alpha": 135,
+      "contact_shadow_blur_divisor": 16,
+      "contact_shadow_width_ratio": 0.44,
+      "default_ink": [
+        19,
+        17,
+        19
+      ],
+      "head_torso_gap_ratio": 0.035,
+      "preserve_identity_colors": true
+    },
+    "animation": {
+      "disable_alpha_ghosting": true,
+      "transition_window": 0.08,
+      "anticipation_squash": 0.07,
+      "follow_through_stretch": 0.05,
+      "idle_breath_amp": 0.015,
+      "idle_breath_hz": 0.85,
+      "idle_head_nod_deg": 1.6,
+      "blink_interval_sec": 3.4,
+      "blink_duration_sec": 0.14,
+      "walk_cycle_hz": 2.1,
+      "walk_bob_ratio": 0.016,
+      "walk_stride_ratio": 0.18,
+      "walk_arm_swing_deg": 28.0,
+      "walk_lean_deg": 5.5,
+      "body_lean_max_deg": 11.0,
+      "facial_lip_sync": true,
+      "eye_tracking": true,
+      "foot_locking": true
+    },
+    "cinematography": {
+      "default_lens": 34.0,
+      "micro_breath_amp": 0.008,
+      "safe_margin_top": 0.08,
+      "safe_margin_bottom": 0.12,
+      "allow_auto_reaction_framing": true
+    },
+    "environment": {
+      "floor_seams": true,
+      "foreground_framing": true,
+      "bevel_ratio": 0.025,
+      "bevel_segments": 3
+    },
+    "lighting": {
+      "character_tint_max_gain": 0.32,
+      "rim_light_boost": 1.15,
+      "ambient_occlusion": true,
+      "soft_shadows": true
+    },
+    "material": {
+      "default_roughness": 0.55,
+      "metal_roughness": 0.28,
+      "noise_bump_strength": 0.09,
+      "emission_bloom_threshold": 0.85,
+      "emission_bloom_radius": 14,
+      "emission_bloom_intensity": 0.28
+    },
+    "motion_graphics": {
+      "min_contrast_ratio": 4.5,
+      "popup_top_default": 0.1,
+      "popup_bg_alpha": 225,
+      "popup_border_color": [
+        255,
+        255,
+        255,
+        0
+      ],
+      "popup_text_color": [
+        250,
+        247,
+        238
+      ],
+      "popup_stroke_width": 1,
+      "popup_stroke_color": [
+        5,
+        8,
+        12,
+        210
+      ],
+      "popup_shadow_offset": [
+        0,
+        4
+      ],
+      "kinetic_overshoot": 1.08
+    },
+    "audio": {
+      "sfx_volume": 0.42,
+      "bgm_gain_db_default": -22.0,
+      "duck_threshold": 0.018,
+      "duck_ratio": 8.0,
+      "duck_attack_ms": 20.0,
+      "duck_release_ms": 280.0,
+      "limiter_ceiling": 0.92
+    },
+    "rendering": {
+      "video_codec": "libx264",
+      "crf": 20,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "160k",
+      "eevee_samples": 32
+    }
+  },
+  "voice_timeline_lock": {
+    "schema": "vebay.voice-timeline-lock.v1",
+    "fps": 60,
+    "tail_padding_seconds": 0.15,
+    "authored_total_frames": 720,
+    "locked_total_frames": 774,
+    "shots": [
+      {
+        "shot_id": "SHOT_01",
+        "voice_seconds": 5.84,
+        "authored_frames": 360,
+        "locked_frames": 360,
+        "extended_frames": 0,
+        "start_frame": 0,
+        "end_frame": 360
+      },
+      {
+        "shot_id": "SHOT_02",
+        "voice_seconds": 6.75,
+        "authored_frames": 360,
+        "locked_frames": 414,
+        "extended_frames": 54,
+        "start_frame": 360,
+        "end_frame": 774
+      }
+    ]
+  }
+}

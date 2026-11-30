@@ -1,0 +1,36 @@
+{
+  "schema": "vebay.voice-timeline-lock.v1",
+  "fps": 60,
+  "tail_padding_seconds": 0.15,
+  "authored_total_frames": 900,
+  "locked_total_frames": 1192,
+  "shots": [
+    {
+      "shot_id": "SHOT_01",
+      "voice_seconds": 6.73,
+      "authored_frames": 300,
+      "locked_frames": 413,
+      "extended_frames": 113,
+      "start_frame": 0,
+      "end_frame": 413
+    },
+    {
+      "shot_id": "SHOT_02",
+      "voice_seconds": 6.93,
+      "authored_frames": 300,
+      "locked_frames": 425,
+      "extended_frames": 125,
+      "start_frame": 413,
+      "end_frame": 838
+    },
+    {
+      "shot_id": "SHOT_03",
+      "voice_seconds": 5.74,
+      "authored_frames": 300,
+      "locked_frames": 354,
+      "extended_frames": 54,
+      "start_frame": 838,
+      "end_frame": 1192
+    }
+  ]
+}

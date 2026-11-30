@@ -1,0 +1,59 @@
+{
+  "schema": "vebay.generated-asset.v1",
+  "character_id": "MINH_057",
+  "design_analysis": {
+    "provider": "Google Gemini API",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "render_method": "VEBAY local Pillow character-design library",
+  "created_at": "2026-11-27T12:40:46.983911+00:00",
+  "rights": {
+    "status": "UNVERIFIED",
+    "commercial_use": null
+  },
+  "technical_status": "INTERNAL_PREVIEW",
+  "source_description": {
+    "description": "Slim adult 2D stickman with a small oval head, long articulated limbs, round dot hands without fingers, no nose, no ears, and no chibi proportions.",
+    "silhouette": "slim_adult",
+    "hair_shape": "spiky",
+    "personality": "Energetic yet easily surprised, spontaneous, expressive.",
+    "acting_notes": [
+      "Shift weight and anticipate running motion dynamically.",
+      "React visibly with widened eyes and body lean when chasing.",
+      "Show sudden stop, impact recoil, and playful confusion."
+    ],
+    "default_emotion": "curious",
+    "colors": {
+      "skin": [
+        1,
+        0.78,
+        0.62
+      ],
+      "hair": [
+        0.08,
+        0.08,
+        0.1
+      ],
+      "shirt": [
+        0.2,
+        0.5,
+        0.85
+      ],
+      "accent": [
+        0.9,
+        0.3,
+        0.2
+      ],
+      "limbs": [
+        0.08,
+        0.08,
+        0.1
+      ],
+      "shoes": [
+        0.15,
+        0.15,
+        0.18
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "vebay.ai-production-manifest.v1",
+  "engine_version": "8.1.0",
+  "quality_mode": "FAST",
+  "gemini_routing": {
+    "fast": "gemini-3.5-flash-lite",
+    "reasoning": "gemini-3.5-flash-lite",
+    "multimodal": "gemini-3.5-flash-lite",
+    "image": "gemini-3.1-flash-image"
+  },
+  "gemini_budget": {
+    "mode": "FAST",
+    "director_candidates": 1,
+    "repair_passes": 0,
+    "review_fps": 1.0,
+    "max_gemini_requests": 4,
+    "max_elapsed_minutes": 8
+  },
+  "renderer_entry_point": "engine.ai_production_orchestrator",
+  "gemini_model": "gemini-flash-lite-latest",
+  "gemini_call_status": "COMPLETE",
+  "fallback_used": false,
+  "editing_plan_sha256": "28a35c1198824796a70d228170baaf12e92f02f48fdcffdadb45b8f1bcd6a8b4",
+  "asset_manifest_sha256": "423586cd6bcca12578896ad7b93fc9a416d4c488e7d0001885819a942e1fad4a",
+  "animation_report_sha256": "1ada668ac66ff89314b5cd84066e143a0577bf0e803e5c21bca10a57f95e077a",
+  "asset_usage_sha256": "6edce0da84ca0d233b7a6097fc0247a18080f5085edc879b0cfe65c35030070a",
+  "timeline_sha256": "250c775a6ebaddfa8809571f6611ca2cadd9450117903f00ea25370b06cb4d8b",
+  "animation_events_planned": 32,
+  "animation_events_rendered": 23,
+  "assets_used": 1,
+  "technical_pass": true,
+  "faceless_qa_sha256": "ff0ca1621ba83522e11205f98066c78b7e1b243b8aa8c122e8ce969761ce5477",
+  "artistic_qa_sha256": "1491a65bc1d91dab6ce0dd43f0968833a88c4a0182598604688a18f19eba30e2",
+  "gemini_artistic_advisory": "IMPROVED_NOT_RELEASE_READY",
+  "artistic_review_status": "REVISE",
+  "human_artistic_approval_required": true,
+  "repair_pass_applied": false,
+  "repair_passes": 0,
+  "output": "renders/prototype_3shots.mp4",
+  "output_sha256": "d7cb353bad3f3398bb9d06082065702c75038bfced3ece3aeb842febebfd54ab"
+}

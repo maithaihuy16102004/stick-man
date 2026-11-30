@@ -1,0 +1,693 @@
+{
+  "auto_generate_assets": true,
+  "character_render_mode": "DISABLED",
+  "render_pipeline": "NASA_MAP_ONLY",
+  "content_style": {
+    "tone": "comedy",
+    "distribution": "viral_short",
+    "pacing": "fast",
+    "reaction_emphasis": true,
+    "meme_timing": true
+  },
+  "scene": {
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "equirectangular",
+          "center_lon": 44.51,
+          "center_lat": 48.71,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 20.0,
+            "lon_max": 70.0,
+            "lat_min": 35.0,
+            "lat_max": 65.0
+          },
+          "framing_end": {
+            "lon_min": 38.0,
+            "lon_max": 51.0,
+            "lat_min": 39.5,
+            "lat_max": 57.5
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": 40.0,
+          "center_lat": 47.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 38.0,
+            "lon_max": 51.0,
+            "lat_min": 39.5,
+            "lat_max": 57.5
+          },
+          "framing_end": {
+            "lon_min": 25.0,
+            "lon_max": 60.0,
+            "lat_min": 39.0,
+            "lat_max": 57.0
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "center_lon": 44.51,
+          "center_lat": 48.71,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 38.0,
+            "lon_max": 51.0,
+            "lat_min": 39.5,
+            "lat_max": 57.5
+          },
+          "framing_end": {
+            "lon_min": 39.5,
+            "lon_max": 49.5,
+            "lat_min": 39.7,
+            "lat_max": 57.7
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_04": {
+          "projection": "equirectangular",
+          "center_lon": 42.0,
+          "center_lat": 48.5,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 39.5,
+            "lon_max": 49.5,
+            "lat_min": 39.7,
+            "lat_max": 57.7
+          },
+          "framing_end": {
+            "lon_min": 35.0,
+            "lon_max": 52.0,
+            "lat_min": 39.5,
+            "lat_max": 57.5
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_05": {
+          "projection": "equirectangular",
+          "center_lon": 43.5,
+          "center_lat": 49.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 35.0,
+            "lon_max": 52.0,
+            "lat_min": 39.5,
+            "lat_max": 57.5
+          },
+          "framing_end": {
+            "lon_min": 37.0,
+            "lon_max": 51.0,
+            "lat_min": 40.0,
+            "lat_max": 58.0
+          },
+          "camera_motion": "pan",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_06": {
+          "projection": "equirectangular",
+          "center_lon": 43.22,
+          "center_lat": 48.76,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 37.0,
+            "lon_max": 51.0,
+            "lat_min": 40.0,
+            "lat_max": 58.0
+          },
+          "framing_end": {
+            "lon_min": 38.5,
+            "lon_max": 48.5,
+            "lat_min": 39.75,
+            "lat_max": 57.75
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_07": {
+          "projection": "equirectangular",
+          "center_lon": 44.51,
+          "center_lat": 48.71,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 38.5,
+            "lon_max": 48.5,
+            "lat_min": 39.75,
+            "lat_max": 57.75
+          },
+          "framing_end": {
+            "lon_min": 39.5,
+            "lon_max": 49.5,
+            "lat_min": 39.7,
+            "lat_max": 57.7
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_08": {
+          "projection": "equirectangular",
+          "center_lon": 40.0,
+          "center_lat": 50.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 39.5,
+            "lon_max": 49.5,
+            "lat_min": 39.7,
+            "lat_max": 57.7
+          },
+          "framing_end": {
+            "lon_min": 20.0,
+            "lon_max": 70.0,
+            "lat_min": 40.0,
+            "lat_max": 65.0
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        }
+      },
+      "markers": [
+        {
+          "id": "gemini_focal_shot_01",
+          "label": "Stalingrad",
+          "lon": 44.51,
+          "lat": 48.71,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_02",
+          "label": "Stalingrad",
+          "lon": 44.51,
+          "lat": 48.71,
+          "visible_shots": [
+            "SHOT_02"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_03",
+          "label": "Stalingrad",
+          "lon": 44.51,
+          "lat": 48.71,
+          "visible_shots": [
+            "SHOT_03"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_04",
+          "label": "Stalingrad",
+          "lon": 44.51,
+          "lat": 48.71,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_05",
+          "label": "Stalingrad",
+          "lon": 44.51,
+          "lat": 48.71,
+          "visible_shots": [
+            "SHOT_05"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_06",
+          "label": "Kalach-on-Don",
+          "lon": 43.22,
+          "lat": 48.76,
+          "visible_shots": [
+            "SHOT_06"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_07",
+          "label": "Stalingrad",
+          "lon": 44.51,
+          "lat": 48.71,
+          "visible_shots": [
+            "SHOT_07"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_08",
+          "label": "Stalingrad",
+          "lon": 44.51,
+          "lat": 48.71,
+          "visible_shots": [
+            "SHOT_08"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 0.94,
+        "contrast": 1.18,
+        "brightness": 0.88
+      }
+    }
+  },
+  "map_direction_plan": {
+    "schema_version": 2,
+    "script_sha256": "167d4fd93bcc63e2a6584a6d4c8c5fa012327731ba328fc0a358e5ff8d125c0c",
+    "provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "shots": {
+      "SHOT_01": {
+        "projection": "equirectangular",
+        "center_lon": 44.51,
+        "center_lat": 48.71,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 20.0,
+          "lon_max": 70.0,
+          "lat_min": 35.0,
+          "lat_max": 65.0
+        },
+        "framing_end": {
+          "lon_min": 38.0,
+          "lon_max": 51.0,
+          "lat_min": 39.5,
+          "lat_max": 57.5
+        },
+        "camera_motion": "push_in",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_02": {
+        "projection": "equirectangular",
+        "center_lon": 40.0,
+        "center_lat": 47.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 38.0,
+          "lon_max": 51.0,
+          "lat_min": 39.5,
+          "lat_max": 57.5
+        },
+        "framing_end": {
+          "lon_min": 25.0,
+          "lon_max": 60.0,
+          "lat_min": 39.0,
+          "lat_max": 57.0
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_03": {
+        "projection": "equirectangular",
+        "center_lon": 44.51,
+        "center_lat": 48.71,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 38.0,
+          "lon_max": 51.0,
+          "lat_min": 39.5,
+          "lat_max": 57.5
+        },
+        "framing_end": {
+          "lon_min": 39.5,
+          "lon_max": 49.5,
+          "lat_min": 39.7,
+          "lat_max": 57.7
+        },
+        "camera_motion": "push_in",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_04": {
+        "projection": "equirectangular",
+        "center_lon": 42.0,
+        "center_lat": 48.5,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 39.5,
+          "lon_max": 49.5,
+          "lat_min": 39.7,
+          "lat_max": 57.7
+        },
+        "framing_end": {
+          "lon_min": 35.0,
+          "lon_max": 52.0,
+          "lat_min": 39.5,
+          "lat_max": 57.5
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_05": {
+        "projection": "equirectangular",
+        "center_lon": 43.5,
+        "center_lat": 49.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 35.0,
+          "lon_max": 52.0,
+          "lat_min": 39.5,
+          "lat_max": 57.5
+        },
+        "framing_end": {
+          "lon_min": 37.0,
+          "lon_max": 51.0,
+          "lat_min": 40.0,
+          "lat_max": 58.0
+        },
+        "camera_motion": "pan",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_06": {
+        "projection": "equirectangular",
+        "center_lon": 43.22,
+        "center_lat": 48.76,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 37.0,
+          "lon_max": 51.0,
+          "lat_min": 40.0,
+          "lat_max": 58.0
+        },
+        "framing_end": {
+          "lon_min": 38.5,
+          "lon_max": 48.5,
+          "lat_min": 39.75,
+          "lat_max": 57.75
+        },
+        "camera_motion": "push_in",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_07": {
+        "projection": "equirectangular",
+        "center_lon": 44.51,
+        "center_lat": 48.71,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 38.5,
+          "lon_max": 48.5,
+          "lat_min": 39.75,
+          "lat_max": 57.75
+        },
+        "framing_end": {
+          "lon_min": 39.5,
+          "lon_max": 49.5,
+          "lat_min": 39.7,
+          "lat_max": 57.7
+        },
+        "camera_motion": "hold_drift",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_08": {
+        "projection": "equirectangular",
+        "center_lon": 40.0,
+        "center_lat": 50.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 39.5,
+          "lon_max": 49.5,
+          "lat_min": 39.7,
+          "lat_max": 57.7
+        },
+        "framing_end": {
+          "lon_min": 20.0,
+          "lon_max": 70.0,
+          "lat_min": 40.0,
+          "lat_max": 65.0
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      }
+    },
+    "markers": [
+      {
+        "id": "gemini_focal_shot_01",
+        "label": "Stalingrad",
+        "lon": 44.51,
+        "lat": 48.71,
+        "visible_shots": [
+          "SHOT_01"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_02",
+        "label": "Stalingrad",
+        "lon": 44.51,
+        "lat": 48.71,
+        "visible_shots": [
+          "SHOT_02"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_03",
+        "label": "Stalingrad",
+        "lon": 44.51,
+        "lat": 48.71,
+        "visible_shots": [
+          "SHOT_03"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_04",
+        "label": "Stalingrad",
+        "lon": 44.51,
+        "lat": 48.71,
+        "visible_shots": [
+          "SHOT_04"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_05",
+        "label": "Stalingrad",
+        "lon": 44.51,
+        "lat": 48.71,
+        "visible_shots": [
+          "SHOT_05"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_06",
+        "label": "Kalach-on-Don",
+        "lon": 43.22,
+        "lat": 48.76,
+        "visible_shots": [
+          "SHOT_06"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_07",
+        "label": "Stalingrad",
+        "lon": 44.51,
+        "lat": 48.71,
+        "visible_shots": [
+          "SHOT_07"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_08",
+        "label": "Stalingrad",
+        "lon": 44.51,
+        "lat": 48.71,
+        "visible_shots": [
+          "SHOT_08"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "fact_policy": "camera framing only; sourced geometry required for historical/military claims"
+  }
+}

@@ -1,0 +1,864 @@
+{
+  "auto_generate_assets": true,
+  "character_render_mode": "DISABLED",
+  "render_pipeline": "NASA_MAP_ONLY",
+  "content_style": {
+    "tone": "comedy",
+    "distribution": "viral_short",
+    "pacing": "fast",
+    "reaction_emphasis": true,
+    "meme_timing": true
+  },
+  "scene": {
+    "type": "map_studio_stage",
+    "slope_degrees": 8,
+    "world_color": [
+      0.04,
+      0.05,
+      0.08
+    ],
+    "palette": {
+      "ground": [
+        0.25,
+        0.25,
+        0.28
+      ]
+    },
+    "buildings": [],
+    "props": [
+      {
+        "name": "nasa_map_plane",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "id": "prop_0",
+        "model": "block",
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "color": [
+          0.7,
+          0.2,
+          0.2
+        ]
+      }
+    ],
+    "lights": [
+      {
+        "type": "KEY",
+        "color": [
+          1,
+          0.98,
+          0.9
+        ],
+        "energy": 3.2
+      }
+    ],
+    "depth_layers": [
+      "foreground",
+      "action",
+      "background"
+    ],
+    "camera": {
+      "projection": "PERSP",
+      "position": [
+        4,
+        -9,
+        3
+      ],
+      "target": [
+        0,
+        0,
+        1.3
+      ],
+      "lens": 35
+    },
+    "character_world_positions": {
+      "SOLDIER_FR_1812": [
+        -1,
+        -1,
+        0
+      ],
+      "NAPOLEON_1812": [
+        0,
+        0,
+        0
+      ]
+    },
+    "character_positions": {
+      "SOLDIER_FR_1812": {
+        "width": 0.22,
+        "reference_distance": 9
+      },
+      "NAPOLEON_1812": {
+        "width": 0.22,
+        "reference_distance": 9
+      }
+    },
+    "templates": {
+      "historical_burning_city": {
+        "palette": {
+          "ground": [
+            0.25,
+            0.2,
+            0.18
+          ],
+          "building": [
+            0.35,
+            0.25,
+            0.2
+          ],
+          "fire": [
+            0.9,
+            0.4,
+            0.1
+          ]
+        },
+        "width": 20.0,
+        "depth": 20.0,
+        "height": 6.0,
+        "buildings": [
+          {
+            "center": [
+              -7.9,
+              3.0,
+              2.0
+            ],
+            "size": [
+              3.0,
+              4.0,
+              4.0
+            ],
+            "color": [
+              0.3,
+              0.2,
+              0.15
+            ],
+            "id": "building_0"
+          },
+          {
+            "center": [
+              7.9,
+              3.0,
+              2.0
+            ],
+            "size": [
+              3.0,
+              4.0,
+              4.0
+            ],
+            "color": [
+              0.3,
+              0.2,
+              0.15
+            ],
+            "id": "building_1"
+          }
+        ],
+        "props": [
+          {
+            "center": [
+              -2.0,
+              1.0,
+              0.5
+            ],
+            "size": [
+              1.0,
+              1.5,
+              1.0
+            ],
+            "color": [
+              0.2,
+              0.15,
+              0.1
+            ],
+            "id": "prop_0",
+            "model": "block"
+          }
+        ],
+        "barriers": [],
+        "fires": [
+          [
+            -3.5,
+            4.0,
+            0.0
+          ],
+          [
+            3.5,
+            2.5,
+            0.0
+          ]
+        ]
+      },
+      "indoor_room": {
+        "palette": {
+          "floor": [
+            0.3,
+            0.2,
+            0.1
+          ],
+          "wall": [
+            0.5,
+            0.4,
+            0.3
+          ],
+          "furniture": [
+            0.4,
+            0.25,
+            0.15
+          ]
+        },
+        "width": 12.0,
+        "depth": 12.0,
+        "height": 4.0,
+        "buildings": [],
+        "props": [
+          {
+            "center": [
+              0.0,
+              1.0,
+              0.75
+            ],
+            "size": [
+              2.0,
+              1.2,
+              0.8
+            ],
+            "color": [
+              0.4,
+              0.25,
+              0.15
+            ],
+            "id": "prop_0",
+            "model": "block"
+          },
+          {
+            "center": [
+              -4.0,
+              0.0,
+              2.0
+            ],
+            "size": [
+              0.2,
+              2.0,
+              1.5
+            ],
+            "color": [
+              0.2,
+              0.3,
+              0.5
+            ],
+            "id": "prop_1",
+            "model": "block"
+          }
+        ],
+        "barriers": [],
+        "fires": []
+      },
+      "battlefield": {
+        "palette": {
+          "ground": [
+            0.9,
+            0.9,
+            0.95
+          ],
+          "snow": [
+            0.95,
+            0.95,
+            1.0
+          ],
+          "debris": [
+            0.3,
+            0.3,
+            0.3
+          ]
+        },
+        "width": 30.0,
+        "depth": 30.0,
+        "height": 5.0,
+        "buildings": [],
+        "props": [
+          {
+            "center": [
+              3.0,
+              2.0,
+              0.5
+            ],
+            "size": [
+              1.5,
+              3.0,
+              1.0
+            ],
+            "color": [
+              0.35,
+              0.25,
+              0.2
+            ],
+            "id": "prop_0",
+            "model": "block"
+          }
+        ],
+        "barriers": [],
+        "fires": []
+      }
+    },
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "equirectangular",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 10.0,
+            "lon_max": 65.0,
+            "lat_min": 40.0,
+            "lat_max": 70.0
+          },
+          "framing_end": {
+            "lon_min": 32.0,
+            "lon_max": 43.0,
+            "lat_min": 46.5,
+            "lat_max": 64.5
+          },
+          "camera_motion": "hook_zoom",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": 25.0,
+          "center_lat": 52.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 32.0,
+            "lon_max": 43.0,
+            "lat_min": 46.5,
+            "lat_max": 64.5
+          },
+          "framing_end": {
+            "lon_min": 15.0,
+            "lon_max": 45.0,
+            "lat_min": 44.5,
+            "lat_max": 62.5
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "center_lon": 32.0,
+          "center_lat": 54.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 20.0,
+            "lon_max": 42.0,
+            "lat_min": 45.0,
+            "lat_max": 63.0
+          },
+          "framing_end": {
+            "lon_min": 25.0,
+            "lon_max": 40.0,
+            "lat_min": 45.5,
+            "lat_max": 63.5
+          },
+          "camera_motion": "pan",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_04": {
+          "projection": "equirectangular",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 25.0,
+            "lon_max": 45.0,
+            "lat_min": 46.0,
+            "lat_max": 64.0
+          },
+          "framing_end": {
+            "lon_min": 32.5,
+            "lon_max": 42.5,
+            "lat_min": 46.5,
+            "lat_max": 64.5
+          },
+          "camera_motion": "push_in",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_05": {
+          "projection": "equirectangular",
+          "center_lon": 37.6173,
+          "center_lat": 55.7558,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 32.5,
+            "lon_max": 42.5,
+            "lat_min": 46.5,
+            "lat_max": 64.5
+          },
+          "framing_end": {
+            "lon_min": 32.95,
+            "lon_max": 42.95,
+            "lat_min": 46.5,
+            "lat_max": 64.5
+          },
+          "camera_motion": "hold_drift",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_06": {
+          "projection": "equirectangular",
+          "center_lon": 34.0,
+          "center_lat": 54.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 32.5,
+            "lon_max": 42.5,
+            "lat_min": 46.5,
+            "lat_max": 64.5
+          },
+          "framing_end": {
+            "lon_min": 25.0,
+            "lon_max": 45.0,
+            "lat_min": 45.0,
+            "lat_max": 63.0
+          },
+          "camera_motion": "pan",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_07": {
+          "projection": "equirectangular",
+          "center_lon": 35.0,
+          "center_lat": 54.5,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 28.0,
+            "lon_max": 42.0,
+            "lat_min": 45.5,
+            "lat_max": 63.5
+          },
+          "framing_end": {
+            "lon_min": 20.0,
+            "lon_max": 45.0,
+            "lat_min": 45.0,
+            "lat_max": 63.0
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        },
+        "SHOT_08": {
+          "projection": "equirectangular",
+          "center_lon": 30.0,
+          "center_lat": 52.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 20.0,
+            "lon_max": 45.0,
+            "lat_min": 45.0,
+            "lat_max": 63.0
+          },
+          "framing_end": {
+            "lon_min": 10.0,
+            "lon_max": 60.0,
+            "lat_min": 42.0,
+            "lat_max": 65.0
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          }
+        }
+      },
+      "markers": [
+        {
+          "id": "gemini_focal_shot_01",
+          "label": "Moscow",
+          "lon": 37.6173,
+          "lat": 55.7558,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_04",
+          "label": "Moscow",
+          "lon": 37.6173,
+          "lat": 55.7558,
+          "visible_shots": [
+            "SHOT_04"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_05",
+          "label": "Moscow",
+          "lon": 37.6173,
+          "lat": 55.7558,
+          "visible_shots": [
+            "SHOT_05"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 0.94,
+        "contrast": 1.18,
+        "brightness": 0.88
+      }
+    }
+  },
+  "auto_generated_by": "gemini_analysis_plus_local_renderer",
+  "asset_generation": {
+    "analysis_provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "image_generation": "LOCAL_ONLY",
+    "video_generation": "LOCAL_ONLY",
+    "rights_status": "UNVERIFIED",
+    "scope": "INTERNAL_PREVIEW"
+  },
+  "scene_type_plan": {
+    "schema_version": 2,
+    "script_sha256": "d99b6e865142afba7426aa193871c3803c7c21e0b8c86f897f5c1968893bef4d",
+    "provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "shots": {
+      "SHOT_01": {
+        "source_scene_type": "map_studio_stage",
+        "scene_family": "map_studio_stage",
+        "method": "canonical_or_episode_alias"
+      },
+      "SHOT_02": {
+        "source_scene_type": "map_studio_stage",
+        "scene_family": "map_studio_stage",
+        "method": "canonical_or_episode_alias"
+      },
+      "SHOT_03": {
+        "source_scene_type": "map_studio_stage",
+        "scene_family": "map_studio_stage",
+        "method": "canonical_or_episode_alias"
+      },
+      "SHOT_04": {
+        "source_scene_type": "moscow_1812_burning_city",
+        "scene_family": "historical_burning_city",
+        "method": "gemini_analysis",
+        "reason": "Thành phố 1812 chìm trong khói lửa và mái nhà gỗ."
+      },
+      "SHOT_05": {
+        "source_scene_type": "napoleon_command_room",
+        "scene_family": "indoor_room",
+        "method": "gemini_analysis",
+        "reason": "Phòng chỉ huy của Napoleon với bàn gỗ và bản đồ."
+      },
+      "SHOT_06": {
+        "source_scene_type": "map_studio_stage",
+        "scene_family": "map_studio_stage",
+        "method": "canonical_or_episode_alias"
+      },
+      "SHOT_07": {
+        "source_scene_type": "winter_retreat_1812",
+        "scene_family": "battlefield",
+        "method": "gemini_analysis",
+        "reason": "Đường rút lui mùa đông phủ đầy tuyết và xe hành quân bỏ lại."
+      },
+      "SHOT_08": {
+        "source_scene_type": "map_studio_stage",
+        "scene_family": "map_studio_stage",
+        "method": "canonical_or_episode_alias"
+      }
+    }
+  },
+  "map_direction_plan": {
+    "schema_version": 2,
+    "script_sha256": "d99b6e865142afba7426aa193871c3803c7c21e0b8c86f897f5c1968893bef4d",
+    "provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "shots": {
+      "SHOT_01": {
+        "projection": "equirectangular",
+        "center_lon": 37.6173,
+        "center_lat": 55.7558,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 10.0,
+          "lon_max": 65.0,
+          "lat_min": 40.0,
+          "lat_max": 70.0
+        },
+        "framing_end": {
+          "lon_min": 32.0,
+          "lon_max": 43.0,
+          "lat_min": 46.5,
+          "lat_max": 64.5
+        },
+        "camera_motion": "hook_zoom",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_02": {
+        "projection": "equirectangular",
+        "center_lon": 25.0,
+        "center_lat": 52.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 32.0,
+          "lon_max": 43.0,
+          "lat_min": 46.5,
+          "lat_max": 64.5
+        },
+        "framing_end": {
+          "lon_min": 15.0,
+          "lon_max": 45.0,
+          "lat_min": 44.5,
+          "lat_max": 62.5
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_03": {
+        "projection": "equirectangular",
+        "center_lon": 32.0,
+        "center_lat": 54.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 20.0,
+          "lon_max": 42.0,
+          "lat_min": 45.0,
+          "lat_max": 63.0
+        },
+        "framing_end": {
+          "lon_min": 25.0,
+          "lon_max": 40.0,
+          "lat_min": 45.5,
+          "lat_max": 63.5
+        },
+        "camera_motion": "pan",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_04": {
+        "projection": "equirectangular",
+        "center_lon": 37.6173,
+        "center_lat": 55.7558,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 25.0,
+          "lon_max": 45.0,
+          "lat_min": 46.0,
+          "lat_max": 64.0
+        },
+        "framing_end": {
+          "lon_min": 32.5,
+          "lon_max": 42.5,
+          "lat_min": 46.5,
+          "lat_max": 64.5
+        },
+        "camera_motion": "push_in",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_05": {
+        "projection": "equirectangular",
+        "center_lon": 37.6173,
+        "center_lat": 55.7558,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 32.5,
+          "lon_max": 42.5,
+          "lat_min": 46.5,
+          "lat_max": 64.5
+        },
+        "framing_end": {
+          "lon_min": 32.95,
+          "lon_max": 42.95,
+          "lat_min": 46.5,
+          "lat_max": 64.5
+        },
+        "camera_motion": "hold_drift",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_06": {
+        "projection": "equirectangular",
+        "center_lon": 34.0,
+        "center_lat": 54.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 32.5,
+          "lon_max": 42.5,
+          "lat_min": 46.5,
+          "lat_max": 64.5
+        },
+        "framing_end": {
+          "lon_min": 25.0,
+          "lon_max": 45.0,
+          "lat_min": 45.0,
+          "lat_max": 63.0
+        },
+        "camera_motion": "pan",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_07": {
+        "projection": "equirectangular",
+        "center_lon": 35.0,
+        "center_lat": 54.5,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 28.0,
+          "lon_max": 42.0,
+          "lat_min": 45.5,
+          "lat_max": 63.5
+        },
+        "framing_end": {
+          "lon_min": 20.0,
+          "lon_max": 45.0,
+          "lat_min": 45.0,
+          "lat_max": 63.0
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_08": {
+        "projection": "equirectangular",
+        "center_lon": 30.0,
+        "center_lat": 52.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 20.0,
+          "lon_max": 45.0,
+          "lat_min": 45.0,
+          "lat_max": 63.0
+        },
+        "framing_end": {
+          "lon_min": 10.0,
+          "lon_max": 60.0,
+          "lat_min": 42.0,
+          "lat_max": 65.0
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      }
+    },
+    "markers": [
+      {
+        "id": "gemini_focal_shot_01",
+        "label": "Moscow",
+        "lon": 37.6173,
+        "lat": 55.7558,
+        "visible_shots": [
+          "SHOT_01"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_04",
+        "label": "Moscow",
+        "lon": 37.6173,
+        "lat": 55.7558,
+        "visible_shots": [
+          "SHOT_04"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_05",
+        "label": "Moscow",
+        "lon": 37.6173,
+        "lat": 55.7558,
+        "visible_shots": [
+          "SHOT_05"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "fact_policy": "camera framing only; sourced geometry required for historical/military claims"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "episode_id": "EP_VISUAL_2_0",
+  "quality_profile_version": "2.3.0",
+  "frame_metadata": 300,
+  "contact_sheet_samples": [
+    17,
+    43,
+    77,
+    103,
+    137,
+    140,
+    147,
+    163,
+    197,
+    223,
+    257,
+    283
+  ],
+  "ground_anchors_visible_ratio": 1.0,
+  "mechanical_prop_models": [
+    "console body",
+    "console button",
+    "lit display",
+    "reactor column"
+  ],
+  "contact_events": [
+    {
+      "shot": "SHOT_03",
+      "frame": 140,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 141,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 142,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 143,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 144,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 145,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 146,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 147,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 148,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 149,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 150,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 151,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 152,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 153,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    },
+    {
+      "shot": "SHOT_03",
+      "frame": 154,
+      "actor": "ACTOR_A",
+      "target": "console button",
+      "reachable": true,
+      "projected_error_px": 0.0
+    }
+  ],
+  "technical_contact_pass": true,
+  "automated_checks": {
+    "no_alpha_ghosting": true,
+    "smooth_transition_window": true,
+    "no_foot_sliding": false,
+    "foot_sliding_issues": [
+      "SHOT_01:ACTOR_A:idle_drift"
+    ],
+    "no_missing_materials": true,
+    "lighting_consistent": true,
+    "typography_contrast_ok": true,
+    "camera_framing_visible_ratio": 1.0,
+    "technical_contact_pass": true
+  },
+  "manual_review_required": [
+    "arm silhouette and acting naturalness",
+    "3D occlusion of 2D actor",
+    "material realism and bloom balance",
+    "reference-channel parity (Ricks Clips / VinnoBrain / Afterhour)",
+    "shot storytelling & comedic/dramatic timing"
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "vebay.character-parts.v1",
+  "status": "NEEDS_REVIEW",
+  "source_sheet": "D:\\stick-man\\episodes\\EP_TEST_057\\assets\\MINH_057_character_sheet.png",
+  "source_sha256": "2ba6fb3b64ed99cd68145badbe8f6230aa92a32ee52550e9acfd8c91c6e71700",
+  "selection_method": "alpha_connected_components_relative_layout",
+  "manual_coordinates": false,
+  "parts": {
+    "reference_neutral": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\reference_neutral.png",
+      "source_box": [
+        161,
+        21,
+        286,
+        349
+      ],
+      "size": [
+        125,
+        328
+      ],
+      "classification": "REFERENCE_ONLY",
+      "alpha_area": 21571
+    },
+    "head": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\head.png",
+      "source_box": [
+        17,
+        780,
+        176,
+        944
+      ],
+      "size": [
+        159,
+        164
+      ],
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 17392
+    },
+    "torso": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\torso.png",
+      "source_box": [
+        232,
+        809,
+        304,
+        971
+      ],
+      "size": [
+        72,
+        162
+      ],
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 13730
+    },
+    "upper_arm": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\upper_arm.png",
+      "source_box": [
+        348,
+        796,
+        402,
+        876
+      ],
+      "size": [
+        79,
+        88
+      ],
+      "orientation_normalized": true,
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 1685
+    },
+    "lower_arm": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\lower_arm.png",
+      "source_box": [
+        352,
+        870,
+        409,
+        961
+      ],
+      "size": [
+        84,
+        98
+      ],
+      "orientation_normalized": true,
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 1885
+    },
+    "upper_leg": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\upper_leg.png",
+      "source_box": [
+        757,
+        778,
+        804,
+        889
+      ],
+      "size": [
+        58,
+        111
+      ],
+      "orientation_normalized": true,
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 2736
+    },
+    "lower_leg": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\lower_leg.png",
+      "source_box": [
+        773,
+        884,
+        807,
+        960
+      ],
+      "size": [
+        32,
+        70
+      ],
+      "orientation_normalized": true,
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 1684
+    },
+    "hand": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\hand.png",
+      "source_box": [
+        571,
+        952,
+        611,
+        992
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 911
+    },
+    "foot": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\foot.png",
+      "source_box": [
+        648,
+        961,
+        694,
+        994
+      ],
+      "size": [
+        46,
+        33
+      ],
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 875
+    },
+    "mouth_surprise": {
+      "file": "D:\\stick-man\\episodes\\EP_TEST_057\\generated\\rig_parts\\MINH_057\\mouth_surprise.png",
+      "source_box": [
+        1199,
+        938,
+        1249,
+        995
+      ],
+      "size": [
+        50,
+        57
+      ],
+      "classification": "AUTO_NEEDS_REVIEW",
+      "alpha_area": 1769
+    }
+  }
+}

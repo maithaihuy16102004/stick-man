@@ -1,0 +1,95 @@
+{
+  "schema": "vebay.equipment-story.v1",
+  "title": "Kiểm chứng kể chuyện bản đồ vệ tinh",
+  "fact_note": "Toàn bộ chuyển động quân sự là tình huống minh họa giả định, không phải dữ liệu lịch sử.",
+  "duration_seconds": 14.0,
+  "fps": 60,
+  "resolution": [720, 1280],
+  "attribution_policy": "metadata",
+  "voiceover": "audio/voiceover.wav",
+  "equipment_manifest": "assets/equipment_3d/manifest.json",
+  "regional_proxy_bounds": {"lon_min": 120.0, "lon_max": 135.0, "lat_min": 28.0, "lat_max": 48.0},
+  "grade": {"saturation": 0.91, "contrast": 1.17, "brightness": 0.79},
+  "camera": {
+    "globe_end": 2.0,
+    "flat_start": 1.25,
+    "globe_lon_start": 18.0,
+    "globe_lon_end": 127.4,
+    "globe_lat_start": 24.0,
+    "globe_lat_end": 38.2,
+    "globe_radius_start": 0.34,
+    "globe_radius_end": 0.86,
+    "framing_start": {"lon_min": 122.7, "lon_max": 132.6, "lat_min": 32.4, "lat_max": 43.8},
+    "framing_end": {"lon_min": 124.0, "lon_max": 131.2, "lat_min": 33.5, "lat_max": 42.2}
+    ,"shots": [
+      {"id": "regional_overview", "active": [2.0, 4.4], "framing_start": {"lon_min": 122.7, "lon_max": 132.6, "lat_min": 32.4, "lat_max": 43.8}, "framing_end": {"lon_min": 123.6, "lon_max": 131.8, "lat_min": 33.0, "lat_max": 43.0}},
+      {"id": "dmz_closeup", "active": [4.4, 7.4], "framing_start": {"lon_min": 124.8, "lon_max": 130.2, "lat_min": 35.4, "lat_max": 40.5}, "framing_end": {"lon_min": 125.8, "lon_max": 129.1, "lat_min": 36.6, "lat_max": 39.5}},
+      {"id": "east_route_tracking", "active": [7.4, 10.4], "framing_start": {"lon_min": 126.0, "lon_max": 132.2, "lat_min": 34.0, "lat_max": 42.3}, "framing_end": {"lon_min": 126.4, "lon_max": 131.2, "lat_min": 35.0, "lat_max": 41.0}},
+      {"id": "event_closeup", "active": [10.4, 12.7], "framing_start": {"lon_min": 125.7, "lon_max": 129.3, "lat_min": 36.5, "lat_max": 39.7}, "framing_end": {"lon_min": 126.4, "lon_max": 128.5, "lat_min": 37.1, "lat_max": 39.0}},
+      {"id": "final_pullback", "active": [12.7, 14.0], "framing_start": {"lon_min": 126.4, "lon_max": 128.5, "lat_min": 37.1, "lat_max": 39.0}, "framing_end": {"lon_min": 122.5, "lon_max": 133.0, "lat_min": 31.5, "lat_max": 44.2}}
+    ]
+  },
+  "countries": [
+    {"iso_a3": "PRK", "flag_id": "PRK", "flag_active": [2.0, 3.2], "flag_visible_until": 5.0, "flag_alpha": 150, "color": [218, 68, 56], "alpha": 46, "border_color": [255, 151, 120], "border_width": 3},
+    {"iso_a3": "KOR", "flag_id": "KOR", "flag_active": [2.4, 3.6], "flag_visible_until": 5.0, "flag_alpha": 150, "color": [43, 134, 225], "alpha": 42, "border_color": [104, 207, 255], "border_width": 3}
+  ],
+  "flags": [
+    {"id": "PRK", "path": "assets/flags/PRK.png", "sha256": "b531893961dcfcccd352d628a5e40ca3f148858670c21e705501cabbf4595201", "source_url": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea.svg", "license": "Public domain"},
+    {"id": "KOR", "path": "assets/flags/KOR.png", "sha256": "94dc66eaab8bb3ac07601f22022820d9f7f5c8729927a974240786655713d029", "source_url": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg", "license": "Public domain"}
+  ],
+  "markers": [
+    {"id": "pyongyang", "lon": 125.7625, "lat": 39.0392, "label": "PYONGYANG", "color": [255, 152, 118], "label_offset": [18, -58]},
+    {"id": "seoul", "lon": 126.9780, "lat": 37.5665, "label": "SEOUL", "color": [100, 208, 255], "label_offset": [18, 34]},
+    {"id": "strategic", "lon": 127.45, "lat": 38.05, "label": "DMZ", "color": [255, 215, 86], "label_offset": [18, -48]}
+  ],
+  "equipment": [
+    {
+      "id": "ground_column", "kind": "tank", "fact_status": "hypothetical",
+      "active": [2.8, 10.8], "path": [[125.55, 40.45], [125.85, 39.7], [126.25, 38.95], [126.75, 38.25]],
+      "motion_keyframes": [{"at": 0, "progress": 0}, {"at": 0.34, "progress": 0.42}, {"at": 0.52, "progress": 0.42}, {"at": 1, "progress": 1}],
+      "asset_width": 74, "route_color": [255, 105, 70], "route_width": 6
+    },
+    {
+      "id": "air_operation", "kind": "aircraft", "fact_status": "hypothetical",
+      "active": [5.0, 11.8], "path": [[131.0, 41.8], [130.2, 40.5], [129.25, 39.25], [127.9, 38.35]],
+      "motion_keyframes": [{"at": 0, "progress": 0}, {"at": 0.28, "progress": 0.23}, {"at": 0.72, "progress": 0.78}, {"at": 1, "progress": 1}],
+      "asset_width": 88, "route_color": [82, 212, 255], "route_width": 5, "bank_gain": 2.4
+    },
+    {
+      "id": "naval_movement", "kind": "ship", "fact_status": "hypothetical",
+      "active": [7.6, 13.2], "path": [[131.0, 34.8], [130.5, 35.8], [130.0, 36.9], [129.45, 37.75]],
+      "motion_keyframes": [{"at": 0, "progress": 0}, {"at": 0.5, "progress": 0.48}, {"at": 0.64, "progress": 0.48}, {"at": 1, "progress": 1}],
+      "asset_width": 84, "route_color": [255, 213, 92], "route_width": 5, "wake_samples": 18
+    }
+  ],
+  "events": [
+    {"id": "illustrative_engagement", "active": [10.4, 13.7], "lon": 127.45, "lat": 38.05, "fact_status": "hypothetical", "color": [255, 176, 62], "radius": 0.032, "rings": 3,
+     "territory_polygon": [[126.8, 37.75], [127.85, 37.8], [128.0, 38.45], [127.2, 38.75], [126.7, 38.35]], "origin": [127.45, 38.05], "territory_color": [239, 81, 52]}
+  ],
+  "overlays": [
+    {"type": "flag_comparison", "active": [2.05, 4.2], "y": 0.13, "items": [
+      {"path": "assets/flags/PRK.png", "label": "BẮC TRIỀU TIÊN"},
+      {"path": "assets/flags/KOR.png", "label": "HÀN QUỐC"}
+    ]},
+    {"type": "reference_photo", "active": [5.8, 7.25], "path": "assets/reference/korea_satellite_inset.png",
+     "sha256": "a9232bc69a05047d0bf19b3d6ad591a50bcfd7bd59a21b35d7eb61b4727d2dd7",
+     "source_url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+     "license": "NASA media usage guidelines; derivative crop from episode-locked Blue Marble asset",
+     "presentation": "fullscreen", "x": 0.5, "y": 0.5, "width": 0.88, "height": 0.66,
+     "caption": "ẢNH VỆ TINH KHU VỰC", "credit": "Nguồn: NASA Earth Observatory"}
+  ],
+  "text_cues": [
+    {"active": [0.15, 1.9], "role": "headline", "text": "TÌNH HUỐNG GIẢ ĐỊNH", "y": 0.78, "color": [255, 211, 92]},
+    {"active": [3.0, 5.1], "role": "geographic_callout", "align": "left", "x": 0.12, "text": "TUYẾN MẶT ĐẤT", "y": 0.86, "color": [255, 108, 72]},
+    {"active": [5.2, 7.4], "role": "location", "align": "right", "x": 0.9, "text": "TIẾP CẬN TỪ PHÍA ĐÔNG", "y": 0.86, "color": [83, 213, 255]},
+    {"active": [8.0, 10.3], "role": "country_title", "text": "CHUYỂN ĐỘNG NGOÀI KHƠI", "y": 0.86, "color": [255, 213, 92]},
+    {"active": [10.6, 13.8], "role": "event_caption", "text": "ĐIỂM GIAO TRANH MINH HỌA", "y": 0.88, "color": [255, 176, 62]}
+  ],
+  "sfx": [
+    {"file": "whoosh_transition.wav", "at": 1.25, "volume": 0.32},
+    {"file": "pop_ui.wav", "at": 2.05, "volume": 0.26},
+    {"file": "tank_rumble_designed.wav", "at": 3.0, "volume": 0.18},
+    {"file": "aircraft_pass_designed.wav", "at": 5.4, "volume": 0.22},
+    {"file": "impact_low.wav", "at": 10.45, "volume": 0.28}
+  ]
+}

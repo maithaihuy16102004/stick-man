@@ -1,0 +1,165 @@
+{
+  "schema": "vebay.production-trace.v1",
+  "engine_version": "7.4.0",
+  "renderer_entry_point": "engine.ai_production_orchestrator",
+  "mode": "PREVIEW",
+  "started_at": "2026-11-30T04:35:35.088307+00:00",
+  "stages": [
+    {
+      "name": "SCRIPT_INPUT",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:35.088307+00:00",
+      "script_sha256": "b6c25c5103fcc3122ac58ffe76ed05c011181686c0431261cc55beb782cc807b",
+      "completed_at": "2026-11-30T04:35:35.088307+00:00"
+    },
+    {
+      "name": "GEMINI_ANALYSIS",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:35.088307+00:00",
+      "completed_at": "2026-11-30T04:35:35.275301+00:00"
+    },
+    {
+      "name": "RESEARCH",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:35.275301+00:00",
+      "questions": 2,
+      "completed_at": "2026-11-30T04:35:35.275301+00:00"
+    },
+    {
+      "name": "ASSET_CRAWL",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:35.275301+00:00",
+      "requests": 2,
+      "completed_at": "2026-11-30T04:35:48.765417+00:00"
+    },
+    {
+      "name": "ASSET_VERIFICATION",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:48.765417+00:00",
+      "ready_assets": 2,
+      "missing_required": [],
+      "playwright_status": "COMPLETE",
+      "completed_at": "2026-11-30T04:35:48.765417+00:00"
+    },
+    {
+      "name": "CREATIVE_DIRECTION",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:48.765417+00:00",
+      "beats": 3,
+      "completed_at": "2026-11-30T04:35:48.765417+00:00"
+    },
+    {
+      "name": "EDITING_PLAN",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:48.765417+00:00",
+      "typography": "documentary_clean",
+      "completed_at": "2026-11-30T04:35:48.765417+00:00"
+    },
+    {
+      "name": "ANIMATION_COMPILER",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:48.765417+00:00",
+      "completed_at": "2026-11-30T04:35:49.182154+00:00"
+    },
+    {
+      "name": "VOICEOVER",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:49.182154+00:00",
+      "completed_at": "2026-11-30T04:35:49.198029+00:00"
+    },
+    {
+      "name": "SOUND_DESIGN",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:49.198029+00:00",
+      "sfx_events": 9,
+      "bgm": "audio/bgm_documentary_original.wav",
+      "bgm_license": "ORIGINAL",
+      "completed_at": "2026-11-30T04:35:49.198029+00:00"
+    },
+    {
+      "name": "MAP_RENDERING",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:49.198029+00:00",
+      "renderer": "NASA_RASTER_WAR_MAP",
+      "completed_at": "2026-11-30T04:35:49.198029+00:00"
+    },
+    {
+      "name": "MOTION_GRAPHICS",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:49.198029+00:00",
+      "compiled_events": 17,
+      "completed_at": "2026-11-30T04:35:49.198029+00:00"
+    },
+    {
+      "name": "PREVIEW_RENDER",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:35:49.198029+00:00",
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "completed_at": "2026-11-30T04:37:13.895571+00:00"
+    },
+    {
+      "name": "AI_REVIEW",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:37:13.895571+00:00",
+      "completed_at": "2026-11-30T04:37:25.501903+00:00"
+    },
+    {
+      "name": "EDITING_PLAN",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:37:25.501903+00:00",
+      "repair_pass": 1,
+      "repair_changes": 6,
+      "completed_at": "2026-11-30T04:37:25.686858+00:00"
+    },
+    {
+      "name": "PREVIEW_RENDER",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:37:25.686858+00:00",
+      "repair_pass": 1,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "completed_at": "2026-11-30T04:38:47.942927+00:00"
+    },
+    {
+      "name": "AI_REVIEW",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:38:47.942927+00:00",
+      "repair_pass": 1,
+      "completed_at": "2026-11-30T04:38:57.066122+00:00"
+    },
+    {
+      "name": "FINAL_EXPORT",
+      "status": "COMPLETE",
+      "started_at": "2026-11-30T04:38:57.066122+00:00",
+      "preview_approved": "RELEASE_CANDIDATE",
+      "repair_pass_applied": true,
+      "repair_passes": 1,
+      "completed_at": "2026-11-30T04:38:57.082025+00:00"
+    }
+  ],
+  "status": "SUCCESS",
+  "gemini": {
+    "model": "gemini-3.5-flash-lite",
+    "fallback_used": false,
+    "usage": {
+      "prompt_tokens": 3923,
+      "candidates_tokens": 1865,
+      "total_tokens": 5788
+    },
+    "cache_hit": true
+  },
+  "completed_at": "2026-11-30T04:38:57.082025+00:00",
+  "output": "renders/prototype_3shots.mp4",
+  "output_sha256": "720f7335b6072be0ff4e4891916a4495c4fe48342ff652e4260f538d4a148eaa",
+  "animation_events_rendered": 17,
+  "assets_used": 2,
+  "review_verdict": "RELEASE_CANDIDATE",
+  "production_manifest_sha256": "1b314b7c103c034ea46b8be00baefc91ad305d6ad05346d7643299e204366a8e"
+}

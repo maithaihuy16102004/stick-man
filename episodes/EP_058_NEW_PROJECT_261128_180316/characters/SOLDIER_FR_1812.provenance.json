@@ -1,0 +1,92 @@
+{
+  "schema": "vebay.generated-asset.v2",
+  "character_id": "SOLDIER_FR_1812",
+  "identity_fingerprint": "53eaad1a5b23d39a138deb108c184b72702645d2d15b42b835f7244016c0fc49",
+  "design_analysis": {
+    "provider": "Google Gemini API",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "render_method": "VEBAY local Pillow character-design library",
+  "created_at": "2026-11-28T11:03:26.035157+00:00",
+  "rights": {
+    "status": "UNVERIFIED",
+    "commercial_use": null
+  },
+  "technical_status": "INTERNAL_PREVIEW",
+  "source_description": {
+    "description": "French soldier in 1812 winter campaign uniform, slim stickman proportions, exhausted and shivering posture",
+    "silhouette": "slim_adult",
+    "hair_shape": "short",
+    "personality": "Fatigued, resilient, bewildered",
+    "acting_notes": [
+      "Head turns left and right in confusion",
+      "Shoulders droop heavily under weight",
+      "Arms hug close to torso to shiver against cold"
+    ],
+    "default_emotion": "curious",
+    "proportions": {
+      "head_scale": 0.95,
+      "shoulder_width": 0.5,
+      "torso_width": 0.48,
+      "torso_length": 0.68,
+      "arm_length": 0.82,
+      "leg_length": 0.92,
+      "limb_thickness": 0.045
+    },
+    "face": {
+      "eye_spacing": 0.15,
+      "eye_height": 0.04,
+      "eye_shape": "oval",
+      "brow_style": "soft",
+      "mouth_style": "simple_curve"
+    },
+    "hair": {
+      "shape": "short",
+      "fringe": "side_swept",
+      "spike_count": 0,
+      "volume": 0.8
+    },
+    "outfit": {
+      "garment": "tapered_shirt",
+      "collar": "accent_ring",
+      "shoe_shape": "rounded"
+    },
+    "signature_features": [
+      "Worn-out military cap",
+      "Slumped posture",
+      "Carrying round backpack"
+    ],
+    "colors": {
+      "skin": [
+        1,
+        0.78,
+        0.62
+      ],
+      "hair": [
+        0.04,
+        0.04,
+        0.05
+      ],
+      "shirt": [
+        0.15,
+        0.25,
+        0.45
+      ],
+      "accent": [
+        0.85,
+        0.15,
+        0.15
+      ],
+      "limbs": [
+        0.04,
+        0.04,
+        0.05
+      ],
+      "shoes": [
+        0.03,
+        0.03,
+        0.04
+      ]
+    }
+  }
+}

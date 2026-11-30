@@ -1,0 +1,68 @@
+{
+  "schema": "vebay.source-ledger.v1",
+  "episode_id": "EP_GREENLAND_EDIT_ACCEPTANCE",
+  "attribution_policy": "metadata",
+  "clean_frame": true,
+  "sources": [
+    {
+      "id": "nasa_blue_marble",
+      "title": "Blue Marble: Next Generation — January 2004 Base Map",
+      "creator": "NASA Earth Observatory",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+      "license_or_guideline": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "credit": "NASA Earth Observatory",
+      "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+      "placement": "metadata_and_description"
+    },
+    {
+      "id": "country_boundaries",
+      "title": "Natural Earth Vector 1:10m Admin 0 Countries",
+      "creator": "Natural Earth",
+      "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+      "license_or_guideline": "Public domain",
+      "credit": "Natural Earth Vector 1:10m Admin 0 Countries",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "placement": "metadata_and_description"
+    },
+    {
+      "id": "flag_grl",
+      "title": "Flag GRL",
+      "creator": "Wikimedia Commons contributor",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Flag_of_Greenland.svg",
+      "license_or_guideline": "Public domain",
+      "credit": "",
+      "sha256": "60bd8727b41d49ce82b1de7cc7228e83ec914275429653ee50d6e42d65605d12",
+      "placement": "metadata_and_description"
+    },
+    {
+      "id": "imagery_greenland_modis_detail",
+      "title": "Greenland MODIS Terra Corrected Reflectance True Color — 2024-07-05",
+      "creator": "NASA EOSDIS GIBS / MODIS Terra",
+      "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=-70,45,-20,90&WIDTH=2400&HEIGHT=3200&FORMAT=image/jpeg&TIME=2024-07-05",
+      "license_or_guideline": "NASA media usage guidelines",
+      "credit": "NASA EOSDIS GIBS",
+      "sha256": "a51c6368a58db24966c40bd5ef71c6d8c99edc98cc03e93e12bb36db6e2885bf",
+      "placement": "metadata_and_description"
+    },
+    {
+      "id": "reference_1",
+      "title": "Reference image",
+      "creator": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Flag_of_Greenland.svg",
+      "license_or_guideline": "Public domain",
+      "credit": "Wikimedia Commons",
+      "sha256": "60bd8727b41d49ce82b1de7cc7228e83ec914275429653ee50d6e42d65605d12",
+      "placement": "metadata_and_description"
+    },
+    {
+      "id": "reference_2",
+      "title": "BỜ TÂY GREENLAND — BĂNG TRÔI VÀ VỊNH HẸP",
+      "creator": "NASA / CC0",
+      "source_url": "https://www.rawpixel.com/image/441795/free-photo-image-greenland-earth-nasa-map",
+      "license_or_guideline": "CC0",
+      "credit": "NASA / CC0",
+      "sha256": "38c00522839d3dca177041f459cd7e2ad33dd180543716b97634d7665fd70b95",
+      "placement": "metadata_and_description"
+    }
+  ]
+}

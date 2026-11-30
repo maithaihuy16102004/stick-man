@@ -1,0 +1,858 @@
+{
+  "schema": "vebay.ai-director-record.v1",
+  "provider": "gemini",
+  "model": "gemini-flash-lite-latest",
+  "script_sha256": "c215a1924e5024f5744df04e44feab1449e258680a5ec261f31ff32c43960f45",
+  "director_prompt_version": "8.1.0",
+  "generated_at": "2026-11-30T11:36:28.955207+00:00",
+  "usage": {
+    "prompt_tokens": 5918,
+    "candidates_tokens": 3694,
+    "total_tokens": 9612
+  },
+  "fallback_used": false,
+  "normalization_notes": [],
+  "function_calling": {
+    "used": true,
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt_tokens": 381,
+      "candidates_tokens": 221,
+      "total_tokens": 602
+    },
+    "output": "{\n  \"renderer\": \"NASA satellite/globe + 2D/2.5D editorial graphics\",\n  \"capabilities\": {\n    \"camera\": [\n      \"earth_reveal\",\n      \"fly_to\",\n      \"hold\",\n      \"match_cut\",\n      \"pan\",\n      \"pull_back\",\n      \"push_in\"\n    ],\n    \"graphics\": [\n      \"area_comparison\",\n      \"border_trace\",\n      \"data_callout\",\n      \"flag_territory\",\n      \"geographic_measurement\",\n      \"kinetic_headline\",\n      \"kinetic_text\",\n      \"marker\",\n      \"photo_popup\",\n      \"route\",\n      \"territory_fill\",\n      \"timeline\"\n    ]\n  },\n  \"unsupported_policy\": \"never replace an unsupported capability with generic zoom/fade\"\n}",
+    "trace": [
+      {
+        "name": "inspect_production_context",
+        "arguments": {
+          "focus": "engine"
+        },
+        "result": {
+          "camera": [
+            "earth_reveal",
+            "fly_to",
+            "hold",
+            "match_cut",
+            "pan",
+            "pull_back",
+            "push_in"
+          ],
+          "graphics": [
+            "area_comparison",
+            "border_trace",
+            "data_callout",
+            "flag_territory",
+            "geographic_measurement",
+            "kinetic_headline",
+            "kinetic_text",
+            "marker",
+            "photo_popup",
+            "route",
+            "territory_fill",
+            "timeline"
+          ],
+          "renderer": "NASA satellite/globe + 2D/2.5D editorial graphics",
+          "unsupported_policy": "never replace an unsupported capability with generic zoom/fade"
+        }
+      }
+    ],
+    "all_calls": [
+      {
+        "name": "inspect_production_context",
+        "arguments": {
+          "focus": "engine"
+        },
+        "result": {
+          "camera": [
+            "earth_reveal",
+            "fly_to",
+            "hold",
+            "match_cut",
+            "pan",
+            "pull_back",
+            "push_in"
+          ],
+          "graphics": [
+            "area_comparison",
+            "border_trace",
+            "data_callout",
+            "flag_territory",
+            "geographic_measurement",
+            "kinetic_headline",
+            "kinetic_text",
+            "marker",
+            "photo_popup",
+            "route",
+            "territory_fill",
+            "timeline"
+          ],
+          "renderer": "NASA satellite/globe + 2D/2.5D editorial graphics",
+          "unsupported_policy": "never replace an unsupported capability with generic zoom/fade"
+        }
+      }
+    ],
+    "failed_models": []
+  },
+  "selection": {
+    "strategy": "best_of_valid_1_integrated_editing",
+    "selected_variant": 0,
+    "candidates": [
+      {
+        "variant": 0,
+        "score": 146.75,
+        "metrics": {
+          "useful_graphic_kinds": 5.0,
+          "graphic_density": 0.65,
+          "camera_only_beats": 0.0,
+          "photo_events": 3.0,
+          "globe_seconds": 0,
+          "repeated_compositions": 0.0,
+          "late_measurements": 0.0,
+          "integrated_photos": 3.0,
+          "coordinated_beats": 7.0,
+          "clustered_beats": 7.0,
+          "composition_diversity": 4.0,
+          "zoom_actions": 2.0,
+          "zoom_reversals": 0.0,
+          "orphan_required_assets": 0.0
+        },
+        "usage": {
+          "prompt_tokens": 5918,
+          "candidates_tokens": 3694,
+          "total_tokens": 9612
+        }
+      }
+    ],
+    "failures": [
+      "variant 0 model gemini-3.5-flash-lite: 2 validation errors for DirectorPlan\nresearch_questions.0.preferred_sources.1\n  Input should be 'wikimedia', 'openverse', 'nasa', 'usgs', 'natural_earth' or 'government' [type=literal_error, input_value='historical_archive', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\nresearch_questions.1.preferred_sources.1\n  Input should be 'wikimedia', 'openverse', 'nasa', 'usgs', 'natural_earth' or 'government' [type=literal_error, input_value='historical_archive', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+      "variant 0 model gemini-3.5-flash: Gemini gemini-3.5-flash finishReason='MAX_TOKENS' (text is not trustworthy unless STOP)",
+      "variant 0 model gemini-flash-latest: Gemini API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "variant 0 model gemini-3.8-flash: Gemini API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "variant 0 model gemini-2.5-flash: Gemini API HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-",
+      "variant 0 model gemini-2.5-pro: Gemini API HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.1-pro-preview for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/",
+      "variant 0 model gemma-4-26b-a4b-it: Gemini API unreachable: The read operation timed out",
+      "variant 0 model gemma-4-31b-it: Gemini API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    ]
+  },
+  "capability_allowlist": [
+    "area_comparison",
+    "border_trace",
+    "data_callout",
+    "earth_reveal",
+    "flag_territory",
+    "fly_to",
+    "geographic_measurement",
+    "hold",
+    "kinetic_headline",
+    "kinetic_text",
+    "marker",
+    "match_cut",
+    "pan",
+    "photo_popup",
+    "pull_back",
+    "push_in",
+    "route",
+    "territory_fill",
+    "timeline"
+  ],
+  "editorial_policy": {
+    "schema": "vebay.editorial-policy.v1",
+    "profile": "FACELESS_DISCOVERY_MAP_SHORTS",
+    "numeric": {
+      "policy_version": "8.0",
+      "hook_visual_interval_min": 1.2,
+      "hook_visual_interval_max": 2.0,
+      "body_visual_interval_min": 1.8,
+      "body_visual_interval_max": 3.0,
+      "max_principal_picture_inactivity": 2.5,
+      "minimum_shot_seconds": 0.8,
+      "top_safe_zone": 0.15,
+      "bottom_safe_zone": 0.2,
+      "side_safe_zone": 0.1,
+      "max_fonts": 2,
+      "max_palette_colors": 3,
+      "min_asset_height": 720,
+      "asset_reuse_cooldown_seconds": 30.0,
+      "target_lufs_min": -14.0,
+      "target_lufs_max": -13.0,
+      "true_peak_max_dbtp": -1.0,
+      "max_consecutive_complex_transitions": 1,
+      "third_party_clip_max_continuous_seconds": 3.0
+    },
+    "asset_priority": [
+      "exact_entity",
+      "literal_physical_action",
+      "conceptual_metaphor"
+    ],
+    "asset_gate": [
+      "licensed_or_approved",
+      "no_watermark",
+      "min_720p",
+      "relevant_to_narration",
+      "checksum_and_provenance_required"
+    ],
+    "fallback_chain": [
+      "exact_search",
+      "semantic_broadening",
+      "honest_motion_graphic_or_generated_illustration"
+    ],
+    "motion": [
+      "meaningful_change_not_camera_only",
+      "ease_in_out",
+      "cut_on_action_or_clause_boundary",
+      "eye_trace_continuity",
+      "screen_direction_continuity",
+      "no_black_frame_gap"
+    ],
+    "map_location_sequence": [
+      "halo",
+      "pin_anchor",
+      "connector",
+      "safe_label",
+      "evidence_expansion"
+    ],
+    "typography": [
+      "single_focal_hierarchy",
+      "one_or_two_highlight_words",
+      "safe_zone_clamp",
+      "no_overflow",
+      "ocr_collision_avoidance_when_source_text_exists"
+    ],
+    "audio": [
+      "voice_first",
+      "action_synchronized_sfx",
+      "short_crossfades",
+      "bgm_ducking",
+      "no_effect_spam",
+      "licensed_audio_only"
+    ],
+    "retention": [
+      "hook_payoff_within_3s",
+      "pattern_interrupt_by_meaning",
+      "visual_loop_only_when_story_supports_it"
+    ],
+    "negative_constraints": [
+      "no_literal_metaphor_trap",
+      "no_unrelated_asset_filler",
+      "no_repeated_zoom_cycle",
+      "no_forced_ken_burns_as_only_motion",
+      "no_micro_cut_under_0_8s",
+      "no_license_claim_from_visual_transformation",
+      "no_fake_historical_evidence"
+    ],
+    "disabled_for_map_only": [
+      "face_eye_line",
+      "lip_sync",
+      "180_degree_dialogue_axis",
+      "talking_head_punch_in"
+    ]
+  },
+  "plan": {
+    "schema_version": "vebay.ai-director.v1",
+    "language": "vi",
+    "visual_thesis": "Đêm trước cuộc đổ bộ lịch sử Normandy 1944: tái hiện từ hành trình nhảy dù ban đêm, chiến thuật đánh lạc hướng, đến cuộc chiến ác liệt trên năm bãi biển và địa hình bocage.",
+    "research_questions": [
+      {
+        "id": "rq_normandy_invasion_1944",
+        "question": "What are the core geographic coordinates and timeline details for the Normandy D-Day landing beaches and bocage campaign in 1944?",
+        "preferred_sources": [
+          "wikimedia",
+          "openverse",
+          "usgs",
+          "natural_earth",
+          "government"
+        ],
+        "required_for_claim": true
+      }
+    ],
+    "asset_requests": [
+      {
+        "id": "ast_normandy_map",
+        "kind": "boundary",
+        "query": "Normandy coastline vector map 1944 historical",
+        "spoken_trigger": "đổ bộ",
+        "purpose": "Provide historical map canvas for D-Day landings and beachhead expansion.",
+        "required": true
+      },
+      {
+        "id": "ast_dday_archive",
+        "kind": "historical_photo",
+        "query": "Normandy landing historical archive photo D-Day 1944",
+        "spoken_trigger": "bờ biển",
+        "purpose": "Historical evidence insert for Allied landing operations.",
+        "required": true
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat_01",
+        "start": 0.0,
+        "end": 6.0,
+        "narration_anchor": "Đêm trước cuộc đổ bộ lớn nhất lịch sử, hàng nghìn lính dù đã âm thầm nhảy xuống sau lưng quân Đức.",
+        "purpose": "hook",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 0.0,
+            "action": "earth_reveal",
+            "target": "Normandy night sky",
+            "duration": 6.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 0.5,
+            "kind": "kinetic_headline",
+            "target": "Normandy Night",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "conclusion",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 5.0
+          },
+          {
+            "at": 1.0,
+            "kind": "data_callout",
+            "target": "ĐÊM 5/6/1944",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "side_card",
+            "transition_out": "none",
+            "country": null,
+            "label": "ĐÊM 5/6/1944",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "slide",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 4.5
+          }
+        ],
+        "audio": [
+          {
+            "at": 0.0,
+            "cue": "riser",
+            "volume_db": -10.0,
+            "purpose": "Atmospheric night intro"
+          }
+        ]
+      },
+      {
+        "id": "beat_02",
+        "start": 6.0,
+        "end": 13.0,
+        "narration_anchor": "Quân Đức đang chờ một cuộc đổ bộ ở Pas-de-Calais. Nhưng đòn tấn công thật lại nhắm vào Normandy.",
+        "purpose": "context",
+        "composition": "comparison",
+        "camera": [
+          {
+            "at": 6.0,
+            "action": "fly_to",
+            "target": "Pas-de-Calais and Normandy",
+            "duration": 7.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 6.5,
+            "kind": "border_trace",
+            "target": "Pas-de-Calais",
+            "asset_id": "ast_normandy_map",
+            "anchor_to": null,
+            "role": "orientation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "line_draw",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 3.0
+          },
+          {
+            "at": 9.5,
+            "kind": "territory_fill",
+            "target": "Normandy",
+            "asset_id": "ast_normandy_map",
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "soft_fill",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 3.0
+          },
+          {
+            "at": 6.5,
+            "kind": "kinetic_text",
+            "target": "ĐÁNH LẠC HƯỚNG",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "evidence",
+            "presentation": "side_card",
+            "transition_out": "none",
+            "country": null,
+            "label": "ĐÁNH LẠC HƯỚNG",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 6.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 6.5,
+            "cue": "border_reveal",
+            "volume_db": -12.0,
+            "purpose": "Map strategy cue"
+          }
+        ]
+      },
+      {
+        "id": "beat_03",
+        "start": 13.0,
+        "end": 20.0,
+        "narration_anchor": "Rạng sáng ngày 6 tháng 6, hàng nghìn tàu chiến và tàu đổ bộ tiến vào bờ biển nước Pháp.",
+        "purpose": "reveal",
+        "composition": "photo_cutaway",
+        "camera": [
+          {
+            "at": 13.0,
+            "action": "pan",
+            "target": "Channel crossing fleet",
+            "duration": 7.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 13.5,
+            "kind": "photo_popup",
+            "target": "D-Day fleet",
+            "asset_id": "ast_dday_archive",
+            "anchor_to": null,
+            "role": "evidence",
+            "presentation": "full_bleed_cutaway",
+            "transition_out": "fade_to_map",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "mask_reveal",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 6.0
+          },
+          {
+            "at": 13.5,
+            "kind": "kinetic_text",
+            "target": "D-DAY — 06/06/1944",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "side_card",
+            "transition_out": "none",
+            "country": null,
+            "label": "D-DAY — 06/06/1944",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 6.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 13.5,
+            "cue": "image_reveal",
+            "volume_db": -10.0,
+            "purpose": "Fleet archival visual cue"
+          }
+        ]
+      },
+      {
+        "id": "beat_04",
+        "start": 20.0,
+        "end": 27.0,
+        "narration_anchor": "Họ chia lực lượng thành năm bãi đổ bộ: Utah, Omaha, Gold, Juno và Sword.",
+        "purpose": "explain",
+        "composition": "data_graphic",
+        "camera": [
+          {
+            "at": 20.0,
+            "action": "hold",
+            "target": "Normandy Beaches overview",
+            "duration": 7.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 20.5,
+            "kind": "marker",
+            "target": "Utah Omaha Gold Juno Sword",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": "5 BÃI ĐỔ BỘ",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "count_up",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 6.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 20.5,
+            "cue": "data_accent",
+            "volume_db": -12.0,
+            "purpose": "Five sectors breakdown"
+          }
+        ]
+      },
+      {
+        "id": "beat_05",
+        "start": 27.0,
+        "end": 35.0,
+        "narration_anchor": "Nhưng tại Omaha, quân Mỹ gặp sức kháng cự cực kỳ dữ dội. Binh lính phải tìm cách vượt qua bãi biển dưới hỏa lực phòng thủ.",
+        "purpose": "explain",
+        "composition": "photo_cutaway",
+        "camera": [
+          {
+            "at": 27.0,
+            "action": "push_in",
+            "target": "Omaha beach obstacle zone",
+            "duration": 8.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 27.5,
+            "kind": "photo_popup",
+            "target": "Omaha Beach combat",
+            "asset_id": "ast_dday_archive",
+            "anchor_to": null,
+            "role": "evidence",
+            "presentation": "full_bleed_cutaway",
+            "transition_out": "fade_to_map",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "slide",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0
+          },
+          {
+            "at": 27.5,
+            "kind": "kinetic_text",
+            "target": "OMAHA BEACH",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "side_card",
+            "transition_out": "none",
+            "country": null,
+            "label": "OMAHA BEACH",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 27.5,
+            "cue": "impact_low",
+            "volume_db": -10.0,
+            "purpose": "Heavy resistance impact"
+          }
+        ]
+      },
+      {
+        "id": "beat_06",
+        "start": 35.0,
+        "end": 43.0,
+        "narration_anchor": "Dù gặp tổn thất lớn, quân Đồng Minh vẫn thiết lập được đầu cầu trên cả năm khu vực đổ bộ.",
+        "purpose": "explain",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 35.0,
+            "action": "pan",
+            "target": "Normandy beachhead consolidation",
+            "duration": 8.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 35.5,
+            "kind": "territory_fill",
+            "target": "Allied Beachheads",
+            "asset_id": "ast_normandy_map",
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "soft_fill",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0
+          },
+          {
+            "at": 35.5,
+            "kind": "kinetic_text",
+            "target": "ĐẦU CẦU ĐƯỢC THIẾT LẬP",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "conclusion",
+            "presentation": "side_card",
+            "transition_out": "none",
+            "country": null,
+            "label": "ĐẦU CẦU ĐƯỢC THIẾT LẬP",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 35.5,
+            "cue": "border_reveal",
+            "volume_db": -12.0,
+            "purpose": "Beachhead expansion sound"
+          }
+        ]
+      },
+      {
+        "id": "beat_07",
+        "start": 43.0,
+        "end": 52.0,
+        "narration_anchor": "Nhưng tiến sâu vào đất liền cũng chẳng dễ dàng. Những hàng rào cây dày đặc ở Normandy biến mỗi con đường thành một thử thách.",
+        "purpose": "explain",
+        "composition": "photo_cutaway",
+        "camera": [
+          {
+            "at": 43.0,
+            "action": "pan",
+            "target": "Normandy bocage terrain",
+            "duration": 9.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 43.5,
+            "kind": "photo_popup",
+            "target": "Bocage hedgerow combat",
+            "asset_id": "ast_dday_archive",
+            "anchor_to": null,
+            "role": "evidence",
+            "presentation": "full_bleed_cutaway",
+            "transition_out": "fade_to_map",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "mask_reveal",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 8.0
+          },
+          {
+            "at": 43.5,
+            "kind": "kinetic_text",
+            "target": "CUỘC CHIẾN TRONG BOCAGE",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "explanation",
+            "presentation": "side_card",
+            "transition_out": "none",
+            "country": null,
+            "label": "CUỘC CHIẾN TRONG BOCAGE",
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 8.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 43.5,
+            "cue": "soft_pop",
+            "volume_db": -14.0,
+            "purpose": "Terrain challenge cue"
+          }
+        ]
+      },
+      {
+        "id": "beat_08",
+        "start": 52.0,
+        "end": 60.0,
+        "narration_anchor": "D-Day không kết thúc Thế chiến thứ hai. Nhưng nó mở ra một mặt trận mới, đặt nền móng cho cuộc giải phóng Tây Âu.",
+        "purpose": "conclusion",
+        "composition": "satellite",
+        "camera": [
+          {
+            "at": 52.0,
+            "action": "pull_back",
+            "target": "Western Europe liberation overview",
+            "duration": 8.0
+          }
+        ],
+        "graphics": [
+          {
+            "at": 52.5,
+            "kind": "route",
+            "target": "Advance into Western Europe",
+            "asset_id": "ast_normandy_map",
+            "anchor_to": null,
+            "role": "conclusion",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "line_draw",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0
+          },
+          {
+            "at": 52.5,
+            "kind": "kinetic_headline",
+            "target": "CÁNH CỬA GIẢI PHÓNG",
+            "asset_id": null,
+            "anchor_to": null,
+            "role": "conclusion",
+            "presentation": "map_layer",
+            "transition_out": "none",
+            "country": null,
+            "label": null,
+            "title": null,
+            "ratio_label": null,
+            "items": null,
+            "style": "fade",
+            "easing": "smoothstep",
+            "mask": "none",
+            "position": null,
+            "size": null,
+            "stagger": 0.0,
+            "duration": 7.0
+          }
+        ],
+        "audio": [
+          {
+            "at": 52.5,
+            "cue": "riser",
+            "volume_db": -10.0,
+            "purpose": "Grand conclusion theme"
+          }
+        ]
+      }
+    ],
+    "typography": "historical_archive",
+    "bgm_intensity": "dramatic",
+    "review_focus": [
+      "geography",
+      "text",
+      "rhythm",
+      "audio",
+      "continuity"
+    ]
+  }
+}

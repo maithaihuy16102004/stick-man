@@ -1,0 +1,52 @@
+{
+  "schema": "vebay.vision-review-record.v1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_used": false,
+  "video_sha256": "644c0e0f205bd613fba2816bc65559370bb4963e47b6537c4449e41c28973b07",
+  "contact_sheet_sha256": "cd58224703fc86ac23a853991ea58ea136a2b06275e87f7db866e98484a77d47",
+  "usage": {
+    "promptTokenCount": 3305,
+    "candidatesTokenCount": 325,
+    "totalTokenCount": 3630,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 1638
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 587
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1080
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "review": {
+    "schema_version": "vebay.vision-review.v1",
+    "verdict": "IMPROVED_NOT_RELEASE_READY",
+    "strongest_improvement": "Smooth panning and zoom on the globe animations establish strong geographic context at the start and end.",
+    "highest_priority_fix": "Fix repeated composition and reuse of the opening globe visual at timestamp 00:14 to 00:18.",
+    "issues": [
+      {
+        "category": "repeated_composition",
+        "severity": "high",
+        "timestamp_start": 0.0,
+        "timestamp_end": 1.5,
+        "evidence": "Opening shot shows the globe with Africa/Europe and title overlay 'GREENLAND LỚN ĐẾN ĐÂU?'.",
+        "recommendation": "Maintain a fresh visual flow instead of repeating globe assets."
+      },
+      {
+        "category": "repeated_composition",
+        "severity": "high",
+        "timestamp_start": 14.0,
+        "timestamp_end": 18.0,
+        "evidence": "Closing shots from 00:14 to 00:18 reuse the exact same globe rotation and framing style seen in the opening.",
+        "recommendation": "Vary the concluding visual or use a dynamic pull-out from the comparison chart instead of duplicating the opening globe."
+      }
+    ]
+  }
+}

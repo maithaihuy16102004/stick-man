@@ -1,0 +1,77 @@
+{
+  "status": "READY",
+  "provider": "vieneu",
+  "config": {
+    "provider": "vieneu",
+    "mode": "v3nano",
+    "voice_id": "Anh Khôi",
+    "speed": 1.0
+  },
+  "shots": [
+    {
+      "path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261127_193116\\audio\\SHOT_01.wav",
+      "provider": "vieneu",
+      "library_version": "3.8.3",
+      "mode": "v3nano",
+      "voice_id": "Anh Khôi",
+      "speed": 1.0,
+      "text": "Minh nghĩ mình có thể đuổi kịp quả bóng.",
+      "duration_seconds": 2.22,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sample_width": 2,
+      "relative_path": "audio/SHOT_01.wav",
+      "shot_id": "SHOT_01",
+      "slot_seconds": 3.0
+    },
+    {
+      "path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261127_193116\\audio\\SHOT_02.wav",
+      "provider": "vieneu",
+      "library_version": "3.8.3",
+      "mode": "v3nano",
+      "voice_id": "Anh Khôi",
+      "speed": 1.0,
+      "text": "Nhưng nó càng lăn càng nhanh.",
+      "duration_seconds": 1.48,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sample_width": 2,
+      "relative_path": "audio/SHOT_02.wav",
+      "shot_id": "SHOT_02",
+      "slot_seconds": 3.0
+    },
+    {
+      "path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261127_193116\\audio\\SHOT_03.wav",
+      "provider": "vieneu",
+      "library_version": "3.8.3",
+      "mode": "v3nano",
+      "voice_id": "Anh Khôi",
+      "speed": 1.0,
+      "text": "Và rồi...",
+      "duration_seconds": 0.63,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sample_width": 2,
+      "relative_path": "audio/SHOT_03.wav",
+      "shot_id": "SHOT_03",
+      "slot_seconds": 2.0
+    },
+    {
+      "path": "D:\\stick-man\\episodes\\EP_058_NEW_PROJECT_261127_193116\\audio\\SHOT_04.wav",
+      "provider": "vieneu",
+      "library_version": "3.8.3",
+      "mode": "v3nano",
+      "voice_id": "Anh Khôi",
+      "speed": 1.0,
+      "text": "Bóng đuổi lại Minh.",
+      "duration_seconds": 1.01,
+      "sample_rate": 24000,
+      "channels": 1,
+      "sample_width": 2,
+      "relative_path": "audio/SHOT_04.wav",
+      "shot_id": "SHOT_04",
+      "slot_seconds": 2.0
+    }
+  ],
+  "blockers": []
+}

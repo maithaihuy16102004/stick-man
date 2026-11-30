@@ -1,0 +1,37 @@
+{
+  "source_blend": "renders/planet_animated_3shots.blend",
+  "character": {
+    "source_sheet": "character_sheet.png",
+    "height": 1.62,
+    "poses": [
+      {"id": "notice", "path": "generated/character_preparation/MINH_056/pose_01/source.png"},
+      {"id": "anticipate", "path": "generated/character_preparation/MINH_056/pose_02/source.png"},
+      {"id": "fall", "path": "generated/character_preparation/MINH_056/pose_03/source.png"},
+      {"id": "reach", "path": "generated/character_preparation/MINH_056/pose_04/source.png"}
+    ]
+  },
+  "performance": [
+    {"frame": 1, "pose": "notice", "location": [1.45, -3.70, 3.82], "scale": [0.94, 0.94, 0.94], "tilt_z": -3},
+    {"frame": 16, "pose": "notice", "location": [1.48, -3.70, 3.70], "scale": [1.03, 1.03, 0.91], "tilt_z": 5},
+    {"frame": 28, "pose": "anticipate", "location": [1.52, -3.70, 3.93], "scale": [0.92, 0.92, 1.08], "tilt_z": -4},
+    {"frame": 42, "pose": "fall", "location": [1.48, -3.45, 3.48], "scale": [0.97, 0.97, 1.02], "tilt_z": 7},
+    {"frame": 70, "pose": "fall", "location": [1.25, -3.15, 1.85], "scale": [0.91, 0.91, 1.10], "tilt_z": -10},
+    {"frame": 98, "pose": "reach", "location": [0.95, -2.90, 0.05], "scale": [0.88, 0.88, 1.12], "tilt_z": 8},
+    {"frame": 124, "pose": "fall", "location": [0.70, -2.65, -1.75], "scale": [0.92, 0.92, 1.06], "tilt_z": -7},
+    {"frame": 144, "pose": "reach", "location": [0.55, -2.45, -3.05], "scale": [1.00, 1.00, 0.98], "tilt_z": 4}
+  ],
+  "camera": [
+    {"frame": 1, "location": [6.0, -11.0, 5.0], "target": [0.0, 0.0, 0.5], "ortho_scale": 8.7},
+    {"frame": 42, "location": [5.1, -9.7, 4.4], "target": [0.0, 0.0, 0.3], "ortho_scale": 7.7},
+    {"frame": 98, "location": [3.8, -8.2, 2.3], "target": [0.0, 0.0, -0.2], "ortho_scale": 6.5},
+    {"frame": 144, "location": [3.0, -7.2, 0.8], "target": [0.0, 0.0, -1.4], "ortho_scale": 6.0}
+  ],
+  "render": {
+    "width": 540,
+    "height": 960,
+    "fps": 24,
+    "frames": 144,
+    "output_frames": "renders/performance_preview_v44/frames",
+    "output_blend": "renders/performance_preview_v44/EP_056_performance_v44.blend"
+  }
+}

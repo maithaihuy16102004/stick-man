@@ -1,0 +1,523 @@
+{
+  "auto_generate_assets": true,
+  "character_render_mode": "DISABLED",
+  "render_pipeline": "NASA_MAP_ONLY",
+  "content_style": {
+    "tone": "comedy",
+    "distribution": "viral_short",
+    "pacing": "fast",
+    "reaction_emphasis": true,
+    "meme_timing": true
+  },
+  "scene": {
+    "map_layer": {
+      "shots": {
+        "SHOT_01": {
+          "projection": "globe",
+          "center_lon": 115.0,
+          "center_lat": -2.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 70.0,
+            "lon_max": 160.0,
+            "lat_min": -40.0,
+            "lat_max": 35.0
+          },
+          "framing_end": {
+            "lon_min": 99.25,
+            "lon_max": 146.55,
+            "lat_min": -13.25,
+            "lat_max": 8.25
+          },
+          "camera_motion": "hook_zoom",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 0.0,
+              "action": "earth_reveal",
+              "target": "Indonesia globe",
+              "duration": 1.5
+            },
+            {
+              "at": 1.6,
+              "action": "fly_to",
+              "target": "Indonesia",
+              "duration": 3.4
+            }
+          ],
+          "globe_radius_start": 0.34,
+          "globe_radius_end": 1.05,
+          "center_lon_start": 23.0,
+          "center_lon_end": 115.0,
+          "center_lat_start": -20.0,
+          "center_lat_end": -2.0,
+          "globe_to_map_start": 0.22999999999999998,
+          "globe_to_map_end": 0.31399999999999995
+        },
+        "SHOT_02": {
+          "projection": "equirectangular",
+          "center_lon": 106.8456,
+          "center_lat": -6.2088,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 95.0,
+            "lon_max": 120.0,
+            "lat_min": -14.0,
+            "lat_max": 4.0
+          },
+          "framing_end": {
+            "lon_min": 105.51,
+            "lon_max": 121.49,
+            "lat_min": -13.459999999999999,
+            "lat_max": 3.459999999999999
+          },
+          "camera_motion": "pan",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 5.0,
+              "action": "pan",
+              "target": "Jakarta",
+              "duration": 5.0
+            }
+          ]
+        },
+        "SHOT_03": {
+          "projection": "equirectangular",
+          "center_lon": 120.0,
+          "center_lat": -3.0,
+          "globe_radius": 0.41,
+          "framing_start": {
+            "lon_min": 95.0,
+            "lon_max": 145.0,
+            "lat_min": -12.0,
+            "lat_max": 6.0
+          },
+          "framing_end": {
+            "lon_min": 72.75,
+            "lon_max": 167.25,
+            "lat_min": -32.525000000000006,
+            "lat_max": 25.525000000000002
+          },
+          "camera_motion": "pull_out",
+          "panel": {
+            "fullscreen": true
+          },
+          "director_camera_events": [
+            {
+              "at": 10.0,
+              "action": "match_cut",
+              "target": "Indonesia map view",
+              "duration": 1.0
+            },
+            {
+              "at": 11.0,
+              "action": "pull_back",
+              "target": "Full archipelago",
+              "duration": 4.0
+            }
+          ]
+        }
+      },
+      "markers": [
+        {
+          "id": "gemini_focal_shot_01",
+          "label": "Indonesia",
+          "lon": 113.9213,
+          "lat": -0.7893,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_02",
+          "label": "Jakarta",
+          "lon": 106.8456,
+          "lat": -6.2088,
+          "visible_shots": [
+            "SHOT_02"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "gemini_focal_shot_03",
+          "label": "Ring of Fire",
+          "lon": 120.0,
+          "lat": -3.0,
+          "visible_shots": [
+            "SHOT_03"
+          ],
+          "color": [
+            255,
+            206,
+            66
+          ],
+          "label_color": [
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "layout": "fullscreen_9_16",
+      "grade": {
+        "saturation": 0.94,
+        "contrast": 1.18,
+        "brightness": 0.88
+      },
+      "countries": [
+        {
+          "name": "Indonesia",
+          "color": [
+            179,
+            193,
+            132
+          ],
+          "alpha": 74,
+          "border_color": [
+            255,
+            236,
+            172
+          ],
+          "border_alpha": 245,
+          "border_width": 4,
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.32,
+          "reveal_end": 0.72,
+          "border_reveal": true,
+          "fill_reveal": false
+        }
+      ],
+      "measurements": [
+        {
+          "id": "measure_001",
+          "country": "Indonesia",
+          "label": "5.000 KM",
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.6,
+          "reveal_end": 0.98,
+          "color": [
+            255,
+            214,
+            76
+          ],
+          "line_width": 5
+        },
+        {
+          "id": "measure_002",
+          "country": "Indonesia",
+          "label": "5.000 KM",
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.6,
+          "reveal_end": 0.98,
+          "color": [
+            255,
+            214,
+            76
+          ],
+          "line_width": 5
+        },
+        {
+          "id": "measure_003",
+          "country": "Indonesia",
+          "label": "5.000 KM",
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.6,
+          "reveal_end": 0.98,
+          "color": [
+            255,
+            214,
+            76
+          ],
+          "line_width": 5
+        },
+        {
+          "id": "measure_004",
+          "country": "Indonesia",
+          "label": "5.000 KM",
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.6,
+          "reveal_end": 0.98,
+          "color": [
+            255,
+            214,
+            76
+          ],
+          "line_width": 5
+        },
+        {
+          "id": "measure_005",
+          "country": "Indonesia",
+          "label": "5.000 KM",
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.6,
+          "reveal_end": 0.98,
+          "color": [
+            255,
+            214,
+            76
+          ],
+          "line_width": 5
+        },
+        {
+          "id": "measure_006",
+          "country": "Indonesia",
+          "label": "5.000 KM",
+          "visible_shots": [
+            "SHOT_01"
+          ],
+          "reveal_shot": "SHOT_01",
+          "reveal_start": 0.6,
+          "reveal_end": 0.98,
+          "color": [
+            255,
+            214,
+            76
+          ],
+          "line_width": 5
+        }
+      ],
+      "render_size": [
+        1080,
+        1920
+      ]
+    }
+  },
+  "map_direction_plan": {
+    "schema_version": 2,
+    "script_sha256": "0fb7a81adfb8088e575b90cebd5210b3a8c2955e5688b6ea3229729575fa6c14",
+    "provider": "Google Gemini API",
+    "planning_model": "gemini-3.5-flash-lite",
+    "shots": {
+      "SHOT_01": {
+        "projection": "globe",
+        "center_lon": 115.0,
+        "center_lat": -2.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 70.0,
+          "lon_max": 160.0,
+          "lat_min": -40.0,
+          "lat_max": 35.0
+        },
+        "framing_end": {
+          "lon_min": 90.0,
+          "lon_max": 145.0,
+          "lat_min": -15.0,
+          "lat_max": 10.0
+        },
+        "camera_motion": "hook_zoom",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_02": {
+        "projection": "equirectangular",
+        "center_lon": 106.8456,
+        "center_lat": -6.2088,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 95.0,
+          "lon_max": 120.0,
+          "lat_min": -14.0,
+          "lat_max": 4.0
+        },
+        "framing_end": {
+          "lon_min": 98.0,
+          "lon_max": 115.0,
+          "lat_min": -14.0,
+          "lat_max": 4.0
+        },
+        "camera_motion": "pan",
+        "panel": {
+          "fullscreen": true
+        }
+      },
+      "SHOT_03": {
+        "projection": "equirectangular",
+        "center_lon": 120.0,
+        "center_lat": -3.0,
+        "globe_radius": 0.41,
+        "framing_start": {
+          "lon_min": 95.0,
+          "lon_max": 145.0,
+          "lat_min": -12.0,
+          "lat_max": 6.0
+        },
+        "framing_end": {
+          "lon_min": 85.0,
+          "lon_max": 155.0,
+          "lat_min": -25.0,
+          "lat_max": 18.0
+        },
+        "camera_motion": "pull_out",
+        "panel": {
+          "fullscreen": true
+        }
+      }
+    },
+    "markers": [
+      {
+        "id": "gemini_focal_shot_01",
+        "label": "Indonesia",
+        "lon": 113.9213,
+        "lat": -0.7893,
+        "visible_shots": [
+          "SHOT_01"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_02",
+        "label": "Jakarta",
+        "lon": 106.8456,
+        "lat": -6.2088,
+        "visible_shots": [
+          "SHOT_02"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "id": "gemini_focal_shot_03",
+        "label": "Ring of Fire",
+        "lon": 120.0,
+        "lat": -3.0,
+        "visible_shots": [
+          "SHOT_03"
+        ],
+        "color": [
+          255,
+          206,
+          66
+        ],
+        "label_color": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "fact_policy": "camera framing only; sourced geometry required for historical/military claims"
+  },
+  "overlays": {
+    "SHOT_01": [],
+    "SHOT_02": [],
+    "SHOT_03": [
+      {
+        "type": "kinetic_headline",
+        "text": "Vành đai lửa",
+        "accent_words": [
+          2
+        ],
+        "delay": 0.4,
+        "end": 0.98,
+        "reveal": 0.144,
+        "easing": "back",
+        "mask": "wipe",
+        "stagger": 0.0
+      }
+    ]
+  },
+  "shot_sfx": {
+    "SHOT_01": [
+      "riser_short",
+      "whoosh_transition"
+    ],
+    "SHOT_02": [
+      "pop_ui"
+    ],
+    "SHOT_03": [
+      "pop_ui",
+      "impact_low"
+    ]
+  },
+  "shot_editorial": {
+    "SHOT_02": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    },
+    "SHOT_03": {
+      "transition_in": {
+        "kind": "match_cut",
+        "duration_sec": 0.38,
+        "direction": 1,
+        "audio_cut": "l_cut"
+      }
+    }
+  },
+  "editorial_auto": false,
+  "allow_automatic_memes": false,
+  "audio": {
+    "bgm": "audio/bgm_documentary_original.wav",
+    "bgm_gain_db": -23.0
+  },
+  "ai_production": {
+    "engine_version": "7.3.0",
+    "director_plan_sha256": "aec5564ce9ec827d3c192f5f8ec514a7fbd2c02b6f9d9147d705e5c42eb685a9",
+    "research_report_sha256": "a08f7c677fb58486f3a29e0b895a5d3386a5c5e5b613a84ac415907af859439e",
+    "compiled_at": "2026-11-29T15:23:59.618018+00:00"
+  }
+}
