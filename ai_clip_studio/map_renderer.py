@@ -56,6 +56,7 @@ projection.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -66,6 +67,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 from ai_clip_studio.topdown_military_assets import TOPDOWN_DESIGNS, render_topdown_asset
+from engine.content_visual_rules import resolve_route_style
 from engine.map_geometry import equipment_motion_state
 
 
@@ -175,6 +177,35 @@ def load_dataset(dataset_ref: str | None = None,
     return _load_json_cached(absolute, os.stat(absolute).st_mtime_ns)
 
 
+# VEBAY 8.5 fix round 2 (P2): per-country boundary polygon checksums for
+# the QA manifest — lets an automated check verify the flag mask was built
+# from the exact sourced polygon (recompute from the GeoJSON and compare
+# with the report's boundary_polygon_sha256). Cached per (dataset, country)
+# so the per-frame cost is a dict lookup.
+_POLYGON_CHECKSUM_CACHE: dict = {}
+
+
+def _boundary_polygon_checksum(dataset_path: str, adm0_a3: str,
+                               geometry: dict) -> tuple[str, int, int]:
+    """Return (sha256, ring_count, vertex_count) of a country's canonical
+    boundary polygon coordinates. The checksum covers the raw source
+    coordinates (not the screen projection), so it is stable across
+    framings and renders."""
+    key = (os.path.abspath(dataset_path or ""), str(adm0_a3 or "").upper())
+    cached = _POLYGON_CHECKSUM_CACHE.get(key)
+    if cached is None:
+        canonical = json.dumps(geometry.get("coordinates", []),
+                               sort_keys=True, separators=(",", ":")).encode("utf-8")
+        rings = 0
+        vertices = 0
+        for exterior, holes in _iter_rings(geometry):
+            rings += 1 + len(holes)
+            vertices += len(exterior) + sum(len(hole) for hole in holes)
+        cached = (hashlib.sha256(canonical).hexdigest(), rings, vertices)
+        _POLYGON_CHECKSUM_CACHE[key] = cached
+    return cached
+
+
 def _iter_rings(geometry: dict):
     """Yield (exterior_ring, holes) for Polygon/MultiPolygon."""
     gtype = geometry.get("type")
@@ -261,37 +292,36 @@ def _draw_glass_marker(canvas: Image.Image, x: float, y: float, marker: dict,
                        size: tuple[int, int], *, opacity: float = 1.0,
                        font: ImageFont.ImageFont | None = None,
                        subfont: ImageFont.ImageFont | None = None,
-                       ground_tilt: bool = False) -> tuple[float, float, str]:
-    """Render a modern glassmorphic floating marker card with ground radar pulse."""
+                       ground_tilt: bool = False,
+                       avoid_boxes: list | None = None) -> tuple[float, float, float, float, str]:
+    """Render a modern glassmorphic floating marker card.
+
+    VEBAY 8.5/9.0 fix (missile round): NO radar/pulse rings — the old
+    expanding ring read as sonar and the audit wants it gone; the pin +
+    stem + card carry the marker. ``avoid_boxes`` (screen rects, e.g. flag
+    emblems) flips the card below the pin instead of covering the box.
+    Returns (cx0, cy0, cx1, cy1, title) — the card rect, or a degenerate
+    rect at the pin when no card is drawn.
+    """
     opacity = max(0.0, min(1.0, float(opacity)))
     if opacity <= 0.01:
-        return x, y, ""
+        return x, y, x, y, ""
 
     reveal = max(0.0, min(1.0, float(marker.get("reveal_t", 1.0))))
     pin_t = _smooth((reveal - 0.10) / 0.50) if reveal < 1.0 else 1.0
     label_t = _smooth((reveal - 0.45) / 0.45) if reveal < 1.0 else 1.0
     current_opacity = opacity * pin_t
     if current_opacity <= 0.01:
-        return x, y, ""
+        return x, y, x, y, ""
 
     color = tuple(marker.get("color", (56, 189, 248)))[:3]
-    pulse = float(marker.get("pulse_phase", 0.0)) % 1.0
 
     overlay = Image.new("RGBA", size, (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
 
-    # 1. Ground radar pulse rings
-    base_r = max(14, size[1] // 55)
-    tilt_ratio = 0.45 if ground_tilt else 1.0
-    for i in range(2):
-        phase = (pulse + i * 0.42) % 1.0
-        r = base_r * (0.8 + 2.1 * phase)
-        alpha = int(180 * (1.0 - phase) * current_opacity)
-        d.ellipse([x - r, y - r * tilt_ratio, x + r, y + r * tilt_ratio],
-                  outline=color + (alpha,), width=max(1, size[1] // 600))
-
-    # Core anchor dot
+    # Core anchor dot (no pulse ring — see docstring).
     dot_r = max(3, size[1] // 240)
+    tilt_ratio = 0.45 if ground_tilt else 1.0
     d.ellipse([x - dot_r, y - dot_r * tilt_ratio, x + dot_r, y + dot_r * tilt_ratio],
               fill=color + (round(255 * current_opacity),),
               outline=(255, 255, 255, round(240 * current_opacity)),
@@ -310,12 +340,12 @@ def _draw_glass_marker(canvas: Image.Image, x: float, y: float, marker: dict,
     subtitle = str(marker.get("subtitle", "")).strip()
     if not title:
         canvas.alpha_composite(overlay)
-        return x, y, ""
+        return x, y, x, y, ""
 
     card_opacity = current_opacity * label_t
     if card_opacity <= 0.02:
         canvas.alpha_composite(overlay)
-        return x, y, title
+        return x, y, x, y, title
 
     if font is None:
         font = _load_font(max(18, size[0] // 26), bold=True)
@@ -345,6 +375,19 @@ def _draw_glass_marker(canvas: Image.Image, x: float, y: float, marker: dict,
     cy0 = min(max(cy0, 12.0), max(12.0, size[1] - card_h - 12.0))
     cx1 = cx0 + card_w
     cy1 = cy0 + card_h
+    # VEBAY 8.5/9.0 fix (GPT audit P0-4, minimal smart layout): if the
+    # card covers an avoid box (flag emblem), flip it below the pin once.
+    # Best effort — if it still overlaps after the flip, keep it (the pin
+    # anchor matters more than a perfect miss).
+    if avoid_boxes:
+        def _hits(bx0, by0, bx1, by1):
+            return any(bx0 < b[2] + 6 and bx1 > b[0] - 6
+                       and by0 < b[3] + 6 and by1 > b[1] - 6
+                       for b in avoid_boxes if len(b) == 4)
+        if _hits(cx0, cy0, cx1, cy1) and cy1 <= y:
+            cy0 = y + 10
+            cy0 = min(cy0, max(12.0, size[1] - card_h - 12.0))
+            cy1 = cy0 + card_h
 
     shadow = Image.new("RGBA", size, (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
@@ -378,7 +421,7 @@ def _draw_glass_marker(canvas: Image.Image, x: float, y: float, marker: dict,
 
     canvas.alpha_composite(shadow)
     canvas.alpha_composite(overlay)
-    return cx0, cy0, title
+    return cx0, cy0, cx1, cy1, title
 
 
 def _draw_map_label(draw, x, y, text, font, label_color, size, *, anchor=None, opacity=1.0):
@@ -603,6 +646,141 @@ def _route_points_up_to(points, t: float):
     return out
 
 
+def _smooth_inverse(value: float) -> float:
+    """Invert _smooth (smoothstep) by bisection; used to recover the raw
+    shot-local clock from an already-eased reveal progress."""
+    value = max(0.0, min(1.0, float(value)))
+    low, high = 0.0, 1.0
+    for _ in range(40):
+        mid = (low + high) / 2.0
+        if _smooth(mid) < value:
+            low = mid
+        else:
+            high = mid
+    return (low + high) / 2.0
+
+
+def _absolute_reveal_progress(route: dict, base_progress: float) -> float:
+    """Route reveal in absolute seconds (Vary §4.3: 2-6 s, independent of
+    shot length), resolved from ``reveal_seconds`` on the route.
+
+    Two ways to supply the clock; both are generic, no episode data:
+    * ``timeline_sync`` = {"t": elapsed seconds in the reveal shot,
+      "duration": shot seconds} -> progress = smooth(elapsed / reveal_seconds)
+    * ``shot_seconds`` (total shot length) -> the shot-local clock is
+      recovered by inverting the already-eased ``base_progress`` (exact
+      when reveal_start=0 / reveal_end=1, approximate otherwise).
+    Without either clock the fractional ``base_progress`` is kept, so
+    older timelines render unchanged.
+    """
+    seconds = route.get("reveal_seconds")
+    if seconds is None:
+        return base_progress
+    seconds = max(0.1, float(seconds))
+    sync = route.get("timeline_sync") or {}
+    if sync.get("duration"):
+        elapsed = float(sync.get("t") or 0)
+        return _smooth(elapsed / seconds)
+    shot_seconds = route.get("shot_seconds")
+    if shot_seconds:
+        local_t = _smooth_inverse(base_progress)
+        return _smooth(local_t * float(shot_seconds) / seconds)
+    return base_progress
+
+
+def _heatmap_color(progress: float) -> tuple[int, int, int]:
+    """Choropleth ramp yellow -> orange -> red (Vary §5.2 heatmap).
+
+    Measured Vary heat red is ≈ #821611; the ramp runs through orange so
+    a mid-progress frame reads as warming, not as a hard colour swap.
+    """
+    t = max(0.0, min(1.0, float(progress)))
+    stops = ((250, 202, 60), (240, 120, 40), (150, 32, 22))
+    if t < 0.5:
+        a, b, f = stops[0], stops[1], t / 0.5
+    else:
+        a, b, f = stops[1], stops[2], (t - 0.5) / 0.5
+    return tuple(round(a[i] + (b[i] - a[i]) * f) for i in range(3))
+
+
+def _feather_wipe_mask(mask: Image.Image, reveal: float, feather_px: int) -> Image.Image:
+    """Soften the right edge of a left-to-right reveal wipe.
+
+    ``reveal`` in [0,1] is eased by the caller. Pixels left of the wipe
+    edge stay fully visible, pixels right of it are hidden, and a band
+    ``feather_px`` wide fades linearly between the two — no hard cut
+    line across a flag or a territory fill.
+    """
+    reveal = max(0.0, min(1.0, float(reveal)))
+    if reveal >= 1.0:
+        return mask
+    bbox = mask.getbbox()
+    if not bbox:
+        return mask
+    left, _top, right, _bottom = bbox
+    edge = left + (right - left) * reveal
+    feather = max(1.0, float(feather_px))
+    arr = np.asarray(mask, dtype=np.float32) / 255.0
+    xs = np.arange(mask.width, dtype=np.float32)[None, :]
+    ramp = np.clip((edge + feather / 2.0 - xs) / feather, 0.0, 1.0)
+    return Image.fromarray(np.uint8(np.clip(arr * ramp, 0.0, 1.0) * 255))
+
+
+def _draw_route_icon(layer: Image.Image, point: tuple[float, float],
+                     angle_deg: float, kind: str, size_px: int,
+                     color: tuple) -> None:
+    """Draw a simple procedural pictogram travelling along a route.
+
+    Kinds are flat pictograms drawn here in code (aircraft reuses the
+    existing silhouette; ship / vehicle / pin are drawn below) — no
+    downloaded asset, so no licence question, and no clip-art military
+    vehicle is ever used. ``angle_deg`` is the route tangent in screen
+    coordinates (x right, y down); the icon points along it.
+    """
+    kind = str(kind or "").lower()
+    size_px = max(12, int(size_px))
+    if kind == "aircraft":
+        icon = _vehicle_icon("aircraft", max(10, size_px // 2), color)
+    elif kind == "ship":
+        canvas = Image.new("RGBA", (size_px * 3, size_px * 3), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(canvas, "RGBA")
+        c, s = size_px * 1.5, float(size_px)
+        ink = color + (255,)
+        draw.polygon([(c - s * 1.05, c + s * .18), (c + s * 1.05, c + s * .18),
+                      (c + s * .72, c + s * .62), (c - s * .72, c + s * .62)], fill=ink)
+        draw.rectangle((c - s * .12, c - s * .55, c + s * .12, c + s * .18), fill=ink)
+        draw.polygon([(c + s * .12, c - s * .55), (c + s * .62, c - s * .05),
+                      (c + s * .12, c - s * .05)], fill=ink)
+        draw.ellipse((c - s * .18, c - s * .72, c + s * .18, c - s * .36), fill=ink)
+        icon = canvas
+    elif kind == "vehicle":
+        canvas = Image.new("RGBA", (size_px * 3, size_px * 3), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(canvas, "RGBA")
+        c, s = size_px * 1.5, float(size_px)
+        ink = color + (255,)
+        draw.rounded_rectangle((c - s * .95, c - s * .30, c + s * .95, c + s * .30),
+                               radius=s * .22, fill=ink)
+        draw.polygon([(c - s * .45, c - s * .30), (c - s * .25, c - s * .72),
+                      (c + s * .45, c - s * .72), (c + s * .62, c - s * .30)], fill=ink)
+        for wx in (-s * .55, s * .55):
+            draw.ellipse((c + wx - s * .22, c + s * .18, c + wx + s * .22, c + s * .62),
+                         fill=(8, 12, 18, 255), outline=(255, 255, 255, 220), width=1)
+        icon = canvas
+    else:  # pin
+        canvas = Image.new("RGBA", (size_px * 3, size_px * 3), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(canvas, "RGBA")
+        c, s = size_px * 1.5, float(size_px)
+        draw.ellipse((c - s * .5, c - s * .95, c + s * .5, c + s * .05),
+                     fill=color + (255,), outline=(255, 255, 255, 240), width=max(2, size_px // 8))
+        draw.ellipse((c - s * .18, c - s * .63, c + s * .18, c - s * .27), fill=(255, 255, 255, 255))
+        draw.polygon([(c - s * .28, c - s * .05), (c + s * .28, c - s * .05), (c, c + s * .55)],
+                     fill=color + (255,))
+        icon = canvas
+    icon = icon.rotate(-float(angle_deg), Image.Resampling.BICUBIC, expand=True)
+    layer.alpha_composite(icon, (round(point[0] - icon.width / 2),
+                                 round(point[1] - icon.height / 2)))
+
+
 def _catmull_rom_route(points, samples_per_segment: int = 18):
     """Return a smooth route while preserving every supplied waypoint.
 
@@ -781,6 +959,68 @@ def _point_on_polyline(points: list[tuple[float, float]], fraction: float) -> tu
     return points[-1]
 
 
+def _visible_route_head(points: list[tuple[float, float]], size: tuple[int, int],
+                        radius: float) -> tuple[float, float] | None:
+    """Where to draw the route head marker so it stays visible.
+
+    The reveal head is points[-1] of the travelled polyline, but the
+    camera framing and the route reveal run on different clocks, so the
+    head can travel past the edge of the visible window while the red
+    line is still on screen: PIL clips the line to the canvas, while
+    a marker drawn fully off-canvas is simply invisible (GPT audit
+    round 6, P1 — missile clip: head missing 3.50-4.30s while the red
+    line stayed visible; the head's longitude was west of the framing's
+    lon_min for f210-f258).
+
+    When the true head is off-canvas, anchor the marker at the last
+    point where the travelled line exits the frame, nudged back along
+    the line by ``radius`` so the whole dot stays visible and its
+    centre stays on the route. Returns None when no travelled point
+    is on screen at all (there is nothing to attach the marker to).
+    """
+    width, height = float(size[0]), float(size[1])
+    if not points:
+        return None
+    head = points[-1]
+    if 0.0 <= head[0] < width and 0.0 <= head[1] < height:
+        return (min(max(head[0], radius), width - radius),
+                min(max(head[1], radius), height - radius))
+    # Walk back from the head to the last on-screen vertex; the segment
+    # after it is the one that exits the frame.
+    inside = None
+    for index in range(len(points) - 2, -1, -1):
+        x, y = points[index]
+        if 0.0 <= x < width and 0.0 <= y < height:
+            inside = index
+            break
+    if inside is None:
+        return None
+    ax, ay = points[inside]
+    bx, by = points[inside + 1]
+    dx, dy = bx - ax, by - ay
+    # Parametric exit: smallest t in (0, 1] where the segment leaves
+    # the canvas rect.
+    t_exit = 1.0
+    if dx > 0:
+        t_exit = min(t_exit, (width - ax) / dx)
+    elif dx < 0:
+        t_exit = min(t_exit, (0.0 - ax) / dx)
+    if dy > 0:
+        t_exit = min(t_exit, (height - ay) / dy)
+    elif dy < 0:
+        t_exit = min(t_exit, (0.0 - ay) / dy)
+    t_exit = max(0.0, min(1.0, t_exit))
+    ex, ey = ax + dx * t_exit, ay + dy * t_exit
+    # Nudge back along the segment (toward the inside vertex) by radius
+    # so the full dot is visible and its centre stays on the line.
+    length = math.hypot(dx, dy)
+    if length > 1e-9:
+        ex -= dx / length * radius
+        ey -= dy / length * radius
+    return (min(max(ex, radius), width - radius),
+            min(max(ey, radius), height - radius))
+
+
 def _draw_route_endpoint(draw: ImageDraw.ImageDraw, point: tuple[float, float], label: str,
                          color: tuple, width: int, size: tuple[int, int], *, end: bool,
                          label_offset: tuple[float, float] = (0.0, 0.0),
@@ -854,6 +1094,21 @@ def _geometry_intersects_framing(geometry: dict, framing: dict) -> bool:
     return False
 
 
+# VEBAY 8.5/9.0 fix (GPT audit P1(f)): event reticle (expanding rings +
+# crosshair rays) is suppressed for non-movement content — a soft dot
+# only. Movement/conflict content (history, war, transport, migration,
+# flow) keeps the reticle; a missing content_type keeps it too
+# (backward compatible).
+EVENT_RETICLE_OFF_TYPES = frozenset({"area_comparison", "discovery"})
+
+
+# VEBAY 8.5/9.0 fix (GPT audit P0-2, missile round): default effective
+# opacity for mode "fill" — the flag covers the whole polygon at this
+# alpha so the satellite map stays visible through it (9.0 §7: "opacity
+# phù hợp"). 110/255 ~ 43%. Explicit flag_fill_alpha in the episode wins.
+FLAG_FILL_ALPHA_DEFAULT = 110
+
+
 def _draw_country_layer(canvas: Image.Image, spec: dict, framing: dict,
                         size: tuple[int, int]) -> list[dict]:
     """Draw sourced country polygons above NASA imagery.
@@ -924,7 +1179,22 @@ def _draw_country_layer(canvas: Image.Image, spec: dict, framing: dict,
         reveal = max(0.0, min(1.0, float(style.get("flag_reveal_t", 1.0))))
         fill_reveal = max(0.0, min(1.0, float(style.get("fill_reveal_t", 1.0))))
         border_reveal = max(0.0, min(1.0, float(style.get("border_reveal_t", 1.0))))
+        # VEBAY 8.5 W-C: feather width for reveal wipes (fill + flag).
+        feather_px = max(6, size[0] // 72)
+        # VEBAY 8.5 W-C (P1-9): heatmap ramp — the fill colour itself
+        # travels yellow -> orange -> red with progress, for a dynamic
+        # choropleth. heat_progress_t defaults to the fill reveal.
+        if style.get("heatmap_ramp"):
+            fill = _heatmap_color(float(style.get("heat_progress_t", fill_reveal)))
         flag_drawn = False
+        flag_box = None
+        flag_emblem_box = None
+        flag_scale_mode = None
+        # VEBAY 8.5 fix round 3 (P1): auto alpha-mask check fields, filled
+        # in the flag branch below; None/0 when no flag is drawn.
+        flag_alpha_pixels = 0
+        flag_outside_polygon_pixels = 0
+        flag_mask_iou = None
         if style and feature_mask.getbbox() and reveal > 0:
             focus_dim = int(style.get("focus_dim_alpha", 0))
             if focus_dim > 0:
@@ -942,25 +1212,43 @@ def _draw_country_layer(canvas: Image.Image, spec: dict, framing: dict,
                 with Image.open(flag_path) as opened:
                     flag = opened.convert("RGBA")
                 box_w, box_h = max(1, right - left), max(1, bottom - top)
-                # A solid national tint owns the whole territory. The official
-                # flag is then fitted without distortion inside the polygon's
-                # bounds; using cover here made emblems enormous on tall or
-                # narrow countries.
-                fill_mask = feature_mask.copy()
-                if fill_reveal < 1:
-                    left, top, right, bottom = feature_mask.getbbox()
-                    edge = left + round((right - left) * fill_reveal)
-                    ImageDraw.Draw(fill_mask).rectangle((edge, top, right, bottom), fill=0)
+                # A solid national tint owns the whole territory under the
+                # flag. VEBAY 8.5 W-C: territory fill reveals with an eased,
+                # feathered wipe (same rhythm as the border reveal below),
+                # not a hard vertical cut.
+                fill_mask = _feather_wipe_mask(feature_mask.copy(), _smooth(fill_reveal), feather_px)
                 color_layer = Image.new("RGBA", size, fill + (alpha,))
                 color_layer.putalpha(fill_mask.point(lambda value: round(value * alpha / 255)))
                 layer.alpha_composite(color_layer)
-                scale_mode = str(style.get("flag_scale_mode", "contain"))
-                scale = (min(box_w / flag.width, box_h / flag.height)
-                         if scale_mode == "contain" else max(box_w / flag.width, box_h / flag.height))
-                if scale_mode == "contain":
+                # VEBAY 8.5/9.0 fix (GPT audit P0-2, missile round): three
+                # modes. "contain" (old default) fits a small rectangle
+                # inside the polygon bbox (capped 48% w / 22% h) — the
+                # polygon is bigger than the flag on every side, so the
+                # polygon mask never bites and the flag reads as a floating
+                # rectangle. "cover" fills the polygon but at full alpha it
+                # hides the satellite map and blows the emblem up. "fill"
+                # (new default, emitted by the compiler) keeps cover
+                # geometry — edges ARE the polygon border — at a reduced
+                # opacity (FLAG_FILL_ALPHA_DEFAULT), so the flag is a
+                # territory watermark: clipped to the polygon, recognisable,
+                # map still visible. All modes keep the 2:1 (or source)
+                # aspect — never distorted. Explicit flag_fill_alpha wins.
+                scale_mode = str(style.get("flag_scale_mode", "fill"))
+                if scale_mode == "fill":
+                    scale = max(box_w / flag.width, box_h / flag.height)
+                    base_alpha = int(style.get("flag_fill_alpha", 0) or 0)
+                    if base_alpha <= 0:
+                        base_alpha = min(int(style.get("flag_alpha", 168)),
+                                         FLAG_FILL_ALPHA_DEFAULT)
+                elif scale_mode == "contain":
+                    scale = min(box_w / flag.width, box_h / flag.height)
                     scale = min(scale,
                                 size[0] * float(style.get("flag_max_width_ratio", .48)) / flag.width,
                                 size[1] * float(style.get("flag_max_height_ratio", .22)) / flag.height)
+                    base_alpha = int(style.get("flag_alpha", 168))
+                else:  # "cover" — explicit opt-in, unchanged behaviour.
+                    scale = max(box_w / flag.width, box_h / flag.height)
+                    base_alpha = int(style.get("flag_alpha", 168))
                 fitted = flag.resize((max(1, round(flag.width * scale)),
                                       max(1, round(flag.height * scale))),
                                      Image.Resampling.LANCZOS)
@@ -974,24 +1262,53 @@ def _draw_country_layer(canvas: Image.Image, spec: dict, framing: dict,
                     fitted = fitted.crop((fx, fy, fx + box_w, fy + box_h))
                     paste_x, paste_y = left, top
                 flag_layer.paste(fitted, (paste_x, paste_y))
-                reveal_mask = feature_mask.copy()
-                if reveal < 1:
-                    reveal_edge = left + round((right - left) * reveal)
-                    ImageDraw.Draw(reveal_mask).rectangle(
-                        (reveal_edge, top, right, bottom), fill=0)
-                opacity = int(style.get("flag_alpha", 168))
+                # Screen rect the flag occupies (for smart layout: marker
+                # cards and number cards must not sit on it). For fill /
+                # cover the flag spans the whole polygon bbox; the emblem
+                # (star / disk) lives near the centre, so layout avoids
+                # the central 50% x 50% of the bbox instead of the whole
+                # territory — a card next to the capital pin can still sit
+                # on the flag's edge tint, but never on the emblem.
+                if scale_mode == "contain":
+                    flag_box = [paste_x, paste_y,
+                                paste_x + fitted.width, paste_y + fitted.height]
+                    flag_emblem_box = list(flag_box)
+                else:
+                    flag_box = [left, top, right, bottom]
+                    flag_emblem_box = [left + box_w * 0.25, top + box_h * 0.25,
+                                       left + box_w * 0.75, top + box_h * 0.75]
+                flag_scale_mode = scale_mode
+                # VEBAY 8.5 W-C: flag mask reveal — the flag appears
+                # gradually, clipped to the polygon, with a feathered wipe
+                # edge and a fade-in (recognition effect), so the emblem is
+                # never sliced by a hard line or shown at full blast mid-reveal.
+                reveal_mask = _feather_wipe_mask(feature_mask.copy(), _smooth(reveal), feather_px)
+                opacity = int(base_alpha * (0.55 + 0.45 * _smooth(reveal)))
                 mask_array = np.asarray(reveal_mask, dtype=np.float32)
                 flag_alpha = np.asarray(flag_layer.getchannel("A"), dtype=np.float32)
                 combined = np.uint8(mask_array * flag_alpha / 255.0 * opacity / 255.0)
+                # VEBAY 8.5 fix round 3 (P1, GPT audit R3): automatic
+                # alpha-mask check — compare the flag's effective alpha
+                # mask with the sourced polygon mask, so QA verifies per
+                # frame (not by eye) that the flag is clipped to the exact
+                # polygon. coverage = flag pixels / polygon pixels (equals
+                # the reveal fraction mid-reveal, ~1.0 at full reveal);
+                # IoU of the two masks; outside pixels must be 0 (any
+                # feather/wipe leak past the border is caught here).
+                _mask_np = np.asarray(feature_mask)
+                _flag_hit = combined > 8
+                _mask_hit = _mask_np > 0
+                flag_alpha_pixels = int(np.count_nonzero(_flag_hit))
+                flag_outside_polygon_pixels = int(np.count_nonzero(_flag_hit & ~_mask_hit))
+                _union = int(np.count_nonzero(_flag_hit | _mask_hit))
+                flag_mask_iou = round(flag_alpha_pixels / _union, 4) if _union else 0.0
                 flag_layer.putalpha(Image.fromarray(combined))
                 layer.alpha_composite(flag_layer)
                 flag_drawn = True
             else:
-                fill_mask = feature_mask.copy()
-                if fill_reveal < 1:
-                    left, top, right, bottom = feature_mask.getbbox()
-                    edge = left + round((right - left) * fill_reveal)
-                    ImageDraw.Draw(fill_mask).rectangle((edge, top, right, bottom), fill=0)
+                # VEBAY 8.5 W-C: same eased, feathered territory reveal as
+                # the flag branch above — fill and border share one rhythm.
+                fill_mask = _feather_wipe_mask(feature_mask.copy(), _smooth(fill_reveal), feather_px)
                 color_layer = Image.new("RGBA", size, fill + (alpha,))
                 color_layer.putalpha(fill_mask.point(lambda value: round(value * alpha / 255)))
                 layer.alpha_composite(color_layer)
@@ -1000,18 +1317,50 @@ def _draw_country_layer(canvas: Image.Image, spec: dict, framing: dict,
         # clipped flag texture and satellite imagery.
         draw = ImageDraw.Draw(layer, "RGBA")
         for polygon in border_rings:
-            traced = _route_points_up_to(polygon + [polygon[0]], border_reveal)
+            # VEBAY 8.5 W-C (P1-6): border reveal is eased (smoothstep) so
+            # the trace accelerates out of the start instead of jumping,
+            # and a filled country gets a light halo around its border —
+            # Vary §3.3: bright core ~2px + halo 4-8px, warm cream by
+            # default (or green via border_halo_color).
+            traced = _route_points_up_to(polygon + [polygon[0]], _smooth(border_reveal))
             if len(traced) >= 2:
+                if style and style.get("border_halo", True):
+                    halo_color = tuple(style.get("border_halo_color", (250, 222, 160)))
+                    halo_width = border_width + max(4, size[1] // 160)
+                    halo_alpha = int(style.get("border_halo_alpha", 110))
+                    draw.line(traced, fill=halo_color + (halo_alpha,),
+                              width=halo_width, joint="curve")
                 draw.line(traced, fill=border + (border_alpha,),
                           width=border_width, joint="curve")
+        # VEBAY 8.5 fix round 2 (P2): boundary polygon identity + mask size
+        # for the QA manifest — an automated check recomputes the polygon
+        # sha256 from the sourced GeoJSON and compares it with the report,
+        # and verifies the rasterized mask is non-empty and plausible.
+        polygon_sha, ring_count, vertex_count = _boundary_polygon_checksum(
+            dataset_path, props.get("ADM0_A3", ""), geometry)
+        mask_pixels = int(np.count_nonzero(np.asarray(feature_mask))) if style else 0
         rendered.append({
             "name": props.get("NAME_EN", props.get("NAME", props.get("ADMIN", ""))),
             "adm0_a3": props.get("ADM0_A3", ""),
             "filled": bool(style),
             "flag_clipped": flag_drawn,
             "flag_reveal_t": reveal if flag_drawn else None,
+            "flag_scale_mode": flag_scale_mode,
+            "flag_box": flag_box,
+            "flag_emblem_box": flag_emblem_box,
+            "boundary_polygon_sha256": polygon_sha,
+            "boundary_rings": ring_count,
+            "boundary_vertices": vertex_count,
+            "flag_mask_pixels": mask_pixels,
+            "flag_alpha_pixels": flag_alpha_pixels,
+            "flag_mask_coverage": round(flag_alpha_pixels / mask_pixels, 4) if mask_pixels else 0.0,
+            "flag_mask_iou": flag_mask_iou,
+            "flag_outside_polygon_pixels": flag_outside_polygon_pixels,
             "border_reveal_t": round(border_reveal, 4),
             "fill_reveal_t": round(fill_reveal, 4),
+            "border_halo": bool(style and style.get("border_halo", True)),
+            "heatmap_ramp": bool(style.get("heatmap_ramp", False)),
+            "heatmap_color": list(fill) if style.get("heatmap_ramp") else None,
         })
     canvas.alpha_composite(layer)
     return rendered
@@ -1400,6 +1749,199 @@ def _render_nasa_globe(raster_path: str, spec: dict, size: tuple[int, int]) -> I
     return Image.alpha_composite(Image.fromarray(output), atmosphere)
 
 
+def _teal_ocean(image: Image.Image, strength: float) -> Image.Image:
+    """Shift deep ocean toward green-teal without touching land (P0-5).
+
+    Measured on the NASA raster: deep ocean is ~(0,3,19) — near-black navy,
+    so a pure hue shift cannot reach teal. Recolor by a continuous ocean
+    weight: w=1 for blue-dominant water (B>>R and B>G), w=0 for brown land,
+    green vegetation and snow.
+
+    Decided standard (parent, 01/12/2026, missile round): deep sea must
+    measure B-G < 0. The old formula raised BOTH G and B, so even at
+    strength 1.0 the sea stayed B-G = +5 (missile audit). This version
+    raises G and LOWERS B, so the preset 0.6 flips the sign (deep ocean
+    (0,3,20) -> ~(0,25,16), B-G ~ -9; the median-weight ocean pixel
+    (0,0,16) at the adaptive strength -> B-G ~ -2.5 after the vignette).
+    The preset stays 0.6 — only the formula changed. This supersedes the
+    old blue-teal target (9,62,81) and the G/B = 0.77 rule, both of which
+    have B > G.
+    """
+    strength = max(0.0, min(1.0, float(strength)))
+    if strength <= 0:
+        return image
+    arr = np.asarray(image.convert("RGB")).astype(np.float64)
+    red, green, blue = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    weight = (np.clip((blue - red - 4.0) / 14.0, 0.0, 1.0)
+              * np.clip((blue - green - 2.0) / 10.0, 0.0, 1.0))
+    sw = strength * weight
+    arr[:, :, 0] = red * (1.0 - 0.50 * sw)
+    arr[:, :, 1] = green + (blue - green) * 0.65 * sw + 26.0 * sw
+    arr[:, :, 2] = blue * (1.0 - 0.32 * sw)
+    return Image.fromarray(np.clip(np.rint(arr), 0, 255).astype(np.uint8), "RGB")
+
+
+# Green-teal target for the decided B-G < 0 standard (01/12/2026): G/B
+# ~1.36. Raised from 1.19 in fix round 2 (GPT audit R2): the old target
+# left the sea at B-G median -1, so ice-edge / low-weight water and the
+# vignette edge flipped positive (GPT measured +1.0 / +3.0 at 1.5s/2.5s).
+# The tone lift below also amplifies B-G magnitude, so the teal needs
+# this extra margin before it. Supersedes the old blue-teal (9,62,81).
+TEAL_TARGET_RGB = (9, 68, 50)
+
+
+def _ocean_median(image: Image.Image) -> tuple[float, float, float] | None:
+    """Median RGB of confidently-ocean pixels (same blue-dominant weight
+    as _teal_ocean). Returns None when the frame has almost no ocean."""
+    arr = np.asarray(image.convert("RGB")).astype(np.float64)
+    red, green, blue = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    weight = (np.clip((blue - red - 4.0) / 14.0, 0.0, 1.0)
+              * np.clip((blue - green - 2.0) / 10.0, 0.0, 1.0))
+    mask = weight > 0.6
+    if int(mask.sum()) < 100:
+        return None
+    return tuple(float(np.median(arr[:, :, i][mask])) for i in range(3))
+
+
+def _teal_after(median: tuple[float, float, float], strength: float,
+                weight: float = 1.0) -> tuple[float, float, float]:
+    """Simulate _teal_ocean on the median ocean pixel.
+
+    ``weight`` is that pixel's real ocean weight (from the same formula
+    as _teal_ocean) — the old version assumed weight 1, which overstated
+    the effect on the near-black median pixel (0,0,16) (w ~ 0.86) and
+    made the adaptive strength land the sea at B-G = 0 instead of < 0.
+    """
+    red, green, blue = median
+    sw = max(0.0, min(1.0, float(strength))) * max(0.0, min(1.0, float(weight)))
+    return (red * (1.0 - 0.50 * sw),
+            green + (blue - green) * 0.65 * sw + 26.0 * sw,
+            blue * (1.0 - 0.32 * sw))
+
+
+def _adaptive_teal_strength(image: Image.Image, base_strength: float,
+                            target: tuple[int, int, int] = TEAL_TARGET_RGB) -> float:
+    """VEBAY 8.5 W-C: adapt the teal strength to the actual source image.
+
+    A NASA raster starts near-black navy, a tile provider may already be
+    teal. Measure the median ocean pixel, then pick the strength whose
+    simulated result lands closest to the teal target's G/B ratio,
+    staying near the preset when scores tie. Land is never touched —
+    only the strength scalar changes; the per-pixel ocean weight in
+    _teal_ocean still decides what gets recolored, so coastlines and
+    land texture keep full detail. No upscaling, no extra sharpening.
+
+    Floor (01/12/2026, missile round): never adapt below min(base, 0.5).
+    The median pixel flips B-G < 0 at a low strength, but the sea's
+    distribution tail (low-weight dark pixels) needs more — at 0.38 the
+    Moskva framing's sea stayed B-G median +3 (only 28% < 0), at 0.5 it
+    reaches -2 (72% < 0). The decided standard is B-G < 0 for the sea,
+    not just for its median pixel.
+    """
+    base = max(0.0, min(1.0, float(base_strength)))
+    if base <= 0:
+        return 0.0
+    median = _ocean_median(image)
+    if median is None:
+        return base
+    # The median pixel's real ocean weight (same formula as _teal_ocean):
+    # the simulation must use it, not assume weight 1.
+    _mr, _mg, _mb = median
+    median_weight = (max(0.0, min(1.0, (_mb - _mr - 4.0) / 14.0))
+                     * max(0.0, min(1.0, (_mb - _mg - 2.0) / 10.0)))
+    target_ratio = target[1] / max(1.0, float(target[2]))
+    best_s, best_score = base, float("inf")
+    for step in range(101):
+        strength = step / 100.0
+        _r, green, blue = _teal_after(median, strength, median_weight)
+        ratio = green / max(1.0, blue)
+        score = (abs(ratio - target_ratio) * 3.0
+                 + abs(blue - target[2]) / 255.0 * 0.5
+                 + abs(strength - base) * 0.15)
+        if score < best_score:
+            best_s, best_score = strength, score
+    return round(max(best_s, min(base, 0.5)), 3)
+
+
+def _tone_map(image: Image.Image, shadow_lift: float,
+              highlight_top_out: float | None = 215.0,
+              highlight_top_slope: float = 0.85,
+              highlight_top_in: float = 243.0) -> Image.Image:
+    """Gentle dynamic-range compression for the satellite raster (VEBAY
+    8.5 fix round 2, GPT audit R2: frame luma swung 25..130; shoulder
+    redesigned fix round 4, GPT audit R4).
+
+    The January raster runs from near-black Arctic ocean (luma ~12) to
+    clipped-white Greenland ice (~236). Applied to the RASTER only, after
+    the teal grade and before overlays/flags/routes, so overlay colors
+    are untouched. Both operations are multiplicative on RGB, so hue and
+    saturation are preserved and the teal B-G sign set by _teal_ocean is
+    kept (its magnitude grows with the lift — the teal target was raised
+    to give it margin first; see TEAL_TARGET_RGB).
+    - shadow lift: dark pixels are scaled up, factor
+      1 + lift*(1-Y/128)^2 for Y<128 (cap 3x). Near-black ocean (~12)
+      lands ~27 — visible, not a void — without washing out.
+    - highlight shoulder: a MONOTONIC CONVEX power curve above the knee
+      Y=170, out = 170 + A*(Y-170)^p, pinned through (170, 170) and
+      (top_in, top_out) with slope `highlight_top_slope` at top_in.
+      p = slope*span_in/span_out, A = span_out/span_in^p.
+      Defaults (215, 0.85, 243) give p~1.38: slope ~0.3 just above the
+      knee, ~0.6 at Y=200, ~0.82 at Y=236 — local differences in bright
+      ice survive instead of being flattened.
+    WHY NOT A LINEAR SHOULDER (fix round 4, measured on frame 210):
+    the old linear shoulder (comp 0.4) was NOT the main killer — the
+    grade chain before it was. Contrast 1.06 + brightness 1.09 pushed
+    ALL bright ice to pure 255 BEFORE the tone map ran (step-by-step
+    measurement on the frame-210 crop: ROI std 3.06 -> 1.70 after
+    contrast -> 0.00 after brightness, 1 level; the tone map then
+    mapped uniform 255 -> uniform 221, so v3's apparent "texture"
+    std 1.81 was only the vignette gradient, not real detail — GPT
+    round 4 measured the MP4 inner-ice crop at std 0.93, 4 levels).
+    No monotonic curve can recover information destroyed by clipping,
+    so the vary profile now keeps contrast/brightness at 1.0 (see the
+    setdefaults below) and the tone map carries highlight handling.
+    Do NOT re-enable contrast/brightness > 1.0 for vary without
+    re-measuring the inner-ice ROI: the clip returns (the reordered
+    variants with C/B after the tone map re-clipped the ice to 244-255).
+    The convex shoulder alone is also not a free lunch: it is flat just
+    above the knee, so mid snow (Y 180-210, e.g. the Moskva dwell)
+    loses some contrast — measured f0 snow std 17.9 vs 20.0 for the
+    linear shoulder (v3), an acceptable cost for restoring the Arctic
+    inner-ice texture (ROI std 2.8, 20 levels, edge 0.76 vs 0.0/1).
+    (Fix round 3: the pre-round-3 quadratic factor
+    1-comp*((Y-170)/85)^2 peaked at Y~209 and then DECREASED —
+    brighter ice mapped darker — folding the whole Arctic ice texture
+    (Y 200-243) into a flat grey band ~140-150, GPT audit R3 P0 at
+    2.9-4.3s. Never use a non-monotonic curve here. The convex power
+    curve is strictly increasing for A>0, p>0.)
+    """
+    shadow_lift = max(0.0, float(shadow_lift))
+    if shadow_lift <= 0 and highlight_top_out is None:
+        return image
+    arr = np.asarray(image.convert("RGB")).astype(np.float64)
+    y = 0.2126 * arr[:, :, 0] + 0.7152 * arr[:, :, 1] + 0.0722 * arr[:, :, 2]
+    out_y = y.copy()
+    if shadow_lift > 0:
+        lift = np.where(y < 128,
+                        1.0 + shadow_lift * (1.0 - y / 128.0) ** 2, 1.0)
+        lift = np.minimum(lift, 3.0)
+        out_y = np.where(y < 128, y * lift, out_y)
+    if highlight_top_out is not None:
+        knee = 170.0
+        top_in = max(knee + 1.0, float(highlight_top_in))
+        top_out = float(highlight_top_out)
+        slope_top = max(0.05, float(highlight_top_slope))
+        span_in = top_in - knee
+        span_out = max(1.0, top_out - knee)
+        power = min(3.0, max(0.5, slope_top * span_in / span_out))
+        amp = span_out / (span_in ** power)
+        above = np.maximum(y - knee, 0.0)
+        out_y = np.where(y > knee, knee + amp * np.power(above, power), out_y)
+    factor = np.divide(out_y, y, out=np.ones_like(y), where=y > 0)
+    out = np.clip(np.rint(arr * factor[:, :, None]), 0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGB")
+
+
 def _render_nasa_raster(spec: dict, size: tuple[int, int]):
     raster_path = str(spec.get("raster_path", ""))
     raster_image = spec.get("raster_image")
@@ -1441,6 +1983,38 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
             image = _crop_equirectangular(raster_path, framing, size, spec.get("raster_bounds"))
     grade = dict(spec.get("grade") or {})
     if grade:
+        # VEBAY 8.4 edit study (P0-5): grade profile "vary" — brighter,
+        # near-neutral grade matching the reference format. Explicit keys
+        # in the episode grade win over these setdefaults.
+        if str(grade.get("profile", "")).lower() == "vary":
+            grade.setdefault("saturation", 1.02)
+            # VEBAY 8.5 fix round 4 (GPT audit R4): contrast/brightness
+            # MUST stay 1.0 for vary. Measured on the frame-210 crop:
+            # contrast 1.06 + brightness 1.09 clipped ALL bright ice to
+            # pure 255 BEFORE the tone map ran (inner-ice ROI std 3.06
+            # -> 0.00, 1 level), so no tone curve could restore texture.
+            # The tone map below now carries highlight handling; C/B
+            # after it re-clip the tone-mapped highlights (measured:
+            # reordered variants with C/B after the tone map pushed the
+            # ice back to 244-255). Do not re-enable without re-measuring
+            # the inner-ice ROI (frame 210, 250x220 window at x340/y450).
+            grade.setdefault("contrast", 1.0)
+            grade.setdefault("brightness", 1.0)
+            grade.setdefault("ocean_teal", 0.6)
+            # VEBAY 8.5 fix round 2 (GPT audit R2): gentle exposure
+            # normalization for the January raster (see _tone_map).
+            # Fix round 4 replaced the linear highlight shoulder
+            # (tone_highlight_comp) with a convex power shoulder
+            # (tone_highlight_top_out / tone_highlight_top_slope):
+            # the linear shoulder was not the main killer — the C/B
+            # pre-clip was — but the convex form preserves local slope
+            # at the top of the ice range (0.85 at Y=243) instead of
+            # compressing it to ~0.3, which is what the inner-ice ROI
+            # needs. The brightest snow frames will still read ~110
+            # mean luma; that is a content limit, not a grade bug.
+            grade.setdefault("tone_shadow_lift", 1.5)
+            grade.setdefault("tone_highlight_top_out", 215.0)
+            grade.setdefault("tone_highlight_top_slope", 0.85)
         gamma = float(grade.get("shadow_gamma", 1.0))
         if abs(gamma - 1.0) > .001:
             lut = [max(0, min(255, round(255 * ((value / 255) ** gamma))))
@@ -1449,11 +2023,51 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         image = ImageEnhance.Color(image).enhance(float(grade.get("saturation", .82)))
         image = ImageEnhance.Contrast(image).enhance(float(grade.get("contrast", 1.12)))
         image = ImageEnhance.Brightness(image).enhance(float(grade.get("brightness", .82)))
+        # VEBAY 8.5 W-C: teal 0.6 stays the preset, but the effective
+        # strength adapts to the source image (NASA raster vs other
+        # tiles). "ocean_teal_mode": "fixed" reproduces the old behaviour.
+        teal_strength = float(grade.get("ocean_teal", 0) or 0)
+        teal_mode = str(grade.get("ocean_teal_mode", "adaptive")).lower()
+        if teal_strength > 0 and teal_mode != "fixed":
+            teal_strength = _adaptive_teal_strength(image, teal_strength)
+        image = _teal_ocean(image, teal_strength)
+        # VEBAY 8.5 fix round 2: exposure normalization AFTER teal (the
+        # multiplicative lift scales B-G magnitude, so teal runs first
+        # with its raised target). Non-"vary" grades default to 0 = no-op.
+        # Fix round 4: the linear highlight shoulder (tone_highlight_comp)
+        # was replaced by a convex power shoulder (tone_highlight_top_out
+        # / tone_highlight_top_slope) — see _tone_map. The old comp key
+        # is no longer read.
+        tone_lift = float(grade.get("tone_shadow_lift", 0) or 0)
+        tone_top_out = grade.get("tone_highlight_top_out")
+        tone_top_slope = float(grade.get("tone_highlight_top_slope", 0.85) or 0.85)
+        if tone_lift > 0 or tone_top_out is not None:
+            image = _tone_map(image, tone_lift,
+                              None if tone_top_out is None else float(tone_top_out),
+                              tone_top_slope)
+    else:
+        teal_strength = 0.0
     canvas = image.convert("RGBA")
+
+    # VEBAY 8.4: camera tilt (pitch 2-55 deg). Read once here; the warp is
+    # applied after the full flat composite so every layer shares one camera
+    # transform. Flat clip-art military vehicles are skipped when tilted
+    # (they cannot be projected and shear visibly).
+    camera = spec.get("camera") or {}
+    pitch = float(camera.get("pitch", spec.get("pitch", 0)) or 0)
 
     countries_drawn = []
     if projection == "equirectangular":
         countries_drawn = _draw_country_layer(canvas, spec, framing, size)
+    # VEBAY 8.5/9.0 fix (P0-4, minimal smart layout): screen rects of the
+    # flags drawn this frame, for marker cards and number cards to avoid.
+    # "emblem_box" (flag centre for fill/cover, fitted rect for contain)
+    # is what cards must not cover; "box" is the full flag footprint.
+    flag_boxes = [{"iso": str(entry.get("adm0_a3", "")),
+                   "box": entry.get("flag_box"),
+                   "emblem_box": entry.get("flag_emblem_box"),
+                   "mode": entry.get("flag_scale_mode")}
+                  for entry in countries_drawn if entry.get("flag_box")]
     measurement_reports = (_draw_geographic_measurements(canvas, spec, framing, size)
                            if projection == "equirectangular" else [])
 
@@ -1493,6 +2107,18 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         if route.get("smooth", True):
             points = _catmull_rom_route(points, int(route.get("smooth_samples", 18)))
         progress = _resolve_progress(route)
+        # VEBAY 8.5 W-C: absolute reveal — when the route carries
+        # reveal_seconds (+ a shot clock), the reveal runs 2-6 s in real
+        # time instead of stretching over the whole shot (Vary §4.3).
+        progress = _absolute_reveal_progress(route, progress)
+        # VEBAY 8.5 W-C: every route resolves its visual style from the
+        # content table (engine/content_visual_rules.py). Explicit keys
+        # on the route win over the table; with no content_type the
+        # fallback is the plain Vary-style line (no arrowhead, no pulse).
+        route_style = resolve_route_style(
+            route.get("content_type"),
+            {"distance_km": route.get("distance_km"),
+             "mover_kind": route.get("icon_mover_kind")})
         traveled = _route_points_up_to(points, progress)
         projected_full = [_raster_project(lon, lat, framing, size) for lon, lat in points]
         projected = [_raster_project(lon, lat, framing, size) for lon, lat in traveled]
@@ -1508,6 +2134,32 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         glow_draw = ImageDraw.Draw(glow_layer, "RGBA")
         width_values = [float(value) for value in route.get("width_values") or []]
         sampled_widths = _resample_values(width_values, len(points))
+        route_pattern = str(route.get("pattern", route_style.get("pattern", "solid"))).lower()
+        # Resolved style defaults, defined before the travelled-length
+        # branch so the route report stays valid when progress is 0
+        # (projected then has a single point and the branch is skipped).
+        glow_profile = str(route.get("glow_profile", route_style.get("glow_profile", "subtle")))
+        arrow_enabled = bool(route.get("arrowhead", route_style.get("arrowhead", False)))
+        moving_arrows = int(route.get("moving_arrows", route_style.get("moving_arrows", 0) or 0))
+        mover_spec = route.get("icon_mover", route_style.get("icon_mover"))
+        mover_kind = ""
+        if isinstance(mover_spec, dict):
+            mover_kind = str(mover_spec.get("kind", "")).strip().lower()
+        elif mover_spec:
+            mover_kind = str(mover_spec).strip().lower()
+        if mover_kind and mover_kind not in ("aircraft", "ship", "vehicle", "pin"):
+            raise MapSpecError(
+                f"route icon mover kind must be aircraft/ship/vehicle/pin, got {mover_kind!r}")
+        if "flow_pulses" in route:
+            pulse_count = max(0, min(5, int(route["flow_pulses"])))
+        elif mover_kind:
+            pulse_count = 0
+        else:
+            pulse_count = max(0, min(5, int(route_style.get("flow_pulses", 0) or 0)))
+        # Route-head marker position for the QA report (None when the
+        # travelled line has fewer than 2 points and nothing is drawn).
+        head_pos = None
+        head_clamped = False
         if len(projected) >= 2:
             if route_type == "supply":
                 _draw_dashed(route_draw, projected, color + (240,), width, width * 2.5, width * 1.5)
@@ -1527,6 +2179,15 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                     segment_width = round(min_width + normalized * (max_width - min_width))
                     route_draw.line((projected[segment - 1], projected[segment]),
                                     fill=color + (245,), width=segment_width)
+            elif route_pattern == "dashed":
+                # Vary §4.2: dash = long journey (dash 6-10px / gap 4-8px
+                # at 360p, scaled here by line width).
+                _draw_dashed(route_draw, projected, color + (240,), width, width * 2.5, width * 1.5)
+            elif route_pattern == "dotted":
+                # Vary §4.2: dot = measurement / short connection
+                # (dot ~2px / gap 3-4px at 360p, scaled by line width).
+                _draw_dashed(route_draw, projected, color + (240,), width,
+                             max(2, width * 0.4), max(3, width * 0.7))
             else:
                 route_draw.line(projected, fill=color + (245,), width=width, joint="curve")
             head_width = width
@@ -1535,22 +2196,62 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                 value = sampled_widths[min(len(projected) - 1, len(sampled_widths) - 1)]
                 normalized = (value - low) / max(1e-9, high - low)
                 head_width = round(size[1] * (.004 + normalized * .012))
-            glow_profile = str(route.get("glow_profile", "subtle"))
             if glow_profile != "none":
-                glow_alpha = 76 if glow_profile == "subtle" else 120
+                if glow_profile == "cinematic":
+                    # VEBAY 8.4 (slice 2): sharp core + soft outer halo.
+                    # Controlled cinematic glow, not neon overload.
+                    glow_draw.line(projected, fill=color + (60,),
+                                   width=max(width * 5, width + 16), joint="curve")
+                    glow_alpha, glow_width = 150, max(width * 3, width + 10)
+                elif glow_profile == "vary":
+                    # VEBAY 8.5 W-C: one thin halo, as measured in Vary
+                    # (§4: a single 1-2px halo layer, not a neon glow).
+                    glow_alpha, glow_width = 70, width + max(4, width // 2)
+                else:
+                    glow_alpha = 76 if glow_profile == "subtle" else 120
+                    glow_width = max(width * 3, width + 8)
                 glow_draw.line(projected, fill=color + (glow_alpha,),
-                               width=max(width * 3, width + 8), joint="curve")
-            arrow_enabled = route_type not in {"pipeline"} or bool(route.get("arrowhead", False))
-            if arrow_enabled:
+                               width=glow_width, joint="curve")
+            # VEBAY 8.5 W-C: arrowheads follow the content table, not a
+            # global default. Vary never draws them (endpoint = icon/dot),
+            # but history / transport / migration / war / flow need the
+            # direction to be readable — the table turns them on there and
+            # only there. An explicit "arrowhead" key on the route wins.
+            # When an icon mover rides the route, the icon itself marks
+            # the head — drawing the terminal arrowhead under it as well
+            # merges the two into one blob (seen on frame 73 of the W-C
+            # test render). Moving arrows still show the direction.
+            if arrow_enabled and not mover_kind:
                 _draw_arrowhead(route_draw, projected[-2], projected[-1], color + (255,), head_width * 2.5)
+            # VEBAY 8.5 W-C: animated directional arrows — arrowheads that
+            # travel along the travelled line with the pulse phase, so the
+            # direction of movement is visible mid-route, not only at the tip.
+            pulse_phase = float(route.get("pulse_phase", progress)) % 1.0
+            if moving_arrows > 0 and len(projected_full) >= 2:
+                for arrow_index in range(moving_arrows):
+                    arrow_fraction = (pulse_phase + arrow_index / max(1, moving_arrows)) % 1.0
+                    if arrow_fraction <= 0.0 or arrow_fraction > progress:
+                        continue
+                    ax, ay = _point_on_polyline(projected_full, arrow_fraction)
+                    bx, by = _point_on_polyline(projected_full, max(0.0, arrow_fraction - 0.01))
+                    _draw_arrowhead(route_draw, (bx, by), (ax, ay), color + (255,), head_width * 2.0)
+            head_pos = None
             if route.get("head_marker", route_type not in {"pipeline"}):
                 radius = max(6, head_width * 1.15)
-                route_draw.ellipse((projected[-1][0] - radius, projected[-1][1] - radius,
-                                    projected[-1][0] + radius, projected[-1][1] + radius),
-                                   fill=color + (235,), outline=(255, 255, 255, 245),
-                                   width=max(2, round(radius * .22)))
-            pulse_count = max(0, min(5, int(route.get("flow_pulses", 0))))
-            pulse_phase = float(route.get("pulse_phase", progress)) % 1.0
+                raw_head = projected[-1]
+                head_clamped = not (0.0 <= raw_head[0] < size[0]
+                                    and 0.0 <= raw_head[1] < size[1])
+                head_pos = _visible_route_head(projected, size, radius)
+                if head_pos is not None:
+                    route_draw.ellipse((head_pos[0] - radius, head_pos[1] - radius,
+                                        head_pos[0] + radius, head_pos[1] + radius),
+                                       fill=color + (235,), outline=(255, 255, 255, 245),
+                                       width=max(2, round(radius * .22)))
+            # VEBAY 8.5 W-C: flow pulses follow the content table. An
+            # icon mover replaces the pulse dots (Vary: a meaningful icon
+            # travels the route, not a glowing dot) unless the route
+            # explicitly sets flow_pulses. pulse_count was resolved with
+            # the style defaults above.
             for pulse_index in range(pulse_count):
                 route_fraction = (pulse_phase + pulse_index / max(1, pulse_count)) % 1.0
                 if route_fraction > progress:
@@ -1563,9 +2264,19 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                 route_draw.ellipse((px - radius, py - radius, px + radius, py + radius),
                                    fill=(255, 252, 226, 255), outline=color + (255,),
                                    width=max(2, width // 3))
+            # VEBAY 8.5 W-C (P1-8): route icon mover — a procedural
+            # pictogram (aircraft / ship / vehicle / pin) rides at the
+            # reveal head, rotated to the route tangent, instead of a
+            # pulse dot. No downloaded asset, no clip-art military icon.
+            if mover_kind and progress > 0:
+                hx, hy = _point_on_polyline(projected_full, progress)
+                tx, ty = _point_on_polyline(projected_full, max(0.0, progress - 0.02))
+                head_angle = math.degrees(math.atan2(hy - ty, hx - tx))
+                _draw_route_icon(route_layer, (hx, hy), head_angle, mover_kind,
+                                 max(26, round(size[1] * 0.04)), color)
             if glow_layer.getbbox():
                 canvas.alpha_composite(glow_layer.filter(
-                    ImageFilter.GaussianBlur(max(2, width * (1.25 if glow_profile == "subtle" else 1.8)))))
+                    ImageFilter.GaussianBlur(max(2, width * (1.25 if glow_profile in ("subtle", "vary") else 1.8)))))
             _draw_route_endpoint(route_draw, projected_full[0], str(route.get("start_label", "")),
                                  color, width, size, end=False,
                                  label_offset=tuple(route.get("start_label_offset", (0, 0))),
@@ -1595,12 +2306,28 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                               "progress_t": round(progress, 4),
                               "schematic": bool(route.get("schematic", True)),
                               "fact_status": route.get("fact_status"),
-                              "glow_profile": route.get("glow_profile", "subtle"),
-                              "flow_pulses": int(route.get("flow_pulses", 0)),
+                              "content_type": route_style.get("content_type"),
+                              "content_fallback": bool(route_style.get("fallback")),
+                              "glow_profile": glow_profile,
+                              "flow_pulses": pulse_count,
+                              "arrowhead": arrow_enabled,
+                              "terminal_arrowhead_drawn": bool(arrow_enabled and not mover_kind),
+                              "moving_arrows": moving_arrows,
+                              "icon_mover": mover_kind or None,
+                              "pattern": route_pattern,
+                              "reveal_seconds": route.get("reveal_seconds"),
                               "endpoints_labelled": bool(route.get("start_label") or route.get("end_label")),
                               "smooth": bool(route.get("smooth", True)),
                               "authored_points": len(authored_points),
-                              "render_points": len(points)})
+                              "render_points": len(points),
+                              # VEBAY 8.5 fix round 5 (GPT audit P1): head
+                              # marker position actually drawn (None when
+                              # nothing is on screen to attach it to) and
+                              # whether the true reveal head was off-canvas
+                              # and had to be anchored at the frame edge.
+                              "head_xy": ([round(head_pos[0], 1), round(head_pos[1], 1)]
+                                          if head_pos is not None else None),
+                              "head_clamped_to_frame": bool(head_clamped)})
 
     front_reports = []
     for index, front in enumerate(spec.get("front_lines") or []):
@@ -1623,9 +2350,23 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         if progress <= 0:
             continue
         x, y = _raster_project(float(event["lon"]), float(event["lat"]), framing, size)
+        # VEBAY 8.5/9.0 fix (missile round, smart layout): cull events
+        # whose centre left the framing — a reticle sliding in from the
+        # frame edge is geography noise, not a marker.
+        if not (0 <= x < size[0] and 0 <= y < size[1]):
+            continue
         color = tuple(event.get("color", (255, 190, 65)))
         pulse = max(0.0, min(1.0, float(event.get("pulse_phase", progress))))
         base_radius = max(8, size[1] * float(event.get("radius", .035)))
+        # VEBAY 8.5/9.0 fix (GPT audit P1(f)): no radar reticle for
+        # non-movement content (area comparison / discovery) — a soft dot
+        # only. Movement content keeps the rings + crosshair.
+        if str(event.get("content_type", "")).strip().lower() in EVENT_RETICLE_OFF_TYPES:
+            dot_r = max(3, size[1] // 240)
+            draw.ellipse((x - dot_r, y - dot_r, x + dot_r, y + dot_r),
+                         fill=color + (230,))
+            event_reports.append(event.get("id", f"event_{index}"))
+            continue
         for ring in range(max(1, int(event.get("rings", 3)))):
             phase = (pulse + ring / max(1, int(event.get("rings", 3)))) % 1.0
             radius = base_radius * (.45 + 1.35 * phase)
@@ -1640,11 +2381,16 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                       fill=color + (220,), width=max(2, size[1] // 300))
         event_reports.append(event.get("id", f"event_{index}"))
 
+    # VEBAY 8.4: clip-art military vehicles are flat top-down drawings. They
+    # are skipped on a tilted camera (pitch > 0) because they cannot be
+    # projected and shear visibly; use routes/arrows/pulses instead.
     asset_reports = _draw_military_assets(
         canvas, list(spec.get("military_assets") or []), framing, size,
-    ) if projection == "equirectangular" else []
+    ) if projection == "equirectangular" and pitch <= 0.001 else []
 
     labels_drawn = []
+    card_markers = []
+    marker_cards_report = []
     # Phone-safe labels should remain readable without becoming headline-sized
     # on a portrait map. Scale primarily with width, not the tall 9:16 axis.
     label_font = _load_font(max(28, size[0] // 20), bold=True)
@@ -1653,17 +2399,25 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         if reveal <= 0:
             continue
         x, y = _raster_project(float(marker["lon"]), float(marker["lat"]), framing, size)
+        # VEBAY 8.5/9.0 fix (missile round, smart layout): HIDE the whole
+        # marker when its anchor left the framing. The old code clamped the
+        # card into the frame, so MOSKVA floated over the Baltic Sea /
+        # Greenland — wrong geography — and onto the flag edge.
+        if not (0 <= x < size[0] and 0 <= y < size[1]):
+            continue
+        # VEBAY 8.4 (slice 2): card markers get the glass card, drawn after
+        # the tilt warp (projected through the same homography). Skip the
+        # inline pin here; _draw_glass_marker draws its own pin + card.
+        if marker.get("card"):
+            card_markers.append((x, y, marker))
+            continue
         pin_t = _smooth((reveal - .12) / .55)
         label_t = _smooth((reveal - .52) / .40)
         radius = max(2, round(max(5, size[1] // 94) * (.24 + .76 * pin_t)))
         color = tuple(marker.get("color", (255, 214, 88)))
-        pulse = max(0.0, min(1.0, float(marker.get("pulse_phase", 0.0))))
-        for ring_index in range(2):
-            ring_phase = (pulse + ring_index * .34) % 1.0
-            ring_radius = radius * (1.25 + ring_phase * 2.6)
-            draw.ellipse((x - ring_radius, y - ring_radius, x + ring_radius, y + ring_radius),
-                         outline=color + (round(115 * (1 - ring_phase) * pin_t),),
-                         width=max(1, radius // 5))
+        # VEBAY 8.5/9.0 fix (missile round): NO radar ring on the pin —
+        # the expanding ring is gone from glass markers too; the pin +
+        # stem + label carry the marker.
         stem = radius * 2.2 * pin_t
         draw.line((x, y - stem, x, y - radius * .25),
                   fill=color + (round(220 * pin_t),), width=max(2, radius // 3))
@@ -1681,27 +2435,73 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
 
     attribution = (str(spec.get("attribution") or provenance["credit_line"]).strip()
                    if spec.get("draw_attribution", True) else "")
+
+    # VEBAY 8.4 edit study (§13): vignette is parameterised (default 0.35,
+    # was an unconditional full-strength shade). 0 disables it entirely.
+    vignette_strength = float(spec.get("vignette_strength", 0.35))
+    if vignette_strength > 0:
+        vignette = Image.new("L", size, 0)
+        vignette_draw = ImageDraw.Draw(vignette)
+        margin = max(20, size[1] // 12)
+        vignette_draw.rounded_rectangle((margin, margin, size[0] - margin, size[1] - margin),
+                                        radius=margin, fill=210)
+        vignette = vignette.filter(ImageFilter.GaussianBlur(margin * 1.8))
+        shade_alpha = round(100 * max(0.0, min(1.0, vignette_strength)))
+        shade = Image.new("RGBA", size, (0, 4, 12, shade_alpha))
+        shade.putalpha(vignette.point(lambda value: shade_alpha - round(value * shade_alpha / 255)))
+        canvas.alpha_composite(shade)
+
+    # VEBAY 8.4: camera tilt. Warp the fully composited flat frame with the
+    # existing perspective homography so raster, borders, routes, spreads and
+    # pins all share one camera transform and nothing slides off the map.
+    tilt_H = None
+    if pitch > 0.001:
+        tilt_H, _coeffs, _top_y = _compute_perspective_matrices(size[0], size[1], pitch)
+        if _coeffs is not None:
+            canvas = canvas.transform(size, Image.PERSPECTIVE, _coeffs,
+                                      Image.BICUBIC, fillcolor=(4, 10, 22, 255))
+            canvas = _apply_atmospheric_horizon(canvas, size, _top_y)
+        else:
+            tilt_H = None
+
+    # VEBAY 8.4 (slice 2): glass cards and the attribution are drawn AFTER
+    # the warp so text stays crisp and un-sheared. Card markers are projected
+    # through the same homography as the map.
+    # VEBAY 8.5/9.0 fix (P0-4): flag emblem boxes for cards to avoid.
+    # They are pre-warp coordinates; identical to screen coordinates at
+    # pitch 0, approximate under tilt (full perspective-aware layout is
+    # Wave-2).
+    flag_avoid_boxes = [entry.get("emblem_box") or entry.get("box")
+                        for entry in flag_boxes]
+    for _mx, _my, _marker in card_markers:
+        _px, _py = _project_point_perspective(_mx, _my, tilt_H)
+        # VEBAY 8.5/9.0 fix (missile round): cull the card when the anchor
+        # left the framing after the warp too — a card clamped to the edge
+        # is the MOSKVA-over-the-Baltic bug.
+        if not (0 <= _px < size[0] and 0 <= _py < size[1]):
+            continue
+        _cx0, _cy0, _cx1, _cy1, _title = _draw_glass_marker(
+            canvas, _px, _py, _marker, size, ground_tilt=pitch > 0.001,
+            avoid_boxes=flag_avoid_boxes)
+        if _title:
+            labels_drawn.append(_title)
+            marker_cards_report.append({
+                "label": _title,
+                "box": [round(_cx0), round(_cy0), round(_cx1), round(_cy1)],
+            })
     if attribution:
+        _draw = ImageDraw.Draw(canvas, "RGBA")
         small = _load_font(max(18, size[1] // 120), bold=False)
         text = f"Source: {attribution}"
-        draw.text((12, size[1] - max(24, size[1] // 24)), text, font=small,
-                  fill=(242, 246, 250, 220), stroke_width=2, stroke_fill=(5, 10, 16, 220))
-
-    vignette = Image.new("L", size, 0)
-    vignette_draw = ImageDraw.Draw(vignette)
-    margin = max(20, size[1] // 12)
-    vignette_draw.rounded_rectangle((margin, margin, size[0] - margin, size[1] - margin),
-                                    radius=margin, fill=210)
-    vignette = vignette.filter(ImageFilter.GaussianBlur(margin * 1.8))
-    shade = Image.new("RGBA", size, (0, 4, 12, 100))
-    shade.putalpha(vignette.point(lambda value: 100 - round(value * 100 / 255)))
-    canvas.alpha_composite(shade)
+        _draw.text((12, size[1] - max(24, size[1] // 24)), text, font=small,
+                   fill=(242, 246, 250, 220), stroke_width=2, stroke_fill=(5, 10, 16, 220))
 
     return canvas.convert("RGB"), {
         "mode": "satellite_raster",
         "render_source": "PIL raster compositor",
         "blender_map_geometry": False,
         "projection": projection,
+        "pitch": pitch,
         "raster_path": os.path.abspath(raster_path) if raster_path else None,
         "dataset": provenance,
         "framing": framing,
@@ -1710,6 +2510,8 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         "control_zones": [{"id": zone.get("id", ""),
                            "progress_t": round(float(zone.get("progress_t", 1)), 4)} for zone in zones],
         "countries_drawn": countries_drawn,
+        "flag_boxes": flag_boxes,
+        "marker_cards": marker_cards_report,
         "territory_spreads": spread_reports,
         "military_assets": asset_reports,
         "front_lines": front_reports,
@@ -1717,6 +2519,7 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         "labels_drawn": labels_drawn,
         "measurements": measurement_reports,
         "attribution": attribution,
+        "ocean_teal_effective": round(float(teal_strength), 3),
         "rectangular_cards": False,
     }
 

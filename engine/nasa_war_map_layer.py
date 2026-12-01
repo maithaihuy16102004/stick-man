@@ -11,7 +11,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from ai_clip_studio.map_renderer import render_map
-from .map_geometry import route_reveal, smoothstep
+from .map_geometry import (
+    anchor_at,
+    ease_segment,
+    ease_segment_derivative,
+    hermite_ease,
+    route_reveal,
+    settle_ease,
+    smoothstep,
+    velocity_matched_slopes,
+)
 from .imagery_providers import provider as imagery_provider
 from .satellite_tile_engine import choose_zoom, fit_framing_aspect, render_cached_viewport
 
@@ -38,13 +47,311 @@ def _lerp(left: float, right: float, t: float) -> float:
     return float(left) + (float(right) - float(left)) * smoothstep(t)
 
 
+def _lerp_raw(left: float, right: float, t: float) -> float:
+    """Plain linear interpolation; the caller applies the segment easing."""
+    return float(left) + (float(right) - float(left)) * t
+
+
+def _framing_waypoints(waypoints: list, start: dict | None, progress: float) -> dict:
+    """Interpolate a multi-keyframe camera path inside one shot (P0-1,
+    extended in VEBAY 8.5 with continuous velocity + settle).
+
+    Waypoint: {"at": 0..1, "framing": {lon_min, lon_max, lat_min, lat_max},
+    "easing": "smoothstep"|"linear"|"ease_out"|"ease_in"|"ease_in_out"|
+    "ease_out_cubic"|custom cubic-bezier, "dwell": 0..1, "settle": 0..0.9}.
+    ``dwell`` holds the framing from ``at`` to ``at+dwell``. A segment's
+    easing comes from its destination waypoint. Waypoints are normalised so
+    the path spans 0..1: a leading gap is filled from ``framing_start``
+    (or the first waypoint's framing), a trailing gap from the last framing.
+
+    Velocity (VEBAY 8.5 §4.4): the camera never jumps speed at a segment
+    boundary. Interior boundaries between two moving segments share one
+    velocity (mean of the two natural endpoint rates, via
+    velocity_matched_slopes, evaluated as a Hermite segment); a boundary
+    touching a dwell shares velocity 0, so the camera glides to a stop.
+    ``settle`` (default 0.25 of the arriving segment when the waypoint has
+    a dwell, else 0) decelerates the tail of the arriving segment to zero
+    velocity and then holds — the Vary "point stop" (§7: slow to <2px/s,
+    then hold), not a hard freeze. When the matched slopes equal the
+    easing's natural endpoint slopes, the easing is evaluated exactly as
+    before, so legacy waypoint paths are unchanged.
+    """
+    keys = ("lon_min", "lon_max", "lat_min", "lat_max")
+    parsed: list[list] = []
+    for waypoint in waypoints:
+        framing = waypoint.get("framing") if isinstance(waypoint, dict) else None
+        if not isinstance(framing, dict) or any(key not in framing for key in keys):
+            raise ValueError(
+                "framing waypoint requires framing with lon_min/lon_max/lat_min/lat_max")
+        at = max(0.0, min(1.0, float(waypoint.get("at", 0))))
+        easing = waypoint.get("easing", "smoothstep")
+        frame = {key: float(framing[key]) for key in keys}
+        dwell = max(0.0, float(waypoint.get("dwell", 0) or 0))
+        settle = waypoint.get("settle")
+        settle_frac = None if settle is None else max(0.0, min(0.9, float(settle)))
+        parsed.append([at, frame, easing, dwell, settle_frac])
+    if not parsed:
+        raise ValueError("framing_waypoints must not be empty")
+    parsed.sort(key=lambda item: item[0])
+    if parsed[0][0] > 0:
+        base = start if isinstance(start, dict) and all(key in start for key in keys) else parsed[0][1]
+        parsed.insert(0, [0.0, {key: float(base[key]) for key in keys}, parsed[0][2], 0.0, None])
+    if parsed[-1][0] < 1:
+        parsed.append([1.0, dict(parsed[-1][1]), parsed[-1][2], 0.0, None])
+    # Expand dwells: each waypoint with dwell>0 contributes its arrival key
+    # plus a hold key at at+dwell with the same framing. The segment ending
+    # at an arrival key is the one that settles into the hold.
+    expanded: list[tuple[float, dict, object, bool, float | None]] = []
+    for at, frame, easing, dwell, settle_frac in parsed:
+        expanded.append((at, frame, easing, dwell > 0, settle_frac))
+        if dwell > 0:
+            end_at = min(1.0, at + dwell)
+            if end_at > at:
+                expanded.append((end_at, dict(frame), easing, False, None))
+    expanded.sort(key=lambda item: item[0])
+    segments: list[dict] = []
+    for (at0, frame0, _, _, _), (at1, frame1, easing1, into_dwell, settle1) in zip(expanded, expanded[1:]):
+        if at1 <= at0:
+            continue
+        is_dwell = all(frame0[key] == frame1[key] for key in keys)
+        if settle1 is not None:
+            settle_frac = settle1
+        elif into_dwell:
+            settle_frac = 0.25
+        else:
+            settle_frac = 0.0
+        segments.append({
+            "at0": at0, "frame0": frame0, "at1": at1, "frame1": frame1,
+            "easing": easing1, "is_dwell": is_dwell, "settle_frac": settle_frac,
+        })
+    if not segments:
+        return dict(expanded[-1][1])
+    progress = max(0.0, min(1.0, float(progress)))
+    if progress <= segments[0]["at0"]:
+        return dict(segments[0]["frame0"])
+    for index, segment in enumerate(segments):
+        if progress > segment["at1"]:
+            continue
+        if segment["is_dwell"]:
+            return dict(segment["frame0"])
+        duration = segment["at1"] - segment["at0"]
+        local = (progress - segment["at0"]) / duration
+        easing = segment["easing"]
+        natural0 = ease_segment_derivative(0.0, easing)
+        natural1 = ease_segment_derivative(1.0, easing)
+        if index == 0:
+            start_slope = natural0
+        elif segments[index - 1]["is_dwell"]:
+            start_slope = 0.0
+        else:
+            prev = segments[index - 1]
+            start_slope = velocity_matched_slopes(
+                prev["easing"], easing, prev["at1"] - prev["at0"], duration)[1]
+        if segment["settle_frac"] > 0:
+            eased = settle_ease(local, easing, segment["settle_frac"],
+                                start_slope=start_slope)
+        elif index == len(segments) - 1:
+            end_slope = natural1
+            if abs(start_slope - natural0) < 1e-9 and abs(end_slope - natural1) < 1e-9:
+                eased = ease_segment(local, easing)
+            else:
+                eased = hermite_ease(local, start_slope, end_slope)
+        else:
+            nxt = segments[index + 1]
+            if nxt["is_dwell"]:
+                end_slope = 0.0
+            else:
+                end_slope = velocity_matched_slopes(
+                    easing, nxt["easing"], duration, nxt["at1"] - nxt["at0"])[0]
+            if abs(start_slope - natural0) < 1e-9 and abs(end_slope - natural1) < 1e-9:
+                eased = ease_segment(local, easing)
+            else:
+                eased = hermite_ease(local, start_slope, end_slope)
+        return {key: _lerp_raw(segment["frame0"][key], segment["frame1"][key], eased)
+                for key in keys}
+    return dict(segments[-1]["frame1"])
+
+
+def _shot_end_framing(config: dict, shot_id: str) -> dict | None:
+    """The framing a shot ends on: framing_end, else its last framing
+    waypoint, else its framing_start. None when the shot has no framing."""
+    shots = config.get("shots") or {}
+    shot = shots.get(shot_id) or {}
+    if isinstance(shot.get("framing_end"), dict):
+        return dict(shot["framing_end"])
+    waypoints = shot.get("framing_waypoints")
+    if isinstance(waypoints, list) and waypoints:
+        last = waypoints[-1]
+        if isinstance(last, dict) and isinstance(last.get("framing"), dict):
+            return dict(last["framing"])
+    if isinstance(shot.get("framing_start"), dict):
+        return dict(shot["framing_start"])
+    return None
+
+
+def _match_previous_framing(config: dict, shot_id: str, shot_ids: list[str],
+                            from_shot: str | None = None) -> tuple[str | None, dict | None]:
+    """Resolve a match-framing source shot (VEBAY 8.5 §4.4, item 6).
+
+    Returns (source shot id, framing) for the shot before ``shot_id`` —
+    or for the explicitly named ``from_shot`` — so the next shot starts
+    exactly where the previous one ended. (None, None) when no framing
+    can be resolved; the caller then falls back to the shot's own framing
+    and the layer still renders correctly when the compiler has not
+    emitted any match data.
+    """
+    target = from_shot
+    if target is None:
+        if shot_id not in shot_ids:
+            return None, None
+        index = shot_ids.index(shot_id)
+        if index == 0:
+            return None, None
+        target = shot_ids[index - 1]
+    framing = _shot_end_framing(config, target)
+    if framing is None:
+        return None, None
+    # The source shot's framing also shifts with its anchor (geographic
+    # tracking): include the anchor displacement at progress 1, so the
+    # matched start equals the framing actually on screen at its end.
+    source = (config.get("shots") or {}).get(target) or {}
+    anchors = source.get("anchor_waypoints", config.get("anchor_waypoints"))
+    if isinstance(anchors, list) and anchors:
+        now = anchor_at(anchors, 1.0)
+        origin = anchor_at(anchors, 0.0)
+        dlon = now["lon"] - origin["lon"]
+        dlat = now["lat"] - origin["lat"]
+        if dlon or dlat:
+            framing = {key: framing[key] + (dlon if "lon" in key else dlat)
+                       for key in ("lon_min", "lon_max", "lat_min", "lat_max")}
+    return target, framing
+
+
+def _pitch_waypoints(waypoints: list, progress: float) -> float:
+    """Interpolate camera pitch (degrees) along scalar waypoints.
+
+    Waypoint: {"at": 0..1, "pitch": 0..55, "easing": ..., "dwell": 0..1}.
+    Normalised to span 0..1 like framing waypoints. Pitch is clamped to
+    0..55; the map renderer treats <=0 as flat and snaps (0, 2) to 2.
+    """
+    points: list[tuple[float, float, object]] = []
+    for waypoint in waypoints:
+        if not isinstance(waypoint, dict) or "pitch" not in waypoint:
+            raise ValueError("pitch waypoint requires pitch")
+        at = max(0.0, min(1.0, float(waypoint.get("at", 0))))
+        pitch = max(0.0, min(55.0, float(waypoint["pitch"])))
+        easing = waypoint.get("easing", "smoothstep")
+        points.append((at, pitch, easing))
+        dwell = max(0.0, float(waypoint.get("dwell", 0) or 0))
+        if dwell > 0:
+            end_at = min(1.0, at + dwell)
+            if end_at > at:
+                points.append((end_at, pitch, easing))
+    if not points:
+        raise ValueError("pitch_waypoints must not be empty")
+    points.sort(key=lambda point: point[0])
+    if points[0][0] > 0:
+        points.insert(0, (0.0, points[0][1], points[0][2]))
+    if points[-1][0] < 1:
+        points.append((1.0, points[-1][1], points[-1][2]))
+    progress = max(0.0, min(1.0, float(progress)))
+    if progress <= points[0][0]:
+        return points[0][1]
+    for (at0, pitch0, _), (at1, pitch1, easing) in zip(points, points[1:]):
+        if at1 <= at0:
+            continue
+        if progress <= at1:
+            local = ease_segment((progress - at0) / (at1 - at0), easing)
+            return pitch0 + (pitch1 - pitch0) * local
+    return points[-1][1]
+
+
+def _pitch_value(shot_config: dict, config: dict, progress: float) -> float:
+    """Camera pitch for this frame (VEBAY 8.5 §4.4, item 5).
+
+    Priority: pitch_waypoints > pitch_start->pitch_end (with pitch_easing)
+    > static pitch > 0 (flat, the Vary default). Tilt only happens when an
+    episode asks for it explicitly; every transition is eased, never a jump.
+    """
+    waypoints = shot_config.get("pitch_waypoints", config.get("pitch_waypoints"))
+    if isinstance(waypoints, list) and waypoints:
+        return _pitch_waypoints(waypoints, progress)
+    if ("pitch_start" in shot_config or "pitch_end" in shot_config
+            or "pitch_start" in config or "pitch_end" in config):
+        start = float(shot_config.get("pitch_start", config.get("pitch_start", 0)) or 0)
+        end = float(shot_config.get("pitch_end", config.get("pitch_end", start)) or 0)
+        easing = str(shot_config.get("pitch_easing", config.get("pitch_easing", "smoothstep")))
+        value = start + (end - start) * ease_segment(progress, easing)
+        return max(0.0, min(55.0, value))
+    return max(0.0, min(55.0, float(shot_config.get("pitch", config.get("pitch", 0)) or 0)))
+
+
 def _framing(config: dict, progress: float) -> dict:
     start = config.get("framing_start", config.get("framing"))
-    if not isinstance(start, dict):
+    waypoints = config.get("framing_waypoints")
+    if isinstance(waypoints, list) and waypoints:
+        framing = _framing_waypoints(waypoints, start, progress)
+    elif not isinstance(start, dict):
         raise ValueError("NASA map shot requires framing or framing_start")
-    end = config.get("framing_end", start)
-    return {key: _lerp(start[key], end[key], progress)
-            for key in ("lon_min", "lon_max", "lat_min", "lat_max")}
+    else:
+        end = config.get("framing_end", start)
+        framing = {key: _lerp(start[key], end[key], progress)
+                   for key in ("lon_min", "lon_max", "lat_min", "lat_max")}
+    # Geographic tracking (VEBAY 8.5 §4.4, item 4): anchor_waypoints is a
+    # list of {"lon", "lat", "at"} (or [lon, lat, at] triples). The framing
+    # centre follows the anchor: the whole framing shifts by the anchor's
+    # displacement from its position at progress 0, so the camera tracks a
+    # moving object/route instead of framing a fixed window.
+    anchors = config.get("anchor_waypoints")
+    if isinstance(anchors, list) and anchors:
+        # A waypoint dwell is a camera stop, and the anchor must stop with
+        # it — but a hard clamp would snap the anchor forward on dwell exit
+        # and cut its velocity to zero on entry. So the anchor offset eases
+        # to its hold value over the same settle window the framing uses
+        # before the dwell, holds through it, and eases back to live
+        # tracking over a symmetric window after it. Position and velocity
+        # stay continuous at both ends; outside any dwell the anchor is
+        # followed exactly (so match framing at progress 1 still agrees).
+        live = anchor_at(anchors, progress)
+        held_at: float | None = None
+        hold = 1.0
+        if isinstance(waypoints, list):
+            prev_at = 0.0
+            for waypoint in waypoints:
+                if not isinstance(waypoint, dict):
+                    continue
+                at = max(0.0, min(1.0, float(waypoint.get("at", 0))))
+                dwell = max(0.0, float(waypoint.get("dwell", 0) or 0))
+                if dwell > 0:
+                    settle = waypoint.get("settle")
+                    settle_frac = 0.25 if settle is None else max(0.0, min(0.9, float(settle)))
+                    window = settle_frac * max(1e-9, at - prev_at)
+                    dwell_end = min(1.0, at + dwell)
+                    if at <= progress <= dwell_end:
+                        held_at, hold = at, 0.0
+                        break
+                    if window > 0 and at - window <= progress < at:
+                        candidate = 1.0 - smoothstep((progress - (at - window)) / window)
+                        if candidate < hold:
+                            held_at, hold = at, candidate
+                    elif window > 0 and dwell_end < progress <= dwell_end + window:
+                        candidate = smoothstep((progress - dwell_end) / window)
+                        if candidate < hold:
+                            held_at, hold = at, candidate
+                prev_at = at
+        if held_at is not None and hold < 1.0:
+            held = anchor_at(anchors, held_at)
+            now = {"lon": held["lon"] + hold * (live["lon"] - held["lon"]),
+                   "lat": held["lat"] + hold * (live["lat"] - held["lat"])}
+        else:
+            now = live
+        origin = anchor_at(anchors, 0.0)
+        dlon = now["lon"] - origin["lon"]
+        dlat = now["lat"] - origin["lat"]
+        if dlon or dlat:
+            framing = {key: framing[key] + (dlon if "lon" in key else dlat)
+                       for key in ("lon_min", "lon_max", "lat_min", "lat_max")}
+    return framing
 
 
 def _shot_index(shot_id: str, shot_ids: list[str]) -> int:
@@ -307,8 +614,33 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
         shot_config.get("center_lat_end", shot_config.get("center_lat", 20)),
         fly_progress,
     )
-    current_framing = _framing(shot_config, progress)
+    # Match framing (VEBAY 8.5 §4.4, item 6): when this shot asks for it
+    # (match_previous_framing, or framing_start_shot naming a shot) and
+    # has no explicit framing_start, start exactly where that shot ended.
+    # Without any match request the shot's own framing is used unchanged.
+    effective_shot_config = dict(shot_config)
+    if "anchor_waypoints" not in effective_shot_config and "anchor_waypoints" in config:
+        effective_shot_config["anchor_waypoints"] = config["anchor_waypoints"]
+    match_info: dict | None = None
+    if not isinstance(effective_shot_config.get("framing_start"), dict) and \
+            not isinstance(effective_shot_config.get("framing"), dict):
+        from_shot = effective_shot_config.get("framing_start_shot")
+        if isinstance(from_shot, str) and from_shot:
+            source_id, matched = _match_previous_framing(
+                config, shot["id"], shot_ids, from_shot=from_shot)
+        elif effective_shot_config.get("match_previous_framing"):
+            source_id, matched = _match_previous_framing(config, shot["id"], shot_ids)
+        else:
+            source_id, matched = None, None
+        if matched is not None:
+            effective_shot_config["framing_start"] = matched
+            match_info = {"from_shot": source_id, "framing": matched}
+    current_framing = _framing(effective_shot_config, progress)
     fitted_framing = fit_framing_aspect(current_framing, (int(map_size[0]), int(map_size[1])))
+    # VEBAY 8.4 edit study (§13): vignette is parameterised, default 0.35
+    # (was an unconditional full-strength shade). 0 disables it.
+    _vignette = shot_config.get("vignette_strength", config.get("vignette_strength", 0.35))
+    vignette_strength = 0.35 if _vignette is None else float(_vignette)
     map_spec = {
         "mode": "nasa_raster",
         "raster_path": str(asset),
@@ -323,6 +655,11 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
         "front_lines": fronts if flat_projection else [],
         "events": events if flat_projection else [],
         "projection": projection,
+        # VEBAY 8.5: camera pitch (0-55 deg) is interpolated per frame —
+        # pitch_waypoints or pitch_start->pitch_end with easing, default 0
+        # (flat, Vary style); tilt only when the episode asks explicitly.
+        "pitch": _pitch_value(shot_config, config, progress),
+        "vignette_strength": vignette_strength,
         "center_lon": globe_center_lon,
         "center_lat": globe_center_lat,
         "globe_radius": globe_radius,
@@ -404,6 +741,11 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
     report["imagery_provider"] = imagery_runtime.get("provider_id", "nasa_bmng_legacy")
     report["provenance_manifest"] = str(provenance_path)
     report["shot_id"] = shot["id"]
+    anchors = shot_config.get("anchor_waypoints", config.get("anchor_waypoints"))
+    if isinstance(anchors, list) and anchors:
+        report["camera_anchor"] = anchor_at(anchors, progress)
+    if match_info is not None:
+        report["match_framing"] = match_info
     report["local_progress"] = round(progress, 4)
     panel = dict(shot_config.get("panel") or {})
     if str(config.get("layout", "")).lower() in {"fullscreen", "fullscreen_9_16", "fullscreen_16_9"}:

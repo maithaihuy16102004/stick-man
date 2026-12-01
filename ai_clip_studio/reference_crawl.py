@@ -21,6 +21,7 @@ failures, bad payloads and undersized images all degrade to
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import re
 import time
@@ -47,6 +48,14 @@ USER_AGENT = (
 
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 OPENVERSE_API = "https://api.openverse.org/v1/images/"
+OPENVERSE_AUDIO_API = "https://api.openverse.org/v1/audio/"
+
+# Openverse audio: CC-licensed recordings only (same commercial-use
+# allowlist as images — NC/ND rejected by license_allows_commercial).
+# A cue must be short enough to sit on one visual event; anything
+# longer is a bed candidate, not a cue, and is rejected here.
+AUDIO_CUE_MAX_SECONDS = 30.0
+AUDIO_CUE_MIN_SECONDS = 0.2
 
 # A pop-up card renders at ~640px wide; anything below 800px source
 # width upscales visibly soft. The height floor rejects thin
@@ -190,9 +199,20 @@ def title_is_relevant(title: str, query: str, trigger: str) -> bool:
 
 
 def _get_json(url: str, timeout: float):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    # Openverse/Commons occasionally abort a chunked response mid-read
+    # (http.client.IncompleteRead). Retry transient transport failures;
+    # a genuine 4xx/5xx or bad payload still fails fast after retries.
+    last_error: Exception | None = None
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, OSError,
+                http.client.IncompleteRead, http.client.RemoteDisconnected) as exc:
+            last_error = exc
+            time.sleep(1.0 * (attempt + 1))
+    raise last_error  # type: ignore[misc]
 
 
 def _strip_html(text: str) -> str:
@@ -275,6 +295,211 @@ def search_openverse(query: str, limit: int = 8,
     }
     url = OPENVERSE_API + "?" + urllib.parse.urlencode(params)
     return _candidates_openverse(_get_json(url, timeout))
+
+
+def _candidates_openverse_audio(payload: dict) -> list[dict]:
+    out = []
+    for item in payload.get("results") or []:
+        out.append({
+            "provider": "openverse_audio",
+            "title": item.get("title") or "",
+            "audio_url": item.get("url") or "",
+            "page_url": item.get("foreign_landing_url") or "",
+            "duration": float(item.get("duration") or 0) / 1000.0,  # API returns ms
+            "license": item.get("license") or "unknown",
+            "author": item.get("creator") or "",
+        })
+    return out
+
+
+def search_openverse_audio(query: str, limit: int = 4,
+                           timeout: float = DEFAULT_TIMEOUT_S) -> list[dict]:
+    """Search Openverse audio (CC-licensed recordings) for ``query``.
+
+    Same license regime as images: ``license_type=commercial`` on the
+    request plus the :func:`license_allows_commercial` gate on every
+    candidate before download. No key is needed for basic use. The
+    default page size is kept small (4): the VM egress path truncates
+    larger chunked responses from this endpoint, and the retry in
+    :func:`_get_json` covers the remaining flakes.
+    """
+    params = {
+        "q": query,
+        "page_size": str(limit),
+        "license_type": "commercial",
+        "filter_dead": "false",
+    }
+    url = OPENVERSE_AUDIO_API + "?" + urllib.parse.urlencode(params)
+    return _candidates_openverse_audio(_get_json(url, timeout))
+
+
+def _download_audio(url: str, dest: Path, timeout: float) -> bool:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            content_type = (resp.headers.get("Content-Type") or "")
+            if "audio" not in content_type and "octet-stream" not in content_type:
+                return False
+            data = resp.read()
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return False
+    if len(data) < 1024 or len(data) > 20_000_000:
+        return False
+    dest.write_bytes(data)
+    return True
+
+
+def fetch_openverse_audio(query: str, cache_dir, *,
+                          timeout: float = DEFAULT_TIMEOUT_S,
+                          limit: int = 8) -> dict | None:
+    """Fetch one licensed short audio cue for ``query`` (Openverse).
+
+    Returns the manifest record ``{query, file, provider, title,
+    audio_url, page_url, license, author, duration, sha256,
+    fetched_at}`` or ``None``. Every candidate must pass the
+    commercial-use license allowlist and the cue-duration window
+    (0.2–30 s); NC/ND, over-long and unplayable files are skipped,
+    never served. The file is a sourced recording, NOT a procedural
+    substitute — when nothing passes, the caller falls back to the
+    deterministic procedural kit in ``engine.original_sfx_kit``.
+    """
+    cache = Path(cache_dir)
+    cache.mkdir(parents=True, exist_ok=True)
+    manifest_path = cache / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    try:
+        candidates = search_openverse_audio(query, limit=limit, timeout=timeout)
+    except Exception:
+        return None
+    for cand in candidates:
+        if not license_allows_commercial(cand.get("license")):
+            continue
+        duration = float(cand.get("duration") or 0)
+        if not (AUDIO_CUE_MIN_SECONDS <= duration <= AUDIO_CUE_MAX_SECONDS):
+            continue
+        audio_url = str(cand.get("audio_url") or "")
+        if not audio_url:
+            continue
+        key = _query_key(query + "\n" + audio_url)
+        ext = Path(urllib.parse.urlparse(audio_url).path).suffix.lower()
+        if ext not in (".mp3", ".wav", ".ogg", ".flac"):
+            ext = ".mp3"
+        filename = f"audio_{key}{ext}"
+        dest = cache / filename
+        if not dest.is_file() and not _download_audio(audio_url, dest, timeout):
+            continue
+        record = {
+            "query": query,
+            "file": filename,
+            "provider": cand["provider"],
+            "title": cand["title"],
+            "audio_url": audio_url,
+            "page_url": cand["page_url"],
+            "license": cand["license"],
+            "author": cand["author"],
+            "duration": duration,
+            "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
+            "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()),
+        }
+        manifest[f"audio:{key}"] = record
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
+                                 encoding="utf-8")
+        return record
+    return None
+
+
+def _has_real_alpha(path: Path) -> bool:
+    """True when a PNG carries a genuine alpha channel (not opaque)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    try:
+        with Image.open(path) as img:
+            if img.mode not in ("RGBA", "LA") and "transparency" not in img.info:
+                return False
+            rgba = img.convert("RGBA")
+            alpha = rgba.getchannel("A")
+            lo, hi = alpha.getextrema()
+            return lo < 255 and hi > 0
+    except Exception:
+        return False
+
+
+def fetch_transparent_png(query: str, cache_dir, *,
+                          timeout: float = DEFAULT_TIMEOUT_S,
+                          limit: int = 8) -> dict | None:
+    """Fetch one transparent PNG for ``query`` (Wikimedia Commons).
+
+    Commons has no transparency filter, so candidates are searched
+    as PNG files and verified locally: the downloaded file must
+    decode as a PNG with a real (partially transparent) alpha
+    channel. Opaque PNGs are skipped, never relabelled transparent.
+    Same license + relevance gates as photos. Returns the manifest
+    record (same shape as :func:`fetch_reference`) or ``None``.
+    """
+    cache = Path(cache_dir)
+    cache.mkdir(parents=True, exist_ok=True)
+    manifest_path = cache / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    params = {
+        "action": "query",
+        "generator": "search",
+        "gsrsearch": f"filetype:bitmap {query} filemime:png",
+        "gsrnamespace": "6",
+        "gsrlimit": str(limit),
+        "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata",
+        "iiurlwidth": "1600",
+        "format": "json",
+    }
+    try:
+        candidates = _candidates_commons(
+            _get_json(COMMONS_API + "?" + urllib.parse.urlencode(params), timeout))
+    except Exception:
+        return None
+    for cand in candidates:
+        if not license_allows_commercial(cand.get("license")):
+            continue
+        if not cand.get("image_url"):
+            continue
+        key = _query_key(query + "\n" + str(cand["image_url"]))
+        filename = f"transparent_{key}.png"
+        dest = cache / filename
+        if not dest.is_file() and not _download(cand["image_url"], dest, timeout):
+            continue
+        if not _valid_image(dest, MIN_WIDTH_PX, MIN_HEIGHT_PX):
+            dest.unlink(missing_ok=True)
+            continue
+        if not _has_real_alpha(dest):
+            dest.unlink(missing_ok=True)
+            continue
+        record = {
+            "query": query,
+            "file": filename,
+            "provider": cand["provider"],
+            "title": cand["title"],
+            "image_url": cand["image_url"],
+            "page_url": cand["page_url"],
+            "license": cand["license"],
+            "author": cand["author"],
+            "width": cand["width"],
+            "height": cand["height"],
+            "transparent": True,
+            "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
+            "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()),
+        }
+        manifest[f"transparent:{key}"] = record
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
+                                 encoding="utf-8")
+        return record
+    return None
 
 
 _SEARCHERS = {

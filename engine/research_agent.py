@@ -13,7 +13,9 @@ import urllib.request
 from pathlib import Path
 
 from ai_clip_studio.reference_crawl import (
+    fetch_openverse_audio,
     fetch_reference_candidates,
+    fetch_transparent_png,
     license_allows_commercial,
     title_is_relevant,
 )
@@ -215,6 +217,87 @@ def _commons_flag(request: dict, staged: Path) -> dict | None:
     return None
 
 
+def playwright_available() -> dict:
+    """Probe the Playwright metadata path without launching a browser.
+
+    VEBAY 8.5 §4.6 asks for Playwright crawl, but the existing
+    ``_playwright_metadata`` path needs ALL of: node
+    ``playwright-core``, an installed Chrome/Edge, and
+    ``scripts/playwright_research.mjs``. On this Linux VM none of
+    those exist (no python ``playwright`` either, no
+    ``~/.cache/ms-playwright``), so Playwright discovery is
+    UNAVAILABLE here and the licensed-API crawl below is the real
+    path — this probe reports that honestly instead of pretending
+    a browser ran. On Huy's Windows machine (Chrome installed +
+    ``npm install playwright-core``) the same probe returns
+    AVAILABLE and ``_playwright_metadata`` can run.
+    """
+    try:
+        import playwright  # noqa: F401
+        python_playwright = True
+    except ImportError:
+        python_playwright = False
+    script = ROOT / "scripts/playwright_research.mjs"
+    core = ROOT / "node_modules/playwright-core"
+    browser = _browser_executable()
+    missing = []
+    if not python_playwright and not core.is_dir():
+        missing.append("playwright-core (python package or node_modules) missing")
+    if not script.is_file():
+        missing.append("scripts/playwright_research.mjs missing")
+    if not browser:
+        missing.append("no installed Chrome/Edge executable found")
+    if missing:
+        return {"status": "UNAVAILABLE", "reason": "; ".join(missing),
+                "python_playwright": python_playwright,
+                "playwright_core": core.is_dir(), "script": script.is_file(),
+                "browser": browser.name if browser else None}
+    return {"status": "AVAILABLE", "browser": browser.name,
+            "python_playwright": python_playwright,
+            "playwright_core": core.is_dir(), "script": script.is_file()}
+
+
+def crawl_beat_assets(episode: Path) -> dict:
+    """Map already-researched assets back onto narrative beats.
+
+    The director plan's beats reference assets by id through their
+    graphics (``asset_id``) and the research report resolves each
+    request id to a READY record (path + license + sha256). This
+    groups that resolution per beat, so a beat can prove its photo
+    / flag / transparent icon / SFX actually landed in the
+    timeline — crawl output is never just files in a folder. Pure
+    mapping over ``ai/director_plan.json`` +
+    ``ai/research_report.json``; no network, no Gemini.
+    """
+    director_path = episode / "ai/director_plan.json"
+    report_path = episode / "ai/research_report.json"
+    if not director_path.is_file() or not report_path.is_file():
+        raise FileNotFoundError("director_plan.json / research_report.json missing; run AI Director + research first")
+    director = json.loads(director_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assets = {str(item.get("id")): item for item in report.get("assets", [])}
+    beats: dict[str, dict] = {}
+    for beat in director.get("plan", {}).get("beats", []):
+        beat_id = str(beat.get("id"))
+        referenced = [str(graphic.get("asset_id")) for graphic in beat.get("graphics", [])
+                      if graphic.get("asset_id")]
+        rows = [assets[identifier] for identifier in referenced if identifier in assets]
+        beats[beat_id] = {
+            "spoken_trigger": beat.get("spoken_trigger") or beat.get("narration") or "",
+            "assets": rows,
+            "ready": sum(1 for item in rows if item.get("status") == "READY"),
+            "missing": [item.get("id") for item in rows if item.get("status") != "READY"],
+            "photo_popup": any(item.get("kind") in {"documentary_photo", "historical_photo"}
+                               and item.get("status") == "READY" for item in rows),
+            "flag": any(item.get("kind") == "flag" and item.get("status") == "READY"
+                        for item in rows),
+        }
+    return {"schema": "vebay.beat-assets.v1",
+            "beats": beats,
+            "beats_with_ready_asset": sum(1 for row in beats.values() if row["ready"]),
+            "beats_total": len(beats)}
+
+
 def _browser_executable() -> Path | None:
     candidates = [
         Path(os.environ.get("PROGRAMFILES", "")) / "Google/Chrome/Application/chrome.exe",
@@ -273,6 +356,50 @@ def execute_asset_research(episode: Path) -> dict:
             else:
                 results.append({"id": request["id"], "status": "MISSING",
                                 "required": request["required"], "kind": "boundary"})
+            continue
+        if request["kind"] == "transparent_png":
+            record = fetch_transparent_png(request["query"], cache)
+            if record is None:
+                # fetch_transparent_png has no trigger gate; apply the
+                # same relevance gate the photo path uses, on the title.
+                results.append({"id": request["id"], "status": "MISSING",
+                                "required": request["required"], "kind": "transparent_png",
+                                "reason": "no licensed transparent PNG passed the alpha gate"})
+                continue
+            if not title_is_relevant(str(record.get("title") or ""), request["query"],
+                                     str(request.get("spoken_trigger") or "")):
+                (cache / record["file"]).unlink(missing_ok=True)
+                results.append({"id": request["id"], "status": "MISSING",
+                                "required": request["required"], "kind": "transparent_png",
+                                "reason": "transparent PNG failed the relevance gate"})
+                continue
+            target = staged / f"{request['id']}.png"
+            shutil.copy2(cache / record["file"], target)
+            results.append({"id": request["id"], "status": "READY",
+                            "required": bool(request.get("required")),
+                            "path": target.relative_to(episode).as_posix(), **record,
+                            "kind": "transparent_png"})
+            continue
+        if request["kind"] in {"sfx", "bgm"}:
+            # Sourced recordings only: Openverse audio, CC commercial
+            # license, sha256 + provenance like every other asset.
+            # When nothing passes, the sound plan falls back to the
+            # deterministic procedural kit (engine.original_sfx_kit)
+            # and procedural bed (engine.original_bgm) — never to an
+            # unlicensed download.
+            record = fetch_openverse_audio(request["query"], cache)
+            if record is None:
+                results.append({"id": request["id"], "status": "MISSING",
+                                "required": request["required"], "kind": request["kind"],
+                                "reason": "no licensed Openverse audio passed the commercial/duration gate; "
+                                          "procedural fallback applies"})
+                continue
+            target = staged / f"{request['id']}{Path(record['file']).suffix.lower()}"
+            shutil.copy2(cache / record["file"], target)
+            results.append({"id": request["id"], "status": "READY",
+                            "required": bool(request.get("required")),
+                            "path": target.relative_to(episode).as_posix(), **record,
+                            "kind": request["kind"]})
             continue
         if request["kind"] not in {"documentary_photo", "historical_photo"}:
             results.append({"id": request["id"], "status": "DEFERRED_TO_SPECIALIZED_RESOLVER",
@@ -347,7 +474,9 @@ def execute_asset_research(episode: Path) -> dict:
     source_pages = [item["page_url"] for item in results if item.get("status") == "READY" and item.get("page_url")]
     discovery = _playwright_metadata(episode, source_pages) if source_pages else {"status": "NOT_RUN_NO_READY_ASSETS"}
     report = {"schema": "vebay.research-report.v1", "director_model": record["model"],
-              "fallback_used": False, "assets": results, "playwright_discovery": discovery}
+              "fallback_used": False, "assets": results,
+              "playwright": playwright_available(),
+              "playwright_discovery": discovery}
     target = episode / "ai/research_report.json"
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report
