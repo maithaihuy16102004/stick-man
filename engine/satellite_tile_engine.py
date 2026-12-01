@@ -226,8 +226,16 @@ def render_cached_viewport(provider: ImageryProvider, framing: dict[str, float],
     x1, y1 = lonlat_to_world_pixel(framing["lon_max"], framing["lat_min"], zoom, tile_size)
     if x1 < x0:
         x1 += count * tile_size
-    left, top = math.floor(x0 / tile_size), math.floor(y0 / tile_size)
-    right, bottom = math.floor((x1 - 1e-9) / tile_size), math.floor((y1 - 1e-9) / tile_size)
+    left, top = math.floor(x0 / tile_size), max(0, math.floor(y0 / tile_size))
+    right, bottom = (math.floor((x1 - 1e-9) / tile_size),
+                     min(count - 1, math.floor((y1 - 1e-9) / tile_size)))
+    # MapTiler test 2026-12-01: the tile-row bounds must match visible_tiles()
+    # (which already clamps top >= 0 and bottom <= count-1). At the Mercator
+    # clamp latitude (85.05112878) floating point gives y0 ~= -0.0, so the raw
+    # floor is -1 and the mosaic loop tried to open tile y=-1 (FileNotFoundError)
+    # on every Arctic framing with lat_max >= ~88.3 — while the plan step had
+    # (correctly) never listed that tile. The crop below is unaffected:
+    # round(y0 - top*tile_size) is 0 for these framings.
     mosaic = Image.new("RGB", ((right - left + 1) * tile_size,
                                (bottom - top + 1) * tile_size))
     for ux in range(left, right + 1):
