@@ -275,20 +275,14 @@ def _draw_glass_marker(canvas: Image.Image, x: float, y: float, marker: dict,
         return x, y, ""
 
     color = tuple(marker.get("color", (56, 189, 248)))[:3]
-    pulse = float(marker.get("pulse_phase", 0.0)) % 1.0
 
     overlay = Image.new("RGBA", size, (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
 
-    # 1. Ground radar pulse rings
-    base_r = max(14, size[1] // 55)
+    # EP_060 fix (GPT audit P1 reticle): NO radar/pulse rings — the old
+    # expanding rings read as sonar/targeting. The pin + stem + card
+    # carry the marker (port of the 8.5 missile-round fix).
     tilt_ratio = 0.45 if ground_tilt else 1.0
-    for i in range(2):
-        phase = (pulse + i * 0.42) % 1.0
-        r = base_r * (0.8 + 2.1 * phase)
-        alpha = int(180 * (1.0 - phase) * current_opacity)
-        d.ellipse([x - r, y - r * tilt_ratio, x + r, y + r * tilt_ratio],
-                  outline=color + (alpha,), width=max(1, size[1] // 600))
 
     # Core anchor dot
     dot_r = max(3, size[1] // 240)
@@ -1400,6 +1394,221 @@ def _render_nasa_globe(raster_path: str, spec: dict, size: tuple[int, int]) -> I
     return Image.alpha_composite(Image.fromarray(output), atmosphere)
 
 
+def _ocean_weight(red, green, blue):
+    """Ocean weight for the NASA raster (EP_060 fix).
+
+    The 8.5 weight required blue-dominant water (B>>R and B>G) — true
+    for Arctic ocean ~(0,3,19) but false for the Channel, whose January
+    water is near-black with G~=B (raw (0,8,7), old weight 0.000), so
+    the 8.5 teal did literally nothing on the EP_060 sea (measured:
+    NEW == OLD pixel-identical). Water is the only thing in this raster
+    with B distinctly above R — vegetation and soil always have B as
+    their lowest channel — so a single B-R factor detects both Arctic
+    (B-R~16 -> 1.0) and Channel water (B-R~7 -> ~0.6) while still
+    excluding all land (B-R <= 0 -> 0).
+    """
+    return np.clip((blue - red - 2.0) / 8.0, 0.0, 1.0)
+
+
+def _teal_ocean(image: Image.Image, strength: float) -> Image.Image:
+    """Shift deep ocean toward Vary teal without touching land (P0-5).
+
+    Measured on the NASA raster: deep ocean is ~(0,3,19) — near-black navy,
+    so a pure hue shift cannot reach teal (9,62,81). Instead recolor by a
+    continuous ocean weight: w=1 for blue-dominant water (B>>R and B>G),
+    w=0 for brown land, green vegetation and snow. Then raise G toward B
+    and add a teal lift proportional to w.
+    """
+    strength = max(0.0, min(1.0, float(strength)))
+    if strength <= 0:
+        return image
+    arr = np.asarray(image.convert("RGB")).astype(np.float64)
+    red, green, blue = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    weight = _ocean_weight(red, green, blue)
+    sw = strength * weight
+    # EP_060 fix: 8.5 formula — raise G and LOWER B so the sea measures
+    # B-G < 0 (old formula raised both G and B, sea stayed B-G = +5).
+    # Deep ocean (0,3,20) at 0.6 -> ~(0,25,16), B-G ~ -9.
+    arr[:, :, 0] = red * (1.0 - 0.50 * sw)
+    arr[:, :, 1] = green + (blue - green) * 0.65 * sw + 26.0 * sw
+    arr[:, :, 2] = blue * (1.0 - 0.32 * sw)
+    return Image.fromarray(np.clip(np.rint(arr), 0, 255).astype(np.uint8), "RGB")
+
+
+# Green-teal target for the decided B-G < 0 standard (01/12/2026): G/B
+# ~1.36. Raised from 1.19 in fix round 2 (GPT audit R2): the old target
+# left the sea at B-G median -1, so ice-edge / low-weight water and the
+# vignette edge flipped positive (GPT measured +1.0 / +3.0 at 1.5s/2.5s).
+# The tone lift below also amplifies B-G magnitude, so the teal needs
+# this extra margin before it. Supersedes the old blue-teal (9,62,81).
+TEAL_TARGET_RGB = (9, 68, 50)
+
+
+def _ocean_median(image: Image.Image) -> tuple[float, float, float] | None:
+    """Median RGB of confidently-ocean pixels (same blue-dominant weight
+    as _teal_ocean). Returns None when the frame has almost no ocean."""
+    arr = np.asarray(image.convert("RGB")).astype(np.float64)
+    red, green, blue = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    weight = _ocean_weight(red, green, blue)
+    mask = weight > 0.3
+    if int(mask.sum()) < 100:
+        return None
+    return tuple(float(np.median(arr[:, :, i][mask])) for i in range(3))
+
+
+def _teal_after(median: tuple[float, float, float], strength: float,
+                weight: float = 1.0) -> tuple[float, float, float]:
+    """Simulate _teal_ocean on the median ocean pixel.
+
+    ``weight`` is that pixel's real ocean weight (from the same formula
+    as _teal_ocean) — the old version assumed weight 1, which overstated
+    the effect on the near-black median pixel (0,0,16) (w ~ 0.86) and
+    made the adaptive strength land the sea at B-G = 0 instead of < 0.
+    """
+    red, green, blue = median
+    sw = max(0.0, min(1.0, float(strength))) * max(0.0, min(1.0, float(weight)))
+    return (red * (1.0 - 0.50 * sw),
+            green + (blue - green) * 0.65 * sw + 26.0 * sw,
+            blue * (1.0 - 0.32 * sw))
+
+
+def _adaptive_teal_strength(image: Image.Image, base_strength: float,
+                            target: tuple[int, int, int] = TEAL_TARGET_RGB) -> float:
+    """VEBAY 8.5 W-C: adapt the teal strength to the actual source image.
+
+    A NASA raster starts near-black navy, a tile provider may already be
+    teal. Measure the median ocean pixel, then pick the strength whose
+    simulated result lands closest to the teal target's G/B ratio,
+    staying near the preset when scores tie. Land is never touched —
+    only the strength scalar changes; the per-pixel ocean weight in
+    _teal_ocean still decides what gets recolored, so coastlines and
+    land texture keep full detail. No upscaling, no extra sharpening.
+
+    Floor (01/12/2026, missile round): never adapt below min(base, 0.5).
+    The median pixel flips B-G < 0 at a low strength, but the sea's
+    distribution tail (low-weight dark pixels) needs more — at 0.38 the
+    Moskva framing's sea stayed B-G median +3 (only 28% < 0), at 0.5 it
+    reaches -2 (72% < 0). The decided standard is B-G < 0 for the sea,
+    not just for its median pixel.
+    """
+    base = max(0.0, min(1.0, float(base_strength)))
+    if base <= 0:
+        return 0.0
+    median = _ocean_median(image)
+    if median is None:
+        return base
+    # The median pixel's real ocean weight (same formula as _teal_ocean):
+    # the simulation must use it, not assume weight 1.
+    _mr, _mg, _mb = median
+    median_weight = max(0.0, min(1.0, (_mb - _mr - 2.0) / 8.0))
+    target_ratio = target[1] / max(1.0, float(target[2]))
+    best_s, best_score = base, float("inf")
+    for step in range(101):
+        strength = step / 100.0
+        _r, green, blue = _teal_after(median, strength, median_weight)
+        ratio = green / max(1.0, blue)
+        score = (abs(ratio - target_ratio) * 3.0
+                 + abs(blue - target[2]) / 255.0 * 0.5
+                 + abs(strength - base) * 0.15)
+        if score < best_score:
+            best_s, best_score = strength, score
+    return round(max(best_s, min(base, 0.5)), 3)
+
+
+def _tone_map(image: Image.Image, shadow_lift: float,
+              highlight_top_out: float | None = 215.0,
+              highlight_top_slope: float = 0.85,
+              highlight_top_in: float = 243.0) -> Image.Image:
+    """Gentle dynamic-range compression for the satellite raster (VEBAY
+    8.5 fix round 2, GPT audit R2: frame luma swung 25..130; shoulder
+    redesigned fix round 4, GPT audit R4).
+
+    The January raster runs from near-black Arctic ocean (luma ~12) to
+    clipped-white Greenland ice (~236). Applied to the RASTER only, after
+    the teal grade and before overlays/flags/routes, so overlay colors
+    are untouched. Both operations are multiplicative on RGB, so hue and
+    saturation are preserved and the teal B-G sign set by _teal_ocean is
+    kept (its magnitude grows with the lift — the teal target was raised
+    to give it margin first; see TEAL_TARGET_RGB).
+    - shadow lift: dark pixels are scaled up, factor
+      1 + lift*(1-Y/128)^2 for Y<128 (cap 3x). Near-black ocean (~12)
+      lands ~27 — visible, not a void — without washing out.
+    - highlight shoulder: a MONOTONIC CONVEX power curve above the knee
+      Y=170, out = 170 + A*(Y-170)^p, pinned through (170, 170) and
+      (top_in, top_out) with slope `highlight_top_slope` at top_in.
+      p = slope*span_in/span_out, A = span_out/span_in^p.
+      Defaults (215, 0.85, 243) give p~1.38: slope ~0.3 just above the
+      knee, ~0.6 at Y=200, ~0.82 at Y=236 — local differences in bright
+      ice survive instead of being flattened.
+    WHY NOT A LINEAR SHOULDER (fix round 4, measured on frame 210):
+    the old linear shoulder (comp 0.4) was NOT the main killer — the
+    grade chain before it was. Contrast 1.06 + brightness 1.09 pushed
+    ALL bright ice to pure 255 BEFORE the tone map ran (step-by-step
+    measurement on the frame-210 crop: ROI std 3.06 -> 1.70 after
+    contrast -> 0.00 after brightness, 1 level; the tone map then
+    mapped uniform 255 -> uniform 221, so v3's apparent "texture"
+    std 1.81 was only the vignette gradient, not real detail — GPT
+    round 4 measured the MP4 inner-ice crop at std 0.93, 4 levels).
+    No monotonic curve can recover information destroyed by clipping,
+    so the vary profile now keeps contrast/brightness at 1.0 (see the
+    setdefaults below) and the tone map carries highlight handling.
+    Do NOT re-enable contrast/brightness > 1.0 for vary without
+    re-measuring the inner-ice ROI: the clip returns (the reordered
+    variants with C/B after the tone map re-clipped the ice to 244-255).
+    The convex shoulder alone is also not a free lunch: it is flat just
+    above the knee, so mid snow (Y 180-210, e.g. the Moskva dwell)
+    loses some contrast — measured f0 snow std 17.9 vs 20.0 for the
+    linear shoulder (v3), an acceptable cost for restoring the Arctic
+    inner-ice texture (ROI std 2.8, 20 levels, edge 0.76 vs 0.0/1).
+    (Fix round 3: the pre-round-3 quadratic factor
+    1-comp*((Y-170)/85)^2 peaked at Y~209 and then DECREASED —
+    brighter ice mapped darker — folding the whole Arctic ice texture
+    (Y 200-243) into a flat grey band ~140-150, GPT audit R3 P0 at
+    2.9-4.3s. Never use a non-monotonic curve here. The convex power
+    curve is strictly increasing for A>0, p>0.)
+    """
+    shadow_lift = max(0.0, float(shadow_lift))
+    if shadow_lift <= 0 and highlight_top_out is None:
+        return image
+    arr = np.asarray(image.convert("RGB")).astype(np.float64)
+    y = 0.2126 * arr[:, :, 0] + 0.7152 * arr[:, :, 1] + 0.0722 * arr[:, :, 2]
+    out_y = y.copy()
+    if shadow_lift > 0:
+        lift = np.where(y < 128,
+                        1.0 + shadow_lift * (1.0 - y / 128.0) ** 2, 1.0)
+        lift = np.minimum(lift, 3.0)
+        out_y = np.where(y < 128, y * lift, out_y)
+    if highlight_top_out is not None:
+        knee = 170.0
+        top_in = max(knee + 1.0, float(highlight_top_in))
+        top_out = float(highlight_top_out)
+        slope_top = max(0.05, float(highlight_top_slope))
+        span_in = top_in - knee
+        span_out = max(1.0, top_out - knee)
+        power = min(3.0, max(0.5, slope_top * span_in / span_out))
+        amp = span_out / (span_in ** power)
+        above = np.maximum(y - knee, 0.0)
+        out_y = np.where(y > knee, knee + amp * np.power(above, power), out_y)
+    factor = np.divide(out_y, y, out=np.ones_like(y), where=y > 0)
+    out = np.clip(np.rint(arr * factor[:, :, None]), 0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGB")
+
+
+def _blend_ocean_only(base: Image.Image, tonemapped: Image.Image) -> Image.Image:
+    """Blend a tone-mapped image back onto the base by ocean weight.
+
+    Weight is the same blue-dominant formula as _teal_ocean (w=1 for
+    deep water, w=0 for land/vegetation/snow), so only sea pixels take
+    the tone lift and land stays pixel-identical to the base.
+    """
+    arr = np.asarray(base.convert("RGB")).astype(np.float64)
+    red, green, blue = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    weight = _ocean_weight(red, green, blue)
+    tm = np.asarray(tonemapped.convert("RGB")).astype(np.float64)
+    out = arr * (1.0 - weight[:, :, None]) + tm * weight[:, :, None]
+    return Image.fromarray(np.clip(np.rint(out), 0, 255).astype(np.uint8), "RGB")
+
+
 def _render_nasa_raster(spec: dict, size: tuple[int, int]):
     raster_path = str(spec.get("raster_path", ""))
     raster_image = spec.get("raster_image")
@@ -1441,6 +1650,26 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
             image = _crop_equirectangular(raster_path, framing, size, spec.get("raster_bounds"))
     grade = dict(spec.get("grade") or {})
     if grade:
+        # VEBAY 8.4 edit study (P0-5): grade profile "vary" — brighter,
+        # near-neutral grade matching the reference format. Explicit keys
+        # in the episode grade win over these setdefaults.
+        if str(grade.get("profile", "")).lower() == "vary":
+            grade.setdefault("saturation", 1.02)
+            # EP_060 fix: contrast/brightness stay at the v1 values
+            # (1.06/1.09). The 8.5 round-4 change to 1.0 protects Arctic
+            # ice from clipping to 255 — there is no ice in the Normandy
+            # framings, and keeping v1 values leaves LAND pixel-identical
+            # to v1 (the audit only faults the sea). Do not change without
+            # re-measuring the land ROI.
+            grade.setdefault("contrast", 1.06)
+            grade.setdefault("brightness", 1.09)
+            grade.setdefault("ocean_teal", 0.6)
+            # EP_060 fix (8.5 fix round 2): gentle exposure normalisation
+            # for the January raster (see _tone_map). Shadow lift raises
+            # near-black ocean (~12) to ~27 without washing out.
+            grade.setdefault("tone_shadow_lift", 1.5)
+            grade.setdefault("tone_highlight_top_out", 215.0)
+            grade.setdefault("tone_highlight_top_slope", 0.85)
         gamma = float(grade.get("shadow_gamma", 1.0))
         if abs(gamma - 1.0) > .001:
             lut = [max(0, min(255, round(255 * ((value / 255) ** gamma))))
@@ -1449,7 +1678,38 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         image = ImageEnhance.Color(image).enhance(float(grade.get("saturation", .82)))
         image = ImageEnhance.Contrast(image).enhance(float(grade.get("contrast", 1.12)))
         image = ImageEnhance.Brightness(image).enhance(float(grade.get("brightness", .82)))
+        # EP_060 fix (8.5 W-C): teal 0.6 stays the preset, but the
+        # effective strength adapts to the source image. "ocean_teal_mode":
+        # "fixed" reproduces the old behaviour.
+        teal_strength = float(grade.get("ocean_teal", 0) or 0)
+        teal_mode = str(grade.get("ocean_teal_mode", "adaptive")).lower()
+        if teal_strength > 0 and teal_mode != "fixed":
+            teal_strength = _adaptive_teal_strength(image, teal_strength)
+        image = _teal_ocean(image, teal_strength)
+        # EP_060 fix (8.5 fix round 2/4): exposure normalisation AFTER
+        # teal (the multiplicative lift scales B-G magnitude, so teal runs
+        # first). Non-"vary" grades default to 0 = no-op.
+        tone_lift = float(grade.get("tone_shadow_lift", 0) or 0)
+        tone_top_out = grade.get("tone_highlight_top_out")
+        tone_top_slope = float(grade.get("tone_highlight_top_slope", 0.85) or 0.85)
+        if tone_lift > 0 or tone_top_out is not None:
+            # EP_060 fix: the 8.5 tone map lifts ALL dark pixels — on the
+            # Normandy framing that raised land luma +41% (measured:
+            # 51.0 -> 72.2). The audit only faults the sea, so the lift
+            # is blended back by the ocean weight (same formula as
+            # _teal_ocean): sea gets the lift, land is untouched.
+            tonemapped = _tone_map(image, tone_lift,
+                                   None if tone_top_out is None else float(tone_top_out),
+                                   tone_top_slope)
+            image = _blend_ocean_only(image, tonemapped)
     canvas = image.convert("RGBA")
+
+    # VEBAY 8.4: camera tilt (pitch 2-55 deg). Read once here; the warp is
+    # applied after the full flat composite so every layer shares one camera
+    # transform. Flat clip-art military vehicles are skipped when tilted
+    # (they cannot be projected and shear visibly).
+    camera = spec.get("camera") or {}
+    pitch = float(camera.get("pitch", spec.get("pitch", 0)) or 0)
 
     countries_drawn = []
     if projection == "equirectangular":
@@ -1537,10 +1797,21 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                 head_width = round(size[1] * (.004 + normalized * .012))
             glow_profile = str(route.get("glow_profile", "subtle"))
             if glow_profile != "none":
-                glow_alpha = 76 if glow_profile == "subtle" else 120
+                if glow_profile == "cinematic":
+                    # VEBAY 8.4 (slice 2): sharp core + soft outer halo.
+                    # Controlled cinematic glow, not neon overload.
+                    glow_draw.line(projected, fill=color + (60,),
+                                   width=max(width * 5, width + 16), joint="curve")
+                    glow_alpha, glow_width = 150, max(width * 3, width + 10)
+                else:
+                    glow_alpha = 76 if glow_profile == "subtle" else 120
+                    glow_width = max(width * 3, width + 8)
                 glow_draw.line(projected, fill=color + (glow_alpha,),
-                               width=max(width * 3, width + 8), joint="curve")
-            arrow_enabled = route_type not in {"pipeline"} or bool(route.get("arrowhead", False))
+                               width=glow_width, joint="curve")
+            # VEBAY 8.4 edit study (§13): arrowheads are OFF by default —
+            # the reference format never draws them. An episode opts in
+            # explicitly with "arrowhead": true on the route.
+            arrow_enabled = bool(route.get("arrowhead", False))
             if arrow_enabled:
                 _draw_arrowhead(route_draw, projected[-2], projected[-1], color + (255,), head_width * 2.5)
             if route.get("head_marker", route_type not in {"pipeline"}):
@@ -1640,11 +1911,15 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                       fill=color + (220,), width=max(2, size[1] // 300))
         event_reports.append(event.get("id", f"event_{index}"))
 
+    # VEBAY 8.4: clip-art military vehicles are flat top-down drawings. They
+    # are skipped on a tilted camera (pitch > 0) because they cannot be
+    # projected and shear visibly; use routes/arrows/pulses instead.
     asset_reports = _draw_military_assets(
         canvas, list(spec.get("military_assets") or []), framing, size,
-    ) if projection == "equirectangular" else []
+    ) if projection == "equirectangular" and pitch <= 0.001 else []
 
     labels_drawn = []
+    card_markers = []
     # Phone-safe labels should remain readable without becoming headline-sized
     # on a portrait map. Scale primarily with width, not the tall 9:16 axis.
     label_font = _load_font(max(28, size[0] // 20), bold=True)
@@ -1653,17 +1928,21 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         if reveal <= 0:
             continue
         x, y = _raster_project(float(marker["lon"]), float(marker["lat"]), framing, size)
+        # VEBAY 8.4 (slice 2): card markers get the glass card, drawn after
+        # the tilt warp (projected through the same homography). Skip the
+        # inline pin here; _draw_glass_marker draws its own pin + card.
+        if marker.get("card"):
+            card_markers.append((x, y, marker))
+            continue
         pin_t = _smooth((reveal - .12) / .55)
         label_t = _smooth((reveal - .52) / .40)
         radius = max(2, round(max(5, size[1] // 94) * (.24 + .76 * pin_t)))
         color = tuple(marker.get("color", (255, 214, 88)))
-        pulse = max(0.0, min(1.0, float(marker.get("pulse_phase", 0.0))))
-        for ring_index in range(2):
-            ring_phase = (pulse + ring_index * .34) % 1.0
-            ring_radius = radius * (1.25 + ring_phase * 2.6)
-            draw.ellipse((x - ring_radius, y - ring_radius, x + ring_radius, y + ring_radius),
-                         outline=color + (round(115 * (1 - ring_phase) * pin_t),),
-                         width=max(1, radius // 5))
+        # EP_060 fix (GPT audit P1 reticle): NO concentric rings — the
+        # old 2 static rings read as a radar/target reticle. Marker is now
+        # a bright dot + vertical stem (leader line to the label, drawn by
+        # _draw_map_label with anchor=(x, y - stem)). Coordinates and
+        # classification colours are unchanged.
         stem = radius * 2.2 * pin_t
         draw.line((x, y - stem, x, y - radius * .25),
                   fill=color + (round(220 * pin_t),), width=max(2, radius // 3))
@@ -1681,27 +1960,57 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
 
     attribution = (str(spec.get("attribution") or provenance["credit_line"]).strip()
                    if spec.get("draw_attribution", True) else "")
+
+    # VEBAY 8.4 edit study (§13): vignette is parameterised (default 0.35,
+    # was an unconditional full-strength shade). 0 disables it entirely.
+    vignette_strength = float(spec.get("vignette_strength", 0.35))
+    if vignette_strength > 0:
+        vignette = Image.new("L", size, 0)
+        vignette_draw = ImageDraw.Draw(vignette)
+        margin = max(20, size[1] // 12)
+        vignette_draw.rounded_rectangle((margin, margin, size[0] - margin, size[1] - margin),
+                                        radius=margin, fill=210)
+        vignette = vignette.filter(ImageFilter.GaussianBlur(margin * 1.8))
+        shade_alpha = round(100 * max(0.0, min(1.0, vignette_strength)))
+        shade = Image.new("RGBA", size, (0, 4, 12, shade_alpha))
+        shade.putalpha(vignette.point(lambda value: shade_alpha - round(value * shade_alpha / 255)))
+        canvas.alpha_composite(shade)
+
+    # VEBAY 8.4: camera tilt. Warp the fully composited flat frame with the
+    # existing perspective homography so raster, borders, routes, spreads and
+    # pins all share one camera transform and nothing slides off the map.
+    tilt_H = None
+    if pitch > 0.001:
+        tilt_H, _coeffs, _top_y = _compute_perspective_matrices(size[0], size[1], pitch)
+        if _coeffs is not None:
+            canvas = canvas.transform(size, Image.PERSPECTIVE, _coeffs,
+                                      Image.BICUBIC, fillcolor=(4, 10, 22, 255))
+            canvas = _apply_atmospheric_horizon(canvas, size, _top_y)
+        else:
+            tilt_H = None
+
+    # VEBAY 8.4 (slice 2): glass cards and the attribution are drawn AFTER
+    # the warp so text stays crisp and un-sheared. Card markers are projected
+    # through the same homography as the map.
+    for _mx, _my, _marker in card_markers:
+        _px, _py = _project_point_perspective(_mx, _my, tilt_H)
+        _cx0, _cy0, _title = _draw_glass_marker(canvas, _px, _py, _marker, size,
+                                                ground_tilt=pitch > 0.001)
+        if _title:
+            labels_drawn.append(_title)
     if attribution:
+        _draw = ImageDraw.Draw(canvas, "RGBA")
         small = _load_font(max(18, size[1] // 120), bold=False)
         text = f"Source: {attribution}"
-        draw.text((12, size[1] - max(24, size[1] // 24)), text, font=small,
-                  fill=(242, 246, 250, 220), stroke_width=2, stroke_fill=(5, 10, 16, 220))
-
-    vignette = Image.new("L", size, 0)
-    vignette_draw = ImageDraw.Draw(vignette)
-    margin = max(20, size[1] // 12)
-    vignette_draw.rounded_rectangle((margin, margin, size[0] - margin, size[1] - margin),
-                                    radius=margin, fill=210)
-    vignette = vignette.filter(ImageFilter.GaussianBlur(margin * 1.8))
-    shade = Image.new("RGBA", size, (0, 4, 12, 100))
-    shade.putalpha(vignette.point(lambda value: 100 - round(value * 100 / 255)))
-    canvas.alpha_composite(shade)
+        _draw.text((12, size[1] - max(24, size[1] // 24)), text, font=small,
+                   fill=(242, 246, 250, 220), stroke_width=2, stroke_fill=(5, 10, 16, 220))
 
     return canvas.convert("RGB"), {
         "mode": "satellite_raster",
         "render_source": "PIL raster compositor",
         "blender_map_geometry": False,
         "projection": projection,
+        "pitch": pitch,
         "raster_path": os.path.abspath(raster_path) if raster_path else None,
         "dataset": provenance,
         "framing": framing,

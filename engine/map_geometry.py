@@ -15,6 +15,24 @@ def smoothstep(value: float) -> float:
     return value * value * (3.0 - 2.0 * value)
 
 
+def ease_segment(value: float, name: str) -> float:
+    """Easing for one camera-path segment (VEBAY 8.4 edit study, P0-1).
+
+    ``name`` is linear / ease_out (cubic) / ease_in (cubic) / smoothstep
+    (default). Pure function; the waypoint framing interpolator in
+    nasa_war_map_layer takes the destination waypoint's easing per segment.
+    """
+    value = max(0.0, min(1.0, float(value)))
+    name = str(name or "smoothstep").lower()
+    if name == "linear":
+        return value
+    if name == "ease_out":
+        return 1.0 - (1.0 - value) ** 3
+    if name == "ease_in":
+        return value ** 3
+    return smoothstep(value)
+
+
 def equipment_motion_state(asset: dict, clock: float) -> dict[str, float | bool]:
     """Evaluate reusable stop/start motion without embedding episode logic.
 

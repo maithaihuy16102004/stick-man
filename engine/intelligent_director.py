@@ -67,7 +67,8 @@ class GraphicEvent(BaseModel):
     kind: Literal["flag_territory", "border_trace", "territory_fill", "route",
                   "frontline", "control_zone", "territory_spread", "marker",
                   "photo_popup", "timeline", "data_callout", "kinetic_text",
-                  "geographic_measurement", "area_comparison", "kinetic_headline"]
+                  "geographic_measurement", "area_comparison", "kinetic_headline",
+                  "ranking_bars", "donut_chart"]
     target: str = Field(min_length=1, max_length=160)
     asset_id: str | None = Field(default=None, pattern=r"^[a-z0-9_]{3,50}$")
     anchor_to: str | None = Field(default=None, max_length=80)
@@ -326,6 +327,7 @@ ALLOWED_CAPABILITIES = {
     "control_zone", "territory_spread", "marker",
     "photo_popup", "timeline", "data_callout", "kinetic_text",
     "geographic_measurement", "area_comparison", "kinetic_headline",
+    "ranking_bars", "donut_chart",
 }
 
 
@@ -346,6 +348,9 @@ _DIRECTOR_ALIASES: dict[str, dict[str, str]] = {
         "subtitle": "kinetic_text",
         "measurement": "geographic_measurement", "distance": "geographic_measurement",
         "area_comparison": "area_comparison", "size_comparison": "area_comparison",
+        "ranking_bars": "ranking_bars", "ranking": "ranking_bars",
+        "bar_chart": "ranking_bars",
+        "donut_chart": "donut_chart", "donut": "donut_chart",
         "headline": "kinetic_headline",
     },
     "graphic_style": {
@@ -478,6 +483,8 @@ LOCKED ARCHITECTURE:
   The local engine derives endpoints from sourced boundary geometry; do not invent coordinates.
 - When narration compares two positive quantities, use area_comparison with exactly two `items`.
   Circle area—not radius—must represent the authored values. Put viewer-facing copy in display.
+- For a ranked comparison use ranking_bars; for a two-part share use donut_chart.
+  Both take exactly two `items` (label, value, display), same as area_comparison.
 - Use kinetic_headline for a short hook or conclusion, not for technical/editor instructions.
 - Research requests are questions and asset queries only; all claims/assets are verified later.
 - For routes, front lines and territory changes, select only a `geometry_id` present in the

@@ -82,7 +82,7 @@ def _scaled_framing(framing: dict[str, Any], scale: float,
 
 
 def _compile_camera_events(shot_config: dict[str, Any], actions: list[dict[str, Any]],
-                           shot_duration: float) -> None:
+                           shot_duration: float, shot_start: float = 0.0) -> None:
     """Translate Gemini semantics into the map renderer's real camera fields."""
     names = {str(item.get("action", "")) for item in actions}
     # A local/regional fly-to stays on the satellite surface.  Re-entering a
@@ -116,6 +116,49 @@ def _compile_camera_events(shot_config: dict[str, Any], actions: list[dict[str, 
     framing_start = dict(shot_config.get("framing_start") or {})
     framing_end = dict(shot_config.get("framing_end") or framing_start)
     if framing_start and framing_end:
+        # VEBAY 8.4 edit study (P0-1): two or more framing moves in one
+        # beat become a multi-keyframe camera path. Each move contributes
+        # two waypoints — (at, framing before) and (at+duration, framing
+        # after) — so the shot flies through several framings instead of
+        # one linear lerp. Action times are absolute plan seconds and are
+        # converted to shot ratios here. A single move keeps the legacy
+        # behaviour (scale framing_end only). Globe shots skip waypoints:
+        # the globe branch above owns that camera.
+        framing_moves = [item for item in actions
+                         if str(item.get("action", "")) in
+                         {"push_in", "pull_back", "pan", "fly_to", "hold"}]
+        if globe_requested:
+            framing_moves = []
+        if len(framing_moves) >= 2:
+            waypoints: list[dict[str, Any]] = []
+            current = dict(framing_start)
+            for move in framing_moves:
+                action = str(move.get("action", ""))
+                easing = str(move.get("easing", "smoothstep"))
+                at = max(0.0, min(1.0, (float(move.get("at", 0)) - shot_start)
+                                   / max(.001, shot_duration)))
+                duration = max(0.0, min(1.0, float(move.get("duration", 0))
+                                        / max(.001, shot_duration)))
+                end_at = max(at, min(1.0, at + duration))
+                if action == "hold":
+                    waypoints.append({"at": at, "framing": dict(current), "easing": easing})
+                    waypoints.append({"at": end_at, "framing": dict(current), "easing": easing})
+                    continue
+                if action == "push_in":
+                    nxt = _scaled_framing(current, .82)
+                elif action == "pull_back":
+                    nxt = _scaled_framing(current, 1.35)
+                elif action == "pan":
+                    width = float(current["lon_max"]) - float(current["lon_min"])
+                    nxt = _scaled_framing(current, .94, width * .28)
+                else:  # fly_to
+                    nxt = _scaled_framing(current, .76)
+                waypoints.append({"at": at, "framing": dict(current), "easing": easing})
+                waypoints.append({"at": end_at, "framing": nxt, "easing": easing})
+                current = nxt
+            shot_config["framing_waypoints"] = waypoints
+            shot_config["framing_end"] = dict(current)
+            return
         if "push_in" in names:
             shot_config["framing_end"] = _scaled_framing(framing_end, .82)
         elif "pull_back" in names:
@@ -284,7 +327,7 @@ def compile_director_plan(episode: Path, timeline: dict[str, Any]) -> dict[str, 
                 shot_config.clear()
                 shot_config.update(json.loads(json.dumps(base_camera_shots[shot_id])))
             shot_config["director_camera_events"] = camera_actions
-            _compile_camera_events(shot_config, camera_actions, span)
+            _compile_camera_events(shot_config, camera_actions, span, shot_start)
 
         beat_graphics = list(beat.get("graphics", []))
         beat_has_photo = any(item.get("kind") == "photo_popup" for item in beat_graphics)
@@ -337,6 +380,20 @@ def compile_director_plan(episode: Path, timeline: dict[str, Any]) -> dict[str, 
                     overlays[shot_id].append({"type": "area_comparison",
                                               "title": graphic.get("title") or graphic["target"],
                                               "ratio_label": graphic.get("ratio_label") or "",
+                                              "items": items, **base})
+                    event(kind, beat_id, shot_id, graphic, "COMPILED")
+            elif kind in {"ranking_bars", "donut_chart"}:
+                # VEBAY 8.4 edit study (P0-4): the renderer has ranking_bars
+                # (TEST D) and donut_chart; the compiler could not emit
+                # either. Same two-item ComparisonItem shape as
+                # area_comparison; invalid items are SKIPPED, never invented.
+                items = list(graphic.get("items") or [])
+                if len(items) != 2 or any(float(item.get("value", 0)) <= 0 for item in items):
+                    event(kind, beat_id, shot_id, graphic, "SKIPPED",
+                          f"{kind} requires exactly two positive authored values")
+                else:
+                    overlays[shot_id].append({"type": kind,
+                                              "title": graphic.get("title") or graphic["target"],
                                               "items": items, **base})
                     event(kind, beat_id, shot_id, graphic, "COMPILED")
             elif kind == "photo_popup":
@@ -515,8 +572,12 @@ def compile_director_plan(episode: Path, timeline: dict[str, Any]) -> dict[str, 
                             "glow_profile": graphic.get("glow_profile", "subtle"),
                             "start_label": graphic.get("start_label") or geometry.get("start_label", ""),
                             "end_label": graphic.get("end_label") or geometry.get("end_label", ""),
+                            # VEBAY 8.4 edit study (§13): route pulse is
+                            # OFF by default — the reference format never
+                            # pulses along a line. Pipeline/shipping flow
+                            # keeps 3: motion is the meaning of a flow.
                             "flow_pulses": (3 if semantic in {"pipeline_flow", "shipping_flow"}
-                                            else max(1, int(geometry.get("flow_pulses", 1)))),
+                                            else int(geometry.get("flow_pulses", 0))),
                             "pulse_cycles": float(geometry.get("pulse_cycles", 2.4)),
                             "head_marker": semantic != "pipeline_flow",
                         })

@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from ai_clip_studio.map_renderer import render_map
-from .map_geometry import route_reveal, smoothstep
+from .map_geometry import ease_segment, route_reveal, smoothstep
 from .imagery_providers import provider as imagery_provider
 from .satellite_tile_engine import choose_zoom, fit_framing_aspect, render_cached_viewport
 
@@ -38,8 +38,72 @@ def _lerp(left: float, right: float, t: float) -> float:
     return float(left) + (float(right) - float(left)) * smoothstep(t)
 
 
+def _lerp_raw(left: float, right: float, t: float) -> float:
+    """Plain linear interpolation; the caller applies the segment easing."""
+    return float(left) + (float(right) - float(left)) * t
+
+
+def _framing_waypoints(waypoints: list, start: dict | None, progress: float) -> dict:
+    """Interpolate a multi-keyframe camera path inside one shot (P0-1).
+
+    Waypoint: {"at": 0..1, "framing": {lon_min, lon_max, lat_min, lat_max},
+    "easing": "smoothstep"|"linear"|"ease_out"|"ease_in", "dwell": 0..1}.
+    ``dwell`` holds the framing from ``at`` to ``at+dwell``. A segment's
+    easing comes from its destination waypoint. Waypoints are normalised so
+    the path spans 0..1: a leading gap is filled from ``framing_start``
+    (or the first waypoint's framing), a trailing gap from the last framing.
+    """
+    keys = ("lon_min", "lon_max", "lat_min", "lat_max")
+    points: list[tuple[float, dict, str]] = []
+    for waypoint in waypoints:
+        framing = waypoint.get("framing") if isinstance(waypoint, dict) else None
+        if not isinstance(framing, dict) or any(key not in framing for key in keys):
+            raise ValueError(
+                "framing waypoint requires framing with lon_min/lon_max/lat_min/lat_max")
+        at = max(0.0, min(1.0, float(waypoint.get("at", 0))))
+        easing = str(waypoint.get("easing", "smoothstep"))
+        frame = {key: float(framing[key]) for key in keys}
+        points.append((at, frame, easing))
+        dwell = float(waypoint.get("dwell", 0) or 0)
+        if dwell > 0:
+            end_at = min(1.0, at + dwell)
+            if end_at > at:
+                points.append((end_at, dict(frame), easing))
+    if not points:
+        raise ValueError("framing_waypoints must not be empty")
+    points.sort(key=lambda point: point[0])
+    if points[0][0] > 0:
+        base = start if isinstance(start, dict) and all(key in start for key in keys) else points[0][1]
+        points.insert(0, (0.0, {key: float(base[key]) for key in keys}, points[0][2]))
+    if points[-1][0] < 1:
+        points.append((1.0, dict(points[-1][1]), points[-1][2]))
+    progress = max(0.0, min(1.0, float(progress)))
+    if progress <= points[0][0]:
+        return dict(points[0][1])
+    for (at0, frame0, _), (at1, frame1, easing) in zip(points, points[1:]):
+        if at1 <= at0:
+            continue
+        if progress <= at1:
+            local = ease_segment((progress - at0) / (at1 - at0), easing)
+            return {key: _lerp_raw(frame0[key], frame1[key], local) for key in keys}
+    return dict(points[-1][1])
+
+
 def _framing(config: dict, progress: float) -> dict:
+    # VEBAY geo_zoom_through (EP_060 transition prototype): an explicit
+    # bridge framing overrides the per-shot lerp for this frame. The caller
+    # (overlay_engine.compose) supplies the same framing to both sides of a
+    # shot boundary, so the two renders stay geographically registered
+    # while their layers crossfade. Absent the key, behaviour is unchanged.
+    override = config.get("_bridge_framing")
+    if isinstance(override, dict) and all(
+            key in override for key in ("lon_min", "lon_max", "lat_min", "lat_max")):
+        return {key: float(override[key]) for key in
+                ("lon_min", "lon_max", "lat_min", "lat_max")}
     start = config.get("framing_start", config.get("framing"))
+    waypoints = config.get("framing_waypoints")
+    if isinstance(waypoints, list) and waypoints:
+        return _framing_waypoints(waypoints, start, progress)
     if not isinstance(start, dict):
         raise ValueError("NASA map shot requires framing or framing_start")
     end = config.get("framing_end", start)
@@ -309,6 +373,10 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
     )
     current_framing = _framing(shot_config, progress)
     fitted_framing = fit_framing_aspect(current_framing, (int(map_size[0]), int(map_size[1])))
+    # VEBAY 8.4 edit study (§13): vignette is parameterised, default 0.35
+    # (was an unconditional full-strength shade). 0 disables it.
+    _vignette = shot_config.get("vignette_strength", config.get("vignette_strength", 0.35))
+    vignette_strength = 0.35 if _vignette is None else float(_vignette)
     map_spec = {
         "mode": "nasa_raster",
         "raster_path": str(asset),
@@ -323,6 +391,12 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
         "front_lines": fronts if flat_projection else [],
         "events": events if flat_projection else [],
         "projection": projection,
+        # VEBAY 8.4: camera pitch (2-55 deg) passes through from the shot
+        # config — where the Camera Compiler will put it — so the tilt the
+        # map renderer already supports is reachable from the pipeline.
+        # Without this the pipeline always rendered flat (pitch 0).
+        "pitch": float(shot_config.get("pitch", config.get("pitch", 0)) or 0),
+        "vignette_strength": vignette_strength,
         "center_lon": globe_center_lon,
         "center_lat": globe_center_lat,
         "globe_radius": globe_radius,

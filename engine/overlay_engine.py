@@ -1,6 +1,7 @@
 """Reusable 2D actor and information graphics over rendered 3D frames."""
 from __future__ import annotations
 
+import copy
 import math
 import re
 from pathlib import Path
@@ -8,8 +9,10 @@ from typing import Any
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
-from .nasa_war_map_layer import composite_war_map
+from .nasa_war_map_layer import _framing, composite_war_map
 from .quality_profiles import resolve_quality_profile
+from ai_clip_studio.map_renderer import (
+    _compute_perspective_matrices, _project_point_perspective)
 
 
 def smooth(t: float) -> float:
@@ -123,7 +126,11 @@ def data_callout(canvas: Image.Image, overlay: dict, t: float, alpha: float,
         decimals = len(normalized.split(".", 1)[1]) if "." in normalized else 0
     target = float(normalized)
     value = target * smooth(t)
-    number = f"{value:,.{decimals}f}".replace(",", " ").replace(".", ",")
+    # VEBAY 8.4: Vietnamese number format — dot thousands, comma decimals
+    # ("120.538", "17,1"), matching the parsing comment above. The previous
+    # code printed space-separated thousands ("120 538").
+    number = (f"{value:,.{decimals}f}".replace(",", "\u0000")
+              .replace(".", ",").replace("\u0000", "."))
     suffix = (raw[match.end():].strip() or raw[:match.start()].strip()).upper()
     width, height = canvas.size
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
@@ -131,10 +138,37 @@ def data_callout(canvas: Image.Image, overlay: dict, t: float, alpha: float,
     number_face = font(round(width * .105), bold=True)
     label_face = font(round(width * .032), bold=True)
     nw = draw.textbbox((0, 0), number, font=number_face)[2]
+    # VEBAY 8.4 edit study (P0-2): map-pinned number card. With an anchor
+    # [lon, lat] and the current frame's map context (framing / pitch /
+    # render size, attached by compose()), the card is centred on the
+    # anchor's projected screen point — so it drifts with the camera like
+    # Vary's number cards. Without an anchor it keeps the old
+    # screen-anchored `top` position.
+    center_x = width / 2
     top = round(height * float(overlay.get("top", .18)))
     pad = round(width * .035)
-    box = (round((width - nw) / 2 - pad), top - pad,
-           round((width + nw) / 2 + pad), top + round(width * .16))
+    anchor = overlay.get("anchor")
+    framing = overlay.get("_map_framing") or {}
+    if (anchor and len(anchor) >= 2
+            and all(key in framing for key in ("lon_min", "lon_max", "lat_min", "lat_max"))):
+        map_size = overlay.get("_map_size") or [width, height]
+        map_w, map_h = float(map_size[0]), float(map_size[1])
+        lon0, lon1 = float(framing["lon_min"]), float(framing["lon_max"])
+        lat0, lat1 = float(framing["lat_min"]), float(framing["lat_max"])
+        px = (float(anchor[0]) - lon0) / max(1e-9, lon1 - lon0) * map_w
+        py = (lat1 - float(anchor[1])) / max(1e-9, lat1 - lat0) * map_h
+        pitch = float(overlay.get("_map_pitch") or 0)
+        if pitch > 0.001:
+            h_mat, _, _ = _compute_perspective_matrices(int(map_w), int(map_h), pitch)
+            px, py = _project_point_perspective(px, py, h_mat)
+        cx = px * width / max(1.0, map_w)
+        cy = py * height / max(1.0, map_h)
+        box_w = nw + 2 * pad
+        center_x = max(box_w / 2 + 12, min(width - box_w / 2 - 12, cx))
+        top = round(max(12, min(height - round(width * .16) - pad - 28,
+                                cy - round(width * .08))))
+    box = (round(center_x - nw / 2 - pad), top - pad,
+           round(center_x + nw / 2 + pad), top + round(width * .16))
     boost = bool(overlay.get("contrast_boost", True))
     if boost:
         shadow = (box[0] - 7, box[1] + 10, box[2] + 7, box[3] + 16)
@@ -143,11 +177,11 @@ def data_callout(canvas: Image.Image, overlay: dict, t: float, alpha: float,
                            fill=(3, 9, 17, 242 if boost else 218),
                            outline=(255, 221, 112, 150 if boost else 0),
                            width=max(1, round(width * .002)))
-    draw.text(((width - nw) / 2, top), number, font=number_face,
+    draw.text((center_x - nw / 2, top), number, font=number_face,
               fill=(255, 209, 73, 255), stroke_width=2, stroke_fill=(0, 0, 0, 235))
     if suffix:
         lw = draw.textbbox((0, 0), suffix, font=label_face)[2]
-        draw.text(((width - lw) / 2, top + round(width * .112)), suffix,
+        draw.text((center_x - lw / 2, top + round(width * .112)), suffix,
                   font=label_face, fill=(242, 247, 250, round(255 * smooth(t * 1.4 - .35))))
     layer.putalpha(layer.getchannel("A").point(lambda value_: round(value_ * alpha)))
     canvas.alpha_composite(layer)
@@ -471,7 +505,8 @@ def flag_badge(canvas: Image.Image, folder: Path, overlay: dict,
 
 
 def area_comparison(canvas: Image.Image, overlay: dict,
-                    t: float, alpha: float) -> None:
+                    t: float, alpha: float,
+                    profile: dict[str, Any] | None = None) -> None:
     """Area-honest comparison using circles whose areas match authored values."""
     items = list(overlay.get("items") or [])
     if len(items) != 2 or any(float(item.get("value", 0)) <= 0 for item in items):
@@ -520,9 +555,61 @@ def area_comparison(canvas: Image.Image, overlay: dict,
     canvas.alpha_composite(layer)
 
 
+def _parse_rgb(value: Any, default: tuple[int, int, int]) -> tuple[int, int, int]:
+    """Hex '#EA342E', a colour name, or [r, g, b] -> (r, g, b)."""
+    if isinstance(value, (list, tuple)) and len(value) >= 3:
+        return (int(value[0]), int(value[1]), int(value[2]))
+    if isinstance(value, str):
+        named = {"red": (234, 52, 46), "teal": (23, 193, 151),
+                 "cyan": (56, 189, 248), "yellow": (255, 205, 61),
+                 "orange": (255, 150, 40)}
+        if value.lower() in named:
+            return named[value.lower()]
+        text = value.strip().lstrip("#")
+        if len(text) == 6:
+            try:
+                return (int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16))
+            except ValueError:
+                pass
+    return default
+
+
+def _keyword_runs(words: list[str],
+                  phrases: list[tuple[str, tuple[int, int, int]]]
+                  ) -> dict[int, tuple[int, int, int]]:
+    """Flat word indices covered by contiguous phrase matches (case-insensitive)."""
+    covered: dict[int, tuple[int, int, int]] = {}
+    for phrase, color in phrases:
+        parts = str(phrase).upper().split()
+        if not parts:
+            continue
+        for start in range(0, len(words) - len(parts) + 1):
+            if words[start:start + len(parts)] == parts:
+                for offset in range(len(parts)):
+                    covered[start + offset] = color
+    return covered
+
+
 def kinetic_headline(canvas: Image.Image, overlay: dict, t: float, alpha: float,
                      profile: dict[str, Any] | None = None) -> None:
-    """Documentary headline with staggered words and an animated accent rule."""
+    """Documentary headline: pop / masked reveal / word stagger + keyword box.
+
+    Modes (overlay["mode"]):
+    - "stagger" (default): the pre-8.5 behaviour — words rise in one by one.
+    - "pop": the whole block appears at once within the first ~6% of the
+      reveal window (about 0.05 s at the default reveal 0.18 on a 5 s
+      shot), matching Vary (pop-in <=0.15 s, no per-word stagger,
+      no bounce, no glow).
+    - "mask": the whole block is wiped in left-to-right (masked reveal).
+    Keyword boxes (overlay["keyword_box"]: ["CỤM TỪ", ...] plus
+    overlay["keyword_box_color"]: "#EA342E" | [r, g, b] | "teal" | "cyan",
+    or overlay["keyword_boxes"]: [{phrase, color}, ...]): a solid colour
+    box is drawn behind exactly the keyword phrase, with the words in
+    white on top — Vary's highlight style. Without keyword_box,
+    overlay["accent_words"] (word indices) still recolours words, as
+    before. Font size is unchanged (§11.1: engine size already matches
+    Vary). No cyan frame, no bounce, no glow.
+    """
     text = str(overlay.get("text", "")).strip().upper()
     if not text:
         return
@@ -532,6 +619,15 @@ def kinetic_headline(canvas: Image.Image, overlay: dict, t: float, alpha: float,
     draw = ImageDraw.Draw(layer, "RGBA")
     face = font(round(width * float(overlay.get("font_ratio", .072))), bold=True)
     accent = tuple(overlay.get("accent_color", (255, 205, 61)))
+    mode = str(overlay.get("mode", "stagger")).lower()
+    keyword_specs = overlay.get("keyword_boxes") or []
+    if not keyword_specs and overlay.get("keyword_box"):
+        shared = overlay.get("keyword_box_color", "#EA342E")
+        keyword_specs = [{"phrase": item, "color": shared}
+                         for item in overlay["keyword_box"]]
+    keyword_phrases = [(str(spec.get("phrase", "")),
+                        _parse_rgb(spec.get("color", "#EA342E"), (234, 52, 46)))
+                       for spec in keyword_specs if isinstance(spec, dict)]
     x = round(width * float(overlay.get("left", .075)))
     y = round(height * float(overlay.get("top", .16)))
     max_width = width * .84
@@ -554,28 +650,254 @@ def kinetic_headline(canvas: Image.Image, overlay: dict, t: float, alpha: float,
                                  for row in rows):
         face = font(face.size - 2, bold=True)
         rows = balanced_rows(face)
-    cursor_x, cursor_y = x, y
+    covered = _keyword_runs(words, keyword_phrases)
+    accent_indices = set(overlay.get("accent_words", []))
+    pop_local = smooth(min(1.0, t / .06))
     row_h = round(face.size * 1.18)
-    word_index = 0
-    for row_index, row in enumerate(rows):
+    # Precompute each row's word x positions so keyword boxes can be
+    # drawn behind exact phrases before any text is painted.
+    layout: list[list[tuple[str, int, int, int]]] = []  # (word, flat index, x, width)
+    flat = 0
+    for row in rows:
+        placed = []
         cursor_x = x
-        cursor_y = y + row_index * row_h
         for word in row:
-            token = word + " "
-            token_w = draw.textbbox((0, 0), token, font=face)[2]
-            local = smooth(t * 1.7 - word_index * .12)
-            if local > 0:
-                rise = round(width * .045 * (1 - local))
-                color = accent if word_index in set(overlay.get("accent_words", [])) else (248, 249, 246)
-                draw.text((cursor_x, cursor_y + rise), word, font=face,
-                          fill=color + (round(255 * alpha * local),),
-                          stroke_width=2, stroke_fill=(0, 0, 0, round(210 * alpha * local)))
+            token_w = draw.textbbox((0, 0), word + " ", font=face)[2]
+            word_w = draw.textbbox((0, 0), word, font=face)[2]
+            placed.append((word, flat, cursor_x, word_w))
             cursor_x += token_w
-            word_index += 1
-    rule_t = smooth(t * 1.45 - .35)
+            flat += 1
+        layout.append(placed)
+    # Solid keyword boxes first (Vary: coloured box behind the phrase).
+    for row_index, placed in enumerate(layout):
+        cursor_y = y + row_index * row_h
+        runs: list[list] = []
+        current_run = None
+        for word, flat_index, wx, ww in placed:
+            color = covered.get(flat_index)
+            if (color is not None and current_run is not None
+                    and current_run[2] == color and current_run[1] == flat_index - 1):
+                current_run[1] = flat_index
+                current_run[4] = wx + ww
+            else:
+                if current_run is not None:
+                    runs.append(current_run)
+                current_run = ([flat_index, flat_index, color, wx, wx + ww]
+                               if color is not None else None)
+        if current_run is not None:
+            runs.append(current_run)
+        for start, _end, color, x0, x1 in runs:
+            if mode == "pop":
+                box_local = pop_local
+            elif mode == "mask":
+                box_local = 1.0
+            else:
+                box_local = smooth(t * 1.7 - start * .12)
+            if box_local <= 0:
+                continue
+            pad_x = round(face.size * .18)
+            pad_y = round(face.size * .10)
+            draw.rounded_rectangle((x0 - pad_x, cursor_y - pad_y,
+                                    x1 + pad_x, cursor_y + face.size + pad_y),
+                                   radius=round(face.size * .14),
+                                   fill=color + (round(255 * alpha * box_local),))
+    for row_index, placed in enumerate(layout):
+        cursor_y = y + row_index * row_h
+        for word, flat_index, wx, _ww in placed:
+            if mode == "pop":
+                local = pop_local
+                rise = round(width * .008 * (1 - local))
+            elif mode == "mask":
+                local = 1.0
+                rise = 0
+            else:
+                local = smooth(t * 1.7 - flat_index * .12)
+                rise = round(width * .045 * (1 - local))
+            if local <= 0:
+                continue
+            if flat_index in covered:
+                color = (255, 255, 255)
+                stroke_w = 0
+            else:
+                color = accent if flat_index in accent_indices else (248, 249, 246)
+                stroke_w = 2
+            draw.text((wx, cursor_y + rise), word, font=face,
+                      fill=color + (round(255 * alpha * local),),
+                      stroke_width=stroke_w, stroke_fill=(0, 0, 0, round(210 * alpha * local)))
+    if mode == "pop":
+        rule_t = pop_local
+    elif mode == "mask":
+        rule_t = smooth(t)
+    else:
+        rule_t = smooth(t * 1.45 - .35)
     draw.rounded_rectangle((x, cursor_y + row_h + 8,
                             x + round(max_width * rule_t), cursor_y + row_h + 15),
                            radius=4, fill=accent + (round(245 * alpha),))
+    if mode == "mask":
+        # Masked text reveal: wipe the whole block in left-to-right.
+        # (Alpha is already baked into each draw call, so the wipe only
+        # clips the alpha channel — it does not scale opacity again.)
+        wipe = Image.new("L", canvas.size, 0)
+        ImageDraw.Draw(wipe).rectangle((0, 0, round(width * smooth(t)), height), fill=255)
+        layer.putalpha(ImageChops.darker(layer.getchannel("A"), wipe))
+    canvas.alpha_composite(layer)
+
+
+def _format_vi(value: float, decimals: int = 0) -> str:
+    """Vietnamese number formatting: dot thousands separator, no decimals by default."""
+    if decimals > 0:
+        whole, _, frac = f"{value:,.{decimals}f}".partition(".")
+        return whole.replace(",", ".") + "," + frac
+    return f"{int(round(value)):,}".replace(",", ".")
+
+
+def ranking_bars(canvas: Image.Image, overlay: dict, t: float, alpha: float,
+                 profile: dict[str, Any] | None = None) -> None:
+    """Animated horizontal ranking bars (Vary-style comparison).
+
+    ``items``: [{label, value, color?, display?}]. Bars grow left to
+    right with a stagger; the value at each bar end counts up with it.
+    Drawn on a dark glass panel so it reads over any map.
+    """
+    items = [item for item in (overlay.get("items") or []) if float(item.get("value", 0)) > 0]
+    if not items:
+        return
+    width, height = canvas.size
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer, "RGBA")
+    left = round(width * float(overlay.get("left", .055)))
+    right = round(width * float(overlay.get("right", .945)))
+    top = round(height * float(overlay.get("top", .795)))
+    title = str(overlay.get("title", "")).strip().upper()
+    title_face = font(round(width * .030), bold=True)
+    label_face = font(round(width * .028), bold=True)
+    value_face = font(round(width * .032), bold=True)
+    bar_h = max(18, round(width * float(overlay.get("bar_height_ratio", .042))))
+    row_gap = round(height * .016)
+    pad = round(width * .035)
+    maximum = max(float(item["value"]) for item in items)
+    title_h = title_face.size + round(height * .012) if title else 0
+    panel_h = pad * 2 + title_h + sum(label_face.size + round(height * .006) + bar_h + row_gap
+                                      for _ in items) - row_gap
+    panel = (left, top, right, top + panel_h)
+    draw.rounded_rectangle(panel, radius=round(width * .035),
+                           fill=(3, 10, 17, round(222 * alpha)),
+                           outline=(255, 255, 255, round(48 * alpha)), width=1)
+    cursor_y = top + pad
+    if title:
+        draw.text((left + pad, cursor_y), title, font=title_face,
+                  fill=(238, 243, 246, round(245 * alpha)))
+        cursor_y += title_h
+    track_x = left + pad
+    track_w = right - left - pad * 2
+    for index, item in enumerate(items):
+        local = smooth(t * 1.6 - index * .25)
+        if local <= 0:
+            continue
+        color = tuple(item.get("color", [91, 206, 232] if index == 0 else [255, 190, 74]))
+        label = str(item.get("label", "")).strip().upper()
+        draw.text((track_x, cursor_y), label, font=label_face,
+                  fill=(245, 247, 248, round(255 * alpha * local)))
+        cursor_y += label_face.size + round(height * .006)
+        value = float(item["value"])
+        fill_w = max(bar_h, round(track_w * (value / maximum) * local))
+        draw.rounded_rectangle((track_x, cursor_y, track_x + track_w, cursor_y + bar_h),
+                               radius=bar_h // 2, fill=(255, 255, 255, round(26 * alpha)))
+        draw.rounded_rectangle((track_x, cursor_y, track_x + fill_w, cursor_y + bar_h),
+                               radius=bar_h // 2, fill=color + (round(245 * alpha),))
+        value_text = str(item.get("display") or _format_vi(value * local))
+        vw = draw.textbbox((0, 0), value_text, font=value_face)[2]
+        vx = min(track_x + fill_w + round(width * .02), right - pad - vw)
+        draw.text((vx, cursor_y + (bar_h - value_face.size) // 2), value_text,
+                  font=value_face, fill=(248, 249, 246, round(255 * alpha * local)),
+                  stroke_width=1, stroke_fill=(0, 0, 0, round(180 * alpha * local)))
+        cursor_y += bar_h + row_gap
+    canvas.alpha_composite(layer)
+
+
+def donut_chart(canvas: Image.Image, overlay: dict, t: float, alpha: float,
+                profile: dict[str, Any] | None = None) -> None:
+    """Proportional donut chart (Vary-style share visual).
+
+    ``items``: [{label, value, color?, display?}] with at least two
+    positive values. The ring sweeps with ``smooth(t)`` from -90 deg; the
+    first item's share sits in the centre; a legend lists each item's
+    label, share and formatted value. The ring shrinks to fit above the
+    NASA credit line when the panel would otherwise cover it.
+    """
+    items = [item for item in (overlay.get("items") or []) if float(item.get("value", 0)) > 0]
+    if len(items) < 2:
+        return
+    width, height = canvas.size
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer, "RGBA")
+    left = round(width * float(overlay.get("left", .055)))
+    right = round(width * float(overlay.get("right", .945)))
+    top = round(height * float(overlay.get("top", .60)))
+    title = str(overlay.get("title", "")).strip().upper()
+    title_face = font(round(width * .030), bold=True)
+    label_face = font(round(width * .028), bold=True)
+    value_face = font(round(width * .030), bold=True)
+    center_face = font(round(width * .052), bold=True)
+    pad = round(width * .035)
+    total = sum(float(item["value"]) for item in items)
+    title_h = title_face.size + round(height * .012) if title else 0
+    legend_row_h = label_face.size + round(height * .010)
+    gap = round(height * .014)
+    # Fit the ring above the credit line: the panel bottom must stay clear
+    # of the attribution strip at the bottom of the frame.
+    budget = (height - 70) - top - (pad * 2 + title_h + gap + legend_row_h * len(items))
+    ring_d = max(120, min(round(width * .42), 300, budget))
+    ring_w = max(14, round(ring_d * .16))
+    panel_h = pad * 2 + title_h + ring_d + gap + legend_row_h * len(items)
+    panel = (left, top, right, top + panel_h)
+    draw.rounded_rectangle(panel, radius=round(width * .035),
+                           fill=(3, 10, 17, round(222 * alpha)),
+                           outline=(255, 255, 255, round(48 * alpha)), width=1)
+    cursor_y = top + pad
+    if title:
+        draw.text((left + pad, cursor_y), title, font=title_face,
+                  fill=(238, 243, 246, round(245 * alpha)))
+        cursor_y += title_h
+    cx = (left + right) // 2
+    cy = cursor_y + ring_d // 2
+    bbox = (cx - ring_d // 2, cy - ring_d // 2, cx + ring_d // 2, cy + ring_d // 2)
+    drawn = 360.0 * smooth(t)
+    angle = -90.0
+    for index, item in enumerate(items):
+        color = tuple(item.get("color", [91, 206, 232] if index == 0 else [255, 190, 74]))
+        share = float(item["value"]) / total
+        end = angle + 360.0 * share
+        visible_end = min(end, -90.0 + drawn)
+        if visible_end > angle:
+            draw.arc(bbox, start=angle, end=visible_end,
+                     fill=color + (round(245 * alpha),), width=ring_w)
+        angle = end
+    share0 = float(items[0]["value"]) / total
+    center_text = f"{100 * share0:.1f}".replace(".", ",") + "%"
+    cw = draw.textbbox((0, 0), center_text, font=center_face)[2]
+    draw.text((cx - cw / 2, cy - center_face.size / 2), center_text, font=center_face,
+              fill=(248, 249, 246, round(255 * alpha)))
+    cursor_y = cy + ring_d // 2 + gap
+    for index, item in enumerate(items):
+        local = smooth(t * 1.6 - index * .25)
+        if local <= 0:
+            continue
+        color = tuple(item.get("color", [91, 206, 232] if index == 0 else [255, 190, 74]))
+        chip = max(10, round(width * .02))
+        y0 = cursor_y + (label_face.size - chip) // 2
+        draw.rounded_rectangle((left + pad, y0, left + pad + chip, y0 + chip),
+                               radius=chip // 3, fill=color + (round(245 * alpha * local),))
+        label = str(item.get("label", "")).strip().upper()
+        draw.text((left + pad + chip + 10, cursor_y), label, font=label_face,
+                  fill=(245, 247, 248, round(255 * alpha * local)))
+        share_text = f"{100 * float(item['value']) / total:.1f}".replace(".", ",") + "%"
+        value_text = str(item.get("display") or _format_vi(float(item["value"])))
+        right_text = f"{share_text}  ·  {value_text}"
+        rw = draw.textbbox((0, 0), right_text, font=value_face)[2]
+        draw.text((right - pad - rw, cursor_y), right_text, font=value_face,
+                  fill=(248, 249, 246, round(255 * alpha * local)))
+        cursor_y += legend_row_h
     canvas.alpha_composite(layer)
 
 
@@ -587,6 +909,8 @@ OVERLAYS = {
     "split_screen_chart": split_screen_chart,
     "area_comparison": area_comparison,
     "kinetic_headline": kinetic_headline,
+    "ranking_bars": ranking_bars,
+    "donut_chart": donut_chart,
 }
 
 ASSET_OVERLAYS = {
@@ -597,56 +921,120 @@ ASSET_OVERLAYS = {
 }
 
 
-def _event_pair(events: list[dict], progress: float, transition_window: float = 0.08) -> tuple[dict, dict | None, float, float]:
-    if not events:
-        return {"action": "idle"}, None, 0.0, progress
-    ordered = sorted(events, key=lambda item: float(item.get("at", 0)))
-    current = ordered[0]
-    upcoming = None
-    for event in ordered[1:]:
-        if progress >= float(event.get("at", 0)):
-            current = event
+_FRAMING_KEYS = ("lon_min", "lon_max", "lat_min", "lat_max")
+
+
+def _lerp_framing(left: dict, right: dict, t: float) -> dict:
+    return {key: float(left[key]) + (float(right[key]) - float(left[key])) * t
+            for key in _FRAMING_KEYS}
+
+
+def _geo_transition_window(timeline: dict, frame: int) -> dict | None:
+    """Geographic zoom-through window straddling a shot boundary.
+
+    Timeline contract (read, never hardcoded coordinates)::
+
+        "geo_transitions": {
+            "S02": {"kind": "geo_zoom_through",
+                    "duration_sec": 0.4, "bridge_expand": 1.35},
+            ...
+        }
+
+    The key is the INCOMING shot. The window is ``duration_sec`` long,
+    centred on the boundary (half in the outgoing shot, half in the
+    incoming one). The camera path inside the window is: edge framing of
+    the outgoing shot at window start -> a WIDER bridge framing (the
+    chained boundary framing, uniformly expanded around its own centre,
+    so the shared geographic anchor stays put) at the boundary -> edge
+    framing of the incoming shot at window end. Each half is smoothstep
+    eased, so velocity is ~0 at both window edges (matching the
+    surrounding per-shot smoothstep lerps, which also end/start at ~0)
+    and at the bridge apex (natural pull-back point).
+
+    Returns None outside any window, or when the two shot configs use
+    framing_waypoints (the waypoint path owns the camera there), when
+    the window would not fit inside both shots, or when the map layer
+    has no shot configs. All coordinates are read from the timeline's
+    own chained framings.
+    """
+    transitions = timeline.get("geo_transitions") or {}
+    if not isinstance(transitions, dict) or not transitions:
+        return None
+    shots = list(timeline.get("shots") or [])
+    fps = int(timeline.get("fps") or 60)
+    map_shots = ((timeline.get("scene") or {}).get("map_layer") or {}).get("shots") or {}
+    for index, shot in enumerate(shots):
+        if index == 0 or shot.get("start_frame", 0) <= 0:
+            continue
+        spec = transitions.get(shot["id"])
+        if not isinstance(spec, dict):
+            continue
+        if str(spec.get("kind", "geo_zoom_through")) != "geo_zoom_through":
+            continue
+        duration = int(round(float(spec.get("duration_sec", 0.4)) * fps))
+        duration = max(2, duration - (duration % 2))  # even: symmetric halves
+        half = duration // 2
+        start = int(shot["start_frame"]) - half
+        end = int(shot["start_frame"]) + half
+        if not (start <= frame < end):
+            continue
+        prev = shots[index - 1]
+        prev_dur = int(prev["end_frame"]) - int(prev["start_frame"])
+        next_dur = int(shot["end_frame"]) - int(shot["start_frame"])
+        if half > prev_dur or half > next_dur:
+            return None
+        prev_cfg = dict(map_shots.get(prev["id"]) or {})
+        next_cfg = dict(map_shots.get(shot["id"]) or {})
+        if not prev_cfg or not next_cfg:
+            return None
+        if prev_cfg.get("framing_waypoints") or next_cfg.get("framing_waypoints"):
+            return None
+        # Chained boundary framing: prev end == next start. Average them so
+        # a timeline whose PATH was re-chained (e.g. widened S05-S08) still
+        # works without any code change.
+        at_end = _framing(prev_cfg, 1.0)
+        at_start = _framing(next_cfg, 0.0)
+        boundary = {key: (float(at_end[key]) + float(at_start[key])) / 2.0
+                    for key in _FRAMING_KEYS}
+        expand = float(spec.get("bridge_expand", 1.35))
+        lon_c = (boundary["lon_min"] + boundary["lon_max"]) / 2.0
+        lat_c = (boundary["lat_min"] + boundary["lat_max"]) / 2.0
+        lon_half = (boundary["lon_max"] - boundary["lon_min"]) * expand / 2.0
+        lat_half = (boundary["lat_max"] - boundary["lat_min"]) * expand / 2.0
+        bridge = {"lon_min": lon_c - lon_half, "lon_max": lon_c + lon_half,
+                  "lat_min": lat_c - lat_half, "lat_max": lat_c + lat_half}
+        progress_at_start = (start - int(prev["start_frame"])) / max(1, prev_dur)
+        progress_at_end = (end - int(shot["start_frame"])) / max(1, next_dur)
+        edge_prev = _framing(prev_cfg, progress_at_start)
+        edge_next = _framing(next_cfg, progress_at_end)
+        u = (frame - start) / duration
+        if u < 0.5:
+            framing = _lerp_framing(edge_prev, bridge, smooth(u * 2.0))
         else:
-            upcoming = event
-            break
-    phase_t = max(0.0, progress - float(current.get("at", 0)))
-    if upcoming is None:
-        return current, None, 0.0, phase_t
-    half_win = transition_window * 0.5
-    start = float(upcoming.get("at", 0)) - half_win
-    blend = smooth((progress - start) / max(0.001, transition_window))
-    return current, upcoming, blend, phase_t
+            framing = _lerp_framing(bridge, edge_next, smooth((u - 0.5) * 2.0))
+        return {
+            "prev_shot": prev, "next_shot": shot, "t": u, "framing": framing,
+            "spec": spec, "boundary_frame": int(shot["start_frame"]),
+            "progress_prev": min(1.0, (frame - int(prev["start_frame"])) / max(1, prev_dur)),
+            "progress_next": max(0.0, (frame - int(shot["start_frame"])) / max(1, next_dur)),
+        }
+    return None
 
 
-def _fallback_actor_image(pose: Image.Image, width: int, scale_y: float,
-                         tilt: float, facing: str, warmth: float,
-                         light_color: tuple[int, int, int] = (255, 255, 255),
-                         light_gain: float = 0.0) -> Image.Image:
-    image = pose.resize((width, round(pose.height * width / pose.width * scale_y)), Image.Resampling.LANCZOS)
-    if facing == "left":
-        image = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    if warmth:
-        mixed = Image.blend(image.convert("RGB"), Image.new("RGB", image.size, (255, 178, 103)), warmth)
-        mixed.putalpha(image.getchannel("A"))
-        image = mixed
-    if light_gain:
-        lit = Image.blend(image.convert("RGB"), Image.new("RGB", image.size, light_color),
-                          max(0.0, min(0.35, light_gain)))
-        lit.putalpha(image.getchannel("A"))
-        image = lit
-    image = image.rotate(tilt, Image.Resampling.BICUBIC, expand=True)
-    bounds = image.getchannel("A").getbbox()
-    return image.crop(bounds) if bounds else image
+def _compose_shot(background: Image.Image, timeline: dict, folder: Path,
+                  sprites: dict[str, dict[str, Image.Image]], envelope: list[float],
+                  frame: int, frame_meta: dict | None, shot: dict, progress: float,
+                  bridge_framing: dict | None = None) -> Image.Image:
+    """Compose one shot's layers at an explicit local progress.
 
-
-def compose(background: Image.Image, timeline: dict, folder: Path,
-            sprites: dict[str, dict[str, Image.Image]], envelope: list[float],
-            frame: int, frame_meta: dict | None = None) -> Image.Image:
+    ``bridge_framing`` (geo_zoom_through only) is injected as
+    ``_bridge_framing`` into a deep copy of the timeline so the map layer
+    renders at that framing instead of the shot's own lerp; without it
+    this is exactly the historical per-frame compose path.
+    """
     width, height, fps = timeline["width"], timeline["height"], timeline["fps"]
     profile = resolve_quality_profile(timeline)
     canvas = background.resize((width, height), Image.Resampling.BICUBIC).convert("RGBA")
-    shot = next(shot for shot in timeline["shots"] if shot["start_frame"] <= frame < shot["end_frame"])
-    progress = (frame - shot["start_frame"]) / max(1, (shot["end_frame"] - shot["start_frame"]))
     amplitude = envelope[frame]
     frame_meta = frame_meta or {}
     lighting = frame_meta.get("lighting", {})
@@ -654,7 +1042,15 @@ def compose(background: Image.Image, timeline: dict, folder: Path,
                         for value in lighting.get("color", [1, 1, 1]))
     light_gain = float(lighting.get("gain", 0))
 
-    map_layer = timeline.get("scene", {}).get("map_layer")
+    render_timeline = timeline
+    if bridge_framing is not None:
+        render_timeline = copy.deepcopy(timeline)
+        map_shots = ((render_timeline.get("scene") or {}).get("map_layer") or {}).get("shots") or {}
+        if shot["id"] in map_shots:
+            map_shots[shot["id"]] = dict(map_shots[shot["id"]])
+            map_shots[shot["id"]]["_bridge_framing"] = dict(bridge_framing)
+
+    map_layer = render_timeline.get("scene", {}).get("map_layer")
     is_map_shot = shot.get("scene_type") == "map_studio_stage"
     if is_map_shot and not map_layer:
         raise FileNotFoundError(
@@ -662,140 +1058,17 @@ def compose(background: Image.Image, timeline: dict, folder: Path,
         )
     if is_map_shot:
         frame_meta["map_layer_audit"] = composite_war_map(
-            canvas, timeline, folder, shot, progress,
+            canvas, render_timeline, folder, shot, progress,
         )
 
     # Render overlays first or after? Overlays stay crisp on top of character/scene.
-    positions = timeline["scene"].get("character_positions", {})
+    positions = render_timeline["scene"].get("character_positions", {})
     char_prof = profile["character"]
     anim_prof = profile["animation"]
 
-    render_mode = str(timeline.get("scene", {}).get("character_render_mode", "DISABLED")).upper()
+    render_mode = str(render_timeline.get("scene", {}).get("character_render_mode", "DISABLED")).upper()
     if render_mode != "DISABLED" or shot.get("characters"):
         raise ValueError("NASA map-only compositor rejects character rendering")
-    # Legacy actor drawing code below is intentionally unreachable and imports
-    # no character renderer. It remains temporarily for old timeline review,
-    # while the production path is hard-locked to the map compositor.
-    for index, actor in enumerate(()):
-        poses = sprites[actor]
-        layout = positions.get(actor, {})
-        anchor = frame_meta.get("anchors", {}).get(actor)
-        if anchor:
-            x = width * float(anchor["x"])
-            y = height * float(anchor["y"])
-            distance = max(0.1, float(anchor["distance"]))
-            scale = min(1.5, max(0.68, float(layout.get("reference_distance", distance)) / distance))
-        else:
-            x = width * float(layout.get("x", 0.28 + index * 0.28))
-            y = height * float(layout.get("y", 0.68))
-            scale = 1.0
-        raw_x, raw_y = x, y
-        desired_height = height * float(layout.get("height", .34)) * scale
-        if render_mode == "STICKMAN_LIBRARY":
-            x, y, library_height = fit_placement(x, y, desired_height, width, height)
-        width_px = round(width * float(layout.get("width", 0.19)) * scale)
-        current, upcoming, blend, phase_t = _event_pair(
-            shot.get("actions", {}).get(actor, []),
-            progress,
-            float(anim_prof["transition_window"]),
-        )
-        action = str(current.get("action", "idle"))
-        next_action = str(upcoming.get("action", action)) if upcoming else None
-        facing = str(current.get("facing", layout.get("facing", "right")))
-        warmth = float(current.get("warmth", 0))
-
-        # Grounded contact shadow.
-        if anchor:
-            blur = max(3, width_px // int(char_prof["contact_shadow_blur_divisor"]))
-            radius = width_px * float(char_prof["contact_shadow_width_ratio"])
-            pad = round(radius + 3 * blur)
-            shadow = Image.new("RGBA", (2 * pad, 2 * pad), (0, 0, 0, 0))
-            shadow_draw = ImageDraw.Draw(shadow)
-            shadow_draw.ellipse(
-                (pad - radius, pad - width_px * 0.048, pad + radius, pad + width_px * 0.048),
-                fill=(0, 0, 0, int(char_prof["contact_shadow_alpha"])),
-            )
-            canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(blur)),
-                                   (round(x - pad), round(y - pad)))
-
-        # Resolve prop target for IK & eye tracking.
-        ik_target = None
-        look_target = None
-        if current.get("target"):
-            prop = frame_meta.get("props", {}).get(current["target"])
-            if prop:
-                pt = (width * float(prop["x"]), height * float(prop["y"]))
-                look_target = pt
-                if current.get("interaction") == "press" or action in ("press", "reach", "point"):
-                    ik_target = pt
-
-        if render_mode == "STICKMAN_LIBRARY":
-            identity = timeline.get("scene", {}).get("character_identities", {}).get(actor, {})
-            library_audit = render_stickman(
-                canvas, character_id=actor, identity=identity, anchor_x=x, anchor_y=y,
-                height_px=library_height,
-                action=action, phase=phase_t,
-                view=str(anchor.get("view", "profile") if anchor else "profile"),
-                facing=str(anchor.get("screen_facing", facing) if anchor else facing),
-                elevation_deg=float(anchor.get("elevation_deg", 0) if anchor else 0),
-                look_target=look_target,
-                explicit_view=str(current["view"]) if current.get("view") else None,
-            )
-            library_audit.update({
-                "render_source": "ai_clip_studio.animation.character_art.draw_character_v4",
-                "anchor_shift_px": [round(x - raw_x, 2), round(y - raw_y, 2)],
-                "action": action,
-            })
-            frame_meta.setdefault("character_render_audit", {})[actor] = library_audit
-            continue
-
-        # Pick canonical reference sprite (prefer rig_base or idle) for identity decomposition.
-        ref_sprite = poses.get("rig_base") or poses.get("idle") or next(iter(poses.values()))
-        parts = extract_character_parts(ref_sprite, tuple(char_prof["default_ink"]))
-        if parts.decomposed:
-            render_animated_character(
-                canvas=canvas,
-                sprite=ref_sprite,
-                anchor_x=x,
-                anchor_y=y,
-                width_px=width_px,
-                action=action,
-                next_action=next_action,
-                blend=blend,
-                phase_t=phase_t,
-                facing=facing,
-                frame=frame,
-                fps=fps,
-                amplitude=amplitude,
-                profile=profile,
-                ik_target=ik_target,
-                look_target=look_target,
-                light_color=light_color,
-                light_gain=light_gain,
-                warmth=warmth,
-                centered=not bool(anchor),
-            )
-        else:
-            # Zero-ghosting hard snap at blend >= 0.5 for non-decomposable custom sprites.
-            chosen = next_action if (upcoming and blend >= 0.5) else action
-            pose_img = poses.get(chosen, ref_sprite)
-            breath = 1.0 + 0.015 * math.sin(2 * math.pi * frame / max(1, fps) * 0.85) + 0.016 * amplitude
-            tilt = 1.3 * math.sin(frame / max(1, fps) * 2) + 2.0 * amplitude
-            actor_img = _fallback_actor_image(pose_img, width_px, breath, tilt, facing, warmth, light_color, light_gain)
-            top = y - actor_img.height if anchor else y - actor_img.height / 2
-            canvas.alpha_composite(actor_img, (round(x - actor_img.width / 2), round(top)))
-
-        # Subtle interactive contact glow at prop when pressing/activating.
-        if ik_target is not None and action in ("press", "point"):
-            px, py = ik_target
-            contact = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-            c_draw = ImageDraw.Draw(contact)
-            pulse = 1.0 + 0.28 * math.sin(frame * 0.4)
-            radius = width * 0.011 * pulse
-            c_draw.ellipse((px - radius, py - radius, px + radius, py + radius),
-                           fill=(91, 239, 235, 165))
-            canvas.alpha_composite(contact.filter(ImageFilter.GaussianBlur(width * 0.007)))
-
     for overlay in shot.get("overlays", []):
         kind = overlay.get("type")
         if kind not in OVERLAYS and kind not in ASSET_OVERLAYS:
@@ -813,9 +1086,57 @@ def compose(background: Image.Image, timeline: dict, folder: Path,
             render_overlay = dict(overlay)
             render_overlay["_lifetime_t"] = max(0.0, min(1.0,
                 (progress - delay) / max(.001, end - delay)))
+            # VEBAY 8.4 edit study (P0-2): map context for this frame so
+            # anchored overlays (data_callout with anchor) can project a
+            # lat/lon point onto the screen. Harmless for overlays that
+            # do not read it.
+            audit = frame_meta.get("map_layer_audit") or {}
+            render_overlay["_map_framing"] = audit.get("framing")
+            render_overlay["_map_pitch"] = audit.get("pitch")
+            render_overlay["_map_size"] = audit.get("size")
             if kind in ASSET_OVERLAYS:
                 ASSET_OVERLAYS[kind](canvas, folder, render_overlay, motion_t, opacity)
             else:
                 OVERLAYS[kind](canvas, render_overlay, motion_t, opacity, profile)
 
     return canvas.convert("RGB")
+
+
+def compose(background: Image.Image, timeline: dict, folder: Path,
+            sprites: dict[str, dict[str, Image.Image]], envelope: list[float],
+            frame: int, frame_meta: dict | None = None) -> Image.Image:
+    width, height, fps = timeline["width"], timeline["height"], timeline["fps"]
+    window = _geo_transition_window(timeline, frame)
+    if window is None:
+        shot = next(shot for shot in timeline["shots"] if shot["start_frame"] <= frame < shot["end_frame"])
+        progress = (frame - shot["start_frame"]) / max(1, (shot["end_frame"] - shot["start_frame"]))
+        return _compose_shot(background, timeline, folder, sprites, envelope,
+                             frame, frame_meta, shot, progress)
+    # geo_zoom_through: render BOTH sides at the SAME bridge-path framing
+    # and crossfade. The map itself is pixel-registered between the two
+    # renders (identical framing/grade/vignette), so only the layers that
+    # actually change (routes/markers/countries/headlines) dissolve — no
+    # double-map ghost, unlike a plain crossfade of two different-scale
+    # framings. Outgoing side is frozen at its end state (progress 1.0);
+    # incoming side runs its natural reveal from its shot start.
+    prev_meta: dict = {"render_path": "SATELLITE_MAP_ONLY", "anchors": {}, "lighting": {}}
+    next_meta: dict = {"render_path": "SATELLITE_MAP_ONLY", "anchors": {}, "lighting": {}}
+    outgoing = _compose_shot(background.copy(), timeline, folder, sprites, envelope,
+                             frame, prev_meta, window["prev_shot"],
+                             window["progress_prev"], window["framing"])
+    incoming = _compose_shot(background.copy(), timeline, folder, sprites, envelope,
+                             frame, next_meta, window["next_shot"],
+                             window["progress_next"], window["framing"])
+    result = Image.blend(outgoing.convert("RGB"), incoming.convert("RGB"),
+                         smooth(window["t"]))
+    if frame_meta is not None:
+        frame_meta.update(next_meta)
+        frame_meta["geo_transition"] = {
+            "from": window["prev_shot"]["id"], "to": window["next_shot"]["id"],
+            "t": round(window["t"], 4),
+            "boundary_frame": window["boundary_frame"],
+            "framing": {key: round(float(value), 4) for key, value in window["framing"].items()},
+            "spec": dict(window["spec"]),
+        }
+    return result
+
