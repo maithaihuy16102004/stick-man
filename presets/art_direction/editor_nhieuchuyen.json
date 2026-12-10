@@ -1,0 +1,103 @@
+{
+  "schema": "vebay.preset.v1",
+  "name": "editor_nhieuchuyen",
+  "renderer_mode": "editor_nhieuchuyen",
+  "art_direction_profile": "editor_nhieuchuyen",
+  "label": "Editor Nhiều Chuyện — TikTok Data Explainer & Crawled Photo Collage",
+  "description": "100% @editornhieuchuyen visual style: 4-step top breadcrumb bar, dark blueprint / warm cream paper / blurred photo / flat high-zoom EOX+NASA+OSM satellite map canvases, rounded white-bordered crawled photo cards, crisp BeVietnamPro typography (zero karaoke subtitles), split-flap counters, liquid overflow cups, sequential checklists, and radial zoom-blur transitions.",
+  "pacing": {
+    "hook_min_gap_seconds": 1.0,
+    "hook_max_gap_seconds": 2.5,
+    "body_min_gap_seconds": 1.5,
+    "body_max_gap_seconds": 3.5,
+    "max_inactivity_seconds": 3.5,
+    "min_events_per_shot": 2,
+    "min_card_dwell_seconds": 2.4
+  },
+  "animation": {
+    "allow_linear": false,
+    "popup_easing": "soft_pop",
+    "camera_easing": "easeInOutCubic",
+    "icon_easing": "spring",
+    "counter_easing": "easeOutCubic",
+    "overshoot": 1.08,
+    "settle": 0.97,
+    "soft_pop_keyframes": [0.15, 1.08, 0.97, 1.0],
+    "camera_micro_shake": false
+  },
+  "typography": {
+    "font_family": "BeVietnamPro",
+    "display_font_family": "BeVietnamPro",
+    "body_font_family": "BeVietnamPro",
+    "preserve_case": true,
+    "corner_radius_px": 14,
+    "dynamic_scale_by_length": true,
+    "karaoke_highlight": false,
+    "stroke_width_px": 0,
+    "drop_shadow": {
+      "offset": [2, 4],
+      "blur": 6,
+      "alpha": 135
+    },
+    "backdrop_blur_radius": 20,
+    "backdrop_box_alpha": 236,
+    "min_wcag_contrast": 4.5,
+    "palette": {
+      "primary": [248, 250, 252],
+      "ink": [17, 24, 39],
+      "accent": [245, 158, 11],
+      "secondary": [251, 191, 36],
+      "coral": [239, 68, 68],
+      "mint": [34, 197, 94],
+      "lavender": [56, 189, 248],
+      "surface": [15, 23, 38]
+    }
+  },
+  "map_visuals": {
+    "cinematic_grade": "editor_nhieuchuyen_flat_sat",
+    "relief_contrast": 1.12,
+    "shadow_vignette": 0.16,
+    "edge_dof_blur": 0.0,
+    "specular_sweep": false,
+    "atmospheric_particles": false,
+    "full_hd_sharpness_lock": true,
+    "min_texel_to_pixel_ratio": 1.0,
+    "chroma_subsampling": "4:4:4",
+    "max_tile_zoom": 17,
+    "mipmap_trilinear_globe": true,
+    "cas_sharpen_strength": 0.44
+  },
+  "transitions": {
+    "default": "radial_zoom_blur",
+    "transition_cycle": ["radial_zoom_blur", "hard_cut"],
+    "duration_frames": 14,
+    "duration_sec": 0.23,
+    "audio_cut": "j_cut",
+    "j_cut_sec": 0.12
+  },
+  "voice": {
+    "provider": "vieneu",
+    "mode": "v3turbo",
+    "voice_id": "Phất Bậy",
+    "enforce_voice_id": "Phất Bậy",
+    "voice_profile": "owner_cloned_v3turbo",
+    "expressive": true
+  },
+  "sfx": {
+    "auto_event_sync": true,
+    "volume": 0.36,
+    "duck_under_voice": true,
+    "duck_threshold": 0.016,
+    "duck_ratio": 3.8,
+    "target_lufs": -13.8,
+    "min_sfx_gap_seconds": 0.85
+  },
+  "overlay_profile": {
+    "editorial_mode": "editor_nhieuchuyen",
+    "art_direction_profile": "editor_nhieuchuyen",
+    "subtitles": false,
+    "show_progress_hud": false,
+    "enable_crawled_photos": true,
+    "enable_warehouse_memes": false
+  }
+}

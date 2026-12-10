@@ -1,15 +1,33 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
+from . import media_warehouse
 from .media_warehouse import generate_starter_pack
 from .overlay_engine import meme_asset
 from .script_media_resolver import resolve_timeline_media
 
 
 class ScriptMediaResolverTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._wh_temp = tempfile.TemporaryDirectory()
+        wh_root = Path(self._wh_temp.name) / "media_warehouse"
+        self._patches = (
+            patch.object(media_warehouse, "WAREHOUSE", wh_root),
+            patch.object(media_warehouse, "FILES", wh_root / "files"),
+            patch.object(media_warehouse, "CATALOG", wh_root / "catalog.json"),
+            patch.object(media_warehouse, "SOURCES", wh_root / "sources.json"),
+        )
+        for p in self._patches:
+            p.start()
+
+    def tearDown(self) -> None:
+        for p in reversed(self._patches):
+            p.stop()
+        self._wh_temp.cleanup()
     def test_script_intents_stage_labeled_assets(self):
         generate_starter_pack()
         with tempfile.TemporaryDirectory() as temporary:

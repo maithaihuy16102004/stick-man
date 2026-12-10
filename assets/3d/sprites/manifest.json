@@ -1,0 +1,376 @@
+{
+  "schema": "vebay.blocky-sprites.v1",
+  "license": "CC0-1.0",
+  "count": 41,
+  "items": [
+    {
+      "asset_id": "vebay_infra_apartment_tower",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_apartment_tower_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "cdac6c66a1953aac3f69607a2bfbfaed19fb71d1918b0f73a2b36f4727514818"
+    },
+    {
+      "asset_id": "vebay_infra_brick_townhouses",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_brick_townhouses_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "44f1120b2b861cd505145f8ad4c0d4a69862c774fcaf313d4d51fc8cdaf0f7c0"
+    },
+    {
+      "asset_id": "vebay_infra_tunnel_portal",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_tunnel_portal_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "5cd901c6eb4734b0402e611bef544c783a39e381a1bddaa075d0a995f244b889"
+    },
+    {
+      "asset_id": "vebay_infra_bridge_span",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_bridge_span_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "87dfb517c2245e3776fcdd4d923035f9f564f155a3aac5c43ab7f6f738e89732"
+    },
+    {
+      "asset_id": "vebay_infra_port_crane",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_port_crane_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "b4fc1c39f82bc3786f729780d8cb362d298ecfb133afa1951db03b67cef890d5"
+    },
+    {
+      "asset_id": "vebay_infra_airport_tower",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_airport_tower_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "511f9fc00092d0169a144bd1af8ba0db3af2c323ab210e512dc5b22c4345bff8"
+    },
+    {
+      "asset_id": "vebay_infra_factory",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_factory_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "e2002d77e7d042b71e56802ba2c4f636754b2133ef7c604b67b86af2793293e6"
+    },
+    {
+      "asset_id": "vebay_infra_pagoda",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_pagoda_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "f7428816c3dc7b008a10b72c66fd71a61d98bcb3c962042f74a1298eb0afc831"
+    },
+    {
+      "asset_id": "vebay_infra_lighthouse",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_lighthouse_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "ca7908e0e76a6a7cf7ec8d9f12482c4fb0bc8b873c2609710f07fd5209b94978"
+    },
+    {
+      "asset_id": "vebay_infra_hospital",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_hospital_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "2694cb08d541cf98dddd905fb9cb3b1d12beab6cac70552ba2cfcde424462034"
+    },
+    {
+      "asset_id": "vebay_infra_library",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_library_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "ce0b85722f782ccd9f0cf7b8152ba56048dd0f519a0f991c397ef0ac8ab54ef9"
+    },
+    {
+      "asset_id": "vebay_infra_military_base",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_military_base_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "a34c33a7b9c24e1bd98b4cb4af39a4fa67b344d7da82439709808185d7a1f7d3"
+    },
+    {
+      "asset_id": "vebay_infra_flagpole_vn",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_flagpole_vn_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "0f7807c24c7958c4b5154f3b02a6e3e4373e993410eb1d2c60c1078f1bc3d0c7"
+    },
+    {
+      "asset_id": "vebay_mil_fighter_jet",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_mil_fighter_jet_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "224391f7c3cf0013fdb1c26490fc42cb89cf29a59641b818ce54a40cd4d35ed7"
+    },
+    {
+      "asset_id": "vebay_mil_cruise_missile",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_mil_cruise_missile_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "3fef63ac8abd5ef3ca78e2a877351ec957570705c08e5b46c426b7a47cd07e88"
+    },
+    {
+      "asset_id": "vebay_mil_aircraft_carrier",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_mil_aircraft_carrier_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "63d947af5092f0ba091333c43960b686009563c025b37e082119c5c0da75f66e"
+    },
+    {
+      "asset_id": "vebay_infra_wind_turbine",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_wind_turbine_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "7352f8d3ea192b704e13fca42b498f82af559e9256ddbb0b04d13e1fb68ca04e"
+    },
+    {
+      "asset_id": "vebay_fx_explosion_fireball",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_fx_explosion_fireball_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "a61e82b9d15272e18c6c553b1e2fc8d43a8d52c36a45d4fc1fd0e7602f857126"
+    },
+    {
+      "asset_id": "vebay_fx_map_pin_star",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_fx_map_pin_star_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "9d86a95da6db23637ea3e083f305698879b5c1d8e1483de12edd596125d2f7a0"
+    },
+    {
+      "asset_id": "vebay_env_volcano_mountain",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_env_volcano_mountain_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "8102213928a4f1a4817eb42a180beae2b5a750f995f1b6c19b5fb2800c145cf4"
+    },
+    {
+      "asset_id": "vebay_env_tree_cluster",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_env_tree_cluster_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "fa08fe489a68c87b7de8e2aa7f08764273fa1b9fd7893d0b529ca3d06d6f3d20"
+    },
+    {
+      "asset_id": "vebay_env_iceberg",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_env_iceberg_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "062a93661b2fb52a26790102ee206680e5fa1c148be816d684546ba9fbf4efec"
+    },
+    {
+      "asset_id": "vebay_landmark_pyramid",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_landmark_pyramid_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "2eb189787cd37337a044887309084adee8c3098a6b8c1739391d384cd126fb22"
+    },
+    {
+      "asset_id": "vebay_infra_hydro_dam",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_hydro_dam_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "cf6be789b57c253ce4dcd16de683e800c27e5244bc0b8fd7747ba31124ee6ce1"
+    },
+    {
+      "asset_id": "vebay_veh_container_ship",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_veh_container_ship_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "f65899af30dafa868ad11353cd2f676d763940156073c19ad99db3e7c91126dc"
+    },
+    {
+      "asset_id": "vebay_veh_car_blocky",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_veh_car_blocky_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "a2324c8f27df26e55ea720d27d9e6a4b8445abc36b4f5d1154f09cf9275f293c"
+    },
+    {
+      "asset_id": "vebay_space_satellite",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_space_satellite_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "90fbf30919e54826e38f8faba6068c9d24159de09336361ba3d54c5beec1ffd2"
+    },
+    {
+      "asset_id": "vebay_bio_blue_whale",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_bio_blue_whale_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "1774550567bbcbcb52b27b5bb8f3f02b406c414ccc120d0bc4d65486ca9c2fca"
+    },
+    {
+      "asset_id": "vebay_fx_hud_ring",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_fx_hud_ring_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "defab1fdbfee0af2a4332dca692348f0f68278a104edd77a0399aea829d7ee98"
+    },
+    {
+      "asset_id": "vebay_fx_red_cross",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_fx_red_cross_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "f5482e30e1d08384d68faf852385b76b074acf0887974ab638e0b99b1108c155"
+    },
+    {
+      "asset_id": "vebay_veh_highspeed_train",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_veh_highspeed_train_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "9ec0c6aed7ef03a52989aa586f41e4c4956fd594661fde90ac3e4db09259a741"
+    },
+    {
+      "asset_id": "vebay_veh_passenger_airliner",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_veh_passenger_airliner_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "34d2a83cf78c3a0ab18e1788e90a6b536290df5ee40bb6753c5fe3d744a0e36b"
+    },
+    {
+      "asset_id": "vebay_veh_oil_tanker",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_veh_oil_tanker_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "cd24cfebea779730d53980bced5e6d22c647d316fce791b8c1b833eb7885f0e7"
+    },
+    {
+      "asset_id": "vebay_mil_naval_destroyer",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_mil_naval_destroyer_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "03b84f4e4305f73187026b1200ff2eb30db0d2f721c8bd522dca13a5b13f880e"
+    },
+    {
+      "asset_id": "vebay_veh_heavy_truck",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_veh_heavy_truck_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "aa61707cfb1a81c1ef11c47f4d88f032d4cdfc239a7b121f3eeac1a368ad14f9"
+    },
+    {
+      "asset_id": "vebay_veh_deepsea_sub",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_veh_deepsea_sub_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "040e0745ee512d731ce27771a04881944438c328cf28b0b539ce764e7728d077"
+    },
+    {
+      "asset_id": "vebay_space_launch_rocket",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_space_launch_rocket_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "524364ae328f26b841d8fa720931779496e3b7aed26e6fb6f06e3c19d507a68d"
+    },
+    {
+      "asset_id": "vebay_infra_rail_station",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_rail_station_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "5d8275e215941136d9f0fa4b7503072e6c6b1bfc3e8c824a2b1bc8bd48fab611"
+    },
+    {
+      "asset_id": "vebay_infra_drill_rig",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_drill_rig_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "d6880ba663db035ec8325f3de5d93296480928b37f04286680c89aa3a0db91ea"
+    },
+    {
+      "asset_id": "vebay_infra_nuclear_geothermal",
+      "kind": "diorama_4view",
+      "path": "assets/3d/sprites/vebay_infra_nuclear_geothermal_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 512,
+      "sha256": "3dbbe62b79f65d24fdc10555e00f9394a8966b4b9cfa2d6844d35053ace3e1f2"
+    },
+    {
+      "asset_id": "vebay_mil_battle_tank",
+      "kind": "vehicle_16dir",
+      "path": "assets/3d/sprites/vebay_mil_battle_tank_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "a97756543dc3394ce9798f083d19525fafb4f683267e12762d16c916edc978eb"
+    }
+  ]
+}

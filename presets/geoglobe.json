@@ -1,0 +1,180 @@
+{
+  "schema": "vebay.preset.v1",
+  "name": "geoglobe",
+  "label": "GeoGlobeTales",
+  "description": "Cinematic geographic storytelling with deep 3D relief/vignette, smooth cubic camera/route flow, and Claim -> Co che -> Ket qua cadence.",
+  "pacing": {
+    "hook_min_gap_seconds": 1.2,
+    "hook_max_gap_seconds": 2.0,
+    "body_min_gap_seconds": 1.6,
+    "body_max_gap_seconds": 2.2,
+    "max_inactivity_seconds": 2.2,
+    "min_events_per_shot": 4
+  },
+  "animation": {
+    "allow_linear": false,
+    "popup_easing": "easeOutBack",
+    "camera_easing": "easeInOutCubic",
+    "icon_easing": "spring",
+    "counter_easing": "easeInOutCubic",
+    "overshoot": 1.12,
+    "camera_micro_shake": false
+  },
+  "typography": {
+    "font_family": "BeVietnamPro",
+    "dynamic_scale_by_length": true,
+    "karaoke_highlight": true,
+    "stroke_width_px": 3,
+    "drop_shadow": {
+      "offset": [
+        0,
+        4
+      ],
+      "blur": 6,
+      "alpha": 195
+    },
+    "backdrop_blur_radius": 10,
+    "backdrop_box_alpha": 208,
+    "min_wcag_contrast": 4.5,
+    "palette": {
+      "primary": [
+        248,
+        250,
+        248
+      ],
+      "accent": [
+        255,
+        212,
+        74
+      ],
+      "secondary": [
+        72,
+        220,
+        234
+      ],
+      "surface": [
+        4,
+        12,
+        22
+      ]
+    }
+  },
+  "map_visuals": {
+    "relief_contrast": 1.12,
+    "shadow_vignette": 0.28,
+    "edge_dof_blur": 2.4,
+    "specular_sweep": true,
+    "atmospheric_particles": true,
+    "atmosphere_tint": [
+      18,
+      46,
+      78
+    ],
+    "route_stroke_draw": true,
+    "cinema_hud_frame": true
+  },
+  "transitions": {
+    "default": "cross_dissolve",
+    "duration_frames": 12,
+    "audio_cut": "j_cut",
+    "j_cut_sec": 0.16,
+    "direction": "right",
+    "strength": 0.14
+  },
+  "sfx": {
+    "auto_event_sync": true,
+    "pre_climax_riser": true,
+    "cinema_bgm_bed": true,
+    "volume": 0.42,
+    "duck_under_voice": true,
+    "duck_threshold": 0.02,
+    "duck_ratio": 4.0,
+    "target_lufs": -14.0,
+    "event_map": {
+      "hook_open": "riser",
+      "progress_change": "tick",
+      "country_reveal": "whoosh",
+      "timeline_change": "pop",
+      "data_reveal": "pop",
+      "route_reveal": "route_trace",
+      "marker_reveal": "location_ping",
+      "badge_reveal": "pop",
+      "comparison_reveal": "whoosh",
+      "transition": "whoosh"
+    },
+    "max_sfx_per_shot": 1,
+    "max_foreground_sfx_per_shot": 1,
+    "min_sfx_gap_seconds": 2.2,
+    "boundary_gap_seconds": 0.85
+  },
+  "overlay_profile": {
+    "narrative_arc": "CLAIM – CƠ CHẾ – KẾT QUẢ",
+    "subtitles": false,
+    "compact_hud": true,
+    "badge_icons": true,
+    "segmented_hud": true,
+    "required_types": [
+      "progress_hud",
+      "teaser_strip",
+      "location_data_label"
+    ],
+    "lanes": {
+      "progress_hud": {
+        "top": 0.155,
+        "bounds": [
+          0.1,
+          0.155,
+          0.9,
+          0.251
+        ]
+      },
+      "teaser_strip": {
+        "top": 0.268,
+        "bounds": [
+          0.1,
+          0.268,
+          0.9,
+          0.311
+        ]
+      },
+      "data_callout": {
+        "top": 0.36,
+        "bounds": [
+          0.34,
+          0.34,
+          0.66,
+          0.45
+        ]
+      },
+      "location_data_label": {
+        "x": 0.1,
+        "y": 0.54,
+        "width": 0.42,
+        "bounds": [
+          0.1,
+          0.54,
+          0.52,
+          0.636
+        ]
+      },
+      "semantic_caption": {
+        "top": 0.68,
+        "bounds": [
+          0.1,
+          0.68,
+          0.9,
+          0.785
+        ]
+      }
+    }
+  },
+  "voice": {
+    "provider": "vieneu",
+    "mode": "v3turbo",
+    "voice_id": "Phất Bậy",
+    "enforce_voice_id": "Phất Bậy",
+    "voice_profile": "owner_cloned_v3turbo",
+    "speed": 1.0
+  },
+  "enable_3d_entities": false
+}

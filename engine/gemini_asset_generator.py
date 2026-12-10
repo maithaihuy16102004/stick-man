@@ -16,7 +16,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw
 
-from ai_clip_studio.gemini_client import GeminiClient
+from engine.openrouter_client import GeminiClient, api_key_ring
 from engine.scene_type_registry import CANONICAL_SCENE_TYPES, resolve_scene_type
 from engine.character_design import (
     EMOTION_LIBRARY,
@@ -30,14 +30,14 @@ from engine.character_design import (
 
 
 def _api_key() -> str:
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if key:
-        return key
+    keys = api_key_ring()
+    if keys:
+        return keys[0]
     if os.name == "nt":
         try:
             import winreg
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as handle:
-                value, _ = winreg.QueryValueEx(handle, "GEMINI_API_KEY")
+                value, _ = winreg.QueryValueEx(handle, "OPENROUTER_API_KEY")
             return str(value).strip()
         except (OSError, ImportError):
             pass

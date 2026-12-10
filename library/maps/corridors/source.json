@@ -1,0 +1,14 @@
+{
+  "schema": "vebay.map-source.v1",
+  "dataset": "VEBAY Verified Geographic Corridor Gazetteer (WGS84)",
+  "version": "1.0.0",
+  "license": "Public domain",
+  "retrieved_date": "2026-12-07",
+  "files": [
+    {
+      "path": "corridor_gazetteer.json",
+      "bytes": 2659,
+      "sha256": "a783642b114fc0c39b2057ea1df51941b5acac473a802a61e5b3558292a07d69"
+    }
+  ]
+}

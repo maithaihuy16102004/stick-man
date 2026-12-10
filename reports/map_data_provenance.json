@@ -1,0 +1,41 @@
+{
+  "schema": "vebay.map-provenance.v1",
+  "episode_id": "EP_V23_SLICE_MALACCA_3D",
+  "in_video_attribution": false,
+  "engine": {
+    "name": "CesiumJS 1.148.0",
+    "license": "Apache-2.0",
+    "cesium_ion_enabled": false,
+    "terrain_provider": "Cesium.EllipsoidTerrainProvider (WGS84 mathematical ellipsoid) + Natural Earth 1:10m coastal bathymetry/relief extrusion"
+  },
+  "providers": [
+    {
+      "provider_id": "nasa_bmng_legacy",
+      "display_name": "NASA Earth Observatory — Blue Marble Next Generation (Jan 2004)",
+      "license_id": "nasa_open_data_no_endorsement",
+      "requires_visible_credit": false,
+      "attribution_text": "NASA Earth Observatory Blue Marble Next Generation (no agency insignia/endorsement implied)"
+    },
+    {
+      "provider_id": "nasa_gibs_blue_marble",
+      "display_name": "NASA EOSDIS GIBS — BlueMarble_ShadedRelief_Bathymetry (z0..z8)",
+      "license_id": "nasa_open_data_no_endorsement",
+      "requires_visible_credit": false,
+      "attribution_text": "NASA EOSDIS GIBS Blue Marble Shaded Relief and Bathymetry (source documented per NASA Media Usage Guidelines)"
+    },
+    {
+      "provider_id": "natural_earth_v512",
+      "display_name": "Natural Earth 1:10m Cultural & Physical Vectors v5.1.2",
+      "license_id": "Public domain",
+      "requires_visible_credit": false,
+      "attribution_text": "Natural Earth Vector 1:10m Admin 0 Countries & Disputed Areas (Public domain)"
+    },
+    {
+      "provider_id": "flag_icons_mit",
+      "display_name": "lipis/flag-icons (SGP, MYS, IDN)",
+      "license_id": "MIT",
+      "requires_visible_credit": false,
+      "attribution_text": "flag-icons (MIT License, LICENSE.flag-icons.txt preserved)"
+    }
+  ]
+}

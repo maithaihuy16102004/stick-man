@@ -1,0 +1,1073 @@
+{
+  "schema": "vebay.place-gazetteer.v1",
+  "dataset": "VEBAY Verified Geographic Sub-National & Landmark Gazetteer (WGS84)",
+  "license": "Public domain",
+  "places": [
+    {
+      "id": "miami_beach",
+      "label": "Miami Beach",
+      "lon": -80.13,
+      "lat": 25.7907,
+      "kind": "coastal_city",
+      "range_m": 220000,
+      "keywords": [
+        "miami beach",
+        "ocean drive"
+      ]
+    },
+    {
+      "id": "port_miami",
+      "label": "Miami / Vice City",
+      "lon": -80.165,
+      "lat": 25.775,
+      "kind": "port",
+      "range_m": 180000,
+      "keywords": [
+        "cảng miami",
+        "portmiami",
+        "cảng lớn",
+        "vịnh miami",
+        "vice city",
+        "miami"
+      ]
+    },
+    {
+      "id": "florida_keys",
+      "label": "Quần đảo Florida Keys",
+      "lon": -81.1489,
+      "lat": 24.7,
+      "kind": "bridge_island",
+      "range_m": 260000,
+      "keywords": [
+        "florida keys",
+        "seven mile bridge",
+        "leonida keys",
+        "cầu vượt biển",
+        "chuỗi đảo"
+      ]
+    },
+    {
+      "id": "everglades",
+      "label": "Đầm lầy Everglades",
+      "lon": -80.9,
+      "lat": 25.86,
+      "kind": "wetland",
+      "range_m": 240000,
+      "keywords": [
+        "everglades",
+        "đầm lầy cá sấu",
+        "ngập mặn"
+      ]
+    },
+    {
+      "id": "panama_city_fl",
+      "label": "Panama City (FL)",
+      "lon": -85.6602,
+      "lat": 30.1588,
+      "kind": "port_city",
+      "range_m": 340000,
+      "keywords": [
+        "panama city"
+      ]
+    },
+    {
+      "id": "tampa_fl",
+      "label": "Tampa (FL)",
+      "lon": -82.4572,
+      "lat": 27.9506,
+      "kind": "port_city",
+      "range_m": 360000,
+      "keywords": [
+        "tampa",
+        "port gellhorn"
+      ]
+    },
+    {
+      "id": "ambrosia_okeechobee",
+      "label": "Khu công nghiệp Ambrosia (Okeechobee)",
+      "lon": -80.8,
+      "lat": 26.95,
+      "kind": "industrial_lake",
+      "range_m": 280000,
+      "keywords": [
+        "ambrosia",
+        "okeechobee",
+        "hồ nội địa"
+      ]
+    },
+    {
+      "id": "mount_kalaga",
+      "label": "Mount Kalaga (Bắc Florida)",
+      "lon": -84.2807,
+      "lat": 30.4383,
+      "kind": "mountain",
+      "range_m": 320000,
+      "keywords": [
+        "mount kalaga",
+        "núi rừng phía bắc",
+        "phía bắc bán đảo"
+      ]
+    },
+    {
+      "id": "florida_peninsula",
+      "label": "Bán đảo Florida",
+      "lon": -81.5158,
+      "lat": 27.6648,
+      "kind": "region",
+      "range_m": 1650000,
+      "keywords": [
+        "florida",
+        "leonida"
+      ]
+    },
+    {
+      "id": "tibet_plateau",
+      "label": "Cao nguyên Tây Tạng",
+      "lon": 88.8,
+      "lat": 31.2,
+      "kind": "plateau",
+      "range_m": 2400000,
+      "keywords": [
+        "tây tạng",
+        "cao nguyên tây tạng",
+        "tibet"
+      ]
+    },
+    {
+      "id": "everest_himalaya",
+      "label": "Dãy Himalaya · Everest",
+      "lon": 86.925,
+      "lat": 27.9881,
+      "kind": "mountain",
+      "range_m": 1350000,
+      "keywords": [
+        "everest",
+        "himalaya"
+      ]
+    },
+    {
+      "id": "fir_hanoi",
+      "label": "Hà Nội (FIR)",
+      "lon": 105.8342,
+      "lat": 21.0278,
+      "kind": "city",
+      "range_m": 1100000,
+      "keywords": [
+        "hà nội",
+        "hanoi",
+        "ngọc hồi",
+        "ga ngọc hồi"
+      ]
+    },
+    {
+      "id": "fir_hcm",
+      "label": "TP. Hồ Chí Minh (FIR)",
+      "lon": 106.6297,
+      "lat": 10.8231,
+      "kind": "city",
+      "range_m": 1100000,
+      "keywords": [
+        "hồ chí minh",
+        "sài gòn",
+        "tp.hcm",
+        "thủ thiêm",
+        "ga thủ thiêm"
+      ]
+    },
+    {
+      "id": "vung_tau",
+      "label": "Vũng Tàu",
+      "lon": 107.0843,
+      "lat": 10.346,
+      "kind": "port",
+      "range_m": 850000,
+      "keywords": [
+        "vũng tàu",
+        "cái mép"
+      ]
+    },
+    {
+      "id": "da_nang",
+      "label": "Đà Nẵng",
+      "lon": 108.2022,
+      "lat": 16.0544,
+      "kind": "port",
+      "range_m": 850000,
+      "keywords": [
+        "đà nẵng"
+      ]
+    },
+    {
+      "id": "bien_dong",
+      "label": "Biển Đông (Việt Nam)",
+      "lon": 112.8,
+      "lat": 14.2,
+      "kind": "sea",
+      "range_m": 2800000,
+      "keywords": [
+        "biển đông",
+        "l642",
+        "m771"
+      ]
+    },
+    {
+      "id": "hoang_sa",
+      "label": "Quần đảo Hoàng Sa (Việt Nam)",
+      "lon": 112.18,
+      "lat": 16.53,
+      "kind": "archipelago",
+      "range_m": 1650000,
+      "keywords": [
+        "hoàng sa",
+        "paracel"
+      ]
+    },
+    {
+      "id": "truong_sa",
+      "label": "Quần đảo Trường Sa (Việt Nam)",
+      "lon": 114.4,
+      "lat": 10.72,
+      "kind": "archipelago",
+      "range_m": 1850000,
+      "keywords": [
+        "trường sa",
+        "spratly"
+      ]
+    },
+    {
+      "id": "vietnam_mainland",
+      "label": "Việt Nam",
+      "lon": 107.6,
+      "lat": 15.6,
+      "kind": "country",
+      "range_m": 2950000,
+      "keywords": [
+        "việt nam",
+        "chữ s",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "luzon_strait",
+      "label": "Eo biển Luzon",
+      "lon": 120.8,
+      "lat": 20.5,
+      "kind": "strait",
+      "range_m": 1450000,
+      "keywords": [
+        "luzon",
+        "eo biển luzon"
+      ]
+    },
+    {
+      "id": "singapore_port",
+      "label": "Singapore",
+      "lon": 103.8198,
+      "lat": 1.3521,
+      "kind": "port",
+      "range_m": 1250000,
+      "keywords": [
+        "singapore"
+      ]
+    },
+    {
+      "id": "malacca_strait",
+      "label": "Eo biển Malacca",
+      "lon": 101.2,
+      "lat": 2.5,
+      "kind": "strait",
+      "range_m": 950000,
+      "keywords": [
+        "malacca"
+      ]
+    },
+    {
+      "id": "tokyo_city",
+      "label": "Tokyo",
+      "lon": 139.6917,
+      "lat": 35.6895,
+      "kind": "city",
+      "range_m": 2200000,
+      "keywords": [
+        "tokyo"
+      ]
+    },
+    {
+      "id": "london_city",
+      "label": "London",
+      "lon": -0.1276,
+      "lat": 51.5072,
+      "kind": "city",
+      "range_m": 2200000,
+      "keywords": [
+        "london"
+      ]
+    },
+    {
+      "id": "arctic_circle",
+      "label": "Vòng cung Bắc Cực",
+      "lon": 20.0,
+      "lat": 74.0,
+      "kind": "polar",
+      "range_m": 4600000,
+      "keywords": [
+        "bắc cực",
+        "arctic",
+        "cực bắc"
+      ]
+    },
+    {
+      "id": "canada_north",
+      "label": "Canada",
+      "lon": -96.8,
+      "lat": 60.0,
+      "kind": "region",
+      "range_m": 4200000,
+      "keywords": [
+        "canada"
+      ]
+    },
+    {
+      "id": "norway_north",
+      "label": "Na Uy",
+      "lon": 8.47,
+      "lat": 60.47,
+      "kind": "region",
+      "range_m": 2800000,
+      "keywords": [
+        "na uy",
+        "bắc âu"
+      ]
+    },
+    {
+      "id": "uk_islands",
+      "label": "Vương quốc Anh",
+      "lon": -2.5,
+      "lat": 54.0,
+      "kind": "region",
+      "range_m": 2400000,
+      "keywords": [
+        "quần đảo anh",
+        "vương quốc anh"
+      ]
+    },
+    {
+      "id": "bab_el_mandeb",
+      "label": "Eo biển Bab el-Mandeb",
+      "lon": 43.33,
+      "lat": 12.58,
+      "kind": "strait",
+      "range_m": 950000,
+      "keywords": [
+        "bab el mandeb",
+        "bab el-mandeb",
+        "cổng nước mắt",
+        "djibouti",
+        "yemen"
+      ]
+    },
+    {
+      "id": "red_sea",
+      "label": "Biển Đỏ",
+      "lon": 38.5,
+      "lat": 20.5,
+      "kind": "sea",
+      "range_m": 2200000,
+      "keywords": [
+        "biển đỏ",
+        "red sea"
+      ]
+    },
+    {
+      "id": "suez_canal",
+      "label": "Kênh đào Suez",
+      "lon": 32.34,
+      "lat": 30.58,
+      "kind": "canal",
+      "range_m": 780000,
+      "keywords": [
+        "suez",
+        "kênh đào suez",
+        "ai cập"
+      ]
+    },
+    {
+      "id": "cape_good_hope",
+      "label": "Mũi Hảo Vọng",
+      "lon": 18.47,
+      "lat": -34.36,
+      "kind": "cape",
+      "range_m": 3200000,
+      "keywords": [
+        "hảo vọng",
+        "nam phi"
+      ]
+    },
+    {
+      "id": "mediterranean",
+      "label": "Địa Trung Hải",
+      "lon": 18.0,
+      "lat": 35.0,
+      "kind": "sea",
+      "range_m": 3200000,
+      "keywords": [
+        "địa trung hải"
+      ]
+    },
+    {
+      "id": "point_nemo",
+      "label": "Point Nemo (48.88°S, 123.39°W)",
+      "lon": -123.3933,
+      "lat": -48.8767,
+      "kind": "ocean_pole",
+      "range_m": 4200000,
+      "keywords": [
+        "point nemo",
+        "cực bất khả tiếp cận",
+        "nghĩa địa tàu vũ trụ"
+      ]
+    },
+    {
+      "id": "easter_island",
+      "label": "Đảo Phục Sinh",
+      "lon": -109.3497,
+      "lat": -27.1127,
+      "kind": "island",
+      "range_m": 3200000,
+      "keywords": [
+        "đảo phục sinh",
+        "rapa nui"
+      ]
+    },
+    {
+      "id": "new_zealand",
+      "label": "New Zealand",
+      "lon": 172.8,
+      "lat": -41.8,
+      "kind": "region",
+      "range_m": 3400000,
+      "keywords": [
+        "new zealand"
+      ]
+    },
+    {
+      "id": "chile_coast",
+      "label": "Chile",
+      "lon": -71.5,
+      "lat": -35.6,
+      "kind": "region",
+      "range_m": 3600000,
+      "keywords": [
+        "chile"
+      ]
+    },
+    {
+      "id": "kourou_spaceport",
+      "label": "Trung tâm Vũ trụ Kourou (Guyane)",
+      "lon": -52.68,
+      "lat": 5.16,
+      "kind": "spaceport",
+      "range_m": 1200000,
+      "keywords": [
+        "kourou",
+        "guyane"
+      ]
+    },
+    {
+      "id": "equator_atlantic",
+      "label": "Xích đạo Đại Tây Dương",
+      "lon": -42.0,
+      "lat": 1.5,
+      "kind": "equator",
+      "range_m": 3200000,
+      "keywords": [
+        "xích đạo",
+        "xích đạo đại tây dương"
+      ]
+    },
+    {
+      "id": "greenland",
+      "label": "Greenland",
+      "lon": -42.6,
+      "lat": 71.7,
+      "kind": "island",
+      "range_m": 3600000,
+      "keywords": [
+        "greenland"
+      ]
+    },
+    {
+      "id": "africa_continent",
+      "label": "Châu Phi",
+      "lon": 20.0,
+      "lat": 6.0,
+      "kind": "continent",
+      "range_m": 6200000,
+      "keywords": [
+        "châu phi",
+        "africa"
+      ]
+    },
+    {
+      "id": "germany",
+      "label": "Đức",
+      "lon": 10.45,
+      "lat": 51.16,
+      "kind": "country",
+      "range_m": 2200000,
+      "keywords": [
+        "nước đức",
+        "germany"
+      ]
+    },
+    {
+      "id": "italy",
+      "label": "Ý",
+      "lon": 12.56,
+      "lat": 41.87,
+      "kind": "country",
+      "range_m": 2200000,
+      "keywords": [
+        "nước ý",
+        "bán đảo ý",
+        "italy"
+      ]
+    },
+    {
+      "id": "diomede_bering",
+      "label": "Quần đảo Diomede · Eo biển Bering",
+      "lon": -168.97,
+      "lat": 65.78,
+      "kind": "strait",
+      "range_m": 950000,
+      "keywords": [
+        "diomede",
+        "eo biển bering",
+        "bering",
+        "đảo hôm qua",
+        "đảo ngày mai"
+      ]
+    },
+    {
+      "id": "alaska_usa",
+      "label": "Alaska (Hoa Kỳ)",
+      "lon": -162.0,
+      "lat": 63.5,
+      "kind": "region",
+      "range_m": 2200000,
+      "keywords": [
+        "alaska"
+      ]
+    },
+    {
+      "id": "chukotka_rus",
+      "label": "Đông Bắc Nga",
+      "lon": 176.0,
+      "lat": 65.5,
+      "kind": "region",
+      "range_m": 2200000,
+      "keywords": [
+        "đông nước nga",
+        "bắc nga",
+        "siberia"
+      ]
+    },
+    {
+      "id": "samoa_pacific",
+      "label": "Samoa",
+      "lon": -172.1,
+      "lat": -13.75,
+      "kind": "island",
+      "range_m": 2600000,
+      "keywords": [
+        "samoa"
+      ]
+    },
+    {
+      "id": "mariana_trench",
+      "label": "Rãnh Mariana (Challenger Deep)",
+      "lon": 142.2,
+      "lat": 11.37,
+      "kind": "trench",
+      "range_m": 2200000,
+      "keywords": [
+        "mariana",
+        "challenger"
+      ]
+    },
+    {
+      "id": "manila_trench",
+      "label": "Rãnh Manila",
+      "lon": 119.35,
+      "lat": 16.5,
+      "kind": "trench",
+      "range_m": 1950000,
+      "keywords": [
+        "rãnh manila",
+        "manila"
+      ]
+    },
+    {
+      "id": "philippines",
+      "label": "Philippines",
+      "lon": 121.77,
+      "lat": 12.88,
+      "kind": "country",
+      "range_m": 2400000,
+      "keywords": [
+        "philippines"
+      ]
+    },
+    {
+      "id": "japan_arch",
+      "label": "Nhật Bản",
+      "lon": 138.25,
+      "lat": 36.2,
+      "kind": "country",
+      "range_m": 2600000,
+      "keywords": [
+        "nhật bản",
+        "japan"
+      ]
+    },
+    {
+      "id": "korea_pen",
+      "label": "Hàn Quốc",
+      "lon": 127.77,
+      "lat": 35.91,
+      "kind": "country",
+      "range_m": 2400000,
+      "keywords": [
+        "hàn quốc",
+        "korea"
+      ]
+    },
+    {
+      "id": "ring_of_fire",
+      "label": "Vành đai Lửa Thái Bình Dương",
+      "lon": 142.0,
+      "lat": 22.0,
+      "kind": "tectonic_arc",
+      "range_m": 4600000,
+      "keywords": [
+        "vành đai lửa"
+      ]
+    },
+    {
+      "id": "iceland_rift",
+      "label": "Iceland",
+      "lon": -19.02,
+      "lat": 64.96,
+      "kind": "island",
+      "range_m": 1600000,
+      "keywords": [
+        "iceland",
+        "reykjavik"
+      ]
+    },
+    {
+      "id": "shinkansen_tokaido",
+      "label": "Hành lang Tokaido (Nhật Bản)",
+      "lon": 138.39,
+      "lat": 34.97,
+      "kind": "rail_corridor",
+      "range_m": 1250000,
+      "keywords": [
+        "shinkansen",
+        "tokaido",
+        "osaka",
+        "phú sĩ"
+      ]
+    },
+    {
+      "id": "nile_confluence",
+      "label": "Hợp lưu Sông Nile (Khartoum)",
+      "lon": 32.55,
+      "lat": 15.6,
+      "kind": "river",
+      "range_m": 2200000,
+      "keywords": [
+        "sông nile",
+        "nile",
+        "khartoum"
+      ]
+    },
+    {
+      "id": "gibraltar_strait",
+      "label": "Eo biển Gibraltar",
+      "lon": -5.6,
+      "lat": 35.98,
+      "kind": "strait",
+      "range_m": 950000,
+      "keywords": [
+        "gibraltar"
+      ]
+    },
+    {
+      "id": "panama_canal_geo",
+      "label": "Kênh đào Panama",
+      "lon": -79.75,
+      "lat": 9.1,
+      "kind": "canal",
+      "range_m": 850000,
+      "keywords": [
+        "kênh đào panama"
+      ]
+    },
+    {
+      "id": "bundaberg_qld",
+      "label": "Vùng Bundaberg (Queensland)",
+      "lon": 152.3489,
+      "lat": -24.8661,
+      "kind": "region",
+      "range_m": 450000,
+      "keywords": [
+        "bundaberg",
+        "đông nam queensland"
+      ]
+    },
+    {
+      "id": "newcastle_nsw",
+      "label": "Port of Newcastle (NSW)",
+      "lon": 151.7817,
+      "lat": -32.9283,
+      "kind": "port",
+      "range_m": 1650000,
+      "keywords": [
+        "port of newcastle",
+        "newcastle"
+      ]
+    },
+    {
+      "id": "queensland_aus",
+      "label": "Bang Queensland",
+      "lon": 145.5,
+      "lat": -22.5,
+      "kind": "state",
+      "range_m": 2100000,
+      "keywords": [
+        "queensland"
+      ]
+    },
+    {
+      "id": "nsw_aus",
+      "label": "Bang New South Wales",
+      "lon": 147.0,
+      "lat": -32.2,
+      "kind": "state",
+      "range_m": 1950000,
+      "keywords": [
+        "new south wales",
+        "nsw"
+      ]
+    },
+    {
+      "id": "victoria_aus",
+      "label": "Bang Victoria",
+      "lon": 144.2,
+      "lat": -36.8,
+      "kind": "state",
+      "range_m": 1650000,
+      "keywords": [
+        "victoria"
+      ]
+    },
+    {
+      "id": "south_australia_aus",
+      "label": "Bang South Australia",
+      "lon": 135.8,
+      "lat": -30.5,
+      "kind": "state",
+      "range_m": 2100000,
+      "keywords": [
+        "south australia",
+        "nam úc"
+      ]
+    },
+    {
+      "id": "act_canberra",
+      "label": "Lãnh thổ Thủ đô ACT",
+      "lon": 149.13,
+      "lat": -35.28,
+      "kind": "state",
+      "range_m": 1200000,
+      "keywords": [
+        "canberra"
+      ]
+    },
+    {
+      "id": "australia_east_belt",
+      "label": "Đông Australia",
+      "lon": 148.2,
+      "lat": -28.6,
+      "kind": "region",
+      "range_m": 2200000,
+      "keywords": [
+        "ong bản địa australia",
+        "australia inset"
+      ]
+    },
+    {
+      "id": "australia_continent",
+      "label": "Australia",
+      "lon": 134.8,
+      "lat": -25.5,
+      "kind": "country",
+      "range_m": 4600000,
+      "keywords": [
+        "nhiều bang của australia",
+        "nước úc"
+      ]
+    },
+    {
+      "id": "global_crops_fao",
+      "label": "Nông nghiệp Toàn cầu (FAO)",
+      "lon": 78.0,
+      "lat": 14.0,
+      "kind": "global",
+      "range_m": 6800000,
+      "keywords": [
+        "trên toàn cầu",
+        "global inset"
+      ]
+    },
+    {
+      "id": "global_pnas_study",
+      "label": "Dữ liệu Nông nghiệp Thế giới (PNAS)",
+      "lon": 16.0,
+      "lat": 22.0,
+      "kind": "global",
+      "range_m": 6400000,
+      "keywords": [
+        "nghiên cứu toàn cầu",
+        "pnas 2026",
+        "pnas"
+      ]
+    },
+    {
+      "id": "whittier_alaska",
+      "label": "Thị trấn Whittier (Alaska)",
+      "lon": -148.6839,
+      "lat": 60.7731,
+      "kind": "city",
+      "range_m": 420000,
+      "keywords": [
+        "whittier",
+        "begich towers",
+        "vịnh băng phía nam alaska"
+      ]
+    },
+    {
+      "id": "anton_anderson_tunnel",
+      "label": "Hầm Anton Anderson (4 km)",
+      "lon": -148.764,
+      "lat": 60.7865,
+      "kind": "landmark",
+      "range_m": 380000,
+      "keywords": [
+        "anton anderson",
+        "portage",
+        "đường hầm xuyên núi"
+      ]
+    },
+    {
+      "id": "anchorage_alaska",
+      "label": "Anchorage (Alaska)",
+      "lon": -149.9003,
+      "lat": 61.2181,
+      "kind": "city",
+      "range_m": 550000,
+      "keywords": [
+        "anchorage"
+      ]
+    },
+    {
+      "id": "duyen_hai_mien_trung",
+      "label": "Duyên hải Miền Trung",
+      "lon": 108.22,
+      "lat": 15.88,
+      "kind": "region",
+      "range_m": 1250000,
+      "keywords": [
+        "duyên hải miền trung",
+        "đèo núi miền trung",
+        "trục miền trung"
+      ]
+    },
+    {
+      "id": "lao_cai_border",
+      "label": "Cửa khẩu Lào Cai",
+      "lon": 103.975,
+      "lat": 22.485,
+      "kind": "city",
+      "range_m": 720000,
+      "keywords": [
+        "lào cai",
+        "biên giới lào cai"
+      ]
+    },
+    {
+      "id": "hai_phong_port",
+      "label": "Cảng Hải Phòng · Vịnh Bắc Bộ",
+      "lon": 106.78,
+      "lat": 20.82,
+      "kind": "port",
+      "range_m": 820000,
+      "keywords": [
+        "cảng hải phòng",
+        "hải phòng",
+        "vịnh bắc bộ",
+        "cảng nước sâu miền bắc"
+      ]
+    },
+    {
+      "id": "dong_bang_song_hong",
+      "label": "Đồng bằng Sông Hồng",
+      "lon": 106.12,
+      "lat": 20.88,
+      "kind": "region",
+      "range_m": 780000,
+      "keywords": [
+        "đồng bằng sông hồng",
+        "bắc ninh",
+        "hưng yên",
+        "phú thọ"
+      ]
+    },
+    {
+      "id": "chancay_megaport",
+      "label": "Siêu cảng Chancay (Peru)",
+      "lon": -77.2722,
+      "lat": -11.5897,
+      "kind": "port",
+      "range_m": 920000,
+      "keywords": [
+        "chancay",
+        "cảng chancay",
+        "siêu cảng chancay",
+        "bờ tây nam mỹ"
+      ]
+    },
+    {
+      "id": "shanghai_port",
+      "label": "Cảng Thượng Hải (Trung Quốc)",
+      "lon": 121.4737,
+      "lat": 31.2304,
+      "kind": "port",
+      "range_m": 1850000,
+      "keywords": [
+        "thượng hải",
+        "shanghai"
+      ]
+    },
+    {
+      "id": "pacific_ocean_basin",
+      "label": "Thái Bình Dương",
+      "lon": -152.0,
+      "lat": 6.0,
+      "kind": "ocean",
+      "range_m": 7600000,
+      "keywords": [
+        "vượt thái bình dương",
+        "mặt biển thái bình dương",
+        "vòng cung thái bình dương"
+      ]
+    },
+    {
+      "id": "north_america_west",
+      "label": "Bờ Tây Bắc Mỹ",
+      "lon": -120.5,
+      "lat": 36.8,
+      "kind": "region",
+      "range_m": 3800000,
+      "keywords": [
+        "bắc mỹ"
+      ]
+    },
+    {
+      "id": "kunming_yunnan",
+      "label": "Côn Minh (Vân Nam)",
+      "lon": 102.7123,
+      "lat": 25.0389,
+      "kind": "city",
+      "range_m": 1350000,
+      "keywords": [
+        "côn minh",
+        "tây nam trung quốc"
+      ]
+    },
+    {
+      "id": "vientiane_laos",
+      "label": "Viêng Chăn (Lào)",
+      "lon": 102.6331,
+      "lat": 17.9757,
+      "kind": "city",
+      "range_m": 1150000,
+      "keywords": [
+        "viêng chăn",
+        "biên giới lào"
+      ]
+    },
+    {
+      "id": "bangkok_mekong_rail",
+      "label": "Hành lang Đường sắt Thái Lan",
+      "lon": 101.5,
+      "lat": 15.2,
+      "kind": "rail_corridor",
+      "range_m": 1350000,
+      "keywords": [
+        "đồng bằng miền trung",
+        "sông mekong"
+      ]
+    },
+    {
+      "id": "malay_peninsula",
+      "label": "Bán đảo Mã Lai (Malaysia)",
+      "lon": 101.6869,
+      "lat": 3.139,
+      "kind": "region",
+      "range_m": 1450000,
+      "keywords": [
+        "malaysia",
+        "bán đảo mã lai"
+      ]
+    },
+    {
+      "id": "brazil_atlantic_coast",
+      "label": "Brazil (Nam Mỹ)",
+      "lon": -47.88,
+      "lat": -15.79,
+      "kind": "country",
+      "range_m": 3400000,
+      "keywords": [
+        "brazil",
+        "bờ đại tây dương của nam mỹ"
+      ]
+    },
+    {
+      "id": "peru_pacific_coast",
+      "label": "Peru (Bờ Tây Nam Mỹ)",
+      "lon": -76.5,
+      "lat": -10.5,
+      "kind": "country",
+      "range_m": 2800000,
+      "keywords": [
+        "nước peru",
+        "giữa peru",
+        "lãnh thổ peru"
+      ]
+    },
+    {
+      "id": "trans_asian_rail_corridor",
+      "label": "Hành lang Đường sắt Xuyên Á",
+      "lon": 102.2,
+      "lat": 13.8,
+      "kind": "corridor",
+      "range_m": 3800000,
+      "keywords": [
+        "trục đường sắt xuyên á",
+        "hành lang đường sắt xuyên 5 nước"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "vebay.map-source.v1",
+  "dataset": "VEBAY Verified Geographic Sub-National & Landmark Gazetteer (WGS84)",
+  "version": "1.0.0",
+  "license": "Public domain",
+  "retrieved_date": "2026-12-07",
+  "files": [
+    {
+      "path": "place_gazetteer.json",
+      "bytes": 22426,
+      "sha256": "89157348b82f77d17b0d50dbe63805ccb318703458a2e03a3a777eea33b20844"
+    }
+  ]
+}

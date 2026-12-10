@@ -5,6 +5,12 @@ from pathlib import Path
 
 RUBRIC="""Score each draft out of 100: hook first 3 seconds 15; pacing/pattern interrupts 15; character acting 15; visuals support narration 10; humor/payoff 10; story clarity 10; subtitles 10; novelty 5; voice/sound 5; likely retention 5. Hard fail unintended branding, unreadable/cut subtitles, repetitive slideshow feel, or misleading science. Choose potential, never claim guaranteed virality."""
 
+def free_review_model(configured: str | None) -> str:
+    model = (configured or "openrouter/free").strip()
+    if model != "openrouter/free" and not model.endswith(":free"):
+        raise ValueError("OpenRouter reviewer requires a free model; paid model rejected")
+    return model
+
 def data_url(path:Path)->str:
     return "data:image/png;base64,"+base64.b64encode(path.read_bytes()).decode("ascii")
 
@@ -15,12 +21,13 @@ def main()->None:
     if len(contacts)!=3: raise SystemExit("Expected three draft contact sheets")
     content=[{"type":"text","text":f"You are a strict YouTube animation editor. Compare the three contact sheets in order Draft 1..3. {RUBRIC} Return ONLY JSON: {{\"approved\":boolean,\"winner\":0-2,\"winner_score\":number,\"ranking\":[0-2],\"scores\":[number,number,number],\"reasons\":[string,string,string],\"required_fixes\":[string]}}. approved may be true only when winner_score >=85 and no hard fail."}]
     content += [{"type":"image_url","image_url":{"url":data_url(path)}} for path in contacts]
-    body=json.dumps({"model":os.getenv("OPENROUTER_REVIEW_MODEL","openai/gpt-4o"),"temperature":0.1,"messages":[{"role":"user","content":content}]}).encode()
+    model=free_review_model(os.getenv("OPENROUTER_REVIEW_MODEL"))
+    body=json.dumps({"model":model,"temperature":0.1,"messages":[{"role":"user","content":content}]}).encode()
     req=urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",data=body,method="POST",headers={"Authorization":f"Bearer {key}","HTTP-Referer":"http://127.0.0.1:4173","X-Title":"Local Video QA","Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=120) as response: result=json.loads(response.read().decode("utf-8"))
     text=result["choices"][0]["message"]["content"];match=re.search(r"\{.*\}",text,re.S)
     if not match: raise RuntimeError("Reviewer did not return JSON")
-    review=json.loads(match.group(0));review["provider"]="openrouter";review["model"]=os.getenv("OPENROUTER_REVIEW_MODEL","openai/gpt-4o")
+    review=json.loads(match.group(0));review["provider"]="openrouter";review["model"]=model
     Path(a.out).write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding="utf-8");print(json.dumps({"approved":review.get("approved"),"winner":review.get("winner"),"winner_score":review.get("winner_score")}))
 
 if __name__=="__main__":main()

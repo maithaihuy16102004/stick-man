@@ -1,0 +1,6189 @@
+{
+  "schema": "vebay.chatbot_asset_catalog.v23.6.1",
+  "catalog_version": "23.6.2",
+  "purpose": "Master Asset & Rules JSON cho ChatGPT / Custom GPT / Claude Project tự động viết kịch bản VEBAY V23.6.2 chuẩn không lỗi.",
+  "template_doc": "docs/VEBAY_V23_6_2_SCRIPT_TEMPLATE.md",
+  "hard_rules": {
+    "fps_lock": {
+      "enabled": true,
+      "fps": 60,
+      "rule": "Khóa cứng 60fps toàn hệ thống cho mọi clip preview & production (1080x1920 @ 60fps)."
+    },
+    "single_map_lock": {
+      "enabled": true,
+      "active_map_id": "satellite_canonical",
+      "rule": "CHỈ SỬ DỤNG ĐÚNG 1 LOẠI BẢN ĐỒ VỆ TINH ĐIỆN ẢNH DUY NHẤT xuyên suốt toàn bộ video (tự động chuyển sang quả địa cầu 3D globe có khí quyển khi zoom < 5.8 và phối cảnh 3D vệ tinh sắc nét khi zoom >= 5.8). TUYỆT ĐỐI CẤM đổi màu/style bản đồ (KHÔNG viết map_style khác hoặc map_style_morph)."
+    },
+    "zero_human_stickman": {
+      "enabled": true,
+      "rule": "CẤM TUYỆT ĐỐI mọi model 3D, icon, template, hình minh họa con người, stickman, lính bộ binh hình người, presenter, avatar. Chỉ dùng khí tài, công trình, phương tiện, vector & biểu đồ."
+    },
+    "owner_voice_lock": {
+      "owner_voice_active": true,
+      "voice_profile": "owner_cloned_v3turbo",
+      "voice_label": "Giọng chính chủ (Phất Bậy)",
+      "login_required": false,
+      "target_words_per_sec": "3.0-3.5",
+      "rule": "Khóa cố định toàn cục Giọng chính chủ (Phất Bậy) local (VieNeu-TTS v3turbo); không cần đăng nhập mục Đọc chữ (PRO MAX); CẤM nhắc hay dùng giọng preset cũ ngoài hệ thống."
+    },
+    "sovereignty_lock": {
+      "max_label_drift_px": 2.0,
+      "rule": "Mọi shot bản đồ toàn cảnh Việt Nam / Biển Đông bắt buộc khoanh vùng và hiển thị đầy đủ 'Quần đảo Hoàng Sa (Việt Nam)' và 'Quần đảo Trường Sa (Việt Nam)' khóa đúng tâm vòng khoanh (<= 2.0 px). Tập quốc tế tách biệt hoàn toàn (PASS_ISOLATED), tuyệt đối không chèn nhãn Việt Nam."
+    },
+    "visual_budget_and_safe_zone": {
+      "z_order_layers": [
+        "L1_SatelliteGlobe",
+        "L2_FlagZoom<=8.5+ZoningGlow",
+        "L3_Route+Radar+Arrows+Weather",
+        "L4_3DObjects+Shadow",
+        "L5_Pins+Badges+Buildings",
+        "L6_SingleCardOrSplitFlap",
+        "L7_TitlesCleanCut"
+      ],
+      "safe_zone_9_16": {
+        "x": "8%-84%",
+        "y": "20%-68%"
+      },
+      "max_callout_or_chart_per_shot": 1,
+      "max_moving_3d_per_shot": 2,
+      "max_pins_per_shot": 2,
+      "min_pin_separation_pct_h": 18,
+      "default_metric_card": "Split-Flap Counter (#0B1220 navy, 1px #F59E0B gold border, #F59E0B amber digits)",
+      "clean_press_photos": "Ảnh báo chí thật giữ nguyên vẹn trong Editorial Glass Card (Ken Burns 1.00->1.06, CẤM GrabCut, CẤM chữ nguồn NASA:/USGS:/Nguồn:).",
+      "no_cipher_scramble": "KHÔNG tạo ký tự mã hóa rác (hud_decode tự hiện trọn từng từ tiếng Việt)."
+    },
+    "asset_size_lock": {
+      "unit": "percent_of_frame_width_W (540px preview / 1080px master)",
+      "moving_vehicles": {
+        "ids": [
+          "may-bay-phan-luc",
+          "jetsu30",
+          "tank",
+          "xe_tang",
+          "tau-cho-hang",
+          "o-to-con"
+        ],
+        "zoom_lt_12_5": "6%-9% W",
+        "zoom_ge_12_5": "8%-11% W",
+        "floor_pct_w": 5,
+        "airborne_shadow_px": "18-24px",
+        "heading_lock": "tangent_screen_bearing"
+      },
+      "buildings_3d_glb": {
+        "ids": [
+          "nha-ga-san-bay",
+          "cau-day-vang",
+          "benh-vien",
+          "hang-rao-bien-gioi",
+          "dai-bac"
+        ],
+        "zoom_lt_12_5": "7%-10% W",
+        "zoom_ge_12_5": "12%-18% W",
+        "rule": "Neo tọa độ thực; đặt lệch trái nếu bên phải có thẻ ảnh hoặc Split-Flap."
+      },
+      "pins_and_reticles": {
+        "ids": [
+          "Ghim hologram",
+          "Ghim neon",
+          "Tâm ngắm",
+          "Ghim bảng tên",
+          "Ghim loé vàng",
+          "Ghim vàng kim loại",
+          "Huy hiệu lục giác"
+        ],
+        "zoom_lt_12_5": {
+          "icon": "6%-8% W",
+          "max_label": "<=32% W"
+        },
+        "zoom_ge_12_5": {
+          "icon": "7%-9% W",
+          "max_label": "<=34% W"
+        },
+        "max_per_shot": 2,
+        "min_separation_pct_h": 18
+      },
+      "cards_and_split_flap": {
+        "ids": [
+          "Split-Flap Counter",
+          "ca_congNghe",
+          "ca_vangKim"
+        ],
+        "zoom_lt_12_5": "34%-42% W",
+        "zoom_ge_12_5": "36%-44% W",
+        "max_per_shot": 1,
+        "x_zone": "44%-82% W"
+      }
+    }
+  },
+  "catalog_counts_overview": {
+    "icon_dong": {
+      "total_live": 100,
+      "cloned_non_human_svgs": 85,
+      "engine_stroke_icons_100": 100
+    },
+    "kho_mau_3d": {
+      "total_live": 62,
+      "non_human_catalog": 61,
+      "downloaded_local_glb_and_sprites": 35,
+      "vebay_blender_3d_approved_non_human": 59
+    },
+    "doi_tuong": {
+      "total_live": 82,
+      "non_human_catalog": 65,
+      "moving_3d_engine_keys": 36,
+      "flags_countries": 195
+    },
+    "tien_ich": {
+      "total_groups": 18,
+      "pin_presets": 18,
+      "tam_ngam_variants": 5,
+      "radar_styles": 4,
+      "transport_modes": 5
+    },
+    "call_out": {
+      "total_live": 132,
+      "engine_callout_styles": 5
+    },
+    "hieu_ung_chu": {
+      "total_live": 113,
+      "engine_kinetic_presets": 8,
+      "map_text_styles": 6
+    },
+    "bieu_do": {
+      "total_live": 18,
+      "allowed_non_human_items": 17,
+      "engine_chart_types": 4,
+      "default_card": "split_flap_counter"
+    },
+    "templates": {
+      "total_live": 19,
+      "allowed_non_human_groups": 18,
+      "blocked_human_groups": [
+        "nk"
+      ],
+      "engine_templates": 12,
+      "intro_templates": 6
+    },
+    "thoi_tiet": {
+      "live_effects": 7,
+      "live_presets": 4,
+      "engine_weather_presets": 8
+    },
+    "am_thanh": {
+      "live_sfx_wav_132": 132,
+      "studio_48khz_sfx_ids": 31,
+      "mapeffect_sfx_cues": 16
+    },
+    "doc_chu": {
+      "gated_on_live_site": "LOGIN_REQUIRED",
+      "vebay_local_voice": "Giọng chính chủ (Phất Bậy)",
+      "login_required": false
+    }
+  },
+  "camera_and_zoom_v23_6": {
+    "feature_type_zoom_ranges": {
+      "point_facility": [
+        13.5,
+        15.5
+      ],
+      "urban_area": [
+        10.5,
+        12.5
+      ],
+      "natural_broad": [
+        7.5,
+        10.0
+      ],
+      "regional_corridor": [
+        5.8,
+        7.5
+      ],
+      "macro_globe": [
+        1.8,
+        5.79
+      ]
+    },
+    "camera_modes_6": [
+      "globe_spin_dive",
+      "parabolic_fly_to",
+      "aerial_orbit_3d",
+      "corridor_tracking",
+      "topdown_tactical_reveal",
+      "orbital_pullout"
+    ],
+    "transitions_5": [
+      "globe_arc",
+      "whip_pan_blur",
+      "speed_ramp_zoom",
+      "split_compare_wipe",
+      "beacon_match_cut"
+    ],
+    "no_consecutive_same_camera_mode": true,
+    "flag_attach_zoom_cutoff": {
+      "full_until": 8.5,
+      "fade_out_end": 9.0,
+      "zoom_gt_9_alpha": 0.0
+    }
+  },
+  "tags_and_engine_ids": {
+    "moving_objects_3d": {
+      "count": 36,
+      "ids": [
+        "bao_tien",
+        "bien_canh_bao",
+        "bieu_do_cot",
+        "cum_cao_oc",
+        "day_nui_tuyet",
+        "du_thuyen",
+        "gian_bom_dau",
+        "la_ban",
+        "may_bay",
+        "may_giong_set",
+        "may_xuc",
+        "mui_ten_tang_giam",
+        "ngon_lua",
+        "nha_hien_dai",
+        "nha_may_loc_dau",
+        "nui_lua",
+        "pho_do_nat",
+        "radar_quet",
+        "skyline_phac_thao",
+        "tau_cao_toc",
+        "tau_con_thoi",
+        "tau_container",
+        "tau_hoa",
+        "tau_ngam",
+        "tau_topdown",
+        "ten_lua",
+        "thung_dau",
+        "tiem_kich_f15",
+        "tiem_kich_su30",
+        "uav",
+        "van_tai_da_phuong_thuc",
+        "vet_nut",
+        "xe_con",
+        "xe_khach",
+        "xe_may",
+        "xe_tang"
+      ],
+      "catalog": {
+        "xe_con": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.0
+        },
+        "xe_khach": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.0
+        },
+        "xe_may": {
+          "group": "vehicle_military",
+          "sheet_type": "proc_moto",
+          "alt": 0.0
+        },
+        "xe_tang": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.0
+        },
+        "may_xuc": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.0
+        },
+        "tau_cao_toc": {
+          "group": "vehicle_military",
+          "sheet_type": "proc_speedboat",
+          "alt": 0.0
+        },
+        "tau_hoa": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.0
+        },
+        "tau_container": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.0
+        },
+        "tau_topdown": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.0
+        },
+        "du_thuyen": {
+          "group": "vehicle_military",
+          "sheet_type": "4view",
+          "alt": 0.0
+        },
+        "may_bay": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.65
+        },
+        "tiem_kich_f15": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.7
+        },
+        "tiem_kich_su30": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.7
+        },
+        "van_tai_da_phuong_thuc": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.0
+        },
+        "ten_lua": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.8
+        },
+        "tau_con_thoi": {
+          "group": "vehicle_military",
+          "sheet_type": "16dir",
+          "alt": 0.9
+        },
+        "uav": {
+          "group": "vehicle_military",
+          "sheet_type": "proc_uav",
+          "alt": 0.65
+        },
+        "tau_ngam": {
+          "group": "vehicle_military",
+          "sheet_type": "proc_naval_sub",
+          "alt": 0.0
+        },
+        "radar_quet": {
+          "group": "vehicle_military",
+          "sheet_type": "4view",
+          "alt": 0.0
+        },
+        "nha_hien_dai": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "4view",
+          "alt": 0.0
+        },
+        "cum_cao_oc": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "4view",
+          "alt": 0.0
+        },
+        "skyline_phac_thao": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_skyline",
+          "alt": 0.0
+        },
+        "nha_may_loc_dau": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "4view",
+          "alt": 0.0
+        },
+        "gian_bom_dau": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "4view",
+          "alt": 0.0
+        },
+        "thung_dau": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_oil_barrel",
+          "alt": 0.0
+        },
+        "day_nui_tuyet": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "4view",
+          "alt": 0.0
+        },
+        "nui_lua": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "4view",
+          "alt": 0.0
+        },
+        "la_ban": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_compass",
+          "alt": 0.0
+        },
+        "bao_tien": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_money_bag",
+          "alt": 0.0
+        },
+        "bieu_do_cot": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_bar_3d",
+          "alt": 0.0
+        },
+        "mui_ten_tang_giam": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_trend_arrow",
+          "alt": 0.0
+        },
+        "may_giong_set": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_storm_cloud",
+          "alt": 0.5
+        },
+        "ngon_lua": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "4view",
+          "alt": 0.1
+        },
+        "bien_canh_bao": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_warning_sign",
+          "alt": 0.0
+        },
+        "pho_do_nat": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_ruins",
+          "alt": 0.0
+        },
+        "vet_nut": {
+          "group": "infra_geo_hazard",
+          "sheet_type": "proc_crack",
+          "alt": 0.0
+        }
+      },
+      "local_cloned_glb_35": [
+        {
+          "id": "thap-van-phong-sieu-cao",
+          "category": "Mẫu mới thêm",
+          "label": "Tháp văn phòng 60 tầng 104 × 100 × 261 m · 2 MB ★",
+          "glb": "/assets/3d/thap-van-phong-sieu-cao.glb"
+        },
+        {
+          "id": "thap-doi-cau-noi",
+          "category": "Mẫu mới thêm",
+          "label": "Tháp đôi căn hộ có cầu nối 112 × 80 × 122 m · 1.85 MB",
+          "glb": "/assets/3d/thap-doi-cau-noi.glb"
+        },
+        {
+          "id": "nha-ga-san-bay",
+          "category": "Mẫu mới thêm",
+          "label": "Nhà ga sân bay 400 × 250 × 67.8 m · 2.22 MB",
+          "glb": "/assets/3d/nha-ga-san-bay.glb"
+        },
+        {
+          "id": "ga-metro-tren-cao",
+          "category": "Mẫu mới thêm",
+          "label": "Ga metro trên cao 280 × 37.7 × 25.5 m · 1.44 MB",
+          "glb": "/assets/3d/ga-metro-tren-cao.glb"
+        },
+        {
+          "id": "cau-day-vang",
+          "category": "Mẫu mới thêm",
+          "label": "Cầu dây văng 450 × 49.2 × 95.5 m · 1.13 MB",
+          "glb": "/assets/3d/cau-day-vang.glb"
+        },
+        {
+          "id": "nut-giao-cau-vuot",
+          "category": "Mẫu mới thêm",
+          "label": "Nút giao cầu vượt 301 × 300 × 27.6 m · 1.59 MB",
+          "glb": "/assets/3d/nut-giao-cau-vuot.glb"
+        },
+        {
+          "id": "cong-vien-ho-trung-tam",
+          "category": "Mẫu mới thêm",
+          "label": "Công viên hồ trung tâm 250 × 180 × 12.6 m · 2.94 MB",
+          "glb": "/assets/3d/cong-vien-ho-trung-tam.glb"
+        },
+        {
+          "id": "ben-du-thuyen",
+          "category": "Mẫu mới thêm",
+          "label": "Bến du thuyền 202 × 121 × 21.8 m · 2.66 MB",
+          "glb": "/assets/3d/ben-du-thuyen.glb"
+        },
+        {
+          "id": "san-golf",
+          "category": "Mẫu mới thêm",
+          "label": "Sân golf 500 × 300 × 15.7 m · 2.86 MB",
+          "glb": "/assets/3d/san-golf.glb"
+        },
+        {
+          "id": "clubhouse-ho-boi",
+          "category": "Mẫu mới thêm",
+          "label": "Clubhouse và hồ bơi 70.1 × 52.3 × 11 m · 0.81 MB",
+          "glb": "/assets/3d/clubhouse-ho-boi.glb"
+        },
+        {
+          "id": "chua-viet",
+          "category": "Mẫu mới thêm",
+          "label": "Chùa Việt 60.1 × 80 × 15.6 m · 2.07 MB",
+          "glb": "/assets/3d/chua-viet.glb"
+        },
+        {
+          "id": "o-to-con",
+          "category": "Mẫu mới thêm",
+          "label": "Ô tô con (sedan và SUV) 4.8 × 4.9 × 1.8 m · 0.52 MB",
+          "glb": "/assets/3d/o-to-con.glb"
+        },
+        {
+          "id": "nha-1-tret-1-lau-chi-nha",
+          "category": "Nhà ở",
+          "label": "Nhà 1 trệt 1 lầu (chỉ nhà) 5 × 17.8 × 11.7 m · 0.4 MB",
+          "glb": "/assets/3d/nha-1-tret-1-lau-chi-nha.glb"
+        },
+        {
+          "id": "nha-cap-4-1-tret-chi-nha",
+          "category": "Nhà ở",
+          "label": "Nhà cấp 4 1 trệt (chỉ nhà) 8 × 12.3 × 7.1 m · 0.4 MB",
+          "glb": "/assets/3d/nha-cap-4-1-tret-chi-nha.glb"
+        },
+        {
+          "id": "thap-can-ho-hien-dai",
+          "category": "Nhà ở",
+          "label": "Tháp căn hộ 42 tầng hiện đại 88 × 68.7 × 176 m · 1.3 MB",
+          "glb": "/assets/3d/thap-can-ho-hien-dai.glb"
+        },
+        {
+          "id": "day-shophouse-hien-dai",
+          "category": "Nhà ở",
+          "label": "Dãy shophouse hiện đại 42 × 33.5 × 20.1 m · 0.65 MB",
+          "glb": "/assets/3d/day-shophouse-hien-dai.glb"
+        },
+        {
+          "id": "biet-thu-mai-thai",
+          "category": "Nhà ở",
+          "label": "Biệt thự mái Thái 20.6 × 26.7 × 11.9 m · 0.7 MB",
+          "glb": "/assets/3d/biet-thu-mai-thai.glb"
+        },
+        {
+          "id": "nha-pho-3-tang",
+          "category": "Nhà ở",
+          "label": "Nhà phố 3 tầng 5.7 × 18.8 × 14.3 m · 0.4 MB",
+          "glb": "/assets/3d/nha-pho-3-tang.glb"
+        },
+        {
+          "id": "khu-can-ho",
+          "category": "Nhà ở",
+          "label": "Khu căn hộ cao tầng 264 × 268 × 159 m · 0.47 MB",
+          "glb": "/assets/3d/khu-can-ho.glb"
+        },
+        {
+          "id": "chung-cu-cao-tang",
+          "category": "Nhà ở",
+          "label": "Chung cư cao tầng 70 × 52 × 117 m · 0.21 MB",
+          "glb": "/assets/3d/chung-cu-cao-tang.glb"
+        },
+        {
+          "id": "khu-cong-nghiep",
+          "category": "Công trình công cộng",
+          "label": "Khu công nghiệp 1170 × 744 × 55.9 m · 4.67 MB",
+          "glb": "/assets/3d/khu-cong-nghiep.glb"
+        },
+        {
+          "id": "tru-so-uy-ban",
+          "category": "Công trình công cộng",
+          "label": "Trụ sở uỷ ban 70 × 40 × 27.6 m · 11.6 MB",
+          "glb": "/assets/3d/tru-so-uy-ban.glb"
+        },
+        {
+          "id": "benh-vien",
+          "category": "Công trình công cộng",
+          "label": "Bệnh viện 90 × 90 × 44.5 m · 6.3 MB",
+          "glb": "/assets/3d/benh-vien.glb"
+        },
+        {
+          "id": "truong-hoc",
+          "category": "Công trình công cộng",
+          "label": "Trường học 52.7 × 47.2 × 16.2 m · 0.4 MB",
+          "glb": "/assets/3d/truong-hoc.glb"
+        },
+        {
+          "id": "toa-nha-van-phong",
+          "category": "Công trình công cộng",
+          "label": "Toà nhà văn phòng 57 × 45 × 68 m · 0.3 MB",
+          "glb": "/assets/3d/toa-nha-van-phong.glb"
+        },
+        {
+          "id": "thap-cau-cong-trinh",
+          "category": "Hạ tầng & giao thông",
+          "label": "Tháp Cẩu Công Trình 7.2 × 64.4 × 50 m · 1.6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "glb": "/assets/3d/thap-cau-cong-trinh.glb"
+        },
+        {
+          "id": "hang-rao-bien-gioi",
+          "category": "Hạ tầng & giao thông",
+          "label": "Hàng rào biên giới 48 × 9 × 4 m · 0.5 MB",
+          "glb": "/assets/3d/hang-rao-bien-gioi.glb"
+        },
+        {
+          "id": "xe-container",
+          "category": "Phương tiện",
+          "label": "Xe container 3 × 13.7 × 4.1 m · 3.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "glb": "/assets/3d/xe-container.glb"
+        },
+        {
+          "id": "may-xuc",
+          "category": "Phương tiện",
+          "label": "Máy Xúc 3.4 × 10.5 × 5.7 m · 1.6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "glb": "/assets/3d/may-xuc.glb"
+        },
+        {
+          "id": "mo-hinh-tau-cao-toc",
+          "category": "Phương tiện",
+          "label": "Mô Hình Tàu Sắt Cao Tốc 3.4 × 49.9 × 3.9 m · 3.1 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "glb": "/assets/3d/mo-hinh-tau-cao-toc.glb"
+        },
+        {
+          "id": "xe-buyt",
+          "category": "Phương tiện",
+          "label": "Xe buýt 12 × 3.2 × 3.6 m · 5.4 MB",
+          "glb": "/assets/3d/xe-buyt.glb"
+        },
+        {
+          "id": "may-bay-phan-luc",
+          "category": "Phương tiện",
+          "label": "Máy bay chở khách 39.5 × 35.5 × 12.9 m · 7.1 MB",
+          "glb": "/assets/3d/may-bay-phan-luc.glb"
+        },
+        {
+          "id": "tau-cho-hang",
+          "category": "Phương tiện",
+          "label": "Tàu chở hàng 180 × 27.5 × 35 m · 9.2 MB",
+          "glb": "/assets/3d/tau-cho-hang.glb"
+        },
+        {
+          "id": "icon-vi-tri",
+          "category": "Cảnh quan & điểm nhấn",
+          "label": "Icon vị trí 19 × 4.4 × 30 m · 1.2 MB",
+          "glb": "/assets/3d/icon-vi-tri.glb"
+        },
+        {
+          "id": "dai-bac",
+          "category": "Cảnh quan & điểm nhấn",
+          "label": "Đại bác 1.3 × 2.3 × 0.9 m · 2.2 MB",
+          "glb": "/assets/3d/dai-bac.glb"
+        }
+      ],
+      "vebay_blender_3d_non_human": [
+        {
+          "id": "vebay_container_ship_generic_400m",
+          "category": "maritime_container_ship",
+          "length_m": 400.0,
+          "width_m": 59.0,
+          "height_m": 60.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_passenger_twinjet_widebody",
+          "category": "aviation_passenger_twinjet",
+          "length_m": 66.0,
+          "width_m": 62.0,
+          "height_m": 18.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_orbital_satellite_generic",
+          "category": "space_orbital_satellite",
+          "length_m": 10.0,
+          "width_m": 28.0,
+          "height_m": 6.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_highspeed_train_generic",
+          "category": "rail_highspeed_trainset",
+          "length_m": 100.0,
+          "width_m": 4.0,
+          "height_m": 5.2,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_orbital_rocket_generic",
+          "category": "space_launch_rocket",
+          "length_m": 64.0,
+          "width_m": 10.0,
+          "height_m": 10.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_deepsea_submersible_generic",
+          "category": "subsea_research_vessel",
+          "length_m": 16.0,
+          "width_m": 6.4,
+          "height_m": 5.6,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_urban_car_generic",
+          "category": "road_vehicle",
+          "length_m": 4.6,
+          "width_m": 1.9,
+          "height_m": 1.4,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_street_motorbike_generic",
+          "category": "two_wheeler",
+          "length_m": 2.2,
+          "width_m": 0.84,
+          "height_m": 1.36,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_sports_car_vice",
+          "category": "road_sports_car",
+          "length_m": 4.5,
+          "width_m": 2.0,
+          "height_m": 1.25,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_pickup_suv_offroad",
+          "category": "road_offroad_suv",
+          "length_m": 5.1,
+          "width_m": 2.1,
+          "height_m": 1.9,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_heavy_truck_industrial",
+          "category": "road_heavy_truck",
+          "length_m": 8.8,
+          "width_m": 2.6,
+          "height_m": 3.4,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_cruise_speedboat",
+          "category": "maritime_speedboat",
+          "length_m": 11.5,
+          "width_m": 3.2,
+          "height_m": 2.8,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_naval_patrol_vessel",
+          "category": "maritime_naval_patrol",
+          "length_m": 125.0,
+          "width_m": 16.0,
+          "height_m": 26.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_rescue_helicopter",
+          "category": "aviation_rotorcraft",
+          "length_m": 14.5,
+          "width_m": 12.0,
+          "height_m": 4.4,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_wildlife_alligator",
+          "category": "wildlife_reptile",
+          "length_m": 4.2,
+          "width_m": 1.4,
+          "height_m": 0.72,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_scenery_tropical_trees",
+          "category": "scenery_vegetation",
+          "length_m": 12.0,
+          "width_m": 12.0,
+          "height_m": 11.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_scenery_pine_forest",
+          "category": "scenery_vegetation",
+          "length_m": 12.0,
+          "width_m": 12.0,
+          "height_m": 13.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_scenery_town_houses",
+          "category": "scenery_architecture",
+          "length_m": 14.0,
+          "width_m": 16.0,
+          "height_m": 11.5,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_apartment_tower",
+          "category": "infra_apartment_tower",
+          "length_m": 20.0,
+          "width_m": 40.0,
+          "height_m": 54.2,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_brick_townhouses",
+          "category": "infra_townhouses",
+          "length_m": 11.2,
+          "width_m": 25.4,
+          "height_m": 13.6,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_tunnel_portal",
+          "category": "infra_tunnel_portal",
+          "length_m": 76.0,
+          "width_m": 48.0,
+          "height_m": 19.1,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_bridge_span",
+          "category": "infra_bridge",
+          "length_m": 12.0,
+          "width_m": 120.0,
+          "height_m": 15.6,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_port_crane",
+          "category": "infra_port",
+          "length_m": 64.2,
+          "width_m": 28.1,
+          "height_m": 35.4,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_airport_tower",
+          "category": "infra_airport",
+          "length_m": 220.0,
+          "width_m": 85.0,
+          "height_m": 42.45,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_factory",
+          "category": "infra_factory",
+          "length_m": 28.0,
+          "width_m": 48.0,
+          "height_m": 34.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_pagoda",
+          "category": "infra_pagoda",
+          "length_m": 18.0,
+          "width_m": 18.0,
+          "height_m": 21.4,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_lighthouse",
+          "category": "infra_lighthouse",
+          "length_m": 17.55,
+          "width_m": 18.0,
+          "height_m": 35.2,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_hospital",
+          "category": "infra_hospital",
+          "length_m": 25.4,
+          "width_m": 40.8,
+          "height_m": 26.5,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_library",
+          "category": "infra_library",
+          "length_m": 24.0,
+          "width_m": 32.0,
+          "height_m": 18.6,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_military_base",
+          "category": "infra_military_base",
+          "length_m": 60.0,
+          "width_m": 80.0,
+          "height_m": 19.05,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_flagpole_vn",
+          "category": "infra_flagpole",
+          "length_m": 1.71,
+          "width_m": 6.1,
+          "height_m": 14.35,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_mil_fighter_jet",
+          "category": "military_fighter_jet",
+          "length_m": 21.15,
+          "width_m": 15.2,
+          "height_m": 4.93,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_mil_cruise_missile",
+          "category": "military_cruise_missile",
+          "length_m": 7.52,
+          "width_m": 2.8,
+          "height_m": 1.5,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_mil_aircraft_carrier",
+          "category": "military_aircraft_carrier",
+          "length_m": 336.0,
+          "width_m": 64.0,
+          "height_m": 50.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_wind_turbine",
+          "category": "infra_wind_turbine",
+          "length_m": 10.7,
+          "width_m": 87.15,
+          "height_m": 131.1,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_fx_explosion_fireball",
+          "category": "fx_explosion",
+          "length_m": 34.0,
+          "width_m": 34.0,
+          "height_m": 42.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_fx_map_pin_star",
+          "category": "fx_map_pin",
+          "length_m": 4.4,
+          "width_m": 4.4,
+          "height_m": 8.6,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_env_volcano_mountain",
+          "category": "env_volcano_mountain",
+          "length_m": 46.89,
+          "width_m": 48.5,
+          "height_m": 30.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_env_tree_cluster",
+          "category": "env_tree_cluster",
+          "length_m": 22.83,
+          "width_m": 24.0,
+          "height_m": 22.72,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_env_iceberg",
+          "category": "env_iceberg",
+          "length_m": 25.0,
+          "width_m": 33.0,
+          "height_m": 22.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_landmark_pyramid",
+          "category": "landmark_pyramid",
+          "length_m": 42.0,
+          "width_m": 42.0,
+          "height_m": 26.7,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_hydro_dam",
+          "category": "infra_hydro_dam",
+          "length_m": 20.5,
+          "width_m": 50.0,
+          "height_m": 24.2,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_veh_container_ship",
+          "category": "vehicle_container_ship",
+          "length_m": 56.01,
+          "width_m": 12.4,
+          "height_m": 18.92,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_veh_car_blocky",
+          "category": "vehicle_car_blocky",
+          "length_m": 5.2,
+          "width_m": 2.68,
+          "height_m": 2.5,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_space_satellite",
+          "category": "space_satellite",
+          "length_m": 7.17,
+          "width_m": 24.0,
+          "height_m": 4.78,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_bio_blue_whale",
+          "category": "bio_blue_whale",
+          "length_m": 22.57,
+          "width_m": 13.6,
+          "height_m": 6.8,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_fx_hud_ring",
+          "category": "fx_hud_ring",
+          "length_m": 31.2,
+          "width_m": 31.2,
+          "height_m": 0.64,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_fx_red_cross",
+          "category": "fx_red_cross",
+          "length_m": 15.44,
+          "width_m": 15.44,
+          "height_m": 2.97,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_veh_highspeed_train",
+          "category": "vehicle_highspeed_train",
+          "length_m": 52.3,
+          "width_m": 4.0,
+          "height_m": 4.9,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_veh_passenger_airliner",
+          "category": "vehicle_passenger_airliner",
+          "length_m": 37.0,
+          "width_m": 33.0,
+          "height_m": 10.59,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_veh_oil_tanker",
+          "category": "vehicle_oil_tanker",
+          "length_m": 57.0,
+          "width_m": 13.6,
+          "height_m": 19.0,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_mil_naval_destroyer",
+          "category": "military_naval_destroyer",
+          "length_m": 51.5,
+          "width_m": 9.6,
+          "height_m": 18.3,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_veh_heavy_truck",
+          "category": "vehicle_heavy_truck",
+          "length_m": 16.6,
+          "width_m": 4.4,
+          "height_m": 5.16,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_veh_deepsea_sub",
+          "category": "vehicle_deepsea_sub",
+          "length_m": 10.65,
+          "width_m": 5.2,
+          "height_m": 5.7,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_space_launch_rocket",
+          "category": "space_launch_rocket",
+          "length_m": 4.4,
+          "width_m": 8.6,
+          "height_m": 30.4,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_rail_station",
+          "category": "infra_rail_station",
+          "length_m": 28.0,
+          "width_m": 44.0,
+          "height_m": 12.8,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_drill_rig",
+          "category": "infra_drill_rig",
+          "length_m": 24.0,
+          "width_m": 28.0,
+          "height_m": 33.8,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_infra_nuclear_geothermal",
+          "category": "infra_power_plant",
+          "length_m": 28.0,
+          "width_m": 40.0,
+          "height_m": 29.54,
+          "license": "CC0-1.0"
+        },
+        {
+          "id": "vebay_mil_battle_tank",
+          "category": "military_armored_vehicle",
+          "length_m": 9.17,
+          "width_m": 3.6,
+          "height_m": 2.75,
+          "license": "CC0-1.0"
+        }
+      ],
+      "cloned_3d_warehouse_non_human_56": [
+        {
+          "id": "thap-van-phong-sieu-cao",
+          "category": "Mẫu mới thêm",
+          "text": "Tháp văn phòng 60 tầng 104 × 100 × 261 m · 2 MB ★",
+          "downloaded_local": true
+        },
+        {
+          "id": "thap-doi-cau-noi",
+          "category": "Mẫu mới thêm",
+          "text": "Tháp đôi căn hộ có cầu nối 112 × 80 × 122 m · 1.85 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "nha-ga-san-bay",
+          "category": "Mẫu mới thêm",
+          "text": "Nhà ga sân bay 400 × 250 × 67.8 m · 2.22 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "ga-metro-tren-cao",
+          "category": "Mẫu mới thêm",
+          "text": "Ga metro trên cao 280 × 37.7 × 25.5 m · 1.44 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "cau-day-vang",
+          "category": "Mẫu mới thêm",
+          "text": "Cầu dây văng 450 × 49.2 × 95.5 m · 1.13 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "nut-giao-cau-vuot",
+          "category": "Mẫu mới thêm",
+          "text": "Nút giao cầu vượt 301 × 300 × 27.6 m · 1.59 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "cong-vien-ho-trung-tam",
+          "category": "Mẫu mới thêm",
+          "text": "Công viên hồ trung tâm 250 × 180 × 12.6 m · 2.94 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "ben-du-thuyen",
+          "category": "Mẫu mới thêm",
+          "text": "Bến du thuyền 202 × 121 × 21.8 m · 2.66 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "san-golf",
+          "category": "Mẫu mới thêm",
+          "text": "Sân golf 500 × 300 × 15.7 m · 2.86 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "clubhouse-ho-boi",
+          "category": "Mẫu mới thêm",
+          "text": "Clubhouse và hồ bơi 70.1 × 52.3 × 11 m · 0.81 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "chua-viet",
+          "category": "Mẫu mới thêm",
+          "text": "Chùa Việt 60.1 × 80 × 15.6 m · 2.07 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "o-to-con",
+          "category": "Mẫu mới thêm",
+          "text": "Ô tô con (sedan và SUV) 4.8 × 4.9 × 1.8 m · 0.52 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "nha-1-tret-1-lau-chi-nha",
+          "category": "Nhà ở",
+          "text": "Nhà 1 trệt 1 lầu (chỉ nhà) 5 × 17.8 × 11.7 m · 0.4 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "nha-cap-4-1-tret-chi-nha",
+          "category": "Nhà ở",
+          "text": "Nhà cấp 4 1 trệt (chỉ nhà) 8 × 12.3 × 7.1 m · 0.4 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "thap-can-ho-hien-dai",
+          "category": "Nhà ở",
+          "text": "Tháp căn hộ 42 tầng hiện đại 88 × 68.7 × 176 m · 1.3 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "day-shophouse-hien-dai",
+          "category": "Nhà ở",
+          "text": "Dãy shophouse hiện đại 42 × 33.5 × 20.1 m · 0.65 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "biet-thu-song-lap",
+          "category": "Nhà ở",
+          "text": "Mô hình biệt thự song lập 18.6 × 18.7 × 14 m · 10.8 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "mo-hinh-biet-thu",
+          "category": "Nhà ở",
+          "text": "Mô Hình Biệt Thự 16.7 × 17.5 × 12 m · 13.5 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "shophouse",
+          "category": "Nhà ở",
+          "text": "Shophouse 36 × 15.1 × 18 m · 6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "nha-pho-4-tang",
+          "category": "Nhà ở",
+          "text": "Nhà phố 4 tầng hiện đại 5.6 × 11.2 × 14.5 m · 5.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "mo-hinh-shophouse-lien-ke",
+          "category": "Nhà ở",
+          "text": "Mô Hình Shophouse Liền Kề 47.2 × 24 × 19 m · 17.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "mo-hinh-nha-o",
+          "category": "Nhà ở",
+          "text": "Mô Hình Nhà Ở 13.4 × 12.7 × 9.5 m · 9.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "mo-hinh-khu-chung-cu",
+          "category": "Nhà ở",
+          "text": "Mô Hình Khu Chung Cư 308 × 291 × 90 m · 14.3 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "mau-biet-thu",
+          "category": "Nhà ở",
+          "text": "Mẫu biệt thự 24.7 × 26.7 × 13 m · 8.3 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "biet-thu-sang-trong",
+          "category": "Nhà ở",
+          "text": "Dinh thự có hồ bơi 42 × 28.9 × 12.2 m · 6.8 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "biet-thu-hien-dai",
+          "category": "Nhà ở",
+          "text": "Biệt thự hiện đại 30 × 30.8 × 11.1 m · 6.5 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "biet-thu-mai-thai",
+          "category": "Nhà ở",
+          "text": "Biệt thự mái Thái 20.6 × 26.7 × 11.9 m · 0.7 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "nha-mai-doc",
+          "category": "Nhà ở",
+          "text": "Nhà vườn mái dốc 12 × 18.6 × 7.6 m · 6.9 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "nha-pho-3-tang",
+          "category": "Nhà ở",
+          "text": "Nhà phố 3 tầng 5.7 × 18.8 × 14.3 m · 0.4 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "khu-can-ho",
+          "category": "Nhà ở",
+          "text": "Khu căn hộ cao tầng 264 × 268 × 159 m · 0.47 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "chung-cu-cao-tang",
+          "category": "Nhà ở",
+          "text": "Chung cư cao tầng 70 × 52 × 117 m · 0.21 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "chung-cu-28-tang",
+          "category": "Nhà ở",
+          "text": "Chung cư 28 tầng 46 × 43.5 × 91.6 m · 6.4 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "khach-san-2",
+          "category": "Công trình công cộng",
+          "text": "Khách sạn 2 17.2 × 17.4 × 30 m · 5.6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "khu-cong-nghiep",
+          "category": "Công trình công cộng",
+          "text": "Khu công nghiệp 1170 × 744 × 55.9 m · 4.67 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "nha-xuong-khu-cong-nghiep",
+          "category": "Công trình công cộng",
+          "text": "Nhà xưởng khu công nghiệp 300 × 267 × 24.4 m · 18.5 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "mo-hinh-san-van-dong",
+          "category": "Công trình công cộng",
+          "text": "Mô hình sân vận động 270 × 232 × 69.3 m · 4.9 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "toa-nha-thuong-mai",
+          "category": "Công trình công cộng",
+          "text": "Toà Nhà Thương Mại - Shopping Mall 83.4 × 92.1 × 36 m · 12.6 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "khach-san-cao-tang",
+          "category": "Công trình công cộng",
+          "text": "Khách sạn cao tầng 49.6 × 52.6 × 67.7 m · 6.97 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "tru-so-uy-ban",
+          "category": "Công trình công cộng",
+          "text": "Trụ sở uỷ ban 70 × 40 × 27.6 m · 11.6 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "benh-vien",
+          "category": "Công trình công cộng",
+          "text": "Bệnh viện 90 × 90 × 44.5 m · 6.3 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "truong-hoc",
+          "category": "Công trình công cộng",
+          "text": "Trường học 52.7 × 47.2 × 16.2 m · 0.4 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "ngan-hang",
+          "category": "Công trình công cộng",
+          "text": "Ngân hàng 24 × 27 × 27.5 m · 5.5 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "toa-nha-van-phong",
+          "category": "Công trình công cộng",
+          "text": "Toà nhà văn phòng 57 × 45 × 68 m · 0.3 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "thap-doi-nghi-duong",
+          "category": "Công trình công cộng",
+          "text": "Tháp đôi nghỉ dưỡng 120 × 89 × 95.7 m · 17.9 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "thap-cau-cong-trinh",
+          "category": "Hạ tầng & giao thông",
+          "text": "Tháp Cẩu Công Trình 7.2 × 64.4 × 50 m · 1.6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": true
+        },
+        {
+          "id": "cau-treo-day-vong",
+          "category": "Hạ tầng & giao thông",
+          "text": "Cầu treo dây võng 52 × 636 × 178 m · 4.6 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "duong-cao-toc",
+          "category": "Hạ tầng & giao thông",
+          "text": "Đại lộ có dải phân cách 120 × 45.2 × 16.9 m · 5.9 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "duong-pho",
+          "category": "Hạ tầng & giao thông",
+          "text": "Đường phố 120 × 23.4 × 11.1 m · 6.2 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "hang-rao-bien-gioi",
+          "category": "Hạ tầng & giao thông",
+          "text": "Hàng rào biên giới 48 × 9 × 4 m · 0.5 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "xe-container",
+          "category": "Phương tiện",
+          "text": "Xe container 3 × 13.7 × 4.1 m · 3.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": true
+        },
+        {
+          "id": "may-xuc",
+          "category": "Phương tiện",
+          "text": "Máy Xúc 3.4 × 10.5 × 5.7 m · 1.6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": true
+        },
+        {
+          "id": "mo-hinh-tau-cao-toc",
+          "category": "Phương tiện",
+          "text": "Mô Hình Tàu Sắt Cao Tốc 3.4 × 49.9 × 3.9 m · 3.1 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": true
+        },
+        {
+          "id": "xe-buyt",
+          "category": "Phương tiện",
+          "text": "Xe buýt 12 × 3.2 × 3.6 m · 5.4 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "may-bay-phan-luc",
+          "category": "Phương tiện",
+          "text": "Máy bay chở khách 39.5 × 35.5 × 12.9 m · 7.1 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "tau-cho-hang",
+          "category": "Phương tiện",
+          "text": "Tàu chở hàng 180 × 27.5 × 35 m · 9.2 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "thuyen-buom",
+          "category": "Phương tiện",
+          "text": "Thuyền buồm cổ 9.5 × 39.8 × 32.6 m · 12.4 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "mo-hinh-lau-dai",
+          "category": "Cảnh quan & điểm nhấn",
+          "text": "Mô hình lâu đài 120 × 127 × 118 m · 8.5 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+          "downloaded_local": false
+        },
+        {
+          "id": "thanh-pho-thu-nho",
+          "category": "Cảnh quan & điểm nhấn",
+          "text": "Thành phố thu nhỏ 840 × 843 × 324 m · 20.6 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "vach-da",
+          "category": "Cảnh quan & điểm nhấn",
+          "text": "Vách đá 20.2 × 6.6 × 7.2 m · 6.6 MB",
+          "downloaded_local": false
+        },
+        {
+          "id": "icon-vi-tri",
+          "category": "Cảnh quan & điểm nhấn",
+          "text": "Icon vị trí 19 × 4.4 × 30 m · 1.2 MB",
+          "downloaded_local": true
+        },
+        {
+          "id": "dai-bac",
+          "category": "Cảnh quan & điểm nhấn",
+          "text": "Đại bác 1.3 × 2.3 × 0.9 m · 2.2 MB",
+          "downloaded_local": true
+        }
+      ],
+      "cloned_objects_non_human_65": [
+        {
+          "kind": "",
+          "label": "Cờ quốc gia",
+          "category": "Chung"
+        },
+        {
+          "kind": "car",
+          "label": "Xe con",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "bus",
+          "label": "Xe khách",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "scooter",
+          "label": "Xe máy giao hàng",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "tank",
+          "label": "Xe tăng",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "wheelloader",
+          "label": "Máy xúc lật",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "excavator",
+          "label": "Máy xúc",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "train",
+          "label": "Tàu cao tốc",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "steamtrain",
+          "label": "Tàu hoả hơi nước",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "ship",
+          "label": "Tàu container",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "shiptop",
+          "label": "Tàu (nhìn từ trên)",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "cruise",
+          "label": "Du thuyền",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "plane",
+          "label": "Máy bay",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "jetf15",
+          "label": "Tiêm kích F-15",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "jetsu30",
+          "label": "Tiêm kích Su-30",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "logistics",
+          "label": "Vận tải đa phương thức",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "rocket",
+          "label": "Tên lửa",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "shuttle",
+          "label": "Tàu con thoi",
+          "category": "Xe cộ"
+        },
+        {
+          "kind": "housemodern",
+          "label": "Nhà hiện đại",
+          "category": "Bất động sản"
+        },
+        {
+          "kind": "housecottage",
+          "label": "Nhà vườn mái đỏ",
+          "category": "Bất động sản"
+        },
+        {
+          "kind": "contract",
+          "label": "Hợp đồng nhà đất",
+          "category": "Bất động sản"
+        },
+        {
+          "kind": "empirestate",
+          "label": "Toà Empire State",
+          "category": "Bất động sản"
+        },
+        {
+          "kind": "skyline",
+          "label": "Cụm cao ốc",
+          "category": "Bất động sản"
+        },
+        {
+          "kind": "skylinegray",
+          "label": "Skyline phác thảo",
+          "category": "Bất động sản"
+        },
+        {
+          "kind": "refinery",
+          "label": "Nhà máy lọc dầu",
+          "category": "Bất động sản"
+        },
+        {
+          "kind": "factoryicon",
+          "label": "Biểu tượng nhà máy",
+          "category": "Bất động sản"
+        },
+        {
+          "kind": "oilpump",
+          "label": "Giàn bơm dầu",
+          "category": "Dầu khí"
+        },
+        {
+          "kind": "refinerysil",
+          "label": "Nhà máy lọc dầu (bóng đổ)",
+          "category": "Dầu khí"
+        },
+        {
+          "kind": "oilbarrels",
+          "label": "Thùng dầu OIL",
+          "category": "Dầu khí"
+        },
+        {
+          "kind": "oilspill",
+          "label": "Thùng dầu đổ tràn",
+          "category": "Dầu khí"
+        },
+        {
+          "kind": "fuelnozzle",
+          "label": "Vòi bơm xăng",
+          "category": "Dầu khí"
+        },
+        {
+          "kind": "beach",
+          "label": "Bãi biển nghỉ dưỡng",
+          "category": "Du lịch"
+        },
+        {
+          "kind": "island",
+          "label": "Đảo dừa",
+          "category": "Du lịch"
+        },
+        {
+          "kind": "sunsetbeach",
+          "label": "Hoàng hôn bãi dừa",
+          "category": "Du lịch"
+        },
+        {
+          "kind": "snowmountain",
+          "label": "Dãy núi tuyết",
+          "category": "Du lịch"
+        },
+        {
+          "kind": "volcano",
+          "label": "Núi lửa",
+          "category": "Du lịch"
+        },
+        {
+          "kind": "teepee",
+          "label": "Lều trại",
+          "category": "Du lịch"
+        },
+        {
+          "kind": "eiffel",
+          "label": "Tháp Eiffel",
+          "category": "Du lịch"
+        },
+        {
+          "kind": "compass",
+          "label": "La bàn",
+          "category": "Du lịch"
+        },
+        {
+          "kind": "pyramid",
+          "label": "Kim tự tháp",
+          "category": "Lịch sử"
+        },
+        {
+          "kind": "hourglass",
+          "label": "Đồng hồ cát",
+          "category": "Lịch sử"
+        },
+        {
+          "kind": "soccerball",
+          "label": "Quả bóng đá",
+          "category": "Thể thao"
+        },
+        {
+          "kind": "worldcup",
+          "label": "Cúp vô địch",
+          "category": "Thể thao"
+        },
+        {
+          "kind": "moneybag",
+          "label": "Bao tiền đô",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "goldbag",
+          "label": "Túi vàng và xu",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "cash",
+          "label": "Cọc tiền",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "bitcoinbroken",
+          "label": "Bitcoin vỡ đôi",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "chartbars",
+          "label": "Biểu đồ cột",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "arrowup",
+          "label": "Mũi tên tăng",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "arrowred",
+          "label": "Mũi tên đỏ cong",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "vegetables",
+          "label": "Rau củ quả",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "phones",
+          "label": "Dàn điện thoại",
+          "category": "Tiền & kinh doanh"
+        },
+        {
+          "kind": "storm",
+          "label": "Mây giông sét",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "sunrain",
+          "label": "Nắng mưa xen kẽ",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "flame",
+          "label": "Ngọn lửa",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "warning",
+          "label": "Biển cảnh báo",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "ruins",
+          "label": "Phố đổ nát",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "crackwhite",
+          "label": "Vết nứt nền sáng",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "crackwall",
+          "label": "Vết nứt tường",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "trashpile",
+          "label": "Bãi rác",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "trashcan",
+          "label": "Thùng rác",
+          "category": "Thiên tai & cảnh báo"
+        },
+        {
+          "kind": "cursor",
+          "label": "Con trỏ chuột",
+          "category": "Hiệu ứng & tiện ích"
+        },
+        {
+          "kind": "radar",
+          "label": "Radar quét",
+          "category": "Hiệu ứng & tiện ích"
+        },
+        {
+          "kind": "trendup",
+          "label": "Tăng trưởng",
+          "category": "Hiệu ứng & tiện ích"
+        },
+        {
+          "kind": "trenddown",
+          "label": "Suy giảm",
+          "category": "Hiệu ứng & tiện ích"
+        }
+      ]
+    },
+    "icon_dong_and_stroke_100": {
+      "engine_ids": [
+        "air_defense_dome",
+        "airliner",
+        "anchor_port",
+        "apartment_block",
+        "bank_vault",
+        "bar_chart_up",
+        "bio_containment",
+        "blocked_barrier",
+        "border_gate",
+        "bunker_fort",
+        "buoy_beacon",
+        "canal_lock",
+        "cargo_ship",
+        "clock_timeline",
+        "coin_stack",
+        "compass_rose",
+        "container_crane",
+        "control_tower",
+        "crane_tower",
+        "crosshair_target",
+        "desert_dune",
+        "document_dossier",
+        "drought_crack",
+        "electric_train",
+        "explosion_burst",
+        "factory_plant",
+        "fire_blaze",
+        "flood_level",
+        "geothermal_vent",
+        "glacier_ice",
+        "globe_grid",
+        "globe_trade",
+        "gps_signal",
+        "hangar_arch",
+        "helicopter",
+        "highspeed_rail",
+        "highway_interchange",
+        "hospital_cross",
+        "hydro_dam",
+        "island_atoll",
+        "jet_fighter",
+        "key_access",
+        "land_parcel",
+        "lighthouse",
+        "lock_classified",
+        "logistics_hub",
+        "magnifier_scan",
+        "map_pin_drop",
+        "megaphone_alert",
+        "metro_station",
+        "missile_rocket",
+        "money_bag",
+        "mountain_peak",
+        "naval_destroyer",
+        "nuclear_tower",
+        "offshore_rig",
+        "oil_barrel",
+        "oil_tanker",
+        "parabolic_flight",
+        "park_tree",
+        "patrol_boat",
+        "pipeline_valve",
+        "power_pylon",
+        "radar_dish",
+        "radar_sweep_arc",
+        "radiation_hazard",
+        "rain_cloud",
+        "refinery_stack",
+        "river_delta",
+        "runway_strip",
+        "satellite_orbit",
+        "sea_wave",
+        "seismic_fault",
+        "shield",
+        "shield_check",
+        "siren_beacon",
+        "skyline_city",
+        "skyscraper",
+        "solar_panel",
+        "space_rocket",
+        "stadium_bowl",
+        "storm_lightning",
+        "strait_channel",
+        "submarine",
+        "supply_chain",
+        "suspension_bridge",
+        "tank_armor",
+        "toll_gate",
+        "trend_line_down",
+        "trend_line_up",
+        "truck_freight",
+        "tunnel_portal",
+        "uav_drone",
+        "university_dome",
+        "villa_house",
+        "volcano_cone",
+        "warehouse_box",
+        "warning_triangle",
+        "wind_cyclone",
+        "wind_turbine"
+      ],
+      "cloned_non_human_icons_85": [
+        {
+          "id": "vi_tien",
+          "label": "Ví tiền",
+          "category": "Tài chính"
+        },
+        {
+          "id": "the_tin_dung",
+          "label": "Thẻ tín dụng",
+          "category": "Tài chính"
+        },
+        {
+          "id": "tiet_kiem",
+          "label": "Tiết kiệm",
+          "category": "Tài chính"
+        },
+        {
+          "id": "chuyen_tien",
+          "label": "Chuyển tiền",
+          "category": "Tài chính"
+        },
+        {
+          "id": "thanh_toan_qr",
+          "label": "Thanh toán QR",
+          "category": "Tài chính"
+        },
+        {
+          "id": "thanh_toan_di_dong",
+          "label": "Thanh toán di động",
+          "category": "Tài chính"
+        },
+        {
+          "id": "tien_mat",
+          "label": "Tiền mặt",
+          "category": "Tài chính"
+        },
+        {
+          "id": "dong_xu",
+          "label": "Đồng xu",
+          "category": "Tài chính"
+        },
+        {
+          "id": "tui_tien",
+          "label": "Túi tiền",
+          "category": "Tài chính"
+        },
+        {
+          "id": "bieu_do_tang",
+          "label": "Tăng trưởng",
+          "category": "Tài chính"
+        },
+        {
+          "id": "bieu_do_giam",
+          "label": "Sụt giảm",
+          "category": "Tài chính"
+        },
+        {
+          "id": "dau_tu",
+          "label": "Đầu tư",
+          "category": "Tài chính"
+        },
+        {
+          "id": "lai_suat",
+          "label": "Lãi suất",
+          "category": "Tài chính"
+        },
+        {
+          "id": "khoan_vay",
+          "label": "Khoản vay",
+          "category": "Tài chính"
+        },
+        {
+          "id": "tra_gop",
+          "label": "Trả góp",
+          "category": "Tài chính"
+        },
+        {
+          "id": "hoa_don",
+          "label": "Hóa đơn",
+          "category": "Tài chính"
+        },
+        {
+          "id": "bao_hiem",
+          "label": "Bảo hiểm tài chính",
+          "category": "Tài chính"
+        },
+        {
+          "id": "ket_sat",
+          "label": "Két sắt",
+          "category": "Tài chính"
+        },
+        {
+          "id": "hoan_tien",
+          "label": "Hoàn tiền",
+          "category": "Tài chính"
+        },
+        {
+          "id": "muc_tieu_tai_chinh",
+          "label": "Mục tiêu tài chính",
+          "category": "Tài chính"
+        },
+        {
+          "id": "troi_nang",
+          "label": "Trời nắng",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "it_may",
+          "label": "Ít mây",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "nhieu_may",
+          "label": "Nhiều mây",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "mua_nhe",
+          "label": "Mưa nhẹ",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "mua_lon",
+          "label": "Mưa lớn",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "giong_set",
+          "label": "Giông sét",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "gio_manh",
+          "label": "Gió mạnh",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "bao",
+          "label": "Bão",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "suong_mu",
+          "label": "Sương mù",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "tuyet_roi",
+          "label": "Tuyết rơi",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "mua_da",
+          "label": "Mưa đá",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "cau_vong",
+          "label": "Cầu vồng",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "nong_buc",
+          "label": "Nóng bức",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "lanh_gia",
+          "label": "Lạnh giá",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "dem_trang",
+          "label": "Đêm trăng",
+          "category": "Thời tiết"
+        },
+        {
+          "id": "nha_lien_ke",
+          "label": "Nhà liền kề",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "shophouse",
+          "label": "Shophouse",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "penthouse",
+          "label": "Penthouse",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "duplex",
+          "label": "Căn hộ duplex",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "can_ho_studio",
+          "label": "Căn hộ studio",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "condotel",
+          "label": "Condotel",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "biet_thu_nghi_duong",
+          "label": "Biệt thự nghỉ dưỡng",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "nha_o_xa_hoi",
+          "label": "Nhà ở xã hội",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "khu_do_thi",
+          "label": "Khu đô thị",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "khu_cong_nghiep",
+          "label": "Khu công nghiệp",
+          "category": "Bất động sản · Loại hình"
+        },
+        {
+          "id": "dat_nen",
+          "label": "Đất nền",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "so_hong",
+          "label": "Sổ hồng",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "quy_hoach",
+          "label": "Quy hoạch",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "do_dac",
+          "label": "Đo đạc địa chính",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "dinh_gia",
+          "label": "Định giá bất động sản",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "cho_thue_nha",
+          "label": "Cho thuê nhà",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "mua_ban_nha",
+          "label": "Mua bán nhà",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "ban_giao_nha",
+          "label": "Bàn giao nhà",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "nha_thong_minh",
+          "label": "Nhà thông minh",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "bao_tri_toa_nha",
+          "label": "Bảo trì tòa nhà",
+          "category": "Bất động sản · Giao dịch"
+        },
+        {
+          "id": "thang_may",
+          "label": "Thang máy",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "thang_cuon",
+          "label": "Thang cuốn",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "cong_ra_vao",
+          "label": "Cổng ra vào",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "le_tan",
+          "label": "Lễ tân",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "phong_hop",
+          "label": "Phòng họp",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "khu_bbq",
+          "label": "Khu BBQ",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "san_thuong",
+          "label": "Sân thượng",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "giat_ui",
+          "label": "Giặt ủi",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "khu_rac_tai_che",
+          "label": "Điểm tái chế",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "dien_mat_troi",
+          "label": "Điện mặt trời",
+          "category": "Tiện ích tòa nhà"
+        },
+        {
+          "id": "san_cau_long",
+          "label": "Sân cầu lông",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "san_bong_ro",
+          "label": "Sân bóng rổ",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "san_golf",
+          "label": "Sân golf",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "duong_chay_bo",
+          "label": "Đường chạy bộ",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "duong_xe_dap",
+          "label": "Đường xe đạp",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "yoga",
+          "label": "Yoga",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "spa",
+          "label": "Spa",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "dai_phun_nuoc",
+          "label": "Đài phun nước",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "cong_vien_thu_cung",
+          "label": "Công viên thú cưng",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "vuon_rau",
+          "label": "Vườn rau",
+          "category": "Thể thao & thư giãn"
+        },
+        {
+          "id": "sieu_thi",
+          "label": "Siêu thị",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "tiem_banh",
+          "label": "Tiệm bánh",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "cua_hang_hoa",
+          "label": "Cửa hàng hoa",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "salon_toc",
+          "label": "Salon tóc",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "khu_an_uong",
+          "label": "Khu ăn uống",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "trung_tam_ngoai_ngu",
+          "label": "Trung tâm ngoại ngữ",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "trung_tam_am_nhac",
+          "label": "Trung tâm âm nhạc",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "phong_kham_nha_khoa",
+          "label": "Nha khoa",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "giao_hang",
+          "label": "Giao hàng",
+          "category": "Dịch vụ đời sống"
+        },
+        {
+          "id": "diem_cuu_ho",
+          "label": "Điểm cứu hộ",
+          "category": "Dịch vụ đời sống"
+        }
+      ]
+    },
+    "tien_ich_pins_and_utilities": {
+      "pin_presets_18": {
+        "icon_dong": {
+          "group": "animated_pin",
+          "label": "Icon động"
+        },
+        "ghim_bang_ten": {
+          "group": "animated_pin",
+          "label": "Ghim bảng tên"
+        },
+        "ghim_loe_vang": {
+          "group": "animated_pin",
+          "label": "Ghim loé vàng"
+        },
+        "ghim_neon": {
+          "group": "animated_pin",
+          "label": "Ghim neon"
+        },
+        "ghim_vang_kim_loai": {
+          "group": "animated_pin",
+          "label": "Ghim vàng kim loại"
+        },
+        "ghim_hologram": {
+          "group": "animated_pin",
+          "label": "Ghim hologram"
+        },
+        "ghim_bach_kim": {
+          "group": "animated_pin",
+          "label": "Ghim bạch kim"
+        },
+        "tam_ngam": {
+          "group": "tactical_util",
+          "label": "Tâm ngắm (5 kiểu)"
+        },
+        "radar_coverage": {
+          "group": "tactical_util",
+          "label": "Vùng phủ Radar (4 kiểu)"
+        },
+        "marker_toa_nha_3d": {
+          "group": "tactical_util",
+          "label": "Marker tòa nhà 3D"
+        },
+        "icon_net_ve": {
+          "group": "tactical_util",
+          "label": "Icon nét vẽ"
+        },
+        "huy_hieu_co_ten": {
+          "group": "badge",
+          "label": "Huy hiệu có tên"
+        },
+        "giot_nuoc_sang": {
+          "group": "badge",
+          "label": "Giọt nước sáng (4 tông)"
+        },
+        "ghim_o_kinh": {
+          "group": "badge",
+          "label": "Ghim ô kính (4 tông)"
+        },
+        "callout_vang": {
+          "group": "badge",
+          "label": "Callout vàng"
+        },
+        "ghim_giot_nuoc": {
+          "group": "badge",
+          "label": "Ghim giọt nước"
+        },
+        "nen_den_vien_vang": {
+          "group": "badge",
+          "label": "Nền đen viền vàng"
+        },
+        "huy_hieu_luc_giac": {
+          "group": "badge",
+          "label": "Huy hiệu lục giác"
+        }
+      },
+      "tam_ngam_variants_5": [
+        "radar",
+        "khau_do",
+        "co_khi",
+        "laser_cross",
+        "orbital_lock"
+      ],
+      "radar_coverage_styles_4": [
+        "sweep_classic",
+        "concentric_pulse",
+        "sector_cone",
+        "dome_grid"
+      ],
+      "transport_modes_5": [
+        "oto",
+        "xe_may",
+        "di_bo",
+        "duong_bay",
+        "duong_bien"
+      ],
+      "country_flag_modes_3": [
+        "attach_country",
+        "moving_flag",
+        "pin_flag"
+      ],
+      "auto_zoning": {
+        "countries": 196,
+        "vn_post_2025_34_provinces": true,
+        "vn_legacy_63_optional": true
+      },
+      "live_categories_18": [
+        {
+          "index": 0,
+          "text": "Icon động21 icon có chuyển động, chạy cả trong video"
+        },
+        {
+          "index": 1,
+          "text": "Ghim bảng tên9 ghim, có bảng tên ĐỔI ĐƯỢC, icon tự chuyển động, ánh sao dưới chân"
+        },
+        {
+          "index": 2,
+          "text": "Ghim loé vàng8 ghim, điểm loé hình sao dưới chân, viền bắt sáng chạy qua"
+        },
+        {
+          "index": 3,
+          "text": "Ghim neon8 ghim, vòng quỹ đạo neon, bám mặt đất khi nghiêng bản đồ"
+        },
+        {
+          "index": 4,
+          "text": "Ghim vàng kim loại8 ghim, vòng quét radar, nét vẽ dần khi lớp hiện ra"
+        },
+        {
+          "index": 5,
+          "text": "Ghim hologram8 ghim, tấm kính chiếu lên từ vòng ngắm, bốn ngoặc tự khớp khi lớp hiện ra"
+        },
+        {
+          "index": 6,
+          "text": "Ghim bạch kim9 ghim, bảng tên trắng ĐỔI ĐƯỢC, huy hiệu tròn viền crôm, icon tự chuyển động"
+        },
+        {
+          "index": 7,
+          "text": "Tâm ngắm5 ghim, vòng ngắm xoay quanh một điểm — radar, khẩu độ, cơ khí; hợp để chỉ đúng vị trí"
+        },
+        {
+          "index": 8,
+          "text": "Huy hiệu có tên12 icon kèm khung chữ, tự chạy trong video"
+        },
+        {
+          "index": 9,
+          "text": "Giọt nước sang19 icon trong vỏ giọt kim loại, 4 tông màu"
+        },
+        {
+          "index": 10,
+          "text": "Radar4 kiểu vùng phủ, luôn ghim vào bản đồ"
+        },
+        {
+          "index": 11,
+          "text": "Ghim ô kính14 ghim bất động sản, 4 tông màu"
+        },
+        {
+          "index": 12,
+          "text": "Marker toà nhà 3D10 toà nhà 3D mọc lên trên bản đồ, chạy cả trong video"
+        },
+        {
+          "index": 13,
+          "text": "Icon nét vẽ bất động sản10 icon nét vẽ kèm nhãn, chạy cả trong video"
+        },
+        {
+          "index": 14,
+          "text": "Callout vàngKhung vuông bo góc, đuôi nhọn xuống"
+        },
+        {
+          "index": 15,
+          "text": "Ghim giọt nướcPin bo tròn cổ điển, vót nhọn đáy"
+        },
+        {
+          "index": 16,
+          "text": "Nền đen viền vàngKhung đen, icon & viền vàng"
+        },
+        {
+          "index": 17,
+          "text": "Huy hiệu lục giácLục giác vàng, đuôi nhọn nhỏ"
+        }
+      ]
+    },
+    "call_out_132": {
+      "engine_callout_styles": [
+        "elbow_leader_text",
+        "photo_leader_card",
+        "magnifier_zoom_lens",
+        "stat_leader_badge",
+        "warning_alert_callout"
+      ],
+      "aliases": {
+        "callout_kinh_lup": "magnifier_zoom_lens"
+      },
+      "cloned_items_132": [
+        {
+          "cat": "Call out nhãn",
+          "fx": "cn_hop",
+          "label": "Hộp trắng + mũi trỏ"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_tabTren",
+          "label": "Chip tên + gạch nhấn"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_tabRong",
+          "label": "Bảng tối + chip rộng"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_vatTrai",
+          "label": "Vát góc, tên trong thanh"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_khoiPhai",
+          "label": "Khối tên ở đuôi"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_haiTab",
+          "label": "Hai chip + viền mảnh"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_khoiTrai",
+          "label": "Khối vuông bên trái"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_khoiNgang",
+          "label": "Bảng tối hai dòng"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_vongTron",
+          "label": "Huy hiệu tròn + vòng vẽ"
+        },
+        {
+          "cat": "Lower third tin tức",
+          "fx": "lt_socCheo",
+          "label": "Ba gạch dọc + thanh màu"
+        },
+        {
+          "cat": "Call out loé vàng",
+          "fx": "ca_loeChuDuoi",
+          "label": "Ảnh + chữ dưới"
+        },
+        {
+          "cat": "Call out loé vàng",
+          "fx": "ca_loeChuTren",
+          "label": "Bảng tên trên ảnh"
+        },
+        {
+          "cat": "Call out loé vàng",
+          "fx": "ca_loeIconGoc",
+          "label": "Ảnh + icon góc"
+        },
+        {
+          "cat": "Call out loé vàng",
+          "fx": "ca_loeLatThe",
+          "label": "Thẻ vuông lật mở"
+        },
+        {
+          "cat": "Call out loé vàng",
+          "fx": "ca_loeQuetNgang",
+          "label": "Ảnh + nhãn ngang"
+        },
+        {
+          "cat": "Call out loé vàng",
+          "fx": "ca_loeAnhRong",
+          "label": "Ảnh ngang rộng + icon"
+        },
+        {
+          "cat": "Call out kính lỏng",
+          "fx": "lk_vienthuoc",
+          "label": "Viên thuốc"
+        },
+        {
+          "cat": "Call out kính lỏng",
+          "fx": "lk_timkiem",
+          "label": "Viên thuốc + icon tìm kiếm"
+        },
+        {
+          "cat": "Call out kính lỏng",
+          "fx": "lk_the",
+          "label": "Thẻ bo góc + dòng phụ"
+        },
+        {
+          "cat": "Call out kính lỏng",
+          "fx": "lk_tron",
+          "label": "Giọt tròn"
+        },
+        {
+          "cat": "Call out kính lỏng",
+          "fx": "lk_vienthuocDay",
+          "label": "Viên thuốc + dây chỉ điểm"
+        },
+        {
+          "cat": "Call out kính lỏng",
+          "fx": "lk_theDay",
+          "label": "Thẻ + dây chỉ điểm"
+        },
+        {
+          "cat": "Call out thẻ mô tả",
+          "fx": "ct_anhDoc",
+          "label": "Ảnh dọc + thanh tiêu đề"
+        },
+        {
+          "cat": "Call out thẻ mô tả",
+          "fx": "ct_anhTron",
+          "label": "Ảnh tròn + khung viền"
+        },
+        {
+          "cat": "Call out thẻ mô tả",
+          "fx": "ct_tabDoc",
+          "label": "Ảnh vuông + tab dọc"
+        },
+        {
+          "cat": "Call out thẻ mô tả",
+          "fx": "ct_anhTren",
+          "label": "Ảnh trên · thẻ dưới"
+        },
+        {
+          "cat": "Call out thẻ mô tả",
+          "fx": "ct_theGradient",
+          "label": "Thẻ chuyển sắc (không ảnh)"
+        },
+        {
+          "cat": "Call out thẻ mô tả",
+          "fx": "ct_hopVien",
+          "label": "Hộp tiêu đề viền + thân"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_tronNhan",
+          "label": "Ảnh tròn + nhãn"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_vuongTieuDe",
+          "label": "Ảnh vuông + tiêu đề"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_tronTag",
+          "label": "Ảnh tròn + tag"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_vuongVien",
+          "label": "Ảnh vuông viền màu"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_tronCung",
+          "label": "Ảnh tròn + cung màu"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_lucGia",
+          "label": "Lục giác + giá"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_tronToi",
+          "label": "Ảnh tròn + chữ mảnh"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_tronChuTrai",
+          "label": "Ảnh tròn + chữ cạnh"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_lucHopTrang",
+          "label": "Lục giác + nhãn trắng"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_tronGia",
+          "label": "Giá lớn + ảnh tròn"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_congNghe",
+          "label": "Khung công nghệ (chạy viền)"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_vangKim",
+          "label": "Khung vàng kim (luxury)"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_kinhMo",
+          "label": "Khung kính mờ"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_iconGoc",
+          "label": "Khung + icon BĐS ở góc"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_radarQuet",
+          "label": "Radar quét + dải quét ảnh"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_nangSang",
+          "label": "Hạt sáng dâng + viền thở"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_khacLaser",
+          "label": "Kim cương xoay + laser khắc viền"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_duLieu",
+          "label": "Ô vuông lan + viền nét đứt chạy"
+        },
+        {
+          "cat": "Call out ảnh",
+          "fx": "ca_khoaMuc",
+          "label": "Lục giác khoá + góc trượt"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_underline",
+          "label": "Tiêu đề gạch chân"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_outlineBox",
+          "label": "Hộp viền"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_fillBox",
+          "label": "Hộp màu đặc"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_pill",
+          "label": "Viên thuốc đặc"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_simpleLine",
+          "label": "Đường đơn + nhãn"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_bigPlate",
+          "label": "Tấm lớn + mô tả"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_hex",
+          "label": "Lục giác + số liệu"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_diamondPct",
+          "label": "Hình thoi + phần trăm"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_circleNum",
+          "label": "Vòng tròn + con số"
+        },
+        {
+          "cat": "Call out đường chéo",
+          "fx": "cp_arrow",
+          "label": "Mũi tên chỉ"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_thongso",
+          "label": "Thẻ thông số BĐS"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_moigioi",
+          "label": "Thẻ môi giới"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_huyhieu",
+          "label": "Huy hiệu + tên công ty"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_hopvien",
+          "label": "Hộp viền + icon nhà"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_gocvuong",
+          "label": "Ngoặc góc + logo"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_thanhngang",
+          "label": "Thanh ngang + icon"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_nhanvang",
+          "label": "Chữ trên nền vàng"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_giaban",
+          "label": "Khung giá nổi bật"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_logokhu",
+          "label": "Logo khu nhà"
+        },
+        {
+          "cat": "Bất động sản",
+          "fx": "bds_vienmanh",
+          "label": "Hai vạch vàng + chữ"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_haichan",
+          "label": "Bảng vát góc, chân xiên"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_bangdoc",
+          "label": "Bảng gáy màu, cột bên"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_bangke",
+          "label": "Bảng lệch ô logo"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_daban",
+          "label": "Bảng lệch + dải ĐÃ BÁN"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_treo",
+          "label": "Biển treo xích"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_treonho",
+          "label": "Biển treo một vòng"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_nhamai",
+          "label": "Bảng đỉnh vòm"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_muiten",
+          "label": "Mũi tên đuôi én"
+        },
+        {
+          "cat": "Biển rao bán",
+          "fx": "br_thecongty",
+          "label": "Thẻ vòm công ty"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_pill",
+          "label": "Viên thuốc"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_plate",
+          "label": "Thẻ vuông"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_platebar",
+          "label": "Thẻ + địa chỉ"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_glass",
+          "label": "Kính mờ tối"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_photo",
+          "label": "Thẻ + ô ảnh"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_capchip",
+          "label": "Chip trên"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_underbar",
+          "label": "Thanh dưới"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_stack",
+          "label": "Ghim trên, giữa"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_split",
+          "label": "Ghim giữa tên"
+        },
+        {
+          "cat": "Nhãn địa điểm",
+          "fx": "lc_bare",
+          "label": "Chữ trần"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_elbow",
+          "label": "Gấp khúc cơ bản"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_underline",
+          "label": "Gạch chân dưới chữ"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_bracket",
+          "label": "Ngoặc vuông bao chữ"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_pillbar",
+          "label": "Thanh viên thuốc"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_dashline",
+          "label": "Nét đứt chạy"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_pulse",
+          "label": "Sóng lan tại điểm neo"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_curve",
+          "label": "Đường cong mềm"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_crosshair",
+          "label": "Khung ngắm bốn góc"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_steptwo",
+          "label": "Hai bậc thang"
+        },
+        {
+          "cat": "Đường chỉ dẫn",
+          "fx": "ln_tagend",
+          "label": "Chấm nhấn ở cuối"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_stemring",
+          "label": "Ring neo + tấm kính"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_stemsplit",
+          "label": "Tấm kính lệch theo đường dẫn"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_squarepoint",
+          "label": "Ô vuông nghiêng — tên khu vực"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_underline",
+          "label": "Chỉ chữ, gạch chân dày"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_ticklabel",
+          "label": "Nhãn mono + gạch ngang"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_logotile",
+          "label": "Ô logo vuông ticks góc"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_ringlogo",
+          "label": "Logo trong ring mảnh"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_framephoto",
+          "label": "Khung ảnh hairline + nhãn"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_stackphoto",
+          "label": "Ảnh trên · tấm kính dưới"
+        },
+        {
+          "cat": "Callout nét mảnh",
+          "fx": "hl_sidephoto",
+          "label": "Ảnh trái + chữ phải"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "strokedraw",
+          "label": "Nét vẽ chạy dần"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "rooflock",
+          "label": "Hai mái khớp vào"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "maskrise",
+          "label": "Trồi lên sau khe"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "signswing",
+          "label": "Biển hiệu đung đưa"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "splitline",
+          "label": "Vạch kẻ tách đôi"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "boxframe",
+          "label": "Khung vuông vẽ dần"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "zoomsettle",
+          "label": "Zoom lớn thu về"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "wipeacross",
+          "label": "Thanh sáng quét ngang"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "typeout",
+          "label": "Gõ từng ký tự"
+        },
+        {
+          "cat": "Logo mở đầu",
+          "fx": "cornerpush",
+          "label": "Trượt ngược chiều"
+        },
+        {
+          "cat": "Thanh mạng xã hội",
+          "fx": "sc_youtube",
+          "label": "YouTube"
+        },
+        {
+          "cat": "Thanh mạng xã hội",
+          "fx": "sc_facebook",
+          "label": "Facebook"
+        },
+        {
+          "cat": "Thanh mạng xã hội",
+          "fx": "sc_tiktok",
+          "label": "TikTok"
+        },
+        {
+          "cat": "Thanh mạng xã hội",
+          "fx": "sc_telegram",
+          "label": "Telegram"
+        },
+        {
+          "cat": "Thanh mạng xã hội",
+          "fx": "sc_call",
+          "label": "Số điện thoại"
+        },
+        {
+          "cat": "Thanh mạng xã hội",
+          "fx": "sc_gmail",
+          "label": "Gmail"
+        },
+        {
+          "cat": "Thanh mạng xã hội",
+          "fx": "sc_google",
+          "label": "Google"
+        },
+        {
+          "cat": "Thanh mạng xã hội",
+          "fx": "sc_discord",
+          "label": "Discord"
+        },
+        {
+          "cat": "Chú thích địa điểm",
+          "fx": "barslide",
+          "label": "Thanh bung ngang"
+        },
+        {
+          "cat": "Chú thích địa điểm",
+          "fx": "cardpop",
+          "label": "Thẻ trắng bo góc"
+        },
+        {
+          "cat": "Chú thích địa điểm",
+          "fx": "dotlead",
+          "label": "Nét đứt kéo tới nhãn"
+        },
+        {
+          "cat": "Chú thích địa điểm",
+          "fx": "stacklabel",
+          "label": "Hai dải xếp chồng"
+        },
+        {
+          "cat": "Chú thích địa điểm",
+          "fx": "dropbounce",
+          "label": "Ghim rơi nảy"
+        },
+        {
+          "cat": "Chú thích địa điểm",
+          "fx": "radar",
+          "label": "Sóng radar lan"
+        },
+        {
+          "cat": "Chú thích địa điểm",
+          "fx": "ribbon",
+          "label": "Dải mở ra hai bên"
+        },
+        {
+          "cat": "Chú thích địa điểm",
+          "fx": "framecard",
+          "label": "Thẻ viền ngoặc góc"
+        }
+      ]
+    },
+    "hieu_ung_chu_113": {
+      "engine_kinetic_text_presets": {
+        "typewriter_tactical": "Gõ từng ký tự quân sự",
+        "word_pop_gold": "Bật từng từ khóa vàng",
+        "split_reveal": "Tách đôi dải sáng",
+        "hud_decode": "Giải mã tọa độ HUD",
+        "impact_slam": "Đóng dấu nhấn mạnh",
+        "clean_fade_up": "Trượt mượt báo chí",
+        "highlight_sweep": "Quét nền nhấn dòng",
+        "minimal_press": "Tiêu đề tối giản"
+      },
+      "aliases": {
+        "punch_scale": "impact_slam",
+        "clean_wipe": "highlight_sweep",
+        "tactical_type": "typewriter_tactical",
+        "telemetry_counter": "hud_decode",
+        "glow_badge": "word_pop_gold"
+      },
+      "map_text_styles_6": [
+        "3d_extruded",
+        "neon_glow",
+        "gold_metallic",
+        "glass_pill",
+        "outline_stamp",
+        "editorial_clean"
+      ],
+      "cloned_items_113": [
+        {
+          "cat": "Chung",
+          "fx": "bc_01",
+          "label": "📜 Sổ hồng pháp lý"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_02",
+          "label": "📅 Giữ chỗ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_03",
+          "label": "🔑 Chỉ 30%"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_04",
+          "label": "📍 Mặt tiền"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_05",
+          "label": "🚀 Ra hàng đợt 1"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_06",
+          "label": "🛋️ Tặng nội thất"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_07",
+          "label": "🏷️ Chiết khấu 18%"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_08",
+          "label": "✅ Ba điểm mạnh"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_09",
+          "label": "🎁 Nhận quà tham quan"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_10",
+          "label": "👑 Thượng lưu"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_11",
+          "label": "🆕 New căn góc"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_12",
+          "label": "⏳ Cơ hội có hạn"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_13",
+          "label": "⭐ Đẳng cấp resort"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_14",
+          "label": "💰 Không lo lãi suất"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_15",
+          "label": "🤝 0đ phí môi giới"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_16",
+          "label": "🛋️ Full nội thất"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_17",
+          "label": "🌿 Biệt thự ven sông"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_18",
+          "label": "🗓️ Sắp mở bán"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_19",
+          "label": "✍️ Chốt cọc hôm nay"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_20",
+          "label": "📐 45 triệu một mét"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_21",
+          "label": "📜 Sổ hồng trao tay ngay"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_22",
+          "label": "⏰ Còn 03 ngày"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_23",
+          "label": "🔑 Căn cuối cùng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bc_24",
+          "label": "📞 Inbox nhận giá"
+        },
+        {
+          "cat": "Chung",
+          "fx": "km_hopqua",
+          "label": "🎁 Hộp quà bung"
+        },
+        {
+          "cat": "Chung",
+          "fx": "km_list",
+          "label": "📋 Danh sách cung"
+        },
+        {
+          "cat": "Chung",
+          "fx": "km_uudai",
+          "label": "🏷️ Ưu đãi gắn tag"
+        },
+        {
+          "cat": "Chung",
+          "fx": "km_bigsale",
+          "label": "💥 Big sale"
+        },
+        {
+          "cat": "Chung",
+          "fx": "km_loa",
+          "label": "📣 Loa thông báo"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_vut",
+          "label": "⚡ Vút sáng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_dien",
+          "label": "🔌 Điện xẹt"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_dom",
+          "label": "✨ Hút đốm sáng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_crom",
+          "label": "🪞 Quét crôm"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_khoi",
+          "label": "🏙️ Dựng khối"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_kinh",
+          "label": "🪟 Kính ghép"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_vang",
+          "label": "🥇 Dập nhũ vàng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_nuoc",
+          "label": "🌊 Sóng loang"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_duong",
+          "label": "🛣️ Lao tới"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bs_ghim",
+          "label": "📍 Ghim cắm"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_go",
+          "label": "⌨️ Gõ chữ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_roi",
+          "label": "🪂 Chữ rơi"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_lat",
+          "label": "🃏 Lật thẻ chữ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_hep",
+          "label": "↔️ Khép hai bên"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_nhip",
+          "label": "🫧 Nhịp từng từ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_khoi",
+          "label": "🟥 Khối màu quét"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_vach",
+          "label": "➖ Vạch mở chữ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_nhoe",
+          "label": "💨 Nhoè vào nét"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_xep",
+          "label": "🧱 Xếp dòng so le"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kt_song",
+          "label": "🌈 Sóng sáng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "duanhot",
+          "label": "🔥 Dự án hot"
+        },
+        {
+          "cat": "Chung",
+          "fx": "canhocaocap",
+          "label": "🏙️ Căn hộ cao cấp"
+        },
+        {
+          "cat": "Chung",
+          "fx": "dinhvi",
+          "label": "📍 Định vị ghim bản đồ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "vangkim",
+          "label": "Chữ vàng kim"
+        },
+        {
+          "cat": "Chung",
+          "fx": "neonlo",
+          "label": "Neon xanh lơ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "thekinh",
+          "label": "Thẻ kính mờ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "haidong",
+          "label": "Hai dòng tạp chí"
+        },
+        {
+          "cat": "Chung",
+          "fx": "vang24k",
+          "label": "Vàng 24K"
+        },
+        {
+          "cat": "Chung",
+          "fx": "dongco",
+          "label": "Đồng cổ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "ngocluc",
+          "label": "Ngọc lục bảo"
+        },
+        {
+          "cat": "Chung",
+          "fx": "vangkhung",
+          "label": "Vàng khung góc"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bachkim",
+          "label": "Bạch kim thẻ kính"
+        },
+        {
+          "cat": "Chung",
+          "fx": "pop",
+          "label": "Đỏ viền trắng 3D"
+        },
+        {
+          "cat": "Chung",
+          "fx": "retro",
+          "label": "Đổ bóng khối"
+        },
+        {
+          "cat": "Chung",
+          "fx": "gold",
+          "label": "Vàng kim ánh sáng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "chrome",
+          "label": "Kim loại crôm"
+        },
+        {
+          "cat": "Chung",
+          "fx": "marker",
+          "label": "Bút dạ quang"
+        },
+        {
+          "cat": "Chung",
+          "fx": "glitch",
+          "label": "Nhiễu glitch"
+        },
+        {
+          "cat": "Chung",
+          "fx": "trippy",
+          "label": "Neon lắc màu"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bounce",
+          "label": "Nảy từng chữ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "wave",
+          "label": "Sóng nhấp nhô"
+        },
+        {
+          "cat": "Chung",
+          "fx": "typer",
+          "label": "Hiện từng từ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "water",
+          "label": "Nước dâng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "apple",
+          "label": "Nét mảnh mờ tan"
+        },
+        {
+          "cat": "Chung",
+          "fx": "smooth",
+          "label": "Mờ dần giãn chữ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "aes",
+          "label": "Chồng chữ nét viền"
+        },
+        {
+          "cat": "Chung",
+          "fx": "script",
+          "label": "Đậm + viết tay"
+        },
+        {
+          "cat": "Chung",
+          "fx": "cleanblue",
+          "label": "Nhãn xanh bật ra"
+        },
+        {
+          "cat": "Chung",
+          "fx": "oldmoney",
+          "label": "Serif cổ điển"
+        },
+        {
+          "cat": "Chung",
+          "fx": "orange",
+          "label": "Cam bóng nước"
+        },
+        {
+          "cat": "Chung",
+          "fx": "error",
+          "label": "Gạch ngang đỏ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "pin",
+          "label": "Pin vàng bật lên"
+        },
+        {
+          "cat": "Chung",
+          "fx": "map",
+          "label": "Nhãn bản đồ cong"
+        },
+        {
+          "cat": "Chung",
+          "fx": "callout",
+          "label": "Khung callout kẻ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "slide",
+          "label": "Màn che trượt lên"
+        },
+        {
+          "cat": "Chung",
+          "fx": "neon",
+          "label": "Đèn neon nhấp nháy"
+        },
+        {
+          "cat": "Chung",
+          "fx": "stamp",
+          "label": "Đóng dấu mộc"
+        },
+        {
+          "cat": "Chung",
+          "fx": "split",
+          "label": "Tách đôi khép lại"
+        },
+        {
+          "cat": "Chung",
+          "fx": "spin3d",
+          "label": "Lật 3D từng chữ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "counter",
+          "label": "Số tự nhảy lên"
+        },
+        {
+          "cat": "Chung",
+          "fx": "outline",
+          "label": "Viết viền rồi tô"
+        },
+        {
+          "cat": "Chung",
+          "fx": "longshadow",
+          "label": "Bóng đổ dài"
+        },
+        {
+          "cat": "Chung",
+          "fx": "blinds",
+          "label": "Sọc ngang lật mở"
+        },
+        {
+          "cat": "Chung",
+          "fx": "sparkle",
+          "label": "Vàng lấp lánh"
+        },
+        {
+          "cat": "Chung",
+          "fx": "maskreveal",
+          "label": "Trượt ra từ khe"
+        },
+        {
+          "cat": "Chung",
+          "fx": "clash",
+          "label": "Đập vào + nhãn"
+        },
+        {
+          "cat": "Chung",
+          "fx": "stackswap",
+          "label": "Hai dòng đổi chỗ"
+        },
+        {
+          "cat": "Chung",
+          "fx": "marquee",
+          "label": "Băng chữ chạy"
+        },
+        {
+          "cat": "Chung",
+          "fx": "tapelabel",
+          "label": "Nhãn băng dính"
+        },
+        {
+          "cat": "Chung",
+          "fx": "vhs",
+          "label": "Băng VHS nhiễu"
+        },
+        {
+          "cat": "Chung",
+          "fx": "boxout",
+          "label": "Khung bung ra"
+        },
+        {
+          "cat": "Chung",
+          "fx": "kinetic",
+          "label": "Zoom lệch nhịp"
+        },
+        {
+          "cat": "Chung",
+          "fx": "ticker",
+          "label": "Bảng lật sân bay"
+        },
+        {
+          "cat": "Chung",
+          "fx": "bracket",
+          "label": "Ngoặc bung hai bên"
+        },
+        {
+          "cat": "Chung",
+          "fx": "holochrome",
+          "label": "Hologram 3D"
+        },
+        {
+          "cat": "Chung",
+          "fx": "liquidchrome",
+          "label": "Chrome lỏng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "cloud",
+          "label": "Chữ mây bồng bềnh"
+        },
+        {
+          "cat": "Chung",
+          "fx": "extrude3d",
+          "label": "Khối 3D viền vàng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "neonoutline",
+          "label": "Viền neon kẻ vạch"
+        },
+        {
+          "cat": "Chung",
+          "fx": "glossy",
+          "label": "Bóng kem nền tròn"
+        },
+        {
+          "cat": "Chung",
+          "fx": "melted",
+          "label": "Chrome chảy giọt"
+        },
+        {
+          "cat": "Chung",
+          "fx": "overlapscript",
+          "label": "Viết tay đè lên"
+        },
+        {
+          "cat": "Chung",
+          "fx": "foilgold",
+          "label": "Ép nhũ vàng"
+        },
+        {
+          "cat": "Chung",
+          "fx": "chrome80s",
+          "label": "Chrome hoàng hôn 80s"
+        }
+      ]
+    },
+    "bieu_do_18": {
+      "engine_chart_types": [
+        "column",
+        "horizontal_bar",
+        "line",
+        "donut"
+      ],
+      "default_card": "split_flap_counter",
+      "cloned_non_human_items": [
+        {
+          "category": "Cơ bản",
+          "kieu": "cot",
+          "label": "Cột nhấn"
+        },
+        {
+          "category": "Cơ bản",
+          "kieu": "ngang",
+          "label": "Cột ngang"
+        },
+        {
+          "category": "Cơ bản",
+          "kieu": "chong",
+          "label": "Cột chồng"
+        },
+        {
+          "category": "Cơ bản",
+          "kieu": "duong",
+          "label": "Đường"
+        },
+        {
+          "category": "Cơ bản",
+          "kieu": "tron",
+          "label": "Tròn / Vành"
+        },
+        {
+          "category": "Cơ bản",
+          "kieu": "vong",
+          "label": "Vòng tỉ lệ"
+        },
+        {
+          "category": "Cơ bản",
+          "kieu": "tang",
+          "label": "Đường phát triển"
+        },
+        {
+          "category": "Sơ đồ",
+          "kieu": "cay",
+          "label": "Sơ đồ tổ chức"
+        },
+        {
+          "category": "Sơ đồ",
+          "kieu": "lich",
+          "label": "Lịch tháng"
+        },
+        {
+          "category": "Trên nền video",
+          "kieu": "vcot",
+          "label": "Cột trong khung"
+        },
+        {
+          "category": "Trên nền video",
+          "kieu": "vnet",
+          "label": "Đường trong khung"
+        },
+        {
+          "category": "Trên nền video",
+          "kieu": "vmoc",
+          "label": "Đường mốc treo"
+        },
+        {
+          "category": "Trên nền video",
+          "kieu": "vday",
+          "label": "Cột đầy mốc giá trị"
+        },
+        {
+          "category": "Trên nền video",
+          "kieu": "vthanh",
+          "label": "Thanh ngang có rãnh"
+        },
+        {
+          "category": "Trên nền video",
+          "kieu": "vhuy",
+          "label": "Trục đứng huy hiệu"
+        },
+        {
+          "category": "Trên nền video",
+          "kieu": "vchong",
+          "label": "Cột chồng 100%"
+        },
+        {
+          "category": "Trên nền video",
+          "kieu": "vthe",
+          "label": "Thẻ giá trị theo hàng"
+        }
+      ]
+    },
+    "templates_and_intro": {
+      "intro_templates_6": {
+        "geo_dossier": {
+          "label": "Hồ sơ địa chính trị",
+          "accent": "gold",
+          "reticle": true,
+          "grid": true
+        },
+        "tactical_radar_brief": {
+          "label": "Bản tin radar tác chiến",
+          "accent": "cyan",
+          "reticle": true,
+          "scanline": true
+        },
+        "satellite_lock_in": {
+          "label": "Khóa tọa độ vệ tinh",
+          "accent": "cyan",
+          "corners": true,
+          "reticle": true
+        },
+        "breaking_geopolitics": {
+          "label": "Nóng địa chính trị",
+          "accent": "red",
+          "flash_bar": true,
+          "corners": true
+        },
+        "expedition_compass": {
+          "label": "La bàn thám hiểm",
+          "accent": "gold",
+          "compass": true
+        },
+        "classified_grid": {
+          "label": "Hồ sơ mật",
+          "accent": "amber",
+          "grid": true,
+          "corners": true
+        }
+      },
+      "intro_aliases": {
+        "tactical_globe_lock": "satellite_lock_in"
+      },
+      "active_motion_fx_10": [
+        "pulse_shockwave",
+        "radar_sweep_hud",
+        "ember_particles",
+        "digital_scanlines",
+        "light_sweep_sheen",
+        "alert_red_pulse",
+        "seismic_ripple",
+        "satellite_grid_lock",
+        "data_stream_ticks",
+        "focus_vignette_breathe"
+      ],
+      "active_fx_aliases": {
+        "glow_sweep": "light_sweep_sheen"
+      },
+      "arrow_3d_styles_6": [
+        "3d_ribbon_arc",
+        "tactical_tapered",
+        "dashed_flow",
+        "chevron_stream",
+        "double_headed",
+        "multi_branch_split"
+      ],
+      "mapeffect_templates_12": {
+        "geopolitics_dossier": {
+          "label": "Hồ sơ địa chính trị",
+          "map_style": "xam_xanh",
+          "intro_preset": "geo_dossier",
+          "text_fx": "word_pop_gold",
+          "pin_preset": "ghim_bach_kim",
+          "arrow_style": "tactical_tapered"
+        },
+        "military_tactical_brief": {
+          "label": "Bản tin radar tác chiến",
+          "map_style": "toi",
+          "intro_preset": "tactical_radar_brief",
+          "text_fx": "typewriter_tactical",
+          "pin_preset": "tam_ngam",
+          "arrow_style": "3d_ribbon_arc"
+        },
+        "safe_haven_survival": {
+          "label": "Sinh tồn & Pháo đài toàn cầu",
+          "map_style": "tuoi_sang",
+          "intro_preset": "satellite_lock_in",
+          "text_fx": "hud_decode",
+          "pin_preset": "ghim_hologram",
+          "arrow_style": "dashed_flow"
+        },
+        "aviation_megaproject": {
+          "label": "Siêu sân bay & Hàng không",
+          "map_style": "ruc_ro",
+          "intro_preset": "satellite_lock_in",
+          "text_fx": "split_reveal",
+          "pin_preset": "ghim_neon",
+          "arrow_style": "3d_ribbon_arc"
+        },
+        "maritime_chokepoint": {
+          "label": "Yết hầu hàng hải & Cảng biển",
+          "map_style": "bds_song_xanh",
+          "intro_preset": "expedition_compass",
+          "text_fx": "highlight_sweep",
+          "pin_preset": "ghim_vang_kim_loai",
+          "arrow_style": "chevron_stream"
+        },
+        "bds_golden_zone": {
+          "label": "BĐS Vùng Vàng Nổi Bật",
+          "map_style": "bds_net_vang",
+          "intro_preset": "geo_dossier",
+          "text_fx": "impact_slam",
+          "pin_preset": "ghim_loe_vang",
+          "arrow_style": "tactical_tapered"
+        },
+        "bds_luxury_dark": {
+          "label": "BĐS Nền Đen Chữ Vàng",
+          "map_style": "bds_nen_den_chu_vang",
+          "intro_preset": "classified_grid",
+          "text_fx": "word_pop_gold",
+          "pin_preset": "nen_den_vien_vang",
+          "arrow_style": "tactical_tapered"
+        },
+        "economic_race_chart": {
+          "label": "Kinh tế & Biểu đồ đối chiếu",
+          "map_style": "trang_toi_gian",
+          "intro_preset": "geo_dossier",
+          "text_fx": "clean_fade_up",
+          "pin_preset": "huy_hieu_co_ten",
+          "arrow_style": "3d_ribbon_arc"
+        },
+        "storm_disaster_alert": {
+          "label": "Cảnh báo thiên tai & Thời tiết",
+          "map_style": "toi",
+          "intro_preset": "breaking_geopolitics",
+          "text_fx": "impact_slam",
+          "pin_preset": "ghim_o_kinh",
+          "arrow_style": "chevron_stream"
+        },
+        "historical_expedition": {
+          "label": "Lịch sử & Hải trình cổ",
+          "map_style": "ban_do_co",
+          "intro_preset": "expedition_compass",
+          "text_fx": "minimal_press",
+          "pin_preset": "huy_hieu_luc_giac",
+          "arrow_style": "dashed_flow"
+        },
+        "urban_metro_corridor": {
+          "label": "Đô thị & Tuyến giao thông",
+          "map_style": "bds_net_trang",
+          "intro_preset": "satellite_lock_in",
+          "text_fx": "clean_fade_up",
+          "pin_preset": "marker_toa_nha_3d",
+          "arrow_style": "3d_ribbon_arc"
+        },
+        "border_comparison": {
+          "label": "Đối chiếu biên giới & Hành chính",
+          "map_style": "tuoi_sang",
+          "intro_preset": "classified_grid",
+          "text_fx": "split_reveal",
+          "pin_preset": "callout_vang",
+          "arrow_style": "double_headed"
+        }
+      },
+      "cloned_non_human_groups_18": [
+        {
+          "index": 0,
+          "nhom": "pc",
+          "text": "Hoạt hình hiện đại Thẻ số liệu tối đếm số theo biểu đồ · trang báo nghiêng đẩy vào có bút dạ vàng 2 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 1,
+          "nhom": "cuon",
+          "text": "Cuốn Số, Ngày, Tháng Cột số / thứ / tháng cuốn lên như công-tơ-mét, mép trên dưới mờ dần 3 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 2,
+          "nhom": "ls",
+          "text": "Dòng thời gian lịch sử Giấy cũ, mốc năm in mòn, ảnh tư liệu ngả nâu — dựng video lịch sử, phóng sự 3 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 3,
+          "nhom": "tien",
+          "text": "Mưa tiền Tờ bạc rơi lả tả khắp khung, vừa rơi vừa lật như tiền thật 4 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 4,
+          "nhom": "cmt",
+          "text": "Comment pop up Bình luận TikTok · Facebook · YouTube bật lên lần lượt khắp khung 3 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 5,
+          "nhom": "cta",
+          "text": "Nút website Nút bóng kiểu website, chuột trượt vào rồi bấm — kêu một tiếng click 3 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 6,
+          "nhom": "baotn",
+          "text": "Báo liên tiếp Hàng loạt mặt báo nhảy qua, tờ nào cũng có từ khoá tô vàng 2 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 7,
+          "nhom": "baonb",
+          "text": "Báo nổi bật Tờ báo đổi liên tục, cụm chữ của bạn đứng yên giữa khung 2 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 8,
+          "nhom": "fb",
+          "text": "Theo dõi trang Facebook Đầu trang nền tối, chuột bấm nút Theo dõi 2 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 9,
+          "nhom": "tdtt",
+          "text": "Theo dõi TikTok Avatar tròn + nút dấu cộng, chuột bấm là thành dấu tích 2 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 10,
+          "nhom": "sub",
+          "text": "Thẻ đăng ký kênh Thẻ trắng: ảnh đại diện, tên kênh, nút Đăng ký đỏ — chuột bấm vào 3 kiểu ▾ Chỉnh sửa ↓"
+        },
+        {
+          "index": 11,
+          "nhom": "gg",
+          "text": "Ô tìm kiếm Google Gõ từ khoá, chuột bấm Tìm kiếm rồi thu nhỏ biến mất Chỉnh sửa ↓"
+        },
+        {
+          "index": 13,
+          "nhom": "ios",
+          "text": "Thông báo iOS gọn Chỉ mỗi thẻ, không có điện thoại Chỉnh sửa ↓"
+        },
+        {
+          "index": 14,
+          "nhom": "thongbao",
+          "text": "Thông báo điện thoại Thẻ báo hiện trên màn khoá Chỉnh sửa ↓"
+        },
+        {
+          "index": 15,
+          "nhom": "chat",
+          "text": "Khung chat điện thoại Hội thoại hiện dần từng câu Chỉnh sửa ↓"
+        },
+        {
+          "index": 16,
+          "nhom": "ig",
+          "text": "Trang cá nhân Instagram Hồ sơ, số liệu, nút theo dõi Chỉnh sửa ↓"
+        },
+        {
+          "index": 17,
+          "nhom": "tt",
+          "text": "Trang cá nhân TikTok Hồ sơ giữa khung, tick xanh Chỉnh sửa ↓"
+        },
+        {
+          "index": 18,
+          "nhom": "yt",
+          "text": "Kênh YouTube Ảnh bìa, nút đăng ký Chỉnh sửa ↓"
+        }
+      ],
+      "cloned_sub_variants": {
+        "baonb": [
+          {
+            "ma": "baonb_vi",
+            "text": "Tiếng ViệtNội dung báo tiếng Việt"
+          },
+          {
+            "ma": "baonb_en",
+            "text": "EnglishNội dung báo tiếng Anh"
+          }
+        ],
+        "baotn": [
+          {
+            "ma": "baotn_vi",
+            "text": "Tiếng ViệtMăng-sét, tít, sa-pô tiếng Việt"
+          },
+          {
+            "ma": "baotn_en",
+            "text": "Tiếng AnhMăng-sét, tít, sa-pô tiếng Anh"
+          }
+        ],
+        "cmt": [
+          {
+            "ma": "cmt_tiktok",
+            "text": "TikTokBong bóng trắng có đuôi, dòng “Trả lời @tên”"
+          },
+          {
+            "ma": "cmt_facebook",
+            "text": "FacebookBong bóng xám bo tròn, avatar đứng ngoài"
+          },
+          {
+            "ma": "cmt_youtube",
+            "text": "YouTubeThẻ trắng, có hàng “Thích · Trả lời”"
+          }
+        ],
+        "cta": [
+          {
+            "ma": "cta_search_vang",
+            "text": "Nút website vàngNút bóng kim loại, chỉ mỗi cái nút"
+          },
+          {
+            "ma": "cta_search_bac",
+            "text": "Nút website bạcBản bạc của nút bóng"
+          },
+          {
+            "ma": "cta_search_den",
+            "text": "Nút website đenBản than chì của nút bóng"
+          }
+        ],
+        "cuon": [
+          {
+            "ma": "cuon_so",
+            "text": "SốCuốn số từ mốc đầu tới mốc cuối — đúng như clip mẫu"
+          },
+          {
+            "ma": "cuon_thu",
+            "text": "Thứ trong tuầnThứ Hai → Chủ Nhật, có bản tiếng Anh"
+          },
+          {
+            "ma": "cuon_thang",
+            "text": "ThángTháng 1 → Tháng 12, có bản tiếng Anh"
+          }
+        ],
+        "fb": [
+          {
+            "ma": "fb_trang",
+            "text": "Đầy đủTên, người theo dõi, mô tả, liên kết"
+          },
+          {
+            "ma": "fb_gon",
+            "text": "GọnChỉ tên, người theo dõi và nút Theo dõi"
+          }
+        ],
+        "ls": [
+          {
+            "ma": "ls_moc",
+            "text": "Mốc nămMốc năm to in mòn trên trang sách, có vòng bút dạ vàng khoanh quanh"
+          },
+          {
+            "ma": "ls_anh",
+            "text": "Ảnh tư liệuẢnh hoặc video của bạn ngả nâu phủ kín khung, chú thích chữ hoa ở góc dưới"
+          },
+          {
+            "ma": "ls_hoso",
+            "text": "Hồ sơ lưu trữTờ hồ sơ: tiêu đề, mốc ngày, đoạn mô tả và ảnh/video dán bên phải"
+          }
+        ],
+        "pc": [
+          {
+            "ma": "pc_so",
+            "text": "Thẻ số liệu tốiCon số rất to đếm lên theo đường biểu đồ vẽ dần, đoạn sau mốc sự kiện vọt lên màu cam"
+          },
+          {
+            "ma": "pc_bao",
+            "text": "Trang báo đẩy vàoTrang báo nghiêng đẩy vào trên nền khảm tối, bút dạ vàng quét qua một câu"
+          }
+        ],
+        "tdtt": [
+          {
+            "ma": "tdtt_ten",
+            "text": "Có tên ở dướiAvatar, nút cộng, tên hiện bên dưới"
+          },
+          {
+            "ma": "tdtt_tron",
+            "text": "Chỉ avatarĐúng như video mẫu, không có chữ"
+          }
+        ],
+        "tien": [
+          {
+            "ma": "tien_usd",
+            "text": "Đô la MỹTờ 100 USD xanh xám, như clip mẫu"
+          },
+          {
+            "ma": "tien_vnd",
+            "text": "Tiền ViệtTờ 500.000đ polymer xanh ngọc"
+          },
+          {
+            "ma": "tien_tron",
+            "text": "Trộn cả haiNửa đô la nửa tiền Việt, rơi lẫn nhau"
+          },
+          {
+            "ma": "tien_bung",
+            "text": "Bung ra từ một điểmTiền nổ bung ra từ giữa khung rồi rơi xuống — dời được điểm nổ"
+          }
+        ]
+      }
+    },
+    "hieu_ung_dong_ids": [
+      {
+        "ma": "truot",
+        "ten": "Tr\\u01B0\\u1EE3t"
+      },
+      {
+        "ma": "roi",
+        "ten": "R\\u01A1i xu\\u1ED1ng"
+      },
+      {
+        "ma": "len",
+        "ten": "D\\xE2ng l\\xEAn"
+      },
+      {
+        "ma": "phong",
+        "ten": "Ph\\xF3ng to"
+      },
+      {
+        "ma": "bat",
+        "ten": "B\\u1EADt ra"
+      },
+      {
+        "ma": "netdan",
+        "ten": "N\\xE9t d\\u1EA7n"
+      },
+      {
+        "ma": "xoaynhe",
+        "ten": "Xoay nh\\u1EB9"
+      },
+      {
+        "ma": "lat",
+        "ten": "L\\u1EADt"
+      },
+      {
+        "ma": "nhieu",
+        "ten": "Glitch"
+      },
+      {
+        "ma": "moman",
+        "ten": "M\\u1EDF m\\xE0n"
+      },
+      {
+        "ma": "mucLoang",
+        "ten": "M\\u1EF1c loang \\u0111\\u1ED5i h\\xECnh"
+      },
+      {
+        "ma": "saberVao",
+        "ten": "Vi\\u1EC1n n\\u0103ng l\\u01B0\\u1EE3ng \\xB7 V\\u1EBD h\\xECnh"
+      },
+      {
+        "ma": "saberChay",
+        "ten": "Vi\\u1EC1n n\\u0103ng l\\u01B0\\u1EE3ng \\xB7 Ch\\u1EA1y v\\xF2ng"
+      },
+      {
+        "ma": "saberRa",
+        "ten": "Vi\\u1EC1n n\\u0103ng l\\u01B0\\u1EE3ng \\xB7 R\\xFAt \\u0111i"
+      },
+      {
+        "ma": "inMau",
+        "ten": "Ch\\u1ED3ng b\\u1EA3n in m\\xE0u"
+      },
+      {
+        "ma": "aoAnh",
+        "ten": "\\u1EA2o \\u1EA3nh \\u0111\\u1ED5i g\\xF3c nh\\xECn"
+      },
+      {
+        "ma": "domino",
+        "ten": "Ph\\u1EA3n \\u1EE9ng domino"
+      },
+      {
+        "ma": "cuaBong",
+        "ten": "Chui qua ch\\xEDnh h\\xECnh b\\xF3ng"
+      },
+      {
+        "ma": "kinhPhan",
+        "ten": "K\\xEDnh ph\\xE2n c\\u1EF1c hi\\u1EC7n h\\xECnh"
+      },
+      {
+        "ma": "daiBang",
+        "ten": "D\\u1EA3i b\\u0103ng d\\u1EF1ng h\\xECnh"
+      },
+      {
+        "ma": "sachNoi",
+        "ten": "B\\u1EADt m\\u1EDF nh\\u01B0 s\\xE1ch n\\u1ED5i"
+      },
+      {
+        "ma": "phacMau",
+        "ten": "Ph\\xE1c ho\\u1EA1 r\\u1ED3i l\\xEAn m\\xE0u"
+      },
+      {
+        "ma": "kinhLup",
+        "ten": "K\\xEDnh l\\xFAp l\\u01B0\\u1EDBt qua"
+      },
+      {
+        "ma": "vanXoan",
+        "ten": "V\\u1EB7n xo\\u1EAFn r\\u1ED3i m\\u1EDF ra"
+      },
+      {
+        "ma": "detDai",
+        "ten": "D\\u1EC7t t\\u1EEB c\\xE1c d\\u1EA3i"
+      }
+    ],
+    "thoi_tiet": {
+      "engine_weather_presets_8": [
+        "may_giong_set",
+        "mua",
+        "nang_mua",
+        "lua_khoi",
+        "may_troi",
+        "tuyet",
+        "suong_mu",
+        "bao_xoay"
+      ],
+      "region_types_3": [
+        "point",
+        "circle",
+        "polygon"
+      ],
+      "cloned_effects_7": [
+        {
+          "label": "🌧 Mưa",
+          "title": "Mưa 3D rơi thẳng đứng xuống mặt bản đồ, dày giữa khu và tan dần ra rìa"
+        },
+        {
+          "label": "⚡ Sấm sét",
+          "title": "Tia sét phân nhánh đánh xuống, kèm chớp sáng cả vùng"
+        },
+        {
+          "label": "🌪 Lốc xoáy",
+          "title": "Cột phễu xoay khi camera nghiêng, thành mắt bão khi nhìn thẳng từ trên xuống"
+        },
+        {
+          "label": "🌊 Sóng biển",
+          "title": "Từng dải bọt sóng xô vào bờ, dính trên mặt nước khi camera bay"
+        },
+        {
+          "label": "🏞 Dòng sông",
+          "title": "Tự dò sông trong vùng rồi cho nước chảy, gợn và lấp lánh đúng trong lòng sông"
+        },
+        {
+          "label": "☁️ Mây",
+          "title": "Cụm mây lơ lửng TRÊN khu đất, bóng đổ xuống đúng chỗ nó che"
+        },
+        {
+          "label": "🔥 Cháy",
+          "title": "Đám cháy DỰNG ĐỨNG trên khu đất — bám đúng chỗ, giữ nguyên cỡ khi zoom, thêm được nhiều cụm"
+        }
+      ],
+      "cloned_presets_4": [
+        {
+          "label": "🌦 Mưa nhẹ",
+          "title": "Mây + Mưa"
+        },
+        {
+          "label": "⛈ Giông bão",
+          "title": "Mây + Mưa + Sấm sét"
+        },
+        {
+          "label": "🌪 Lốc xoáy",
+          "title": "Mây + Lốc xoáy"
+        },
+        {
+          "label": "🌊 Biển chiều",
+          "title": "Sóng biển + Mây"
+        }
+      ]
+    },
+    "tactical_war_pack": {
+      "tactical_arrows": {
+        "factions": [
+          "red",
+          "blue",
+          "gold",
+          "emerald"
+        ],
+        "supports_pincer_and_dashed": true
+      },
+      "frontline_fill": [
+        "advance",
+        "retreat",
+        "encirclement"
+      ],
+      "unit_blocks_and_clash_pulse": {
+        "nato_non_human_blocks": true,
+        "clash_shockwave_with_sfx": [
+          "sub_hit",
+          "radar_ping"
+        ]
+      },
+      "live_timeline_bar": {
+        "y_band": "0.20-0.23",
+        "fields": [
+          "start_label",
+          "end_label"
+        ]
+      }
+    },
+    "am_thanh_sfx": {
+      "studio_48khz_by_role": {
+        "transition": [
+          "whoosh",
+          "riser",
+          "soft_swoosh",
+          "cloth_anticipation",
+          "breath_swell"
+        ],
+        "foreground_accent": [
+          "pop",
+          "tick",
+          "bass_drop",
+          "hit",
+          "route_trace",
+          "location_ping",
+          "gate_mech",
+          "comic_pop",
+          "soft_pop",
+          "marimba_accent",
+          "water_plop",
+          "tiny_chime",
+          "wood_pop",
+          "metal_latch",
+          "scissors_snip",
+          "comic_boing_soft",
+          "sub_boom",
+          "ui_tick",
+          "ping",
+          "sub_hit",
+          "radar_ping"
+        ],
+        "ambience": [
+          "water_flow",
+          "ship_wake",
+          "aircraft_hum",
+          "wind_sweep"
+        ],
+        "movement_bed": [
+          "train_pass"
+        ]
+      },
+      "studio_48khz_all_ids": [
+        "whoosh",
+        "pop",
+        "tick",
+        "bass_drop",
+        "riser",
+        "hit",
+        "route_trace",
+        "location_ping",
+        "water_flow",
+        "gate_mech",
+        "train_pass",
+        "ship_wake",
+        "aircraft_hum",
+        "wind_sweep",
+        "comic_pop",
+        "soft_pop",
+        "marimba_accent",
+        "water_plop",
+        "tiny_chime",
+        "soft_swoosh",
+        "cloth_anticipation",
+        "wood_pop",
+        "metal_latch",
+        "scissors_snip",
+        "comic_boing_soft",
+        "breath_swell",
+        "sub_boom",
+        "ui_tick",
+        "ping",
+        "sub_hit",
+        "radar_ping"
+      ],
+      "mapeffect_sfx_16": [
+        "camera_shutter",
+        "chime_reveal",
+        "count_up_tick",
+        "glitch_burst",
+        "jet_flyby",
+        "pen_stroke_draw",
+        "pin_drop_pop",
+        "radar_ping",
+        "rain_ambience",
+        "ship_horn_low",
+        "stamp_impact",
+        "sub_boom",
+        "thunder_crack",
+        "typewriter_tick",
+        "whoosh_fast",
+        "wind_howl"
+      ],
+      "accepted_sfx_synonyms": {
+        "swoosh": "soft_swoosh",
+        "swish": "soft_swoosh",
+        "whoosh_transition": "soft_swoosh",
+        "transition_whoosh": "soft_swoosh",
+        "fast_whoosh": "whoosh",
+        "speed_whoosh": "whoosh",
+        "speed_ramp_whoosh": "whoosh",
+        "globe_arc_whoosh": "whoosh",
+        "orbital_whoosh": "whoosh",
+        "whip_pan": "whoosh",
+        "whip_whoosh": "whoosh",
+        "wipe_whoosh": "soft_swoosh",
+        "wipe_swoosh": "soft_swoosh",
+        "heavy_lock": "gate_mech",
+        "warm_hum": "breath_swell",
+        "beacon_ping": "radar_ping",
+        "digital_ping": "ping",
+        "air_whoosh": "soft_swoosh",
+        "slide": "soft_swoosh",
+        "transition": "soft_swoosh",
+        "whoosh_in": "whoosh",
+        "whoosh_out": "soft_swoosh",
+        "ding": "tiny_chime",
+        "bell": "tiny_chime",
+        "chime": "tiny_chime",
+        "sparkle": "tiny_chime",
+        "shine": "tiny_chime",
+        "magic_chime": "tiny_chime",
+        "ping": "location_ping",
+        "map_ping": "location_ping",
+        "radar": "radar_ping",
+        "radar_ping": "radar_ping",
+        "sub_hit": "sub_hit",
+        "clash_hit": "sub_hit",
+        "pin": "location_ping",
+        "marker_ping": "location_ping",
+        "beep": "location_ping",
+        "click": "tick",
+        "clock": "tick",
+        "clock_tick": "tick",
+        "tick_tock": "tick",
+        "counter": "tick",
+        "typing": "tick",
+        "bubble": "soft_pop",
+        "pop_up": "soft_pop",
+        "popup": "soft_pop",
+        "card_pop": "soft_pop",
+        "text_pop": "soft_pop",
+        "boing": "comic_pop",
+        "bounce": "comic_pop",
+        "cartoon_pop": "comic_pop",
+        "boom": "hit",
+        "impact": "hit",
+        "slam": "hit",
+        "thud": "hit",
+        "drum_hit": "hit",
+        "punch": "hit",
+        "explosion": "bass_drop",
+        "sub_drop": "bass_drop",
+        "deep_bass": "bass_drop",
+        "drop": "bass_drop",
+        "tension": "riser",
+        "tension_riser": "riser",
+        "build_up": "riser",
+        "suspense": "riser",
+        "splash": "water_plop",
+        "plop": "water_plop",
+        "water_drop": "water_plop",
+        "droplet": "water_plop",
+        "ocean": "water_flow",
+        "waves": "water_flow",
+        "sea": "water_flow",
+        "river": "water_flow",
+        "stream": "water_flow",
+        "water": "water_flow",
+        "ship": "ship_wake",
+        "boat": "ship_wake",
+        "vessel": "ship_wake",
+        "ferry": "ship_wake",
+        "ship_horn": "ship_wake",
+        "plane": "aircraft_hum",
+        "jet": "aircraft_hum",
+        "flight": "aircraft_hum",
+        "airplane": "aircraft_hum",
+        "drone": "aircraft_hum",
+        "train": "train_pass",
+        "rail": "train_pass",
+        "railway": "train_pass",
+        "wind": "wind_sweep",
+        "breeze": "wind_sweep",
+        "gust": "wind_sweep",
+        "storm_wind": "wind_sweep",
+        "route": "route_trace",
+        "draw": "route_trace",
+        "line_draw": "route_trace",
+        "pen": "route_trace",
+        "scribble": "route_trace",
+        "lock": "gate_mech",
+        "gate": "gate_mech",
+        "gear": "gate_mech",
+        "mechanical": "gate_mech",
+        "marimba": "marimba_accent",
+        "woodblock": "marimba_accent",
+        "note": "marimba_accent",
+        "rustle": "cloth_anticipation",
+        "cloth": "cloth_anticipation",
+        "wood": "wood_pop",
+        "knock": "wood_pop",
+        "latch": "metal_latch",
+        "metal_click": "metal_latch",
+        "snip": "scissors_snip",
+        "scissors": "scissors_snip",
+        "boing_soft": "comic_boing_soft",
+        "spring_soft": "comic_boing_soft",
+        "breath": "breath_swell",
+        "inhale": "breath_swell",
+        "whoosh_globe": "whoosh",
+        "whoosh_fast": "whoosh",
+        "jet_flyby": "aircraft_hum",
+        "jet_afterburner": "aircraft_hum",
+        "helicopter_rotor": "aircraft_hum",
+        "digital_lock": "gate_mech",
+        "engine_hum": "train_pass",
+        "tank_tread": "train_pass",
+        "pop_pin": "soft_pop",
+        "pin_drop_pop": "soft_pop",
+        "building_pop": "wood_pop",
+        "draw_line_neon": "route_trace",
+        "pen_stroke_draw": "route_trace",
+        "camera_shutter": "metal_latch",
+        "sonar_ping": "radar_ping",
+        "radar_sweep": "radar_ping",
+        "thunder_low": "bass_drop",
+        "thunder_crack": "bass_drop",
+        "sub_boom": "bass_drop",
+        "missile_launch": "whoosh",
+        "data_tick": "ui_tick",
+        "count_up_tick": "ui_tick",
+        "typewriter_tick": "tick",
+        "chime_gold": "tiny_chime",
+        "chime_reveal": "tiny_chime",
+        "cinematic_riser": "riser",
+        "clean_hit": "hit",
+        "stamp_impact": "hit",
+        "glitch_burst": "tick",
+        "rain_ambience": "water_flow",
+        "wind_howl": "wind_sweep",
+        "ship_horn_low": "ship_wake",
+        "strong_whoosh": "whoosh",
+        "fast_dive": "whoosh",
+        "jet_pass": "aircraft_hum",
+        "fast_flyby": "aircraft_hum",
+        "digital_unlock": "gate_mech",
+        "card_slide": "soft_swoosh",
+        "camera_snap": "metal_latch",
+        "deep_thump": "sub_hit",
+        "badge_shine": "tiny_chime",
+        "fading_end": "breath_swell"
+      },
+      "cloned_wav_132": [
+        {
+          "group": "Clicks and Buttons",
+          "name": "Bookmark Tap",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Bookmark_Tap.wav"
+        },
+        {
+          "group": "Clicks and Buttons",
+          "name": "Check Click",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Check_Click.wav"
+        },
+        {
+          "group": "Clicks and Buttons",
+          "name": "Dial Clicks",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Dial_Clicks.wav"
+        },
+        {
+          "group": "Clicks and Buttons",
+          "name": "Digital Click",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Digital_Click.wav"
+        },
+        {
+          "group": "Clicks and Buttons",
+          "name": "Key Taps",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Key_Taps.wav"
+        },
+        {
+          "group": "Clicks and Buttons",
+          "name": "Quick Button",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Quick_Button.wav"
+        },
+        {
+          "group": "Clicks and Buttons",
+          "name": "Slider Ticks",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Slider_Ticks.wav"
+        },
+        {
+          "group": "Clicks and Buttons",
+          "name": "Soft Button",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Soft_Button.wav"
+        },
+        {
+          "group": "Clicks and Buttons",
+          "name": "Toggle Switch",
+          "url": "/sfx/SFX132/01_Clicks_and_Buttons/Toggle_Switch.wav"
+        },
+        {
+          "group": "Pops and Bubbles",
+          "name": "Box Pop",
+          "url": "/sfx/SFX132/02_Pops_and_Bubbles/Box_Pop.wav"
+        },
+        {
+          "group": "Pops and Bubbles",
+          "name": "Bubble Reveal",
+          "url": "/sfx/SFX132/02_Pops_and_Bubbles/Bubble_Reveal.wav"
+        },
+        {
+          "group": "Pops and Bubbles",
+          "name": "Double Bubble",
+          "url": "/sfx/SFX132/02_Pops_and_Bubbles/Double_Bubble.wav"
+        },
+        {
+          "group": "Pops and Bubbles",
+          "name": "Pointer Bounce",
+          "url": "/sfx/SFX132/02_Pops_and_Bubbles/Pointer_Bounce.wav"
+        },
+        {
+          "group": "Pops and Bubbles",
+          "name": "Water Drop",
+          "url": "/sfx/SFX132/02_Pops_and_Bubbles/Water_Drop.wav"
+        },
+        {
+          "group": "Notifications and Chimes",
+          "name": "Bell Notice",
+          "url": "/sfx/SFX132/03_Notifications_and_Chimes/Bell_Notice.wav"
+        },
+        {
+          "group": "Notifications and Chimes",
+          "name": "Gentle Reminder",
+          "url": "/sfx/SFX132/03_Notifications_and_Chimes/Gentle_Reminder.wav"
+        },
+        {
+          "group": "Notifications and Chimes",
+          "name": "Glass Ding",
+          "url": "/sfx/SFX132/03_Notifications_and_Chimes/Glass_Ding.wav"
+        },
+        {
+          "group": "Notifications and Chimes",
+          "name": "New Message",
+          "url": "/sfx/SFX132/03_Notifications_and_Chimes/New_Message.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Access Granted",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Access_Granted.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Badge Shine",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Badge_Shine.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Digital Unlock",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Digital_Unlock.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Double Select",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Double_Select.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Download Done",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Download_Done.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Level Up",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Level_Up.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Reward Bell",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Reward_Bell.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Soft Confirm",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Soft_Confirm.wav"
+        },
+        {
+          "group": "Success and Rewards",
+          "name": "Success Notes",
+          "url": "/sfx/SFX132/04_Success_and_Rewards/Success_Notes.wav"
+        },
+        {
+          "group": "Alerts and Errors",
+          "name": "Access Denied",
+          "url": "/sfx/SFX132/05_Alerts_and_Errors/Access_Denied.wav"
+        },
+        {
+          "group": "Alerts and Errors",
+          "name": "Soft Warning",
+          "url": "/sfx/SFX132/05_Alerts_and_Errors/Soft_Warning.wav"
+        },
+        {
+          "group": "Alerts and Errors",
+          "name": "Urgent Beep",
+          "url": "/sfx/SFX132/05_Alerts_and_Errors/Urgent_Beep.wav"
+        },
+        {
+          "group": "Alerts and Errors",
+          "name": "Wrong Password",
+          "url": "/sfx/SFX132/05_Alerts_and_Errors/Wrong_Password.wav"
+        },
+        {
+          "group": "Slides and Swipes",
+          "name": "Card Slide",
+          "url": "/sfx/SFX132/06_Slides_and_Swipes/Card_Slide.wav"
+        },
+        {
+          "group": "Slides and Swipes",
+          "name": "Carousel Step",
+          "url": "/sfx/SFX132/06_Slides_and_Swipes/Carousel_Step.wav"
+        },
+        {
+          "group": "Slides and Swipes",
+          "name": "Menu Step",
+          "url": "/sfx/SFX132/06_Slides_and_Swipes/Menu_Step.wav"
+        },
+        {
+          "group": "Slides and Swipes",
+          "name": "Underline Swipe",
+          "url": "/sfx/SFX132/06_Slides_and_Swipes/Underline_Swipe.wav"
+        },
+        {
+          "group": "Reveals and Exits",
+          "name": "Card Open",
+          "url": "/sfx/SFX132/07_Reveals_and_Exits/Card_Open.wav"
+        },
+        {
+          "group": "Reveals and Exits",
+          "name": "Logo Reveal",
+          "url": "/sfx/SFX132/07_Reveals_and_Exits/Logo_Reveal.wav"
+        },
+        {
+          "group": "Reveals and Exits",
+          "name": "Undo Notes",
+          "url": "/sfx/SFX132/07_Reveals_and_Exits/Undo_Notes.wav"
+        },
+        {
+          "group": "Reveals and Exits",
+          "name": "Window Close",
+          "url": "/sfx/SFX132/07_Reveals_and_Exits/Window_Close.wav"
+        },
+        {
+          "group": "Foley and Taps",
+          "name": "Camera Snap",
+          "url": "/sfx/SFX132/08_Foley_and_Taps/Camera_Snap.wav"
+        },
+        {
+          "group": "Foley and Taps",
+          "name": "Door Knock",
+          "url": "/sfx/SFX132/08_Foley_and_Taps/Door_Knock.wav"
+        },
+        {
+          "group": "Foley and Taps",
+          "name": "Page Flip",
+          "url": "/sfx/SFX132/08_Foley_and_Taps/Page_Flip.wav"
+        },
+        {
+          "group": "Foley and Taps",
+          "name": "Wood Tap",
+          "url": "/sfx/SFX132/08_Foley_and_Taps/Wood_Tap.wav"
+        },
+        {
+          "group": "Impacts and Hits",
+          "name": "Dark Impact",
+          "url": "/sfx/SFX132/09_Impacts_and_Hits/Dark_Impact.wav"
+        },
+        {
+          "group": "Impacts and Hits",
+          "name": "Deep Thump",
+          "url": "/sfx/SFX132/09_Impacts_and_Hits/Deep_Thump.wav"
+        },
+        {
+          "group": "Impacts and Hits",
+          "name": "Hard Cut",
+          "url": "/sfx/SFX132/09_Impacts_and_Hits/Hard_Cut.wav"
+        },
+        {
+          "group": "Impacts and Hits",
+          "name": "Heavy Drop",
+          "url": "/sfx/SFX132/09_Impacts_and_Hits/Heavy_Drop.wav"
+        },
+        {
+          "group": "Impacts and Hits",
+          "name": "Low Thud",
+          "url": "/sfx/SFX132/09_Impacts_and_Hits/Low_Thud.wav"
+        },
+        {
+          "group": "Impacts and Hits",
+          "name": "Short Hit",
+          "url": "/sfx/SFX132/09_Impacts_and_Hits/Short_Hit.wav"
+        },
+        {
+          "group": "Impacts and Hits",
+          "name": "Wood Hammer",
+          "url": "/sfx/SFX132/09_Impacts_and_Hits/Wood_Hammer.wav"
+        },
+        {
+          "group": "Beats and Pulses",
+          "name": "Double Thump",
+          "url": "/sfx/SFX132/10_Beats_and_Pulses/Double_Thump.wav"
+        },
+        {
+          "group": "Beats and Pulses",
+          "name": "Heartbeat",
+          "url": "/sfx/SFX132/10_Beats_and_Pulses/Heartbeat.wav"
+        },
+        {
+          "group": "Beats and Pulses",
+          "name": "Iron Pulse",
+          "url": "/sfx/SFX132/10_Beats_and_Pulses/Iron_Pulse.wav"
+        },
+        {
+          "group": "Beats and Pulses",
+          "name": "Triple Hit",
+          "url": "/sfx/SFX132/10_Beats_and_Pulses/Triple_Hit.wav"
+        },
+        {
+          "group": "Metal and Bells",
+          "name": "Low Bell",
+          "url": "/sfx/SFX132/11_Metal_and_Bells/Low_Bell.wav"
+        },
+        {
+          "group": "Metal and Bells",
+          "name": "Metal Accent",
+          "url": "/sfx/SFX132/11_Metal_and_Bells/Metal_Accent.wav"
+        },
+        {
+          "group": "Metal and Bells",
+          "name": "Metal Hook",
+          "url": "/sfx/SFX132/11_Metal_and_Bells/Metal_Hook.wav"
+        },
+        {
+          "group": "Metal and Bells",
+          "name": "Metal Ring",
+          "url": "/sfx/SFX132/11_Metal_and_Bells/Metal_Ring.wav"
+        },
+        {
+          "group": "Metal and Bells",
+          "name": "Signal Bell",
+          "url": "/sfx/SFX132/11_Metal_and_Bells/Signal_Bell.wav"
+        },
+        {
+          "group": "Whooshes and Dives",
+          "name": "Deep Suction",
+          "url": "/sfx/SFX132/12_Whooshes_and_Dives/Deep_Suction.wav"
+        },
+        {
+          "group": "Whooshes and Dives",
+          "name": "Energy Dash",
+          "url": "/sfx/SFX132/12_Whooshes_and_Dives/Energy_Dash.wav"
+        },
+        {
+          "group": "Whooshes and Dives",
+          "name": "Fast Dive",
+          "url": "/sfx/SFX132/12_Whooshes_and_Dives/Fast_Dive.wav"
+        },
+        {
+          "group": "Whooshes and Dives",
+          "name": "Strong Whoosh",
+          "url": "/sfx/SFX132/12_Whooshes_and_Dives/Strong_Whoosh.wav"
+        },
+        {
+          "group": "Risers and Tension",
+          "name": "Power Swell",
+          "url": "/sfx/SFX132/13_Risers_and_Tension/Power_Swell.wav"
+        },
+        {
+          "group": "Risers and Tension",
+          "name": "Pressure Rise",
+          "url": "/sfx/SFX132/13_Risers_and_Tension/Pressure_Rise.wav"
+        },
+        {
+          "group": "Risers and Tension",
+          "name": "Reverse Bell",
+          "url": "/sfx/SFX132/13_Risers_and_Tension/Reverse_Bell.wav"
+        },
+        {
+          "group": "Risers and Tension",
+          "name": "Tight String",
+          "url": "/sfx/SFX132/13_Risers_and_Tension/Tight_String.wav"
+        },
+        {
+          "group": "Space and Endings",
+          "name": "Cave Echo",
+          "url": "/sfx/SFX132/14_Space_and_Endings/Cave_Echo.wav"
+        },
+        {
+          "group": "Space and Endings",
+          "name": "Dark End",
+          "url": "/sfx/SFX132/14_Space_and_Endings/Dark_End.wav"
+        },
+        {
+          "group": "Space and Endings",
+          "name": "Fading End",
+          "url": "/sfx/SFX132/14_Space_and_Endings/Fading_End.wav"
+        },
+        {
+          "group": "Space and Endings",
+          "name": "Wide Opening",
+          "url": "/sfx/SFX132/14_Space_and_Endings/Wide_Opening.wav"
+        },
+        {
+          "group": "Doors and Locks",
+          "name": "Heavy Lock",
+          "url": "/sfx/SFX132/15_Doors_and_Locks/Heavy_Lock.wav"
+        },
+        {
+          "group": "Doors and Locks",
+          "name": "Heavy Open",
+          "url": "/sfx/SFX132/15_Doors_and_Locks/Heavy_Open.wav"
+        },
+        {
+          "group": "Doors and Locks",
+          "name": "Machine Lock",
+          "url": "/sfx/SFX132/15_Doors_and_Locks/Machine_Lock.wav"
+        },
+        {
+          "group": "Doors and Locks",
+          "name": "Steel Door",
+          "url": "/sfx/SFX132/15_Doors_and_Locks/Steel_Door.wav"
+        },
+        {
+          "group": "Doors and Locks",
+          "name": "Vault Close",
+          "url": "/sfx/SFX132/15_Doors_and_Locks/Vault_Close.wav"
+        },
+        {
+          "group": "Machines and Robots",
+          "name": "Engine Slowdown",
+          "url": "/sfx/SFX132/16_Machines_and_Robots/Engine_Slowdown.wav"
+        },
+        {
+          "group": "Machines and Robots",
+          "name": "Engine Start",
+          "url": "/sfx/SFX132/16_Machines_and_Robots/Engine_Start.wav"
+        },
+        {
+          "group": "Machines and Robots",
+          "name": "Heavy Roll",
+          "url": "/sfx/SFX132/16_Machines_and_Robots/Heavy_Roll.wav"
+        },
+        {
+          "group": "Machines and Robots",
+          "name": "Landing",
+          "url": "/sfx/SFX132/16_Machines_and_Robots/Landing.wav"
+        },
+        {
+          "group": "Machines and Robots",
+          "name": "Robot Arm",
+          "url": "/sfx/SFX132/16_Machines_and_Robots/Robot_Arm.wav"
+        },
+        {
+          "group": "Machines and Robots",
+          "name": "Robot Steps",
+          "url": "/sfx/SFX132/16_Machines_and_Robots/Robot_Steps.wav"
+        },
+        {
+          "group": "Machines and Robots",
+          "name": "Servo Start",
+          "url": "/sfx/SFX132/16_Machines_and_Robots/Servo_Start.wav"
+        },
+        {
+          "group": "Machines and Robots",
+          "name": "System Shutdown",
+          "url": "/sfx/SFX132/16_Machines_and_Robots/System_Shutdown.wav"
+        },
+        {
+          "group": "Data and Glitches",
+          "name": "Computer Thinking",
+          "url": "/sfx/SFX132/17_Data_and_Glitches/Computer_Thinking.wav"
+        },
+        {
+          "group": "Data and Glitches",
+          "name": "Data Burst",
+          "url": "/sfx/SFX132/17_Data_and_Glitches/Data_Burst.wav"
+        },
+        {
+          "group": "Data and Glitches",
+          "name": "Data Scan",
+          "url": "/sfx/SFX132/17_Data_and_Glitches/Data_Scan.wav"
+        },
+        {
+          "group": "Data and Glitches",
+          "name": "Data Steps",
+          "url": "/sfx/SFX132/17_Data_and_Glitches/Data_Steps.wav"
+        },
+        {
+          "group": "Data and Glitches",
+          "name": "Frame Tear",
+          "url": "/sfx/SFX132/17_Data_and_Glitches/Frame_Tear.wav"
+        },
+        {
+          "group": "Signals and Scans",
+          "name": "Connect",
+          "url": "/sfx/SFX132/18_Signals_and_Scans/Connect.wav"
+        },
+        {
+          "group": "Signals and Scans",
+          "name": "Disconnect",
+          "url": "/sfx/SFX132/18_Signals_and_Scans/Disconnect.wav"
+        },
+        {
+          "group": "Signals and Scans",
+          "name": "Radar Ping",
+          "url": "/sfx/SFX132/18_Signals_and_Scans/Radar_Ping.wav"
+        },
+        {
+          "group": "Signals and Scans",
+          "name": "Signal Sweep",
+          "url": "/sfx/SFX132/18_Signals_and_Scans/Signal_Sweep.wav"
+        },
+        {
+          "group": "Signals and Scans",
+          "name": "Sonar Ping",
+          "url": "/sfx/SFX132/18_Signals_and_Scans/Sonar_Ping.wav"
+        },
+        {
+          "group": "Lasers and Power",
+          "name": "Power Charge",
+          "url": "/sfx/SFX132/19_Lasers_and_Power/Power_Charge.wav"
+        },
+        {
+          "group": "Lasers and Power",
+          "name": "Power Zap",
+          "url": "/sfx/SFX132/19_Lasers_and_Power/Power_Zap.wav"
+        },
+        {
+          "group": "Lasers and Power",
+          "name": "Reactor Ping",
+          "url": "/sfx/SFX132/19_Lasers_and_Power/Reactor_Ping.wav"
+        },
+        {
+          "group": "Lasers and Power",
+          "name": "Short Laser",
+          "url": "/sfx/SFX132/19_Lasers_and_Power/Short_Laser.wav"
+        },
+        {
+          "group": "Lasers and Power",
+          "name": "Triple Laser",
+          "url": "/sfx/SFX132/19_Lasers_and_Power/Triple_Laser.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Dissolve",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Dissolve.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Freeze",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Freeze.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Hologram Fold",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Hologram_Fold.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Portal Close",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Portal_Close.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Portal Open",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Portal_Open.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Shield Off",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Shield_Off.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Shield On",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Shield_On.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Teleport",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Teleport.wav"
+        },
+        {
+          "group": "Portals and Shields",
+          "name": "Warp Tunnel",
+          "url": "/sfx/SFX132/20_Portals_and_Shields/Warp_Tunnel.wav"
+        },
+        {
+          "group": "Quick Swipes",
+          "name": "Double Swish",
+          "url": "/sfx/SFX132/21_Quick_Swipes/Double_Swish.wav"
+        },
+        {
+          "group": "Quick Swipes",
+          "name": "Quick Swipe",
+          "url": "/sfx/SFX132/21_Quick_Swipes/Quick_Swipe.wav"
+        },
+        {
+          "group": "Quick Swipes",
+          "name": "Sharp Swipe",
+          "url": "/sfx/SFX132/21_Quick_Swipes/Sharp_Swipe.wav"
+        },
+        {
+          "group": "Quick Swipes",
+          "name": "Tiny Swish",
+          "url": "/sfx/SFX132/21_Quick_Swipes/Tiny_Swish.wav"
+        },
+        {
+          "group": "Soft Sweeps",
+          "name": "Fabric Swipe",
+          "url": "/sfx/SFX132/22_Soft_Sweeps/Fabric_Swipe.wav"
+        },
+        {
+          "group": "Soft Sweeps",
+          "name": "Paper Sweep",
+          "url": "/sfx/SFX132/22_Soft_Sweeps/Paper_Sweep.wav"
+        },
+        {
+          "group": "Soft Sweeps",
+          "name": "Smooth Wave",
+          "url": "/sfx/SFX132/22_Soft_Sweeps/Smooth_Wave.wav"
+        },
+        {
+          "group": "Soft Sweeps",
+          "name": "Soft Glide",
+          "url": "/sfx/SFX132/22_Soft_Sweeps/Soft_Glide.wav"
+        },
+        {
+          "group": "Deep Whooshes",
+          "name": "Bass Pull",
+          "url": "/sfx/SFX132/23_Deep_Whooshes/Bass_Pull.wav"
+        },
+        {
+          "group": "Deep Whooshes",
+          "name": "Deep Roll",
+          "url": "/sfx/SFX132/23_Deep_Whooshes/Deep_Roll.wav"
+        },
+        {
+          "group": "Deep Whooshes",
+          "name": "Heavy Sweep",
+          "url": "/sfx/SFX132/23_Deep_Whooshes/Heavy_Sweep.wav"
+        },
+        {
+          "group": "Deep Whooshes",
+          "name": "Low Swoop",
+          "url": "/sfx/SFX132/23_Deep_Whooshes/Low_Swoop.wav"
+        },
+        {
+          "group": "Reverse Pulls",
+          "name": "Magnet Pull",
+          "url": "/sfx/SFX132/24_Reverse_Pulls/Magnet_Pull.wav"
+        },
+        {
+          "group": "Reverse Pulls",
+          "name": "Reverse Rise",
+          "url": "/sfx/SFX132/24_Reverse_Pulls/Reverse_Rise.wav"
+        },
+        {
+          "group": "Reverse Pulls",
+          "name": "Reverse Swish",
+          "url": "/sfx/SFX132/24_Reverse_Pulls/Reverse_Swish.wav"
+        },
+        {
+          "group": "Reverse Pulls",
+          "name": "Short Inhale",
+          "url": "/sfx/SFX132/24_Reverse_Pulls/Short_Inhale.wav"
+        },
+        {
+          "group": "Spins",
+          "name": "Circle Swish",
+          "url": "/sfx/SFX132/25_Spins/Circle_Swish.wav"
+        },
+        {
+          "group": "Spins",
+          "name": "Double Spin",
+          "url": "/sfx/SFX132/25_Spins/Double_Spin.wav"
+        },
+        {
+          "group": "Spins",
+          "name": "Slow Turn",
+          "url": "/sfx/SFX132/25_Spins/Slow_Turn.wav"
+        },
+        {
+          "group": "Spins",
+          "name": "Zigzag Swish",
+          "url": "/sfx/SFX132/25_Spins/Zigzag_Swish.wav"
+        },
+        {
+          "group": "Fast Passes",
+          "name": "Drop Pass",
+          "url": "/sfx/SFX132/26_Fast_Passes/Drop_Pass.wav"
+        },
+        {
+          "group": "Fast Passes",
+          "name": "Fast Flyby",
+          "url": "/sfx/SFX132/26_Fast_Passes/Fast_Flyby.wav"
+        },
+        {
+          "group": "Fast Passes",
+          "name": "Jet Pass",
+          "url": "/sfx/SFX132/26_Fast_Passes/Jet_Pass.wav"
+        },
+        {
+          "group": "Fast Passes",
+          "name": "Wide Pass",
+          "url": "/sfx/SFX132/26_Fast_Passes/Wide_Pass.wav"
+        }
+      ]
+    },
+    "flags_countries_195": [
+      {
+        "iso": "af",
+        "en": "Afghanistan"
+      },
+      {
+        "iso": "al",
+        "en": "Albania"
+      },
+      {
+        "iso": "dz",
+        "en": "Algeria"
+      },
+      {
+        "iso": "ad",
+        "en": "Andorra"
+      },
+      {
+        "iso": "ao",
+        "en": "Angola"
+      },
+      {
+        "iso": "ag",
+        "en": "Antigua and Barbuda"
+      },
+      {
+        "iso": "ar",
+        "en": "Argentina"
+      },
+      {
+        "iso": "am",
+        "en": "Armenia"
+      },
+      {
+        "iso": "au",
+        "en": "Australia"
+      },
+      {
+        "iso": "at",
+        "en": "Austria"
+      },
+      {
+        "iso": "az",
+        "en": "Azerbaijan"
+      },
+      {
+        "iso": "bs",
+        "en": "Bahamas"
+      },
+      {
+        "iso": "bh",
+        "en": "Bahrain"
+      },
+      {
+        "iso": "bd",
+        "en": "Bangladesh"
+      },
+      {
+        "iso": "bb",
+        "en": "Barbados"
+      },
+      {
+        "iso": "by",
+        "en": "Belarus"
+      },
+      {
+        "iso": "be",
+        "en": "Belgium"
+      },
+      {
+        "iso": "bz",
+        "en": "Belize"
+      },
+      {
+        "iso": "bj",
+        "en": "Benin"
+      },
+      {
+        "iso": "bt",
+        "en": "Bhutan"
+      },
+      {
+        "iso": "bo",
+        "en": "Bolivia"
+      },
+      {
+        "iso": "ba",
+        "en": "Bosnia and Herzegovina"
+      },
+      {
+        "iso": "bw",
+        "en": "Botswana"
+      },
+      {
+        "iso": "br",
+        "en": "Brazil"
+      },
+      {
+        "iso": "bn",
+        "en": "Brunei"
+      },
+      {
+        "iso": "bg",
+        "en": "Bulgaria"
+      },
+      {
+        "iso": "bf",
+        "en": "Burkina Faso"
+      },
+      {
+        "iso": "bi",
+        "en": "Burundi"
+      },
+      {
+        "iso": "cv",
+        "en": "Cabo Verde"
+      },
+      {
+        "iso": "kh",
+        "en": "Cambodia"
+      },
+      {
+        "iso": "cm",
+        "en": "Cameroon"
+      },
+      {
+        "iso": "ca",
+        "en": "Canada"
+      },
+      {
+        "iso": "cf",
+        "en": "Central African Republic"
+      },
+      {
+        "iso": "td",
+        "en": "Chad"
+      },
+      {
+        "iso": "cl",
+        "en": "Chile"
+      },
+      {
+        "iso": "cn",
+        "en": "China"
+      },
+      {
+        "iso": "co",
+        "en": "Colombia"
+      },
+      {
+        "iso": "km",
+        "en": "Comoros"
+      },
+      {
+        "iso": "cg",
+        "en": "Congo"
+      },
+      {
+        "iso": "cr",
+        "en": "Costa Rica"
+      },
+      {
+        "iso": "ci",
+        "en": "Côte d'Ivoire"
+      },
+      {
+        "iso": "hr",
+        "en": "Croatia"
+      },
+      {
+        "iso": "cu",
+        "en": "Cuba"
+      },
+      {
+        "iso": "cy",
+        "en": "Cyprus"
+      },
+      {
+        "iso": "cz",
+        "en": "Czech Republic (Czechia)"
+      },
+      {
+        "iso": "dk",
+        "en": "Denmark"
+      },
+      {
+        "iso": "dj",
+        "en": "Djibouti"
+      },
+      {
+        "iso": "dm",
+        "en": "Dominica"
+      },
+      {
+        "iso": "do",
+        "en": "Dominican Republic"
+      },
+      {
+        "iso": "kp",
+        "en": "North Korea"
+      },
+      {
+        "iso": "cd",
+        "en": "DR Congo"
+      },
+      {
+        "iso": "ec",
+        "en": "Ecuador"
+      },
+      {
+        "iso": "eg",
+        "en": "Egypt"
+      },
+      {
+        "iso": "sv",
+        "en": "El Salvador"
+      },
+      {
+        "iso": "gq",
+        "en": "Equatorial Guinea"
+      },
+      {
+        "iso": "er",
+        "en": "Eritrea"
+      },
+      {
+        "iso": "ee",
+        "en": "Estonia"
+      },
+      {
+        "iso": "sz",
+        "en": "Eswatini"
+      },
+      {
+        "iso": "et",
+        "en": "Ethiopia"
+      },
+      {
+        "iso": "fj",
+        "en": "Fiji"
+      },
+      {
+        "iso": "fi",
+        "en": "Finland"
+      },
+      {
+        "iso": "fr",
+        "en": "France"
+      },
+      {
+        "iso": "ga",
+        "en": "Gabon"
+      },
+      {
+        "iso": "gm",
+        "en": "Gambia"
+      },
+      {
+        "iso": "ge",
+        "en": "Georgia"
+      },
+      {
+        "iso": "de",
+        "en": "Germany"
+      },
+      {
+        "iso": "gh",
+        "en": "Ghana"
+      },
+      {
+        "iso": "gr",
+        "en": "Greece"
+      },
+      {
+        "iso": "gd",
+        "en": "Grenada"
+      },
+      {
+        "iso": "gt",
+        "en": "Guatemala"
+      },
+      {
+        "iso": "gn",
+        "en": "Guinea"
+      },
+      {
+        "iso": "gw",
+        "en": "Guinea-Bissau"
+      },
+      {
+        "iso": "gy",
+        "en": "Guyana"
+      },
+      {
+        "iso": "ht",
+        "en": "Haiti"
+      },
+      {
+        "iso": "va",
+        "en": "Holy See"
+      },
+      {
+        "iso": "hn",
+        "en": "Honduras"
+      },
+      {
+        "iso": "hu",
+        "en": "Hungary"
+      },
+      {
+        "iso": "is",
+        "en": "Iceland"
+      },
+      {
+        "iso": "in",
+        "en": "India"
+      },
+      {
+        "iso": "id",
+        "en": "Indonesia"
+      },
+      {
+        "iso": "ir",
+        "en": "Iran"
+      },
+      {
+        "iso": "iq",
+        "en": "Iraq"
+      },
+      {
+        "iso": "ie",
+        "en": "Ireland"
+      },
+      {
+        "iso": "il",
+        "en": "Israel"
+      },
+      {
+        "iso": "it",
+        "en": "Italy"
+      },
+      {
+        "iso": "jm",
+        "en": "Jamaica"
+      },
+      {
+        "iso": "jp",
+        "en": "Japan"
+      },
+      {
+        "iso": "jo",
+        "en": "Jordan"
+      },
+      {
+        "iso": "kz",
+        "en": "Kazakhstan"
+      },
+      {
+        "iso": "ke",
+        "en": "Kenya"
+      },
+      {
+        "iso": "ki",
+        "en": "Kiribati"
+      },
+      {
+        "iso": "kw",
+        "en": "Kuwait"
+      },
+      {
+        "iso": "kg",
+        "en": "Kyrgyzstan"
+      },
+      {
+        "iso": "la",
+        "en": "Laos"
+      },
+      {
+        "iso": "lv",
+        "en": "Latvia"
+      },
+      {
+        "iso": "lb",
+        "en": "Lebanon"
+      },
+      {
+        "iso": "ls",
+        "en": "Lesotho"
+      },
+      {
+        "iso": "lr",
+        "en": "Liberia"
+      },
+      {
+        "iso": "ly",
+        "en": "Libya"
+      },
+      {
+        "iso": "li",
+        "en": "Liechtenstein"
+      },
+      {
+        "iso": "lt",
+        "en": "Lithuania"
+      },
+      {
+        "iso": "lu",
+        "en": "Luxembourg"
+      },
+      {
+        "iso": "mg",
+        "en": "Madagascar"
+      },
+      {
+        "iso": "mw",
+        "en": "Malawi"
+      },
+      {
+        "iso": "my",
+        "en": "Malaysia"
+      },
+      {
+        "iso": "mv",
+        "en": "Maldives"
+      },
+      {
+        "iso": "ml",
+        "en": "Mali"
+      },
+      {
+        "iso": "mt",
+        "en": "Malta"
+      },
+      {
+        "iso": "mh",
+        "en": "Marshall Islands"
+      },
+      {
+        "iso": "mr",
+        "en": "Mauritania"
+      },
+      {
+        "iso": "mu",
+        "en": "Mauritius"
+      },
+      {
+        "iso": "mx",
+        "en": "Mexico"
+      },
+      {
+        "iso": "fm",
+        "en": "Micronesia"
+      },
+      {
+        "iso": "md",
+        "en": "Moldova"
+      },
+      {
+        "iso": "mc",
+        "en": "Monaco"
+      },
+      {
+        "iso": "mn",
+        "en": "Mongolia"
+      },
+      {
+        "iso": "me",
+        "en": "Montenegro"
+      },
+      {
+        "iso": "ma",
+        "en": "Morocco"
+      },
+      {
+        "iso": "mz",
+        "en": "Mozambique"
+      },
+      {
+        "iso": "mm",
+        "en": "Myanmar"
+      },
+      {
+        "iso": "na",
+        "en": "Namibia"
+      },
+      {
+        "iso": "nr",
+        "en": "Nauru"
+      },
+      {
+        "iso": "np",
+        "en": "Nepal"
+      },
+      {
+        "iso": "nl",
+        "en": "Netherlands"
+      },
+      {
+        "iso": "nz",
+        "en": "New Zealand"
+      },
+      {
+        "iso": "ni",
+        "en": "Nicaragua"
+      },
+      {
+        "iso": "ne",
+        "en": "Niger"
+      },
+      {
+        "iso": "ng",
+        "en": "Nigeria"
+      },
+      {
+        "iso": "mk",
+        "en": "North Macedonia"
+      },
+      {
+        "iso": "no",
+        "en": "Norway"
+      },
+      {
+        "iso": "om",
+        "en": "Oman"
+      },
+      {
+        "iso": "pk",
+        "en": "Pakistan"
+      },
+      {
+        "iso": "pw",
+        "en": "Palau"
+      },
+      {
+        "iso": "pa",
+        "en": "Panama"
+      },
+      {
+        "iso": "pg",
+        "en": "Papua New Guinea"
+      },
+      {
+        "iso": "py",
+        "en": "Paraguay"
+      },
+      {
+        "iso": "pe",
+        "en": "Peru"
+      },
+      {
+        "iso": "ph",
+        "en": "Philippines"
+      },
+      {
+        "iso": "pl",
+        "en": "Poland"
+      },
+      {
+        "iso": "pt",
+        "en": "Portugal"
+      },
+      {
+        "iso": "qa",
+        "en": "Qatar"
+      },
+      {
+        "iso": "ro",
+        "en": "Romania"
+      },
+      {
+        "iso": "ru",
+        "en": "Russia"
+      },
+      {
+        "iso": "rw",
+        "en": "Rwanda"
+      },
+      {
+        "iso": "kn",
+        "en": "Saint Kitts &#38; Nevis"
+      },
+      {
+        "iso": "lc",
+        "en": "Saint Lucia"
+      },
+      {
+        "iso": "ws",
+        "en": "Samoa"
+      },
+      {
+        "iso": "sm",
+        "en": "San Marino"
+      },
+      {
+        "iso": "st",
+        "en": "Sao Tome &#38; Principe"
+      },
+      {
+        "iso": "sa",
+        "en": "Saudi Arabia"
+      },
+      {
+        "iso": "sn",
+        "en": "Senegal"
+      },
+      {
+        "iso": "rs",
+        "en": "Serbia"
+      },
+      {
+        "iso": "sc",
+        "en": "Seychelles"
+      },
+      {
+        "iso": "sl",
+        "en": "Sierra Leone"
+      },
+      {
+        "iso": "sg",
+        "en": "Singapore"
+      },
+      {
+        "iso": "sk",
+        "en": "Slovakia"
+      },
+      {
+        "iso": "si",
+        "en": "Slovenia"
+      },
+      {
+        "iso": "sb",
+        "en": "Solomon Islands"
+      },
+      {
+        "iso": "so",
+        "en": "Somalia"
+      },
+      {
+        "iso": "za",
+        "en": "South Africa"
+      },
+      {
+        "iso": "kr",
+        "en": "South Korea"
+      },
+      {
+        "iso": "ss",
+        "en": "South Sudan"
+      },
+      {
+        "iso": "es",
+        "en": "Spain"
+      },
+      {
+        "iso": "lk",
+        "en": "Sri Lanka"
+      },
+      {
+        "iso": "vc",
+        "en": "St. Vincent &#38; Grenadines"
+      },
+      {
+        "iso": "ps",
+        "en": "State of Palestine"
+      },
+      {
+        "iso": "sd",
+        "en": "Sudan"
+      },
+      {
+        "iso": "sr",
+        "en": "Suriname"
+      },
+      {
+        "iso": "se",
+        "en": "Sweden"
+      },
+      {
+        "iso": "ch",
+        "en": "Switzerland"
+      },
+      {
+        "iso": "sy",
+        "en": "Syria"
+      },
+      {
+        "iso": "tj",
+        "en": "Tajikistan"
+      },
+      {
+        "iso": "tz",
+        "en": "Tanzania"
+      },
+      {
+        "iso": "th",
+        "en": "Thailand"
+      },
+      {
+        "iso": "tl",
+        "en": "Timor-Leste"
+      },
+      {
+        "iso": "tg",
+        "en": "Togo"
+      },
+      {
+        "iso": "to",
+        "en": "Tonga"
+      },
+      {
+        "iso": "tt",
+        "en": "Trinidad and Tobago"
+      },
+      {
+        "iso": "tn",
+        "en": "Tunisia"
+      },
+      {
+        "iso": "tr",
+        "en": "Turkey"
+      },
+      {
+        "iso": "tm",
+        "en": "Turkmenistan"
+      },
+      {
+        "iso": "tv",
+        "en": "Tuvalu"
+      },
+      {
+        "iso": "ae",
+        "en": "United Arab Emirates"
+      },
+      {
+        "iso": "gb",
+        "en": "United Kingdom"
+      },
+      {
+        "iso": "us",
+        "en": "United States"
+      },
+      {
+        "iso": "ug",
+        "en": "Uganda"
+      },
+      {
+        "iso": "ua",
+        "en": "Ukraine"
+      },
+      {
+        "iso": "uy",
+        "en": "Uruguay"
+      },
+      {
+        "iso": "uz",
+        "en": "Uzbekistan"
+      },
+      {
+        "iso": "vu",
+        "en": "Vanuatu"
+      },
+      {
+        "iso": "ve",
+        "en": "Venezuela"
+      },
+      {
+        "iso": "vn",
+        "en": "Vietnam"
+      },
+      {
+        "iso": "ye",
+        "en": "Yemen"
+      },
+      {
+        "iso": "zm",
+        "en": "Zambia"
+      },
+      {
+        "iso": "zw",
+        "en": "Zimbabwe"
+      }
+    ]
+  },
+  "script_templates_for_chatbot": {
+    "standard_7_field_example": "EPISODE_ID: EP_NEW_VIDEO\nFORMAT: 9:16\nFPS: 60\nSCENE_TYPE: map_studio_stage\n\n## SHOT 01 — 00:00–00:05\nVOICE: Câu hỏi hoặc nghịch lý đặt vấn đề ngay 00:00 (~15 từ, kết thúc bằng ? hoặc !).\nHÌNH ẢNH: [ZOOM: ĐỊA CẦU] Địa cầu 3D xoay nhanh vào vùng trọng tâm, hiển thị lãnh thổ Việt Nam, khoanh vùng đầy đủ Quần đảo Hoàng Sa (Việt Nam) và Quần đảo Trường Sa (Việt Nam).\nPOPUP: 2–5 TỪ CÔ ĐỌNG\nSFX: whoosh, breath_swell\nMOTION RULE: reveal, fly_to, border_trace, kinetic_headline\nCAMERA RULE: wide_establish\nSCENE TYPE: map_studio_stage\n",
+    "rich_mapeffect_v23_6_shot_example": "### `SHOT_01` (`00:00–00:06`) — Intro Địa Cầu 3D\n* **Camera & Map:** `lat: 21.0408, lon: 105.8861, country_iso: VNM`, `view: globe`, `zoom: 2.50 -> 4.60`, `camera_motion: globe_spin_dive`, `transition_in: none`.\n* **VO:** \"Từ ngày 10 đến 13 tháng 12, điều gì khiến một đường băng ở Hà Nội bỗng trở thành tâm điểm thế giới?\"\n* **MapEffect PRO MAX & 3D Assets:**\n  * `intro_preset: tactical_globe_lock`\n  * `country_flag_mode: attach_country`\n  * `moving_objects_3d`: `[\"may_bay\", \"van_tai_da_phuong_thuc\"]`\n  * `kinetic_text_preset: punch_scale` → **`ĐƯỜNG BĂNG ĐẶC BIỆT NHẤT 2026`**\n  * `sfx`: `[\"whoosh_globe\", \"jet_flyby\"]`\n"
+  }
+}

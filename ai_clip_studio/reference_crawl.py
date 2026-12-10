@@ -45,8 +45,10 @@ USER_AGENT = (
     "https://github.com/maithaihuy16102004/stick-man)"
 )
 
+WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 OPENVERSE_API = "https://api.openverse.org/v1/images/"
+DEFAULT_PROVIDERS = ("commons", "wikipedia", "openverse")
 
 # A pop-up card renders at ~640px wide; anything below 800px source
 # width upscales visibly soft. The height floor rejects thin
@@ -277,8 +279,53 @@ def search_openverse(query: str, limit: int = 8,
     return _candidates_openverse(_get_json(url, timeout))
 
 
+def _wikipedia_pageimage_titles(query: str, limit: int, timeout: float) -> list[str]:
+    params = {
+        "action": "query",
+        "generator": "search",
+        "gsrsearch": query,
+        "gsrnamespace": "0",
+        "gsrlimit": str(max(1, min(12, limit))),
+        "prop": "pageimages",
+        "piprop": "name",
+        "format": "json",
+    }
+    url = WIKIPEDIA_API + "?" + urllib.parse.urlencode(params)
+    payload = _get_json(url, timeout)
+    pages = (payload.get("query") or {}).get("pages") or {}
+    ordered = sorted(pages.values(), key=lambda p: int(p.get("index") or 999))
+    titles: list[str] = []
+    for p in ordered:
+        fname = str(p.get("pageimage") or "").strip()
+        if fname and not fname.lower().endswith(".svg"):
+            titles.append(f"File:{fname}")
+    return titles
+
+
+def search_wikipedia_pageimages(query: str, limit: int = 8,
+                                timeout: float = DEFAULT_TIMEOUT_S) -> list[dict]:
+    """Resolve authoritative Wikipedia article lead images via Commons imageinfo."""
+    file_titles = _wikipedia_pageimage_titles(query, limit=limit, timeout=timeout)
+    if not file_titles:
+        return []
+    params = {
+        "action": "query",
+        "titles": "|".join(file_titles[:limit]),
+        "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata",
+        "iiurlwidth": "1600",
+        "format": "json",
+    }
+    url = COMMONS_API + "?" + urllib.parse.urlencode(params)
+    cands = _candidates_commons(_get_json(url, timeout))
+    for cand in cands:
+        cand["provider"] = "wikipedia"
+    return cands
+
+
 _SEARCHERS = {
     "commons": search_commons,
+    "wikipedia": search_wikipedia_pageimages,
     "openverse": search_openverse,
 }
 
@@ -474,7 +521,7 @@ def _fetch_single_query(attempt: str, gate_query: str, cache,
 
 
 def fetch_reference(query: str, cache_dir,
-                    providers=("commons", "openverse"),
+                    providers=DEFAULT_PROVIDERS,
                     min_width: int = MIN_WIDTH_PX,
                     timeout: float = DEFAULT_TIMEOUT_S,
                     limit: int = 8,
@@ -577,15 +624,50 @@ def fetch_reference_candidates(query: str, cache_dir, *, trigger: str,
             seen_queries.add(key)
     results: list[dict] = []
     seen_hashes: set[str] = set()
+    unavailable_providers: set[str] = set()
+    # Shorter discovery queries retain the original query as the relevance
+    # gate below. This relaxes search syntax, never asset identity checks.
+    words = query.split()
+    for count in (6, 4, 3):
+        variant = " ".join(words[:count])
+        if len(words) > count and _query_key(variant) not in seen_queries:
+            attempts.append(variant)
+            seen_queries.add(_query_key(variant))
+    # Truncating a long description can leave the verb and discard the
+    # geographic subject ("Icebreaker leading container" never finds an
+    # Arctic icebreaker). Search the core object together with proper-name
+    # locations, while the original-query relevance gate still filters hits.
+    noise = {"ap", "reuters", "getty", "photo", "photograph", "archival",
+             "archive", "historical", "documentary", "image", "picture",
+             "leading", "showing", "near", "from", "with", "into", "during",
+             "the", "and", "in", "of", "at", "on", "a"}
+    core = [word.strip(" ,.-") for word in words
+            if word.strip(" ,.-").casefold() not in noise]
+    if core:
+        proper = [word for word in core[1:] if word[:1].isupper()]
+        semantic = " ".join(dict.fromkeys([core[0], *proper, *core[-1:]]))
+        for variant in (semantic, " ".join(core[:1] + core[-2:])):
+            key = _query_key(variant)
+            if variant and key not in seen_queries:
+                attempts.append(variant)
+                seen_queries.add(key)
     for attempt in attempts:
         for provider in providers:
+            if provider in unavailable_providers:
+                continue
             searcher = _SEARCHERS.get(provider)
             if searcher is None:
                 continue
             try:
+                print(f"ASSET_SEARCH {provider}: {attempt}", flush=True)
                 candidates = searcher(attempt, limit=limit, timeout=timeout)
-            except Exception:
+            except Exception as exc:
+                code = getattr(exc, "code", None)
+                print(f"ASSET_SEARCH_FAILED {provider}: {type(exc).__name__} HTTP={code}", flush=True)
+                if code in {401, 403, 429}:
+                    unavailable_providers.add(provider)
                 continue
+            print(f"ASSET_SEARCH_RESULTS {provider}: {len(candidates)}", flush=True)
             candidates = sorted(candidates, key=lambda item: _looks_like_map(str(item.get("title") or "")))
             for candidate in candidates:
                 if not title_is_relevant(str(candidate.get("title") or ""), query, trigger):

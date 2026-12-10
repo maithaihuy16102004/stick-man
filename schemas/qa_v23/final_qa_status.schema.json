@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "v23.1"
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "iteration": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "development_candidate": {
+      "type": "boolean"
+    },
+    "publication_approved": {
+      "type": "boolean"
+    },
+    "technical": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "blocked",
+        "unavailable",
+        "invalid",
+        "missing",
+        "pending"
+      ]
+    },
+    "artifact": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "blocked",
+        "unavailable",
+        "invalid",
+        "missing",
+        "pending"
+      ]
+    },
+    "editorial": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "blocked",
+        "unavailable",
+        "invalid",
+        "missing",
+        "pending"
+      ]
+    },
+    "human_review": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "blocked",
+        "unavailable",
+        "invalid",
+        "missing",
+        "pending"
+      ]
+    },
+    "blocking_findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifact_sha256": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generated_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "iteration",
+    "development_candidate",
+    "publication_approved",
+    "technical",
+    "artifact",
+    "editorial",
+    "human_review",
+    "blocking_findings",
+    "errors",
+    "artifact_sha256",
+    "generated_at"
+  ],
+  "additionalProperties": false,
+  "title": "VEBAY V23 aggregated QA status"
+}

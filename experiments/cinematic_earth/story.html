@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>VEBAY Cinematic Earth Story Test</title>
+  <link rel="stylesheet" href="/cesium/Widgets/widgets.css" />
+  <style>
+    :root { --accent: #ffcf4d; --ink: #f8fbff; }
+    html, body, #earth { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #010309; }
+    .cesium-viewer-bottom, .cesium-widget-credits { display: none !important; }
+    #finish { position: fixed; inset: 0; pointer-events: none; background:
+      radial-gradient(ellipse at 50% 45%, transparent 39%, rgba(0,2,9,.07) 70%, rgba(0,2,8,.38) 100%); }
+    #country-card { position: fixed; top: 7.5%; left: 7%; display: flex; align-items: center;
+      gap: 14px; max-width: 78%; padding: 12px 18px 12px 12px; color: var(--ink);
+      background: linear-gradient(110deg, rgba(5,12,24,.90), rgba(9,22,39,.70));
+      border: 1px solid rgba(255,255,255,.18); border-radius: 18px;
+      box-shadow: 0 12px 36px rgba(0,0,0,.38); opacity: 0; transform: translateY(-18px) scale(.96);
+      transform-origin: left center; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    #flag { width: 68px; height: 46px; flex: 0 0 auto; border-radius: 7px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 5px 16px rgba(0,0,0,.35); }
+    #flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #country-name { font-size: 34px; line-height: 1; font-weight: 850; letter-spacing: -.8px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #route-card { position: fixed; left: 7%; right: 7%; bottom: 13%; color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif; opacity: 0; transform: translateY(20px); }
+    #route-title { display: inline-block; max-width: 100%; padding: 10px 16px; border-radius: 13px;
+      background: rgba(4,10,20,.82); border-left: 5px solid var(--accent); font-size: 25px;
+      font-weight: 780; line-height: 1.15; overflow-wrap: anywhere; box-sizing: border-box; }
+  </style>
+  <script>window.CESIUM_BASE_URL = '/cesium/';</script>
+  <script src="/cesium/Cesium.js"></script>
+</head>
+<body>
+  <div id="earth"></div>
+  <div id="finish"></div>
+  <div id="country-card"><div id="flag"><img alt="" /></div><div id="country-name"></div></div>
+  <div id="route-card"><div id="route-title"></div></div>
+  <script src="/story.js"></script>
+</body>
+</html>

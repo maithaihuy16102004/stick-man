@@ -1,6 +1,12 @@
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
-$python = (Get-Command python -ErrorAction Stop).Source
+$venvPython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+$python = if (Test-Path $venvPython) { $venvPython } else { (Get-Command python -ErrorAction Stop).Source }
+$distIndex = Join-Path $PSScriptRoot 'frontend\dist\index.html'
+if (-not (Test-Path $distIndex)) {
+    Push-Location (Join-Path $PSScriptRoot 'frontend')
+    try { npm run build } finally { Pop-Location }
+}
 $logs = Join-Path $PSScriptRoot 'output'
 New-Item -ItemType Directory -Force -Path $logs | Out-Null
 $studioOut = Join-Path $logs 'studio.stdout.log'

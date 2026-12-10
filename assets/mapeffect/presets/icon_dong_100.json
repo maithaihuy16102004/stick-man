@@ -1,0 +1,432 @@
+{
+  "tool": "Icon Động",
+  "total_live": 100,
+  "allowed_non_human_count": 85,
+  "items": [
+    {
+      "id": "vi_tien",
+      "label": "Ví tiền",
+      "category": "Tài chính"
+    },
+    {
+      "id": "the_tin_dung",
+      "label": "Thẻ tín dụng",
+      "category": "Tài chính"
+    },
+    {
+      "id": "tiet_kiem",
+      "label": "Tiết kiệm",
+      "category": "Tài chính"
+    },
+    {
+      "id": "chuyen_tien",
+      "label": "Chuyển tiền",
+      "category": "Tài chính"
+    },
+    {
+      "id": "thanh_toan_qr",
+      "label": "Thanh toán QR",
+      "category": "Tài chính"
+    },
+    {
+      "id": "thanh_toan_di_dong",
+      "label": "Thanh toán di động",
+      "category": "Tài chính"
+    },
+    {
+      "id": "tien_mat",
+      "label": "Tiền mặt",
+      "category": "Tài chính"
+    },
+    {
+      "id": "dong_xu",
+      "label": "Đồng xu",
+      "category": "Tài chính"
+    },
+    {
+      "id": "tui_tien",
+      "label": "Túi tiền",
+      "category": "Tài chính"
+    },
+    {
+      "id": "bieu_do_tang",
+      "label": "Tăng trưởng",
+      "category": "Tài chính"
+    },
+    {
+      "id": "bieu_do_giam",
+      "label": "Sụt giảm",
+      "category": "Tài chính"
+    },
+    {
+      "id": "dau_tu",
+      "label": "Đầu tư",
+      "category": "Tài chính"
+    },
+    {
+      "id": "lai_suat",
+      "label": "Lãi suất",
+      "category": "Tài chính"
+    },
+    {
+      "id": "khoan_vay",
+      "label": "Khoản vay",
+      "category": "Tài chính"
+    },
+    {
+      "id": "tra_gop",
+      "label": "Trả góp",
+      "category": "Tài chính"
+    },
+    {
+      "id": "hoa_don",
+      "label": "Hóa đơn",
+      "category": "Tài chính"
+    },
+    {
+      "id": "bao_hiem",
+      "label": "Bảo hiểm tài chính",
+      "category": "Tài chính"
+    },
+    {
+      "id": "ket_sat",
+      "label": "Két sắt",
+      "category": "Tài chính"
+    },
+    {
+      "id": "hoan_tien",
+      "label": "Hoàn tiền",
+      "category": "Tài chính"
+    },
+    {
+      "id": "muc_tieu_tai_chinh",
+      "label": "Mục tiêu tài chính",
+      "category": "Tài chính"
+    },
+    {
+      "id": "troi_nang",
+      "label": "Trời nắng",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "it_may",
+      "label": "Ít mây",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "nhieu_may",
+      "label": "Nhiều mây",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "mua_nhe",
+      "label": "Mưa nhẹ",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "mua_lon",
+      "label": "Mưa lớn",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "giong_set",
+      "label": "Giông sét",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "gio_manh",
+      "label": "Gió mạnh",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "bao",
+      "label": "Bão",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "suong_mu",
+      "label": "Sương mù",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "tuyet_roi",
+      "label": "Tuyết rơi",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "mua_da",
+      "label": "Mưa đá",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "cau_vong",
+      "label": "Cầu vồng",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "nong_buc",
+      "label": "Nóng bức",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "lanh_gia",
+      "label": "Lạnh giá",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "dem_trang",
+      "label": "Đêm trăng",
+      "category": "Thời tiết"
+    },
+    {
+      "id": "nha_lien_ke",
+      "label": "Nhà liền kề",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "shophouse",
+      "label": "Shophouse",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "penthouse",
+      "label": "Penthouse",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "duplex",
+      "label": "Căn hộ duplex",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "can_ho_studio",
+      "label": "Căn hộ studio",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "condotel",
+      "label": "Condotel",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "biet_thu_nghi_duong",
+      "label": "Biệt thự nghỉ dưỡng",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "nha_o_xa_hoi",
+      "label": "Nhà ở xã hội",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "khu_do_thi",
+      "label": "Khu đô thị",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "khu_cong_nghiep",
+      "label": "Khu công nghiệp",
+      "category": "Bất động sản · Loại hình"
+    },
+    {
+      "id": "dat_nen",
+      "label": "Đất nền",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "so_hong",
+      "label": "Sổ hồng",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "quy_hoach",
+      "label": "Quy hoạch",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "do_dac",
+      "label": "Đo đạc địa chính",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "dinh_gia",
+      "label": "Định giá bất động sản",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "cho_thue_nha",
+      "label": "Cho thuê nhà",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "mua_ban_nha",
+      "label": "Mua bán nhà",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "ban_giao_nha",
+      "label": "Bàn giao nhà",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "nha_thong_minh",
+      "label": "Nhà thông minh",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "bao_tri_toa_nha",
+      "label": "Bảo trì tòa nhà",
+      "category": "Bất động sản · Giao dịch"
+    },
+    {
+      "id": "thang_may",
+      "label": "Thang máy",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "thang_cuon",
+      "label": "Thang cuốn",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "cong_ra_vao",
+      "label": "Cổng ra vào",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "le_tan",
+      "label": "Lễ tân",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "phong_hop",
+      "label": "Phòng họp",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "khu_bbq",
+      "label": "Khu BBQ",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "san_thuong",
+      "label": "Sân thượng",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "giat_ui",
+      "label": "Giặt ủi",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "khu_rac_tai_che",
+      "label": "Điểm tái chế",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "dien_mat_troi",
+      "label": "Điện mặt trời",
+      "category": "Tiện ích tòa nhà"
+    },
+    {
+      "id": "san_cau_long",
+      "label": "Sân cầu lông",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "san_bong_ro",
+      "label": "Sân bóng rổ",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "san_golf",
+      "label": "Sân golf",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "duong_chay_bo",
+      "label": "Đường chạy bộ",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "duong_xe_dap",
+      "label": "Đường xe đạp",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "yoga",
+      "label": "Yoga",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "spa",
+      "label": "Spa",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "dai_phun_nuoc",
+      "label": "Đài phun nước",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "cong_vien_thu_cung",
+      "label": "Công viên thú cưng",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "vuon_rau",
+      "label": "Vườn rau",
+      "category": "Thể thao & thư giãn"
+    },
+    {
+      "id": "sieu_thi",
+      "label": "Siêu thị",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "tiem_banh",
+      "label": "Tiệm bánh",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "cua_hang_hoa",
+      "label": "Cửa hàng hoa",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "salon_toc",
+      "label": "Salon tóc",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "khu_an_uong",
+      "label": "Khu ăn uống",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "trung_tam_ngoai_ngu",
+      "label": "Trung tâm ngoại ngữ",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "trung_tam_am_nhac",
+      "label": "Trung tâm âm nhạc",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "phong_kham_nha_khoa",
+      "label": "Nha khoa",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "giao_hang",
+      "label": "Giao hàng",
+      "category": "Dịch vụ đời sống"
+    },
+    {
+      "id": "diem_cuu_ho",
+      "label": "Điểm cứu hộ",
+      "category": "Dịch vụ đời sống"
+    }
+  ]
+}

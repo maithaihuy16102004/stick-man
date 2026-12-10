@@ -1,0 +1,85 @@
+{
+  "policy": "SINGLE_CANONICAL_MAP_LOCK",
+  "note": "User explicitly mandated ONLY 1 canonical satellite map style; all LUT styles/morphs bypassed in episode renders.",
+  "live_reference_buttons": [
+    {
+      "dataAttr": "data-base=\"satellite\"",
+      "text": "Vệ tinh",
+      "thumb": "/assets/mapthumb/satellite.webp?v=2"
+    },
+    {
+      "dataAttr": "data-base=\"streets\"",
+      "text": "Đường",
+      "thumb": "/assets/mapthumb/streets.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"liberty\"",
+      "text": "Tươi sáng",
+      "thumb": "/assets/mapthumb/ofm_liberty.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"bright\"",
+      "text": "Rực rỡ",
+      "thumb": "/assets/mapthumb/ofm_bright.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"positron\"",
+      "text": "Trắng tối giản",
+      "thumb": "/assets/mapthumb/ofm_positron.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"dark\"",
+      "text": "Tối",
+      "thumb": "/assets/mapthumb/ofm_dark.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"fiord\"",
+      "text": "Xám xanh",
+      "thumb": "/assets/mapthumb/ofm_fiord.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"banDoCo\"",
+      "text": "Bản đồ cổ",
+      "thumb": "/assets/mapthumb/ofm_banDoCo.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"bdsTrang\"",
+      "text": "BĐS · nét trắng",
+      "thumb": "/assets/mapthumb/ofm_bdsTrang.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"bdsSong\"",
+      "text": "BĐS · sông xanh",
+      "thumb": "/assets/mapthumb/ofm_bdsSong.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"bdsVang\"",
+      "text": "BĐS · nét vàng",
+      "thumb": "/assets/mapthumb/ofm_bdsVang.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"bdsDen\"",
+      "text": "BĐS · nền đen chữ vàng",
+      "thumb": "/assets/mapthumb/ofm_bdsDen.webp?v=2"
+    },
+    {
+      "dataAttr": "data-theme=\"song\"",
+      "text": "Bản đồ sông",
+      "thumb": "/assets/mapthumb/ofm_song.webp?v=2"
+    },
+    {
+      "dataAttr": "data-view=\"2d\"",
+      "text": "2D",
+      "thumb": null
+    },
+    {
+      "dataAttr": "data-view=\"3d\"",
+      "text": "3D",
+      "thumb": null
+    }
+  ],
+  "single_canonical_map_lock": true,
+  "active_map_id": "satellite_canonical",
+  "auto_globe_below_zoom": 5.8,
+  "chatbot_instruction": "CHỈ SỬ DỤNG ĐÚNG 1 LOẠI BẢN ĐỒ VỆ TINH DUY NHẤT xuyên suốt mọi shot; TUYỆT ĐỐI KHÔNG sinh tag đổi màu bản đồ (map_style / map_style_morph)."
+}

@@ -6,9 +6,9 @@
       "name": "Myinstants — United States",
       "url": "https://www.myinstants.com/en/index/us/",
       "kind": "sfx",
-      "access": "DISCOVERY_ONLY",
-      "download_enabled": false,
-      "reason": "Terms restrict access to personal noncommercial use; API terms prohibit building a sound database, directory, or index.",
+      "access": "USER_AUTHORIZED_CRAWL",
+      "download_enabled": true,
+      "reason": "User asserted explicit crawl and use permission on 2026-12-01; retain per-file provenance.",
       "terms_url": "https://www.myinstants.com/en/terms_of_use.html",
       "checked_at": "2026-11-27"
     },
@@ -17,9 +17,9 @@
       "name": "Myinstants — Việt Nam",
       "url": "https://www.myinstants.com/en/index/vn/",
       "kind": "sfx",
-      "access": "DISCOVERY_ONLY",
-      "download_enabled": false,
-      "reason": "Không tự động tải hoặc lập chỉ mục; từng clip cần bằng chứng quyền sử dụng riêng.",
+      "access": "USER_AUTHORIZED_CRAWL",
+      "download_enabled": true,
+      "reason": "Người dùng xác nhận đã được cấp quyền crawl và sử dụng ngày 2026-12-01; lưu provenance từng file.",
       "terms_url": "https://www.myinstants.com/en/terms_of_use.html",
       "checked_at": "2026-11-27"
     },
@@ -28,9 +28,9 @@
       "name": "Memekoo Việt Nam",
       "url": "https://vn.memekoo.com/",
       "kind": "meme",
-      "access": "MANUAL_IMPORT",
-      "download_enabled": false,
-      "reason": "Trang cho phép tải ảnh nhưng chưa xác minh được giấy phép thương mại hoặc quyền tái phân phối file gốc.",
+      "access": "USER_AUTHORIZED_CRAWL",
+      "download_enabled": true,
+      "reason": "Người dùng xác nhận đã được cấp quyền crawl và sử dụng ngày 2026-12-01; lưu provenance từng file.",
       "terms_url": null,
       "checked_at": "2026-11-27"
     }

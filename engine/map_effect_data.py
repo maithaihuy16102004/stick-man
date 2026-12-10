@@ -10,7 +10,7 @@ from typing import Any
 
 LAYER_NAMES = (
     "routes", "markers", "events", "countries", "control_zones",
-    "front_lines", "territory_spreads", "military_assets",
+    "front_lines", "territory_spreads", "military_assets", "measurements",
 )
 
 FACTUAL_GEOMETRY_LAYERS = {
@@ -18,11 +18,13 @@ FACTUAL_GEOMETRY_LAYERS = {
     "front_lines": ("points", 2),
     "control_zones": ("polygon", 3),
     "territory_spreads": ("polygon", 3),
+    "measurements": ("points", 2),
 }
 
 ROUTE_TYPES = {
     "advance", "attack", "naval_landing", "retreat", "supply",
-    "pipeline", "shipping", "transport", "movement",
+    "pipeline", "shipping", "transport", "movement", "flight", "missile",
+    "river", "geodesic_measurement", "orbital_ground_track",
 }
 
 
@@ -65,6 +67,23 @@ def _validate_layer_item(layer_name: str, item: dict[str, Any],
         if route_type not in ROUTE_TYPES:
             raise ValueError(f"route {identifier} has unsupported semantic type: {route_type}")
         item["type"] = route_type
+        # A route's authored semantics determine its visible traveller.  A
+        # missing presentation field must not turn a ship or aircraft into a
+        # generic dot after the AI planner is removed.
+        item.setdefault("marker_kind", {
+            "shipping": "ship", "naval_landing": "ship",
+            "flight": "aircraft", "supply": "logistics",
+            "attack": "unit", "advance": "unit",
+            "river": "arrowhead",
+            "geodesic_measurement": "arrowhead",
+            "orbital_ground_track": "satellite",
+        }.get(route_type, "arrowhead"))
+        if route_type == "river":
+            # Sourced Natural Earth hydrography centerlines preserve real river meanders;
+            # never apply corner-cutting Chaikin smoothing that cuts across land.
+            item["path_type"] = "RIVER_PATH"
+            item["smooth"] = False
+            item.setdefault("flow_pulses", 3)
         item.setdefault("direction", "forward")
         if item["direction"] not in {"forward", "reverse", "converge", "diverge"}:
             raise ValueError(f"route {identifier} has unsupported direction")
@@ -73,6 +92,9 @@ def _validate_layer_item(layer_name: str, item: dict[str, Any],
     return item
 
 MOTION_LAYER = {
+    "border_trace": ("countries", "front_lines"),
+    "territory_fill": ("countries", "control_zones"),
+    "shipping_flow": ("routes",),
     "event_pulse": ("events",),
     "highlight": ("markers", "countries", "events"),
     "boundary_reveal": ("countries", "front_lines"),
@@ -212,6 +234,16 @@ def apply_episode_map_data(folder: Path, layer: dict[str, Any],
         data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != "vebay.map-data.v1":
         raise ValueError("map_data.json schema must be vebay.map-data.v1")
+    # A camera-only map is a false success when the script asks for factual
+    # routes, borders or movement.  A safe-omission scaffold may be useful to
+    # draft geometry, but it is not a releasable animation plan.
+    omitted = [item for item in data.get("missing_dependencies") or []
+               if item.get("motion") in requested]
+    if omitted and missing_policy != "safe_omit":
+        detail = "; ".join(f"{item['motion']} ({', '.join(item.get('shots') or [])})"
+                           for item in omitted)
+        raise FileNotFoundError(
+            "script requests map animation without sourced WGS84 layers: " + detail)
     sources: dict[str, dict[str, Any]] = {}
     for source in data.get("sources") or []:
         source_id = str(source.get("id", "")).strip()
@@ -240,7 +272,8 @@ def apply_episode_map_data(folder: Path, layer: dict[str, Any],
         for shot_id, override in shot_overrides.items():
             if not isinstance(override, dict):
                 raise ValueError(f"map_data shot_overrides.{shot_id} must be an object")
-            merged_shots[shot_id] = {**merged_shots.get(shot_id, {}), **override}
+            merged_shots[shot_id] = {**merged_shots.get(shot_id, {}), **override,
+                                     "authoring_source": "map_data"}
         merged["shots"] = merged_shots
     for layer_name in LAYER_NAMES:
         existing = list(merged.get(layer_name) or [])
@@ -252,7 +285,18 @@ def apply_episode_map_data(folder: Path, layer: dict[str, Any],
             if not identifier:
                 raise ValueError(f"map_data {layer_name} item requires id")
             if identifier in existing_ids:
-                raise ValueError(f"duplicate map layer id: {identifier}")
+                # Geometry, factual status and provenance in map_data remain
+                # authoritative, but presentation fields compiled into the
+                # existing record (trim-path timing, moving head marker,
+                # colors and SFX-bound entity style) must survive. Replacing
+                # the whole record here previously turned every animated
+                # route back into a fully drawn static polyline.
+                compiled = next(candidate for candidate in existing
+                                if str(candidate.get("id", "")) == identifier)
+                item = {**compiled, **item}
+                existing = [candidate for candidate in existing
+                            if str(candidate.get("id", "")) != identifier]
+                existing_ids.discard(identifier)
             for shot_id in item.get("visible_shots") or []:
                 if shot_id not in shot_ids:
                     raise ValueError(f"{identifier} references missing visible shot: {shot_id}")

@@ -9,6 +9,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -117,6 +119,79 @@ def _designed_explosion(seed: int = 109) -> np.ndarray:
     return _stereo(_normalise(low * 1.4 + debris * .78, .78), 0, 0)
 
 
+def _atmospheric_tail(seed: int = 112) -> np.ndarray:
+    """Short restrained release bed for conclusions and L-cut tails."""
+    duration = 2.1
+    t = np.arange(round(duration * SR)) / SR
+    rng = np.random.default_rng(seed)
+    air = one_pole_lowpass(rng.standard_normal(len(t)), 2400)
+    tone = (np.sin(2 * np.pi * 98 * t) + .38 * np.sin(2 * np.pi * 147 * t))
+    envelope = np.exp(-1.55 * t) * np.minimum(1.0, t / .08)
+    return _stereo(_normalise((tone * .34 + air * .16) * envelope, .46), -.08, .08)
+
+
+def _ocean_ambience(seed: int = 113) -> np.ndarray:
+    """Loop-friendly designed sea bed; not presented as a field recording."""
+    duration = 4.0
+    t = np.arange(round(duration * SR)) / SR
+    rng = np.random.default_rng(seed)
+    air = one_pole_lowpass(rng.standard_normal(len(t)), 1900)
+    swell = .58 + .24 * np.sin(2 * np.pi * .19 * t) + .12 * np.sin(2 * np.pi * .37 * t + 1.2)
+    wash = one_pole_lowpass(rng.standard_normal(len(t)), 5200) * np.maximum(0, np.sin(2 * np.pi * .31 * t + .4))
+    envelope = np.minimum(1, t / .22) * np.minimum(1, (duration - t) / .28)
+    return _stereo(_normalise((air * swell * .34 + wash * .09) * envelope, .42), -.18, .18)
+
+
+def _wireless_telegraph(seed: int = 114) -> np.ndarray:
+    """Original Morse-like rhythmic cue without encoding a real message."""
+    duration = 1.65
+    t = np.arange(round(duration * SR)) / SR
+    gate = np.zeros_like(t)
+    cursor = .06
+    for index, units in enumerate((1, 1, 3, 1, 3, 1, 1)):
+        length = units * .065
+        gate[(t >= cursor) & (t < cursor + length)] = 1
+        cursor += length + (.055 if index % 2 else .075)
+    tone = np.sin(2 * np.pi * 710 * t) + .18 * np.sin(2 * np.pi * 1420 * t)
+    texture = one_pole_lowpass(np.random.default_rng(seed).standard_normal(len(t)), 3600) * .07
+    return _stereo(_normalise(fade_edges((tone + texture) * gate, .004, .02), .5), 0, 0)
+
+
+def _naval_engine(seed: int = 115) -> np.ndarray:
+    duration = 2.8
+    t = np.arange(round(duration * SR)) / SR
+    rng = np.random.default_rng(seed)
+    motor = np.sin(2 * np.pi * 42 * t + .24 * np.sin(2 * np.pi * 3.3 * t))
+    harmonic = .32 * np.sin(2 * np.pi * 84 * t)
+    texture = one_pole_lowpass(rng.standard_normal(len(t)), 900) * .26
+    envelope = np.minimum(1, t / .16) * np.minimum(1, (duration - t) / .22)
+    return _stereo(_normalise((motor * .46 + harmonic + texture) * envelope, .52), -.1, .1)
+
+
+def _ship_creak(seed: int = 116) -> np.ndarray:
+    duration = 1.25
+    t = np.arange(round(duration * SR)) / SR
+    rng = np.random.default_rng(seed)
+    bend = np.sin(2 * np.pi * (165 * t - 62 * t * t)) * np.exp(-2.4 * t)
+    grain = one_pole_lowpass(rng.standard_normal(len(t)), 2100) * np.exp(-5.2 * t)
+    pulse = np.minimum(1, t / .035)
+    return _stereo(_normalise((bend * .52 + grain * .18) * pulse, .44), -.2, .1)
+
+
+def _distant_battle(seed: int = 117) -> np.ndarray:
+    """Restrained designed distant impacts, not a real battle recording."""
+    duration = 3.2
+    n = round(duration * SR)
+    signal = np.zeros(n)
+    for index, offset in enumerate((.28, 1.18, 2.34)):
+        hit = thump(.72, 43 + index * 4, seed + index)
+        start = round(offset * SR)
+        end = min(n, start + len(hit))
+        signal[start:end] += hit[:end - start] * (.42 - index * .06)
+    air = one_pole_lowpass(np.random.default_rng(seed + 9).standard_normal(n), 750) * .08
+    return _stereo(_normalise(signal + air, .48), -.16, .16)
+
+
 GENERATORS = {
     "whoosh_transition": (_whoosh, "transition"),
     "riser_short": (_riser, "emotion"),
@@ -129,7 +204,112 @@ GENERATORS = {
     "aircraft_pass_designed": (lambda: _vehicle("aircraft", 107), "vehicle"),
     "tank_rumble_designed": (lambda: _vehicle("tank", 108), "vehicle"),
     "explosion_designed": (_designed_explosion, "impact"),
+    "atmospheric_tail": (_atmospheric_tail, "ambience_tail"),
+    "ocean_ambience_designed": (_ocean_ambience, "maritime_ambience"),
+    "wireless_telegraph_designed": (_wireless_telegraph, "communications"),
+    "naval_engine_designed": (_naval_engine, "vehicle"),
+    "ship_creak_designed": (_ship_creak, "maritime_detail"),
+    "distant_battle_designed": (_distant_battle, "distant_impact"),
 }
+
+
+_SEMANTIC_ALIASES: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("ocean", "sea_wave", "waves", "surf"), "ocean_ambience_designed"),
+    (("wireless", "telegraph", "morse"), "wireless_telegraph_designed"),
+    (("naval_engine", "ship_engine", "marine_engine"), "naval_engine_designed"),
+    (("ship_creak", "hull_creak", "wood_creak"), "ship_creak_designed"),
+    (("distant_naval", "distant_battle", "battle_ambience"), "distant_battle_designed"),
+    (("atmos", "ambient", "tail", "resolve", "release"), "atmospheric_tail"),
+    (("aircraft", "airplane", "plane", "propeller", "jet"), "aircraft_pass_designed"),
+    (("tank", "tank_rumble"), "tank_rumble_designed"),
+    (("explosion", "bomb", "blast"), "explosion_designed"),
+    (("route", "boundary", "border", "line_draw", "map_draw"), "route_trace"),
+    (("location", "marker", "pin", "ping"), "location_ping"),
+    (("brake", "scratch", "record_stop", "decelerate"), "record_stop"),
+    (("radio", "static", "alarm", "alert", "warning"), "alert_graphic"),
+    (("riser", "build", "swell"), "riser_short"),
+    (("whoosh", "swoosh", "whip", "swipe", "transition"), "whoosh_transition"),
+    (("click", "tick", "counter", "ding", "bell", "unlock", "ui"), "pop_ui"),
+    (("impact", "hit", "boom", "bass", "sub", "gate", "lock", "cargo_drop", "close"), "impact_low"),
+    (("pop", "reveal"), "pop_ui"),
+)
+
+
+def resolve_scripted_cues(output: Path, cue_names: list[str] | set[str]) -> dict:
+    """Materialize every authored semantic cue before the render preflight.
+
+    Cue names remain stable in the timeline, while the manifest records which
+    project-original designed signal implements each name.  Unknown semantics
+    fail here, before frames are rendered, with an actionable dependency.
+    """
+    manifest = generate_kit(output)
+    available = {item["id"]: item for item in manifest["items"]}
+    resolutions = []
+    unsupported = []
+    for raw_name in sorted({str(name).strip() for name in cue_names if str(name).strip()}):
+        safe_name = re.sub(r"[^A-Za-z0-9_]+", "_", raw_name).strip("_")
+        if not safe_name:
+            unsupported.append(raw_name)
+            continue
+        target = output / f"{safe_name}.wav"
+        # Auto-media and user imports are staged before the director compiler.
+        # Preserve those cleared, already-resolved files instead of guessing
+        # again from their technical AUTO_SHOT_* names.
+        if target.is_file() and target.stat().st_size > 44:
+            resolutions.append({
+                "cue": raw_name, "file": target.name, "resolved_to": "existing_episode_asset",
+                "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                "source": "pre-staged episode SFX",
+            })
+            continue
+        catalog_sfx = (
+            Path(__file__).resolve().parent.parent
+            / "library"
+            / "media_warehouse"
+            / "files"
+            / "sfx"
+            / f"{safe_name}.wav"
+        )
+        if catalog_sfx.is_file() and catalog_sfx.stat().st_size > 44:
+            shutil.copy2(catalog_sfx, target)
+            resolutions.append({
+                "cue": raw_name, "file": target.name, "resolved_to": safe_name,
+                "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                "source": "VEBAY media warehouse SFX",
+            })
+            continue
+        if safe_name in available:
+            source_id = safe_name
+        else:
+            normalized = safe_name.casefold()
+            source_id = next((candidate for tokens, candidate in _SEMANTIC_ALIASES
+                              if any(token in normalized for token in tokens)), "")
+        if not source_id:
+            unsupported.append(raw_name)
+            continue
+        source = output / f"{source_id}.wav"
+        if source.resolve() != target.resolve():
+            shutil.copy2(source, target)
+        resolutions.append({
+            "cue": raw_name, "file": target.name, "resolved_to": source_id,
+            "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+            "source": "VEBAY original designed SFX",
+            "recorded_real_world_event": False,
+        })
+    record = {
+        "schema": "vebay.scripted-sfx-resolution.v1",
+        "resolutions": resolutions,
+        "unsupported": unsupported,
+    }
+    (output / "scripted_cues.json").write_text(
+        json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    if unsupported:
+        raise FileNotFoundError(
+            "unsupported scripted SFX semantics: " + ", ".join(unsupported)
+            + "; import a cleared WAV or use a supported semantic cue name"
+        )
+    return record
 
 
 def generate_kit(output: Path) -> dict:

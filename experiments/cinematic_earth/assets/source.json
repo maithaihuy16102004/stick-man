@@ -1,0 +1,14 @@
+{
+  "schema": "vebay.asset-provenance.v1",
+  "id": "nasa_svs_3615_earth_clouds_8192",
+  "path": "nasa_svs_3615_earth_clouds_8192.jpg",
+  "sha256": "5ea6b68a4412421cae11711ae4fec1a7b1f2dbd7265c0c3004d487a03c43be9a",
+  "source_page": "https://svs.gsfc.nasa.gov/3615/",
+  "download_url": "https://svs.gsfc.nasa.gov/vis/a000000/a003600/a003615/flat_earth_Largest_still.0330.jpg",
+  "credit": "NASA/Goddard Space Flight Center Scientific Visualization Studio. Blue Marble Next Generation courtesy Reto Stockli (NASA/GSFC) and NASA Earth Observatory.",
+  "datasets": [
+    "BMNG (Blue Marble: Next Generation), Terra/Aqua MODIS",
+    "CPC global cloud composite, 2007-07-01"
+  ],
+  "usage": "Earth-orientation beauty pass only; not a substitute for cloud-free geographic evidence"
+}

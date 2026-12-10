@@ -1,0 +1,2653 @@
+{
+  "schema": "vebay.mapeffect_import.v1",
+  "source_dir": "https://mapeffect.app/edit (cloned via browser subagent 6f3f42ef-e943-4c9e-93cd-2ae08d896e5d)",
+  "dest_dir": "assets/mapeffect",
+  "dry_run": false,
+  "counts": {
+    "models": 35,
+    "sprites": 35,
+    "icons": 258,
+    "presets": 19,
+    "js_source_files": 46,
+    "skipped_blocked_human": 33,
+    "skipped_invalid_json": 0
+  },
+  "imported_models": [
+    {
+      "id": "ben-du-thuyen",
+      "dest_rel": "models/ben-du-thuyen.glb",
+      "ext": ".glb",
+      "bytes": 2661800,
+      "sha256": "3a4e91ec92f05b99a7091502d2450e363b65d4f94e419d61fde410676476b785"
+    },
+    {
+      "id": "benh-vien",
+      "dest_rel": "models/benh-vien.glb",
+      "ext": ".glb",
+      "bytes": 6629212,
+      "sha256": "3bad0ec44c75350e5e6892fa7ef0b87eeb6b9e552b16bd9b0f307bdcd1cf0021"
+    },
+    {
+      "id": "biet-thu-mai-thai",
+      "dest_rel": "models/biet-thu-mai-thai.glb",
+      "ext": ".glb",
+      "bytes": 701300,
+      "sha256": "950e69dd928e905d7ef1f71c076cd17e64870b0c7c4133594c447c3d12c96c66"
+    },
+    {
+      "id": "cau-day-vang",
+      "dest_rel": "models/cau-day-vang.glb",
+      "ext": ".glb",
+      "bytes": 1189932,
+      "sha256": "1c42a45712b3aaa5ca18da818ce69214fe9826bf0a38d33ae1186705933aad38"
+    },
+    {
+      "id": "chua-viet",
+      "dest_rel": "models/chua-viet.glb",
+      "ext": ".glb",
+      "bytes": 2168236,
+      "sha256": "f07073b4752370e7c7134e8b7b611d7f88b9b26bedb9185301df419011b39d04"
+    },
+    {
+      "id": "chung-cu-cao-tang",
+      "dest_rel": "models/chung-cu-cao-tang.glb",
+      "ext": ".glb",
+      "bytes": 222592,
+      "sha256": "f3a6639d0679aae3698244b6043aba10dd545aaca305041425a8c2d10ce70ece"
+    },
+    {
+      "id": "clubhouse-ho-boi",
+      "dest_rel": "models/clubhouse-ho-boi.glb",
+      "ext": ".glb",
+      "bytes": 853920,
+      "sha256": "2b14ec3958b080daae9b3233569e24e1dd667bb9e90aa311d18c4092e22d9c3b"
+    },
+    {
+      "id": "cong-vien-ho-trung-tam",
+      "dest_rel": "models/cong-vien-ho-trung-tam.glb",
+      "ext": ".glb",
+      "bytes": 2940000,
+      "sha256": "3a1789ed988c7eef3aa75ae68134a57f984d6f930d0211c780cea0df6421d89b"
+    },
+    {
+      "id": "dai-bac",
+      "dest_rel": "models/dai-bac.glb",
+      "ext": ".glb",
+      "bytes": 2269096,
+      "sha256": "c4bf82b9ec3f71133f0f7923a415b3893cd920940233166e5f8cdf2473d44506"
+    },
+    {
+      "id": "day-shophouse-hien-dai",
+      "dest_rel": "models/day-shophouse-hien-dai.glb",
+      "ext": ".glb",
+      "bytes": 665324,
+      "sha256": "82c4d892c42456a5bf9b323073acf6fbc4f084342a587ee73a92ce892f948a06"
+    },
+    {
+      "id": "ga-metro-tren-cao",
+      "dest_rel": "models/ga-metro-tren-cao.glb",
+      "ext": ".glb",
+      "bytes": 1511564,
+      "sha256": "378556ae2761682c7d6827ed612cf0bcaef4bbb8b80101149d309a1e336c2914"
+    },
+    {
+      "id": "hang-rao-bien-gioi",
+      "dest_rel": "models/hang-rao-bien-gioi.glb",
+      "ext": ".glb",
+      "bytes": 531156,
+      "sha256": "97ebde18fe14ce60d3e0502bdadab98fe3a26e6c4b7ed09df9e24bcdc331d784"
+    },
+    {
+      "id": "icon-vi-tri",
+      "dest_rel": "models/icon-vi-tri.glb",
+      "ext": ".glb",
+      "bytes": 1243024,
+      "sha256": "f24937ee9f5f9fa10fc23c5bd5e761fc393c5078d634b99994e31aa1ccd50d97"
+    },
+    {
+      "id": "khu-can-ho",
+      "dest_rel": "models/khu-can-ho.glb",
+      "ext": ".glb",
+      "bytes": 493592,
+      "sha256": "a5f36ad04a915ed552668ea0c0022e0efc8a1e09bd8c3ba6febabe228f985570"
+    },
+    {
+      "id": "khu-cong-nghiep",
+      "dest_rel": "models/khu-cong-nghiep.glb",
+      "ext": ".glb",
+      "bytes": 4666676,
+      "sha256": "a574a07733d8a764d82f7166d2661f0788a6ef96eec22c9a0f8cc0edc6c89211"
+    },
+    {
+      "id": "may-bay-phan-luc",
+      "dest_rel": "models/may-bay-phan-luc.glb",
+      "ext": ".glb",
+      "bytes": 7433040,
+      "sha256": "6c110c6bf3806f5a808688a6968b9a1b539f0f2fdae889a2ed1573d3bbb951d5"
+    },
+    {
+      "id": "may-xuc",
+      "dest_rel": "models/may-xuc.glb",
+      "ext": ".glb",
+      "bytes": 1704748,
+      "sha256": "bd43aec0418adbe42f499322e2df22aff00a1a82c67cbea87256df610dabc234"
+    },
+    {
+      "id": "mo-hinh-tau-cao-toc",
+      "dest_rel": "models/mo-hinh-tau-cao-toc.glb",
+      "ext": ".glb",
+      "bytes": 3207916,
+      "sha256": "1720dc7c2e9670e358962cc37c804d1cc4ea871a16b7bba82e36dcfdf195d2d7"
+    },
+    {
+      "id": "nha-1-tret-1-lau-chi-nha",
+      "dest_rel": "models/nha-1-tret-1-lau-chi-nha.glb",
+      "ext": ".glb",
+      "bytes": 379000,
+      "sha256": "5647f96b096aea5e1a244794039431d77486ba11c8fd7b3292a16d73707a715b"
+    },
+    {
+      "id": "nha-cap-4-1-tret-chi-nha",
+      "dest_rel": "models/nha-cap-4-1-tret-chi-nha.glb",
+      "ext": ".glb",
+      "bytes": 368928,
+      "sha256": "05fd9e3e33d5f5efe65a284f446319115896bfff5b82848b4d05ad0932cd369a"
+    },
+    {
+      "id": "nha-ga-san-bay",
+      "dest_rel": "models/nha-ga-san-bay.glb",
+      "ext": ".glb",
+      "bytes": 2326452,
+      "sha256": "87c1cfd5a5dada874b816f586b0430da175b964e68484b590953b11bc7dceae1"
+    },
+    {
+      "id": "nha-pho-3-tang",
+      "dest_rel": "models/nha-pho-3-tang.glb",
+      "ext": ".glb",
+      "bytes": 458780,
+      "sha256": "3b69001036f7774bcce402ecf16fba3a024f3bb5958e29884026a980415f5de2"
+    },
+    {
+      "id": "nut-giao-cau-vuot",
+      "dest_rel": "models/nut-giao-cau-vuot.glb",
+      "ext": ".glb",
+      "bytes": 1666400,
+      "sha256": "21ba4907a56b46854d1c365575c3cebbcc7c4dce19d375a83d5ec17bb3e33086"
+    },
+    {
+      "id": "o-to-con",
+      "dest_rel": "models/o-to-con.glb",
+      "ext": ".glb",
+      "bytes": 521600,
+      "sha256": "6a8f70cd0593b7b36781a83b9de2a926a920eb0c5931ff1af643ed4b90ffcec8"
+    },
+    {
+      "id": "san-golf",
+      "dest_rel": "models/san-golf.glb",
+      "ext": ".glb",
+      "bytes": 2856288,
+      "sha256": "41b31ee35ce00a57a5c217b1442b8f21c696c4733339c4bbe88db6c6855f419f"
+    },
+    {
+      "id": "tau-cho-hang",
+      "dest_rel": "models/tau-cho-hang.glb",
+      "ext": ".glb",
+      "bytes": 9630124,
+      "sha256": "e0c8796b0bd986e20a88e2a9426a890248a78fe361e063ba9f67fa28d3f080eb"
+    },
+    {
+      "id": "thap-can-ho-hien-dai",
+      "dest_rel": "models/thap-can-ho-hien-dai.glb",
+      "ext": ".glb",
+      "bytes": 1347028,
+      "sha256": "8f3628576d9abf67e65e1490c37d159e70b11d2eea13ba5e0bc8d2a54a8a57ed"
+    },
+    {
+      "id": "thap-cau-cong-trinh",
+      "dest_rel": "models/thap-cau-cong-trinh.glb",
+      "ext": ".glb",
+      "bytes": 1682224,
+      "sha256": "4cbd591511de7d030bd61789dfc6f6433d80b9e459263e214f8d51aca9c6cc72"
+    },
+    {
+      "id": "thap-doi-cau-noi",
+      "dest_rel": "models/thap-doi-cau-noi.glb",
+      "ext": ".glb",
+      "bytes": 1943788,
+      "sha256": "0be2ee99cf1ec71302ee2588d0f654b3b3cc1fc28d84eec9f56e293a313798bb"
+    },
+    {
+      "id": "thap-van-phong-sieu-cao",
+      "dest_rel": "models/thap-van-phong-sieu-cao.glb",
+      "ext": ".glb",
+      "bytes": 2097496,
+      "sha256": "8da67dbe058623f7c07c043c82cb1c630bb365cdf5d79ab7e5cb6c15dfecb4be"
+    },
+    {
+      "id": "toa-nha-van-phong",
+      "dest_rel": "models/toa-nha-van-phong.glb",
+      "ext": ".glb",
+      "bytes": 300764,
+      "sha256": "0bf66e5fece89ecbf83ab660d85aaf59f4cd8769fbefa167d318132b71bad686"
+    },
+    {
+      "id": "tru-so-uy-ban",
+      "dest_rel": "models/tru-so-uy-ban.glb",
+      "ext": ".glb",
+      "bytes": 12149260,
+      "sha256": "d3f1904a8a8b73b392ce4746035f9931110899f7ae5d022415fdeacdf952a86a"
+    },
+    {
+      "id": "truong-hoc",
+      "dest_rel": "models/truong-hoc.glb",
+      "ext": ".glb",
+      "bytes": 420952,
+      "sha256": "462701d506a75f72d364966afadcb8b495f31143649f5f0b247fe5b93ae8b6dc"
+    },
+    {
+      "id": "xe-buyt",
+      "dest_rel": "models/xe-buyt.glb",
+      "ext": ".glb",
+      "bytes": 5665820,
+      "sha256": "d503b4a9ae1d906130a37156475611546a6bbe690d09cc056f40e1529d7ce575"
+    },
+    {
+      "id": "xe-container",
+      "dest_rel": "models/xe-container.glb",
+      "ext": ".glb",
+      "bytes": 3568956,
+      "sha256": "5bee76ec2f8f1cebb8dbd471b9b4907dcf0117f144674c5f13771a1b9d212bac"
+    }
+  ],
+  "imported_sprites": [
+    {
+      "id": "ben-du-thuyen_4view",
+      "dest_rel": "sprites/ben-du-thuyen_4view.png",
+      "bytes": 232676,
+      "sha256": "3cd9cb9a67ccedb076050fec88d34cc1eb41c7a15624da7717bed8b71f8c172d"
+    },
+    {
+      "id": "benh-vien_4view",
+      "dest_rel": "sprites/benh-vien_4view.png",
+      "bytes": 405067,
+      "sha256": "e218146124b9936e2cc50a0557ac9332ef6abf543760fe1f341b2086b7ef82d1"
+    },
+    {
+      "id": "biet-thu-mai-thai_4view",
+      "dest_rel": "sprites/biet-thu-mai-thai_4view.png",
+      "bytes": 326078,
+      "sha256": "c25e248b19a92e92d9797a37f2020ab988f0eda838d43407ec7da5ceb6b7fff3"
+    },
+    {
+      "id": "cau-day-vang_4view",
+      "dest_rel": "sprites/cau-day-vang_4view.png",
+      "bytes": 196154,
+      "sha256": "3f838c5b8b50bf32d1bfeb4fd333d1583cd9e3b57a2e4ce5db9b9a74b57f3cde"
+    },
+    {
+      "id": "chua-viet_4view",
+      "dest_rel": "sprites/chua-viet_4view.png",
+      "bytes": 305573,
+      "sha256": "6af14b6b1bf9e73b2c8b5a567e050e48836a0a76fce4d3d72c4ca5da194878c7"
+    },
+    {
+      "id": "chung-cu-cao-tang_4view",
+      "dest_rel": "sprites/chung-cu-cao-tang_4view.png",
+      "bytes": 271447,
+      "sha256": "7b56f65edd19e6e36e18002ed69e9e6c6686533dc8a59c6cd8500941f12ec216"
+    },
+    {
+      "id": "clubhouse-ho-boi_4view",
+      "dest_rel": "sprites/clubhouse-ho-boi_4view.png",
+      "bytes": 301069,
+      "sha256": "535ed8271f4d365360bccd6b03ca8e9f01d7741933e9483c210f71752c2bb684"
+    },
+    {
+      "id": "cong-vien-ho-trung-tam_4view",
+      "dest_rel": "sprites/cong-vien-ho-trung-tam_4view.png",
+      "bytes": 283683,
+      "sha256": "e17a77e9bd0cc814627621e65dbf442b248f663570a953c542108d54552b844d"
+    },
+    {
+      "id": "dai-bac_4view",
+      "dest_rel": "sprites/dai-bac_4view.png",
+      "bytes": 178065,
+      "sha256": "358e64c110af31227edb9859052b67530c8f7eff4639a040e3098bef170f1d69"
+    },
+    {
+      "id": "day-shophouse-hien-dai_4view",
+      "dest_rel": "sprites/day-shophouse-hien-dai_4view.png",
+      "bytes": 302759,
+      "sha256": "c74e26f647447a48301aa40496b82196e075e518307d965af0fa13145b8ce2cd"
+    },
+    {
+      "id": "ga-metro-tren-cao_4view",
+      "dest_rel": "sprites/ga-metro-tren-cao_4view.png",
+      "bytes": 153272,
+      "sha256": "ea920df892e69bdf0d286aae21a99cd4cae8970be38b9bb0c217df9ef0bd2e9d"
+    },
+    {
+      "id": "hang-rao-bien-gioi_4view",
+      "dest_rel": "sprites/hang-rao-bien-gioi_4view.png",
+      "bytes": 176862,
+      "sha256": "c1bed1db26aaff7cdad033728b7e10303ba71174a9dff20eaf0a9aed57da128c"
+    },
+    {
+      "id": "icon-vi-tri_4view",
+      "dest_rel": "sprites/icon-vi-tri_4view.png",
+      "bytes": 170467,
+      "sha256": "02980605569968433dfc7e82cf6893f742eb151406b428fb8cdffa672f2176ef"
+    },
+    {
+      "id": "khu-can-ho_4view",
+      "dest_rel": "sprites/khu-can-ho_4view.png",
+      "bytes": 345668,
+      "sha256": "28039749ad759afbfad19fa9aeec892b2dcdbc06a297fdf12921475f9b488c1d"
+    },
+    {
+      "id": "khu-cong-nghiep_4view",
+      "dest_rel": "sprites/khu-cong-nghiep_4view.png",
+      "bytes": 148729,
+      "sha256": "816ff8c55ba416e4a565db6295de7176e8def1b9ff791a655d49a85b231c2df0"
+    },
+    {
+      "id": "may-bay-phan-luc_16dir",
+      "dest_rel": "sprites/may-bay-phan-luc_16dir.png",
+      "bytes": 276790,
+      "sha256": "5795fd368080c2eb4a88a89d2cae32066201f89bb3324346f2234c01553b3cf5"
+    },
+    {
+      "id": "may-xuc_16dir",
+      "dest_rel": "sprites/may-xuc_16dir.png",
+      "bytes": 471500,
+      "sha256": "6d7eb32622bc46b1cbb4e89e3c85788c18ca10742a75fde349c4fcb11bbaf7c4"
+    },
+    {
+      "id": "mo-hinh-tau-cao-toc_16dir",
+      "dest_rel": "sprites/mo-hinh-tau-cao-toc_16dir.png",
+      "bytes": 230575,
+      "sha256": "fd9a2c16ed4f8f9fe3cc986d3d6811e9a7906287ccd41aa820f66c5eb687a697"
+    },
+    {
+      "id": "nha-1-tret-1-lau-chi-nha_4view",
+      "dest_rel": "sprites/nha-1-tret-1-lau-chi-nha_4view.png",
+      "bytes": 256414,
+      "sha256": "d3cb6d96ff41602af9e048a4e1c5ed30cca8b5c3c1b8cabd133c059e93291075"
+    },
+    {
+      "id": "nha-cap-4-1-tret-chi-nha_4view",
+      "dest_rel": "sprites/nha-cap-4-1-tret-chi-nha_4view.png",
+      "bytes": 322810,
+      "sha256": "2132ad532a4b72db72a127c62a378ffadeb6d5e0d87a40e3e999b1da2429de94"
+    },
+    {
+      "id": "nha-ga-san-bay_4view",
+      "dest_rel": "sprites/nha-ga-san-bay_4view.png",
+      "bytes": 230288,
+      "sha256": "28a85a2b2f5348a2d73b27551a6047ad2d90733a7a47bf5e28b0f8a78baf70e8"
+    },
+    {
+      "id": "nha-pho-3-tang_4view",
+      "dest_rel": "sprites/nha-pho-3-tang_4view.png",
+      "bytes": 294587,
+      "sha256": "bda7f0b286d865cbd99e4c0d578372ec3b41c0418cc8990cbd4c9d814e4ad4fe"
+    },
+    {
+      "id": "nut-giao-cau-vuot_4view",
+      "dest_rel": "sprites/nut-giao-cau-vuot_4view.png",
+      "bytes": 220153,
+      "sha256": "3c53583869e45fe0e0d2999a1883f841683837b53870f1f7bbdccfc7decf8d87"
+    },
+    {
+      "id": "o-to-con_16dir",
+      "dest_rel": "sprites/o-to-con_16dir.png",
+      "bytes": 482648,
+      "sha256": "3421931f138e18a364756ba1786c8c8adef8750768a4097c1a3e0e7038ccd963"
+    },
+    {
+      "id": "san-golf_4view",
+      "dest_rel": "sprites/san-golf_4view.png",
+      "bytes": 253443,
+      "sha256": "b0e509babaac708b791af4115c1897a3dd061cbecafdfb822dac92fcb6557f91"
+    },
+    {
+      "id": "tau-cho-hang_16dir",
+      "dest_rel": "sprites/tau-cho-hang_16dir.png",
+      "bytes": 358181,
+      "sha256": "6a66d014f0567ceabcc9ee8a169dc0105c0a6db59f4b3743ec556b23ac89f420"
+    },
+    {
+      "id": "thap-can-ho-hien-dai_4view",
+      "dest_rel": "sprites/thap-can-ho-hien-dai_4view.png",
+      "bytes": 319145,
+      "sha256": "8280b8d1c82cbd37230372366e406d5ba7b056db964056417bb5f5abb6384555"
+    },
+    {
+      "id": "thap-cau-cong-trinh_4view",
+      "dest_rel": "sprites/thap-cau-cong-trinh_4view.png",
+      "bytes": 173725,
+      "sha256": "e45f105678aa9797b82929fdd89d298f53bdfe5ba2897020ca915354f2b64817"
+    },
+    {
+      "id": "thap-doi-cau-noi_4view",
+      "dest_rel": "sprites/thap-doi-cau-noi_4view.png",
+      "bytes": 452763,
+      "sha256": "32bce3771842f3c8c45f75de955db299d8dd6123fadf7b04251c01ec839c8af5"
+    },
+    {
+      "id": "thap-van-phong-sieu-cao_4view",
+      "dest_rel": "sprites/thap-van-phong-sieu-cao_4view.png",
+      "bytes": 263489,
+      "sha256": "999219ab70f1dbb63b7bd447620f456e58c11bad94aff21c59dae4ac99f46813"
+    },
+    {
+      "id": "toa-nha-van-phong_4view",
+      "dest_rel": "sprites/toa-nha-van-phong_4view.png",
+      "bytes": 310580,
+      "sha256": "b07689aa9206ea6cbc9935cb837f5827622a398487857a69a6ee47c221fb9f0d"
+    },
+    {
+      "id": "tru-so-uy-ban_4view",
+      "dest_rel": "sprites/tru-so-uy-ban_4view.png",
+      "bytes": 335343,
+      "sha256": "8716c4c802f2b8abaa236997458498f392913a133f0863d614b94b6f92775829"
+    },
+    {
+      "id": "truong-hoc_4view",
+      "dest_rel": "sprites/truong-hoc_4view.png",
+      "bytes": 272500,
+      "sha256": "d8042f17a1c2d2511d5adacb89f40e56379f37e54d86c38de97fee2706ced789"
+    },
+    {
+      "id": "xe-buyt_16dir",
+      "dest_rel": "sprites/xe-buyt_16dir.png",
+      "bytes": 503731,
+      "sha256": "9274f2f11fe6ec747b6e41f5db90c3e5fd602544a3aab567fb77f9498ccdd315"
+    },
+    {
+      "id": "xe-container_16dir",
+      "dest_rel": "sprites/xe-container_16dir.png",
+      "bytes": 480008,
+      "sha256": "4e0b6d1400e4c073bb6357228e2aa3583ed89abaa22060affd362fe2bfaecb52"
+    }
+  ],
+  "imported_icons": [
+    {
+      "id": "net-ban-giao",
+      "dest_rel": "icons/net_fx3d/net-ban-giao.svg",
+      "bytes": 1027,
+      "sha256": "1187f25ed2fb773ffe113b1328827e6d0c5d2c85f76a89b14b5c92f3f703c59c"
+    },
+    {
+      "id": "net-chia-khoa",
+      "dest_rel": "icons/net_fx3d/net-chia-khoa.svg",
+      "bytes": 1472,
+      "sha256": "2e111b5b3dcb68e6bb266cbfc62f3c39a198ae2482d0345673923cc9548cbe8b"
+    },
+    {
+      "id": "net-chung-cu",
+      "dest_rel": "icons/net_fx3d/net-chung-cu.svg",
+      "bytes": 1412,
+      "sha256": "29a5543fb67e3da11bb0a00f6d95a2f2c1b965b75a162675c491908e774655b1"
+    },
+    {
+      "id": "net-ghim-ban-do",
+      "dest_rel": "icons/net_fx3d/net-ghim-ban-do.svg",
+      "bytes": 1072,
+      "sha256": "497bd4dba8e514d6bf92f7f33eb2889af9ca9ddabfd8dda630d96255ba5b7a54"
+    },
+    {
+      "id": "net-hop-dong",
+      "dest_rel": "icons/net_fx3d/net-hop-dong.svg",
+      "bytes": 1021,
+      "sha256": "5f1c851791b60b5f797d1c27d7393bfee6fcb62a867c07fbbecd79bcb3f24f98"
+    },
+    {
+      "id": "net-mat-bang",
+      "dest_rel": "icons/net_fx3d/net-mat-bang.svg",
+      "bytes": 996,
+      "sha256": "20b17ddc8339c1ea5586dd037fc02174266399eceec604291401e59c46440f3b"
+    },
+    {
+      "id": "net-nha",
+      "dest_rel": "icons/net_fx3d/net-nha.svg",
+      "bytes": 935,
+      "sha256": "a2eb88f359b7dba466dfd5076d9b955a81ea273ad24e3e857d85eb42d09bb150"
+    },
+    {
+      "id": "net-tim-kiem",
+      "dest_rel": "icons/net_fx3d/net-tim-kiem.svg",
+      "bytes": 1040,
+      "sha256": "f5dc9e0b43b453356da2c748404ba56e62db5f3dec51a4001face1b473b3fb3c"
+    },
+    {
+      "id": "net-vi-tien",
+      "dest_rel": "icons/net_fx3d/net-vi-tien.svg",
+      "bytes": 1234,
+      "sha256": "b99924528e4d789afc7cdf8439275ab871f7c2abd56741f6e2ab0fc9cf8b6d2a"
+    },
+    {
+      "id": "callout_vang_vi_tri",
+      "label": "Vị trí",
+      "dest_rel": "icons/pins_svg/callout_vang_vi_tri.svg",
+      "bytes": 1515,
+      "sha256": "67fddd9456f3ebf3d56b539850649c7433bea24f1f5dd2b7477039664c6d089c"
+    },
+    {
+      "id": "callout_vang_truong_hoc",
+      "label": "Trường học",
+      "dest_rel": "icons/pins_svg/callout_vang_truong_hoc.svg",
+      "bytes": 1588,
+      "sha256": "8f837c61431ca2eb9dc31b8a1bad7750e258a55a970811a98e1a629b69f25d19"
+    },
+    {
+      "id": "callout_vang_dai_hoc",
+      "label": "Đại học",
+      "dest_rel": "icons/pins_svg/callout_vang_dai_hoc.svg",
+      "bytes": 1532,
+      "sha256": "103fdcd48e0322c958e90163f9233d61007dca0d1e24493be6123502cc93d3e3"
+    },
+    {
+      "id": "callout_vang_benh_vien",
+      "label": "Bệnh viện",
+      "dest_rel": "icons/pins_svg/callout_vang_benh_vien.svg",
+      "bytes": 1545,
+      "sha256": "c974486a2daab072dbeff942bf3d9632a2f3b0b5f970679bdf7698f2eb578e01"
+    },
+    {
+      "id": "callout_vang_cong_vien",
+      "label": "Công viên",
+      "dest_rel": "icons/pins_svg/callout_vang_cong_vien.svg",
+      "bytes": 1560,
+      "sha256": "40ebcb146518f3ec457bca43283da7e8a5576f3cc307ae3c0cedf73ef2c1d2d9"
+    },
+    {
+      "id": "callout_vang_cau",
+      "label": "Cầu",
+      "dest_rel": "icons/pins_svg/callout_vang_cau.svg",
+      "bytes": 1544,
+      "sha256": "df88b80cd9ab653c45252c08e3cd78db7ebf0064bf18d1f15c5a58d1c0281685"
+    },
+    {
+      "id": "callout_vang_tttm",
+      "label": "TTTM",
+      "dest_rel": "icons/pins_svg/callout_vang_tttm.svg",
+      "bytes": 1479,
+      "sha256": "91eaa8bdf3951a9029a871940462cd29503f1c7267b36375feed7cb007f6cde8"
+    },
+    {
+      "id": "callout_vang_cho_sieu_thi",
+      "label": "Chợ / Siêu thị",
+      "dest_rel": "icons/pins_svg/callout_vang_cho_sieu_thi.svg",
+      "bytes": 1613,
+      "sha256": "b58ccdceda50404aa82cc9185e09b47341f63d014eef3631eeba13ab3cb17bf8"
+    },
+    {
+      "id": "callout_vang_ga_metro",
+      "label": "Ga Metro",
+      "dest_rel": "icons/pins_svg/callout_vang_ga_metro.svg",
+      "bytes": 1641,
+      "sha256": "2bb8a281b6d19b2e8a20c7a6c14d1fc59626e6ae487c3903e37b2a24bebd3a8d"
+    },
+    {
+      "id": "callout_vang_ben_xe_bus",
+      "label": "Bến xe / Bus",
+      "dest_rel": "icons/pins_svg/callout_vang_ben_xe_bus.svg",
+      "bytes": 1615,
+      "sha256": "4d115f1f9970462aa186511fbe369c8f81d820bd8bb3e1375e1f7808fb8343bc"
+    },
+    {
+      "id": "callout_vang_san_bay",
+      "label": "Sân bay",
+      "dest_rel": "icons/pins_svg/callout_vang_san_bay.svg",
+      "bytes": 1506,
+      "sha256": "d3bddbf766f300394502d99ed31bd64639b8cb2f2672b47e8b79a6af309b6500"
+    },
+    {
+      "id": "callout_vang_ngan_hang",
+      "label": "Ngân hàng",
+      "dest_rel": "icons/pins_svg/callout_vang_ngan_hang.svg",
+      "bytes": 1566,
+      "sha256": "c0ddaa007a77dbccfeac43f19083ab05ccc73d8eaf5afe2e07045c923fa780ac"
+    },
+    {
+      "id": "callout_vang_khach_san",
+      "label": "Khách sạn",
+      "dest_rel": "icons/pins_svg/callout_vang_khach_san.svg",
+      "bytes": 1547,
+      "sha256": "4611a5453cf55573e44afdc085edbdcea35d05ae698b858ca22010456a5e6fa1"
+    },
+    {
+      "id": "callout_vang_nha_hang",
+      "label": "Nhà hàng",
+      "dest_rel": "icons/pins_svg/callout_vang_nha_hang.svg",
+      "bytes": 1542,
+      "sha256": "c7b9d77993a213cac1972e4d5c12b75ceca195a4cbf535762715d65a1ed3305c"
+    },
+    {
+      "id": "callout_vang_gym_the_thao",
+      "label": "Gym / Thể thao",
+      "dest_rel": "icons/pins_svg/callout_vang_gym_the_thao.svg",
+      "bytes": 1474,
+      "sha256": "fc6da5f9474a016ac9e2b3070044a9e706e6b3f9386baf1799a040e03e5b1a3e"
+    },
+    {
+      "id": "callout_vang_song_ho",
+      "label": "Sông / Hồ",
+      "dest_rel": "icons/pins_svg/callout_vang_song_ho.svg",
+      "bytes": 1552,
+      "sha256": "5497e2e0d0f79c0f4c6943f6a80def341c34a04696f09a4d87be89dad562c5aa"
+    },
+    {
+      "id": "callout_vang_nha_du_an",
+      "label": "Nhà / Dự án",
+      "dest_rel": "icons/pins_svg/callout_vang_nha_du_an.svg",
+      "bytes": 1494,
+      "sha256": "5b45ad152c8e0ee6afd12926d373176c6f6d08d67bd3cbe2897e531198d28741"
+    },
+    {
+      "id": "ghim_giot_nuoc_vi_tri",
+      "label": "Vị trí",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_vi_tri.svg",
+      "bytes": 1403,
+      "sha256": "c80d4a4b8c485bdd1ae7e2c869f9678f53a3c3d16d18978551300f4900be5bd6"
+    },
+    {
+      "id": "ghim_giot_nuoc_truong_hoc",
+      "label": "Trường học",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_truong_hoc.svg",
+      "bytes": 1476,
+      "sha256": "1cc565498d66a1bb0c1ce9677de4a733cd1b2fc7a6936757475c676dbfb4ab22"
+    },
+    {
+      "id": "ghim_giot_nuoc_dai_hoc",
+      "label": "Đại học",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_dai_hoc.svg",
+      "bytes": 1420,
+      "sha256": "9972c738334aa6415f53d21e9c8e49a77a414be59bb6d337bd7d3d784fccca16"
+    },
+    {
+      "id": "ghim_giot_nuoc_benh_vien",
+      "label": "Bệnh viện",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_benh_vien.svg",
+      "bytes": 1433,
+      "sha256": "45bdc901171adff1d6335a2f2ca5b8dd46d8c038b79eb94801051214aa4b70bb"
+    },
+    {
+      "id": "ghim_giot_nuoc_cong_vien",
+      "label": "Công viên",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_cong_vien.svg",
+      "bytes": 1448,
+      "sha256": "1adcce95a0716dea1589736f576ee87a771cc694ca1d7517779e8d3dbefc1dfb"
+    },
+    {
+      "id": "ghim_giot_nuoc_cau",
+      "label": "Cầu",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_cau.svg",
+      "bytes": 1432,
+      "sha256": "255439d1550d148b3bc5a0f6c17db546d80e38158f8c5bc802951826c742c9b0"
+    },
+    {
+      "id": "ghim_giot_nuoc_tttm",
+      "label": "TTTM",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_tttm.svg",
+      "bytes": 1367,
+      "sha256": "72233171537b1abe1e0e42a78f71ce5c12af8ab713ebca6713960d27187a1f67"
+    },
+    {
+      "id": "ghim_giot_nuoc_cho_sieu_thi",
+      "label": "Chợ / Siêu thị",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_cho_sieu_thi.svg",
+      "bytes": 1501,
+      "sha256": "55bcd62a52e05cf408f131ef16a262d3b8c2a89de1ccaae26dffe1cbfa93bae6"
+    },
+    {
+      "id": "ghim_giot_nuoc_ga_metro",
+      "label": "Ga Metro",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_ga_metro.svg",
+      "bytes": 1529,
+      "sha256": "919c54948aa088be6e9990fe3ba591b8380ab7797b210497226b4deab88378b6"
+    },
+    {
+      "id": "ghim_giot_nuoc_ben_xe_bus",
+      "label": "Bến xe / Bus",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_ben_xe_bus.svg",
+      "bytes": 1503,
+      "sha256": "6d648db3d5023f1be68f555e9f8188760367a4102a1930168379315357ee2e97"
+    },
+    {
+      "id": "ghim_giot_nuoc_san_bay",
+      "label": "Sân bay",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_san_bay.svg",
+      "bytes": 1394,
+      "sha256": "6172460238a5bf2196747b35a1928938aa85c2ee2de803c175323b1da21d6383"
+    },
+    {
+      "id": "ghim_giot_nuoc_ngan_hang",
+      "label": "Ngân hàng",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_ngan_hang.svg",
+      "bytes": 1454,
+      "sha256": "b4c85e4cd49653558ff172814b61b08aeb11f5d3b4522969a45c3f0ce767577b"
+    },
+    {
+      "id": "ghim_giot_nuoc_khach_san",
+      "label": "Khách sạn",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_khach_san.svg",
+      "bytes": 1435,
+      "sha256": "da719c9343d0c1bc9bd2d4d40556e80430b5be4670286889553780ef1f335c78"
+    },
+    {
+      "id": "ghim_giot_nuoc_nha_hang",
+      "label": "Nhà hàng",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_nha_hang.svg",
+      "bytes": 1430,
+      "sha256": "5c3e8de323d65bb3710cd4eddb099a1c2e8c28e10a6252d825c9b77b69ac9f2d"
+    },
+    {
+      "id": "ghim_giot_nuoc_gym_the_thao",
+      "label": "Gym / Thể thao",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_gym_the_thao.svg",
+      "bytes": 1362,
+      "sha256": "24387f19d133aaf555dc49f7dd2854ff2180e7ec2defa64235ca0ecd47e28c39"
+    },
+    {
+      "id": "ghim_giot_nuoc_song_ho",
+      "label": "Sông / Hồ",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_song_ho.svg",
+      "bytes": 1444,
+      "sha256": "dfd779ef1df9cbedb0a5700bb6f752c99066e1bac1782e2ad706baca66067257"
+    },
+    {
+      "id": "ghim_giot_nuoc_nha_du_an",
+      "label": "Nhà / Dự án",
+      "dest_rel": "icons/pins_svg/ghim_giot_nuoc_nha_du_an.svg",
+      "bytes": 1386,
+      "sha256": "ad1c0cffde2887c85d4eb221dea9401a8009c29a153762a1f281c96edb38b5cf"
+    },
+    {
+      "id": "nen_den_vien_vang_vi_tri",
+      "label": "Vị trí",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_vi_tri.svg",
+      "bytes": 1208,
+      "sha256": "113fd77317152f652c8986d490e67ed7507bcb790cc6bb62f4082ad6e9e8a00a"
+    },
+    {
+      "id": "nen_den_vien_vang_truong_hoc",
+      "label": "Trường học",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_truong_hoc.svg",
+      "bytes": 1281,
+      "sha256": "87089d6405ea6cdd6335621d4743a19f0f79f74ac51ed1838a25bdeda3b46cec"
+    },
+    {
+      "id": "nen_den_vien_vang_dai_hoc",
+      "label": "Đại học",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_dai_hoc.svg",
+      "bytes": 1225,
+      "sha256": "3b52fd8cfc44039a9dbffe42513214895c939dbb6eadfe5f23cf91f99ba866d1"
+    },
+    {
+      "id": "nen_den_vien_vang_benh_vien",
+      "label": "Bệnh viện",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_benh_vien.svg",
+      "bytes": 1238,
+      "sha256": "da0e74f5c089ffb60ac44902ff6b8cb6ef3d54dfe2c92c64ff9d15e077a5d1ca"
+    },
+    {
+      "id": "nen_den_vien_vang_cong_vien",
+      "label": "Công viên",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_cong_vien.svg",
+      "bytes": 1253,
+      "sha256": "947d0912b4f05bc44c51a296dd0c32eeeeff1780ddb8c6b76c3cc3ce452f6095"
+    },
+    {
+      "id": "nen_den_vien_vang_cau",
+      "label": "Cầu",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_cau.svg",
+      "bytes": 1237,
+      "sha256": "272e77e4a366d7dd09b8e5e6e96be5a2b939770ab7ec2af31111a97c4a3597ed"
+    },
+    {
+      "id": "nen_den_vien_vang_tttm",
+      "label": "TTTM",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_tttm.svg",
+      "bytes": 1172,
+      "sha256": "ecbd477bfca16e28543c8bcf58759e61333006af46ae85d38fdf6c42e8a797d7"
+    },
+    {
+      "id": "nen_den_vien_vang_cho_sieu_thi",
+      "label": "Chợ / Siêu thị",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_cho_sieu_thi.svg",
+      "bytes": 1306,
+      "sha256": "c6df31cbffabc27875e091d69037f10f72244a37823ea1b666d8fa2a3b73b5cd"
+    },
+    {
+      "id": "nen_den_vien_vang_ga_metro",
+      "label": "Ga Metro",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_ga_metro.svg",
+      "bytes": 1334,
+      "sha256": "f256bb6235d4d60126b0ad69a84cc51660be56fdc3d80d707d9c601d43663017"
+    },
+    {
+      "id": "nen_den_vien_vang_ben_xe_bus",
+      "label": "Bến xe / Bus",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_ben_xe_bus.svg",
+      "bytes": 1308,
+      "sha256": "421d9c6a78e02b821a6d8d957f3bed1b84622e3b788ec7e2fe32d436cd613ec4"
+    },
+    {
+      "id": "nen_den_vien_vang_san_bay",
+      "label": "Sân bay",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_san_bay.svg",
+      "bytes": 1199,
+      "sha256": "9345eea80e309ce9bd1467f4df20711816d0b999ab65063c8e748c35b890e2ea"
+    },
+    {
+      "id": "nen_den_vien_vang_ngan_hang",
+      "label": "Ngân hàng",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_ngan_hang.svg",
+      "bytes": 1259,
+      "sha256": "a898968e0b96c3516d0171998e7925aa28a4db39ae94d616422df4e5ee36b621"
+    },
+    {
+      "id": "nen_den_vien_vang_khach_san",
+      "label": "Khách sạn",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_khach_san.svg",
+      "bytes": 1240,
+      "sha256": "be12cf4cf0d031d00a002582fda7a6e796654e8b4f8ea9fc2322567a4c9cad36"
+    },
+    {
+      "id": "nen_den_vien_vang_nha_hang",
+      "label": "Nhà hàng",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_nha_hang.svg",
+      "bytes": 1235,
+      "sha256": "230348bb9505d1bc98dea7ed2a7d38415f47c6a99f8c383ddf06f7522849e8b1"
+    },
+    {
+      "id": "nen_den_vien_vang_gym_the_thao",
+      "label": "Gym / Thể thao",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_gym_the_thao.svg",
+      "bytes": 1167,
+      "sha256": "4b590afebdd5dc8811b4813d006f10cb6ef557f2ff8309567dad0b1675f6e298"
+    },
+    {
+      "id": "nen_den_vien_vang_song_ho",
+      "label": "Sông / Hồ",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_song_ho.svg",
+      "bytes": 1245,
+      "sha256": "a5075bd03aee55c9d524fc027817e6d7252bbb001aadf19b68e0d075e3f65452"
+    },
+    {
+      "id": "nen_den_vien_vang_nha_du_an",
+      "label": "Nhà / Dự án",
+      "dest_rel": "icons/pins_svg/nen_den_vien_vang_nha_du_an.svg",
+      "bytes": 1187,
+      "sha256": "90dddec888d28c8a917c9da2a23f513871c6dd6e249b1409d798172a1d4998cc"
+    },
+    {
+      "id": "huy_hieu_luc_giac_vi_tri",
+      "label": "Vị trí",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_vi_tri.svg",
+      "bytes": 1353,
+      "sha256": "8145822295959830f4ac4fe6dac487bad06a0f8d802e39fd01de2e9c4028046a"
+    },
+    {
+      "id": "huy_hieu_luc_giac_truong_hoc",
+      "label": "Trường học",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_truong_hoc.svg",
+      "bytes": 1426,
+      "sha256": "b1092a426037e84d75dadb173739fb7f16b7e722428ae52bd548c501a6449471"
+    },
+    {
+      "id": "huy_hieu_luc_giac_dai_hoc",
+      "label": "Đại học",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_dai_hoc.svg",
+      "bytes": 1370,
+      "sha256": "8ce2dc41fb1bf5bf1942c9d775097d9f4643ae040c2ed6f1af563995c4a0b76d"
+    },
+    {
+      "id": "huy_hieu_luc_giac_benh_vien",
+      "label": "Bệnh viện",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_benh_vien.svg",
+      "bytes": 1383,
+      "sha256": "cec1e8c1ee8da2eb6aecdc836095c7c9f72dfd0d058e69688b939279b20ae886"
+    },
+    {
+      "id": "huy_hieu_luc_giac_cong_vien",
+      "label": "Công viên",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_cong_vien.svg",
+      "bytes": 1398,
+      "sha256": "403754437cd0e2468ecfc657ea28d61615ecba8793f220034bd8c1fe5d7757bc"
+    },
+    {
+      "id": "huy_hieu_luc_giac_cau",
+      "label": "Cầu",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_cau.svg",
+      "bytes": 1382,
+      "sha256": "42a812645862f8ae7a22e6cf171abd3aee60152714f55bb076a7c7dc9511c837"
+    },
+    {
+      "id": "huy_hieu_luc_giac_tttm",
+      "label": "TTTM",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_tttm.svg",
+      "bytes": 1317,
+      "sha256": "25333631d5f4415be62eab5e01afa9455d877b6875cf14bf19216a3ee976da20"
+    },
+    {
+      "id": "huy_hieu_luc_giac_cho_sieu_thi",
+      "label": "Chợ / Siêu thị",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_cho_sieu_thi.svg",
+      "bytes": 1451,
+      "sha256": "837ffe305b047d8d2c129ed6a44198fb0a76258d1a2bca25e65a8edf0504569a"
+    },
+    {
+      "id": "huy_hieu_luc_giac_ga_metro",
+      "label": "Ga Metro",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_ga_metro.svg",
+      "bytes": 1479,
+      "sha256": "f297dcb59048479c3ce2ec2c53ad6972c9122a9b80389bd4a1f926a7dc680e6e"
+    },
+    {
+      "id": "huy_hieu_luc_giac_ben_xe_bus",
+      "label": "Bến xe / Bus",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_ben_xe_bus.svg",
+      "bytes": 1453,
+      "sha256": "47c942dc6a62a17eaaf6137c1596fca24b2f89928d18c182700a870e0ba17df8"
+    },
+    {
+      "id": "huy_hieu_luc_giac_san_bay",
+      "label": "Sân bay",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_san_bay.svg",
+      "bytes": 1344,
+      "sha256": "a0b34227c9eb1ed03825cb3d47f18add4cf695677431abe39d0fa4a55d1f232a"
+    },
+    {
+      "id": "huy_hieu_luc_giac_ngan_hang",
+      "label": "Ngân hàng",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_ngan_hang.svg",
+      "bytes": 1404,
+      "sha256": "97e0bfc851a9c1c7fd41e07d8a274e4dc94bf1fd6bfdbe3a2ad1288f98f2c71f"
+    },
+    {
+      "id": "huy_hieu_luc_giac_khach_san",
+      "label": "Khách sạn",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_khach_san.svg",
+      "bytes": 1385,
+      "sha256": "ebd836e1b6bada928e4f85f70a9cbca7607a6af76b08225f957b9de3c9a4aee6"
+    },
+    {
+      "id": "huy_hieu_luc_giac_nha_hang",
+      "label": "Nhà hàng",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_nha_hang.svg",
+      "bytes": 1380,
+      "sha256": "7111dcf999aceb5f98a0bfaf0576a91958f0d5ddca2ced7888042712db21dd34"
+    },
+    {
+      "id": "huy_hieu_luc_giac_gym_the_thao",
+      "label": "Gym / Thể thao",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_gym_the_thao.svg",
+      "bytes": 1312,
+      "sha256": "0a3c2db8f75fc5af2cbf2a8f52179bb1b891d2c3db9e3b8a503a7458304c3d8d"
+    },
+    {
+      "id": "huy_hieu_luc_giac_song_ho",
+      "label": "Sông / Hồ",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_song_ho.svg",
+      "bytes": 1390,
+      "sha256": "caddd084dcec00cc38440b6741e851bd55859546bcf7d084b275e8b3d99644e0"
+    },
+    {
+      "id": "huy_hieu_luc_giac_nha_du_an",
+      "label": "Nhà / Dự án",
+      "dest_rel": "icons/pins_svg/huy_hieu_luc_giac_nha_du_an.svg",
+      "bytes": 1332,
+      "sha256": "08d3d0acdee611aaf5f3d5c021401528c9786160f89efac28767650e575ac7a7"
+    },
+    {
+      "id": "toolbar_bieudo",
+      "dest_rel": "icons/toolbar/toolbar_bieudo.svg",
+      "bytes": 195,
+      "sha256": "818f16b1c3be980a0104a1bfac88c21406f05340bc492aa19e27ce9aaf35c750"
+    },
+    {
+      "id": "toolbar_doctho",
+      "dest_rel": "icons/toolbar/toolbar_doctho.svg",
+      "bytes": 355,
+      "sha256": "fc764ba605fa545aba76bdb45849c17738037f7f4750e8c3e1575afdc4217a7f"
+    },
+    {
+      "id": "toolbar_khuonmau",
+      "dest_rel": "icons/toolbar/toolbar_khuonmau.svg",
+      "bytes": 508,
+      "sha256": "e8dadc13436a8bd8f23ae121427636865c62fcfb4ee5169bd6e5ec0e5b5b6a27"
+    },
+    {
+      "id": "toolbar_icondong",
+      "dest_rel": "icons/toolbar/toolbar_icondong.svg",
+      "bytes": 424,
+      "sha256": "b913e999cdab38c61cf5c7938eab3b158b024bad4bb13646ff48b916850d64a4"
+    },
+    {
+      "id": "toolbar_mohinh3d",
+      "dest_rel": "icons/toolbar/toolbar_mohinh3d.svg",
+      "bytes": 249,
+      "sha256": "f115e07b15e84da1ad89ae50ac1fb1a0b638321e7432905e6cbe2e9fa0a01ecf"
+    },
+    {
+      "id": "toolbar_vungbam",
+      "dest_rel": "icons/toolbar/toolbar_vungbam.svg",
+      "bytes": 508,
+      "sha256": "b35dbda428ad437e8f366285eb93c09deb0a39b40ba396cfdfcab663e13b5194"
+    },
+    {
+      "id": "toolbar_theodoi",
+      "dest_rel": "icons/toolbar/toolbar_theodoi.svg",
+      "bytes": 331,
+      "sha256": "c4bc3588946fc805e941787d0efb0d6e974886551c47a02871217911497b5c97"
+    },
+    {
+      "id": "toolbar_media",
+      "dest_rel": "icons/toolbar/toolbar_media.svg",
+      "bytes": 259,
+      "sha256": "0fe542cf5f5b3956c18dd57474679246df2958ea3b4372961503fa95c7b5d76b"
+    },
+    {
+      "id": "toolbar_xoanen",
+      "dest_rel": "icons/toolbar/toolbar_xoanen.svg",
+      "bytes": 432,
+      "sha256": "c64bfce64e0477d3b3a60f137222ac975331cb6a0f56c50304d95f34333d1b5e"
+    },
+    {
+      "id": "toolbar_hdong",
+      "dest_rel": "icons/toolbar/toolbar_hdong.svg",
+      "bytes": 212,
+      "sha256": "47cbb2e8962955f6cd656a39b1d0c8b2da2c9067610775a95248e844dd2330f9"
+    },
+    {
+      "id": "toolbar_thoitiet",
+      "dest_rel": "icons/toolbar/toolbar_thoitiet.svg",
+      "bytes": 368,
+      "sha256": "2cf1ab81b4e926c747ea0c028e02969bbcf21e2c4a9b6c72dc4511b157880936"
+    },
+    {
+      "id": "toolbar_arrow",
+      "dest_rel": "icons/toolbar/toolbar_arrow.svg",
+      "bytes": 211,
+      "sha256": "6876434212551cc44f24aa05941eec4e0303f417176dd8b00bbd3dc7e1d14585"
+    },
+    {
+      "id": "toolbar_text",
+      "dest_rel": "icons/toolbar/toolbar_text.svg",
+      "bytes": 188,
+      "sha256": "64fb7f647d53e621ea542373987086d396ec1dd6f4c4a69c3fa3a02175dff688"
+    },
+    {
+      "id": "toolbar_textfx",
+      "dest_rel": "icons/toolbar/toolbar_textfx.svg",
+      "bytes": 311,
+      "sha256": "b24626fe37f67b596d3fd02a448f96369f72338fc8aa14e512204e1802f5cb3d"
+    },
+    {
+      "id": "toolbar_title",
+      "dest_rel": "icons/toolbar/toolbar_title.svg",
+      "bytes": 359,
+      "sha256": "efaea88954c039eb7380da70aaf730199e44383bbf684e0b8f7713464d664085"
+    },
+    {
+      "id": "toolbar_element",
+      "dest_rel": "icons/toolbar/toolbar_element.svg",
+      "bytes": 228,
+      "sha256": "b0dc56125f624fa0eb77d047933248ee35e214220f9ad025e3db7c12d78738ac"
+    },
+    {
+      "id": "toolbar_audio",
+      "dest_rel": "icons/toolbar/toolbar_audio.svg",
+      "bytes": 369,
+      "sha256": "fe97e4c7c3f72d09f36bd1c47b02acb57fa7ae36b7809a1d9a02897eefa9c7cf"
+    },
+    {
+      "id": "toolbar_object",
+      "dest_rel": "icons/toolbar/toolbar_object.svg",
+      "bytes": 395,
+      "sha256": "b770f0ecf06263019c833ccfc70db8ceed8c6f9d8c8c24a83b28d52b4fcf9f7b"
+    },
+    {
+      "id": "radar",
+      "dest_rel": "objects/radar.svg",
+      "bytes": 96,
+      "sha256": "570ca87b31264f8be967722fd4b3756b12e411e048cc7a683bcd24c7728c92e1"
+    },
+    {
+      "id": "trenddown",
+      "dest_rel": "objects/trenddown.svg",
+      "bytes": 119,
+      "sha256": "7087a3cbe07eb40e7833e97a81b01625d7899c9517c7ba31da3ee35dbb1ee2e3"
+    },
+    {
+      "id": "trendup",
+      "dest_rel": "objects/trendup.svg",
+      "bytes": 119,
+      "sha256": "7087a3cbe07eb40e7833e97a81b01625d7899c9517c7ba31da3ee35dbb1ee2e3"
+    },
+    {
+      "id": "ban_giao_nha",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/ban_giao_nha.svg",
+      "bytes": 1101,
+      "sha256": "204a82c5c91ab305307d0ae6ac0e56c97998e80614d2864cb7e9248ed2d647d9"
+    },
+    {
+      "id": "bao",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/bao.svg",
+      "bytes": 929,
+      "sha256": "b2f9803af054f14c593d5a11c1bf3225b62ce4f3e202e3051af65a7fcaf92cbc"
+    },
+    {
+      "id": "bao_hiem",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/bao_hiem.svg",
+      "bytes": 460,
+      "sha256": "de584886cb338e0f7cecac0f4e48cb7bd8c6da34ee0b0a6973e156cac03f3da3"
+    },
+    {
+      "id": "bao_tri_toa_nha",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/bao_tri_toa_nha.svg",
+      "bytes": 1833,
+      "sha256": "a51f34dd967fa36cca24aef26e48edb7cbfcff72d4f527a07a865f89b392e021"
+    },
+    {
+      "id": "biet_thu_nghi_duong",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/biet_thu_nghi_duong.svg",
+      "bytes": 1419,
+      "sha256": "d203c4ccdda8d3b37b0bb74d8d514ddd7817c50dd6871a43962383d2ea822571"
+    },
+    {
+      "id": "bieu_do_giam",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/bieu_do_giam.svg",
+      "bytes": 1224,
+      "sha256": "8377b2c14317d88afa9a75d5568f35b55b7eff990690fdc432b1fb938c119eee"
+    },
+    {
+      "id": "bieu_do_tang",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/bieu_do_tang.svg",
+      "bytes": 1240,
+      "sha256": "545918a6f3f38ac1a61123836fca1d63e434ae3c65f3e3535bdf356250ae5381"
+    },
+    {
+      "id": "can_ho_studio",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/can_ho_studio.svg",
+      "bytes": 2121,
+      "sha256": "771634f2f36dc724b5fff352507803eeb03b11389b106e469ca2c72bcba5353b"
+    },
+    {
+      "id": "cau_vong",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/cau_vong.svg",
+      "bytes": 1386,
+      "sha256": "48b79930812fc4d6898bfb1cf17fcb7ea2f3c0b64ab34a5a24ae21c4b5ad2f92"
+    },
+    {
+      "id": "cho_thue_nha",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/cho_thue_nha.svg",
+      "bytes": 1399,
+      "sha256": "6df255f4196266020a777c06f90bdfe0582830dfd3ba171d0d26c2cb8a4728e5"
+    },
+    {
+      "id": "chuyen_tien",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/chuyen_tien.svg",
+      "bytes": 2073,
+      "sha256": "eec7ecc53d2d4a882d4c1f5a9bb2624c9cee5d43e4f70900b4203e54230d4d5d"
+    },
+    {
+      "id": "condotel",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/condotel.svg",
+      "bytes": 1795,
+      "sha256": "37a217a4ee41c543b657cf3388947bdc335db15a17b141c9871763a13fa6b1ad"
+    },
+    {
+      "id": "cong_ra_vao",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/cong_ra_vao.svg",
+      "bytes": 1474,
+      "sha256": "677d26901567f0b05b1ca7d709f3c403771c254c5a5732160ba0f92414b89518"
+    },
+    {
+      "id": "cong_vien_thu_cung",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/cong_vien_thu_cung.svg",
+      "bytes": 1844,
+      "sha256": "101376b28a11e3a27699e6a05e068f181aa67a76e307499703b5bb368796d58f"
+    },
+    {
+      "id": "cua_hang_hoa",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/cua_hang_hoa.svg",
+      "bytes": 7717,
+      "sha256": "eea921af37a0a91e9595914f904f14cdb8f2eb859293d3a014295c9eb1e705ac"
+    },
+    {
+      "id": "dai_phun_nuoc",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/dai_phun_nuoc.svg",
+      "bytes": 1429,
+      "sha256": "147edca637cd4a64835c72a791d2fb3407dca2bc419737e47d5e7919b99473c9"
+    },
+    {
+      "id": "dat_nen",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/dat_nen.svg",
+      "bytes": 1118,
+      "sha256": "945a71f0d8cee8ee7c068de809a55f7db8449e2df4884a73bd29e0f85a659e87"
+    },
+    {
+      "id": "dau_tu",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/dau_tu.svg",
+      "bytes": 1098,
+      "sha256": "15f42e9b223a8f0a32f471265ecceffd5a369d2aa444a8d7e9fd384358421c96"
+    },
+    {
+      "id": "dem_trang",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/dem_trang.svg",
+      "bytes": 987,
+      "sha256": "5ce9803f8e0e3ef748686e14f841b058a7bc6a3aedaacc8b91b5a4637b85e6da"
+    },
+    {
+      "id": "diem_cuu_ho",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/diem_cuu_ho.svg",
+      "bytes": 2535,
+      "sha256": "135585f4e9f9a3fce9e446c67fca33d60ab9323163dd077551517a99b6f423ff"
+    },
+    {
+      "id": "dien_mat_troi",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/dien_mat_troi.svg",
+      "bytes": 2957,
+      "sha256": "43e0133bbe7a4d8c82fea2c707eb7a3f949cc480b14af7d7a65acd4d0c7adeed"
+    },
+    {
+      "id": "dinh_gia",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/dinh_gia.svg",
+      "bytes": 1723,
+      "sha256": "9b0ca7952769126df310d44f45cf13976d5c0d50bcfce8b000a0bf3d83d42f7c"
+    },
+    {
+      "id": "do_dac",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/do_dac.svg",
+      "bytes": 1892,
+      "sha256": "1bc3633a7b5db438f8450fe26724a973de4ba7eae937133c479e21568cbed0ac"
+    },
+    {
+      "id": "dong_xu",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/dong_xu.svg",
+      "bytes": 1690,
+      "sha256": "ba37bfb877e15993b6a26ae2b58ead42fa430f34bbe863bde17d2723ee90ceb7"
+    },
+    {
+      "id": "duong_chay_bo",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/duong_chay_bo.svg",
+      "bytes": 1541,
+      "sha256": "a0f4bfb430f19acd8edd8d165be7fb2877018b49a5990e14a1093cac540d528b"
+    },
+    {
+      "id": "duong_xe_dap",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/duong_xe_dap.svg",
+      "bytes": 2057,
+      "sha256": "94313355c8911a93c34698363a78e94b70c649f63d9e83bd0062a0cb713ddb93"
+    },
+    {
+      "id": "duplex",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/duplex.svg",
+      "bytes": 1577,
+      "sha256": "5fae6c362cb00bd35bbd74ab23f41692a9b731fe4a02ce60d80ddd5f3a8362ae"
+    },
+    {
+      "id": "giao_hang",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/giao_hang.svg",
+      "bytes": 2631,
+      "sha256": "a3ba0610c5a400d77553e9fc722a156b1833c4bba6bd130d5162ad9870de5c1c"
+    },
+    {
+      "id": "giat_ui",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/giat_ui.svg",
+      "bytes": 1778,
+      "sha256": "e2ca56a444c9b23ab2a669979fe99cd6da8a53f5be50ab22e51a850e44b6da3d"
+    },
+    {
+      "id": "gio_manh",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/gio_manh.svg",
+      "bytes": 468,
+      "sha256": "12a05178e833f5c9f5968ec3ca5d6a9490b6a83cf25b33dfdb2459d38a914403"
+    },
+    {
+      "id": "giong_set",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/giong_set.svg",
+      "bytes": 842,
+      "sha256": "4ea159d5804e4ad0f1c8e4820d8796c7168e809298c89b5087d399a6088bc1c1"
+    },
+    {
+      "id": "hoa_don",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/hoa_don.svg",
+      "bytes": 965,
+      "sha256": "4593a4abe8155d1efaac94aa32f18bedf45eb54303f8498f6f865e006367b038"
+    },
+    {
+      "id": "hoan_tien",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/hoan_tien.svg",
+      "bytes": 1533,
+      "sha256": "4e564cf78c01f7d88a278d8f9f6b75782e3c632111f98ac9e3c22ef33188e6ac"
+    },
+    {
+      "id": "it_may",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/it_may.svg",
+      "bytes": 2156,
+      "sha256": "f7f9a9915907187d6bedd9eeca742ad5f86a01f72209d94417a214173bd2610d"
+    },
+    {
+      "id": "ket_sat",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/ket_sat.svg",
+      "bytes": 2048,
+      "sha256": "6577374bb5a1080b183592028220c8716c30dc6e92aa6a587452bbfdb5f775da"
+    },
+    {
+      "id": "khoan_vay",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/khoan_vay.svg",
+      "bytes": 1304,
+      "sha256": "a57f3f584b3714954d37a31e5f71c852d6c276e4d1c72b59339d408a45d4a8f4"
+    },
+    {
+      "id": "khu_an_uong",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/khu_an_uong.svg",
+      "bytes": 1541,
+      "sha256": "21c7b95ad36a0279f4b560792cd5b22589a9bebf7ed96c73af1dfbf368353ca9"
+    },
+    {
+      "id": "khu_bbq",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/khu_bbq.svg",
+      "bytes": 1798,
+      "sha256": "2216fe8e108c2265c503a81a866b2cc6866b5f6d33c9293e65494ec57861925b"
+    },
+    {
+      "id": "khu_cong_nghiep",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/khu_cong_nghiep.svg",
+      "bytes": 1182,
+      "sha256": "2165b2dfbaba55f0e5f86929fd3606477fca7ab2dba9dc5e3c3c5cff7718749b"
+    },
+    {
+      "id": "khu_do_thi",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/khu_do_thi.svg",
+      "bytes": 2106,
+      "sha256": "6b001f7fee834bc8fb913f64953565b3bb53eb4c8950f1076da4cd1f0744ae1b"
+    },
+    {
+      "id": "khu_rac_tai_che",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/khu_rac_tai_che.svg",
+      "bytes": 2156,
+      "sha256": "15cfe4c786b279cf8ca7247fe215528c93af01914028aa6f639891631ca07448"
+    },
+    {
+      "id": "lai_suat",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/lai_suat.svg",
+      "bytes": 1138,
+      "sha256": "d1f47a0655f71b324b826d340be9bf52ad44d55d5bf852aaf572b3f2b9a19955"
+    },
+    {
+      "id": "lanh_gia",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/lanh_gia.svg",
+      "bytes": 1350,
+      "sha256": "0fa5a7f0dd1a0e113d65c2d74c89e08667ad2ea24605b194c54b04d76e941d39"
+    },
+    {
+      "id": "le_tan",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/le_tan.svg",
+      "bytes": 1705,
+      "sha256": "90033522d9eb3f89ca70fd37b1454711ae0a746d4c4e1f64005f3e094ab34592"
+    },
+    {
+      "id": "mua_ban_nha",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/mua_ban_nha.svg",
+      "bytes": 970,
+      "sha256": "a5806322691b8fd9a51d1707362795bd71e87c78376dbd15ae9785134082a33f"
+    },
+    {
+      "id": "mua_da",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/mua_da.svg",
+      "bytes": 1827,
+      "sha256": "e84f64dcb51063bd76a712a28cd4e1b002d4f0d461363f0f48b70d70933bc3f1"
+    },
+    {
+      "id": "mua_lon",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/mua_lon.svg",
+      "bytes": 1246,
+      "sha256": "708e5c9e2513b39b27af24e5f33ab5fcb590c2d369989bd5ecef1abd0695ce10"
+    },
+    {
+      "id": "mua_nhe",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/mua_nhe.svg",
+      "bytes": 874,
+      "sha256": "442c8100f7249f7b2fc240f4ef16f9f910f79ce5dc4c358240bf9cfa429612bd"
+    },
+    {
+      "id": "muc_tieu_tai_chinh",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/muc_tieu_tai_chinh.svg",
+      "bytes": 1821,
+      "sha256": "7f662a14fa9d90a92bfde5c15b9edc1033c7477dca8d34ac8fb0a6a2162988c7"
+    },
+    {
+      "id": "nha_lien_ke",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/nha_lien_ke.svg",
+      "bytes": 2998,
+      "sha256": "fb9483fe36b9d51bfc6d0bb044b1019cd184a3695e7c459bef637416bb7e6572"
+    },
+    {
+      "id": "nha_o_xa_hoi",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/nha_o_xa_hoi.svg",
+      "bytes": 2473,
+      "sha256": "fd48d624a7bf2287fb2a4f62af141681b259a07fb29f8543de389d82e8f51433"
+    },
+    {
+      "id": "nha_thong_minh",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/nha_thong_minh.svg",
+      "bytes": 1525,
+      "sha256": "d07c559845432c936f53c6058785eff8671a674a61334853fcc83d8c5a42b1e6"
+    },
+    {
+      "id": "nhieu_may",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/nhieu_may.svg",
+      "bytes": 495,
+      "sha256": "3584a65797a98e4da260f96e5660c869c31ad702cf2f12062d58223a235eee86"
+    },
+    {
+      "id": "nong_buc",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/nong_buc.svg",
+      "bytes": 2864,
+      "sha256": "69180ce71309758b28ef3d34cb541ade05915db93a90d88674c3b68b02df20d4"
+    },
+    {
+      "id": "penthouse",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/penthouse.svg",
+      "bytes": 2225,
+      "sha256": "f3983e8e9c50f774ad575decc44cd55421801845c1b618342833626a10a195e2"
+    },
+    {
+      "id": "phong_hop",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/phong_hop.svg",
+      "bytes": 3385,
+      "sha256": "3c4d9111232f101737676ad4723b6ff238425b75b8df54d414cda073bfb0722a"
+    },
+    {
+      "id": "phong_kham_nha_khoa",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/phong_kham_nha_khoa.svg",
+      "bytes": 1168,
+      "sha256": "7c3ae2e4928961d2e5e82b3a685f98da4f34f517bf9d083e60fc6ab5dd2d6cc1"
+    },
+    {
+      "id": "quy_hoach",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/quy_hoach.svg",
+      "bytes": 1160,
+      "sha256": "edebc56ab7793f04d3368fe4dd246516c8f04e5280f2231fcc08f0e43d84e53f"
+    },
+    {
+      "id": "salon_toc",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/salon_toc.svg",
+      "bytes": 3334,
+      "sha256": "c90b3d3cee6bb17fc2c380a9e89fbee5b7368a315b58a44a6884dc9ad3dfad40"
+    },
+    {
+      "id": "san_bong_ro",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/san_bong_ro.svg",
+      "bytes": 1625,
+      "sha256": "e1727e2917b18bc9956092c48ba9321b700e329f36b592b3013770bff71eb756"
+    },
+    {
+      "id": "san_cau_long",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/san_cau_long.svg",
+      "bytes": 2044,
+      "sha256": "c10e112a2c3f0a3d6a963f9f29f4f554fa6512ce3fcb9c69014060de5c6c8501"
+    },
+    {
+      "id": "san_golf",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/san_golf.svg",
+      "bytes": 1834,
+      "sha256": "23c892311c5564ef38959d636590ffaa8abc1c2fa79d305b488a49bbbb256f30"
+    },
+    {
+      "id": "san_thuong",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/san_thuong.svg",
+      "bytes": 1583,
+      "sha256": "28709709cb3407f31f9b68a4266ebdad5feb59e42b68df21b14037e4aa1c66f9"
+    },
+    {
+      "id": "shophouse",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/shophouse.svg",
+      "bytes": 2198,
+      "sha256": "c105bd7acd621249f42f4b77d54ae077ca950784770daa73d6bd475204979176"
+    },
+    {
+      "id": "sieu_thi",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/sieu_thi.svg",
+      "bytes": 2590,
+      "sha256": "c35b9f209f66dc71eb94d826c8eb233feb57f62da29f3680bba5e967f8742c5f"
+    },
+    {
+      "id": "so_hong",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/so_hong.svg",
+      "bytes": 1505,
+      "sha256": "e6045929471e260928acfef73efcabe59102323c713128c64497910f6443924c"
+    },
+    {
+      "id": "spa",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/spa.svg",
+      "bytes": 826,
+      "sha256": "264ff5c1c47a95eac81c483d59372b92ba9fce84368247ee19c9a1b3831e0163"
+    },
+    {
+      "id": "suong_mu",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/suong_mu.svg",
+      "bytes": 801,
+      "sha256": "87d702a891735702281e2bdee42cc8b21f7432c29bf3fb1dfe9ed35acf0f3e12"
+    },
+    {
+      "id": "thang_cuon",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/thang_cuon.svg",
+      "bytes": 1084,
+      "sha256": "173d656cf7b2478627d3ef3fb7fd2b6fdb8186d9fe366cb1cd8f207225a23abf"
+    },
+    {
+      "id": "thang_may",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/thang_may.svg",
+      "bytes": 1908,
+      "sha256": "33c96c892921156c2cccd93731532e57431585627c471eb50f4ec27ac98b87a8"
+    },
+    {
+      "id": "thanh_toan_di_dong",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/thanh_toan_di_dong.svg",
+      "bytes": 1423,
+      "sha256": "9385597b6f64548bbbf9e35d425fc1d433eedd9a7d43691e8308593ccb535cc3"
+    },
+    {
+      "id": "thanh_toan_qr",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/thanh_toan_qr.svg",
+      "bytes": 1532,
+      "sha256": "7f3b950b727d533415d48657f20a53efbb79cb8813fe5911460ef55965987222"
+    },
+    {
+      "id": "the_tin_dung",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/the_tin_dung.svg",
+      "bytes": 1531,
+      "sha256": "5fd73efd985e32469e30f7db68a7e6899d44712833709737b14ac6be9b38c926"
+    },
+    {
+      "id": "tiem_banh",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/tiem_banh.svg",
+      "bytes": 797,
+      "sha256": "17d70becf08de68ccbbe1f3b09f7f24b89c90d897f2b5f52ffd8dba6e115886d"
+    },
+    {
+      "id": "tien_mat",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/tien_mat.svg",
+      "bytes": 1668,
+      "sha256": "085ff0b30bd5a20851cabc033f707f7a9851f5e3d2106ac053a573ecfa00f403"
+    },
+    {
+      "id": "tiet_kiem",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/tiet_kiem.svg",
+      "bytes": 1759,
+      "sha256": "db852b0f75cdafede30c92b581c729a76a65bb4edd3db028e15ac6f7f1c2e942"
+    },
+    {
+      "id": "tra_gop",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/tra_gop.svg",
+      "bytes": 2785,
+      "sha256": "1b9f79e12829e34bed23eb72a18124612164a1c598466200dd65fc17e70abde8"
+    },
+    {
+      "id": "troi_nang",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/troi_nang.svg",
+      "bytes": 1948,
+      "sha256": "7f6a19be1559503cbafc3c29e79a1c780e90e809c01c081d6a64b7e6b9de3243"
+    },
+    {
+      "id": "trung_tam_am_nhac",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/trung_tam_am_nhac.svg",
+      "bytes": 2442,
+      "sha256": "96865919736d10145efc871addbd923bc1ea5188abd24d0401dd694ae9167f22"
+    },
+    {
+      "id": "trung_tam_ngoai_ngu",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/trung_tam_ngoai_ngu.svg",
+      "bytes": 1784,
+      "sha256": "ed99379bd1d1b995f042c4c5965c0de1aeb3530318139b7dd32f85ae21543f36"
+    },
+    {
+      "id": "tui_tien",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/tui_tien.svg",
+      "bytes": 1262,
+      "sha256": "1bfdfbf04030dc1108bc7df4bbe7edce019a61c349b7db5cb7cd6739956bd94e"
+    },
+    {
+      "id": "tuyet_roi",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/tuyet_roi.svg",
+      "bytes": 1852,
+      "sha256": "cee7ba0fb8c1ccf307d8d030ee000b26627947cb4d42d9ba2cf3344915243755"
+    },
+    {
+      "id": "vi_tien",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/vi_tien.svg",
+      "bytes": 1754,
+      "sha256": "8a7ae9fd046d13f3563199f020b53682e014ab1b1d35ae649fdb6c48c44a5fda"
+    },
+    {
+      "id": "vuon_rau",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/vuon_rau.svg",
+      "bytes": 1606,
+      "sha256": "0341cbfc7836233633d47bf67cf553cc1857e9caa71ca5bfe170f91cd1b53f4f"
+    },
+    {
+      "id": "yoga",
+      "group": "icon_dong",
+      "dest_rel": "icons/icon_dong/yoga.svg",
+      "bytes": 1411,
+      "sha256": "3b3c8a4bf47b267a07d742d20362691d1a3f8a1e5a3f2dd81423dd384c4ca4e8"
+    },
+    {
+      "id": "bai-do-xe",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bai-do-xe.svg",
+      "bytes": 3824,
+      "sha256": "e9c059efde34cafc7896662c893ae994de14cd18c79c9b6403ceca8a69f9d467"
+    },
+    {
+      "id": "ben-xe",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/ben-xe.svg",
+      "bytes": 4842,
+      "sha256": "e2318846d0ae43fb17aff253b3406c11dd60a183f369b902c08c3a241e8bc2cb"
+    },
+    {
+      "id": "benh-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/benh-vien.svg",
+      "bytes": 4074,
+      "sha256": "8cca475f8dcd0329288089ba2f189546044a517bee7f412d4ac5dd0e79c49d59"
+    },
+    {
+      "id": "bk-benh-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-benh-vien.svg",
+      "bytes": 10043,
+      "sha256": "cfc1973d620f8f2f86b1b61f9dcba4cad4a7795b681a8bbb875d7593d5ab7c0a"
+    },
+    {
+      "id": "bk-cau",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-cau.svg",
+      "bytes": 11682,
+      "sha256": "d13672fe5599f88aaa2ae6faef278c021a6a62511055720ee6c458d8b4e1beac"
+    },
+    {
+      "id": "bk-cho",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-cho.svg",
+      "bytes": 10200,
+      "sha256": "1d934dda6f8955b94950f8f393cb93201ec2cde2698e57200a8a72cff9f0f64a"
+    },
+    {
+      "id": "bk-ngan-hang",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-ngan-hang.svg",
+      "bytes": 10551,
+      "sha256": "8716d3a764a493d052ef93258f1ea5ff5b06f5e3e8d8d8eef331062a29bdfb13"
+    },
+    {
+      "id": "bk-san-bay",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-san-bay.svg",
+      "bytes": 10217,
+      "sha256": "64e4c743da2e28bc5cbaba58bf4f60bc71ed5b2926c05c0d363c2426094f2aea"
+    },
+    {
+      "id": "bk-truong-hoc",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-truong-hoc.svg",
+      "bytes": 10162,
+      "sha256": "6cb9ccedf21e58f8f36dfc5fb5a1cc6ee4820defc8ed8c76d2acbcc8514f70e6"
+    },
+    {
+      "id": "bk-tttm",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-tttm.svg",
+      "bytes": 10895,
+      "sha256": "041b70df74ae1569594c2bcbe494e9e73a0bc3f3253e5cc82a21f1f8046c73ee"
+    },
+    {
+      "id": "bk-vi-tri-2",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-vi-tri-2.svg",
+      "bytes": 10353,
+      "sha256": "ca705604034aa6475b1b1835682ed28db72c5f88b68d51a27a3273cd36541eca"
+    },
+    {
+      "id": "bk-vi-tri",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bk-vi-tri.svg",
+      "bytes": 11351,
+      "sha256": "1509e0da75afacb8d512d83d84d462d25587b1d0f433aae369225767a6078c5f"
+    },
+    {
+      "id": "bt-benh-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bt-benh-vien.svg",
+      "bytes": 9574,
+      "sha256": "56c3d5294893be43add6c7c6d141a24ccc4071cc2c2cf9d7478f2883c8e476ab"
+    },
+    {
+      "id": "bt-cau",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bt-cau.svg",
+      "bytes": 11094,
+      "sha256": "d44445a2b445ba8b1a6da53b55f90872b2df177578d9dc0c45357ced58587287"
+    },
+    {
+      "id": "bt-cho",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bt-cho.svg",
+      "bytes": 9574,
+      "sha256": "25fb139bacc337471afbc5a75764d9c3144d09979d1f055d7031569a5c823748"
+    },
+    {
+      "id": "bt-ngan-hang",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bt-ngan-hang.svg",
+      "bytes": 10077,
+      "sha256": "1cc61f41a95bd33e605176fbfe56d75927233aa0d7c3b0a6100424141be86a1b"
+    },
+    {
+      "id": "bt-san-bay",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bt-san-bay.svg",
+      "bytes": 9738,
+      "sha256": "952a80cc53253a59a0568d3ded0daf2f5a2f46212c7cf314123e7e056578ca18"
+    },
+    {
+      "id": "bt-truong-hoc",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bt-truong-hoc.svg",
+      "bytes": 9692,
+      "sha256": "6b2f233eea1588201ea89c21cf05b93c4b22bb688650ba426bbca7bac68f9d02"
+    },
+    {
+      "id": "bt-tttm",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bt-tttm.svg",
+      "bytes": 10728,
+      "sha256": "fc7295f71047bb1ad237843d6dadec9d12a59d7ed242857ce43d744be93874b5"
+    },
+    {
+      "id": "bt-vi-tri",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/bt-vi-tri.svg",
+      "bytes": 11193,
+      "sha256": "3d3f7adb142e5e61c7a952d12bf1b8a811aa1d166738f130584be162ae3be891"
+    },
+    {
+      "id": "canh-bao",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/canh-bao.svg",
+      "bytes": 2670,
+      "sha256": "45c5de12890e08014d9c08dc76e64cc92a423c83f6de0674071b231cb9d76f6e"
+    },
+    {
+      "id": "check-in",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/check-in.svg",
+      "bytes": 4841,
+      "sha256": "5cd6a2c3b4f65cbd1a30ed2f32871926aa1da04cd5b3b1272a4a3d0470b5001d"
+    },
+    {
+      "id": "cong-truong",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/cong-truong.svg",
+      "bytes": 3826,
+      "sha256": "d95291b4766c0b203eafa8846f65124ac57c3ecfaead9bfd0b3141c04a543d84"
+    },
+    {
+      "id": "diem-danh-dau",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/diem-danh-dau.svg",
+      "bytes": 3887,
+      "sha256": "d98fc91a9a5d5afac9d1c82ed0be422dc5a69aac28b480f0e2655d3226d4ee1e"
+    },
+    {
+      "id": "diem-den",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/diem-den.svg",
+      "bytes": 3384,
+      "sha256": "ed094b87553204e95c2418cf482ec34389340b793d93c7b9671e181dec3e3060"
+    },
+    {
+      "id": "ga-tau",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/ga-tau.svg",
+      "bytes": 4864,
+      "sha256": "30846a74dca3d08deb5c637de7005e4d5c9d6f6b4cd7758829c0a5a1a57683d4"
+    },
+    {
+      "id": "hol-ben-xe",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/hol-ben-xe.svg",
+      "bytes": 21038,
+      "sha256": "79607df7df3ee37b610d0d458606e128d2e55516d260ae42d5b768b5438c12b2"
+    },
+    {
+      "id": "hol-benh-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/hol-benh-vien.svg",
+      "bytes": 17693,
+      "sha256": "a5ced6600d879bcd1d39e59d621560a9291acf1dd9b9e7bdb01e19aa178df171"
+    },
+    {
+      "id": "hol-cau",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/hol-cau.svg",
+      "bytes": 24166,
+      "sha256": "b1efe259a35053f4a1592d1b505cc90489a5c82a1cf77474cb7d73e6f9377242"
+    },
+    {
+      "id": "hol-cong-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/hol-cong-vien.svg",
+      "bytes": 18993,
+      "sha256": "a38729b87414983c63c9577749d878db9de47bb31756353395ae4a851f2f86ef"
+    },
+    {
+      "id": "hol-san-bay",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/hol-san-bay.svg",
+      "bytes": 17906,
+      "sha256": "012adfccb678b2b8d94d5f9c4cde650a30d17e9b3b0a292e2d1874ed318e0433"
+    },
+    {
+      "id": "hol-sieu-thi",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/hol-sieu-thi.svg",
+      "bytes": 21134,
+      "sha256": "70cc4eb92f165b7d6032042e34b7540d133e080e94dc8a3f2374c2cc71339ba2"
+    },
+    {
+      "id": "hol-truong-hoc",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/hol-truong-hoc.svg",
+      "bytes": 18430,
+      "sha256": "8c207445f59f34a8ed77eaa7da75faa015fd9ff6813c8dd13c56bd9516d41bad"
+    },
+    {
+      "id": "hol-vi-tri",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/hol-vi-tri.svg",
+      "bytes": 19084,
+      "sha256": "ffe196300d4437ae257be1f9893dd72228d96108dadaaf19adafea27a93c4cf4"
+    },
+    {
+      "id": "khach-san",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/khach-san.svg",
+      "bytes": 4759,
+      "sha256": "76da0c967c7dded518f7618023993df32e87111486ea073402b353cc28f2e67c"
+    },
+    {
+      "id": "khu-du-lich",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/khu-du-lich.svg",
+      "bytes": 5044,
+      "sha256": "ca6a270f88b414f24ae71373fcfd0e7d9ff6585e4e05546d4d6c5a0fe895e450"
+    },
+    {
+      "id": "khu-vuc-an-toan",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/khu-vuc-an-toan.svg",
+      "bytes": 2946,
+      "sha256": "5f152a41fd8de1824c3d6d7e35a88e464f43c87fdc49e293d05713c7c8c8173a"
+    },
+    {
+      "id": "khu-vuc-quan-tam",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/khu-vuc-quan-tam.svg",
+      "bytes": 3763,
+      "sha256": "6299ede1fce5dc16c92227562959ec585a85aeb4802d5905384da87ffc3daa09"
+    },
+    {
+      "id": "kl-benh-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/kl-benh-vien.svg",
+      "bytes": 65886,
+      "sha256": "d60cb09f5e6e313418f58db28b90850323fd37859a6fb99c39f7f41ef679c915"
+    },
+    {
+      "id": "kl-cau",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/kl-cau.svg",
+      "bytes": 63927,
+      "sha256": "cdacae55d50e7d88ff9478d5b87cd1509b65db980c1f03a9f1aac7c4fe20cd4f"
+    },
+    {
+      "id": "kl-cho",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/kl-cho.svg",
+      "bytes": 71723,
+      "sha256": "9bc513ee0ac0698fcab86a383739bee836f379b8dd0f7678ccdcdc7e789e16ee"
+    },
+    {
+      "id": "kl-ngan-hang",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/kl-ngan-hang.svg",
+      "bytes": 62701,
+      "sha256": "704c106a1f2ebca6ed1ec8774f843aac615d547df8af749c11e67071b5da6439"
+    },
+    {
+      "id": "kl-san-bay",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/kl-san-bay.svg",
+      "bytes": 63641,
+      "sha256": "41d459bf62101be253109d420c11ef9dafa009b6cb874bfcfed095ba320fc9b1"
+    },
+    {
+      "id": "kl-truong-hoc",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/kl-truong-hoc.svg",
+      "bytes": 63238,
+      "sha256": "d704905ad35f736a3c4b0d28e6ffa9bc35d87e4d6293a0854b4a56ba9c9f1dc7"
+    },
+    {
+      "id": "kl-tttm",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/kl-tttm.svg",
+      "bytes": 63643,
+      "sha256": "0207949d44361f5642f25d885ae6849edf3fb6899e50f1abb117a282243909eb"
+    },
+    {
+      "id": "kl-vi-tri",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/kl-vi-tri.svg",
+      "bytes": 69866,
+      "sha256": "9f12122d8c01978e98c9cbb2f853e5a287ce88ed6743c1514c7c822b02a3d34e"
+    },
+    {
+      "id": "la-ban",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/la-ban.svg",
+      "bytes": 4915,
+      "sha256": "a0e684c4287992d59141284289e65294d214c47b528453e8b88dbb677c2c10fb"
+    },
+    {
+      "id": "loe-ben-xe",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/loe-ben-xe.svg",
+      "bytes": 7102,
+      "sha256": "ba1f59c82394db02e1a07e92ed3cd1ebbbf70e7a68cf4a41477c517784bff867"
+    },
+    {
+      "id": "loe-benh-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/loe-benh-vien.svg",
+      "bytes": 6020,
+      "sha256": "ee0cfd0b0271c20543512fc35a5d873ddac59624cf5b422d34b7e61a9ea73b29"
+    },
+    {
+      "id": "loe-cau",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/loe-cau.svg",
+      "bytes": 8009,
+      "sha256": "9a9f9b4c4b68494ffd7b9dc03a6588516081ee95a9a814e6dd78c7f78acb919c"
+    },
+    {
+      "id": "loe-cong-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/loe-cong-vien.svg",
+      "bytes": 6422,
+      "sha256": "2f0e5f9487e758b3f9da5ddbb52f0942f9fadc3d11896b9a734d26a24b8d0408"
+    },
+    {
+      "id": "loe-san-bay",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/loe-san-bay.svg",
+      "bytes": 6089,
+      "sha256": "113914680aadcbb2b3bf659ea70db4910924a1f5bf503ea0a989e7dcc324f465"
+    },
+    {
+      "id": "loe-sieu-thi",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/loe-sieu-thi.svg",
+      "bytes": 7131,
+      "sha256": "501aefa38347445e6170485a5aa3a515dd94d81493244b986285c9eb487bff49"
+    },
+    {
+      "id": "loe-truong-hoc",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/loe-truong-hoc.svg",
+      "bytes": 6249,
+      "sha256": "85046fba6a1e17560d6ec729b373ee4e31a9faa921bcd0eafeddc545e2bc44ec"
+    },
+    {
+      "id": "loe-vi-tri",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/loe-vi-tri.svg",
+      "bytes": 6734,
+      "sha256": "0f25c1f272aec68e40f2e0f864e60a022364c8d0887ef4b9ff37a17f3a328c10"
+    },
+    {
+      "id": "neon-benh-vien",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/neon-benh-vien.svg",
+      "bytes": 13137,
+      "sha256": "abdefe98430ecfa66550fcf29c83285c4b1ef5ab00495fe1f83fa432a2cf24e4"
+    },
+    {
+      "id": "neon-cau",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/neon-cau.svg",
+      "bytes": 13429,
+      "sha256": "24e69aa37c3f0bf69b369c1414b2310ac4f668d51dd146b3f6ca7a32694a8bca"
+    },
+    {
+      "id": "neon-cho",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/neon-cho.svg",
+      "bytes": 13645,
+      "sha256": "f4cc59d41385850cc0910d1b56289f6b3f69d5230d5fa1efd13a80d9722b773f"
+    },
+    {
+      "id": "neon-ngan-hang",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/neon-ngan-hang.svg",
+      "bytes": 13246,
+      "sha256": "0cd1fdd6c9cdf24f4dff0a54213d97e5897fd3cafb1453376f397774dbd434f1"
+    },
+    {
+      "id": "neon-san-bay",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/neon-san-bay.svg",
+      "bytes": 12623,
+      "sha256": "d6c391b65d8016613e78b513c6a954f60c64cb33590a927aa474fac849b8c328"
+    },
+    {
+      "id": "neon-truong-hoc",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/neon-truong-hoc.svg",
+      "bytes": 12495,
+      "sha256": "27a78620f9eb5efbc1fea225276bac88cdf47220bc67761ec1c57e4e21f7008f"
+    },
+    {
+      "id": "neon-tttm",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/neon-tttm.svg",
+      "bytes": 12805,
+      "sha256": "bebd0f4eb3bb74114f20cdf5001bead0e6ca794772a15d2324a7fe79af95164a"
+    },
+    {
+      "id": "neon-vi-tri",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/neon-vi-tri.svg",
+      "bytes": 14453,
+      "sha256": "91ebe4282953d0d14831c83634562c58e5f6f0fb7f5f1aab3f6c60f58664fcd0"
+    },
+    {
+      "id": "nha-hang",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/nha-hang.svg",
+      "bytes": 4514,
+      "sha256": "79cc53390f79947e7ac95a59ecd34fac32c434d9d167d31ae2096dd2613c05b1"
+    },
+    {
+      "id": "quan-ca-phe",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/quan-ca-phe.svg",
+      "bytes": 4737,
+      "sha256": "81bbb2d910ccd0bab159881eb496985cb640264d600ab3c3903e33ae70951fa3"
+    },
+    {
+      "id": "san-bay",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/san-bay.svg",
+      "bytes": 1944,
+      "sha256": "7ef32abe1490ba44e14fc69dc9ab40abbbb2181e106b9baa0ceb4df7dc4cdef8"
+    },
+    {
+      "id": "tg-iris",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/tg-iris.svg",
+      "bytes": 12414,
+      "sha256": "22eee286e812a53ecc6920a72b98b64e40ca183390d175150496cfe5b2996d01"
+    },
+    {
+      "id": "tg-mechanical",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/tg-mechanical.svg",
+      "bytes": 17398,
+      "sha256": "d44b77e3b4d8cd681f08ffb152a972805d6266bad5ab1b829dbdeba9dfc1c891"
+    },
+    {
+      "id": "tg-orbit",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/tg-orbit.svg",
+      "bytes": 15629,
+      "sha256": "5154afd092013434be8fb30eac40da1895b96e8b28dee35fa429a93d4a4c93ce"
+    },
+    {
+      "id": "tg-radar",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/tg-radar.svg",
+      "bytes": 11076,
+      "sha256": "76da7bff280fac375ebbfc7a2e773629c9e54eb1a7fd97be1ad8985e0ab00eb9"
+    },
+    {
+      "id": "tg-shards",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/tg-shards.svg",
+      "bytes": 13759,
+      "sha256": "5cb2fd0260c123c8444f1e3db805677a2b88309a5baad32a1d205031ca74acef"
+    },
+    {
+      "id": "thoi-tiet",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/thoi-tiet.svg",
+      "bytes": 2748,
+      "sha256": "b4e36b7ecb2b4571220f78de35924a145d475d97337716e38ff7384bbb3b4e25"
+    },
+    {
+      "id": "tram-xang",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/tram-xang.svg",
+      "bytes": 4634,
+      "sha256": "234b3932d726b89dc879bb88a0bc3d07e53d9dbab901da6565d3a846d79796f5"
+    },
+    {
+      "id": "trung-tam-tm",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/trung-tam-tm.svg",
+      "bytes": 4624,
+      "sha256": "1c73de155e038a39c5249286f95fc4746ba0e6e51755a5e90e5a89012f216138"
+    },
+    {
+      "id": "vi-tri",
+      "group": "tien_ich",
+      "dest_rel": "icons/tien_ich/vi-tri.svg",
+      "bytes": 4026,
+      "sha256": "5625a468d8925c66b547be4e54bf182ca071d352eea0a34cab4d46694fe4031a"
+    }
+  ],
+  "imported_presets": [
+    {
+      "id": "am_thanh",
+      "dest_rel": "presets/am_thanh.json",
+      "bytes": 19198,
+      "sha256": "5a14062907a9ac950b3bab01ca74733120c7559f10482d28460de3d36f5f88da"
+    },
+    {
+      "id": "bam_theo_vat_the_media",
+      "dest_rel": "presets/bam_theo_vat_the_media.json",
+      "bytes": 105,
+      "sha256": "9b5513af120867380bf08aa02e48d122721ed94772e6f320243cc6a71955e32f"
+    },
+    {
+      "id": "bieu_do",
+      "dest_rel": "presets/bieu_do.json",
+      "bytes": 1974,
+      "sha256": "c36c7e4ed8a12a070a96597e95c5b942177424869e6bb0f566870c813cca9de0"
+    },
+    {
+      "id": "call_out",
+      "dest_rel": "presets/call_out.json",
+      "bytes": 15980,
+      "sha256": "32e4c95dfd7e6b050f80dbd05c6c268861aed7cd92c74de4b7f75fa6cfc910e6"
+    },
+    {
+      "id": "chu",
+      "dest_rel": "presets/chu.json",
+      "bytes": 1664,
+      "sha256": "11cb0542814edff34cadf39219a03b25804d226d11319cc73c0ea55d9d2afaea"
+    },
+    {
+      "id": "doc_chu",
+      "dest_rel": "presets/doc_chu.json",
+      "bytes": 160,
+      "sha256": "569685daa75bfb92dd025b3d171f0e3bf027c2a24525d9c64205f217cd1a0b37"
+    },
+    {
+      "id": "doi_tuong",
+      "dest_rel": "presets/doi_tuong.json",
+      "bytes": 11119,
+      "sha256": "9877f1cbc5a35209b65cc516a4dd25142786d8d009bd66c7840e26242dbad7f1"
+    },
+    {
+      "id": "hieu_ung_chu",
+      "dest_rel": "presets/hieu_ung_chu.json",
+      "bytes": 11363,
+      "sha256": "9f108fbb9b9f77a99d7c014c9fd328cfb6845a8aad48c0fd95221c0bbf1defbb"
+    },
+    {
+      "id": "hieu_ung_dong",
+      "dest_rel": "presets/hieu_ung_dong.json",
+      "bytes": 2990,
+      "sha256": "64a62f5b788ecf7a0fbb9993cab5726faf4f4553ecb6902f26a85c2f4c8dcee1"
+    },
+    {
+      "id": "icon_dong_100",
+      "dest_rel": "presets/icon_dong_100.json",
+      "bytes": 10192,
+      "sha256": "3c1ce1655ef272e2dfdf2a33de70edb955b2290b876c243863ce58f982eea396"
+    },
+    {
+      "id": "khoanh_vung_media",
+      "dest_rel": "presets/khoanh_vung_media.json",
+      "bytes": 134,
+      "sha256": "fe25e993ddddb0c6fb3d9d9373b9ebebb0409c8d67eed92fd87c13b50702aac1"
+    },
+    {
+      "id": "mui_ten",
+      "dest_rel": "presets/mui_ten.json",
+      "bytes": 157,
+      "sha256": "87c6c7daca19975ab57eaebe116d3a7e5b7505552825e8a619dc51da50f76ecf"
+    },
+    {
+      "id": "single_canonical_map_policy",
+      "dest_rel": "presets/single_canonical_map_policy.json",
+      "bytes": 2317,
+      "sha256": "5d1c2595ed56d101110fd55a9dbce7c24de7820dbc8a7d00c525033bf9603958"
+    },
+    {
+      "id": "templates",
+      "dest_rel": "presets/templates.json",
+      "bytes": 8258,
+      "sha256": "51a71c147afff9974ee530bb6cee66e6bae2ab32ea431b4ea823e39e21cfd9e9"
+    },
+    {
+      "id": "them_file_3d",
+      "dest_rel": "presets/them_file_3d.json",
+      "bytes": 18390,
+      "sha256": "524ef2cc6b281ee0055fc13c636be3f3ca7e63d95d905d6d1a2e34ad50890b80"
+    },
+    {
+      "id": "them_file_media",
+      "dest_rel": "presets/them_file_media.json",
+      "bytes": 120,
+      "sha256": "ee2316e62ee30aafd24ba3139651d2d86d2dad22d38c7258821b4f10408c48d5"
+    },
+    {
+      "id": "thoi_tiet",
+      "dest_rel": "presets/thoi_tiet.json",
+      "bytes": 2055,
+      "sha256": "9e394004deddc36afb0fdded646a42a4d6d2da906baa88f97c535f26d69563c3"
+    },
+    {
+      "id": "tien_ich",
+      "dest_rel": "presets/tien_ich.json",
+      "bytes": 34925,
+      "sha256": "f6a32560e5a189b4cee3fb84379085721afff06eb1a48dfa4c34a7f5d0af0287"
+    },
+    {
+      "id": "xoa_nen_media",
+      "dest_rel": "presets/xoa_nen_media.json",
+      "bytes": 129,
+      "sha256": "a25d807702d9cdfef4916d2654eac70f31878b832f87ea2d6e179ab958ae08ed"
+    }
+  ],
+  "js_source_files": [
+    {
+      "file": "js_source/ba-chieu-R4RTDSMW.js",
+      "bytes": 647197,
+      "sha256": "9b29b1b1fb41c89a7b50671e19c98be6da3b54466c18ed233aaa394a5ced44cc"
+    },
+    {
+      "file": "js_source/c-6TYN6YTN.js",
+      "bytes": 3510,
+      "sha256": "9e71706a5b9abdb7a32a5e81fd22b4001afb04baf8686285d2acc7b64e7fbece"
+    },
+    {
+      "file": "js_source/c-ARGU2GHS.js",
+      "bytes": 189092,
+      "sha256": "991b4573128bad601ed476b01fb31fc025e02cf4130f5969274350175e645048"
+    },
+    {
+      "file": "js_source/c-C3DJM7EZ.js",
+      "bytes": 6101,
+      "sha256": "991020c63b120a593a638a3a905007a4d50be0bb01f1adb3f07323f38440edb5"
+    },
+    {
+      "file": "js_source/c-CYK3YKD6.js",
+      "bytes": 17623,
+      "sha256": "f725ea1ca547eb50eb065f1b3e94117af3a953c9fb7e0e6bdd1351828f93e3bf"
+    },
+    {
+      "file": "js_source/c-DDUKMOJN.js",
+      "bytes": 6501,
+      "sha256": "43ba586581271efd76507fe8ad466160d289494d7327bf2aa70e6ea875968c51"
+    },
+    {
+      "file": "js_source/c-DXMKPB5A.js",
+      "bytes": 3963,
+      "sha256": "ed729faf28d0243473c991eda1d7a7eb7971dfb704aa5614971d73f29ee9c2be"
+    },
+    {
+      "file": "js_source/c-ED5Z4ANC.js",
+      "bytes": 547,
+      "sha256": "60033d6ac9e1c2e1ed336f286dddfd3ecfcc378da0aac5789a38075abf032cca"
+    },
+    {
+      "file": "js_source/c-HFYGFYBB.js",
+      "bytes": 9352,
+      "sha256": "74a1d6694f9cd253385c25e97f629808e893a0591dac1920229fa8c61ea395a1"
+    },
+    {
+      "file": "js_source/c-I325ZVOA.js",
+      "bytes": 2616,
+      "sha256": "a7dab660d44bc9f246227d84c2a7ee108e5d823dfe7debb28d477bf79a528e30"
+    },
+    {
+      "file": "js_source/c-LA4DSTGO.js",
+      "bytes": 78112,
+      "sha256": "0a652a1920fb50c4e45df70e6b7c6220866a26b84f72d73a40fd51db430e0778"
+    },
+    {
+      "file": "js_source/c-N7RFVU3U.js",
+      "bytes": 9940,
+      "sha256": "b9b2c501c65206ac627d2dd44b89e58bde137940f8674656507ebca12bc165ff"
+    },
+    {
+      "file": "js_source/c-NFNBBUXH.js",
+      "bytes": 82,
+      "sha256": "d264a87a80379abb41a127a3c1668e8c03b8fccf2a9bb52d703a4b4eb85590c1"
+    },
+    {
+      "file": "js_source/c-NHHSBDYU.js",
+      "bytes": 577755,
+      "sha256": "9bf81c8c547d1b88f784cc09dfae42e2186a3f3a0cd96ddd839ff757e8f744ec"
+    },
+    {
+      "file": "js_source/c-NIHVDP24.js",
+      "bytes": 218,
+      "sha256": "2fdd8a03e0333f6760d9732f00db78fff1eb7cbed542b90c3213ef112970e5d9"
+    },
+    {
+      "file": "js_source/c-OK3TT7XN.js",
+      "bytes": 2847,
+      "sha256": "af04c74ee75faa8bea2759e2c4bedab11067fd189d0f66f5559bd97d76c1fbeb"
+    },
+    {
+      "file": "js_source/c-PHIE3JKS.js",
+      "bytes": 8506,
+      "sha256": "58d5615059fc5c1d19db4ea4b73f7401293177720685ea627724d0f1ee382b07"
+    },
+    {
+      "file": "js_source/c-QWW2BIZG.js",
+      "bytes": 23101,
+      "sha256": "0d702962d6412251cccc44c957bdb5b5b9adaf565298028fd7792ccef51a2675"
+    },
+    {
+      "file": "js_source/c-SIE6JGPR.js",
+      "bytes": 185,
+      "sha256": "6e14de09d97d2751eef9602799f34ab0afef1f79932d28ab5adf6e3a2f1fa30b"
+    },
+    {
+      "file": "js_source/c-UBGDQNZM.js",
+      "bytes": 1084490,
+      "sha256": "4067814ac2e863cba2198ce79ff8dd82da412bb30f74f66e448cd10db919576c"
+    },
+    {
+      "file": "js_source/c-VAQR23QQ.js",
+      "bytes": 248,
+      "sha256": "d1e8992b3f60643136fa992c63b3a69b374f1114c9f94a755e88ade30606ec92"
+    },
+    {
+      "file": "js_source/c-W2CEPTQZ.js",
+      "bytes": 137,
+      "sha256": "25d955fa061723b7a6949e35b8814cdae9a7ce6a8dd4527625101afc4fc09329"
+    },
+    {
+      "file": "js_source/c-WOO6V7UH.js",
+      "bytes": 386,
+      "sha256": "ec66788e3c8ff382d8bbfb195cbfab1ba5c5094129f34c76bd09a6eeac57ea4f"
+    },
+    {
+      "file": "js_source/c-WQIU4HFF.js",
+      "bytes": 6382,
+      "sha256": "93616e0acc0f93ef1e46bb7edc493f86abe8f3d1029c8580c5523a8977d9e0b5"
+    },
+    {
+      "file": "js_source/c-XGZYFW5Y.js",
+      "bytes": 4502,
+      "sha256": "3a640de7314005fa3513d886cf62f6ffd7c004cffa4077f8f7a52514f0e5baf2"
+    },
+    {
+      "file": "js_source/c-Z6JAHECO.js",
+      "bytes": 6861,
+      "sha256": "f4ccab7bead621f6fbab5d6f2679370080bf1de4b18a70c5afce0ba7a107d665"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-bac-thang.js",
+      "bytes": 14276,
+      "sha256": "43166aa3516dcc106e16a03387bb29d327f1c6a3e7f909421e964c38860beb86"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-biet-thu.js",
+      "bytes": 14315,
+      "sha256": "848ca992d2fa38ad736e5eaf13fac94f068fd0cc02004231f9943fbc7472d9a7"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-cau-noi.js",
+      "bytes": 14352,
+      "sha256": "c55c275ee2db1dbe9dbde196de7e3be913d28039ed15f44e4a4087ec23034a8e"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-nghi-duong.js",
+      "bytes": 14370,
+      "sha256": "9db9f3a54b3187f54dd30f09c90703d9be6332b6d161c7a77887abb59569a4e4"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-nha-pho.js",
+      "bytes": 14424,
+      "sha256": "f5ff01a2bd1d1d798130c24e6dbebba109d4ac3f7c623530236ad774715ba556"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-penthouse.js",
+      "bytes": 14308,
+      "sha256": "0b129de108684a5449a635ae9563762476b1af9c44fa13792a10b6f1e1496f07"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-thap-doi.js",
+      "bytes": 14275,
+      "sha256": "a318f29a8f4d78fbdb111b28fee9a4df40f504006afa0b6f3f0419aa13891c6d"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-thap-xoan.js",
+      "bytes": 14255,
+      "sha256": "3347584e72b19026c2796d018430c81d0cee7fbf24f4079933402f4254d5021d"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-trung-tam.js",
+      "bytes": 14327,
+      "sha256": "7d74c14a3e3563b7584841965ddf1f578fa18ca52dc5361ac922f12c24c937fd"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/marker-vom-kinh.js",
+      "bytes": 14228,
+      "sha256": "ccd679a439497869a91ebaeaafc5eb176520190473ca9b844bf88c2cecd40772"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-ban-giao.js",
+      "bytes": 7432,
+      "sha256": "f506ef6b139cebcde0342097a4c619a32019d40dd407e8be25797ecfc491fdcb"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-chia-khoa.js",
+      "bytes": 7488,
+      "sha256": "d1a333d01c1312991f69c6cb1eef44dfb73bebb99ab45d2ba130ae53cd511273"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-chung-cu.js",
+      "bytes": 7657,
+      "sha256": "29f7a9e762ec9f958e386280e944303028bc00ce9b4ee95d8590febddb8a8fbc"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-ghim-ban-do.js",
+      "bytes": 7499,
+      "sha256": "4482adfb338fb49649f26f29264bd9a404015342cd4c46b3f6eb3e30c3349f24"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-hop-dong.js",
+      "bytes": 7611,
+      "sha256": "28079cf240b2297569fbae1a2f7265b6656ce0f2234562efb390197f74bd4853"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-mat-bang.js",
+      "bytes": 7572,
+      "sha256": "2835bfd1d7ed0a0808bff12a27f14a2e5de364f5d4e4da18d5219c8ea07e7d98"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-nha.js",
+      "bytes": 7623,
+      "sha256": "e338af73ddad4a24fa143ba869fd0e1477db844490eb78646c888fdbc1dbfa26"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-tang-truong.js",
+      "bytes": 7622,
+      "sha256": "7035d721c13167209673d8939b36033498b0b6bfdbfd3ad036eca5f926f73be5"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-tim-kiem.js",
+      "bytes": 7498,
+      "sha256": "d79d50825b60391d8849dad087c1b8d87f107ee93c3df93267f2153039a7c09d"
+    },
+    {
+      "file": "js_source/hieu-ung-3d/net-vi-tien.js",
+      "bytes": 7586,
+      "sha256": "f473c6ee198f07e6d2e8d675c184a456bf4dd8f9e8bf130085bd45df835891e1"
+    }
+  ],
+  "skipped_blocked_human": [
+    "bieu_do/vnguoi",
+    "doi_tuong/astronaut",
+    "doi_tuong/chartman",
+    "doi_tuong/crowd",
+    "doi_tuong/family",
+    "doi_tuong/handhouse",
+    "doi_tuong/jackhammer",
+    "doi_tuong/knight",
+    "doi_tuong/knighthorse",
+    "doi_tuong/magnifier",
+    "doi_tuong/meeting",
+    "doi_tuong/person",
+    "doi_tuong/persondark",
+    "doi_tuong/protest",
+    "doi_tuong/spartan",
+    "doi_tuong/trader",
+    "doi_tuong/training",
+    "doi_tuong/workers",
+    "icon_dong/an_mung",
+    "icon_dong/boi_roi",
+    "icon_dong/buon_ba",
+    "icon_dong/buon_ngu",
+    "icon_dong/cuoi_lon",
+    "icon_dong/dong_tinh",
+    "icon_dong/khoc",
+    "icon_dong/lo_lang",
+    "icon_dong/ngac_nhien",
+    "icon_dong/nhay_mat",
+    "icon_dong/suy_nghi",
+    "icon_dong/tu_tin",
+    "icon_dong/tuc_gian",
+    "icon_dong/vui_ve",
+    "icon_dong/yeu_thich"
+  ],
+  "skipped_invalid_json": [],
+  "vebay_v23_6_policy": {
+    "schema": "vebay.chatbot_asset_catalog.v23.6.1",
+    "single_canonical_map_lock": true,
+    "single_map_id": "satellite_canonical",
+    "zero_human_stickman": true,
+    "owner_voice_active": true,
+    "voice_profile": "owner_cloned_v3turbo",
+    "voice_label": "Giọng chính chủ (Phất Bậy)",
+    "default_metric_card": "split_flap_counter",
+    "safe_zone_9_16": {
+      "x": "0.08-0.84",
+      "y": "0.20-0.68"
+    },
+    "sovereignty_label_lock_max_px": 2.0
+  },
+  "chatbot_catalog_path": "assets/mapeffect/vebay_v23_6_chatbot_asset_catalog.json",
+  "chatbot_compact_catalog_path": "assets/mapeffect/vebay_v23_6_chatbot_prompt_pack.json"
+}

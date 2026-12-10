@@ -821,10 +821,11 @@ def _draw_route_endpoint(draw: ImageDraw.ImageDraw, point: tuple[float, float], 
         chosen = (x, y, (x - 9, y - 7, x + text_width + 10, y + text_height + 9))
     x, y, bounds = chosen
     occupied.append(bounds)
-    draw.rounded_rectangle((x - 7, y - 5, x + text_width + 8, y + text_height + 7),
-                           radius=7, fill=(3, 10, 17, 218))
-    draw.text((x, y), label, font=face, fill=(248, 250, 246, 255),
-              stroke_width=1, stroke_fill=(0, 0, 0, 235))
+    draw.rounded_rectangle((x - 8, y - 6, x + text_width + 9, y + text_height + 8),
+                           radius=8, fill=(10, 18, 30, 228),
+                           outline=(255, 255, 255, 60), width=1)
+    draw.text((x, y), label, font=face, fill=(250, 252, 255, 255),
+              stroke_width=1, stroke_fill=(0, 0, 0, 220))
 
 
 def _resample_values(values: list[float], count: int) -> list[float]:
@@ -1030,8 +1031,17 @@ def _draw_geographic_measurements(canvas: Image.Image, spec: dict, framing: dict
     layer = Image.new("RGBA", size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer, "RGBA")
     reports = []
+    _COUNTRY_ALIASES = {
+        "united states": "united states of america",
+        "us": "usa",
+        "u.s.": "usa",
+        "u.s.a.": "usa",
+        "uk": "united kingdom",
+        "great britain": "united kingdom",
+    }
     for index, item in enumerate(measurements):
-        name = str(item.get("country", "")).strip().casefold()
+        raw_name = str(item.get("country", "")).strip().casefold()
+        name = _COUNTRY_ALIASES.get(raw_name, raw_name)
         feature = next((feature for feature in data.get("features", []) if name in {
             str((feature.get("properties") or {}).get(key, "")).strip().casefold()
             for key in ("NAME", "NAME_EN", "ADMIN", "ADM0_A3", "ISO_A3")}), None)
@@ -1415,11 +1425,15 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         "lon_min": -180, "lon_max": 180, "lat_min": -90, "lat_max": 90,
     })
     projection = str(spec.get("projection", "equirectangular")).lower()
-    if projection not in ("equirectangular", "globe"):
+    pitch = float(spec.get("pitch", spec.get("camera_pitch", 0.0)))
+    if projection == "perspective_3d" and pitch <= 0.0:
+        pitch = 35.0
+    if projection not in ("equirectangular", "globe", "perspective_3d"):
         raise MapSpecError(
-            "NASA raster projection must be equirectangular or globe; "
+            "NASA raster projection must be equirectangular, globe, or perspective_3d; "
             "terrain_3d was removed because this pipeline renders sourced satellite imagery only"
         )
+    H_mat, pil_coeffs, top_y = _compute_perspective_matrices(size[0], size[1], pitch)
     if projection == "globe":
         unsupported = [name for name in ("routes", "control_zones", "front_lines",
                                           "territory_spreads", "military_assets")
@@ -1482,6 +1496,8 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
     draw = ImageDraw.Draw(canvas, "RGBA")
     route_reports = []
     route_label_boxes: list[tuple[float, float, float, float]] = []
+    route_endpoints_to_draw: list[dict] = []
+    disclosures_to_draw: list[str] = []
     routes = list(spec.get("routes") or [])
     if spec.get("route"):
         routes.insert(0, spec["route"])
@@ -1508,15 +1524,15 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         glow_draw = ImageDraw.Draw(glow_layer, "RGBA")
         width_values = [float(value) for value in route.get("width_values") or []]
         sampled_widths = _resample_values(width_values, len(points))
+        glow_profile = str(route.get("glow_profile", "subtle"))
         if len(projected) >= 2:
             if route_type == "supply":
                 _draw_dashed(route_draw, projected, color + (240,), width, width * 2.5, width * 1.5)
             elif route_type in {"pipeline", "shipping", "transport"}:
-                # Infrastructure routes read as flow rather than attack. A
-                # narrow double core preserves the satellite image and avoids
-                # reusing military arrow styling for geography stories.
                 route_draw.line(projected, fill=(2, 9, 16, 235), width=width + max(2, width // 2), joint="curve")
                 route_draw.line(projected, fill=color + (248,), width=width, joint="curve")
+                if glow_profile in ("cinematic", "neon", "vary") and width >= 4:
+                    route_draw.line(projected, fill=(255, 255, 255, 220), width=max(2, width // 3), joint="curve")
             elif sampled_widths:
                 low, high = min(sampled_widths), max(sampled_widths)
                 min_width = max(3, int(size[1] * float(route.get("width_min_ratio", .0035))))
@@ -1529,17 +1545,24 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                                     fill=color + (245,), width=segment_width)
             else:
                 route_draw.line(projected, fill=color + (245,), width=width, joint="curve")
+                if glow_profile in ("cinematic", "neon", "vary") and width >= 5:
+                    route_draw.line(projected, fill=(255, 245, 220, 210), width=max(2, width // 3), joint="curve")
             head_width = width
             if sampled_widths:
                 low, high = min(sampled_widths), max(sampled_widths)
                 value = sampled_widths[min(len(projected) - 1, len(sampled_widths) - 1)]
                 normalized = (value - low) / max(1e-9, high - low)
                 head_width = round(size[1] * (.004 + normalized * .012))
-            glow_profile = str(route.get("glow_profile", "subtle"))
             if glow_profile != "none":
-                glow_alpha = 76 if glow_profile == "subtle" else 120
-                glow_draw.line(projected, fill=color + (glow_alpha,),
-                               width=max(width * 3, width + 8), joint="curve")
+                if glow_profile in ("cinematic", "neon", "vary"):
+                    glow_draw.line(projected, fill=color + (85,),
+                                   width=max(width * 4, width + 18), joint="curve")
+                    glow_draw.line(projected, fill=color + (160,),
+                                   width=max(width * 2, width + 6), joint="curve")
+                else:
+                    glow_alpha = 76 if glow_profile == "subtle" else 120
+                    glow_draw.line(projected, fill=color + (glow_alpha,),
+                                   width=max(width * 3, width + 8), joint="curve")
             arrow_enabled = route_type not in {"pipeline"} or bool(route.get("arrowhead", False))
             if arrow_enabled:
                 _draw_arrowhead(route_draw, projected[-2], projected[-1], color + (255,), head_width * 2.5)
@@ -1565,32 +1588,25 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                                    width=max(2, width // 3))
             if glow_layer.getbbox():
                 canvas.alpha_composite(glow_layer.filter(
-                    ImageFilter.GaussianBlur(max(2, width * (1.25 if glow_profile == "subtle" else 1.8)))))
-            _draw_route_endpoint(route_draw, projected_full[0], str(route.get("start_label", "")),
-                                 color, width, size, end=False,
-                                 label_offset=tuple(route.get("start_label_offset", (0, 0))),
-                                 occupied=route_label_boxes)
-            if progress >= .94:
-                _draw_route_endpoint(route_draw, projected_full[-1], str(route.get("end_label", "")),
-                                     color, width, size, end=True,
-                                     label_offset=tuple(route.get("end_label_offset", (0, 0))),
-                                     occupied=route_label_boxes)
+                    ImageFilter.GaussianBlur(max(2, width * (1.25 if glow_profile == "subtle" else 2.0)))))
+            if str(route.get("start_label", "")).strip():
+                route_endpoints_to_draw.append({
+                    "point": projected_full[0],
+                    "label": str(route.get("start_label", "")),
+                    "color": color, "width": width, "end": False,
+                    "offset": tuple(route.get("start_label_offset", (0, 0))),
+                })
+            if progress >= .94 and str(route.get("end_label", "")).strip():
+                route_endpoints_to_draw.append({
+                    "point": projected_full[-1],
+                    "label": str(route.get("end_label", "")),
+                    "color": color, "width": width, "end": True,
+                    "offset": tuple(route.get("end_label_offset", (0, 0))),
+                })
             canvas.alpha_composite(route_layer)
-            draw = ImageDraw.Draw(canvas, "RGBA")
             disclosure = str(route.get("disclosure_label", "")).strip()
             if disclosure:
-                face = _load_font(max(16, size[0] // 50))
-                box = draw.textbbox((0, 0), disclosure, font=face)
-                tw, th = box[2] - box[0], box[3] - box[1]
-                # Disclosure is editorial metadata, not route geometry. Keep
-                # it in a stable safe-zone band so it never obscures the path,
-                # endpoints or geographic labels as camera framing changes.
-                tx = max(8, min(size[0] - tw - 18, (size[0] - tw) / 2))
-                ty = max(8, min(size[1] - th - 18, size[1] * .78))
-                draw.rounded_rectangle((tx - 7, ty - 4, tx + tw + 8, ty + th + 6),
-                                       radius=6, fill=(3, 9, 16, 210))
-                draw.text((tx, ty), disclosure, font=face,
-                          fill=(238, 231, 205, 245))
+                disclosures_to_draw.append(disclosure)
         route_reports.append({"id": route.get("id", f"route_{index}"), "type": route_type,
                               "progress_t": round(progress, 4),
                               "schematic": bool(route.get("schematic", True)),
@@ -1640,44 +1656,49 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
                       fill=color + (220,), width=max(2, size[1] // 300))
         event_reports.append(event.get("id", f"event_{index}"))
 
+    # Apply 3D perspective camera tilt if configured
+    if H_mat is not None and pil_coeffs is not None:
+        canvas = canvas.transform(size, Image.PERSPECTIVE, pil_coeffs, Image.Resampling.BICUBIC)
+        canvas = _apply_atmospheric_horizon(canvas, size, top_y)
+
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    # Draw screen-space route endpoint badges (unwarped, crisp readability)
+    for ep in route_endpoints_to_draw:
+        sx, sy = _project_point_perspective(ep["point"][0], ep["point"][1], H_mat)
+        _draw_route_endpoint(draw, (sx, sy), ep["label"], ep["color"], ep["width"],
+                             size, end=ep["end"], label_offset=ep["offset"],
+                             occupied=route_label_boxes)
+
+    for disclosure in disclosures_to_draw:
+        face = _load_font(max(16, size[0] // 50))
+        box = draw.textbbox((0, 0), disclosure, font=face)
+        tw, th = box[2] - box[0], box[3] - box[1]
+        tx = max(8, min(size[0] - tw - 18, (size[0] - tw) / 2))
+        ty = max(8, min(size[1] - th - 18, size[1] * .78))
+        draw.rounded_rectangle((tx - 7, ty - 4, tx + tw + 8, ty + th + 6),
+                               radius=6, fill=(3, 9, 16, 210))
+        draw.text((tx, ty), disclosure, font=face, fill=(238, 231, 205, 245))
+
     asset_reports = _draw_military_assets(
         canvas, list(spec.get("military_assets") or []), framing, size,
     ) if projection == "equirectangular" else []
 
     labels_drawn = []
-    # Phone-safe labels should remain readable without becoming headline-sized
-    # on a portrait map. Scale primarily with width, not the tall 9:16 axis.
-    label_font = _load_font(max(28, size[0] // 20), bold=True)
+    label_font = _load_font(max(18, size[0] // 24), bold=True)
+    sub_font = _load_font(max(12, size[0] // 38), bold=False)
     for marker in spec.get("markers") or []:
         reveal = max(0.0, min(1.0, float(marker.get("reveal_t", 1.0))))
         if reveal <= 0:
             continue
-        x, y = _raster_project(float(marker["lon"]), float(marker["lat"]), framing, size)
-        pin_t = _smooth((reveal - .12) / .55)
-        label_t = _smooth((reveal - .52) / .40)
-        radius = max(2, round(max(5, size[1] // 94) * (.24 + .76 * pin_t)))
-        color = tuple(marker.get("color", (255, 214, 88)))
-        pulse = max(0.0, min(1.0, float(marker.get("pulse_phase", 0.0))))
-        for ring_index in range(2):
-            ring_phase = (pulse + ring_index * .34) % 1.0
-            ring_radius = radius * (1.25 + ring_phase * 2.6)
-            draw.ellipse((x - ring_radius, y - ring_radius, x + ring_radius, y + ring_radius),
-                         outline=color + (round(115 * (1 - ring_phase) * pin_t),),
-                         width=max(1, radius // 5))
-        stem = radius * 2.2 * pin_t
-        draw.line((x, y - stem, x, y - radius * .25),
-                  fill=color + (round(220 * pin_t),), width=max(2, radius // 3))
-        draw.ellipse((x - radius, y - radius, x + radius, y + radius),
-                     fill=color + (round(255 * pin_t),), outline=(255, 255, 255, round(245 * pin_t)),
-                     width=max(1, radius // 3))
-        label = str(marker.get("label", "")).strip()
-        if label and label_t > 0 and float(marker.get("label_alpha", 1.0)) > .05:
-            default_x = radius * (3.0 if x < size[0] * .58 else -3.0)
-            offset = marker.get("label_offset", [default_x, -radius * 3.0])
-            _draw_map_label(draw, x + float(offset[0]), y + float(offset[1]), label.upper(),
-                            label_font, tuple(marker.get("label_color", (245, 248, 250))), size,
-                            anchor=(x, y - stem), opacity=label_t)
-            labels_drawn.append(label)
+        gx, gy = _raster_project(float(marker["lon"]), float(marker["lat"]), framing, size)
+        sx, sy = _project_point_perspective(gx, gy, H_mat)
+        _, _, label_drawn = _draw_glass_marker(
+            canvas, sx, sy, marker, size,
+            opacity=1.0, font=label_font, subfont=sub_font,
+            ground_tilt=(H_mat is not None),
+        )
+        if label_drawn:
+            labels_drawn.append(label_drawn)
 
     attribution = (str(spec.get("attribution") or provenance["credit_line"]).strip()
                    if spec.get("draw_attribution", True) else "")
@@ -1702,6 +1723,7 @@ def _render_nasa_raster(spec: dict, size: tuple[int, int]):
         "render_source": "PIL raster compositor",
         "blender_map_geometry": False,
         "projection": projection,
+        "pitch": pitch,
         "raster_path": os.path.abspath(raster_path) if raster_path else None,
         "dataset": provenance,
         "framing": framing,

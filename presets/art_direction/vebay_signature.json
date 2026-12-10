@@ -1,0 +1,115 @@
+{
+  "schema": "vebay.preset.v1",
+  "name": "vebay_signature",
+  "renderer_mode": "vebay_signature",
+  "art_direction_profile": "vebay_signature",
+  "label": "VEBAY Signature — 3D Earth × Satellite Maps × @editornhieuchuyen Fusion",
+  "description": "Signature unified documentary style fusing NASA 3D shaded-relief globe & multi-scale bathymetry/satellite maps, GeoGlobeTales/VaryKhamPha/MapMath continuous geography, @editornhieuchuyen 4-step breadcrumb HUD & crawled photo collages, split-flap counters, scientific mechanism diagrams, Giọng chính chủ (Phất Bậy) VieNeu-TTS, original BGM bed, and V23.1 dynamic SFX ducking.",
+  "pacing": {
+    "hook_min_gap_seconds": 1.0,
+    "hook_max_gap_seconds": 2.4,
+    "body_min_gap_seconds": 1.4,
+    "body_max_gap_seconds": 3.4,
+    "max_inactivity_seconds": 3.4,
+    "min_events_per_shot": 2,
+    "min_card_dwell_seconds": 2.2
+  },
+  "animation": {
+    "allow_linear": false,
+    "popup_easing": "soft_pop",
+    "camera_easing": "easeInOutCubic",
+    "icon_easing": "spring",
+    "counter_easing": "easeOutCubic",
+    "overshoot": 1.08,
+    "settle": 0.97,
+    "soft_pop_keyframes": [0.15, 1.08, 0.97, 1.0],
+    "camera_micro_shake": false
+  },
+  "typography": {
+    "font_family": "BeVietnamPro",
+    "display_font_family": "BeVietnamPro",
+    "body_font_family": "BeVietnamPro",
+    "preserve_case": true,
+    "corner_radius_px": 14,
+    "dynamic_scale_by_length": true,
+    "karaoke_highlight": false,
+    "stroke_width_px": 0,
+    "drop_shadow": {
+      "offset": [2, 4],
+      "blur": 6,
+      "alpha": 135
+    },
+    "backdrop_blur_radius": 20,
+    "backdrop_box_alpha": 236,
+    "min_wcag_contrast": 4.5,
+    "palette": {
+      "primary": [248, 250, 252],
+      "ink": [17, 24, 39],
+      "accent": [255, 212, 0],
+      "alert": [255, 77, 79],
+      "secondary": [56, 189, 248],
+      "coral": [255, 77, 79],
+      "mint": [34, 197, 94],
+      "lavender": [139, 92, 246],
+      "surface": [10, 17, 30]
+    },
+    "safe_zone": {
+      "left": 0.08,
+      "right": 0.16,
+      "top": 0.20,
+      "bottom": 0.32
+    }
+  },
+  "map_visuals": {
+    "cinematic_grade": "vebay_signature_globe_sat",
+    "focus_dimming": 0.38,
+    "saturation": 0.85,
+    "hillshade_strength": 0.085,
+    "water_specular": true,
+    "relief_contrast": 1.12,
+    "shadow_vignette": 0.14,
+    "edge_dof_blur": 0.0,
+    "specular_sweep": true,
+    "atmospheric_particles": false,
+    "full_hd_sharpness_lock": true,
+    "min_texel_to_pixel_ratio": 1.0,
+    "chroma_subsampling": "4:4:4",
+    "max_tile_zoom": 17,
+    "mipmap_trilinear_globe": true,
+    "cas_sharpen_strength": 0.44
+  },
+  "transitions": {
+    "default": "globe_arc",
+    "transition_cycle": ["globe_arc", "whip_pan_blur", "speed_ramp_zoom", "split_compare_wipe", "beacon_match_cut"],
+    "duration_frames": 10,
+    "duration_sec": 0.28,
+    "audio_cut": "j_cut",
+    "j_cut_sec": 0.14
+  },
+  "voice": {
+    "provider": "vieneu",
+    "mode": "v3turbo",
+    "voice_id": "Phất Bậy",
+    "enforce_voice_id": "Phất Bậy",
+    "voice_profile": "owner_cloned_v3turbo",
+    "expressive": true
+  },
+  "sfx": {
+    "auto_event_sync": true,
+    "cinema_bgm_bed": true,
+    "volume": 0.32,
+    "duck_under_voice": true,
+    "duck_threshold": 0.016,
+    "duck_ratio": 3.8,
+    "target_lufs": -14.0,
+    "min_sfx_gap_seconds": 0.65
+  },
+  "overlay_profile": {
+    "editorial_mode": "vebay_signature",
+    "art_direction_profile": "vebay_signature",
+    "subtitles": false,
+    "show_progress_hud": false,
+    "enable_crawled_photos": true,
+    "enable_warehouse_memes": false
+  }
+}

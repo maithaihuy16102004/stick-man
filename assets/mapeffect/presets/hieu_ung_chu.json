@@ -1,0 +1,570 @@
+{
+  "tool": "Hiệu ứng chữ",
+  "items": [
+    {
+      "cat": "Chung",
+      "fx": "bc_01",
+      "label": "📜 Sổ hồng pháp lý"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_02",
+      "label": "📅 Giữ chỗ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_03",
+      "label": "🔑 Chỉ 30%"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_04",
+      "label": "📍 Mặt tiền"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_05",
+      "label": "🚀 Ra hàng đợt 1"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_06",
+      "label": "🛋️ Tặng nội thất"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_07",
+      "label": "🏷️ Chiết khấu 18%"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_08",
+      "label": "✅ Ba điểm mạnh"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_09",
+      "label": "🎁 Nhận quà tham quan"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_10",
+      "label": "👑 Thượng lưu"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_11",
+      "label": "🆕 New căn góc"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_12",
+      "label": "⏳ Cơ hội có hạn"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_13",
+      "label": "⭐ Đẳng cấp resort"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_14",
+      "label": "💰 Không lo lãi suất"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_15",
+      "label": "🤝 0đ phí môi giới"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_16",
+      "label": "🛋️ Full nội thất"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_17",
+      "label": "🌿 Biệt thự ven sông"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_18",
+      "label": "🗓️ Sắp mở bán"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_19",
+      "label": "✍️ Chốt cọc hôm nay"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_20",
+      "label": "📐 45 triệu một mét"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_21",
+      "label": "📜 Sổ hồng trao tay ngay"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_22",
+      "label": "⏰ Còn 03 ngày"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_23",
+      "label": "🔑 Căn cuối cùng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bc_24",
+      "label": "📞 Inbox nhận giá"
+    },
+    {
+      "cat": "Chung",
+      "fx": "km_hopqua",
+      "label": "🎁 Hộp quà bung"
+    },
+    {
+      "cat": "Chung",
+      "fx": "km_list",
+      "label": "📋 Danh sách cung"
+    },
+    {
+      "cat": "Chung",
+      "fx": "km_uudai",
+      "label": "🏷️ Ưu đãi gắn tag"
+    },
+    {
+      "cat": "Chung",
+      "fx": "km_bigsale",
+      "label": "💥 Big sale"
+    },
+    {
+      "cat": "Chung",
+      "fx": "km_loa",
+      "label": "📣 Loa thông báo"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_vut",
+      "label": "⚡ Vút sáng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_dien",
+      "label": "🔌 Điện xẹt"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_dom",
+      "label": "✨ Hút đốm sáng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_crom",
+      "label": "🪞 Quét crôm"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_khoi",
+      "label": "🏙️ Dựng khối"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_kinh",
+      "label": "🪟 Kính ghép"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_vang",
+      "label": "🥇 Dập nhũ vàng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_nuoc",
+      "label": "🌊 Sóng loang"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_duong",
+      "label": "🛣️ Lao tới"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bs_ghim",
+      "label": "📍 Ghim cắm"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_go",
+      "label": "⌨️ Gõ chữ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_roi",
+      "label": "🪂 Chữ rơi"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_lat",
+      "label": "🃏 Lật thẻ chữ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_hep",
+      "label": "↔️ Khép hai bên"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_nhip",
+      "label": "🫧 Nhịp từng từ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_khoi",
+      "label": "🟥 Khối màu quét"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_vach",
+      "label": "➖ Vạch mở chữ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_nhoe",
+      "label": "💨 Nhoè vào nét"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_xep",
+      "label": "🧱 Xếp dòng so le"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kt_song",
+      "label": "🌈 Sóng sáng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "duanhot",
+      "label": "🔥 Dự án hot"
+    },
+    {
+      "cat": "Chung",
+      "fx": "canhocaocap",
+      "label": "🏙️ Căn hộ cao cấp"
+    },
+    {
+      "cat": "Chung",
+      "fx": "dinhvi",
+      "label": "📍 Định vị ghim bản đồ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "vangkim",
+      "label": "Chữ vàng kim"
+    },
+    {
+      "cat": "Chung",
+      "fx": "neonlo",
+      "label": "Neon xanh lơ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "thekinh",
+      "label": "Thẻ kính mờ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "haidong",
+      "label": "Hai dòng tạp chí"
+    },
+    {
+      "cat": "Chung",
+      "fx": "vang24k",
+      "label": "Vàng 24K"
+    },
+    {
+      "cat": "Chung",
+      "fx": "dongco",
+      "label": "Đồng cổ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "ngocluc",
+      "label": "Ngọc lục bảo"
+    },
+    {
+      "cat": "Chung",
+      "fx": "vangkhung",
+      "label": "Vàng khung góc"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bachkim",
+      "label": "Bạch kim thẻ kính"
+    },
+    {
+      "cat": "Chung",
+      "fx": "pop",
+      "label": "Đỏ viền trắng 3D"
+    },
+    {
+      "cat": "Chung",
+      "fx": "retro",
+      "label": "Đổ bóng khối"
+    },
+    {
+      "cat": "Chung",
+      "fx": "gold",
+      "label": "Vàng kim ánh sáng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "chrome",
+      "label": "Kim loại crôm"
+    },
+    {
+      "cat": "Chung",
+      "fx": "marker",
+      "label": "Bút dạ quang"
+    },
+    {
+      "cat": "Chung",
+      "fx": "glitch",
+      "label": "Nhiễu glitch"
+    },
+    {
+      "cat": "Chung",
+      "fx": "trippy",
+      "label": "Neon lắc màu"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bounce",
+      "label": "Nảy từng chữ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "wave",
+      "label": "Sóng nhấp nhô"
+    },
+    {
+      "cat": "Chung",
+      "fx": "typer",
+      "label": "Hiện từng từ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "water",
+      "label": "Nước dâng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "apple",
+      "label": "Nét mảnh mờ tan"
+    },
+    {
+      "cat": "Chung",
+      "fx": "smooth",
+      "label": "Mờ dần giãn chữ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "aes",
+      "label": "Chồng chữ nét viền"
+    },
+    {
+      "cat": "Chung",
+      "fx": "script",
+      "label": "Đậm + viết tay"
+    },
+    {
+      "cat": "Chung",
+      "fx": "cleanblue",
+      "label": "Nhãn xanh bật ra"
+    },
+    {
+      "cat": "Chung",
+      "fx": "oldmoney",
+      "label": "Serif cổ điển"
+    },
+    {
+      "cat": "Chung",
+      "fx": "orange",
+      "label": "Cam bóng nước"
+    },
+    {
+      "cat": "Chung",
+      "fx": "error",
+      "label": "Gạch ngang đỏ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "pin",
+      "label": "Pin vàng bật lên"
+    },
+    {
+      "cat": "Chung",
+      "fx": "map",
+      "label": "Nhãn bản đồ cong"
+    },
+    {
+      "cat": "Chung",
+      "fx": "callout",
+      "label": "Khung callout kẻ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "slide",
+      "label": "Màn che trượt lên"
+    },
+    {
+      "cat": "Chung",
+      "fx": "neon",
+      "label": "Đèn neon nhấp nháy"
+    },
+    {
+      "cat": "Chung",
+      "fx": "stamp",
+      "label": "Đóng dấu mộc"
+    },
+    {
+      "cat": "Chung",
+      "fx": "split",
+      "label": "Tách đôi khép lại"
+    },
+    {
+      "cat": "Chung",
+      "fx": "spin3d",
+      "label": "Lật 3D từng chữ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "counter",
+      "label": "Số tự nhảy lên"
+    },
+    {
+      "cat": "Chung",
+      "fx": "outline",
+      "label": "Viết viền rồi tô"
+    },
+    {
+      "cat": "Chung",
+      "fx": "longshadow",
+      "label": "Bóng đổ dài"
+    },
+    {
+      "cat": "Chung",
+      "fx": "blinds",
+      "label": "Sọc ngang lật mở"
+    },
+    {
+      "cat": "Chung",
+      "fx": "sparkle",
+      "label": "Vàng lấp lánh"
+    },
+    {
+      "cat": "Chung",
+      "fx": "maskreveal",
+      "label": "Trượt ra từ khe"
+    },
+    {
+      "cat": "Chung",
+      "fx": "clash",
+      "label": "Đập vào + nhãn"
+    },
+    {
+      "cat": "Chung",
+      "fx": "stackswap",
+      "label": "Hai dòng đổi chỗ"
+    },
+    {
+      "cat": "Chung",
+      "fx": "marquee",
+      "label": "Băng chữ chạy"
+    },
+    {
+      "cat": "Chung",
+      "fx": "tapelabel",
+      "label": "Nhãn băng dính"
+    },
+    {
+      "cat": "Chung",
+      "fx": "vhs",
+      "label": "Băng VHS nhiễu"
+    },
+    {
+      "cat": "Chung",
+      "fx": "boxout",
+      "label": "Khung bung ra"
+    },
+    {
+      "cat": "Chung",
+      "fx": "kinetic",
+      "label": "Zoom lệch nhịp"
+    },
+    {
+      "cat": "Chung",
+      "fx": "ticker",
+      "label": "Bảng lật sân bay"
+    },
+    {
+      "cat": "Chung",
+      "fx": "bracket",
+      "label": "Ngoặc bung hai bên"
+    },
+    {
+      "cat": "Chung",
+      "fx": "holochrome",
+      "label": "Hologram 3D"
+    },
+    {
+      "cat": "Chung",
+      "fx": "liquidchrome",
+      "label": "Chrome lỏng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "cloud",
+      "label": "Chữ mây bồng bềnh"
+    },
+    {
+      "cat": "Chung",
+      "fx": "extrude3d",
+      "label": "Khối 3D viền vàng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "neonoutline",
+      "label": "Viền neon kẻ vạch"
+    },
+    {
+      "cat": "Chung",
+      "fx": "glossy",
+      "label": "Bóng kem nền tròn"
+    },
+    {
+      "cat": "Chung",
+      "fx": "melted",
+      "label": "Chrome chảy giọt"
+    },
+    {
+      "cat": "Chung",
+      "fx": "overlapscript",
+      "label": "Viết tay đè lên"
+    },
+    {
+      "cat": "Chung",
+      "fx": "foilgold",
+      "label": "Ép nhũ vàng"
+    },
+    {
+      "cat": "Chung",
+      "fx": "chrome80s",
+      "label": "Chrome hoàng hôn 80s"
+    }
+  ]
+}

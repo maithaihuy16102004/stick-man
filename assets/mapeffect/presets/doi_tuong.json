@@ -1,0 +1,401 @@
+{
+  "tool": "Đối tượng",
+  "items": [
+    {
+      "kind": "",
+      "label": "Cờ quốc gia",
+      "category": "Chung",
+      "thumb": "/assets/flags/us.svg"
+    },
+    {
+      "kind": "car",
+      "label": "Xe con",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/car.png"
+    },
+    {
+      "kind": "bus",
+      "label": "Xe khách",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/bus.png"
+    },
+    {
+      "kind": "scooter",
+      "label": "Xe máy giao hàng",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/scooter.png"
+    },
+    {
+      "kind": "tank",
+      "label": "Xe tăng",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/tank.png"
+    },
+    {
+      "kind": "wheelloader",
+      "label": "Máy xúc lật",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/wheelloader.png"
+    },
+    {
+      "kind": "excavator",
+      "label": "Máy xúc",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/excavator.png"
+    },
+    {
+      "kind": "train",
+      "label": "Tàu cao tốc",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/train.png"
+    },
+    {
+      "kind": "steamtrain",
+      "label": "Tàu hoả hơi nước",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/steamtrain.png"
+    },
+    {
+      "kind": "ship",
+      "label": "Tàu container",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/ship.png"
+    },
+    {
+      "kind": "shiptop",
+      "label": "Tàu (nhìn từ trên)",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/shiptop.png"
+    },
+    {
+      "kind": "cruise",
+      "label": "Du thuyền",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/cruise.png"
+    },
+    {
+      "kind": "plane",
+      "label": "Máy bay",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/plane.png"
+    },
+    {
+      "kind": "jetf15",
+      "label": "Tiêm kích F-15",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/jetf15.png"
+    },
+    {
+      "kind": "jetsu30",
+      "label": "Tiêm kích Su-30",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/jetsu30.png"
+    },
+    {
+      "kind": "logistics",
+      "label": "Vận tải đa phương thức",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/logistics.png"
+    },
+    {
+      "kind": "rocket",
+      "label": "Tên lửa",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/rocket.png"
+    },
+    {
+      "kind": "shuttle",
+      "label": "Tàu con thoi",
+      "category": "Xe cộ",
+      "thumb": "/assets/objects/thumbs/shuttle.png"
+    },
+    {
+      "kind": "housemodern",
+      "label": "Nhà hiện đại",
+      "category": "Bất động sản",
+      "thumb": "/assets/objects/thumbs/housemodern.png"
+    },
+    {
+      "kind": "housecottage",
+      "label": "Nhà vườn mái đỏ",
+      "category": "Bất động sản",
+      "thumb": "/assets/objects/thumbs/housecottage.png"
+    },
+    {
+      "kind": "contract",
+      "label": "Hợp đồng nhà đất",
+      "category": "Bất động sản",
+      "thumb": "/assets/objects/thumbs/contract.png"
+    },
+    {
+      "kind": "empirestate",
+      "label": "Toà Empire State",
+      "category": "Bất động sản",
+      "thumb": "/assets/objects/thumbs/empirestate.png"
+    },
+    {
+      "kind": "skyline",
+      "label": "Cụm cao ốc",
+      "category": "Bất động sản",
+      "thumb": "/assets/objects/thumbs/skyline.png"
+    },
+    {
+      "kind": "skylinegray",
+      "label": "Skyline phác thảo",
+      "category": "Bất động sản",
+      "thumb": "/assets/objects/thumbs/skylinegray.png"
+    },
+    {
+      "kind": "refinery",
+      "label": "Nhà máy lọc dầu",
+      "category": "Bất động sản",
+      "thumb": "/assets/objects/thumbs/refinery.png"
+    },
+    {
+      "kind": "factoryicon",
+      "label": "Biểu tượng nhà máy",
+      "category": "Bất động sản",
+      "thumb": "/assets/objects/thumbs/factoryicon.png"
+    },
+    {
+      "kind": "oilpump",
+      "label": "Giàn bơm dầu",
+      "category": "Dầu khí",
+      "thumb": "/assets/objects/thumbs/oilpump.png"
+    },
+    {
+      "kind": "refinerysil",
+      "label": "Nhà máy lọc dầu (bóng đổ)",
+      "category": "Dầu khí",
+      "thumb": "/assets/objects/thumbs/refinerysil.png"
+    },
+    {
+      "kind": "oilbarrels",
+      "label": "Thùng dầu OIL",
+      "category": "Dầu khí",
+      "thumb": "/assets/objects/thumbs/oilbarrels.png"
+    },
+    {
+      "kind": "oilspill",
+      "label": "Thùng dầu đổ tràn",
+      "category": "Dầu khí",
+      "thumb": "/assets/objects/thumbs/oilspill.png"
+    },
+    {
+      "kind": "fuelnozzle",
+      "label": "Vòi bơm xăng",
+      "category": "Dầu khí",
+      "thumb": "/assets/objects/thumbs/fuelnozzle.png"
+    },
+    {
+      "kind": "beach",
+      "label": "Bãi biển nghỉ dưỡng",
+      "category": "Du lịch",
+      "thumb": "/assets/objects/thumbs/beach.png"
+    },
+    {
+      "kind": "island",
+      "label": "Đảo dừa",
+      "category": "Du lịch",
+      "thumb": "/assets/objects/thumbs/island.png"
+    },
+    {
+      "kind": "sunsetbeach",
+      "label": "Hoàng hôn bãi dừa",
+      "category": "Du lịch",
+      "thumb": "/assets/objects/thumbs/sunsetbeach.png"
+    },
+    {
+      "kind": "snowmountain",
+      "label": "Dãy núi tuyết",
+      "category": "Du lịch",
+      "thumb": "/assets/objects/thumbs/snowmountain.png"
+    },
+    {
+      "kind": "volcano",
+      "label": "Núi lửa",
+      "category": "Du lịch",
+      "thumb": "/assets/objects/thumbs/volcano.png"
+    },
+    {
+      "kind": "teepee",
+      "label": "Lều trại",
+      "category": "Du lịch",
+      "thumb": "/assets/objects/thumbs/teepee.png"
+    },
+    {
+      "kind": "eiffel",
+      "label": "Tháp Eiffel",
+      "category": "Du lịch",
+      "thumb": "/assets/objects/thumbs/eiffel.png"
+    },
+    {
+      "kind": "compass",
+      "label": "La bàn",
+      "category": "Du lịch",
+      "thumb": "/assets/objects/thumbs/compass.png"
+    },
+    {
+      "kind": "pyramid",
+      "label": "Kim tự tháp",
+      "category": "Lịch sử",
+      "thumb": "/assets/objects/thumbs/pyramid.png"
+    },
+    {
+      "kind": "hourglass",
+      "label": "Đồng hồ cát",
+      "category": "Lịch sử",
+      "thumb": "/assets/objects/thumbs/hourglass.png"
+    },
+    {
+      "kind": "soccerball",
+      "label": "Quả bóng đá",
+      "category": "Thể thao",
+      "thumb": "/assets/objects/thumbs/soccerball.png"
+    },
+    {
+      "kind": "worldcup",
+      "label": "Cúp vô địch",
+      "category": "Thể thao",
+      "thumb": "/assets/objects/thumbs/worldcup.png"
+    },
+    {
+      "kind": "moneybag",
+      "label": "Bao tiền đô",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/moneybag.png"
+    },
+    {
+      "kind": "goldbag",
+      "label": "Túi vàng và xu",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/goldbag.png"
+    },
+    {
+      "kind": "cash",
+      "label": "Cọc tiền",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/cash.png"
+    },
+    {
+      "kind": "bitcoinbroken",
+      "label": "Bitcoin vỡ đôi",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/bitcoinbroken.png"
+    },
+    {
+      "kind": "chartbars",
+      "label": "Biểu đồ cột",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/chartbars.png"
+    },
+    {
+      "kind": "arrowup",
+      "label": "Mũi tên tăng",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/arrowup.png"
+    },
+    {
+      "kind": "arrowred",
+      "label": "Mũi tên đỏ cong",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/arrowred.png"
+    },
+    {
+      "kind": "vegetables",
+      "label": "Rau củ quả",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/vegetables.png"
+    },
+    {
+      "kind": "phones",
+      "label": "Dàn điện thoại",
+      "category": "Tiền & kinh doanh",
+      "thumb": "/assets/objects/thumbs/phones.png"
+    },
+    {
+      "kind": "storm",
+      "label": "Mây giông sét",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/storm.png"
+    },
+    {
+      "kind": "sunrain",
+      "label": "Nắng mưa xen kẽ",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/sunrain.png"
+    },
+    {
+      "kind": "flame",
+      "label": "Ngọn lửa",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/flame.png"
+    },
+    {
+      "kind": "warning",
+      "label": "Biển cảnh báo",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/warning.png"
+    },
+    {
+      "kind": "ruins",
+      "label": "Phố đổ nát",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/ruins.png"
+    },
+    {
+      "kind": "crackwhite",
+      "label": "Vết nứt nền sáng",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/crackwhite.png"
+    },
+    {
+      "kind": "crackwall",
+      "label": "Vết nứt tường",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/crackwall.png"
+    },
+    {
+      "kind": "trashpile",
+      "label": "Bãi rác",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/trashpile.png"
+    },
+    {
+      "kind": "trashcan",
+      "label": "Thùng rác",
+      "category": "Thiên tai & cảnh báo",
+      "thumb": "/assets/objects/thumbs/trashcan.png"
+    },
+    {
+      "kind": "cursor",
+      "label": "Con trỏ chuột",
+      "category": "Hiệu ứng & tiện ích",
+      "thumb": "/assets/objects/thumbs/cursor.png"
+    },
+    {
+      "kind": "radar",
+      "label": "Radar quét",
+      "category": "Hiệu ứng & tiện ích",
+      "thumb": "/assets/objects/thumbs/radar.svg"
+    },
+    {
+      "kind": "trendup",
+      "label": "Tăng trưởng",
+      "category": "Hiệu ứng & tiện ích",
+      "thumb": "/assets/objects/thumbs/trendup.svg"
+    },
+    {
+      "kind": "trenddown",
+      "label": "Suy giảm",
+      "category": "Hiệu ứng & tiện ích",
+      "thumb": "/assets/objects/thumbs/trenddown.svg"
+    }
+  ],
+  "flag_modes": [
+    "Gắn vào nước",
+    "Di chuyển",
+    "Ghim"
+  ],
+  "flag_count": 195
+}

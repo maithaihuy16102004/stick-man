@@ -1,0 +1,8 @@
+{
+  "tool": "Thêm file media",
+  "supported_modes": [
+    "image",
+    "video",
+    "editorial_glass_card"
+  ]
+}

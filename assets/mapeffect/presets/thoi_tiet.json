@@ -1,0 +1,68 @@
+{
+  "tool": "Thời tiết",
+  "effects": [
+    {
+      "label": "🌧 Mưa",
+      "title": "Mưa 3D rơi thẳng đứng xuống mặt bản đồ, dày giữa khu và tan dần ra rìa"
+    },
+    {
+      "label": "⚡ Sấm sét",
+      "title": "Tia sét phân nhánh đánh xuống, kèm chớp sáng cả vùng"
+    },
+    {
+      "label": "🌪 Lốc xoáy",
+      "title": "Cột phễu xoay khi camera nghiêng, thành mắt bão khi nhìn thẳng từ trên xuống"
+    },
+    {
+      "label": "🌊 Sóng biển",
+      "title": "Từng dải bọt sóng xô vào bờ, dính trên mặt nước khi camera bay"
+    },
+    {
+      "label": "🏞 Dòng sông",
+      "title": "Tự dò sông trong vùng rồi cho nước chảy, gợn và lấp lánh đúng trong lòng sông"
+    },
+    {
+      "label": "☁️ Mây",
+      "title": "Cụm mây lơ lửng TRÊN khu đất, bóng đổ xuống đúng chỗ nó che"
+    },
+    {
+      "label": "🔥 Cháy",
+      "title": "Đám cháy DỰNG ĐỨNG trên khu đất — bám đúng chỗ, giữ nguyên cỡ khi zoom, thêm được nhiều cụm"
+    }
+  ],
+  "modes": [
+    {
+      "label": "📍 Nhấp 1 điểm",
+      "mode": "diem",
+      "title": "Nhấp một chỗ trên bản đồ — vùng ảnh hưởng tự lấy theo khung nhìn"
+    },
+    {
+      "label": "⭕ Kéo vòng tròn",
+      "mode": "tron",
+      "title": "Kéo từ tâm ra để chọn đúng bán kính vùng ảnh hưởng"
+    },
+    {
+      "label": "✏️ Vẽ vùng",
+      "mode": "vung",
+      "title": "Nhấp từng đỉnh để khoanh một vùng bất kỳ"
+    }
+  ],
+  "presets": [
+    {
+      "label": "🌦 Mưa nhẹ",
+      "title": "Mây + Mưa"
+    },
+    {
+      "label": "⛈ Giông bão",
+      "title": "Mây + Mưa + Sấm sét"
+    },
+    {
+      "label": "🌪 Lốc xoáy",
+      "title": "Mây + Lốc xoáy"
+    },
+    {
+      "label": "🌊 Biển chiều",
+      "title": "Sóng biển + Mây"
+    }
+  ]
+}

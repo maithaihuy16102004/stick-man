@@ -1,0 +1,1456 @@
+{
+  "tool": "Tiện ích",
+  "top_categories": [
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 0,
+      "text": "Icon động21 icon có chuyển động, chạy cả trong video",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 1,
+      "text": "Ghim bảng tên9 ghim, có bảng tên ĐỔI ĐƯỢC, icon tự chuyển động, ánh sao dưới chân",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 2,
+      "text": "Ghim loé vàng8 ghim, điểm loé hình sao dưới chân, viền bắt sáng chạy qua",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 3,
+      "text": "Ghim neon8 ghim, vòng quỹ đạo neon, bám mặt đất khi nghiêng bản đồ",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 4,
+      "text": "Ghim vàng kim loại8 ghim, vòng quét radar, nét vẽ dần khi lớp hiện ra",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 5,
+      "text": "Ghim hologram8 ghim, tấm kính chiếu lên từ vòng ngắm, bốn ngoặc tự khớp khi lớp hiện ra",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 6,
+      "text": "Ghim bạch kim9 ghim, bảng tên trắng ĐỔI ĐƯỢC, huy hiệu tròn viền crôm, icon tự chuyển động",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 7,
+      "text": "Tâm ngắm5 ghim, vòng ngắm xoay quanh một điểm — radar, khẩu độ, cơ khí; hợp để chỉ đúng vị trí",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 8,
+      "text": "Huy hiệu có tên12 icon kèm khung chữ, tự chạy trong video",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 9,
+      "text": "Giọt nước sang19 icon trong vỏ giọt kim loại, 4 tông màu",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 10,
+      "text": "Radar4 kiểu vùng phủ, luôn ghim vào bản đồ",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": true,
+      "imgs": [],
+      "index": 11,
+      "text": "Ghim ô kính14 ghim bất động sản, 4 tông màu",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": false,
+      "imgs": [
+        "/assets/fx3d/marker-thap-doi.webp"
+      ],
+      "index": 12,
+      "text": "Marker toà nhà 3D10 toà nhà 3D mọc lên trên bản đồ, chạy cả trong video",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": false,
+      "imgs": [
+        "/assets/fx3d/net-nha.webp"
+      ],
+      "index": 13,
+      "text": "Icon nét vẽ bất động sản10 icon nét vẽ kèm nhãn, chạy cả trong video",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": false,
+      "imgs": [],
+      "index": 14,
+      "text": "Callout vàngKhung vuông bo góc, đuôi nhọn xuống",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": false,
+      "imgs": [],
+      "index": 15,
+      "text": "Ghim giọt nướcPin bo tròn cổ điển, vót nhọn đáy",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": false,
+      "imgs": [],
+      "index": 16,
+      "text": "Nền đen viền vàngKhung đen, icon & viền vàng",
+      "title": null
+    },
+    {
+      "cls": "el-cat",
+      "hasCanvas": false,
+      "imgs": [],
+      "index": 17,
+      "text": "Huy hiệu lục giácLục giác vàng, đuôi nhọn nhỏ",
+      "title": null
+    }
+  ],
+  "groups_1_6": {
+    "Ghim bạch kim9 ghim, bảng tên trắng ĐỔI ĐƯỢC, huy hiệu tròn viền crôm, icon tự chuyển động (6)": [
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BỆNH VIỆN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRƯỜNG HỌC",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "NGÂN HÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SÂN BAY",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRUNG TÂM THƯƠNG MẠI",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CHỢ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VỊ TRÍ DỰ ÁN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VỊ TRÍ DỰ ÁN 2",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CẦU",
+        "title": null
+      }
+    ],
+    "Ghim bảng tên9 ghim, có bảng tên ĐỔI ĐƯỢC, icon tự chuyển động, ánh sao dưới chân (1)": [
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BỆNH VIỆN · BẢNG TÊN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRƯỜNG HỌC · BẢNG TÊN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "NGÂN HÀNG · BẢNG TÊN★",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SÂN BAY · BẢNG TÊN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRUNG TÂM THƯƠNG MẠI · BẢNG TÊN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CHỢ · BẢNG TÊN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VỊ TRÍ DỰ ÁN · BẢNG TÊN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CẦU · BẢNG TÊN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "ẢNH CỦA BẠN · BẢNG TÊN",
+        "title": null
+      }
+    ],
+    "Ghim hologram8 ghim, tấm kính chiếu lên từ vòng ngắm, bốn ngoặc tự khớp khi lớp hiện ra (5)": [
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VỊ TRÍ DỰ ÁN · HOLO",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CẦU · HOLO",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BỆNH VIỆN · HOLO",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRƯỜNG HỌC · HOLO",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SIÊU THỊ · HOLO",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CÔNG VIÊN · HOLO",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SÂN BAY · HOLO★",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BẾN XE · HOLO",
+        "title": null
+      }
+    ],
+    "Ghim loé vàng8 ghim, điểm loé hình sao dưới chân, viền bắt sáng chạy qua (2)": [
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VỊ TRÍ DỰ ÁN · LOÉ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CẦU · LOÉ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BỆNH VIỆN · LOÉ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRƯỜNG HỌC · LOÉ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SIÊU THỊ · LOÉ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CÔNG VIÊN · LOÉ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SÂN BAY · LOÉ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BẾN XE · LOÉ",
+        "title": null
+      }
+    ],
+    "Ghim neon8 ghim, vòng quỹ đạo neon, bám mặt đất khi nghiêng bản đồ (3)": [
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BỆNH VIỆN · NEON",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRƯỜNG HỌC · NEON",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "NGÂN HÀNG · NEON★",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SÂN BAY · NEON",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRUNG TÂM TM · NEON",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CHỢ · NEON",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VỊ TRÍ DỰ ÁN · NEON",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CẦU · NEON",
+        "title": null
+      }
+    ],
+    "Ghim vàng kim loại8 ghim, vòng quét radar, nét vẽ dần khi lớp hiện ra (4)": [
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BỆNH VIỆN · VÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRƯỜNG HỌC · VÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "NGÂN HÀNG · VÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SÂN BAY · VÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRUNG TÂM TM · VÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CHỢ · VÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VỊ TRÍ DỰ ÁN · VÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CẦU · VÀNG",
+        "title": null
+      }
+    ],
+    "Icon động (0)": [
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VỊ TRÍ CỦA BẠN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "ĐIỂM ĐÁNH DẤU",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "ĐIỂM ĐẾN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "KHU VỰC QUAN TÂM",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CẢNH BÁO",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "KHU VỰC AN TOÀN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "ĐIỂM CHECK-IN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRẠM XĂNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BÃI ĐỖ XE",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BỆNH VIỆN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "TRUNG TÂM TM",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "KHÁCH SẠN",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "NHÀ HÀNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "QUÁN CÀ PHÊ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "SÂN BAY",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "BẾN XE",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "GA TÀU",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "KHU DU LỊCH",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CÔNG TRƯỜNG",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "THỜI TIẾT",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "dataAttrs": {},
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "LA BÀN",
+        "title": null
+      }
+    ]
+  },
+  "groups_7_13": {
+    "Ghim ô kính14 ghim bất động sản, 4 tông màu (11)": [
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Chợ · TTTM",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Căn hộ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Biệt thự",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Nhà phố",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Ngân hàng",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Cao ốc",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Kho xưởng",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Trường học",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Bệnh viện",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Công viên",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Metro",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Khu di tích",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Vị trí",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Cầu",
+        "title": null
+      }
+    ],
+    "Giọt nước sang19 icon trong vỏ giọt kim loại, 4 tông màu (9)": [
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Trường học",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Bệnh viện",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Chợ · Siêu thị",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Công viên",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Xe buýt",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Metro",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Sân bay",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Phòng gym",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Hồ bơi",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Cà phê",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Ngân hàng",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Nhà thuốc",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Nhà hàng",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Rạp chiếu phim",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Sân vận động★",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Sân chơi",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Spa · Nghỉ dưỡng",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Cầu",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Bến du thuyền",
+        "title": null
+      }
+    ],
+    "Huy hiệu có tên12 icon kèm khung chữ, tự chạy trong video (8)": [
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Bãi biển",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Chung cư",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Trường học",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Bệnh viện",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Công viên",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Ga metro",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Siêu thị",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Gym",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Bể bơi",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Bàn giao",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Điểm nhấn",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Vị trí",
+        "title": null
+      }
+    ],
+    "Icon nét vẽ bất động sản10 icon nét vẽ kèm nhãn, chạy cả trong video (13)": [
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-nha.webp"
+        ],
+        "svgs": [],
+        "text": "Nhà phố — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-chung-cu.webp"
+        ],
+        "svgs": [],
+        "text": "Chung cư — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-tim-kiem.webp"
+        ],
+        "svgs": [],
+        "text": "Tìm nhà — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-chia-khoa.webp"
+        ],
+        "svgs": [],
+        "text": "Chìa khoá — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-ghim-ban-do.webp"
+        ],
+        "svgs": [],
+        "text": "Ghim bản đồ — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-tang-truong.webp"
+        ],
+        "svgs": [],
+        "text": "Tăng trưởng — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-hop-dong.webp"
+        ],
+        "svgs": [],
+        "text": "Hợp đồng — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-vi-tien.webp"
+        ],
+        "svgs": [],
+        "text": "Ví tiền — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-mat-bang.webp"
+        ],
+        "svgs": [],
+        "text": "Mặt bằng — nét vẽ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/net-ban-giao.webp"
+        ],
+        "svgs": [],
+        "text": "Bàn giao — nét vẽ",
+        "title": null
+      }
+    ],
+    "Marker toà nhà 3D10 toà nhà 3D mọc lên trên bản đồ, chạy cả trong video (12)": [
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-thap-doi.webp"
+        ],
+        "svgs": [],
+        "text": "Tháp đôi",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-bac-thang.webp"
+        ],
+        "svgs": [],
+        "text": "Toà bậc thang",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-biet-thu.webp"
+        ],
+        "svgs": [],
+        "text": "Biệt thự mái dốc",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-nha-pho.webp"
+        ],
+        "svgs": [],
+        "text": "Nhà phố liền kề",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-vom-kinh.webp"
+        ],
+        "svgs": [],
+        "text": "Tháp kính vòm",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-nghi-duong.webp"
+        ],
+        "svgs": [],
+        "text": "Khu nghỉ dưỡng",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-thap-xoan.webp"
+        ],
+        "svgs": [],
+        "text": "Tháp xoắn",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-trung-tam.webp"
+        ],
+        "svgs": [],
+        "text": "Trung tâm thương mại",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-cau-noi.webp"
+        ],
+        "svgs": [],
+        "text": "Hai tháp cầu nối",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": false,
+        "imgs": [
+          "/assets/fx3d/marker-penthouse.webp"
+        ],
+        "svgs": [],
+        "text": "Penthouse mái kính",
+        "title": null
+      }
+    ],
+    "Radar4 kiểu vùng phủ, luôn ghim vào bản đồ (10)": [
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Radar quét nan",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Radar sóng lan",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Radar quầng thở",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "Radar cung xoay",
+        "title": null
+      }
+    ],
+    "Tâm ngắm5 ghim, vòng ngắm xoay quanh một điểm — radar, khẩu độ, cơ khí; hợp để chỉ đúng vị trí (7)": [
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "VÒNG XOAY KÉP",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "RADAR",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "CƠ KHÍ",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "MẢNH GHÉP",
+        "title": null
+      },
+      {
+        "cls": "el-item yt-o",
+        "hasCanvas": true,
+        "imgs": [],
+        "svgs": [],
+        "text": "KHẨU ĐỘ",
+        "title": null
+      }
+    ]
+  }
+}

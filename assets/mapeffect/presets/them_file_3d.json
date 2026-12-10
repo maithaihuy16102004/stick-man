@@ -1,0 +1,493 @@
+{
+  "tool": "Thêm file 3D",
+  "models": [
+    {
+      "id": "thap-van-phong-sieu-cao",
+      "category": "Mẫu mới thêm",
+      "text": "Tháp văn phòng 60 tầng 104 × 100 × 261 m · 2 MB ★",
+      "img": null,
+      "glb": "/assets/3d/thap-van-phong-sieu-cao.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "thap-doi-cau-noi",
+      "category": "Mẫu mới thêm",
+      "text": "Tháp đôi căn hộ có cầu nối 112 × 80 × 122 m · 1.85 MB",
+      "img": null,
+      "glb": "/assets/3d/thap-doi-cau-noi.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "nha-ga-san-bay",
+      "category": "Mẫu mới thêm",
+      "text": "Nhà ga sân bay 400 × 250 × 67.8 m · 2.22 MB",
+      "img": null,
+      "glb": "/assets/3d/nha-ga-san-bay.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "ga-metro-tren-cao",
+      "category": "Mẫu mới thêm",
+      "text": "Ga metro trên cao 280 × 37.7 × 25.5 m · 1.44 MB",
+      "img": null,
+      "glb": "/assets/3d/ga-metro-tren-cao.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "cau-day-vang",
+      "category": "Mẫu mới thêm",
+      "text": "Cầu dây văng 450 × 49.2 × 95.5 m · 1.13 MB",
+      "img": null,
+      "glb": "/assets/3d/cau-day-vang.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "nut-giao-cau-vuot",
+      "category": "Mẫu mới thêm",
+      "text": "Nút giao cầu vượt 301 × 300 × 27.6 m · 1.59 MB",
+      "img": null,
+      "glb": "/assets/3d/nut-giao-cau-vuot.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "cong-vien-ho-trung-tam",
+      "category": "Mẫu mới thêm",
+      "text": "Công viên hồ trung tâm 250 × 180 × 12.6 m · 2.94 MB",
+      "img": null,
+      "glb": "/assets/3d/cong-vien-ho-trung-tam.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "ben-du-thuyen",
+      "category": "Mẫu mới thêm",
+      "text": "Bến du thuyền 202 × 121 × 21.8 m · 2.66 MB",
+      "img": null,
+      "glb": "/assets/3d/ben-du-thuyen.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "san-golf",
+      "category": "Mẫu mới thêm",
+      "text": "Sân golf 500 × 300 × 15.7 m · 2.86 MB",
+      "img": null,
+      "glb": "/assets/3d/san-golf.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "clubhouse-ho-boi",
+      "category": "Mẫu mới thêm",
+      "text": "Clubhouse và hồ bơi 70.1 × 52.3 × 11 m · 0.81 MB",
+      "img": null,
+      "glb": "/assets/3d/clubhouse-ho-boi.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "chua-viet",
+      "category": "Mẫu mới thêm",
+      "text": "Chùa Việt 60.1 × 80 × 15.6 m · 2.07 MB",
+      "img": null,
+      "glb": "/assets/3d/chua-viet.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "o-to-con",
+      "category": "Mẫu mới thêm",
+      "text": "Ô tô con (sedan và SUV) 4.8 × 4.9 × 1.8 m · 0.52 MB",
+      "img": null,
+      "glb": "/assets/3d/o-to-con.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "nha-1-tret-1-lau-chi-nha",
+      "category": "Nhà ở",
+      "text": "Nhà 1 trệt 1 lầu (chỉ nhà) 5 × 17.8 × 11.7 m · 0.4 MB",
+      "img": "/assets/3d/nha-1-tret-1-lau-chi-nha.webp",
+      "glb": "/assets/3d/nha-1-tret-1-lau-chi-nha.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "nha-cap-4-1-tret-chi-nha",
+      "category": "Nhà ở",
+      "text": "Nhà cấp 4 1 trệt (chỉ nhà) 8 × 12.3 × 7.1 m · 0.4 MB",
+      "img": "/assets/3d/nha-cap-4-1-tret-chi-nha.webp",
+      "glb": "/assets/3d/nha-cap-4-1-tret-chi-nha.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "thap-can-ho-hien-dai",
+      "category": "Nhà ở",
+      "text": "Tháp căn hộ 42 tầng hiện đại 88 × 68.7 × 176 m · 1.3 MB",
+      "img": "/assets/3d/thap-can-ho-hien-dai.webp",
+      "glb": "/assets/3d/thap-can-ho-hien-dai.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "day-shophouse-hien-dai",
+      "category": "Nhà ở",
+      "text": "Dãy shophouse hiện đại 42 × 33.5 × 20.1 m · 0.65 MB",
+      "img": "/assets/3d/day-shophouse-hien-dai.webp",
+      "glb": "/assets/3d/day-shophouse-hien-dai.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "biet-thu-song-lap",
+      "category": "Nhà ở",
+      "text": "Mô hình biệt thự song lập 18.6 × 18.7 × 14 m · 10.8 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/biet-thu-song-lap.webp",
+      "glb": "/assets/3d/biet-thu-song-lap.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "mo-hinh-biet-thu",
+      "category": "Nhà ở",
+      "text": "Mô Hình Biệt Thự 16.7 × 17.5 × 12 m · 13.5 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/mo-hinh-biet-thu.webp",
+      "glb": "/assets/3d/mo-hinh-biet-thu.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "shophouse",
+      "category": "Nhà ở",
+      "text": "Shophouse 36 × 15.1 × 18 m · 6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/shophouse.webp",
+      "glb": "/assets/3d/shophouse.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "nha-pho-4-tang",
+      "category": "Nhà ở",
+      "text": "Nhà phố 4 tầng hiện đại 5.6 × 11.2 × 14.5 m · 5.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/nha-pho-4-tang.webp",
+      "glb": "/assets/3d/nha-pho-4-tang.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "mo-hinh-shophouse-lien-ke",
+      "category": "Nhà ở",
+      "text": "Mô Hình Shophouse Liền Kề 47.2 × 24 × 19 m · 17.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/mo-hinh-shophouse-lien-ke.webp",
+      "glb": "/assets/3d/mo-hinh-shophouse-lien-ke.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "mo-hinh-nha-o",
+      "category": "Nhà ở",
+      "text": "Mô Hình Nhà Ở 13.4 × 12.7 × 9.5 m · 9.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/mo-hinh-nha-o.webp",
+      "glb": "/assets/3d/mo-hinh-nha-o.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "mo-hinh-khu-chung-cu",
+      "category": "Nhà ở",
+      "text": "Mô Hình Khu Chung Cư 308 × 291 × 90 m · 14.3 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/mo-hinh-khu-chung-cu.webp",
+      "glb": "/assets/3d/mo-hinh-khu-chung-cu.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "mau-biet-thu",
+      "category": "Nhà ở",
+      "text": "Mẫu biệt thự 24.7 × 26.7 × 13 m · 8.3 MB",
+      "img": "/assets/3d/mau-biet-thu.webp",
+      "glb": "/assets/3d/mau-biet-thu.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "biet-thu-sang-trong",
+      "category": "Nhà ở",
+      "text": "Dinh thự có hồ bơi 42 × 28.9 × 12.2 m · 6.8 MB",
+      "img": "/assets/3d/biet-thu-sang-trong.webp",
+      "glb": "/assets/3d/biet-thu-sang-trong.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "biet-thu-hien-dai",
+      "category": "Nhà ở",
+      "text": "Biệt thự hiện đại 30 × 30.8 × 11.1 m · 6.5 MB",
+      "img": "/assets/3d/biet-thu-hien-dai.webp",
+      "glb": "/assets/3d/biet-thu-hien-dai.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "biet-thu-mai-thai",
+      "category": "Nhà ở",
+      "text": "Biệt thự mái Thái 20.6 × 26.7 × 11.9 m · 0.7 MB",
+      "img": "/assets/3d/biet-thu-mai-thai.webp",
+      "glb": "/assets/3d/biet-thu-mai-thai.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "nha-mai-doc",
+      "category": "Nhà ở",
+      "text": "Nhà vườn mái dốc 12 × 18.6 × 7.6 m · 6.9 MB",
+      "img": "/assets/3d/nha-mai-doc.webp",
+      "glb": "/assets/3d/nha-mai-doc.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "nha-pho-3-tang",
+      "category": "Nhà ở",
+      "text": "Nhà phố 3 tầng 5.7 × 18.8 × 14.3 m · 0.4 MB",
+      "img": "/assets/3d/nha-pho-3-tang.webp",
+      "glb": "/assets/3d/nha-pho-3-tang.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "khu-can-ho",
+      "category": "Nhà ở",
+      "text": "Khu căn hộ cao tầng 264 × 268 × 159 m · 0.47 MB",
+      "img": "/assets/3d/khu-can-ho.webp",
+      "glb": "/assets/3d/khu-can-ho.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "chung-cu-cao-tang",
+      "category": "Nhà ở",
+      "text": "Chung cư cao tầng 70 × 52 × 117 m · 0.21 MB",
+      "img": "/assets/3d/chung-cu-cao-tang.webp",
+      "glb": "/assets/3d/chung-cu-cao-tang.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "chung-cu-28-tang",
+      "category": "Nhà ở",
+      "text": "Chung cư 28 tầng 46 × 43.5 × 91.6 m · 6.4 MB",
+      "img": "/assets/3d/chung-cu-28-tang.webp",
+      "glb": "/assets/3d/chung-cu-28-tang.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "khach-san-2",
+      "category": "Công trình công cộng",
+      "text": "Khách sạn 2 17.2 × 17.4 × 30 m · 5.6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/khach-san-2.webp",
+      "glb": "/assets/3d/khach-san-2.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "khu-cong-nghiep",
+      "category": "Công trình công cộng",
+      "text": "Khu công nghiệp 1170 × 744 × 55.9 m · 4.67 MB",
+      "img": "/assets/3d/khu-cong-nghiep.webp",
+      "glb": "/assets/3d/khu-cong-nghiep.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "nha-xuong-khu-cong-nghiep",
+      "category": "Công trình công cộng",
+      "text": "Nhà xưởng khu công nghiệp 300 × 267 × 24.4 m · 18.5 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/nha-xuong-khu-cong-nghiep.webp",
+      "glb": "/assets/3d/nha-xuong-khu-cong-nghiep.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "mo-hinh-san-van-dong",
+      "category": "Công trình công cộng",
+      "text": "Mô hình sân vận động 270 × 232 × 69.3 m · 4.9 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/mo-hinh-san-van-dong.webp",
+      "glb": "/assets/3d/mo-hinh-san-van-dong.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "toa-nha-thuong-mai",
+      "category": "Công trình công cộng",
+      "text": "Toà Nhà Thương Mại - Shopping Mall 83.4 × 92.1 × 36 m · 12.6 MB",
+      "img": "/assets/3d/toa-nha-thuong-mai.webp",
+      "glb": "/assets/3d/toa-nha-thuong-mai.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "khach-san-cao-tang",
+      "category": "Công trình công cộng",
+      "text": "Khách sạn cao tầng 49.6 × 52.6 × 67.7 m · 6.97 MB",
+      "img": "/assets/3d/khach-san-cao-tang.webp",
+      "glb": "/assets/3d/khach-san-cao-tang.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "tru-so-uy-ban",
+      "category": "Công trình công cộng",
+      "text": "Trụ sở uỷ ban 70 × 40 × 27.6 m · 11.6 MB",
+      "img": "/assets/3d/tru-so-uy-ban.webp",
+      "glb": "/assets/3d/tru-so-uy-ban.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "benh-vien",
+      "category": "Công trình công cộng",
+      "text": "Bệnh viện 90 × 90 × 44.5 m · 6.3 MB",
+      "img": "/assets/3d/benh-vien.webp",
+      "glb": "/assets/3d/benh-vien.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "truong-hoc",
+      "category": "Công trình công cộng",
+      "text": "Trường học 52.7 × 47.2 × 16.2 m · 0.4 MB",
+      "img": "/assets/3d/truong-hoc.webp",
+      "glb": "/assets/3d/truong-hoc.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "ngan-hang",
+      "category": "Công trình công cộng",
+      "text": "Ngân hàng 24 × 27 × 27.5 m · 5.5 MB",
+      "img": "/assets/3d/ngan-hang.webp",
+      "glb": "/assets/3d/ngan-hang.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "toa-nha-van-phong",
+      "category": "Công trình công cộng",
+      "text": "Toà nhà văn phòng 57 × 45 × 68 m · 0.3 MB",
+      "img": "/assets/3d/toa-nha-van-phong.webp",
+      "glb": "/assets/3d/toa-nha-van-phong.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "thap-doi-nghi-duong",
+      "category": "Công trình công cộng",
+      "text": "Tháp đôi nghỉ dưỡng 120 × 89 × 95.7 m · 17.9 MB",
+      "img": "/assets/3d/thap-doi-nghi-duong.webp",
+      "glb": "/assets/3d/thap-doi-nghi-duong.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "thap-cau-cong-trinh",
+      "category": "Hạ tầng & giao thông",
+      "text": "Tháp Cẩu Công Trình 7.2 × 64.4 × 50 m · 1.6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/thap-cau-cong-trinh.webp",
+      "glb": "/assets/3d/thap-cau-cong-trinh.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "cau-treo-day-vong",
+      "category": "Hạ tầng & giao thông",
+      "text": "Cầu treo dây võng 52 × 636 × 178 m · 4.6 MB",
+      "img": "/assets/3d/cau-treo-day-vong.webp",
+      "glb": "/assets/3d/cau-treo-day-vong.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "duong-cao-toc",
+      "category": "Hạ tầng & giao thông",
+      "text": "Đại lộ có dải phân cách 120 × 45.2 × 16.9 m · 5.9 MB",
+      "img": "/assets/3d/duong-cao-toc.webp",
+      "glb": "/assets/3d/duong-cao-toc.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "duong-pho",
+      "category": "Hạ tầng & giao thông",
+      "text": "Đường phố 120 × 23.4 × 11.1 m · 6.2 MB",
+      "img": "/assets/3d/duong-pho.webp",
+      "glb": "/assets/3d/duong-pho.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "hang-rao-bien-gioi",
+      "category": "Hạ tầng & giao thông",
+      "text": "Hàng rào biên giới 48 × 9 × 4 m · 0.5 MB",
+      "img": "/assets/3d/hang-rao-bien-gioi.webp",
+      "glb": "/assets/3d/hang-rao-bien-gioi.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "xe-container",
+      "category": "Phương tiện",
+      "text": "Xe container 3 × 13.7 × 4.1 m · 3.4 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/xe-container.webp",
+      "glb": "/assets/3d/xe-container.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "may-xuc",
+      "category": "Phương tiện",
+      "text": "Máy Xúc 3.4 × 10.5 × 5.7 m · 1.6 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/may-xuc.webp",
+      "glb": "/assets/3d/may-xuc.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "mo-hinh-tau-cao-toc",
+      "category": "Phương tiện",
+      "text": "Mô Hình Tàu Sắt Cao Tốc 3.4 × 49.9 × 3.9 m · 3.1 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/mo-hinh-tau-cao-toc.webp",
+      "glb": "/assets/3d/mo-hinh-tau-cao-toc.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "xe-buyt",
+      "category": "Phương tiện",
+      "text": "Xe buýt 12 × 3.2 × 3.6 m · 5.4 MB",
+      "img": "/assets/3d/xe-buyt.webp",
+      "glb": "/assets/3d/xe-buyt.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "may-bay-phan-luc",
+      "category": "Phương tiện",
+      "text": "Máy bay chở khách 39.5 × 35.5 × 12.9 m · 7.1 MB",
+      "img": "/assets/3d/may-bay-phan-luc.webp",
+      "glb": "/assets/3d/may-bay-phan-luc.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "tau-cho-hang",
+      "category": "Phương tiện",
+      "text": "Tàu chở hàng 180 × 27.5 × 35 m · 9.2 MB",
+      "img": "/assets/3d/tau-cho-hang.webp",
+      "glb": "/assets/3d/tau-cho-hang.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "thuyen-buom",
+      "category": "Phương tiện",
+      "text": "Thuyền buồm cổ 9.5 × 39.8 × 32.6 m · 12.4 MB",
+      "img": "/assets/3d/thuyen-buom.webp",
+      "glb": "/assets/3d/thuyen-buom.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "mo-hinh-lau-dai",
+      "category": "Cảnh quan & điểm nhấn",
+      "text": "Mô hình lâu đài 120 × 127 × 118 m · 8.5 MB 3D minh hoạ — các chi tiết thực tế có thể khác biệt lớn",
+      "img": "/assets/3d/mo-hinh-lau-dai.webp",
+      "glb": "/assets/3d/mo-hinh-lau-dai.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "thanh-pho-thu-nho",
+      "category": "Cảnh quan & điểm nhấn",
+      "text": "Thành phố thu nhỏ 840 × 843 × 324 m · 20.6 MB",
+      "img": "/assets/3d/thanh-pho-thu-nho.webp",
+      "glb": "/assets/3d/thanh-pho-thu-nho.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "vach-da",
+      "category": "Cảnh quan & điểm nhấn",
+      "text": "Vách đá 20.2 × 6.6 × 7.2 m · 6.6 MB",
+      "img": "/assets/3d/vach-da.webp",
+      "glb": "/assets/3d/vach-da.glb",
+      "downloaded_local": false
+    },
+    {
+      "id": "icon-vi-tri",
+      "category": "Cảnh quan & điểm nhấn",
+      "text": "Icon vị trí 19 × 4.4 × 30 m · 1.2 MB",
+      "img": "/assets/3d/icon-vi-tri.webp",
+      "glb": "/assets/3d/icon-vi-tri.glb",
+      "downloaded_local": true
+    },
+    {
+      "id": "dai-bac",
+      "category": "Cảnh quan & điểm nhấn",
+      "text": "Đại bác 1.3 × 2.3 × 0.9 m · 2.2 MB",
+      "img": "/assets/3d/dai-bac.webp",
+      "glb": "/assets/3d/dai-bac.glb",
+      "downloaded_local": true
+    }
+  ]
+}

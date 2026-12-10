@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "v23.1"
+    },
+    "gate": {
+      "type": "string",
+      "const": "human_review"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{1,78}[A-Za-z0-9]$"
+    },
+    "iteration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "pending"
+      ]
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "reviewer_kind": {
+      "type": "string",
+      "enum": [
+        "human",
+        "placeholder"
+      ]
+    },
+    "video_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "visual_reviewed": {
+      "type": "boolean"
+    },
+    "audio_listened": {
+      "type": "boolean"
+    },
+    "playback_device": {
+      "type": "string",
+      "enum": [
+        "headphones",
+        "speakers",
+        "phone_speaker",
+        "none"
+      ]
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "voice_natural": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_checked"
+          ]
+        },
+        "sfx_not_masking_vo": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_checked"
+          ]
+        },
+        "hook_readable_on_phone": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_checked"
+          ]
+        },
+        "text_readable_without_pause": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_checked"
+          ]
+        },
+        "humor_appropriate": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_checked"
+          ]
+        },
+        "payoff_satisfying": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_checked"
+          ]
+        },
+        "no_uncanny_motion": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_checked"
+          ]
+        }
+      },
+      "required": [
+        "voice_natural",
+        "sfx_not_masking_vo",
+        "hook_readable_on_phone",
+        "text_readable_without_pause",
+        "humor_appropriate",
+        "payoff_satisfying",
+        "no_uncanny_motion"
+      ],
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "signature_schnorr": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{1,64}:[0-9a-f]{1,512}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "gate",
+    "run_id",
+    "iteration",
+    "status",
+    "reviewer",
+    "reviewer_kind",
+    "video_sha256",
+    "visual_reviewed",
+    "audio_listened",
+    "playback_device",
+    "checklist",
+    "notes",
+    "reviewed_at",
+    "signature_schnorr"
+  ],
+  "additionalProperties": false,
+  "title": "VEBAY V23 human review record"
+}

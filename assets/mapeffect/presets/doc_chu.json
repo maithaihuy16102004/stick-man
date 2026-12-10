@@ -1,0 +1,16 @@
+{
+  "tool": "Đọc chữ",
+  "gated_on_live_site": "LOGIN_REQUIRED",
+  "login_required": false,
+  "vebay_owner_voice_override": "Giọng chính chủ (Phất Bậy) locked locally",
+  "owner_voice_active": true,
+  "voice_profile": "owner_cloned_v3turbo",
+  "voice_label": "Giọng chính chủ (Phất Bậy)",
+  "phonetic_engine": "v23_2_multipref_presence_pause",
+  "prosody_modes": {
+    "hook_climax": "1.04x (+1.2 dB)",
+    "story": "1.00x",
+    "finale": "0.96x"
+  },
+  "speech_rate_words_per_sec": "3.0-3.5"
+}

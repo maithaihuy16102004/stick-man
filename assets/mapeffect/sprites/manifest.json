@@ -1,0 +1,321 @@
+{
+  "schema": "vebay.mapeffect-glb-sprites.v1",
+  "count": 35,
+  "items": [
+    {
+      "model_id": "ben-du-thuyen",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/ben-du-thuyen_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "3cd9cb9a67ccedb076050fec88d34cc1eb41c7a15624da7717bed8b71f8c172d"
+    },
+    {
+      "model_id": "benh-vien",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/benh-vien_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "e218146124b9936e2cc50a0557ac9332ef6abf543760fe1f341b2086b7ef82d1"
+    },
+    {
+      "model_id": "biet-thu-mai-thai",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/biet-thu-mai-thai_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "c25e248b19a92e92d9797a37f2020ab988f0eda838d43407ec7da5ceb6b7fff3"
+    },
+    {
+      "model_id": "cau-day-vang",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/cau-day-vang_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "3f838c5b8b50bf32d1bfeb4fd333d1583cd9e3b57a2e4ce5db9b9a74b57f3cde"
+    },
+    {
+      "model_id": "chua-viet",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/chua-viet_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "6af14b6b1bf9e73b2c8b5a567e050e48836a0a76fce4d3d72c4ca5da194878c7"
+    },
+    {
+      "model_id": "chung-cu-cao-tang",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/chung-cu-cao-tang_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "7b56f65edd19e6e36e18002ed69e9e6c6686533dc8a59c6cd8500941f12ec216"
+    },
+    {
+      "model_id": "clubhouse-ho-boi",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/clubhouse-ho-boi_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "535ed8271f4d365360bccd6b03ca8e9f01d7741933e9483c210f71752c2bb684"
+    },
+    {
+      "model_id": "cong-vien-ho-trung-tam",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/cong-vien-ho-trung-tam_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "e17a77e9bd0cc814627621e65dbf442b248f663570a953c542108d54552b844d"
+    },
+    {
+      "model_id": "dai-bac",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/dai-bac_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "358e64c110af31227edb9859052b67530c8f7eff4639a040e3098bef170f1d69"
+    },
+    {
+      "model_id": "day-shophouse-hien-dai",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/day-shophouse-hien-dai_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "c74e26f647447a48301aa40496b82196e075e518307d965af0fa13145b8ce2cd"
+    },
+    {
+      "model_id": "ga-metro-tren-cao",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/ga-metro-tren-cao_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "ea920df892e69bdf0d286aae21a99cd4cae8970be38b9bb0c217df9ef0bd2e9d"
+    },
+    {
+      "model_id": "hang-rao-bien-gioi",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/hang-rao-bien-gioi_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "c1bed1db26aaff7cdad033728b7e10303ba71174a9dff20eaf0a9aed57da128c"
+    },
+    {
+      "model_id": "icon-vi-tri",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/icon-vi-tri_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "02980605569968433dfc7e82cf6893f742eb151406b428fb8cdffa672f2176ef"
+    },
+    {
+      "model_id": "khu-can-ho",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/khu-can-ho_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "28039749ad759afbfad19fa9aeec892b2dcdbc06a297fdf12921475f9b488c1d"
+    },
+    {
+      "model_id": "khu-cong-nghiep",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/khu-cong-nghiep_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "816ff8c55ba416e4a565db6295de7176e8def1b9ff791a655d49a85b231c2df0"
+    },
+    {
+      "model_id": "may-bay-phan-luc",
+      "kind": "vehicle_16dir",
+      "path": "assets/mapeffect/sprites/may-bay-phan-luc_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "5795fd368080c2eb4a88a89d2cae32066201f89bb3324346f2234c01553b3cf5"
+    },
+    {
+      "model_id": "may-xuc",
+      "kind": "vehicle_16dir",
+      "path": "assets/mapeffect/sprites/may-xuc_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "6d7eb32622bc46b1cbb4e89e3c85788c18ca10742a75fde349c4fcb11bbaf7c4"
+    },
+    {
+      "model_id": "mo-hinh-tau-cao-toc",
+      "kind": "vehicle_16dir",
+      "path": "assets/mapeffect/sprites/mo-hinh-tau-cao-toc_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "fd9a2c16ed4f8f9fe3cc986d3d6811e9a7906287ccd41aa820f66c5eb687a697"
+    },
+    {
+      "model_id": "nha-1-tret-1-lau-chi-nha",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/nha-1-tret-1-lau-chi-nha_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "d3cb6d96ff41602af9e048a4e1c5ed30cca8b5c3c1b8cabd133c059e93291075"
+    },
+    {
+      "model_id": "nha-cap-4-1-tret-chi-nha",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/nha-cap-4-1-tret-chi-nha_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "2132ad532a4b72db72a127c62a378ffadeb6d5e0d87a40e3e999b1da2429de94"
+    },
+    {
+      "model_id": "nha-ga-san-bay",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/nha-ga-san-bay_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "28a85a2b2f5348a2d73b27551a6047ad2d90733a7a47bf5e28b0f8a78baf70e8"
+    },
+    {
+      "model_id": "nha-pho-3-tang",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/nha-pho-3-tang_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "bda7f0b286d865cbd99e4c0d578372ec3b41c0418cc8990cbd4c9d814e4ad4fe"
+    },
+    {
+      "model_id": "nut-giao-cau-vuot",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/nut-giao-cau-vuot_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "3c53583869e45fe0e0d2999a1883f841683837b53870f1f7bbdccfc7decf8d87"
+    },
+    {
+      "model_id": "o-to-con",
+      "kind": "vehicle_16dir",
+      "path": "assets/mapeffect/sprites/o-to-con_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "3421931f138e18a364756ba1786c8c8adef8750768a4097c1a3e0e7038ccd963"
+    },
+    {
+      "model_id": "san-golf",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/san-golf_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "b0e509babaac708b791af4115c1897a3dd061cbecafdfb822dac92fcb6557f91"
+    },
+    {
+      "model_id": "tau-cho-hang",
+      "kind": "vehicle_16dir",
+      "path": "assets/mapeffect/sprites/tau-cho-hang_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "6a66d014f0567ceabcc9ee8a169dc0105c0a6db59f4b3743ec556b23ac89f420"
+    },
+    {
+      "model_id": "thap-can-ho-hien-dai",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/thap-can-ho-hien-dai_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "8280b8d1c82cbd37230372366e406d5ba7b056db964056417bb5f5abb6384555"
+    },
+    {
+      "model_id": "thap-cau-cong-trinh",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/thap-cau-cong-trinh_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "e45f105678aa9797b82929fdd89d298f53bdfe5ba2897020ca915354f2b64817"
+    },
+    {
+      "model_id": "thap-doi-cau-noi",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/thap-doi-cau-noi_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "32bce3771842f3c8c45f75de955db299d8dd6123fadf7b04251c01ec839c8af5"
+    },
+    {
+      "model_id": "thap-van-phong-sieu-cao",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/thap-van-phong-sieu-cao_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "999219ab70f1dbb63b7bd447620f456e58c11bad94aff21c59dae4ac99f46813"
+    },
+    {
+      "model_id": "toa-nha-van-phong",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/toa-nha-van-phong_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "b07689aa9206ea6cbc9935cb837f5827622a398487857a69a6ee47c221fb9f0d"
+    },
+    {
+      "model_id": "tru-so-uy-ban",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/tru-so-uy-ban_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "8716c4c802f2b8abaa236997458498f392913a133f0863d614b94b6f92775829"
+    },
+    {
+      "model_id": "truong-hoc",
+      "kind": "building_4view",
+      "path": "assets/mapeffect/sprites/truong-hoc_4view.png",
+      "cols": 2,
+      "rows": 2,
+      "cell_px": 384,
+      "sha256": "d8042f17a1c2d2511d5adacb89f40e56379f37e54d86c38de97fee2706ced789"
+    },
+    {
+      "model_id": "xe-buyt",
+      "kind": "vehicle_16dir",
+      "path": "assets/mapeffect/sprites/xe-buyt_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "9274f2f11fe6ec747b6e41f5db90c3e5fd602544a3aab567fb77f9498ccdd315"
+    },
+    {
+      "model_id": "xe-container",
+      "kind": "vehicle_16dir",
+      "path": "assets/mapeffect/sprites/xe-container_16dir.png",
+      "cols": 4,
+      "rows": 4,
+      "cell_px": 256,
+      "sha256": "4e0b6d1400e4c073bb6357228e2aa3583ed89abaa22060affd362fe2bfaecb52"
+    }
+  ]
+}

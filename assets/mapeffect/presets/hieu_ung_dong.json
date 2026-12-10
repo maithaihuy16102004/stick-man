@@ -1,0 +1,149 @@
+{
+  "tool": "Hiệu ứng động",
+  "keys": [
+    {
+      "ma": "roi",
+      "ten": "R\\u01A1i xu\\u1ED1ng"
+    },
+    {
+      "ma": "len",
+      "ten": "D\\xE2ng l\\xEAn"
+    },
+    {
+      "ma": "phong",
+      "ten": "Ph\\xF3ng to"
+    },
+    {
+      "ma": "bat",
+      "ten": "B\\u1EADt ra"
+    },
+    {
+      "ma": "netdan",
+      "ten": "N\\xE9t d\\u1EA7n"
+    },
+    {
+      "ma": "xoaynhe",
+      "ten": "Xoay nh\\u1EB9"
+    },
+    {
+      "ma": "lat",
+      "ten": "L\\u1EADt"
+    },
+    {
+      "ma": "nhieu",
+      "ten": "Glitch"
+    },
+    {
+      "ma": "moman",
+      "ten": "M\\u1EDF m\\xE0n"
+    }
+  ],
+  "all_ids": [
+    {
+      "ma": "truot",
+      "ten": "Tr\\u01B0\\u1EE3t"
+    },
+    {
+      "ma": "roi",
+      "ten": "R\\u01A1i xu\\u1ED1ng"
+    },
+    {
+      "ma": "len",
+      "ten": "D\\xE2ng l\\xEAn"
+    },
+    {
+      "ma": "phong",
+      "ten": "Ph\\xF3ng to"
+    },
+    {
+      "ma": "bat",
+      "ten": "B\\u1EADt ra"
+    },
+    {
+      "ma": "netdan",
+      "ten": "N\\xE9t d\\u1EA7n"
+    },
+    {
+      "ma": "xoaynhe",
+      "ten": "Xoay nh\\u1EB9"
+    },
+    {
+      "ma": "lat",
+      "ten": "L\\u1EADt"
+    },
+    {
+      "ma": "nhieu",
+      "ten": "Glitch"
+    },
+    {
+      "ma": "moman",
+      "ten": "M\\u1EDF m\\xE0n"
+    },
+    {
+      "ma": "mucLoang",
+      "ten": "M\\u1EF1c loang \\u0111\\u1ED5i h\\xECnh"
+    },
+    {
+      "ma": "saberVao",
+      "ten": "Vi\\u1EC1n n\\u0103ng l\\u01B0\\u1EE3ng \\xB7 V\\u1EBD h\\xECnh"
+    },
+    {
+      "ma": "saberChay",
+      "ten": "Vi\\u1EC1n n\\u0103ng l\\u01B0\\u1EE3ng \\xB7 Ch\\u1EA1y v\\xF2ng"
+    },
+    {
+      "ma": "saberRa",
+      "ten": "Vi\\u1EC1n n\\u0103ng l\\u01B0\\u1EE3ng \\xB7 R\\xFAt \\u0111i"
+    },
+    {
+      "ma": "inMau",
+      "ten": "Ch\\u1ED3ng b\\u1EA3n in m\\xE0u"
+    },
+    {
+      "ma": "aoAnh",
+      "ten": "\\u1EA2o \\u1EA3nh \\u0111\\u1ED5i g\\xF3c nh\\xECn"
+    },
+    {
+      "ma": "domino",
+      "ten": "Ph\\u1EA3n \\u1EE9ng domino"
+    },
+    {
+      "ma": "cuaBong",
+      "ten": "Chui qua ch\\xEDnh h\\xECnh b\\xF3ng"
+    },
+    {
+      "ma": "kinhPhan",
+      "ten": "K\\xEDnh ph\\xE2n c\\u1EF1c hi\\u1EC7n h\\xECnh"
+    },
+    {
+      "ma": "daiBang",
+      "ten": "D\\u1EA3i b\\u0103ng d\\u1EF1ng h\\xECnh"
+    },
+    {
+      "ma": "sachNoi",
+      "ten": "B\\u1EADt m\\u1EDF nh\\u01B0 s\\xE1ch n\\u1ED5i"
+    },
+    {
+      "ma": "phacMau",
+      "ten": "Ph\\xE1c ho\\u1EA1 r\\u1ED3i l\\xEAn m\\xE0u"
+    },
+    {
+      "ma": "kinhLup",
+      "ten": "K\\xEDnh l\\xFAp l\\u01B0\\u1EDBt qua"
+    },
+    {
+      "ma": "vanXoan",
+      "ten": "V\\u1EB7n xo\\u1EAFn r\\u1ED3i m\\u1EDF ra"
+    },
+    {
+      "ma": "detDai",
+      "ten": "D\\u1EC7t t\\u1EEB c\\xE1c d\\u1EA3i"
+    }
+  ],
+  "tabs": {
+    "Kết hợp": 19573,
+    "Kết thúc": 18936,
+    "Xuất hiện": 19544,
+    "＋ Thêm": 19832
+  }
+}

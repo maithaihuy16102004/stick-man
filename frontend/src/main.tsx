@@ -1,183 +1,167 @@
 import React, {lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {Boxes, Check, CircleAlert, Clapperboard, Cpu, FileCode2, FolderOpen, Gauge, Layers3, LayoutDashboard, Library, Menu, Mic2, Music2, Plus, RefreshCw, Settings, Sparkles, Users, Video, WandSparkles, X} from 'lucide-react';
+import type {Project, Job, SystemStatus, Asset, VendorAsset, StylePreset, ScriptPreflight, NavKey, IconType} from './types';
+import {api, json} from './api';
 import {createRoot} from 'react-dom/client';
-import {
-  Activity, Archive, Boxes, Check, ChevronDown, CircleAlert, Clapperboard,
-  Clock3, Cpu, FileCode2, Film, FolderOpen, Gauge, HardDrive, Image,
-  Layers3, LayoutDashboard, Library, Menu, Mic2, MonitorPlay, PackageOpen,
-  Music2, ExternalLink, ShieldAlert, Play, Plus, RefreshCw, Save, Search, Settings, SlidersHorizontal,
-  Sparkles, Square, Users, Video, WandSparkles, X, Zap
-} from 'lucide-react';
 import './style.css';
 import './audio.css';
 import './warehouse.css';
 import './scene-studio.css';
+import './vendor-assets.css';
+import './studio-ux.css';
+import {Dashboard, Projects, LibraryPage, MemeWarehouse, AudioStudio, Queue, SettingsPage, SceneStudio} from './components/Studios';
+import {Workspace} from './components/Workspace';
 
-const ScriptEditor=lazy(()=>import('./ScriptEditor'));
-
-type Project = {id:string;name:string;status:string;aspect:string;quality:string;render_engine:string;voice_language:string;archived:boolean;has_script:boolean;assets:number;latest_output:string|null;updated_at:string};
-type Job = {id:string;project_id:string;kind:string;status:string;stage:string;message:string;progress_current:number|null;progress_total:number|null;output_url?:string|null;log_tail?:string;created_at:string};
-type Dep = {ready:boolean;detail:string};
-type SystemStatus = {dependencies:Record<string,Dep>;metrics:{projects:number;running_jobs:number;failed_jobs:number;completed_jobs:number;storage_used:number;storage_total:number}};
-type Asset = {name:string;category:string;size:number;relative_path:string};
-type Voice = {id:string;label:string};
-type SceneTimeline = {episode_id:string;fps:number;total_frames:number;width:number;height:number;shots:Array<{id:string;start_frame:number;end_frame:number;voice:string;visual:string;scene_type:string;characters:string[];camera:Record<string,unknown>;overlays:Array<{type?:string}>}>};
-type VoiceConfig = {provider:'vieneu';mode:'v3nano'|'v3turbo';voice_id:string;speed:number};
-type VoicePreviewResult = {url:string;duration_seconds:number;sample_rate:number;voice_id:string;mode:string};
-type WarehouseItem={id:string;title:string;media_type:'meme'|'sfx';category:string;tags:string[];labels:string[];relative_path:string;size:number;rights_status:string;source_url:string;license_name:string;creator:string};
-type WarehouseSource={id:string;name:string;url:string;kind:string;access:string;download_enabled:boolean;reason:string;terms_url:string|null;checked_at:string};
-type NavKey='dashboard'|'projects'|'workspace'|'characters'|'assets'|'memes'|'scenes'|'audio'|'queue'|'quality'|'settings';
-type IconType=React.ElementType;
+const QualityCenter=lazy(()=>import('./components/QualityCenter'));
 
 const nav:[NavKey,string,IconType][]=[
   ['dashboard','Dashboard',LayoutDashboard],['projects','Projects',FolderOpen],['workspace','Script Studio',FileCode2],
   ['characters','Map Labels',Users],['assets','Map Assets',Library],['memes','Meme & SFX',Music2],['scenes','Map Studio',Clapperboard],
   ['audio','Audio Studio',Mic2],['queue','Render Queue',Layers3],['quality','Quality Check',Gauge],['settings','Settings',Settings]
 ];
-const steps=[['Gemini Script Analysis','Phân tích lời kể và ý đồ hình ảnh',WandSparkles],['Research & Fact Checking','Nghiên cứu và xác minh nguồn',Search],['Asset Crawl & Verification','Tìm, tải và kiểm tra license',Library],['Creative Editing Plan','Thiết kế shot, camera và nhịp dựng',SlidersHorizontal],['Motion Graphics Compiler','Biên dịch animation thực tế',Layers3],['Typography & Image Pop-up','Bố trí chữ và ảnh tư liệu',Image],['AI Sound Design','Đồng bộ SFX với voiceover',Music2],['Preview Rendering','Render kiểm tra chất lượng',Clapperboard],['Gemini Vision Review','Review MP4 thật',Gauge],['Final Export','Xuất video hoàn chỉnh',PackageOpen]] as const;
-
-async function api<T>(path:string, init?:RequestInit):Promise<T>{
-  const response=await fetch(path,init);
-  const data=await response.json().catch(()=>({detail:`HTTP ${response.status}`}));
-  if(!response.ok) throw new Error(data.detail||data.error||`HTTP ${response.status}`);
-  return data as T;
-}
-const json=(method:string,body:unknown):RequestInit=>({method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-const bytes=(n:number)=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:n<1073741824?`${(n/1048576).toFixed(1)} MB`:`${(n/1073741824).toFixed(1)} GB`;
-
-function StatusPill({value}:{value:string}){const tone=['SUCCESS','RENDERED','ANALYZED'].includes(value)?'ok':['FAILED','BLOCKED'].includes(value)?'bad':['RUNNING','PENDING'].includes(value)?'run':'idle';return <span className={`pill ${tone}`}><i/>{value.replaceAll('_',' ')}</span>}
-function Empty({icon:Icon,title,text,action}:{icon:IconType,title:string,text:string,action?:React.ReactNode}){return <div className="empty"><div className="empty-icon"><Icon size={24}/></div><h3>{title}</h3><p>{text}</p>{action}</div>}
 
 function App(){
   const [page,setPage]=useState<NavKey>('dashboard'); const [mobile,setMobile]=useState(false);
   const [system,setSystem]=useState<SystemStatus|null>(null); const [projects,setProjects]=useState<Project[]>([]); const [jobs,setJobs]=useState<Job[]>([]);
-  const [selected,setSelected]=useState(''); const [script,setScript]=useState(''); const [assets,setAssets]=useState<Asset[]>([]);
+  const [selected,setSelected]=useState(''); const [script,setScript]=useState(''); const [assets,setAssets]=useState<Asset[]>([]); const [vendorAssets,setVendorAssets]=useState<VendorAsset[]>([]);
+  const [presets,setPresets]=useState<StylePreset[]>([]); const [artPresets,setArtPresets]=useState<StylePreset[]>([]); const [preset,setPreset]=useState('vebay_signature'); const [enable3d,setEnable3d]=useState(true);
   const [job,setJob]=useState<Job|null>(null); const [toast,setToast]=useState<{type:'ok'|'bad',text:string}|null>(null); const [busy,setBusy]=useState('');
-  const [createOpen,setCreateOpen]=useState(false); const [newName,setNewName]=useState('EP_058 — New project'); const [search,setSearch]=useState('');
-  const [geminiKeyOpen,setGeminiKeyOpen]=useState(false); const [geminiKey,setGeminiKey]=useState('');
-  const [imageryKeyOpen,setImageryKeyOpen]=useState(false); const [imageryKey,setImageryKey]=useState('');
-  const saveTimer=useRef<number>(); const project=projects.find(p=>p.id===selected)||null;
+  const [createOpen,setCreateOpen]=useState(false); const [newName,setNewName]=useState('EP_058 — New project'); const [newAspect,setNewAspect]=useState<'9:16'|'16:9'>('9:16'); const [newQuality,setNewQuality]=useState('Fast Preview'); const [search,setSearch]=useState('');
+  const [scriptDirty,setScriptDirty]=useState(false);
+  const [preflight,setPreflight]=useState<ScriptPreflight|null>(null);
+  const [lastAutoFixes,setLastAutoFixes]=useState<string[]>([]);
 
-  const notify=(text:string,type:'ok'|'bad'='ok')=>{setToast({text,type});window.setTimeout(()=>setToast(null),3600)};
-  const refresh=useCallback(async()=>{try{const [s,p,j]=await Promise.all([api<SystemStatus>('/api/v1/system/status'),api<{items:Project[]}>('/api/v1/projects'),api<{items:Job[]}>('/api/v1/jobs?limit=30')]);setSystem(s);setProjects(p.items);setJobs(j.items);setSelected(current=>current||p.items[0]?.id||'');const active=j.items.find(item=>['PENDING','RUNNING'].includes(item.status));setJob(current=>active||current||j.items[0]||null)}catch(e){notify((e as Error).message,'bad')}},[]);
+  const saveTimer=useRef<number>(); const validateTimer=useRef<number>(); const validateAbort=useRef<AbortController|null>(null);
+  const toastTimer=useRef<number>(); const scriptRevision=useRef<string|null>(null); const scriptDirtyRef=useRef(false);
+  const selectedRef=useRef(selected); selectedRef.current=selected;
+  const saveQueue=useRef<Promise<unknown>>(Promise.resolve()); const project=projects.find(p=>p.id===selected)||null;
+
+  const notify=useCallback((text:string,type:'ok'|'bad'='ok')=>{clearTimeout(toastTimer.current);setToast({text,type});toastTimer.current=window.setTimeout(()=>setToast(null),3800)},[]);
+  const refresh=useCallback(async()=>{try{const [s,p,j]=await Promise.all([api<SystemStatus>('/api/v1/system/status'),api<{items:Project[]}>('/api/v1/projects'),api<{items:Job[]}>('/api/v1/jobs?limit=30')]);setSystem(s);setProjects(p.items);setJobs(j.items);setSelected(current=>current||p.items[0]?.id||'');const active=j.items.find(item=>['PENDING','RUNNING'].includes(item.status));const latest=active||j.items[0]||null;setJob(current=>active||current||latest)}catch(e){notify((e as Error).message,'bad')}},[notify]);
   useEffect(()=>{refresh();const tick=()=>{if(document.visibilityState==='visible')refresh()};const id=window.setInterval(tick,20000);document.addEventListener('visibilitychange',tick);return()=>{clearInterval(id);document.removeEventListener('visibilitychange',tick)}},[refresh]);
-  useEffect(()=>{if(!selected)return;Promise.all([api<{markdown:string}>(`/api/v1/projects/${selected}/script`),api<{items:Asset[]}>(`/api/v1/projects/${selected}/assets`)]).then(([s,a])=>{setScript(s.markdown);setAssets(a.items)}).catch(e=>notify(e.message,'bad'))},[selected]);
-  useEffect(()=>{if(!job||!['PENDING','RUNNING'].includes(job.status))return;let finished=false;const apply=(next:Job)=>{setJob(next);setJobs(old=>[next,...old.filter(x=>x.id!==next.id)]);if(!finished&&['SUCCESS','FAILED','CANCELLED','BLOCKED','INTERRUPTED'].includes(next.status)){finished=true;if(next.message.includes('GEMINI_KEY_REQUIRED'))setGeminiKeyOpen(true);if(next.message.includes('Satellite Quality Gate')||next.message.includes('MAPTILER_API_KEY'))setImageryKeyOpen(true);notify(next.status==='SUCCESS'?'Job hoàn tất':next.message,next.status==='SUCCESS'?'ok':'bad');refresh()}};const protocol=location.protocol==='https:'?'wss':'ws';const ws=new WebSocket(`${protocol}://${location.host}/ws/jobs/${job.id}`);ws.onmessage=(event)=>apply(JSON.parse(event.data) as Job);const poll=window.setInterval(()=>api<Job>(`/api/v1/jobs/${job.id}`).then(apply).catch(()=>{}),1000);return()=>{ws.close();clearInterval(poll)}},[job?.id]);
+  useEffect(()=>{api<{items:VendorAsset[]}>('/api/v1/vendor-assets').then(x=>setVendorAssets(x.items)).catch(e=>notify((e as Error).message,'bad'))},[notify]);
+  useEffect(()=>{api<{items:StylePreset[],art_direction_presets?:StylePreset[]}>('/api/v1/presets').then(x=>{setPresets(x.items);setArtPresets(x.art_direction_presets||[])}).catch(()=>{})},[]);
+  useEffect(()=>{if(!selected)return;let active=true;clearTimeout(saveTimer.current);saveTimer.current=undefined;clearTimeout(validateTimer.current);validateTimer.current=undefined;validateAbort.current?.abort();scriptRevision.current=null;scriptDirtyRef.current=false;setScriptDirty(false);setPreflight(null);setLastAutoFixes([]);Promise.all([api<{markdown:string,revision:string,preflight?:ScriptPreflight}>(`/api/v1/projects/${selected}/script`),api<{items:Asset[]}>(`/api/v1/projects/${selected}/assets`)]).then(([s,a])=>{if(!active)return;scriptRevision.current=s.revision;setScript(s.markdown);setPreflight(s.preflight??null);setAssets(a.items);scriptDirtyRef.current=false;setScriptDirty(false)}).catch(e=>{if(active)notify(e.message,'bad')});return()=>{active=false}},[selected,notify]);
+  useEffect(()=>{if(!job||!['PENDING','RUNNING'].includes(job.status))return;let finished=false;const protocol=location.protocol==='https:'?'wss':'ws';const ws=new WebSocket(`${protocol}://${location.host}/ws/jobs/${job.id}`);let poll=0;const apply=(next:Job)=>{setJob(next);setJobs(old=>[next,...old.filter(x=>x.id!==next.id)]);if(!finished&&['SUCCESS','FAILED','CANCELLED','BLOCKED','INTERRUPTED'].includes(next.status)){finished=true;clearInterval(poll);ws.close();notify(next.status==='SUCCESS'?'Job hoàn tất':next.message,next.status==='SUCCESS'?'ok':'bad');refresh()}};ws.onmessage=(event)=>apply(JSON.parse(event.data) as Job);poll=window.setInterval(()=>api<Job>(`/api/v1/jobs/${job.id}`).then(apply).catch((err)=>{if(String(err?.message||'').includes('404')){clearInterval(poll);ws.close()}}),1000);return()=>{ws.close();clearInterval(poll)}},[job?.id,notify,refresh]);
   const filtered=useMemo(()=>projects.filter(p=>(p.name+p.id).toLowerCase().includes(search.toLowerCase())),[projects,search]);
 
-  async function createProject(){setBusy('create');try{const p=await api<Project>('/api/v1/projects',json('POST',{name:newName,aspect:'9:16',quality:'Fast Preview',render_engine:'Satellite Intelligence',voice_language:'Vietnamese'}));setCreateOpen(false);setSelected(p.id);setPage('workspace');notify('Đã tạo project và script.md thật');await refresh()}catch(e){notify((e as Error).message,'bad')}finally{setBusy('')}}
-  function autosave(value:string){setScript(value);clearTimeout(saveTimer.current);saveTimer.current=window.setTimeout(()=>saveScript(value,true),900)}
-  async function saveScript(value=script,silent=false){if(!selected)return;try{const result=await api<{auto_media?:{status:string;labels:number;assets:number}}>(`/api/v1/projects/${selected}/script`,json('PUT',{markdown:value}));if(!silent)notify(result.auto_media?.status==='READY'?`Đã lưu · tự gắn ${result.auto_media.labels} labels, ${result.auto_media.assets} assets`:'Đã lưu script.md; media sẽ được gắn sau khi script hợp lệ')}catch(e){notify((e as Error).message,'bad')}}
-  async function startJob(kind:Job['kind']){if(!selected)return;await saveScript(script,true);setBusy(kind);try{const next=await api<Job>('/api/v1/jobs',json('POST',{project_id:selected,kind}));setJob(next);setPage('workspace');notify(`Đã tạo job ${next.id}`)}catch(e){notify((e as Error).message,'bad')}finally{setBusy('')}}
+  async function runLiveValidate(projectId:string,markdownText:string){
+    validateAbort.current?.abort();
+    const controller=new AbortController();
+    validateAbort.current=controller;
+    try{
+      const report=await api<ScriptPreflight>(`/api/v1/projects/${projectId}/script/validate`,{...json('POST',{markdown:markdownText,apply_autofix:false}),signal:controller.signal});
+      if(selectedRef.current===projectId)setPreflight(report);
+    }catch(e){
+      if((e as Error).name==='AbortError')return;
+    }
+  }
+
+  async function createProject(){setBusy('create');try{const p=await api<Project>('/api/v1/projects',json('POST',{name:newName,aspect:newAspect,quality:newQuality,render_engine:'Cinematic Earth + NASA',voice_language:'Vietnamese'}));setCreateOpen(false);setProjects(old=>[p,...old.filter(x=>x.id!==p.id)]);setSelected(p.id);setPage('workspace');notify('Đã tạo project và kịch bản mẫu READY');await refresh()}catch(e){notify((e as Error).message,'bad')}finally{setBusy('')}}
+  function autosave(value:string){
+    const pid=selectedRef.current;
+    setScript(value);scriptDirtyRef.current=true;setScriptDirty(true);
+    clearTimeout(validateTimer.current);
+    if(pid)validateTimer.current=window.setTimeout(()=>{validateTimer.current=undefined;void runLiveValidate(pid,value)},260);
+    clearTimeout(saveTimer.current);
+    saveTimer.current=window.setTimeout(()=>{saveTimer.current=undefined;void saveScript(value,true,false).catch(()=>{})},900);
+  }
+  async function saveScript(value=script,silent=false,applyAutofix=false){if(!selected)return;const projectId=selected;clearTimeout(saveTimer.current);saveTimer.current=undefined;clearTimeout(validateTimer.current);validateTimer.current=undefined;validateAbort.current?.abort();
+    const pending=saveQueue.current.catch(()=>{}).then(async()=>{
+      if(selectedRef.current!==projectId)return;
+      if(scriptRevision.current===null)throw new Error('Kịch bản chưa nạp xong; thử lại sau');
+      const result=await api<{markdown?:string,revision:string,preflight?:ScriptPreflight,applied_auto_fixes?:string[],auto_media?:{status:string;detail?:string;labels:number;assets:number}}>(`/api/v1/projects/${projectId}/script`,json('PUT',{markdown:value,expected_revision:scriptRevision.current,apply_autofix:applyAutofix}));
+      if(selectedRef.current!==projectId)return;
+      scriptRevision.current=result.revision;
+      if(applyAutofix&&typeof result.markdown==='string'&&result.markdown!==value){setScript(result.markdown)}
+      scriptDirtyRef.current=false;setScriptDirty(false);
+      if(result.preflight)setPreflight(result.preflight);
+      if(applyAutofix)setLastAutoFixes(result.applied_auto_fixes||[]);
+      else if(result.preflight?.valid)setLastAutoFixes([]);
+      if(!silent){
+        if(applyAutofix){
+          const n=(result.applied_auto_fixes||[]).length;
+          notify(result.preflight?.valid?`Đã tự chuẩn hóa ${n} mục · kịch bản READY`:`Đã tự sửa ${n} mục nhưng còn lỗi cần bạn kiểm tra`,result.preflight?.valid?'ok':'bad');
+        }else if(result.preflight&&!result.preflight.valid){
+          notify(`Đã lưu, nhưng script còn lỗi: ${result.preflight.errors[0]?.message||result.auto_media?.detail||'Chưa hợp chuẩn'}`,'bad');
+        }else{
+          notify(result.auto_media?.status==='READY'?`Đã lưu · tự gắn ${result.auto_media.labels} labels, ${result.auto_media.assets} assets`:'Đã lưu script.md');
+        }
+      }
+    });saveQueue.current=pending;try{await pending}catch(e){notify((e as Error).message,'bad');throw e}}
+  async function autofixScript(){await saveScript(script,false,true)}
+  async function applyPastedScript(rawMarkdown:string,runPreview=false){
+    const cleaned=rawMarkdown.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+    if(!cleaned.trim()||!selected){notify('Nội dung kịch bản dán vào đang trống','bad');return}
+    clearTimeout(saveTimer.current);saveTimer.current=undefined;
+    clearTimeout(validateTimer.current);validateTimer.current=undefined;
+    setScript(cleaned);scriptDirtyRef.current=true;setScriptDirty(true);
+    await saveScript(cleaned,false,true);
+    await refresh();
+    if(runPreview){
+      const active3d=enable3d||preset==='vebay_v23_3d';
+      const next=await api<Job>('/api/v1/jobs',json('POST',{project_id:selected,kind:'AI_PRODUCTION_PREVIEW',preset:preset||undefined,enable_3d:active3d}));
+      setJob(next);setPage('workspace');
+      notify(`Đã nạp kịch bản & bắt đầu Preview ≤18s (${next.id})`);
+    }
+  }
+  async function importScript(file?:File){
+    if(!file)return;
+    const extension=file.name.toLowerCase().split('.').pop();
+    if(!['md','markdown'].includes(extension||'')){notify('Chỉ hỗ trợ file .md hoặc .markdown','bad');return}
+    if(file.size>2*1024*1024){notify('SCRIPT.MD vượt quá giới hạn 2 MB','bad');return}
+    try{
+      const markdown=(await file.text()).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+      if(!markdown.trim()){notify('SCRIPT.MD đang trống','bad');return}
+      clearTimeout(saveTimer.current);saveTimer.current=undefined;
+      const res=await api<{count:number;imported:Array<{project_id:string;name:string;preflight_status:string;shot_count:number}>}>('/api/v1/scripts/import-md',json('POST',{filename:file.name,markdown,overwrite:true}));
+      await refresh();
+      const first=res.imported?.[0];
+      if(first?.project_id){
+        setSelected(first.project_id);
+        setPage('workspace');
+      }
+      if(res.count>1){
+        notify(`Đã import ${res.count} tập từ ${file.name} (chọn ${first?.project_id})`);
+      }else if(first){
+        notify(`Đã import ${first.project_id} (${first.shot_count} shots · ${first.preflight_status})`);
+      }else{
+        notify(`Không tìm thấy tập hợp lệ trong ${file.name}`,'bad');
+      }
+    }catch(e){notify(`Không thể import ${file.name}: ${(e as Error).message}`,'bad')}
+  }
+  async function startJob(kind:Job['kind'],overridePreset?:string,stayOnPage=false,overrideEnable3d?:boolean){if(!selected)return;setBusy(kind);try{if(validateTimer.current){clearTimeout(validateTimer.current);validateTimer.current=undefined}const shouldAutoRepair=!!(preflight&&!preflight.valid&&preflight.can_autofix&&preflight.repaired_valid);if(shouldAutoRepair){await saveScript(script,true,true)}else if(scriptDirtyRef.current||saveTimer.current){clearTimeout(saveTimer.current);saveTimer.current=undefined;await saveScript(script,true,false)}const activePreset=(overridePreset!==undefined?overridePreset:preset)||undefined;const active3d=overrideEnable3d!==undefined?overrideEnable3d:(enable3d||activePreset==='vebay_v23_3d');const next=await api<Job>('/api/v1/jobs',json('POST',{project_id:selected,kind,preset:activePreset,enable_3d:active3d}));setJob(next);if(!stayOnPage)setPage('workspace');notify(`Đã tạo job ${next.id}${activePreset?` (${activePreset}${active3d?' + 3D':''})`:''}`)}catch(e){notify((e as Error).message,'bad')}finally{setBusy('')}}
+  async function resumeJob(targetJobId?:string,stayOnPage=false){const id=targetJobId||job?.id;if(!id)return;setBusy('RESUME');try{const next=await api<Job>(`/api/v1/jobs/${id}/resume`,{method:'POST'});setJob(next);setJobs(old=>[next,...old.filter(x=>x.id!==next.id)]);setSelected(next.project_id);if(!stayOnPage)setPage('workspace');notify(`Đã chạy tiếp từ cache (${next.id})`)}catch(e){notify((e as Error).message,'bad')}finally{setBusy('')}}
   async function cancelJob(){if(!job)return;try{setJob(await api<Job>(`/api/v1/jobs/${job.id}/cancel`,{method:'POST'}))}catch(e){notify((e as Error).message,'bad')}}
   async function patchProject(data:Partial<Project>){if(!selected)return;try{await api(`/api/v1/projects/${selected}`,json('PATCH',data));await refresh()}catch(e){notify((e as Error).message,'bad')}}
-  async function saveGeminiKey(){setBusy('gemini-key');try{await api('/api/v1/system/gemini-key',json('PUT',{api_key:geminiKey}));setGeminiKey('');setGeminiKeyOpen(false);notify('Gemini API key mới đã được xác minh cho phiên local này')}catch(e){notify((e as Error).message,'bad')}finally{setBusy('')}}
-  async function saveImageryKey(){setBusy('imagery-key');try{await api('/api/v1/system/imagery-key',json('PUT',{api_key:imageryKey}));setImageryKey('');setImageryKeyOpen(false);notify('MapTiler Satellite key đã được xác minh cho phiên local này')}catch(e){notify((e as Error).message,'bad')}finally{setBusy('')}}
 
   return <div className="app-shell">
     <aside className={mobile?'sidebar open':'sidebar'}>
       <div className="brand"><div className="brand-mark"><Sparkles size={18}/></div><div><b>VEBAY</b><span>STUDIO</span></div><button className="icon-btn mobile-close" onClick={()=>setMobile(false)}><X size={18}/></button></div>
       <div className="local-badge"><i/>Local engine <span>127.0.0.1</span></div>
       <p className="nav-label">WORKSPACE</p>
-      <nav>{nav.map(([key,label,Icon])=><button key={key} className={page===key?'active':''} onClick={()=>{setPage(key);setMobile(false)}}><Icon size={18}/><span>{label}</span>{key==='queue'&&system?.metrics.running_jobs? <em>{system.metrics.running_jobs}</em>:null}</button>)}</nav>
+      <nav>{nav.map(([key,label,Icon])=><button key={key} data-testid={`nav-${key}`} className={page===key?'active':''} onClick={()=>{setPage(key);setMobile(false)}}><Icon size={18}/><span>{label}</span>{key==='queue'&&system?.metrics.running_jobs? <em>{system.metrics.running_jobs}</em>:null}</button>)}</nav>
       <div className="sidebar-foot"><div className="engine-mini"><div className="engine-icon"><Cpu size={18}/></div><div><b>Universal Engine</b><span>{Object.values(system?.dependencies||{}).filter(x=>x.ready).length}/{Object.keys(system?.dependencies||{}).length||0} services ready</span></div></div><button className="icon-btn" onClick={refresh}><RefreshCw size={16}/></button></div>
     </aside>
     <section className="main-shell">
-      <header className="topbar"><button className="icon-btn mobile-menu" onClick={()=>setMobile(true)}><Menu size={20}/></button><div className="crumb"><span>VEBAY Studio</span><b>/</b><strong>{nav.find(x=>x[0]===page)?.[1]}</strong></div><div className="top-actions"><div className="engine-ready"><i/> AI Production {system?.dependencies.map_renderer?.ready?'ready':'blocked'}</div><button className="button ghost" onClick={()=>setCreateOpen(true)}><Plus size={16}/>Tạo project</button><button className="button primary" disabled={!selected||!!busy} onClick={()=>startJob('AI_PRODUCTION')}><WandSparkles size={16}/>Generate Video</button></div></header>
+      <header className="topbar"><button className="icon-btn mobile-menu" onClick={()=>setMobile(true)}><Menu size={20}/></button><div className="crumb"><span>VEBAY Studio</span><b>/</b><strong>{nav.find(x=>x[0]===page)?.[1]}</strong></div><div className="top-actions"><div className="engine-ready"><i/> Production {system?.dependencies.map_renderer?.ready?'ready':'blocked'}</div><button data-testid="create-project-open" className="button ghost" onClick={()=>setCreateOpen(true)}><Plus size={16}/>Tạo project</button><button className="button primary" disabled={!selected||!!busy} onClick={()=>startJob('AI_PRODUCTION')}><WandSparkles size={16}/>Generate Video</button></div></header>
       <main className="content">
-        {page==='dashboard'&&<Dashboard system={system} projects={projects} jobs={jobs} onCreate={()=>setCreateOpen(true)} onOpen={(id)=>{setSelected(id);setPage('workspace')}}/>}
+        {page==='dashboard'&&<Dashboard system={system} projects={projects} jobs={jobs} onCreate={()=>setCreateOpen(true)} onOpen={(id)=>{setSelected(id);setPage('workspace')}} onOpenAll={()=>setPage('projects')}/>}
         {page==='projects'&&<Projects items={filtered} search={search} setSearch={setSearch} onCreate={()=>setCreateOpen(true)} onOpen={(id)=>{setSelected(id);setPage('workspace')}} onArchive={(id)=>{setSelected(id);patchProject({archived:true})}}/>}
-        {page==='workspace'&&<Workspace project={project} projects={projects} selected={selected} setSelected={setSelected} script={script} autosave={autosave} saveScript={()=>saveScript()} assets={assets} startJob={startJob} job={job} cancelJob={cancelJob} busy={busy} patchProject={patchProject} notify={notify}/>} 
-        {page==='characters'&&<LibraryPage title="Map Label Studio" subtitle="Quản lý marker, nhãn địa danh và chú thích bản đồ; character renderer đã tắt" icon={Users} items={assets.filter(x=>x.category==='map')}/>} 
-        {page==='assets'&&<LibraryPage title="Auto Asset Library" subtitle="Engine tự tạo hoặc tự chọn đạo cụ, môi trường, texture và âm thanh từ kịch bản" icon={Boxes} items={assets.filter(x=>x.category!=='character')}/>} 
-        {page==='memes'&&<MemeWarehouse notify={notify}/>} 
-        {page==='scenes'&&<SceneStudio project={project} job={job} startJob={startJob} notify={notify}/>} 
-        {page==='audio'&&<AudioStudio selected={selected} projects={projects} setSelected={setSelected} notify={notify} startJob={startJob}/>} 
-        {page==='queue'&&<Queue jobs={jobs} onOpen={(item)=>{setJob(item);setSelected(item.project_id);setPage('workspace')}}/>}
-        {page==='quality'&&<Coming title="Visual QA Center" text="Technical pass, artistic review và production release được tách riêng; không tự đánh giá nghệ thuật bằng sự tồn tại của file." icon={Gauge}/>} 
-        {page==='settings'&&<SettingsPage system={system}/>} 
+        {page==='workspace'&&<Workspace project={project} projects={projects} selected={selected} setSelected={setSelected} script={script} scriptDirty={scriptDirty} preflight={preflight} lastAutoFixes={lastAutoFixes} autosave={autosave} saveScript={()=>saveScript()} autofixScript={autofixScript} applyPastedScript={applyPastedScript} importScript={importScript} assets={assets} startJob={startJob} resumeJob={resumeJob} job={job} cancelJob={cancelJob} busy={busy} patchProject={patchProject} presets={presets} artPresets={artPresets} preset={preset} setPreset={setPreset} enable3d={enable3d} setEnable3d={setEnable3d} notify={notify} onOpenQuality={()=>setPage('quality')}/>}
+        {page==='characters'&&<LibraryPage title="Map Label Studio" subtitle="Quản lý marker, nhãn địa danh và chú thích bản đồ; character renderer đã tắt" icon={Users} items={assets.filter(x=>x.category==='map')}/>}
+        {page==='assets'&&<LibraryPage title="Map Asset Library" subtitle="Asset có nguồn, license và nhãn phong cách; chỉ dùng khi hợp nội dung kịch bản" icon={Boxes} items={assets.filter(x=>x.category!=='character')} vendorItems={vendorAssets}/>}
+        {page==='memes'&&<MemeWarehouse notify={notify}/>}
+        {page==='scenes'&&<SceneStudio project={project} job={job} startJob={startJob} notify={notify}/>}
+        {page==='audio'&&<AudioStudio selected={selected} projects={projects} setSelected={setSelected} notify={notify} startJob={startJob}/>}
+        {page==='queue'&&<Queue jobs={jobs} busy={busy} onResume={id=>resumeJob(id)} onOpen={async (item)=>{try{const full=await api<Job>(`/api/v1/jobs/${item.id}`);setJob(full)}catch{setJob(item)}setSelected(item.project_id);setPage('workspace')}}/>}
+        {page==='quality'&&<Suspense fallback={<div className="editor-loading"><RefreshCw className="spin" size={18}/>Đang tải Quality Center…</div>}><QualityCenter selected={selected} projects={projects} setSelected={setSelected} presets={presets} job={job} setJob={setJob} cancelJob={cancelJob} startJob={startJob} busy={busy} notify={notify} onRefreshProjects={refresh}/></Suspense>}
+        {page==='settings'&&<SettingsPage system={system}/>}
       </main>
     </section>
-    {createOpen&&<div className="modal-backdrop" onMouseDown={()=>setCreateOpen(false)}><div className="modal" onMouseDown={e=>e.stopPropagation()}><button className="icon-btn modal-x" onClick={()=>setCreateOpen(false)}><X size={18}/></button><div className="modal-icon"><Sparkles size={22}/></div><h2>Tạo production project</h2><p>Project được lưu trực tiếp trong <code>episodes/&lt;ID&gt;</code>, không ghi đè dữ liệu cũ.</p><label>TÊN PROJECT<input autoFocus value={newName} onChange={e=>setNewName(e.target.value)}/></label><div className="modal-grid"><label>FORMAT<select><option>Shorts · 9:16</option></select></label><label>QUALITY<select><option>Fast Preview</option></select></label></div><button className="button primary wide" disabled={busy==='create'||newName.trim().length<2} onClick={createProject}>{busy==='create'?<RefreshCw className="spin" size={17}/>:<Plus size={17}/>}Tạo project</button></div></div>}
-    {geminiKeyOpen&&<div className="modal-backdrop"><div className="modal"><div className="modal-icon"><ShieldAlert size={22}/></div><h2>Gemini API Key Toolbox</h2><p>Tất cả model Gemini tương thích đã thất bại. Pipeline đã dừng và không chuyển sang renderer cũ. Nhập key mới để dùng cho phiên backend local hiện tại.</p><label>GEMINI API KEY<input autoFocus type="password" autoComplete="off" value={geminiKey} onChange={e=>setGeminiKey(e.target.value)} placeholder="AIza…"/></label><button className="button primary wide" disabled={busy==='gemini-key'||geminiKey.trim().length<20} onClick={saveGeminiKey}>{busy==='gemini-key'?<RefreshCw className="spin" size={17}/>:<ShieldAlert size={17}/>}Xác minh và dùng key mới</button></div></div>}
-    {imageryKeyOpen&&<div className="modal-backdrop"><div className="modal"><button className="icon-btn modal-x" onClick={()=>setImageryKeyOpen(false)}><X size={18}/></button><div className="modal-icon"><HardDrive size={22}/></div><h2>Satellite Imagery Toolbox</h2><p>Camera yêu cầu imagery chi tiết hơn NASA Blue Marble. Pipeline đã dừng thay vì overzoom. Nhập MapTiler API key có quyền sử dụng phù hợp; key chỉ giữ trong phiên backend local.</p><label>MAPTILER API KEY<input autoFocus type="password" autoComplete="off" value={imageryKey} onChange={e=>setImageryKey(e.target.value)} placeholder="MapTiler key…"/></label><button className="button primary wide" disabled={busy==='imagery-key'||imageryKey.trim().length<10} onClick={saveImageryKey}>{busy==='imagery-key'?<RefreshCw className="spin" size={17}/>:<ShieldAlert size={17}/>}Xác minh Satellite key</button></div></div>}
-    {toast&&<div className={`toast ${toast.type}`}><span>{toast.type==='ok'?<Check size={17}/>:<CircleAlert size={17}/>}</span>{toast.text}</div>}
+    {createOpen&&<div className="modal-backdrop" onMouseDown={()=>setCreateOpen(false)}><div className="modal" onMouseDown={e=>e.stopPropagation()}><button className="icon-btn modal-x" onClick={()=>setCreateOpen(false)}><X size={18}/></button><div className="modal-icon"><Sparkles size={22}/></div><h2>Tạo production project</h2><p>Project được lưu trực tiếp trong <code>episodes/&lt;ID&gt;</code>, không ghi đè dữ liệu cũ.</p><label>TÊN PROJECT<input data-testid="create-project-name" autoFocus value={newName} onChange={e=>setNewName(e.target.value)}/></label><div className="modal-grid"><label>FORMAT<select data-testid="create-project-aspect" value={newAspect} onChange={e=>setNewAspect(e.target.value as '9:16'|'16:9')}><option value="9:16">Shorts · 9:16</option><option value="16:9">Landscape · 16:9</option></select></label><label>QUALITY<select data-testid="create-project-quality" value={newQuality} onChange={e=>setNewQuality(e.target.value)}><option value="Fast Preview">Fast Preview</option><option value="Balanced">Balanced</option><option value="Max Quality">Max Quality</option></select></label></div><button data-testid="create-project-submit" className="button primary wide" disabled={busy==='create'||newName.trim().length<2} onClick={createProject}>{busy==='create'?<RefreshCw className="spin" size={17}/>:<Plus size={17}/>}Tạo project</button></div></div>}
+    {toast&&<div className={`toast ${toast.type}`} data-testid="studio-toast"><span>{toast.type==='ok'?<Check size={17}/>:<CircleAlert size={17}/>}</span>{toast.text}</div>}
   </div>
 }
-
-function Dashboard({system,projects,jobs,onCreate,onOpen}:{system:SystemStatus|null;projects:Project[];jobs:Job[];onCreate:()=>void;onOpen:(id:string)=>void}){
-  const metrics=[['Projects',system?.metrics.projects||0,FolderOpen],['Đang render',system?.metrics.running_jobs||0,Activity],['Hoàn thành',system?.metrics.completed_jobs||0,Check],['Lỗi',system?.metrics.failed_jobs||0,CircleAlert]] as const;
-  return <><div className="page-head"><div><p className="eyebrow">PRODUCTION OVERVIEW</p><h1>Chào mừng trở lại</h1><p>Quản lý toàn bộ pipeline hoạt hình local từ một workspace.</p></div><button className="button primary" onClick={onCreate}><Plus size={17}/>Tạo video mới</button></div>
-  <div className="metric-grid">{metrics.map(([label,value,Icon])=><div className="metric" key={label}><div><span>{label}</span><strong>{value}</strong></div><div className="metric-icon"><Icon size={20}/></div></div>)}</div>
-  <div className="dashboard-grid"><section className="panel recent"><div className="panel-head"><div><h2>Project gần đây</h2><p>Dữ liệu thực tế từ thư mục episodes</p></div><button className="text-btn">Xem tất cả</button></div>{projects.slice(0,5).map(p=><button className="project-row" onClick={()=>onOpen(p.id)} key={p.id}><div className="thumb"><Film size={20}/></div><div className="project-main"><b>{p.name}</b><span>{p.id} · {p.aspect} · {p.assets} assets</span></div><StatusPill value={p.status}/><time>{new Date(p.updated_at).toLocaleDateString('vi-VN')}</time></button>)}{!projects.length&&<Empty icon={FolderOpen} title="Chưa có project" text="Tạo project đầu tiên để bắt đầu."/>}</section>
-  <section className="panel system-panel"><div className="panel-head"><div><h2>Engine status</h2><p>Kiểm tra dependency thật</p></div><Activity size={18}/></div><div className="dep-list">{Object.entries(system?.dependencies||{}).map(([name,dep])=><div key={name}><span className={dep.ready?'dep-dot ok':'dep-dot bad'}/><div><b>{name.replace('_',' ')}</b><small title={dep.detail}>{dep.detail}</small></div><em>{dep.ready?'READY':'BLOCKED'}</em></div>)}</div><div className="storage"><div><HardDrive size={16}/><span>Local storage</span><b>{system?bytes(system.metrics.storage_used):'—'} / {system?bytes(system.metrics.storage_total):'—'}</b></div><div className="bar"><i style={{width:system?`${system.metrics.storage_used/system.metrics.storage_total*100}%`:'0%'}}/></div></div></section></div>
-  <section className="panel pipeline-strip"><div><Zap size={18}/><span>Production pipeline</span></div>{['Script','Gemini Imagery','Tile LOD','Graphics','Audio','FFmpeg','Vision QA'].map((x,i)=><React.Fragment key={x}><b>{x}</b>{i<6&&<i/>}</React.Fragment>)}</section></>
-}
-
-function Projects({items,search,setSearch,onCreate,onOpen,onArchive}:{items:Project[];search:string;setSearch:(v:string)=>void;onCreate:()=>void;onOpen:(id:string)=>void;onArchive:(id:string)=>void}){return <><div className="page-head"><div><p className="eyebrow">PROJECT MANAGER</p><h1>Projects</h1><p>Episode hiện có được import tự động, không thay đổi dữ liệu nguồn.</p></div><button className="button primary" onClick={onCreate}><Plus size={17}/>Tạo project</button></div><div className="toolbar"><label className="search"><Search size={16}/><input placeholder="Tìm project..." value={search} onChange={e=>setSearch(e.target.value)}/></label><button className="button ghost"><SlidersHorizontal size={16}/>Bộ lọc</button></div><div className="project-grid">{items.map(p=><article className="project-card" key={p.id}><div className="card-preview">{p.latest_output?<video src={p.latest_output} muted preload="metadata"/>:<Clapperboard size={30}/>}<StatusPill value={p.status}/></div><div className="card-body"><h3>{p.name}</h3><p>{p.id}</p><div className="card-meta"><span>{p.aspect}</span><span>{p.assets} assets</span><span>{p.quality}</span></div><div className="card-actions"><button className="button primary" onClick={()=>onOpen(p.id)}><FolderOpen size={15}/>Mở</button><button className="icon-btn" title="Archive" onClick={()=>onArchive(p.id)}><Archive size={16}/></button></div></div></article>)}</div></>}
-
-function InlineVoicePicker({selected,notify}:{selected:string;notify:(text:string,type?:'ok'|'bad')=>void}){
-  const [config,setConfig]=useState<VoiceConfig>({provider:'vieneu',mode:'v3nano',voice_id:'Anh Khôi',speed:1});
-  const [voices,setVoices]=useState<Voice[]>([]); const [saving,setSaving]=useState(false);
-  useEffect(()=>{if(!selected)return;api<VoiceConfig>(`/api/v1/projects/${selected}/audio/config`).then(setConfig).catch(e=>notify(e.message,'bad'))},[selected]);
-  useEffect(()=>{api<{items:Voice[]}>(`/api/v1/audio/voices?mode=${config.mode}`).then(r=>{setVoices(r.items);if(r.items.length&&!r.items.some(v=>v.id===config.voice_id))setConfig(c=>({...c,voice_id:r.items[0].id}))}).catch(e=>notify(e.message,'bad'))},[config.mode]);
-  async function save(next:VoiceConfig){setConfig(next);setSaving(true);try{setConfig(await api<VoiceConfig>(`/api/v1/projects/${selected}/audio/config`,json('PUT',next)));notify('Đã chọn giọng đọc cho project')}catch(e){notify((e as Error).message,'bad')}finally{setSaving(false)}}
-  return <div className="inline-voice"><label>VOICE MODEL<select value={config.mode} disabled={saving} onChange={e=>save({...config,mode:e.target.value as VoiceConfig['mode']})}><option value="v3nano">VieNeu v3nano</option><option value="v3turbo">VieNeu v3turbo</option></select></label><label>GIỌNG ĐỌC<select value={config.voice_id} disabled={saving||!voices.length} onChange={e=>save({...config,voice_id:e.target.value})}>{voices.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></label></div>
-}
-
-function Workspace({project,projects,selected,setSelected,script,autosave,saveScript,assets,startJob,job,cancelJob,busy,patchProject,notify}:{project:Project|null;projects:Project[];selected:string;setSelected:(id:string)=>void;script:string;autosave:(v:string)=>void;saveScript:()=>void;assets:Asset[];startJob:(k:Job['kind'])=>void;job:Job|null;cancelJob:()=>void;busy:string;patchProject:(d:Partial<Project>)=>void;notify:(text:string,type?:'ok'|'bad')=>void}){
-  if(!project)return <Empty icon={FolderOpen} title="Chọn một project" text="Tạo hoặc mở project để vào production workspace."/>;
-  job=job?.project_id===project.id?job:null;
-  const running=job&&['PENDING','RUNNING'].includes(job.status); const stageOrder=['GEMINI_ANALYSIS','RESEARCH','ASSET_CRAWL','EDITING_PLAN','ANIMATION_COMPILER','MOTION_GRAPHICS','SOUND_DESIGN','PREVIEW_RENDER','AI_REVIEW','FINAL_EXPORT']; const stage=Math.max(0,stageOrder.indexOf(job?.stage||''));
-  return <div className="workspace"><div className="workspace-head"><div><p className="eyebrow">PRODUCTION WORKSPACE</p><div className="project-select"><select value={selected} onChange={e=>setSelected(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select><ChevronDown size={16}/></div><span>{project.id}</span></div><div className="workspace-actions"><span className="autosave"><Check size={14}/>Autosave</span><button className="button ghost" onClick={saveScript}><Save size={16}/>Lưu</button><button className="button ghost" disabled={!!busy||!!running} onClick={()=>startJob('AI_PRODUCTION_PREVIEW')}><Play size={16}/>Preview 12–18s</button><button className="button primary" disabled={!!busy||!!running} onClick={()=>startJob('AI_PRODUCTION')}><WandSparkles size={16}/>Render đủ kịch bản</button></div></div>
-  <div className="stepper">{steps.map(([title,sub,Icon],i)=><div className={job&&(i<stage||job.status==='SUCCESS')?'complete':job&&i===stage?'current':''} key={title}><div className="step-icon">{job&&(i<stage||job.status==='SUCCESS')?<Check size={15}/>:<Icon size={15}/>}</div><div><b>{String(i+1).padStart(2,'0')}. {title}</b><span>{sub}</span></div></div>)}</div>
-  <div className="studio-grid"><section className="editor-panel"><div className="tabbar"><button className="active"><FileCode2 size={15}/>script.md <i/></button><button><MonitorPlay size={15}/>Preview</button><span className="editor-status">Markdown · UTF-8</span></div><Suspense fallback={<div className="editor-loading"><RefreshCw className="spin" size={18}/>Đang tải trình soạn thảo…</div>}><ScriptEditor height="520px" language="markdown" theme="vs-dark" value={script} onChange={v=>autosave(v||'')} options={{fontSize:14,lineHeight:23,minimap:{enabled:false},wordWrap:'on',padding:{top:16},scrollBeyondLastLine:false,automaticLayout:true,fontFamily:"'Cascadia Code', Consolas, monospace"}}/></Suspense></section>
-  <aside className="inspector"><div className="inspector-tabs"><button className="active">PROJECT</button><button>SHOT</button><button>OUTPUT</button></div><label>FORMAT<select value={project.aspect} onChange={e=>patchProject({aspect:e.target.value})}><option>9:16</option><option>16:9</option></select></label><label>GEMINI QUALITY<select value={project.quality} onChange={e=>patchProject({quality:e.target.value})}><option>Fast Preview</option><option>Balanced</option><option>Max Quality</option></select></label><label>RENDER ENGINE<select value={project.render_engine} onChange={e=>patchProject({render_engine:e.target.value})}><option>Satellite Intelligence</option></select></label><InlineVoicePicker selected={selected} notify={notify}/><div className="auto-character-card"><Users size={21}/><div><b>Map-only mode</b><span>Không terrain 3D · không stickman · imagery theo LOD + vector graphics; NASA chỉ dùng cho globe/toàn cầu</span></div><StatusPill value="AUTO"/></div><div className="style-card"><Sparkles size={18}/><div><b>Editorial Geography</b><span>Camera theo ý nghĩa, imagery không overzoom, popup có nguồn và typography sạch</span></div></div><div className="asset-mini"><div><b>Generated map assets</b><span>{assets.length} files</span></div>{assets.slice(0,4).map(x=><p key={x.relative_path}><Image size={14}/><span>{x.name}</span><em>{bytes(x.size)}</em></p>)}</div><button className="button primary" disabled={!!running||!!busy} onClick={()=>startJob('AI_PRODUCTION')}><WandSparkles size={16}/>Render đủ kịch bản</button><button className="button ghost" disabled={!!running||!!busy} onClick={()=>startJob('AI_PRODUCTION_PREVIEW')}><Play size={16}/>Preview 12–18s</button><button className="button analyze" disabled={!!running||!!busy} onClick={()=>startJob('ANALYZE')}><Search size={16}/>Validate Local Pipeline</button></aside></div>
-  <section className="job-console"><div className="console-head"><div><Activity size={17}/><b>Render & engine console</b>{job&&<StatusPill value={job.status}/>}</div>{running&&<button className="button danger" onClick={cancelJob}><Square size={14}/>Dừng</button>}</div>{job?<><div className="job-summary"><span><Clock3 size={15}/>{job.kind}</span><b>{job.stage.replaceAll('_',' ')}</b><p>{job.message}</p>{job.progress_total&&<div className="progress"><i style={{width:`${(job.progress_current||0)/job.progress_total*100}%`}}/></div>}</div><pre>{job.log_tail||'Đang chờ log từ engine...'}</pre>{job.output_url&&<video className="output-video" src={job.output_url} controls/>}</>:<Empty icon={Activity} title="Chưa có job" text="Analyze Project kiểm tra script; Generate Preview gọi engine thật."/>}</section></div>
-}
-
-function LibraryPage({title,subtitle,icon:Icon,items}:{title:string;subtitle:string;icon:IconType;items:Asset[]}){return <><div className="page-head"><div><p className="eyebrow">AUTO ASSET WORKSPACE</p><h1>{title}</h1><p>{subtitle}</p></div></div>{items.length?<div className="asset-grid">{items.map(x=><article key={x.relative_path}><div><Icon size={26}/></div><h3>{x.name}</h3><p>{x.relative_path}</p><span>{bytes(x.size)}</span><StatusPill value="AUTO"/></article>)}</div>:<Empty icon={Icon} title="Chưa có asset" text="Asset sẽ được tạo hoặc gắn tự động sau khi Analyze Project."/>}</>}
-function MemeWarehouse({notify}:{notify:(text:string,type?:'ok'|'bad')=>void}){
-  const [items,setItems]=useState<WarehouseItem[]>([]); const [sources,setSources]=useState<WarehouseSource[]>([]);
-  const [search,setSearch]=useState(''); const [kind,setKind]=useState<'all'|'sfx'|'meme'>('all'); const [busy,setBusy]=useState('');
-  const load=useCallback(async()=>{try{const query=new URLSearchParams();if(search)query.set('search',search);if(kind!=='all')query.set('media_type',kind);const [catalog,sourceList]=await Promise.all([api<{items:WarehouseItem[]}>(`/api/v1/warehouse/items?${query}`),api<{items:WarehouseSource[]}>('/api/v1/warehouse/sources')]);setItems(catalog.items);setSources(sourceList.items)}catch(e){notify((e as Error).message,'bad')}},[search,kind]);
-  useEffect(()=>{const timer=window.setTimeout(load,180);return()=>clearTimeout(timer)},[load]);
-  async function starter(){setBusy('starter');try{const result=await api<{created_or_existing:number}>('/api/v1/warehouse/starter-pack',{method:'POST'});await load();notify(`Đã đồng bộ ${result.created_or_existing} meme và SFX nguyên bản`)}catch(e){notify((e as Error).message,'bad')}finally{setBusy('')}}
-  return <><div className="page-head"><div><p className="eyebrow">RIGHTS-AWARE MEDIA LIBRARY</p><h1>Meme & SFX Warehouse</h1><p>Tổng kho dùng chung cho mọi episode. Engine tự chọn theo label khi bạn lưu hoặc import kịch bản.</p></div><div className="warehouse-actions"><button className="button primary" disabled={!!busy} onClick={starter}><Sparkles size={17}/>Đồng bộ kho tự động</button></div></div>
-  <section className="source-notice"><ShieldAlert size={20}/><div><b>Không mirror nội dung không rõ quyền</b><p>Myinstants chỉ được dùng làm nguồn tham khảo; Memekoo cần xác minh quyền từng file. File nhập thủ công mặc định bị khóa production.</p></div></section>
-  <div className="source-grid">{sources.map(source=><article key={source.id}><div><b>{source.name}</b><StatusPill value={source.access}/></div><p>{source.reason}</p><footer><span>Kiểm tra {source.checked_at}</span><a href={source.url} target="_blank" rel="noreferrer">Mở nguồn <ExternalLink size={14}/></a></footer></article>)}</div>
-  <div className="warehouse-toolbar"><label className="search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Tìm reaction, whoosh, impact..."/></label><div className="segmented"><button className={kind==='all'?'active':''} onClick={()=>setKind('all')}>Tất cả</button><button className={kind==='sfx'?'active':''} onClick={()=>setKind('sfx')}>Sound effects</button><button className={kind==='meme'?'active':''} onClick={()=>setKind('meme')}>Meme images</button></div><span>{items.length} assets</span></div>
-  {items.length?<div className="warehouse-grid">{items.map(item=><article key={item.id}><div className="warehouse-preview">{item.media_type==='sfx'?<audio controls preload="none" src={`/api/v1/warehouse/media/${item.id}`}/>:<img src={`/api/v1/warehouse/media/${item.id}`} alt={item.title}/>}</div><div className="warehouse-info"><div><span>{item.category}</span><StatusPill value={item.rights_status}/></div><h3>{item.title}</h3><div className="media-labels">{(item.labels||[]).map(label=><b key={label}>{label}</b>)}</div><p>{item.tags.join(' · ')||'Chưa có tag'}</p><small>{item.license_name||'License chưa xác minh'} · {bytes(item.size)}</small><div className={item.rights_status==='NEEDS_CLEARANCE'?'auto-ready blocked':'auto-ready'}>{item.rights_status==='NEEDS_CLEARANCE'?<><ShieldAlert size={14}/>Chờ duyệt quyền</>:<><Check size={14}/>Engine tự dùng khi label phù hợp</>}</div></div></article>)}</div>:<Empty icon={Music2} title="Tổng kho đang trống" text="Đồng bộ kho nguyên bản hoặc nhập file mà bạn có quyền sử dụng." action={<button className="button primary" onClick={starter}>Đồng bộ kho nguyên bản</button>}/>}</>;
-}
-function AudioStudio({selected,projects,setSelected,notify,startJob}:{selected:string;projects:Project[];setSelected:(id:string)=>void;notify:(text:string,type?:'ok'|'bad')=>void;startJob:(kind:Job['kind'])=>void}){
-  const [config,setConfig]=useState<VoiceConfig>({provider:'vieneu',mode:'v3nano',voice_id:'Anh Khôi',speed:1});
-  const [voices,setVoices]=useState<Voice[]>([]); const [text,setText]=useState('Xin chào, đây là giọng kể tiếng Việt được tạo trực tiếp bằng VieNeu-TTS.');
-  const [preview,setPreview]=useState<VoicePreviewResult|null>(null); const [loading,setLoading]=useState('');
-  useEffect(()=>{if(!selected)return;setPreview(null);api<VoiceConfig>(`/api/v1/projects/${selected}/audio/config`).then(setConfig).catch(e=>notify(e.message,'bad'))},[selected]);
-  useEffect(()=>{setLoading('voices');api<{items:Voice[]}>(`/api/v1/audio/voices?mode=${config.mode}`).then(r=>{setVoices(r.items);if(!r.items.some(v=>v.id===config.voice_id)&&r.items[0])setConfig(c=>({...c,voice_id:r.items[0].id}))}).catch(e=>notify(e.message,'bad')).finally(()=>setLoading(''))},[config.mode]);
-  async function save(next=config){if(!selected)return;setLoading('save');try{const saved=await api<VoiceConfig>(`/api/v1/projects/${selected}/audio/config`,json('PUT',next));setConfig(saved);notify('Đã lưu cấu hình VieNeu-TTS cho project')}catch(e){notify((e as Error).message,'bad');throw e}finally{setLoading('')}}
-  async function makePreview(){if(!selected)return;setLoading('preview');try{await save(config);const result=await api<VoicePreviewResult>(`/api/v1/projects/${selected}/audio/preview`,json('POST',{text,mode:config.mode,voice_id:config.voice_id,speed:config.speed}));setPreview({...result,url:`${result.url}?t=${Date.now()}`});notify('Đã tạo preview bằng giọng VieNeu-TTS thật')}catch(e){notify((e as Error).message,'bad')}finally{setLoading('')}}
-  if(!selected)return <Empty icon={Mic2} title="Chọn một project" text="Audio Studio lưu voice config và WAV trong đúng thư mục episode."/>;
-  return <><div className="page-head"><div><p className="eyebrow">LOCAL VIETNAMESE VOICE</p><h1>Audio Studio</h1><p>VieNeu‑TTS chạy local, tạo WAV nói thật theo từng shot và đo thời lượng trước khi render.</p></div><div className="audio-project"><span>PROJECT</span><select value={selected} onChange={e=>setSelected(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></div></div>
-  <div className="audio-grid"><section className="panel voice-card"><div className="panel-head"><div><h2>VieNeu‑TTS</h2><p>Library local · preset voice · watermark enabled</p></div><StatusPill value="READY"/></div><div className="voice-form"><label>MODEL<select value={config.mode} onChange={e=>setConfig({...config,mode:e.target.value as VoiceConfig['mode']})}><option value="v3nano">v3nano · CPU · 24 kHz</option><option value="v3turbo">v3turbo · CPU ONNX · 48 kHz</option></select></label><label>GIỌNG ĐỌC<select value={config.voice_id} onChange={e=>setConfig({...config,voice_id:e.target.value})}>{voices.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></label><label>TỐC ĐỘ <b>{config.speed.toFixed(2)}×</b><input type="range" min="0.75" max="1.25" step="0.05" value={config.speed} onChange={e=>setConfig({...config,speed:Number(e.target.value)})}/></label><button className="button ghost" disabled={!!loading} onClick={()=>save()}><Save size={16}/>Lưu voice config</button></div></section>
-  <section className="panel preview-card"><div className="panel-head"><div><h2>Voice preview</h2><p>Tạo audio thực tế; không dùng tone hoặc placeholder</p></div><Mic2 size={18}/></div><div className="voice-form"><label>NỘI DUNG<textarea value={text} maxLength={500} onChange={e=>setText(e.target.value)}/><small>{text.length}/500 ký tự</small></label><button className="button primary" disabled={!!loading||!text.trim()||!voices.length} onClick={makePreview}>{loading==='preview'?<RefreshCw className="spin" size={16}/>:<Play size={16}/>}Tạo và nghe preview</button>{preview&&<div className="audio-result"><audio controls src={preview.url}/><p>{preview.voice_id} · {preview.mode} · {preview.sample_rate/1000} kHz · {preview.duration_seconds.toFixed(2)} giây</p></div>}</div></section></div>
-  <section className="panel episode-voice"><div><Mic2 size={20}/><div><h2>Tạo voiceover toàn tập</h2><p>Đọc trường VOICE của từng shot, xuất <code>audio/SHOT_XX.wav</code> và chặn render nếu lời dài hơn slot.</p></div></div><button className="button primary" disabled={!!loading} onClick={async()=>{try{await save();startJob('VOICE_GENERATE')}catch{}}}><WandSparkles size={16}/>Generate shot WAVs</button></section></>;
-}
-function Queue({jobs,onOpen}:{jobs:Job[];onOpen:(j:Job)=>void}){return <><div className="page-head"><div><p className="eyebrow">PERSISTENT LOCAL QUEUE</p><h1>Render Queue</h1><p>Trạng thái được lưu trong SQLite và phục hồi an toàn sau restart.</p></div></div><section className="panel table-panel"><div className="table-row table-head"><span>JOB</span><span>PROJECT</span><span>MODE</span><span>STAGE</span><span>STATUS</span></div>{jobs.map(j=><button className="table-row" key={j.id} onClick={()=>onOpen(j)}><b>{j.id}</b><span>{j.project_id}</span><span>{j.kind}</span><span>{j.stage}</span><StatusPill value={j.status}/></button>)}</section></>}
-function SettingsPage({system}:{system:SystemStatus|null}){return <><div className="page-head"><div><p className="eyebrow">LOCAL CONFIGURATION</p><h1>Settings</h1><p>Dependency được dò từ máy thật; secret không hiển thị hoặc ghi log.</p></div></div><div className="settings-grid">{Object.entries(system?.dependencies||{}).map(([name,dep])=><section className="setting-card" key={name}><div className={dep.ready?'setting-icon ok':'setting-icon bad'}>{name==='blender'?<Boxes size={20}/>:name.includes('ff')?<Film size={20}/>:name==='tts'?<Mic2 size={20}/>:<Cpu size={20}/>}</div><div><h3>{name.replace('_',' ')}</h3><p>{dep.detail}</p></div><StatusPill value={dep.ready?'READY':'BLOCKED'}/></section>)}</div></>}
-function SceneStudio({project,job,startJob,notify}:{project:Project|null;job:Job|null;startJob:(kind:Job['kind'])=>void;notify:(text:string,type?:'ok'|'bad')=>void}){
-  job=job?.project_id===project?.id?job:null;
-  const [timeline,setTimeline]=useState<SceneTimeline|null>(null); const [loading,setLoading]=useState(false);
-  const running=job&&['PENDING','RUNNING'].includes(job.status);
-  const outputPath=job?.output_url||project?.latest_output;
-  const revision=job?.status==='SUCCESS'?job.id:project?.updated_at;
-  const output=outputPath?`${outputPath}?revision=${encodeURIComponent(revision||'')}`:null;
-  useEffect(()=>{if(!project)return;setLoading(true);api<SceneTimeline>(`/api/v1/projects/${project.id}/timeline`).then(setTimeline).catch(e=>{setTimeline(null);if(e.message&&!e.message.includes('episode_timeline'))notify(e.message,'bad')}).finally(()=>setLoading(false))},[project?.id,job?.status]);
-  if(!project)return <Empty icon={Clapperboard} title="Chọn một project" text="Map Studio hiển thị timeline và video của project đang chọn."/>;
-  return <><div className="page-head scene-head"><div><p className="eyebrow">SATELLITE QUALITY PRODUCTION REVIEW</p><h1>Map Studio</h1><p>{project.id} · {timeline?`${timeline.shots.length} shots · ${(timeline.total_frames/timeline.fps).toFixed(1)} giây`:'Đang chờ timeline'}</p></div><div className="workspace-actions"><button className="button ghost" disabled={!!running} onClick={()=>startJob('AI_PRODUCTION_PREVIEW')}><Play size={16}/>Preview 12–18s</button><button className="button primary" disabled={!!running} onClick={()=>startJob('AI_PRODUCTION')}>{running?<RefreshCw className="spin" size={16}/>:<WandSparkles size={16}/>} {running?'Đang render':'Render đủ kịch bản'}</button></div></div>
-  {running&&job&&<section className="scene-render-state"><div><Activity size={17}/><b>{job.stage.replaceAll('_',' ')}</b><span>{job.message}</span></div>{job.progress_total&&<div className="scene-progress"><i style={{width:`${(job.progress_current||0)/job.progress_total*100}%`}}/></div>}</section>}
-  <div className="scene-review-grid"><section className="scene-player panel">{output?<video key={output} src={output} controls playsInline preload="metadata"/>:<div className="scene-player-empty"><Clapperboard size={34}/><b>{running?'Satellite map đang dựng clip…':'Chưa có clip render'}</b><span>Clip sẽ tự xuất hiện ở đây khi job hoàn tất.</span></div>}<footer><div><b>OUTPUT PREVIEW</b><span>{timeline?`${timeline.width}×${timeline.height} · ${timeline.fps} FPS`:'Chưa có thông số'}</span></div>{output&&<a className="button ghost" href={output} target="_blank" rel="noreferrer"><ExternalLink size={15}/>Mở clip</a>}</footer></section>
-  <section className="scene-shot-list panel"><div className="panel-head"><div><h2>Shot timeline</h2><p>Dữ liệu thật từ episode_timeline.json</p></div><Film size={18}/></div>{loading?<div className="scene-loading"><RefreshCw className="spin" size={18}/>Đang tải shot…</div>:timeline?.shots.map((shot,index)=><article className="scene-shot" key={shot.id}><strong>{String(index+1).padStart(2,'0')}</strong><div><b>{shot.id}</b><span>{(shot.start_frame/timeline.fps).toFixed(1)}–{(shot.end_frame/timeline.fps).toFixed(1)}s · {shot.scene_type}</span><p>{shot.voice}</p></div><em>{String(shot.camera.projection||'PERSP')}</em></article>)||<Empty icon={Clapperboard} title="Chưa có timeline" text="Nhấn Analyze Project hoặc Render clip để biên dịch kịch bản."/>}</section></div></>;
-}
-function Coming({title,text,icon:Icon}:{title:string;text:string;icon:IconType}){return <><div className="page-head"><div><p className="eyebrow">CONNECTED MODULE</p><h1>{title}</h1><p>{text}</p></div></div><Empty icon={Icon} title="Chưa có production data" text="Module này sẽ hiển thị dữ liệu thật sau khi pipeline tạo artifact tương ứng; không dùng mock data."/></>}
 
 createRoot(document.getElementById('app')!).render(<React.StrictMode><App/></React.StrictMode>);

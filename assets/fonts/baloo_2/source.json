@@ -1,0 +1,26 @@
+{
+  "family": "Baloo 2",
+  "license": "SIL Open Font License 1.1",
+  "license_file": "OFL.txt",
+  "license_sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+  "ofl_source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/OFL.txt",
+  "css_endpoint": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800",
+  "files": {
+    "Baloo2-Regular.ttf": {
+      "url": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdgazapv.ttf",
+      "size": 417848,
+      "sha256": "1b11c3c65465e3c87a2c1699ecf10fa7a3da9fb7e4ac50a1ae275781ff65eacc"
+    },
+    "Baloo2-Bold.ttf": {
+      "url": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdj9yqpv.ttf",
+      "size": 417960,
+      "sha256": "99a6754d6cc35c0dd6935077d20e569cfd73c7ecd210765c43fd67819eb6f62a"
+    },
+    "Baloo2-ExtraBold.ttf": {
+      "url": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdiayqpv.ttf",
+      "size": 417564,
+      "sha256": "db932b3668b6188413fcde58993f7667371033579f131d524cfed3f83c62d7e2"
+    }
+  },
+  "vietnamese_sample_tested": "Xa đất liền đến mức nào? 23,7% · Sông Nin · Kênh Đào Xuy-ê · Đại dương 4.000 m"
+}

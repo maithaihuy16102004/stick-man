@@ -1,0 +1,97 @@
+{
+  "tool": "Biểu đồ",
+  "source": "mapeffect.app/edit",
+  "items": [
+    {
+      "category": "Cơ bản",
+      "kieu": "cot",
+      "label": "Cột nhấn"
+    },
+    {
+      "category": "Cơ bản",
+      "kieu": "ngang",
+      "label": "Cột ngang"
+    },
+    {
+      "category": "Cơ bản",
+      "kieu": "chong",
+      "label": "Cột chồng"
+    },
+    {
+      "category": "Cơ bản",
+      "kieu": "duong",
+      "label": "Đường"
+    },
+    {
+      "category": "Cơ bản",
+      "kieu": "tron",
+      "label": "Tròn / Vành"
+    },
+    {
+      "category": "Cơ bản",
+      "kieu": "vong",
+      "label": "Vòng tỉ lệ"
+    },
+    {
+      "category": "Cơ bản",
+      "kieu": "tang",
+      "label": "Đường phát triển"
+    },
+    {
+      "category": "Sơ đồ",
+      "kieu": "cay",
+      "label": "Sơ đồ tổ chức"
+    },
+    {
+      "category": "Sơ đồ",
+      "kieu": "lich",
+      "label": "Lịch tháng"
+    },
+    {
+      "category": "Trên nền video",
+      "kieu": "vcot",
+      "label": "Cột trong khung"
+    },
+    {
+      "category": "Trên nền video",
+      "kieu": "vnet",
+      "label": "Đường trong khung"
+    },
+    {
+      "category": "Trên nền video",
+      "kieu": "vmoc",
+      "label": "Đường mốc treo"
+    },
+    {
+      "category": "Trên nền video",
+      "kieu": "vday",
+      "label": "Cột đầy mốc giá trị"
+    },
+    {
+      "category": "Trên nền video",
+      "kieu": "vthanh",
+      "label": "Thanh ngang có rãnh"
+    },
+    {
+      "category": "Trên nền video",
+      "kieu": "vhuy",
+      "label": "Trục đứng huy hiệu"
+    },
+    {
+      "category": "Trên nền video",
+      "kieu": "vchong",
+      "label": "Cột chồng 100%"
+    },
+    {
+      "category": "Trên nền video",
+      "kieu": "vthe",
+      "label": "Thẻ giá trị theo hàng"
+    }
+  ],
+  "total_live": 18,
+  "allowed_non_human_count": 17,
+  "blocked_human_items": [
+    "vnguoi"
+  ],
+  "vebay_default_metric_card": "Split-Flap Counter (#0B1220 navy card, 1px #F59E0B gold border, #F59E0B amber digits)"
+}

@@ -17,7 +17,14 @@ from ai_clip_studio.reference_crawl import (
     license_allows_commercial,
     title_is_relevant,
 )
-from ai_clip_studio.gemini_client import DEFAULT_MODEL, GEMINI_API_URL
+
+
+class NoSuitableAsset(ValueError):
+    """Vision inspected the candidates but none proves the requested subject."""
+
+
+from engine.openrouter_client import (DEFAULT_MODEL, GEMINI_API_URL, GeminiError,
+                                      request_json_with_key_ring)
 from engine.gemini_asset_generator import _api_key
 
 
@@ -95,7 +102,9 @@ def _select_photo_with_gemini(request: dict, candidates: list[dict], cache: Path
         "unless the request explicitly asks for those modern subjects. "
         "Reject candidates with stock/social watermarks, large embedded foreign subtitles, visible "
         "Getty/Shutterstock/TikTok marks, or a subject unrelated to the exact spoken entity. "
-        "Return JSON only: {\"selected_index\": integer, \"reason\": string, "
+        "The selected image must visibly match the main subject in QUERY, not merely the broad "
+        "setting in SPOKEN. If none do, return selected_index=-1; do not force a weak substitute. "
+        "Return JSON only: {\"selected_index\": integer (-1 when none match), \"reason\": string, "
         "\"watermark_free\": boolean, \"exact_entity_match\": boolean, "
         "\"crop_anchor\": [x,y], \"presentation\": \"side_card\" or \"split_screen_top\"}.\n"
         f"KIND: {request['kind']}\nQUERY: {request['query']}\nSPOKEN: {request['spoken_trigger']}\nPURPOSE: {request['purpose']}"
@@ -112,29 +121,44 @@ def _select_photo_with_gemini(request: dict, candidates: list[dict], cache: Path
     }}).encode("utf-8")
     failures = []
     for candidate_model in list(dict.fromkeys(model_candidates or [model])):
-        api_request = urllib.request.Request(f"{GEMINI_API_URL}/{candidate_model}:generateContent", data=body,
-                                             headers={"Content-Type": "application/json", "x-goog-api-key": key},
-                                             method="POST")
         try:
-            with urllib.request.urlopen(api_request, timeout=60) as response:
-                payload = json.loads(response.read().decode("utf-8"))
+            payload, credential_slot = request_json_with_key_ring(
+                f"{GEMINI_API_URL}/{candidate_model}:generateContent", data=body, timeout=60,
+                method="POST", headers={"Content-Type": "application/json"}, explicit_key=key)
             raw = payload["candidates"][0]["content"]["parts"][0]["text"]
             decision = json.loads(raw)
             selected_index = int(decision["selected_index"])
+            if selected_index == -1:
+                raise NoSuitableAsset(str(decision.get("reason") or "no exact subject match"))
             if not 0 <= selected_index < len(candidates):
                 raise ValueError(f"selected_index out of range: {selected_index}")
             if decision.get("watermark_free") is not True:
-                raise ValueError("selected image failed watermark/text hygiene gate")
+                raise NoSuitableAsset("selected image failed watermark/text hygiene gate")
             if decision.get("exact_entity_match") is not True:
-                raise ValueError("selected image failed exact-entity relevance gate")
+                raise NoSuitableAsset("selected image failed exact-entity relevance gate")
+            # A model occasionally marks exact_entity_match=true while its
+            # own explanation only describes the backdrop. Require textual
+            # evidence for the leading named subject as a second gate.
+            subject = next((word for word in re.findall(r"[A-Za-z]+", request["query"])
+                            if word.casefold() not in {"the", "a", "an", "historical",
+                                                      "archival", "documentary", "photo"}), "")
+            evidence = re.sub(r"[^a-z]", "", (
+                str(candidates[selected_index].get("title") or "") + " " +
+                str(decision.get("reason") or "")).casefold())
+            if subject and subject.casefold() not in evidence:
+                raise NoSuitableAsset(
+                    f"selected image does not show requested subject {subject!r}")
             anchor = decision.get("crop_anchor") or [.5, .5]
             decision["crop_anchor"] = [max(0.0, min(1.0, float(anchor[0]))),
                                        max(0.0, min(1.0, float(anchor[1])))]
             if decision.get("presentation") not in {"marker_expansion", "full_bleed_cutaway"}:
                 decision["presentation"] = "marker_expansion"
             decision["model_used"] = candidate_model
+            decision["credential_slot"] = credential_slot
             decision["failed_models"] = failures
             return candidates[selected_index], decision
+        except NoSuitableAsset:
+            raise
         except Exception as exc:
             failures.append(f"{candidate_model}: {exc}")
     raise RuntimeError(f"GEMINI_KEY_REQUIRED: every compatible Gemini Vision model failed "
@@ -328,9 +352,15 @@ def execute_asset_research(episode: Path) -> dict:
             results.append({"id": request["id"], "status": "MISSING", "required": request["required"],
                             "reason": "no unique licensed candidate passed 720p clean-asset gate"})
             continue
-        asset, selection = _select_photo_with_gemini(request, candidates, cache,
-                                                     model=vision_model,
-                                                     model_candidates=vision_models)
+        try:
+            asset, selection = _select_photo_with_gemini(request, candidates, cache,
+                                                         model=vision_model,
+                                                         model_candidates=vision_models)
+        except NoSuitableAsset as exc:
+            results.append({"id": request["id"], "status": "MISSING",
+                            "required": bool(request.get("required")),
+                            "reason": f"no photo matches the exact requested subject: {exc}"})
+            continue
         used_hashes.add(str(asset.get("sha256") or ""))
         source = cache / asset["file"]
         target = staged / f"{request['id']}{source.suffix.lower()}"

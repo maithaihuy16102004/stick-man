@@ -1,0 +1,57 @@
+{
+  "schema": "vebay.benchmark-rubric.v1",
+  "total_points": 100,
+  "pass_score": 100,
+  "sample_interval_seconds": 0.25,
+  "safe_bounds": [0.10, 0.15, 0.90, 0.80],
+  "pillars": {
+    "visual_density_and_pacing": {
+      "max_points": 20,
+      "checks": {
+        "plan_event_gap_within_preset": 10,
+        "encoded_inactivity_within_preset": 6,
+        "zero_black_frames": 4
+      }
+    },
+    "motion_smoothness_and_easing": {
+      "max_points": 20,
+      "checks": {
+        "nonlinear_easing_declared": 7,
+        "non_hard_cut_transition": 7,
+        "smooth_encoded_motion": 6
+      }
+    },
+    "av_sync_and_sfx": {
+      "max_points": 20,
+      "min_sync_hit_rate": 0.85,
+      "sync_window_seconds": 0.15,
+      "lufs_range": [-15.0, -13.0],
+      "true_peak_max_dbtp": -1.0,
+      "checks": {
+        "event_transient_sync": 12,
+        "loudness_within_range": 4,
+        "true_peak_compliant": 4
+      }
+    },
+    "visual_contrast_and_safe_zone": {
+      "max_points": 20,
+      "min_wcag_contrast": 4.5,
+      "checks": {
+        "safe_zone_bounds": 7,
+        "zero_element_overlap": 7,
+        "wcag_contrast_pass": 6
+      }
+    },
+    "delivery_and_style_fidelity": {
+      "max_points": 20,
+      "expected_width": 1080,
+      "expected_height": 1920,
+      "expected_fps": 60.0,
+      "min_bitrate_mbps": 12.0,
+      "checks": {
+        "delivery_media_specs": 10,
+        "preset_style_elements": 10
+      }
+    }
+  }
+}

@@ -49,7 +49,8 @@ def audit_faceless_output(episode: Path, video: Path, timeline: dict[str, Any]) 
         "no_dead_visual_over_2_5s": not long_freezes,
         "constant_frame_rate": specs.get("r_frame_rate") == f"{int(fps)}/1",
         "portrait_or_landscape_delivery": (specs.get("width"), specs.get("height")) in
-                                          {(540, 960), (1080, 1920), (1920, 1080)},
+                                          {(540, 960), (720, 1280),
+                                           (1080, 1920), (1920, 1080)},
         "loudness_short_form": POLICY.target_lufs_min <= meters["integrated_lufs"] <= POLICY.target_lufs_max,
         "true_peak_safe": meters["true_peak_dbtp"] <= POLICY.true_peak_max_dbtp,
     }
@@ -79,6 +80,14 @@ def audit_artistic_output(episode: Path, director: dict[str, Any],
     compositions = {str(beat.get("composition")) for beat in beats}
     camera_actions = [str(event.get("action")) for beat in beats
                       for event in beat.get("camera", [])]
+    camera_rules = [str(shot.get("camera_rule", "")).casefold()
+                    for shot in timeline.get("shots", [])]
+    camera_locked = bool(camera_rules) and all(
+        rule in {"overhead_locked", "top_down_locked", "locked", "static_locked"}
+        for rule in camera_rules
+    )
+    graphic_kinds = {str(graphic.get("kind")) for beat in beats
+                     for graphic in beat.get("graphics", [])}
     overlays = [overlay for shot in timeline.get("shots", [])
                 for overlay in shot.get("overlays", [])]
     photos = [item for item in overlays if item.get("type") == "reference_photo"]
@@ -95,10 +104,45 @@ def audit_artistic_output(episode: Path, director: dict[str, Any],
     disclosed_schematic = [item for item in visual_events
                            if item.get("fact_status") in {"illustrative", "hypothetical"}
                            and item.get("disclosure_label")]
+    map_layer = timeline.get("scene", {}).get("map_layer", {})
+    shot_configs = map_layer.get("shots", {})
+    ordered_configs = [shot_configs.get(shot.get("id"), {}) for shot in timeline.get("shots", [])]
+    globe_count = sum(str(item.get("projection", "")).lower() == "globe"
+                      for item in ordered_configs)
+    continuity_errors = []
+    previous_end = None
+    for shot, config in zip(timeline.get("shots", []), ordered_configs):
+        start = config.get("framing_start") or config.get("framing")
+        end = config.get("framing_end") or start
+        if previous_end and str(config.get("projection", "equirectangular")) == "equirectangular":
+            mismatch = max(abs(float(start[key]) - float(previous_end[key]))
+                           for key in ("lon_min", "lon_max", "lat_min", "lat_max"))
+            if mismatch > 1e-6:
+                continuity_errors.append({"shot": shot.get("id"), "degrees": mismatch})
+        if end:
+            previous_end = end
+    internal_pattern = re.compile(
+        r"ERROR\s+LABEL|PLACEHOLDER|HEADER\s+TEXT|ARRIVAL\s+TIME|GRID\s+NODE|"
+        r"AURORA\s+EVIDENCE|RECEIVER|VISUAL|CUTAWAY", re.I)
+    display_values = [str(item.get(key) or "") for item in overlays
+                      for key in ("text", "caption", "title", "label")]
+    display_values += [str(item.get("label") or "") for item in map_layer.get("markers", [])]
+    internal_text = [value for value in display_values if internal_pattern.search(value)]
     checks = {
         "three_visual_storytelling_methods": len(compositions) >= 3,
-        "camera_not_zoom_only": bool(set(camera_actions) - {"push_in", "pull_back", "hold"}),
-        "camera_action_diversity": len(set(camera_actions)) >= 3,
+        # A script may deliberately lock an overhead camera while routes,
+        # territories, counters and objects carry the motion.  Do not punish
+        # that editorial choice as long as Gemini planned several meaningful
+        # non-camera graphic methods.
+        "camera_not_zoom_only": ((camera_locked and set(camera_actions) <= {"hold"}) or
+                                 bool(set(camera_actions) - {"push_in", "pull_back", "hold"})),
+        "camera_action_diversity": ((camera_locked and len(graphic_kinds) >= 3) or
+                                    len(set(camera_actions)) >= 3),
+        "global_camera_position_continuity": not continuity_errors,
+        "single_globe_entry": globe_count <= 1,
+        "projection_handoff_has_no_crossfade":
+            map_layer.get("projection_transition_mode") == "matched_radial_wipe",
+        "no_internal_or_debug_display_text": not internal_text,
         "photos_use_supported_evidence_layout": all(item.get("presentation") in integrated for item in photos),
         "photos_have_lifetime_motion": all(item.get("motion_model") in {
             "documentary_parallax", "geographic_parallax"} for item in photos),
@@ -120,6 +164,9 @@ def audit_artistic_output(episode: Path, director: dict[str, Any],
         "evidence": {
             "compositions": sorted(compositions),
             "camera_actions": camera_actions,
+            "camera_rules": camera_rules,
+            "camera_locked_by_script": camera_locked,
+            "graphic_kinds": sorted(graphic_kinds),
             "photo_presentations": [item.get("presentation") for item in photos],
             "photo_motion_models": [item.get("motion_model") for item in photos],
             "visualization_manifest_events": len(visual_events),
@@ -127,6 +174,9 @@ def audit_artistic_output(episode: Path, director: dict[str, Any],
             "sourced_geographic_events": len(sourced_events),
             "disclosed_schematic_events": len(disclosed_schematic),
             "gemini_verdict": review.get("review", {}).get("verdict"),
+            "global_camera_continuity_errors": continuity_errors,
+            "globe_entry_count": globe_count,
+            "internal_display_text": internal_text,
             "highest_priority_fix": review.get("review", {}).get("highest_priority_fix"),
         },
     }

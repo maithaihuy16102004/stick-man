@@ -13,15 +13,17 @@ import hashlib
 import json
 import re
 import subprocess
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
-from ai_clip_studio.gemini_client import GeminiClient, GeminiError, GEMINI_API_URL, DEFAULT_MODEL
+from engine.openrouter_client import (GeminiClient, GeminiError, GEMINI_API_URL,
+                                      DEFAULT_MODEL, request_json_with_key_ring)
 from engine.gemini_asset_generator import _api_key
 from engine.gemini_tools import DirectorToolRegistry
 from engine.editorial_policy import critic_policy_prompt, director_policy_prompt, policy_record
@@ -30,7 +32,7 @@ from engine.imagery_providers import provider_catalog
 
 # Bump this whenever the global directing grammar changes. It belongs in the
 # cache key so a new editorial policy never silently reuses an older plan.
-DIRECTOR_PROMPT_VERSION = "8.3.0"
+DIRECTOR_PROMPT_VERSION = "8.6.0"
 
 
 class ResearchQuestion(BaseModel):
@@ -47,6 +49,9 @@ class AssetRequest(BaseModel):
     spoken_trigger: str = Field(min_length=2, max_length=180)
     purpose: str = Field(min_length=5, max_length=240)
     required: bool = False
+    shot_hint: str | None = Field(default=None, max_length=40)
+    placement: Literal["side_card", "split_screen_top", "marker_expansion", "research_only"] = "side_card"
+    animation: Literal["documentary_parallax", "geographic_parallax", "trim_path_connector", "none"] = "documentary_parallax"
 
 
 class CameraEvent(BaseModel):
@@ -91,7 +96,8 @@ class GraphicEvent(BaseModel):
     geometry_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_.:-]{2,100}$")
     visualization_type: Literal[
         "attack_route", "naval_landing", "retreat_route", "pipeline_flow",
-        "shipping_flow", "frontline_progression", "territory_change",
+        "shipping_flow", "flight_path", "missile_arc", "supply_route",
+        "ground_movement", "frontline_progression", "territory_change",
         "chokepoint", "location_context", "evidence", "data_explanation",
     ] | None = None
     direction: Literal["forward", "reverse", "converge", "diverge"] = "forward"
@@ -115,8 +121,10 @@ class StoryBeat(BaseModel):
     start: float = Field(ge=0)
     end: float = Field(gt=0)
     narration_anchor: str = Field(min_length=2, max_length=240)
-    purpose: Literal["hook", "context", "explain", "compare", "reveal", "conclusion"]
-    composition: Literal["globe", "satellite", "country_isolation", "comparison", "photo_cutaway", "data_graphic"]
+    purpose: Literal["hook", "context", "explain", "compare", "reveal", "pattern_interrupt", "payoff", "conclusion"]
+    composition: Literal["entity_hook", "globe", "satellite", "country_isolation",
+                         "comparison", "split_comparison", "diagram_cutaway",
+                         "historical_cutaway", "photo_cutaway", "data_graphic"]
     camera: list[CameraEvent] = []
     graphics: list[GraphicEvent] = []
     audio: list[AudioEvent] = []
@@ -128,8 +136,7 @@ class ImageryDecision(BaseModel):
     desired_visual_scale: Literal["earth", "continental", "regional", "city", "local"]
     narrative_purpose: str = Field(min_length=5, max_length=180)
     recommended_provider_id: Literal[
-        "maptiler_satellite_v2", "esri_arcgis_imagery",
-        "google_earth_studio", "nasa_bmng_legacy",
+        "nasa_gibs_blue_marble", "nasa_bmng_legacy",
     ]
     expected_ground_detail: str = Field(min_length=3, max_length=120)
     coverage_confidence: float = Field(ge=0, le=1)
@@ -215,19 +222,17 @@ SCHEMA: {json.dumps(schema, ensure_ascii=False)}"""
     body = json.dumps({"contents": [{"parts": parts}], "generationConfig": {
         "temperature": .12, "maxOutputTokens": 4096, "responseMimeType": "application/json",
     }}).encode("utf-8")
-    request = urllib.request.Request(f"{GEMINI_API_URL}/{model}:generateContent", data=body,
-                                     headers={"Content-Type": "application/json", "x-goog-api-key": key},
-                                     method="POST")
     try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-        detail = exc.read().decode("utf-8", "replace")[:500] if isinstance(exc, urllib.error.HTTPError) else str(exc)
-        raise RuntimeError(f"Gemini motion-test review failed: {detail}") from exc
+        payload, credential_slot = request_json_with_key_ring(
+            f"{GEMINI_API_URL}/{model}:generateContent", data=body, timeout=180,
+            method="POST", headers={"Content-Type": "application/json"}, explicit_key=key)
+    except GeminiError as exc:
+        raise RuntimeError(f"Gemini motion-test review failed: {exc}") from exc
     raw = payload["candidates"][0]["content"]["parts"][0]["text"]
     review = MotionTestReview.model_validate_json(raw)
     record = {"schema": "vebay.motion-test-review-record.v1", "provider": "gemini",
-              "model": model, "fallback_used": False, "usage": payload.get("usageMetadata", {}),
+              "model": model, "credential_slot": credential_slot, "fallback_used": False,
+              "usage": payload.get("usageMetadata", {}),
               "review": review.model_dump(mode="json")}
     target = episode / "ai/motion_test_review.json"
     target.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -291,20 +296,16 @@ SCHEMA: {json.dumps(schema, ensure_ascii=False)}"""
     review = None
     model_used = model
     for candidate_model in list(dict.fromkeys(model_candidates or [model])):
-        request = urllib.request.Request(f"{GEMINI_API_URL}/{candidate_model}:generateContent", data=body,
-                                         headers={"Content-Type": "application/json", "x-goog-api-key": key},
-                                         method="POST")
         try:
-            with urllib.request.urlopen(request, timeout=90) as response:
-                payload = json.loads(response.read().decode("utf-8"))
+            payload, credential_slot = request_json_with_key_ring(
+                f"{GEMINI_API_URL}/{candidate_model}:generateContent", data=body, timeout=90,
+                method="POST", headers={"Content-Type": "application/json"}, explicit_key=key)
             raw = payload["candidates"][0]["content"]["parts"][0]["text"]
             review = VisionReview.model_validate_json(raw)
             model_used = candidate_model
             break
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError,
-                KeyError, IndexError, ValidationError) as exc:
-            detail = exc.read().decode("utf-8", "replace")[:500] if isinstance(exc, urllib.error.HTTPError) else str(exc)
-            failures.append(f"{candidate_model}: {detail}")
+        except (GeminiError, KeyError, IndexError, ValidationError) as exc:
+            failures.append(f"{candidate_model}: {exc}")
     if payload is None or review is None:
         raise RuntimeError("GEMINI_KEY_REQUIRED: every compatible Gemini Vision review model failed; "
                            "no renderer fallback used: " + " | ".join(failures))
@@ -312,6 +313,7 @@ SCHEMA: {json.dumps(schema, ensure_ascii=False)}"""
               "fallback_used": False, "video_sha256": hashlib.sha256(video.read_bytes()).hexdigest(),
               "contact_sheet_sha256": hashlib.sha256(contact_sheet.read_bytes()).hexdigest(),
               "review_sampling_fps": review_fps,
+              "credential_slot": credential_slot,
               "failed_models": failures, "usage": payload.get("usageMetadata", {}),
               "review": review.model_dump(mode="json")}
     target = episode / "ai/vision_review.json"
@@ -451,10 +453,39 @@ LOCKED ARCHITECTURE:
   information state; the target territory glows while surroundings recede; a pin is a staged
   halo -> anchor -> connector -> collision-safe label; large text states the claim while small
   labels name geography; icons/photos act as evidence and camera motion follows the active object.
+- Public GeoGlobeTales samples add another useful grammar: keep camera movement continuous
+  within the same geographic map; use a semantic scale cut only when a sustained zoom would
+  lose imagery detail or clarity. Keep one hero idea per beat; let a traced route grow
+  behind a small moving entity; use magnifiers, silhouettes and scale comparisons only when they
+  explain the narration; and return to the map after a short diagram/cutaway. Do not imitate their
+  branded artwork or assets—reuse only these general editorial relationships.
+- Frame-by-frame observations from the Dingo Fence, Chile and longest/shortest-flight samples:
+  open with a recognisable story object or a clean geographic state; resolve a global-to-regional
+  camera move in about 2-3 seconds; then hold the camera while the information itself develops.
+  Use a semantic scale cut instead of a second long zoom. A route, its moving entity, endpoints and
+  one time/distance fact form one coordinated sentence. Around the first major explanatory turn,
+  a short diagram, comparison or historical cutaway may act as a pattern interrupt; return to the
+  same geographic state for the payoff. Do not schedule a cutaway merely because time elapsed.
+- For a globe beat, the Earth should occupy most of the portrait width, preserve visible satellite
+  texture and atmosphere, and avoid empty black space. Camera easing must preserve velocity through
+  orbit/fly-to handoff. Do not request regional detail beyond the imagery provider's verified scale.
+- Conversational narration is supported visually with setup -> misdirection/question -> reveal ->
+  payoff. A meme or humorous object is allowed only when the actual spoken clause contains the joke
+  or surprise; it is a brief semantic illustration, never an automatic retention timer.
+- When the authored opening supports it, lead with a question that challenges an assumption,
+  a sourced surprising claim, or a concrete visual mystery. Show its visual subject within
+  the first second. Do not rewrite a factual script into a generic "did you know" formula.
+- End on the authored payoff and preserve a visually coherent loop when possible. Do not insert
+  a like/subscribe CTA unless the script explicitly requests one. A music-only or no-narration
+  script is valid when its authored audio and timing can be verified; do not synthesize filler speech.
+- The reference channel's median is around 60 seconds, but that is observational evidence,
+  not an output target. Never stretch or trim a VEBAY script to hit 60 seconds; measured voice,
+  authored shot times and the requested delivery duration govern the timeline.
 - Choreograph 2-4 related layers in a 0.4-1.2 second cluster, then leave a short reading hold.
   Do not serialize border, flag, number and text as unrelated one-at-a-time effects.
-- A globe is only a short geographic orientation device. If used, finish the fly-in within
-  about 1.6 seconds; never make globe rotation the whole hook.
+- A globe is only a short geographic orientation device. If used, finish the fly-in in roughly
+  2.4-3.5 seconds depending on geographic distance, with C2-continuous easing; never make globe
+  rotation the whole hook or compress a global-to-regional move into a violent mid-shot surge.
 - Every beat needs at least one non-camera information change. Camera-only beats and repeated
   zoom-in/zoom-out are forbidden.
 - Across the whole plan, do not alternate push_in and pull_back as a default rhythm. Use pan,
@@ -497,6 +528,35 @@ LOCKED ARCHITECTURE:
   desired scale and let the local Satellite Quality Gate block overzoom or change composition.
 - For historical narration, request at least one relevant historical_photo or documentary_photo
   and schedule a photo_popup beat when a licensed result would materially explain the story.
+- Do not crawl a generic image merely because a shot exists. Request a photo only when it adds
+  evidence or recognition that the NASA map, sourced geometry, typography and markers cannot.
+  Anchor every photo request to the exact spoken phrase, intended shot, phone-safe placement and
+  reveal animation. A requested photo must be scheduled as photo_popup in the same narrative beat.
+- Country borders are continuity layers. Trace a country's sourced border only on its first
+  introduction, then keep the completed border softly illuminated through every later map shot.
+  Never schedule the same border_trace/flag_territory target twice unless the narration explicitly
+  describes a historically sourced boundary change.
+- Whenever a country or territory becomes the spoken visual focus, set `country` to its canonical
+  sourced name and schedule one coordinated identity cluster on its first introduction: a required
+  verified flag AssetRequest referenced by `flag_territory`, plus the sourced border/fill reveal.
+  The flag is a small geographically anchored identity badge, never a detached sticker. Keep the
+  completed boundary illuminated after reveal. Do not invent national identity for global/science
+  beats that do not focus on a country.
+- A documentary photo popup needs a readable lifecycle: approximately 0.4 seconds entrance,
+  at least 2.0 seconds unobstructed hold when the shot permits, and approximately 0.4 seconds exit.
+  Do not stack new labels over the photo during its reading hold.
+- Treat route families as distinct editorial grammar: flight_path uses a curved route and oriented
+  aircraft marker; missile_arc uses an explicitly historical or illustrative arc and event point;
+  attack_route/ground_movement use advancing arrowheads; supply_route uses a dashed path and moving
+  logistics marker; pipeline_flow/shipping_flow use repeated flow pulses. Each route is revealed
+  once, progresses monotonically, and remains only when it supports later narration.
+- Moving route entities are supporting marks, not hero stickers: aircraft, ship, logistics and
+  unit markers stay small, follow the authored path monotonically, retain screen direction and
+  never cover endpoint labels. Couple one light movement bed to the entity and reserve the single
+  strong accent for launch, arrival or the narrated reveal—not all three.
+- At any instant choose one primary focal layer and at most two supporting layers. When a photo,
+  comparison or magnifier becomes primary, dim or simplify the map instead of animating every
+  available capability simultaneously. Preserve the final focal layer through the payoff.
 - Hypothetical conflict must be labelled illustrative and never become operational guidance.
 - Prefer clean typography without hard rectangular outlines.
 - Total target duration is {duration:.2f} seconds. Every beat must satisfy 0 <= start < end <= duration and beats may not overlap.
@@ -509,6 +569,16 @@ LOCKED ARCHITECTURE:
 - Sound follows the active layer: border_reveal with border tracing, data_accent with a statistic,
   image_reveal with evidence imagery. Use at most one strong accent per information cluster; vary
   cues and do not use whoosh/pop as automatic punctuation for every beat.
+- Do not add a sound cue at a fixed interval. A quiet music bed may carry a passage without
+  foreground SFX; reserve a strong accent for an authored reveal or climax.
+- Do not change the authored duration, shot order, SFX:none directives, or geographic claims
+  to imitate a reference channel's average video length or English narration speed.
+- Build sound in explicit buses: one restrained ambience bed when the location needs air; up to two
+  quiet movement beds only for visible moving entities; and no more than two foreground accents per
+  shot, spaced at least 0.75 seconds apart. Never stack a transition whoosh, map trace and data hit
+  on the same instant. Aircraft/ship/tank sounds are illegal without the matching visible entity and
+  compiled path. Use J/L overlaps or a short silence drop only when the narrative transition calls
+  for them. Prefer silence over decorative noise.
 
 {director_policy_prompt()}
 
@@ -601,13 +671,81 @@ def _validate_timeline(plan: DirectorPlan, duration: float) -> None:
         for event in beat.audio:
             if not beat.start <= event.at <= beat.end:
                 raise ValueError(f"audio event escapes beat {beat.id}: {event}")
-    required_visuals = {item.id for item in plan.asset_requests
-                        if item.required and item.kind in {"flag", "documentary_photo", "historical_photo"}}
-    referenced = {graphic.asset_id for beat in plan.beats for graphic in beat.graphics
-                  if graphic.asset_id}
-    missing = sorted(required_visuals - referenced)
+    # Merely mentioning an asset ID is not enough.  Older plans could attach a
+    # required archive photo to a territory fill; schema validation passed,
+    # but the compiler quite correctly had nowhere to render the photo.  That
+    # surfaced much later as a confusing "not scheduled" production crash.
+    # Enforce a semantic renderer target while Gemini still has other model
+    # candidates available to repair the plan.
+    compatible_graphics = {
+        "flag": {"flag_territory"},
+        "documentary_photo": {"photo_popup"},
+        "historical_photo": {"photo_popup"},
+        "boundary": {"border_trace", "territory_fill", "flag_territory"},
+    }
+    references = {
+        graphic.asset_id: graphic.kind
+        for beat in plan.beats for graphic in beat.graphics if graphic.asset_id
+    }
+    missing: list[str] = []
+    incompatible: list[str] = []
+    for request in plan.asset_requests:
+        if not request.required or request.kind not in compatible_graphics:
+            continue
+        graphic_kind = references.get(request.id)
+        if graphic_kind is None:
+            missing.append(request.id)
+        elif graphic_kind not in compatible_graphics[request.kind]:
+            incompatible.append(f"{request.id}:{request.kind}->{graphic_kind}")
     if missing:
-        raise ValueError("required visual assets are not scheduled in graphics: " + ", ".join(missing))
+        raise ValueError("required visual assets are not scheduled in graphics: " + ", ".join(sorted(missing)))
+    if incompatible:
+        raise ValueError(
+            "required visual assets use incompatible graphic kinds: "
+            + ", ".join(sorted(incompatible))
+        )
+
+    # Country identity is one coordinated, sourced visual statement.  Requiring
+    # the explicit `country` field avoids guessing named entities from prose,
+    # while ensuring that once Gemini declares a country focus it cannot omit
+    # either its geographic outline or its verified flag.
+    def country_key(value: str | None) -> str:
+        return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize(
+            "NFKD", value or "").encode("ascii", "ignore").decode("ascii").casefold())
+
+    flag_requests = {request.id for request in plan.asset_requests
+                     if request.kind == "flag" and request.required}
+    focused_countries = {
+        country_key(graphic.country): graphic.country
+        for beat in plan.beats for graphic in beat.graphics if graphic.country
+    }
+    identity_errors: list[str] = []
+    unnamed_country_graphics = [
+        f"{beat.id}:{graphic.kind}:{graphic.target}"
+        for beat in plan.beats for graphic in beat.graphics
+        if graphic.kind in {"flag_territory", "border_trace", "territory_fill",
+                            "geographic_measurement"} and not graphic.country
+    ]
+    if unnamed_country_graphics:
+        identity_errors.extend(
+            f"{item}:missing canonical country field" for item in unnamed_country_graphics)
+    for key, display_name in focused_countries.items():
+        country_graphics = [graphic for beat in plan.beats for graphic in beat.graphics
+                            if country_key(graphic.country) == key]
+        identity = [graphic for graphic in country_graphics
+                    if graphic.kind == "flag_territory"]
+        boundary = [graphic for graphic in country_graphics
+                    if graphic.kind in {"border_trace", "territory_fill", "flag_territory"}]
+        sourced_flag = [graphic for graphic in identity if graphic.asset_id in flag_requests]
+        if not boundary:
+            identity_errors.append(f"{display_name}:missing sourced territory reveal")
+        if not identity:
+            identity_errors.append(f"{display_name}:missing flag_territory")
+        elif not sourced_flag:
+            identity_errors.append(f"{display_name}:flag_territory lacks required verified flag asset")
+    if identity_errors:
+        raise ValueError("country focus requires coordinated territory + flag identity: "
+                         + ", ".join(sorted(identity_errors)))
     unnamed_measurements = [graphic.target for beat in plan.beats for graphic in beat.graphics
                             if graphic.kind == "geographic_measurement" and not graphic.title]
     if unnamed_measurements:
@@ -643,11 +781,39 @@ def generate_director_plan(episode: Path, script: str, duration: float,
     target = directory / "director_plan.json"
     if target.is_file() and not force:
         cached = json.loads(target.read_text(encoding="utf-8"))
-        if cached.get("script_sha256") == fingerprint and cached.get("provider") == "gemini":
+        if cached.get("script_sha256") == fingerprint and cached.get("provider") == "openrouter":
             return cached
+        # Editing a schematic route's point density changes coordinate_count
+        # but not the director's semantic targets. Verify the *previous* hash
+        # against the current script, models and policy before reusing a plan;
+        # never accept a changed script or source catalog as a cache hit.
+        old_geometry = cached.get("geometry_catalog")
+        if cached.get("provider") == "openrouter" and isinstance(old_geometry, dict):
+            def without_density(value: Any) -> Any:
+                if isinstance(value, dict):
+                    return {key: without_density(item) for key, item in value.items()
+                            if key != "coordinate_count"}
+                if isinstance(value, list):
+                    return [without_density(item) for item in value]
+                return value
+
+            previous_hash = hashlib.sha256((
+                script +
+                f"\n{duration:.3f}\n{model_candidates}\n{tool_model_candidates}"
+                f"\n{candidate_count}\nDIRECTOR_PROMPT_VERSION={DIRECTOR_PROMPT_VERSION}"
+                f"\nGEOMETRY={json.dumps(old_geometry, ensure_ascii=False, sort_keys=True)}"
+                f"\nIMAGERY={imagery_fingerprint}"
+            ).encode("utf-8")).hexdigest()
+            if (cached.get("script_sha256") == previous_hash
+                    and without_density(old_geometry) == without_density(geometry_catalog)):
+                cached["script_sha256"] = fingerprint
+                cached["geometry_catalog"] = geometry_catalog
+                target.write_text(json.dumps(cached, ensure_ascii=False, indent=2),
+                                  encoding="utf-8")
+                return cached
     key = _api_key()
     if not key:
-        raise FileNotFoundError("GEMINI_API_KEY missing: AI Editing Mode requires a real Gemini call")
+        raise FileNotFoundError("OPENROUTER_KEY_REQUIRED: AI Editing Mode needs a free OpenRouter model")
     client = GeminiClient(api_key=key, timeout=90)
     tool_registry = DirectorToolRegistry(episode.parents[1], episode, ALLOWED_CAPABILITIES)
     tool_failures: list[str] = []
@@ -662,7 +828,7 @@ def generate_director_plan(episode: Path, script: str, duration: float,
         except GeminiError as exc:
             tool_failures.append(f"{candidate_tool_model}: {exc}")
     else:
-        raise RuntimeError("GEMINI_KEY_REQUIRED: every compatible Gemini function-calling model failed: "
+        raise RuntimeError("OPENROUTER_KEY_REQUIRED: every compatible free tool model failed: "
                            + " | ".join(tool_failures))
     tool_context = json.dumps(tool_registry.calls, ensure_ascii=False)
     candidates: list[dict] = []
@@ -686,7 +852,7 @@ def generate_director_plan(episode: Path, script: str, duration: float,
             except (GeminiError, json.JSONDecodeError, ValidationError, ValueError) as exc:
                 failures.append(f"variant {variant} model {candidate_model}: {exc}")
     if not candidates:
-        raise RuntimeError("GEMINI_KEY_REQUIRED: every compatible Gemini director model failed; "
+        raise RuntimeError("OPENROUTER_KEY_REQUIRED: every compatible free director model failed; "
                            "no renderer fallback used: " + " | ".join(failures))
     selected = max(candidates, key=lambda item: item["score"])
     plan = selected["plan"]
@@ -694,7 +860,7 @@ def generate_director_plan(episode: Path, script: str, duration: float,
     usage = selected["usage"]
     normalization_notes = selected["normalization_notes"]
     record = {
-        "schema": "vebay.ai-director-record.v1", "provider": "gemini",
+        "schema": "vebay.ai-director-record.v1", "provider": "openrouter",
         "model": model, "script_sha256": fingerprint,
         "director_prompt_version": DIRECTOR_PROMPT_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),

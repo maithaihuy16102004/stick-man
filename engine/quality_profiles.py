@@ -77,7 +77,7 @@ DEFAULT_QUALITY_PROFILES: dict[str, dict[str, Any]] = {
         "kinetic_overshoot": 1.08,
     },
     "audio": {
-        "sfx_volume": 0.42,
+        "sfx_volume": 0.22,
         "bgm_gain_db_default": -22.0,
         "duck_threshold": 0.018,
         "duck_ratio": 8.0,

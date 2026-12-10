@@ -64,8 +64,12 @@ def resolve_timeline_media(folder: Path, timeline: dict[str, Any]) -> dict[str, 
         shot_offsets = offsets.setdefault(shot["id"], {})
         duration = (shot["end_frame"] - shot["start_frame"]) / timeline["fps"]
 
-        selected_sfx = ([] if shot.get("sfx_policy") == "explicit_none"
-                        else [name for name in SFX_PRIORITY if name in intents][:2])
+        map_directed = str(shot.get("scene_type", "")).casefold() == "map_studio_stage"
+        # Gemini's map director owns foreground sound for map-only episodes.
+        # The older generic action classifier otherwise piles movement/reveal
+        # cues on top of scripted and director cues.
+        selected_sfx = ([] if shot.get("sfx_policy") == "explicit_none" or map_directed
+                        else [name for name in SFX_PRIORITY if name in intents][:1])
         for order, name in enumerate(selected_sfx):
             label = f"sfx:{name}"
             labels.append(label)
@@ -81,7 +85,8 @@ def resolve_timeline_media(folder: Path, timeline: dict[str, Any]) -> dict[str, 
             staged.append({"label": label, "asset_id": asset["id"], "path": target.relative_to(folder).as_posix(), "offset_sec": shot_offsets[cue]})
 
         transition = dict(shot.get("transition_in") or {})
-        if (shot_index > 0 and shot.get("sfx_policy") == "auto"
+        if (shot_index > 0 and shot.get("sfx_policy") == "auto" and not map_directed
+                and not selected_sfx
                 and transition.get("kind") not in {None, "hard_cut"}):
             label = "sfx:transition"
             labels.append(label)

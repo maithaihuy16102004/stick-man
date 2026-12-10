@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from PIL import Image, ImageStat
+import numpy as np
 
 from .imagery_providers import ImageryProvider
 
@@ -77,7 +78,8 @@ def fit_framing_aspect(framing: dict[str, float], size: tuple[int, int]) -> dict
 
     if lon_span / lat_span < target:
         center = (result["lon_min"] + result["lon_max"]) / 2
-        result["lon_min"], result["lon_max"] = bounds(center, lat_span * target, -180, 180)
+        result["lon_min"], result["lon_max"] = bounds(center, lat_span * target,
+                                                      center - 180, center + 180)
     else:
         center = (result["lat_min"] + result["lat_max"]) / 2
         result["lat_min"], result["lat_max"] = bounds(center, lon_span / target, -90, 90)
@@ -110,21 +112,22 @@ def choose_zoom(provider: ImageryProvider, framing: dict[str, float], output_wid
     }
 
 
-def visible_tiles(framing: dict[str, float], zoom: int, tile_size: int) -> list[TileRef]:
+def visible_tiles(framing: dict[str, float], zoom: int, tile_size: int,
+                  *, pad_tiles: int = 0) -> list[TileRef]:
     x0, y0 = lonlat_to_world_pixel(framing["lon_min"], framing["lat_max"], zoom, tile_size)
     x1, y1 = lonlat_to_world_pixel(framing["lon_max"], framing["lat_min"], zoom, tile_size)
     count = 2 ** zoom
     if x1 < x0:
         x1 += count * tile_size
-    left, right = math.floor(x0 / tile_size), math.floor((x1 - 1e-9) / tile_size)
-    top = max(0, math.floor(y0 / tile_size))
-    bottom = min(count - 1, math.floor((y1 - 1e-9) / tile_size))
+    left, right = math.floor(x0 / tile_size) - pad_tiles, math.floor((x1 - 1e-9) / tile_size) + pad_tiles
+    top = max(0, math.floor(y0 / tile_size) - pad_tiles)
+    bottom = min(count - 1, math.floor((y1 - 1e-9) / tile_size) + pad_tiles)
     return sorted({TileRef(zoom, x % count, y)
                    for x in range(left, right + 1) for y in range(top, bottom + 1)})
 
 
 def plan_camera_path(provider: ImageryProvider, framings: Iterable[dict[str, float]],
-                     output_width: int) -> dict[str, Any]:
+                     output_width: int, output_height: int | None = None) -> dict[str, Any]:
     framings = list(framings)
     lods = [choose_zoom(provider, framing, output_width) for framing in framings]
     # One fixed child LOD per continuous shot prevents temporal popping. Cuts
@@ -132,9 +135,36 @@ def plan_camera_path(provider: ImageryProvider, framings: Iterable[dict[str, flo
     render_zoom = max(item["actual_zoom"] for item in lods)
     plans, union = [], set()
     for framing, lod in zip(framings, lods):
-        tiles = visible_tiles(framing, render_zoom, provider.tile_size)
+        # A Cesium perspective viewport sees substantially beyond a geographic
+        # bounding box at high latitude.  The effect is strongest on a tall
+        # 9:16 canvas: a small longitude guard exposes the finite imagery
+        # rectangle as two dark diagonal wedges even when every planned tile
+        # loaded successfully.  Scale the horizontal guard by both latitude
+        # and portrait aspect so the layer boundary remains outside the camera
+        # frustum.  This is source coverage, not a crop or an upscale.
+        lon_span = float(framing["lon_max"]) - float(framing["lon_min"])
+        lat_span = float(framing["lat_max"]) - float(framing["lat_min"])
+        center_lat = (float(framing["lat_min"]) + float(framing["lat_max"])) / 2.0
+        height = int(output_height or output_width)
+        portrait_boost = max(0.0, height / max(1, int(output_width)) - 1.0) * .35
+        latitude_boost = min(1.0, abs(center_lat) / MAX_MERCATOR_LAT) * .65
+        longitude_guard = min(1.25, .25 + portrait_boost + latitude_boost)
+        latitude_guard = min(.50, .20 + portrait_boost * .35)
+        coverage = {
+            "lon_min": float(framing["lon_min"]) - lon_span * longitude_guard,
+            "lon_max": float(framing["lon_max"]) + lon_span * longitude_guard,
+            "lat_min": max(-85.05112878, float(framing["lat_min"]) - lat_span * latitude_guard),
+            "lat_max": min(85.05112878, float(framing["lat_max"]) + lat_span * latitude_guard),
+        }
+        tiles = visible_tiles(coverage, render_zoom, provider.tile_size, pad_tiles=1)
         union.update(tiles)
         plans.append({"framing": dict(framing), **lod, "render_zoom": render_zoom,
+                      "coverage_framing": coverage,
+                      "coverage_guard": {
+                          "longitude_fraction": round(longitude_guard, 4),
+                          "latitude_fraction": round(latitude_guard, 4),
+                          "output_size": [int(output_width), height],
+                      },
                       "tiles": [{"z": x.z, "x": x.x, "y": x.y} for x in tiles]})
     if len(union) > 4096:
         raise RuntimeError(
@@ -174,17 +204,27 @@ def _fetch_one(provider: ImageryProvider, tile: TileRef, cache_root: Path) -> di
     request = urllib.request.Request(
         _tile_url(provider, tile), headers={"User-Agent": "VEBAY-Satellite-Engine/8.3"}
     )
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = response.read()
-        with Image.open(io.BytesIO(payload)) as image:
-            image.verify()
-        temp = target.with_suffix(target.suffix + ".part")
-        temp.write_bytes(payload)
-        temp.replace(target)
-        return {"tile": tile, "status": "downloaded", "path": target}
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-        return {"tile": tile, "status": "failed", "error": str(exc), "path": target}
+    error: Exception | None = None
+    # NASA GIBS occasionally returns a transient 5xx for one tile in a large
+    # preflight batch.  Retry the exact child tile; never substitute a parent
+    # tile or let the browser discover the hole after hundreds of frames.
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                payload = response.read()
+            with Image.open(io.BytesIO(payload)) as image:
+                image.verify()
+            temp = target.with_suffix(target.suffix + ".part")
+            temp.write_bytes(payload)
+            temp.replace(target)
+            return {"tile": tile, "status": "downloaded", "path": target,
+                    "attempts": attempt + 1}
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            error = exc
+            if attempt < 3:
+                time.sleep(.35 * (2 ** attempt))
+    return {"tile": tile, "status": "failed", "error": str(error), "path": target,
+            "attempts": 4}
 
 
 def readiness_barrier(provider: ImageryProvider, tiles: Iterable[TileRef], cache_root: Path,
@@ -205,7 +245,10 @@ def readiness_barrier(provider: ImageryProvider, tiles: Iterable[TileRef], cache
         "failures": [{"z": x["tile"].z, "x": x["tile"].x, "y": x["tile"].y,
                       "error": x.get("error", "unknown")} for x in failed],
     }
-    if final and failed:
+    # Preview and final use the same no-hole contract.  Failing here is both
+    # faster and more precise than rendering every frame and then discovering
+    # a browser 404 in the capture gate.
+    if failed:
         raise RuntimeError(
             f"satellite Tile Readiness Barrier failed: {len(failed)}/{len(unique)} tiles unavailable"
         )
@@ -232,7 +275,8 @@ def render_cached_viewport(provider: ImageryProvider, framing: dict[str, float],
                                (bottom - top + 1) * tile_size))
     for ux in range(left, right + 1):
         for y in range(top, bottom + 1):
-            ref = TileRef(zoom, ux % count, y)
+            cy = max(0, min(count - 1, y))
+            ref = TileRef(zoom, ux % count, cy)
             with Image.open(cache_path(cache_root, provider, ref)) as tile_image:
                 tile = tile_image.convert("RGB")
                 if tile.size != (tile_size, tile_size):
@@ -249,22 +293,24 @@ def render_cached_viewport(provider: ImageryProvider, framing: dict[str, float],
 
 
 def image_metrics(image: Image.Image) -> dict[str, float]:
-    gray = image.convert("L")
-    # Variance of an inexpensive Laplacian approximation; diagnostic only.
-    pixels = list(gray.resize((min(640, gray.width), min(640, gray.height))).getdata())
-    width = min(640, gray.width)
-    height = min(640, gray.height)
-    lap = []
-    for y in range(1, height - 1):
-        row = y * width
-        for x in range(1, width - 1):
-            c = pixels[row + x] * 4
-            lap.append(c - pixels[row + x - 1] - pixels[row + x + 1]
-                       - pixels[row - width + x] - pixels[row + width + x])
-    sharpness = sum(value * value for value in lap) / max(1, len(lap))
+    gray = np.asarray(image.convert("L").resize(
+        (min(640, image.width), min(640, image.height))), dtype=np.float32)
+    # Variance of a Laplacian approximation; diagnostic only, never used to
+    # sharpen or fabricate detail.
+    lap = (4 * gray[1:-1, 1:-1] - gray[1:-1, :-2] - gray[1:-1, 2:]
+           - gray[:-2, 1:-1] - gray[2:, 1:-1])
+    sharpness = float(np.mean(lap * lap)) if lap.size else 0.0
+    vertical = np.mean(np.abs(np.diff(gray, axis=1)), axis=0)
+    horizontal = np.mean(np.abs(np.diff(gray, axis=0)), axis=1)
+    edge_values = np.concatenate((vertical, horizontal))
+    median = float(np.median(edge_values)) if edge_values.size else 0.0
+    p99 = float(np.percentile(edge_values, 99)) if edge_values.size else 0.0
+    seamline_score = 1.0 / (1.0 + max(0.0, p99 / max(.01, median) - 3.0))
     stat = ImageStat.Stat(image.convert("RGB"))
     exposure = sum(stat.mean) / (3 * 255)
-    return {"image_sharpness": round(sharpness, 3), "exposure_score": round(exposure, 4)}
+    return {"image_sharpness": round(sharpness, 3),
+            "seamline_score": round(seamline_score, 4),
+            "exposure_score": round(exposure, 4)}
 
 
 def write_source_manifest(path: Path, provider: ImageryProvider, plan: dict[str, Any],

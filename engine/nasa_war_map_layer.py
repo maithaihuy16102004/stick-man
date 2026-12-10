@@ -47,6 +47,38 @@ def _framing(config: dict, progress: float) -> dict:
             for key in ("lon_min", "lon_max", "lat_min", "lat_max")}
 
 
+def _inject_tile_viewport(map_spec: dict, imagery_runtime: dict, shot_id: str,
+                          framing: dict, map_size: tuple[int, int]) -> tuple[dict, dict]:
+    """Replace a flat global raster crop with a readiness-checked tile view."""
+    selected = imagery_provider(str(imagery_runtime["provider_id"]))
+    fitted = fit_framing_aspect(framing, (int(map_size[0]), int(map_size[1])))
+    lod = choose_zoom(selected, fitted, int(map_size[0]))
+    shot_plan = dict((imagery_runtime.get("plans") or {}).get(shot_id) or {})
+    render_zoom = int(shot_plan.get("render_zoom", lod["actual_zoom"]))
+    if lod["overzoom"]:
+        raise RuntimeError(
+            f"satellite overzoom blocked in {shot_id}: camera {lod['camera_gsd']}m/px, "
+            f"source {lod['source_resolution']}m/px"
+        )
+    tile_view = render_cached_viewport(
+        selected, fitted, render_zoom, (int(map_size[0]), int(map_size[1])),
+        Path(imagery_runtime["cache_root"]),
+    )
+    result = dict(map_spec)
+    result.update({
+        "framing": fitted,
+        "raster_image": tile_view,
+        "raster_path": "",
+        "provenance": {
+            "source_url": imagery_runtime.get("metadata_url"),
+            "credit_line": imagery_runtime.get("attribution"),
+            "sha256": "tile-readiness-barrier-verified",
+        },
+        "attribution": imagery_runtime.get("attribution"),
+    })
+    return result, {**lod, "render_zoom": render_zoom}
+
+
 def _shot_index(shot_id: str, shot_ids: list[str]) -> int:
     if shot_id not in shot_ids:
         raise ValueError(f"missing map shot id: {shot_id}")
@@ -72,6 +104,22 @@ def _event_progress(event: dict, shot_id: str, shot_ids: list[str], local_t: flo
         return 1.0 if event.get("hold_after", True) else 0.0
     start = float(event.get("start", .35))
     end = float(event.get("end", .72))
+    return smoothstep((local_t - start) / max(.001, end - start))
+
+
+def _country_reveal(country: dict, shot_id: str, shot_ids: list[str], local_t: float) -> float:
+    """Draw a sourced border once, then hold its completed state across cuts."""
+    start = float(country.get("reveal_start", .08))
+    end = float(country.get("reveal_end", .55))
+    reveal_shot = str(country.get("reveal_shot", "")).strip()
+    if not reveal_shot:
+        return smoothstep((local_t - start) / max(.001, end - start))
+    current_index = _shot_index(shot_id, shot_ids)
+    reveal_index = _shot_index(reveal_shot, shot_ids)
+    if current_index < reveal_index:
+        return 0.0
+    if current_index > reveal_index:
+        return 1.0
     return smoothstep((local_t - start) / max(.001, end - start))
 
 
@@ -136,6 +184,23 @@ def _atmosphere(image: Image.Image, effects: dict, progress: float) -> Image.Ima
                          fill=(238, 247, 255, alpha))
         result = Image.alpha_composite(result, layer.filter(ImageFilter.GaussianBlur(.35)))
     return result
+
+
+def _projection_wipe(globe: Image.Image, flat: Image.Image, progress: float) -> Image.Image:
+    """Spatial projection handoff with no double-exposed crossfade."""
+    progress = smoothstep(progress)
+    if progress <= 0:
+        return globe.convert("RGB")
+    if progress >= 1:
+        return flat.convert("RGB")
+    width, height = globe.size
+    radius = math.hypot(width, height) * .58 * progress
+    feather = max(2.0, min(width, height) * .012)
+    yy, xx = np.ogrid[:height, :width]
+    distance = np.sqrt((xx - width * .5) ** 2 + (yy - height * .5) ** 2)
+    mask_array = np.clip((radius - distance + feather) / (2 * feather), 0, 1)
+    mask = Image.fromarray(np.uint8(mask_array * 255), mode="L")
+    return Image.composite(flat.convert("RGB"), globe.convert("RGB"), mask)
 
 
 def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: float) -> tuple[Image.Image, dict]:
@@ -263,12 +328,11 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
         if not _visible(country, shot["id"], shot_ids):
             continue
         item = dict(country)
-        start = float(item.get("reveal_start", .08))
-        end = float(item.get("reveal_end", .55))
-        reveal = smoothstep((progress - start) / max(.001, end - start))
+        reveal = _country_reveal(item, shot["id"], shot_ids, progress)
         item["border_reveal_t"] = reveal if item.get("border_reveal", True) else 1.0
         item["fill_reveal_t"] = reveal if item.get("fill_reveal", True) else 1.0
         item["flag_reveal_t"] = reveal
+        item["border_hold_glow"] = float(item.get("border_hold_glow", .72)) if reveal >= 1 else 0.0
         if item.get("flag_path"):
             flag = _safe_episode_path(folder, str(item["flag_path"]))
             expected = str(item.get("flag_sha256") or "").lower()
@@ -338,29 +402,10 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
     }
     imagery_runtime = dict(config.get("imagery_runtime") or {})
     if flat_projection and imagery_runtime.get("provider_id"):
-        selected = imagery_provider(str(imagery_runtime["provider_id"]))
-        lod = choose_zoom(selected, fitted_framing, int(map_size[0]))
-        shot_plan = dict((imagery_runtime.get("plans") or {}).get(shot["id"]) or {})
-        render_zoom = int(shot_plan.get("render_zoom", lod["actual_zoom"]))
-        if lod["overzoom"]:
-            raise RuntimeError(
-                f"satellite overzoom blocked in {shot['id']}: camera {lod['camera_gsd']}m/px, "
-                f"source {lod['source_resolution']}m/px"
-            )
-        tile_view = render_cached_viewport(
-            selected, fitted_framing, render_zoom,
-            (int(map_size[0]), int(map_size[1])), Path(imagery_runtime["cache_root"]),
+        map_spec, tile_lod = _inject_tile_viewport(
+            map_spec, imagery_runtime, shot["id"], fitted_framing,
+            (int(map_size[0]), int(map_size[1])),
         )
-        map_spec.update({
-            "raster_image": tile_view,
-            "raster_path": "",
-            "provenance": {
-                "source_url": imagery_runtime.get("metadata_url"),
-                "credit_line": imagery_runtime.get("attribution"),
-                "sha256": "tile-readiness-barrier-verified",
-            },
-            "attribution": imagery_runtime.get("attribution"),
-        })
     image, report = render_map(map_spec)
     if projection == "globe":
         report["globe_radius"] = round(globe_radius, 5)
@@ -387,8 +432,13 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
                 "territory_spreads": spreads,
                 "military_assets": military_assets,
             })
+            if imagery_runtime.get("provider_id"):
+                flat_spec, tile_lod = _inject_tile_viewport(
+                    flat_spec, imagery_runtime, shot["id"], flat_spec["framing"],
+                    (int(map_size[0]), int(map_size[1])),
+                )
             flat_image, flat_report = render_map(flat_spec)
-            image = Image.blend(image.convert("RGB"), flat_image.convert("RGB"), transition_t)
+            image = _projection_wipe(image, flat_image, transition_t)
             report["globe_to_map"] = {
                 "progress_t": round(transition_t, 4),
                 "target_projection": flat_report["projection"],
@@ -402,6 +452,9 @@ def render_war_map_layer(timeline: dict, folder: Path, shot: dict, progress: flo
                             else asset_record.get("role"))
     report["asset_sha256_verified"] = not bool(imagery_runtime.get("provider_id"))
     report["imagery_provider"] = imagery_runtime.get("provider_id", "nasa_bmng_legacy")
+    if "tile_lod" in locals():
+        report["tile_lod"] = tile_lod
+        report["satellite_source_manifest"] = "assets/satellite/source_manifest.json"
     report["provenance_manifest"] = str(provenance_path)
     report["shot_id"] = shot["id"]
     report["local_progress"] = round(progress, 4)

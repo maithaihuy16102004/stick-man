@@ -1,0 +1,67 @@
+{
+  "schema": "vebay.corridor-gazetteer.v1",
+  "dataset": "VEBAY Verified Geographic Corridor Gazetteer (WGS84)",
+  "license": "Public domain",
+  "reference_datasets": [
+    "Natural Earth Vector 1:10m v5.1.2 (Public domain)",
+    "GEBCO / IHO Sea Names Reference (WGS84)"
+  ],
+  "corridors": [
+    {
+      "keywords": ["mariana", "challenger", "tàu lặn"],
+      "points": [[142.12, 11.3], [142.25, 11.38], [142.4, 11.48], [142.58, 11.6]]
+    },
+    {
+      "keywords": ["kourou", "tên lửa", "bệ phóng"],
+      "points": [[-52.77, 5.23], [-48.5, 5.45], [-43.0, 5.75], [-37.5, 6.1]]
+    },
+    {
+      "keywords": ["mercator", "greenland", "laea", "úc"],
+      "points": [[-42.0, 72.0], [0.0, 50.0], [75.0, 12.0], [133.8, -25.2]]
+    },
+    {
+      "keywords": ["nile", "sahara", "khartoum", "hợp lưu"],
+      "points": [[32.55, 15.6], [32.89, 24.09], [31.23, 30.04], [30.8, 31.3]]
+    },
+    {
+      "keywords": ["samoa", "đổi ngày", "dateline", "tonga"],
+      "points": [[-172.1, -13.85], [-175.0, -14.0], [-179.95, -14.2], [179.4, -14.3], [177.9, -14.1]]
+    },
+    {
+      "keywords": ["iceland", "reykjavik", "tách mảng", "kiến tạo"],
+      "points": [[-22.7, 63.88], [-21.12, 64.26], [-19.45, 64.68], [-17.5, 65.25]]
+    },
+    {
+      "keywords": ["point nemo", "nemo", "iss", "trạm vũ trụ"],
+      "points": [[-123.39, -48.88], [-121.0, -45.5], [-118.2, -41.8], [-114.5, -37.2]]
+    },
+    {
+      "keywords": ["shinkansen", "tokaido", "osaka", "núi phú sĩ"],
+      "points": [[139.767, 35.681], [139.16, 35.25], [138.39, 34.97], [136.88, 35.17], [135.76, 34.98], [135.5, 34.73]]
+    },
+    {
+      "keywords": ["suez", "kênh đào suez", "hảo vọng"],
+      "points": [[32.31, 31.26], [32.34, 30.82], [32.38, 30.42], [32.56, 29.96]]
+    },
+    {
+      "keywords": ["panama", "gatun", "miraflores"],
+      "points": [[-79.92, 9.37], [-79.82, 9.2], [-79.68, 9.05], [-79.55, 8.92]]
+    },
+    {
+      "keywords": ["gibraltar", "ma-rốc", "ma rốc", "morocco", "tây ban nha"],
+      "points": [[-6.1, 35.92], [-5.75, 35.96], [-5.42, 35.98], [-5.12, 36.04]]
+    },
+    {
+      "keywords": ["bắc cực", "arctic", "polar", "london", "tokyo", "vòng cung lớn"],
+      "points": [[139.77, 35.68], [155.0, 62.0], [170.0, 78.0], [20.0, 76.0], [-0.12, 51.5]]
+    },
+    {
+      "keywords": ["cái mép", "vũng tàu", "việt nam", "hải phòng", "biển đông"],
+      "points": [[107.03, 10.5], [111.5, 14.2], [118.2, 20.4], [129.0, 28.0], [139.75, 35.45]]
+    },
+    {
+      "keywords": ["malacca", "singapore", "phillip"],
+      "points": [[100.3, 4.2], [102.2, 2.3], [103.65, 1.15], [103.95, 1.18]]
+    }
+  ]
+}

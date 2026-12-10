@@ -1,0 +1,37 @@
+{
+  "schema": "vebay.cinematic-earth-story.v1",
+  "target": {
+    "name": "Na Uy",
+    "natural_earth_admin": "Norway",
+    "iso_a3": "NOR",
+    "longitude": 10.4,
+    "latitude": 64.4,
+    "regional_range_m": 3100000,
+    "flag_asset": "/assets/flag_norway.svg",
+    "flag_source": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
+  },
+  "route": {
+    "title": "OSLO → TROMSØ",
+    "semantic": "civil_demo_route",
+    "fact_status": "SCHEMATIC_DEMO",
+    "source_note": "Endpoint coordinates are illustrative city anchors; not a claimed transport track.",
+    "start": {"name": "Oslo", "longitude": 10.7522, "latitude": 59.9139},
+    "end": {"name": "Tromsø", "longitude": 18.9553, "latitude": 69.6492}
+  },
+  "timeline": {
+    "spin_end": 0.24,
+    "fly_end": 0.61,
+    "border_start": 0.54,
+    "border_end": 0.73,
+    "card_start": 0.61,
+    "route_start": 0.72,
+    "route_end": 0.96
+  },
+  "style": {
+    "border_simplify_degrees": 0.12,
+    "border": "#ffd34f",
+    "country_fill": "#126fbe",
+    "route": "#fff2b8",
+    "route_glow": "#ffb52e"
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "tool": "Templates",
+  "groups": [
+    {
+      "index": 0,
+      "nhom": "pc",
+      "text": "Hoạt hình hiện đại\n                Thẻ số liệu tối đếm số theo biểu đồ · trang báo nghiêng đẩy vào có bút dạ vàng\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 1,
+      "nhom": "cuon",
+      "text": "Cuốn Số, Ngày, Tháng\n                Cột số / thứ / tháng cuốn lên như công-tơ-mét, mép trên dưới mờ dần\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 2,
+      "nhom": "ls",
+      "text": "Dòng thời gian lịch sử\n                Giấy cũ, mốc năm in mòn, ảnh tư liệu ngả nâu — dựng video lịch sử, phóng sự\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 3,
+      "nhom": "tien",
+      "text": "Mưa tiền\n                Tờ bạc rơi lả tả khắp khung, vừa rơi vừa lật như tiền thật\n                4 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 4,
+      "nhom": "cmt",
+      "text": "Comment pop up\n                Bình luận TikTok · Facebook · YouTube bật lên lần lượt khắp khung\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 5,
+      "nhom": "cta",
+      "text": "Nút website\n                Nút bóng kiểu website, chuột trượt vào rồi bấm — kêu một tiếng click\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 6,
+      "nhom": "baotn",
+      "text": "Báo liên tiếp\n                Hàng loạt mặt báo nhảy qua, tờ nào cũng có từ khoá tô vàng\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 7,
+      "nhom": "baonb",
+      "text": "Báo nổi bật\n                Tờ báo đổi liên tục, cụm chữ của bạn đứng yên giữa khung\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 8,
+      "nhom": "fb",
+      "text": "Theo dõi trang Facebook\n                Đầu trang nền tối, chuột bấm nút Theo dõi\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 9,
+      "nhom": "tdtt",
+      "text": "Theo dõi TikTok\n                Avatar tròn + nút dấu cộng, chuột bấm là thành dấu tích\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 10,
+      "nhom": "sub",
+      "text": "Thẻ đăng ký kênh\n                Thẻ trắng: ảnh đại diện, tên kênh, nút Đăng ký đỏ — chuột bấm vào\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 11,
+      "nhom": "gg",
+      "text": "Ô tìm kiếm Google\n                Gõ từ khoá, chuột bấm Tìm kiếm rồi thu nhỏ biến mất\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 12,
+      "nhom": "nk",
+      "text": "Nhân khẩu — hình người\n                Tỉ lệ dân cư, cơ cấu khách hàng\n                4 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 13,
+      "nhom": "ios",
+      "text": "Thông báo iOS gọn\n                Chỉ mỗi thẻ, không có điện thoại\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 14,
+      "nhom": "thongbao",
+      "text": "Thông báo điện thoại\n                Thẻ báo hiện trên màn khoá\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 15,
+      "nhom": "chat",
+      "text": "Khung chat điện thoại\n                Hội thoại hiện dần từng câu\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 16,
+      "nhom": "ig",
+      "text": "Trang cá nhân Instagram\n                Hồ sơ, số liệu, nút theo dõi\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 17,
+      "nhom": "tt",
+      "text": "Trang cá nhân TikTok\n                Hồ sơ giữa khung, tick xanh\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 18,
+      "nhom": "yt",
+      "text": "Kênh YouTube\n                Ảnh bìa, nút đăng ký\n\n                Chỉnh sửa ↓"
+    }
+  ],
+  "sub_variants": {
+    "baonb": [
+      {
+        "ma": "baonb_vi",
+        "text": "Tiếng ViệtNội dung báo tiếng Việt"
+      },
+      {
+        "ma": "baonb_en",
+        "text": "EnglishNội dung báo tiếng Anh"
+      }
+    ],
+    "baotn": [
+      {
+        "ma": "baotn_vi",
+        "text": "Tiếng ViệtMăng-sét, tít, sa-pô tiếng Việt"
+      },
+      {
+        "ma": "baotn_en",
+        "text": "Tiếng AnhMăng-sét, tít, sa-pô tiếng Anh"
+      }
+    ],
+    "cmt": [
+      {
+        "ma": "cmt_tiktok",
+        "text": "TikTokBong bóng trắng có đuôi, dòng “Trả lời @tên”"
+      },
+      {
+        "ma": "cmt_facebook",
+        "text": "FacebookBong bóng xám bo tròn, avatar đứng ngoài"
+      },
+      {
+        "ma": "cmt_youtube",
+        "text": "YouTubeThẻ trắng, có hàng “Thích · Trả lời”"
+      }
+    ],
+    "cta": [
+      {
+        "ma": "cta_search_vang",
+        "text": "Nút website vàngNút bóng kim loại, chỉ mỗi cái nút"
+      },
+      {
+        "ma": "cta_search_bac",
+        "text": "Nút website bạcBản bạc của nút bóng"
+      },
+      {
+        "ma": "cta_search_den",
+        "text": "Nút website đenBản than chì của nút bóng"
+      }
+    ],
+    "cuon": [
+      {
+        "ma": "cuon_so",
+        "text": "SốCuốn số từ mốc đầu tới mốc cuối — đúng như clip mẫu"
+      },
+      {
+        "ma": "cuon_thu",
+        "text": "Thứ trong tuầnThứ Hai → Chủ Nhật, có bản tiếng Anh"
+      },
+      {
+        "ma": "cuon_thang",
+        "text": "ThángTháng 1 → Tháng 12, có bản tiếng Anh"
+      }
+    ],
+    "fb": [
+      {
+        "ma": "fb_trang",
+        "text": "Đầy đủTên, người theo dõi, mô tả, liên kết"
+      },
+      {
+        "ma": "fb_gon",
+        "text": "GọnChỉ tên, người theo dõi và nút Theo dõi"
+      }
+    ],
+    "ls": [
+      {
+        "ma": "ls_moc",
+        "text": "Mốc nămMốc năm to in mòn trên trang sách, có vòng bút dạ vàng khoanh quanh"
+      },
+      {
+        "ma": "ls_anh",
+        "text": "Ảnh tư liệuẢnh hoặc video của bạn ngả nâu phủ kín khung, chú thích chữ hoa ở góc dưới"
+      },
+      {
+        "ma": "ls_hoso",
+        "text": "Hồ sơ lưu trữTờ hồ sơ: tiêu đề, mốc ngày, đoạn mô tả và ảnh/video dán bên phải"
+      }
+    ],
+    "pc": [
+      {
+        "ma": "pc_so",
+        "text": "Thẻ số liệu tốiCon số rất to đếm lên theo đường biểu đồ vẽ dần, đoạn sau mốc sự kiện vọt lên màu cam"
+      },
+      {
+        "ma": "pc_bao",
+        "text": "Trang báo đẩy vàoTrang báo nghiêng đẩy vào trên nền khảm tối, bút dạ vàng quét qua một câu"
+      }
+    ],
+    "tdtt": [
+      {
+        "ma": "tdtt_ten",
+        "text": "Có tên ở dướiAvatar, nút cộng, tên hiện bên dưới"
+      },
+      {
+        "ma": "tdtt_tron",
+        "text": "Chỉ avatarĐúng như video mẫu, không có chữ"
+      }
+    ],
+    "tien": [
+      {
+        "ma": "tien_usd",
+        "text": "Đô la MỹTờ 100 USD xanh xám, như clip mẫu"
+      },
+      {
+        "ma": "tien_vnd",
+        "text": "Tiền ViệtTờ 500.000đ polymer xanh ngọc"
+      },
+      {
+        "ma": "tien_tron",
+        "text": "Trộn cả haiNửa đô la nửa tiền Việt, rơi lẫn nhau"
+      },
+      {
+        "ma": "tien_bung",
+        "text": "Bung ra từ một điểmTiền nổ bung ra từ giữa khung rồi rơi xuống — dời được điểm nổ"
+      }
+    ]
+  },
+  "total_live": 19,
+  "allowed_non_human_count": 18,
+  "blocked_human_groups": [
+    "nk"
+  ],
+  "allowed_groups": [
+    {
+      "index": 0,
+      "nhom": "pc",
+      "text": "Hoạt hình hiện đại\n                Thẻ số liệu tối đếm số theo biểu đồ · trang báo nghiêng đẩy vào có bút dạ vàng\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 1,
+      "nhom": "cuon",
+      "text": "Cuốn Số, Ngày, Tháng\n                Cột số / thứ / tháng cuốn lên như công-tơ-mét, mép trên dưới mờ dần\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 2,
+      "nhom": "ls",
+      "text": "Dòng thời gian lịch sử\n                Giấy cũ, mốc năm in mòn, ảnh tư liệu ngả nâu — dựng video lịch sử, phóng sự\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 3,
+      "nhom": "tien",
+      "text": "Mưa tiền\n                Tờ bạc rơi lả tả khắp khung, vừa rơi vừa lật như tiền thật\n                4 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 4,
+      "nhom": "cmt",
+      "text": "Comment pop up\n                Bình luận TikTok · Facebook · YouTube bật lên lần lượt khắp khung\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 5,
+      "nhom": "cta",
+      "text": "Nút website\n                Nút bóng kiểu website, chuột trượt vào rồi bấm — kêu một tiếng click\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 6,
+      "nhom": "baotn",
+      "text": "Báo liên tiếp\n                Hàng loạt mặt báo nhảy qua, tờ nào cũng có từ khoá tô vàng\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 7,
+      "nhom": "baonb",
+      "text": "Báo nổi bật\n                Tờ báo đổi liên tục, cụm chữ của bạn đứng yên giữa khung\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 8,
+      "nhom": "fb",
+      "text": "Theo dõi trang Facebook\n                Đầu trang nền tối, chuột bấm nút Theo dõi\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 9,
+      "nhom": "tdtt",
+      "text": "Theo dõi TikTok\n                Avatar tròn + nút dấu cộng, chuột bấm là thành dấu tích\n                2 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 10,
+      "nhom": "sub",
+      "text": "Thẻ đăng ký kênh\n                Thẻ trắng: ảnh đại diện, tên kênh, nút Đăng ký đỏ — chuột bấm vào\n                3 kiểu ▾\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 11,
+      "nhom": "gg",
+      "text": "Ô tìm kiếm Google\n                Gõ từ khoá, chuột bấm Tìm kiếm rồi thu nhỏ biến mất\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 13,
+      "nhom": "ios",
+      "text": "Thông báo iOS gọn\n                Chỉ mỗi thẻ, không có điện thoại\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 14,
+      "nhom": "thongbao",
+      "text": "Thông báo điện thoại\n                Thẻ báo hiện trên màn khoá\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 15,
+      "nhom": "chat",
+      "text": "Khung chat điện thoại\n                Hội thoại hiện dần từng câu\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 16,
+      "nhom": "ig",
+      "text": "Trang cá nhân Instagram\n                Hồ sơ, số liệu, nút theo dõi\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 17,
+      "nhom": "tt",
+      "text": "Trang cá nhân TikTok\n                Hồ sơ giữa khung, tick xanh\n\n                Chỉnh sửa ↓"
+    },
+    {
+      "index": 18,
+      "nhom": "yt",
+      "text": "Kênh YouTube\n                Ảnh bìa, nút đăng ký\n\n                Chỉnh sửa ↓"
+    }
+  ]
+}

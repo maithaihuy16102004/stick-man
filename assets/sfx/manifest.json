@@ -1,0 +1,255 @@
+{
+  "schema": "vebay.sfx-library.v1",
+  "version": 8,
+  "sample_rate": 48000,
+  "items": [
+    {
+      "id": "whoosh",
+      "file": "whoosh.wav",
+      "role": "transition",
+      "sample_rate": 48000,
+      "duration_seconds": 0.42,
+      "sha256": "883c1bbf27b1dc908760160afb586a3a63f008ed0baf6c7f6738232b0434a14e"
+    },
+    {
+      "id": "pop",
+      "file": "pop.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.14,
+      "sha256": "80947babf18dae2900a8d119bdcfd72bc4b611cdcd338c37bd5f22744649bfaa"
+    },
+    {
+      "id": "tick",
+      "file": "tick.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.075,
+      "sha256": "ea73aa21dabc770ded9df24532f0851c870d0affa84d7b97370c59a38607aff5"
+    },
+    {
+      "id": "bass_drop",
+      "file": "bass_drop.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.65,
+      "sha256": "d9fc76d0ee1561c03118f2d80763eadf536432547562ecea1d74b014c2fee018"
+    },
+    {
+      "id": "riser",
+      "file": "riser.wav",
+      "role": "transition",
+      "sample_rate": 48000,
+      "duration_seconds": 0.92,
+      "sha256": "051daf9b8848cce81e1f005aa90cdd2a6986f1deb3688954e6a214e6752c2368"
+    },
+    {
+      "id": "hit",
+      "file": "hit.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.32,
+      "sha256": "69c6135f57a7ecff752a96235aff085f1a4e70e5f1c23b443ea0b2e89567d3f7"
+    },
+    {
+      "id": "route_trace",
+      "file": "route_trace.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.48,
+      "sha256": "87fd639171856060b40c1f84d2513a1bd4b113553226cd3a5ee1eb136b007141"
+    },
+    {
+      "id": "location_ping",
+      "file": "location_ping.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.28,
+      "sha256": "94d448c84bb1682dd64d2bc89950257e313671170c22b0adaf6906b391ad586e"
+    },
+    {
+      "id": "water_flow",
+      "file": "water_flow.wav",
+      "role": "ambience",
+      "sample_rate": 48000,
+      "duration_seconds": 2.4,
+      "sha256": "59b2a85c9385b6212d02896faeb6dfb7a1af564bd9c17bdc100897874aced8ea"
+    },
+    {
+      "id": "gate_mech",
+      "file": "gate_mech.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.75,
+      "sha256": "8155bcfae2a56b65c5df607adc1b9f41ebe4bfaaac62242925d31a8c0517a62a"
+    },
+    {
+      "id": "train_pass",
+      "file": "train_pass.wav",
+      "role": "movement_bed",
+      "sample_rate": 48000,
+      "duration_seconds": 1.65,
+      "sha256": "c4c85a106e146bd24dc8421c9ad9b070aea0317311bd2b7f4cdbb8ecbf84b892"
+    },
+    {
+      "id": "ship_wake",
+      "file": "ship_wake.wav",
+      "role": "ambience",
+      "sample_rate": 48000,
+      "duration_seconds": 2.6,
+      "sha256": "1687825adc9d1bad9b080d45fa1bdc81731986da95a4bf621b5d85956a0c3ed0"
+    },
+    {
+      "id": "aircraft_hum",
+      "file": "aircraft_hum.wav",
+      "role": "ambience",
+      "sample_rate": 48000,
+      "duration_seconds": 2.4,
+      "sha256": "378e5fe8df5509880a72a72926bdb80ab827e49fbb3cb3ffa4d59b89f53bfc33"
+    },
+    {
+      "id": "wind_sweep",
+      "file": "wind_sweep.wav",
+      "role": "ambience",
+      "sample_rate": 48000,
+      "duration_seconds": 2.2,
+      "sha256": "62d74cead60218c572e3e3ba13ab4409f1e49f99802c63632e6479cd5b6c5c9e"
+    },
+    {
+      "id": "comic_pop",
+      "file": "comic_pop.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.22,
+      "sha256": "99b1e1cdcc836e1590cf77bf04e412b02eff2608550b668d3e916459c7aaf235"
+    },
+    {
+      "id": "soft_pop",
+      "file": "soft_pop.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.16,
+      "sha256": "4cd789f194c0fc6ecc762437cec1415282608a23620adbcd5fbd4b3fc9e6b47d"
+    },
+    {
+      "id": "marimba_accent",
+      "file": "marimba_accent.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.38,
+      "sha256": "60c584205632c9c6a58497c00a219b12efd177488c98110fba721e09b27813dc"
+    },
+    {
+      "id": "water_plop",
+      "file": "water_plop.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.24,
+      "sha256": "163f4c2dfd0188bbb39c97718a32dbe32195a6e9c67c41a592539cd0c0f5eb25"
+    },
+    {
+      "id": "tiny_chime",
+      "file": "tiny_chime.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.34,
+      "sha256": "2fa52c4895c2b5fbb4f38a3ad8a2fb9216b15a13d765240823a12a35b66f756d"
+    },
+    {
+      "id": "soft_swoosh",
+      "file": "soft_swoosh.wav",
+      "role": "transition",
+      "sample_rate": 48000,
+      "duration_seconds": 0.32,
+      "sha256": "f4c09ea7dc57f10473fb1b46f9c3b14f12d3d0cb4281204d4e889ff497c79b5b"
+    },
+    {
+      "id": "cloth_anticipation",
+      "file": "cloth_anticipation.wav",
+      "role": "transition",
+      "sample_rate": 48000,
+      "duration_seconds": 0.18,
+      "sha256": "16b64030c1bc7f665b60f8af193d49e24a63cba0e1105e7ce67ea1f186525c77"
+    },
+    {
+      "id": "wood_pop",
+      "file": "wood_pop.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.12,
+      "sha256": "3e9fa2131908da8488d944782ad9f860d5b2b69f508cef9e9b8ab4bbcb555990"
+    },
+    {
+      "id": "metal_latch",
+      "file": "metal_latch.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.2,
+      "sha256": "df7c03685e68b7a8d6467433d47b5be24907dd8bb3fcb7cd8de59cd884112a21"
+    },
+    {
+      "id": "scissors_snip",
+      "file": "scissors_snip.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.16,
+      "sha256": "3bf6270034a61811faaf0c5b4cee21cb538a3c8cf736bf4564673e9b975dc699"
+    },
+    {
+      "id": "comic_boing_soft",
+      "file": "comic_boing_soft.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.28,
+      "sha256": "bfd8758d3d6ad8b73b7d959339e222ff12d03060ee723a01e96610b21fdbbec4"
+    },
+    {
+      "id": "breath_swell",
+      "file": "breath_swell.wav",
+      "role": "transition",
+      "sample_rate": 48000,
+      "duration_seconds": 0.26,
+      "sha256": "a9e06aa8841b08de63b33fe7dc1fb101b8c18396ea6a7858f132433d2718b71b"
+    },
+    {
+      "id": "sub_boom",
+      "file": "sub_boom.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.56,
+      "sha256": "031f83328622766bb9a591f0dee584945316a934398e93b106aef9f0fdd00163"
+    },
+    {
+      "id": "ui_tick",
+      "file": "ui_tick.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.065,
+      "sha256": "18843c461c4d6013b77665d214aa1a2e60ae560b5aed40cbfa806167317dff2f"
+    },
+    {
+      "id": "ping",
+      "file": "ping.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.28,
+      "sha256": "eb0ee9c9ab11b9f92c7ca6bc7a8b7834faa6e350659e77255f572c93e8e57938"
+    },
+    {
+      "id": "sub_hit",
+      "file": "sub_hit.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.42,
+      "sha256": "126b8e95d86750b3c008b10fdbbdcbb8baef557ce4404e82a70b2afc0777c832"
+    },
+    {
+      "id": "radar_ping",
+      "file": "radar_ping.wav",
+      "role": "foreground_accent",
+      "sample_rate": 48000,
+      "duration_seconds": 0.36,
+      "sha256": "11cbe1ae4f769897c22343f69a94023d418f332cf57f892f632c7a5994182ea4"
+    }
+  ]
+}

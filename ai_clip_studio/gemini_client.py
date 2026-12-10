@@ -13,9 +13,8 @@ material. Credential resolution order for generate_json():
    ``~/workspace/custom-connectors/custom.gemini/bin/gemini.py`` and
    is overridable via the constructor (unit tests inject a fake
    helper returning canned JSON -- no live calls in the test suite).
-3. The ``GEMINI_API_KEY`` environment variable, if set (the Windows
-   path). Reading a user-set env var is allowed; this module never
-   writes one.
+3. The process-local ``GEMINI_API_KEY`` / ``GEMINI_API_KEYS`` key ring
+   (the Windows path). Keys are tried in order and never logged.
 4. Otherwise ``NoGeminiAvailable`` is raised; the planner catches it
    and falls back with a label.
 
@@ -58,6 +57,57 @@ class NoGeminiAvailable(GeminiError):
 
 class RateLimitedError(GeminiError):
     """HTTP 429. Callers must NOT retry; fall back and surface it."""
+
+
+def _split_key_ring(value: str) -> list[str]:
+    """Parse a JSON array or comma/newline-delimited process-local key ring."""
+    value = str(value or "").strip()
+    if not value:
+        return []
+    if value.startswith("["):
+        try:
+            decoded = json.loads(value)
+        except json.JSONDecodeError:
+            decoded = []
+        if isinstance(decoded, list):
+            return [str(item).strip() for item in decoded if str(item).strip()]
+    return [item.strip() for item in value.replace("\r", "\n").replace(",", "\n").split("\n")
+            if item.strip()]
+
+
+def api_key_ring(explicit: str | None = None) -> list[str]:
+    """Return ordered unique keys without exposing any key material."""
+    candidates: list[str] = []
+    if explicit:
+        candidates.append(str(explicit).strip())
+    candidates.append(os.environ.get("GEMINI_API_KEY", "").strip())
+    candidates.extend(_split_key_ring(os.environ.get("GEMINI_API_KEYS", "")))
+    return list(dict.fromkeys(item for item in candidates if item))
+
+
+def request_json_with_key_ring(url: str, *, data: bytes | None = None,
+                               timeout: int = REQUEST_TIMEOUT,
+                               method: str | None = None,
+                               headers: dict | None = None,
+                               explicit_key: str | None = None) -> tuple[dict, int]:
+    """Make one JSON request while rotating credentials; return payload and slot."""
+    keys = api_key_ring(explicit_key)
+    if not keys:
+        raise NoGeminiAvailable("no Gemini API key configured")
+    failures: list[str] = []
+    for index, key in enumerate(keys, start=1):
+        request_headers = dict(headers or {})
+        request_headers["x-goog-api-key"] = key
+        request = urllib.request.Request(url, data=data, headers=request_headers,
+                                         method=method)
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8")), index
+        except urllib.error.HTTPError as exc:
+            failures.append(f"key_{index}=HTTP_{exc.code}")
+        except (urllib.error.URLError, TimeoutError):
+            failures.append(f"key_{index}=transport")
+    raise GeminiError(f"Gemini request exhausted {len(keys)} key(s): " + ", ".join(failures))
 
 
 def _parse_response(payload, model: str) -> tuple[str, dict]:
@@ -113,8 +163,7 @@ class GeminiClient:
 
     def available(self) -> bool:
         """True when some credential path exists (no network call)."""
-        return bool(self._api_key) or self.helper_available() \
-            or bool(os.environ.get("GEMINI_API_KEY"))
+        return bool(api_key_ring(self._api_key)) or self.helper_available()
 
     # -- main entry ---------------------------------------------------
 
@@ -128,19 +177,16 @@ class GeminiClient:
         Raises NoGeminiAvailable, RateLimitedError, or GeminiError.
         """
         effective_timeout = self.timeout if timeout is None else timeout
-        if self._api_key:
+        keys = api_key_ring(self._api_key)
+        if keys:
             return self._generate_direct(
-                prompt, model, self._api_key, max_tokens, effective_timeout, attempts)
+                prompt, model, keys, max_tokens, effective_timeout, attempts)
         if self.helper_available():
             return self._generate_via_helper(
                 prompt, model, max_tokens, effective_timeout)
         if self._helper_explicit:
             raise GeminiError(
                 f"Gemini helper not found at {self._helper_path}")
-        env_key = os.environ.get("GEMINI_API_KEY", "")
-        if env_key:
-            return self._generate_direct(
-                prompt, model, env_key, max_tokens, effective_timeout, attempts)
         raise NoGeminiAvailable(
             "no Gemini credential: no explicit key, no connector "
             f"helper at {self._helper_path}, GEMINI_API_KEY not set")
@@ -156,8 +202,8 @@ class GeminiClient:
         cannot appear because only ``declarations`` are sent and every call is
         dispatched through the supplied allow-listed executor.
         """
-        key = self._api_key or os.environ.get("GEMINI_API_KEY", "")
-        if not key:
+        keys = api_key_ring(self._api_key)
+        if not keys:
             raise NoGeminiAvailable("direct API key required for Gemini function calling")
         effective_timeout = self.timeout if timeout is None else timeout
         url = f"{GEMINI_API_URL}/{model}:generateContent"
@@ -175,27 +221,34 @@ class GeminiClient:
                     "generationConfig": config}
             encoded = json.dumps(body).encode("utf-8")
             payload = None
-            for attempt in (1, 2):
-                request = urllib.request.Request(url, data=encoded,
-                                                 headers={"Content-Type": "application/json",
-                                                          "x-goog-api-key": key}, method="POST")
-                try:
-                    with urllib.request.urlopen(request, timeout=effective_timeout) as response:
-                        payload = json.loads(response.read().decode("utf-8"))
+            failures: list[str] = []
+            for key_index, key in enumerate(keys, start=1):
+                for attempt in (1, 2):
+                    request = urllib.request.Request(url, data=encoded,
+                                                     headers={"Content-Type": "application/json",
+                                                              "x-goog-api-key": key}, method="POST")
+                    try:
+                        with urllib.request.urlopen(request, timeout=effective_timeout) as response:
+                            payload = json.loads(response.read().decode("utf-8"))
+                        break
+                    except urllib.error.HTTPError as exc:
+                        failures.append(f"key_{key_index}=HTTP_{exc.code}")
+                        if exc.code in {429, 503} and attempt == 1:
+                            time.sleep(2)
+                            continue
+                        break
+                    except (urllib.error.URLError, TimeoutError):
+                        failures.append(f"key_{key_index}=transport")
+                        if attempt == 1:
+                            time.sleep(2)
+                            continue
+                        break
+                if payload is not None:
                     break
-                except urllib.error.HTTPError as exc:
-                    detail = exc.read().decode("utf-8", "replace")[:500]
-                    if exc.code in {429, 503} and attempt == 1:
-                        time.sleep(2)
-                        continue
-                    raise GeminiError(f"Gemini function calling HTTP {exc.code}: {detail}") from exc
-                except (urllib.error.URLError, TimeoutError) as exc:
-                    if attempt == 1:
-                        time.sleep(2)
-                        continue
-                    raise GeminiError(f"Gemini function calling transport failed: {exc}") from exc
             if payload is None:
-                raise GeminiError(f"Gemini {model} function calling returned no payload")
+                raise GeminiError(
+                    f"Gemini {model} function calling exhausted {len(keys)} key(s): "
+                    + ", ".join(failures[-len(keys):]))
             candidates = payload.get("candidates") or []
             if not candidates:
                 raise GeminiError(f"Gemini {model} function loop returned no candidates")
@@ -225,9 +278,8 @@ class GeminiClient:
 
     # -- transports ---------------------------------------------------
 
-    def _generate_direct(self, prompt: str, model: str, api_key: str,
+    def _generate_direct(self, prompt: str, model: str, api_keys: list[str],
                          max_tokens: int, timeout: int, attempts: int = 2):
-        url = f"{GEMINI_API_URL}/{model}:generateContent"
         body = json.dumps({
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
@@ -236,37 +288,51 @@ class GeminiClient:
                 "responseMimeType": "application/json",
             },
         }).encode("utf-8")
+        models_to_try = [model]
+        if model in FALLBACK_MODELS or model == DEFAULT_MODEL:
+            for fallback in FALLBACK_MODELS:
+                if fallback not in models_to_try:
+                    models_to_try.append(fallback)
         last_error = ""
         attempts = max(1, min(2, int(attempts)))
-        for attempt in range(1, attempts + 1):
-            req = urllib.request.Request(
-                url, data=body,
-                headers={"Content-Type": "application/json",
-                         "x-goog-api-key": api_key},
-                method="POST")
-            try:
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-            except urllib.error.HTTPError as exc:
-                detail = exc.read().decode("utf-8", "replace")[:300]
-                if exc.code == 429:
-                    raise RateLimitedError(
-                        f"Gemini API HTTP 429 (model {model}): {detail}"
-                    ) from exc
-                last_error = f"Gemini API HTTP {exc.code}: {detail}"
-                if exc.code == 503 and attempt < attempts:
-                    time.sleep(5)
-                    continue
-                raise GeminiError(last_error) from exc
-            except (urllib.error.URLError, TimeoutError) as exc:
-                last_error = f"Gemini API unreachable: {exc}"
-                if attempt < attempts:
-                    time.sleep(2)
-                    continue
-                raise GeminiError(last_error) from exc
-            text, usage = _parse_response(payload, model)
-            return text, usage, model
-        raise GeminiError(last_error or f"Gemini {model} call failed")
+        key_failures: list[str] = []
+        for idx, candidate_model in enumerate(models_to_try):
+            url = f"{GEMINI_API_URL}/{candidate_model}:generateContent"
+            has_fallback = idx + 1 < len(models_to_try)
+            for key_index, api_key in enumerate(api_keys, start=1):
+                for attempt in range(1, attempts + 1):
+                    req = urllib.request.Request(
+                        url, data=body,
+                        headers={"Content-Type": "application/json",
+                                 "x-goog-api-key": api_key},
+                        method="POST")
+                    try:
+                        with urllib.request.urlopen(req, timeout=timeout) as resp:
+                            payload = json.loads(resp.read().decode("utf-8"))
+                    except urllib.error.HTTPError as exc:
+                        key_failures.append(f"{candidate_model}/key_{key_index}=HTTP_{exc.code}")
+                        last_error = f"Gemini API HTTP {exc.code} (model {candidate_model}, key_{key_index})"
+                        if exc.code in {429, 503} and attempt < attempts:
+                            time.sleep(2 if exc.code == 429 else 5)
+                            continue
+                        break
+                    except (urllib.error.URLError, TimeoutError):
+                        key_failures.append(f"{candidate_model}/key_{key_index}=transport")
+                        last_error = f"Gemini API unreachable (model {candidate_model}, key_{key_index})"
+                        if attempt < attempts:
+                            time.sleep(2)
+                            continue
+                        break
+                    text, usage = _parse_response(payload, candidate_model)
+                    usage["credential_slot"] = key_index
+                    return text, usage, candidate_model
+            if has_fallback:
+                continue
+        detail = ", ".join(key_failures[-12:])
+        if key_failures and all("HTTP_429" in item for item in key_failures):
+            raise RateLimitedError(
+                f"Gemini exhausted {len(api_keys)} key(s) and {len(models_to_try)} model(s): {detail}")
+        raise GeminiError((last_error or f"Gemini {model} call failed") + (f"; {detail}" if detail else ""))
 
     def _generate_via_helper(self, prompt: str, model: str,
                              max_tokens: int, timeout: int):

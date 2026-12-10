@@ -6,6 +6,7 @@ import copy
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -41,7 +42,7 @@ from .faceless_qa import audit_artistic_output, audit_faceless_output
 from .production_pipeline import lock_timeline_to_spoken_wav, render
 from .research_agent import execute_asset_research
 from .universal_script_parser import parse_script
-from .vieneu_provider import synthesize_episode
+from .vieneu_provider import synthesize_episode, voice_outputs_current
 
 
 STAGES = (
@@ -118,11 +119,11 @@ class Trace:
 
 def _preview_timeline(timeline: dict[str, Any],
                       required_asset_paths: set[str] | None = None) -> dict[str, Any]:
-    """Create a representative preview from complete, rebased shots.
+    """Create one focused 5–6 second motion-design proof.
 
-    A prefix-only preview hid later researched evidence and repeatedly showed
-    the same map grammar. Select required evidence plus the richest map beat,
-    then add the hook only when the result remains within the preview budget.
+    Long multi-shot previews hid primitive failures behind quantity. Select the
+    beat with the strongest combination of required evidence and map motion,
+    then trim it to the acceptance window before any full-length render.
     """
     source_fps = int(timeline["fps"])
     shots = list(timeline["shots"])
@@ -138,6 +139,14 @@ def _preview_timeline(timeline: dict[str, Any],
     map_terms = {"route", "frontline", "beachhead", "sector", "control", "timeline",
                  "marker", "territory", "supply", "highlight"}
 
+    def route_proof_count(shot: dict[str, Any]) -> int:
+        routes = timeline.get("scene", {}).get("map_layer", {}).get("routes", [])
+        return sum(
+            shot["id"] in (item.get("visible_shots") or [])
+            and bool(item.get("marker_kind") or item.get("head_marker"))
+            for item in routes
+        )
+
     def map_score(shot: dict[str, Any]) -> tuple[int, int]:
         tokens = {token.strip().casefold() for token in
                   str(shot.get("motion_rule", "")).split(",") if token.strip()}
@@ -145,41 +154,172 @@ def _preview_timeline(timeline: dict[str, Any],
         layers = len(shot.get("overlays", []))
         markers = timeline.get("scene", {}).get("map_layer", {}).get("markers", [])
         marker_count = sum(shot["id"] in (item.get("visible_shots") or []) for item in markers)
-        return semantic * 10 + layers + marker_count * 5, -int(shot["start_frame"])
+        return (semantic * 10 + layers + marker_count * 5
+                + route_proof_count(shot) * 25), -int(shot["start_frame"])
 
-    selected_by_id = {shot["id"]: shot for shot in shots if uses_required(shot)}
-    map_candidates = [shot for shot in shots if not uses_required(shot)]
-    if map_candidates:
-        richest = max(map_candidates, key=map_score)
-        selected_by_id[richest["id"]] = richest
-    if not selected_by_id:
-        selected_by_id[shots[0]["id"]] = shots[0]
-    selected = sorted(selected_by_id.values(), key=lambda item: int(item["start_frame"]))
-    current_seconds = sum(duration(shot) for shot in selected)
-    if shots[0]["id"] not in selected_by_id and current_seconds + duration(shots[0]) <= 18:
-        selected = sorted([shots[0], *selected], key=lambda item: int(item["start_frame"]))
-    if sum(duration(shot) for shot in selected) < 5:
+    eligible = [shot for shot in shots if duration(shot) >= 5.0]
+    if not eligible:
         raise ValueError("preview requires at least five seconds of complete shots")
+    # If the production contains a moving route entity, preview that grammar
+    # before approving the full render. A flag/photo-only preview previously
+    # passed while aircraft and ships were invisible in the final video.
+    richest = max(eligible, key=lambda shot: (
+        route_proof_count(shot) > 0,
+        100 if uses_required(shot) else 0,
+        *map_score(shot),
+    ))
+    selected = [richest]
     result = copy.deepcopy(timeline)
-    result["width"], result["height"], result["fps"] = 540, 960, PREVIEW_FPS
+    result["width"], result["height"], result["fps"] = 720, 1280, PREVIEW_FPS
     result["shots"] = copy.deepcopy(selected)
     cursor = 0
     for shot in result["shots"]:
-        frames = max(1, round((shot["end_frame"] - shot["start_frame"]) /
-                              source_fps * PREVIEW_FPS))
+        frames = round(min(6.0, duration(shot)) * PREVIEW_FPS)
         shot["start_frame"], shot["end_frame"] = cursor, cursor + frames
         cursor += frames
     result["total_frames"] = cursor
     result["preview_selection"] = {
-        "strategy": "required_evidence_plus_richest_map_beat",
+        "strategy": "single_5_to_6_second_motion_design_proof",
         "shot_ids": [shot["id"] for shot in result["shots"]],
     }
     # Flat regional crops keep the 21600px master so preview review does not
     # report proxy-upscale blur. Globe sampling uses the verified 5400px proxy.
     result["scene"]["map_layer"]["globe_asset"] = "assets/nasa/world.200401.3x5400x2700.jpg"
-    result["scene"]["map_layer"]["render_size"] = [540, 960]
-    result["delivery_mode"] = f"AI_PREVIEW_540X960_{PREVIEW_FPS}FPS"
+    result["scene"]["map_layer"]["render_size"] = [720, 1280]
+    result["delivery_mode"] = f"AI_PREVIEW_720X1280_{PREVIEW_FPS}FPS"
     return result
+
+
+def _motion_gate_signature(episode: Path) -> str:
+    root = episode.parents[1]
+    digest = hashlib.sha256()
+    for path in (episode / "ai/director_plan.json",
+                 root / "engine/director_animation_compiler.py",
+                 root / "engine/nasa_war_map_layer.py",
+                 root / "engine/overlay_engine.py",
+                 root / "engine/faceless_qa.py"):
+        if not path.is_file():
+            raise FileNotFoundError(f"motion-test gate dependency missing: {path}")
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def _validate_script_animation_contract(compiled: dict, timeline: dict) -> None:
+    """Fail when an explicit SCRIPT.MD motion has no executable visual event."""
+    requirements = {
+        "boundary_reveal": ("border_trace", None),
+        "flag_reveal": ("flag_territory", None),
+        "route_draw": ("route", None),
+        "aircraft_follow_path": ("route", "flight_path"),
+        "ship_follow_path": ("route", "shipping_flow"),
+        # Evidence may be a verified photo popup or a code-native evidence
+        # card/pictogram when the authored script explicitly permits either.
+        # Both remain visible editorial events; neither may degrade to camera.
+        "evidence_popup": (("photo_popup", "data_callout"), None),
+    }
+    failures: list[str] = []
+    events = list(compiled.get("events") or [])
+    for shot in timeline.get("shots") or []:
+        motions = {item.strip().casefold() for item in
+                   str(shot.get("motion_rule", "")).split(",") if item.strip()}
+        for motion in sorted(motions & requirements.keys()):
+            kind, visualization = requirements[motion]
+            kinds = set(kind if isinstance(kind, tuple) else (kind,))
+            matches = [event for event in events
+                       if event.get("shot_id") == shot["id"]
+                       and event.get("kind") in kinds
+                       and event.get("status") in {"COMPILED", "RENDERED"}]
+            if visualization:
+                matches = [event for event in matches
+                           if event.get("payload", {}).get("visualization_type") == visualization]
+            if motion == "evidence_popup":
+                matches = [event for event in matches
+                           if event.get("kind") == "photo_popup"
+                           or event.get("payload", {}).get("role") == "evidence"]
+            if not matches:
+                failures.append(f"{shot['id']}:{motion}")
+    if failures:
+        raise RuntimeError(
+            "script animation contract failed; required visuals were not compiled: "
+            + ", ".join(failures))
+
+
+def _validate_sfx_visual_bindings(compiled: dict, timeline: dict) -> None:
+    """Reject concrete movement/geography sounds without their visible cause.
+
+    Ambience, music and emotional punctuation may support a beat.  Aircraft,
+    ship, route and location sounds are different: viewers must see the exact
+    animation that produces them.  This prevents the historically common
+    failure where an engine/route cue survived while its geometry was skipped.
+    """
+    requirements = {
+        "aircraft_pass_designed": ("route", "flight_path"),
+        "naval_engine_designed": ("route", "shipping_flow"),
+        "tank_rumble_designed": ("route", "ground_movement"),
+        "route_trace": (("route", "border_trace", "frontline"), None),
+        "location_ping": ("marker", None),
+    }
+    rendered = [event for event in (compiled.get("events") or [])
+                if event.get("status") in {"COMPILED", "RENDERED"}]
+    failures: list[str] = []
+    for shot in timeline.get("shots") or []:
+        for cue in shot.get("sfx") or []:
+            requirement = requirements.get(str(cue))
+            if not requirement:
+                continue
+            kind, visualization = requirement
+            kinds = set(kind if isinstance(kind, tuple) else (kind,))
+            matches = [event for event in rendered
+                       if event.get("shot_id") == shot["id"]
+                       and event.get("kind") in kinds]
+            if visualization:
+                matches = [event for event in matches
+                           if event.get("payload", {}).get("visualization_type") == visualization]
+            if not matches:
+                failures.append(f"{shot['id']}:{cue}")
+    if failures:
+        raise RuntimeError(
+            "SFX_VISUAL_BINDING_FAILED: concrete sounds have no rendered visual cause: "
+            + ", ".join(failures))
+
+
+def _write_motion_test_gate(episode: Path, output: Path, faceless: dict[str, Any],
+                            artistic: dict[str, Any]) -> dict[str, Any]:
+    duration = float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=nw=1:nk=1", str(output)],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip())
+    deterministic = all(artistic.get("checks", {}).get(name) for name in (
+        "global_camera_position_continuity", "single_globe_entry",
+        "projection_handoff_has_no_crossfade", "no_internal_or_debug_display_text",
+        "geographic_geometry_is_sourced_or_disclosed",
+    ))
+    passed = (5.0 <= duration <= 6.1 and faceless.get("status") == "PASS" and deterministic)
+    record = {
+        "schema": "vebay.motion-test-gate.v1",
+        "status": "PASS" if passed else "FAIL",
+        "engine_signature": _motion_gate_signature(episode),
+        "preview": output.relative_to(episode).as_posix(),
+        "duration_seconds": duration,
+        "checks": {"duration_5_to_6_seconds": 5.0 <= duration <= 6.1,
+                   "technical_qa": faceless.get("status") == "PASS",
+                   "deterministic_artistic_qa": deterministic},
+        "human_artistic_approval_required_for_release": True,
+    }
+    target = episode / "reports/motion_test_gate.json"
+    target.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+    return record
+
+
+def _require_motion_test_gate(episode: Path) -> dict[str, Any]:
+    path = episode / "reports/motion_test_gate.json"
+    if not path.is_file():
+        raise RuntimeError("MOTION_TEST_REQUIRED: run a 5–6 second AI preview before full render")
+    gate = json.loads(path.read_text(encoding="utf-8"))
+    if gate.get("status") != "PASS" or gate.get("engine_signature") != _motion_gate_signature(episode):
+        raise RuntimeError("MOTION_TEST_REQUIRED: preview gate failed or engine changed; rerun AI preview")
+    return gate
 
 
 def _contact_sheet(video: Path, target: Path, *, sample_fps: float = 1.0) -> None:
@@ -223,16 +363,148 @@ def _asset_usage(episode: Path, timeline: dict[str, Any], output: Path) -> dict[
     return report
 
 
-def _validate_required_asset_schedule(episode: Path, timeline: dict[str, Any]) -> None:
-    """Fail before rendering when researched required media is not on the timeline."""
+def _substitute_unavailable_auxiliary_assets(
+        episode: Path, director: dict[str, Any], research: dict[str, Any]) -> list[str]:
+    """Keep a new script renderable when an optional web image is unavailable.
+
+    A licensed archive image or flag is useful evidence, but a crawler miss is
+    not a valid reason to discard an otherwise sourced map production.  Replace
+    only the missing auxiliary graphic with an explicit map-native treatment.
+    Geographic datasets, satellite imagery and other factual dependencies are
+    never substituted here.
+    """
+    requests = {item["id"]: item for item in director["plan"].get("asset_requests", [])}
+    missing = [item for item in research.get("assets", [])
+               if item.get("status") == "MISSING" and item.get("required")]
+    changes: list[dict[str, Any]] = []
+    blockers: list[str] = []
+    for result in missing:
+        asset_id = str(result.get("id") or "")
+        request = requests.get(asset_id, {})
+        kind = str(request.get("kind") or result.get("kind") or "")
+        if kind not in {"historical_photo", "documentary_photo", "flag"}:
+            blockers.append(asset_id)
+            continue
+        replacement = "territory_fill" if kind == "flag" else "data_callout"
+        replaced = 0
+        for beat in director["plan"].get("beats", []):
+            for graphic in beat.get("graphics", []):
+                if str(graphic.get("asset_id") or "") != asset_id:
+                    continue
+                before = dict(graphic)
+                graphic["kind"] = replacement
+                graphic["asset_id"] = None
+                graphic["presentation"] = "map_layer"
+                graphic["transition_out"] = "none"
+                graphic["style"] = "soft_fill" if replacement == "territory_fill" else "fade"
+                graphic["role"] = "identity" if replacement == "territory_fill" else "evidence"
+                changes.append({"asset_id": asset_id, "beat_id": beat.get("id"),
+                                "reason": result.get("reason", "licensed asset unavailable"),
+                                "before_kind": before.get("kind"), "after_kind": replacement})
+                replaced += 1
+        if not replaced:
+            blockers.append(asset_id)
+            continue
+        request["required"] = False
+        result["required"] = False
+        result["substitution"] = replacement
+    report = {
+        "schema": "vebay.asset-substitution.v1",
+        "policy": "auxiliary-only; no geographic or Gemini fallback",
+        "changes": changes,
+        "blocking_assets": blockers,
+    }
+    target = episode / "reports" / "asset_substitutions.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if changes:
+        director_path = episode / "ai" / "director_plan.json"
+        research_path = episode / "ai" / "research_report.json"
+        director_path.write_text(json.dumps(director, ensure_ascii=False, indent=2), encoding="utf-8")
+        research_path.write_text(json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
+    return blockers
+
+
+def _validate_required_asset_schedule(episode: Path,
+                                      timeline: dict[str, Any]) -> dict[str, Any]:
+    """Repair compiler scheduling gaps, then fail only if no renderer target exists."""
     report_path = episode / "ai" / "research_report.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
     serialized = json.dumps(timeline, ensure_ascii=False)
-    missing = [item["id"] for item in report.get("assets", [])
+    missing = [item for item in report.get("assets", [])
                if item.get("status") == "READY" and item.get("required") and
                str(item.get("path") or "") not in serialized]
-    if missing:
-        raise RuntimeError("required researched assets were not scheduled for rendering: " + ", ".join(missing))
+    if not missing:
+        return timeline
+
+    director = json.loads((episode / "ai" / "director_plan.json").read_text(encoding="utf-8"))
+    requests = {item["id"]: item for item in director["plan"].get("asset_requests", [])}
+    config_path = episode / "episode_config.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    overlays = config.setdefault("overlays", {})
+    repairs: list[dict[str, Any]] = []
+    unresolved: list[str] = []
+
+    for asset in missing:
+        asset_id = str(asset["id"])
+        request = requests.get(asset_id, {})
+        reference = next(
+            ((beat, graphic) for beat in director["plan"].get("beats", [])
+             for graphic in beat.get("graphics", [])
+             if str(graphic.get("asset_id") or "") == asset_id), None)
+        if not reference:
+            unresolved.append(asset_id)
+            continue
+        beat, graphic = reference
+        at = float(beat.get("start", graphic.get("at", 0)))
+        shot = next((item for item in timeline["shots"]
+                     if item["start_frame"] / timeline["fps"] <= at <
+                     item["end_frame"] / timeline["fps"]), None)
+        kind = str(request.get("kind") or asset.get("kind") or "")
+        if not shot or kind not in {"historical_photo", "documentary_photo", "flag"}:
+            unresolved.append(asset_id)
+            continue
+        span = max(.001, (shot["end_frame"] - shot["start_frame"]) / timeline["fps"])
+        delay = max(.04, min(.78, (float(graphic.get("at", at)) -
+                                   shot["start_frame"] / timeline["fps"]) / span))
+        row: dict[str, Any]
+        if kind == "flag":
+            row = {"type": "flag_badge", "path": asset["path"], "asset_id": asset_id,
+                   "label": str(graphic.get("label") or graphic.get("target") or "").upper(),
+                   "x": .5, "y": .12, "width": .23, "delay": delay,
+                   "end": min(.98, delay + .46), "reveal": .18, "easing": "back"}
+        else:
+            row = {"type": "reference_photo", "path": asset["path"],
+                   "asset_id": asset_id,
+                   "caption": str(graphic.get("title") or graphic.get("target") or ""),
+                   "credit": asset.get("creator") or asset.get("license") or "",
+                   "draw_credit": False, "presentation": "side_card",
+                   "fit_mode": "cover", "reveal_style": "slide",
+                   "motion_model": "documentary_parallax", "x": .66, "y": .43,
+                   "width": .64, "height": .29, "delay": delay,
+                   "end": min(.98, delay + .52), "reveal": .24,
+                   "easing": "smoothstep", "mask": "none", "stagger": 0.0}
+        shot_overlays = overlays.setdefault(shot["id"], [])
+        if not any(str(item.get("asset_id") or "") == asset_id for item in shot_overlays):
+            shot_overlays.append(row)
+        repairs.append({"asset_id": asset_id, "shot_id": shot["id"], "kind": kind})
+
+    if repairs:
+        config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
+        timeline = parse_script(episode)
+        serialized = json.dumps(timeline, ensure_ascii=False)
+    unresolved.extend(str(item["id"]) for item in missing
+                      if str(item.get("path") or "") not in serialized)
+    unresolved = sorted(set(unresolved))
+    repair_report = episode / "reports" / "asset_schedule_repairs.json"
+    repair_report.parent.mkdir(parents=True, exist_ok=True)
+    repair_report.write_text(json.dumps({"schema": "vebay.asset-schedule-repair.v1",
+                                         "repairs": repairs, "unresolved": unresolved},
+                                        ensure_ascii=False, indent=2), encoding="utf-8")
+    if unresolved:
+        raise RuntimeError("required researched assets have no compatible renderer target: " +
+                           ", ".join(unresolved))
+    return timeline
 
 
 def _apply_structured_repairs(episode: Path, review: dict[str, Any]) -> dict[str, Any]:
@@ -447,6 +719,15 @@ def _apply_structured_repairs(episode: Path, review: dict[str, Any]) -> dict[str
 
 
 def run(episode: Path, *, preview: bool, quality_mode: str = "BALANCED") -> Path:
+    if not preview:
+        try:
+            _require_motion_test_gate(episode)
+        except RuntimeError as exc:
+            if not str(exc).startswith("MOTION_TEST_REQUIRED:"):
+                raise
+            print("AI_STAGE MOTION_TEST RUNNING", flush=True)
+            run(episode, preview=True, quality_mode=quality_mode)
+            _require_motion_test_gate(episode)
     trace = Trace(episode, preview)
     try:
         return _run(episode, preview=preview, trace=trace, quality_mode=quality_mode)
@@ -470,7 +751,7 @@ def _run(episode: Path, *, preview: bool, trace: Trace, quality_mode: str) -> Pa
     tool_models = capability_audit["routing_candidates"]["fast"]
     review_model = capability_audit["routing"]["multimodal"]
     review_models = capability_audit["routing_candidates"]["multimodal"]
-    trace.stage("GEMINI_ANALYSIS", quality_mode=mode, routing=capability_audit["routing"],
+    trace.stage("OPENROUTER_ANALYSIS", quality_mode=mode, routing=capability_audit["routing"],
                 request_budget=budget.max_gemini_requests)
     director_cache_hit = (episode / "ai" / "director_plan.json").is_file()
     director = generate_director_plan(episode, script, duration, force=False,
@@ -489,10 +770,18 @@ def _run(episode: Path, *, preview: bool, trace: Trace, quality_mode: str) -> Pa
     ready = sum(item.get("status") == "READY" for item in research["assets"])
     missing = [item["id"] for item in research["assets"]
                if item.get("status") == "MISSING" and item.get("required")]
+    blocking_missing = _substitute_unavailable_auxiliary_assets(
+        episode, director, research
+    ) if missing else []
     trace.stage("ASSET_VERIFICATION", ready_assets=ready, missing_required=missing,
+                substituted_required=sorted(set(missing) - set(blocking_missing)),
+                blocking_required=blocking_missing,
                 playwright_status=research["playwright_discovery"].get("status"))
-    if missing:
-        raise RuntimeError(f"required researched assets missing: {', '.join(missing)}")
+    if blocking_missing:
+        raise RuntimeError(
+            "required factual assets missing (no safe visual substitution): "
+            + ", ".join(blocking_missing)
+        )
 
     trace.stage("CREATIVE_DIRECTION", beats=len(director["plan"]["beats"]))
     trace.stage("EDITING_PLAN", typography=director["plan"]["typography"])
@@ -503,13 +792,13 @@ def _run(episode: Path, *, preview: bool, trace: Trace, quality_mode: str) -> Pa
         raise RuntimeError("Gemini plan produced zero executable animation events")
 
     timeline = parse_script(episode)
+    _validate_script_animation_contract(compiled, timeline)
+    _validate_sfx_visual_bindings(compiled, timeline)
     trace.stage("VOICEOVER")
-    missing_voice = any(not (episode / "audio" / f"{shot['id']}.wav").is_file()
-                        for shot in timeline["shots"])
-    if missing_voice:
+    if not voice_outputs_current(episode, timeline):
         synthesize_episode(episode)
     timeline = lock_timeline_to_spoken_wav(episode, timeline)
-    _validate_required_asset_schedule(episode, timeline)
+    timeline = _validate_required_asset_schedule(episode, timeline)
     if preview:
         required_paths = {str(item.get("path")) for item in research.get("assets", [])
                           if item.get("status") == "READY" and item.get("required") and item.get("path")}
@@ -519,13 +808,15 @@ def _run(episode: Path, *, preview: bool, trace: Trace, quality_mode: str) -> Pa
     trace.stage("SOUND_DESIGN", sfx_events=sum(len(shot["sfx"]) for shot in timeline["shots"]),
                 bgm=timeline.get("audio", {}).get("bgm"), bgm_license="ORIGINAL")
     map_source = timeline.get("scene", {}).get("map_layer", {}).get("provenance", "")
-    trace.stage("MAP_RENDERING", renderer="SOURCED_SATELLITE_RASTER",
+    trace.stage("MAP_RENDERING", renderer="CINEMATIC_EARTH_CESIUM_V1",
                 base_provenance=map_source)
     trace.stage("MOTION_GRAPHICS", compiled_events=compiled_count)
     trace.stage("PREVIEW_RENDER" if preview else "FINAL_EXPORT",
                 resolution=[timeline["width"], timeline["height"]], fps=timeline["fps"])
     (episode / "episode_timeline.json").write_text(
         json.dumps(timeline, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not preview:
+        _require_motion_test_gate(episode)
     output = render(episode, timeline)
     execution = finalize_execution(episode, output)
     usage = _asset_usage(episode, timeline, output)
@@ -552,7 +843,7 @@ def _run(episode: Path, *, preview: bool, trace: Trace, quality_mode: str) -> Pa
             if item.get("status") == "READY" and item.get("required") and item.get("path")
         }
         repaired_timeline = _preview_timeline(repaired_timeline, repaired_required_paths)
-        _validate_required_asset_schedule(episode, repaired_timeline)
+        repaired_timeline = _validate_required_asset_schedule(episode, repaired_timeline)
         (episode / "episode_timeline.json").write_text(
             json.dumps(repaired_timeline, ensure_ascii=False, indent=2), encoding="utf-8")
         trace.stage("PREVIEW_RENDER", repair_pass=repair_pass,
@@ -578,8 +869,10 @@ def _run(episode: Path, *, preview: bool, trace: Trace, quality_mode: str) -> Pa
         raise RuntimeError("faceless output QA failed: " + ", ".join(failed))
     artistic_qa = audit_artistic_output(episode, director, final_timeline, review)
     if preview:
+        motion_gate = _write_motion_test_gate(episode, output, faceless_qa, artistic_qa)
         trace.stage("FINAL_EXPORT", gemini_artistic_advisory=review["review"]["verdict"],
                     artistic_review_status=artistic_qa["status"],
+                    motion_test_gate=motion_gate["status"],
                     human_artistic_approval_required=True,
                     repair_pass_applied=repair_applied,
                     repair_passes=sum(item.get("applied", False) for item in repair_history))
@@ -590,6 +883,8 @@ def _run(episode: Path, *, preview: bool, trace: Trace, quality_mode: str) -> Pa
         "gemini_routing": capability_audit["routing"],
         "gemini_budget": capability_audit["budget"],
         "renderer_entry_point": "engine.ai_production_orchestrator",
+        "geographic_renderer": "CINEMATIC_EARTH_CESIUM_V1",
+        "legacy_fallback_used": False,
         "gemini_model": director["model"], "gemini_call_status": "COMPLETE",
         "fallback_used": director["fallback_used"],
         "editing_plan_sha256": _sha(episode / "ai" / "director_plan.json"),

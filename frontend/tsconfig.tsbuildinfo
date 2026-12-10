@@ -1,1 +1,1 @@
-{"root":["./src/scripteditor.tsx","./src/main.tsx","./src/vite-env.d.ts"],"version":"5.9.3"}
+{"root":["./src/scripteditor.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/common.tsx","./src/components/promptbuildermodal.tsx","./src/components/qualitycenter.tsx","./src/components/shotpreviewrail.tsx","./src/components/studios.tsx","./src/components/workspace.tsx"],"version":"5.9.3"}

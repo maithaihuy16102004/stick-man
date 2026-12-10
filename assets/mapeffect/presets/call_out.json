@@ -1,0 +1,665 @@
+{
+  "tool": "Call out",
+  "items": [
+    {
+      "cat": "Call out nhãn",
+      "fx": "cn_hop",
+      "label": "Hộp trắng + mũi trỏ"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_tabTren",
+      "label": "Chip tên + gạch nhấn"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_tabRong",
+      "label": "Bảng tối + chip rộng"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_vatTrai",
+      "label": "Vát góc, tên trong thanh"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_khoiPhai",
+      "label": "Khối tên ở đuôi"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_haiTab",
+      "label": "Hai chip + viền mảnh"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_khoiTrai",
+      "label": "Khối vuông bên trái"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_khoiNgang",
+      "label": "Bảng tối hai dòng"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_vongTron",
+      "label": "Huy hiệu tròn + vòng vẽ"
+    },
+    {
+      "cat": "Lower third tin tức",
+      "fx": "lt_socCheo",
+      "label": "Ba gạch dọc + thanh màu"
+    },
+    {
+      "cat": "Call out loé vàng",
+      "fx": "ca_loeChuDuoi",
+      "label": "Ảnh + chữ dưới"
+    },
+    {
+      "cat": "Call out loé vàng",
+      "fx": "ca_loeChuTren",
+      "label": "Bảng tên trên ảnh"
+    },
+    {
+      "cat": "Call out loé vàng",
+      "fx": "ca_loeIconGoc",
+      "label": "Ảnh + icon góc"
+    },
+    {
+      "cat": "Call out loé vàng",
+      "fx": "ca_loeLatThe",
+      "label": "Thẻ vuông lật mở"
+    },
+    {
+      "cat": "Call out loé vàng",
+      "fx": "ca_loeQuetNgang",
+      "label": "Ảnh + nhãn ngang"
+    },
+    {
+      "cat": "Call out loé vàng",
+      "fx": "ca_loeAnhRong",
+      "label": "Ảnh ngang rộng + icon"
+    },
+    {
+      "cat": "Call out kính lỏng",
+      "fx": "lk_vienthuoc",
+      "label": "Viên thuốc"
+    },
+    {
+      "cat": "Call out kính lỏng",
+      "fx": "lk_timkiem",
+      "label": "Viên thuốc + icon tìm kiếm"
+    },
+    {
+      "cat": "Call out kính lỏng",
+      "fx": "lk_the",
+      "label": "Thẻ bo góc + dòng phụ"
+    },
+    {
+      "cat": "Call out kính lỏng",
+      "fx": "lk_tron",
+      "label": "Giọt tròn"
+    },
+    {
+      "cat": "Call out kính lỏng",
+      "fx": "lk_vienthuocDay",
+      "label": "Viên thuốc + dây chỉ điểm"
+    },
+    {
+      "cat": "Call out kính lỏng",
+      "fx": "lk_theDay",
+      "label": "Thẻ + dây chỉ điểm"
+    },
+    {
+      "cat": "Call out thẻ mô tả",
+      "fx": "ct_anhDoc",
+      "label": "Ảnh dọc + thanh tiêu đề"
+    },
+    {
+      "cat": "Call out thẻ mô tả",
+      "fx": "ct_anhTron",
+      "label": "Ảnh tròn + khung viền"
+    },
+    {
+      "cat": "Call out thẻ mô tả",
+      "fx": "ct_tabDoc",
+      "label": "Ảnh vuông + tab dọc"
+    },
+    {
+      "cat": "Call out thẻ mô tả",
+      "fx": "ct_anhTren",
+      "label": "Ảnh trên · thẻ dưới"
+    },
+    {
+      "cat": "Call out thẻ mô tả",
+      "fx": "ct_theGradient",
+      "label": "Thẻ chuyển sắc (không ảnh)"
+    },
+    {
+      "cat": "Call out thẻ mô tả",
+      "fx": "ct_hopVien",
+      "label": "Hộp tiêu đề viền + thân"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_tronNhan",
+      "label": "Ảnh tròn + nhãn"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_vuongTieuDe",
+      "label": "Ảnh vuông + tiêu đề"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_tronTag",
+      "label": "Ảnh tròn + tag"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_vuongVien",
+      "label": "Ảnh vuông viền màu"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_tronCung",
+      "label": "Ảnh tròn + cung màu"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_lucGia",
+      "label": "Lục giác + giá"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_tronToi",
+      "label": "Ảnh tròn + chữ mảnh"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_tronChuTrai",
+      "label": "Ảnh tròn + chữ cạnh"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_lucHopTrang",
+      "label": "Lục giác + nhãn trắng"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_tronGia",
+      "label": "Giá lớn + ảnh tròn"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_congNghe",
+      "label": "Khung công nghệ (chạy viền)"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_vangKim",
+      "label": "Khung vàng kim (luxury)"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_kinhMo",
+      "label": "Khung kính mờ"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_iconGoc",
+      "label": "Khung + icon BĐS ở góc"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_radarQuet",
+      "label": "Radar quét + dải quét ảnh"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_nangSang",
+      "label": "Hạt sáng dâng + viền thở"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_khacLaser",
+      "label": "Kim cương xoay + laser khắc viền"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_duLieu",
+      "label": "Ô vuông lan + viền nét đứt chạy"
+    },
+    {
+      "cat": "Call out ảnh",
+      "fx": "ca_khoaMuc",
+      "label": "Lục giác khoá + góc trượt"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_underline",
+      "label": "Tiêu đề gạch chân"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_outlineBox",
+      "label": "Hộp viền"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_fillBox",
+      "label": "Hộp màu đặc"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_pill",
+      "label": "Viên thuốc đặc"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_simpleLine",
+      "label": "Đường đơn + nhãn"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_bigPlate",
+      "label": "Tấm lớn + mô tả"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_hex",
+      "label": "Lục giác + số liệu"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_diamondPct",
+      "label": "Hình thoi + phần trăm"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_circleNum",
+      "label": "Vòng tròn + con số"
+    },
+    {
+      "cat": "Call out đường chéo",
+      "fx": "cp_arrow",
+      "label": "Mũi tên chỉ"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_thongso",
+      "label": "Thẻ thông số BĐS"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_moigioi",
+      "label": "Thẻ môi giới"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_huyhieu",
+      "label": "Huy hiệu + tên công ty"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_hopvien",
+      "label": "Hộp viền + icon nhà"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_gocvuong",
+      "label": "Ngoặc góc + logo"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_thanhngang",
+      "label": "Thanh ngang + icon"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_nhanvang",
+      "label": "Chữ trên nền vàng"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_giaban",
+      "label": "Khung giá nổi bật"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_logokhu",
+      "label": "Logo khu nhà"
+    },
+    {
+      "cat": "Bất động sản",
+      "fx": "bds_vienmanh",
+      "label": "Hai vạch vàng + chữ"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_haichan",
+      "label": "Bảng vát góc, chân xiên"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_bangdoc",
+      "label": "Bảng gáy màu, cột bên"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_bangke",
+      "label": "Bảng lệch ô logo"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_daban",
+      "label": "Bảng lệch + dải ĐÃ BÁN"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_treo",
+      "label": "Biển treo xích"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_treonho",
+      "label": "Biển treo một vòng"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_nhamai",
+      "label": "Bảng đỉnh vòm"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_muiten",
+      "label": "Mũi tên đuôi én"
+    },
+    {
+      "cat": "Biển rao bán",
+      "fx": "br_thecongty",
+      "label": "Thẻ vòm công ty"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_pill",
+      "label": "Viên thuốc"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_plate",
+      "label": "Thẻ vuông"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_platebar",
+      "label": "Thẻ + địa chỉ"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_glass",
+      "label": "Kính mờ tối"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_photo",
+      "label": "Thẻ + ô ảnh"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_capchip",
+      "label": "Chip trên"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_underbar",
+      "label": "Thanh dưới"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_stack",
+      "label": "Ghim trên, giữa"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_split",
+      "label": "Ghim giữa tên"
+    },
+    {
+      "cat": "Nhãn địa điểm",
+      "fx": "lc_bare",
+      "label": "Chữ trần"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_elbow",
+      "label": "Gấp khúc cơ bản"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_underline",
+      "label": "Gạch chân dưới chữ"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_bracket",
+      "label": "Ngoặc vuông bao chữ"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_pillbar",
+      "label": "Thanh viên thuốc"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_dashline",
+      "label": "Nét đứt chạy"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_pulse",
+      "label": "Sóng lan tại điểm neo"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_curve",
+      "label": "Đường cong mềm"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_crosshair",
+      "label": "Khung ngắm bốn góc"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_steptwo",
+      "label": "Hai bậc thang"
+    },
+    {
+      "cat": "Đường chỉ dẫn",
+      "fx": "ln_tagend",
+      "label": "Chấm nhấn ở cuối"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_stemring",
+      "label": "Ring neo + tấm kính"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_stemsplit",
+      "label": "Tấm kính lệch theo đường dẫn"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_squarepoint",
+      "label": "Ô vuông nghiêng — tên khu vực"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_underline",
+      "label": "Chỉ chữ, gạch chân dày"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_ticklabel",
+      "label": "Nhãn mono + gạch ngang"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_logotile",
+      "label": "Ô logo vuông ticks góc"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_ringlogo",
+      "label": "Logo trong ring mảnh"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_framephoto",
+      "label": "Khung ảnh hairline + nhãn"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_stackphoto",
+      "label": "Ảnh trên · tấm kính dưới"
+    },
+    {
+      "cat": "Callout nét mảnh",
+      "fx": "hl_sidephoto",
+      "label": "Ảnh trái + chữ phải"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "strokedraw",
+      "label": "Nét vẽ chạy dần"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "rooflock",
+      "label": "Hai mái khớp vào"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "maskrise",
+      "label": "Trồi lên sau khe"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "signswing",
+      "label": "Biển hiệu đung đưa"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "splitline",
+      "label": "Vạch kẻ tách đôi"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "boxframe",
+      "label": "Khung vuông vẽ dần"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "zoomsettle",
+      "label": "Zoom lớn thu về"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "wipeacross",
+      "label": "Thanh sáng quét ngang"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "typeout",
+      "label": "Gõ từng ký tự"
+    },
+    {
+      "cat": "Logo mở đầu",
+      "fx": "cornerpush",
+      "label": "Trượt ngược chiều"
+    },
+    {
+      "cat": "Thanh mạng xã hội",
+      "fx": "sc_youtube",
+      "label": "YouTube"
+    },
+    {
+      "cat": "Thanh mạng xã hội",
+      "fx": "sc_facebook",
+      "label": "Facebook"
+    },
+    {
+      "cat": "Thanh mạng xã hội",
+      "fx": "sc_tiktok",
+      "label": "TikTok"
+    },
+    {
+      "cat": "Thanh mạng xã hội",
+      "fx": "sc_telegram",
+      "label": "Telegram"
+    },
+    {
+      "cat": "Thanh mạng xã hội",
+      "fx": "sc_call",
+      "label": "Số điện thoại"
+    },
+    {
+      "cat": "Thanh mạng xã hội",
+      "fx": "sc_gmail",
+      "label": "Gmail"
+    },
+    {
+      "cat": "Thanh mạng xã hội",
+      "fx": "sc_google",
+      "label": "Google"
+    },
+    {
+      "cat": "Thanh mạng xã hội",
+      "fx": "sc_discord",
+      "label": "Discord"
+    },
+    {
+      "cat": "Chú thích địa điểm",
+      "fx": "barslide",
+      "label": "Thanh bung ngang"
+    },
+    {
+      "cat": "Chú thích địa điểm",
+      "fx": "cardpop",
+      "label": "Thẻ trắng bo góc"
+    },
+    {
+      "cat": "Chú thích địa điểm",
+      "fx": "dotlead",
+      "label": "Nét đứt kéo tới nhãn"
+    },
+    {
+      "cat": "Chú thích địa điểm",
+      "fx": "stacklabel",
+      "label": "Hai dải xếp chồng"
+    },
+    {
+      "cat": "Chú thích địa điểm",
+      "fx": "dropbounce",
+      "label": "Ghim rơi nảy"
+    },
+    {
+      "cat": "Chú thích địa điểm",
+      "fx": "radar",
+      "label": "Sóng radar lan"
+    },
+    {
+      "cat": "Chú thích địa điểm",
+      "fx": "ribbon",
+      "label": "Dải mở ra hai bên"
+    },
+    {
+      "cat": "Chú thích địa điểm",
+      "fx": "framecard",
+      "label": "Thẻ viền ngoặc góc"
+    }
+  ]
+}

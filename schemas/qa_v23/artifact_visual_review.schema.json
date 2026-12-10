@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "v23.1"
+    },
+    "gate": {
+      "type": "string",
+      "const": "artifact_visual"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{1,78}[A-Za-z0-9]$"
+    },
+    "iteration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "pack_nonce": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16,64}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "blocked",
+        "unavailable"
+      ]
+    },
+    "video_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "vision_canaries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/canary"
+      }
+    },
+    "images_reviewed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "reviewer_limitations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/limitation"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "gate",
+    "run_id",
+    "iteration",
+    "pack_nonce",
+    "status",
+    "video_sha256",
+    "vision_canaries",
+    "images_reviewed",
+    "checks",
+    "findings",
+    "reviewer_limitations"
+  ],
+  "additionalProperties": false,
+  "title": "VEBAY V23 artifact visual review (vision reviewer output)",
+  "$defs": {
+    "limitation": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "cannot_view_images",
+            "cannot_play_video",
+            "cannot_listen_audio",
+            "pack_incomplete",
+            "tool_failure",
+            "test_command_failed_to_run",
+            "sandbox_restriction",
+            "quota_or_network",
+            "insufficient_context",
+            "timeline_unavailable",
+            "stems_unavailable",
+            "other"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "additionalProperties": false
+    },
+    "canary": {
+      "type": "object",
+      "properties": {
+        "sheet": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_./-]+\\.(jpg|png)$"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "sheet",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "check": {
+          "type": "string",
+          "enum": [
+            "safe_zone_text",
+            "text_clipping",
+            "missing_tiles_assets",
+            "focal_overlap",
+            "blank_or_corrupt_frames"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_run"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "check",
+        "status",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^V[0-9]{3}$"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "check": {
+          "type": "string",
+          "enum": [
+            "safe_zone_text",
+            "text_clipping",
+            "missing_tiles_assets",
+            "focal_overlap",
+            "blank_or_corrupt_frames"
+          ]
+        },
+        "timecode": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-5][0-9]\\.[0-9]{3}$"
+        },
+        "frame_path": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "suggested_fix": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "root_cause_key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_.:/-]{2,79}$"
+        }
+      },
+      "required": [
+        "id",
+        "severity",
+        "check",
+        "timecode",
+        "frame_path",
+        "evidence",
+        "suggested_fix",
+        "root_cause_key"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

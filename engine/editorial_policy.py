@@ -7,7 +7,12 @@ copyright myths such as "crop + color grade makes unlicensed footage legal".
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import json
+from pathlib import Path
 from typing import Any
+
+
+PRESETS_DIR = Path(__file__).resolve().parents[1] / "presets"
 
 
 @dataclass(frozen=True)
@@ -25,6 +30,7 @@ class FacelessDiscoveryPolicy:
     max_fonts: int = 2
     max_palette_colors: int = 3
     min_asset_height: int = 720
+    min_map_texel_to_pixel_ratio: float = 1.0
     asset_reuse_cooldown_seconds: float = 30.0
     target_lufs_min: float = -14.0
     target_lufs_max: float = -13.0
@@ -43,7 +49,7 @@ def policy_record() -> dict[str, Any]:
         "numeric": asdict(POLICY),
         "asset_priority": ["exact_entity", "literal_physical_action", "conceptual_metaphor"],
         "asset_gate": ["licensed_or_approved", "no_watermark", "min_720p", "relevant_to_narration",
-                       "checksum_and_provenance_required"],
+                       "checksum_and_provenance_required", "full_hd_multi_scale_sharpness_close_and_far"],
         "fallback_chain": ["exact_search", "semantic_broadening", "honest_motion_graphic_or_generated_illustration"],
         "motion": ["meaningful_change_not_camera_only", "ease_in_out", "cut_on_action_or_clause_boundary",
                    "eye_trace_continuity", "screen_direction_continuity", "no_black_frame_gap"],
@@ -57,6 +63,18 @@ def policy_record() -> dict[str, Any]:
                                  "no_forced_ken_burns_as_only_motion", "no_micro_cut_under_0_8s",
                                  "no_license_claim_from_visual_transformation", "no_fake_historical_evidence"],
         "disabled_for_map_only": ["face_eye_line", "lip_sync", "180_degree_dialogue_axis", "talking_head_punch_in"],
+        "reference_editing": {
+            "hook_interval_seconds": [POLICY.hook_visual_interval_min,
+                                      POLICY.hook_visual_interval_max],
+            "body_interval_seconds": [POLICY.body_visual_interval_min,
+                                      POLICY.body_visual_interval_max],
+            "max_principal_picture_inactivity_seconds":
+                POLICY.max_principal_picture_inactivity,
+            "meaningful_event_types": [
+                "country_reveal", "route_reveal", "marker_reveal", "evidence_reveal",
+                "data_reveal", "comparison_reveal", "progress_change", "timeline_change",
+            ],
+        },
     }
 
 
@@ -77,3 +95,52 @@ def critic_policy_prompt() -> str:
     p = POLICY
     return f"""EDITORIAL QA POLICY:
 Fail or request repair for principal-picture inactivity over {p.max_principal_picture_inactivity:.1f}s, text outside safe zones or clipped at edges, repeated zoom cycles, literal-metaphor mismatch, watermark/low-resolution evidence, unrelated filler, two complex transitions in a row, weak pin choreography, abrupt dark-to-white luminance spikes, flat audio with no action sync, or any black-frame gap. Do not treat camera drift, subtitles, grain or a tiny pulsing icon as meaningful visual progress."""
+
+
+def list_presets() -> list[str]:
+    """Return available style preset names in presets/."""
+    if not PRESETS_DIR.is_dir():
+        return []
+    return sorted(path.stem for path in PRESETS_DIR.glob("*.json"))
+
+
+def load_preset(name_or_path: str | Path) -> dict[str, Any]:
+    """Load and validate a style preset from presets/<name>.json, presets/art_direction/<name>.json, or a path."""
+    candidate = Path(name_or_path)
+    if not candidate.is_file():
+        candidate = PRESETS_DIR / f"{str(name_or_path).strip()}.json"
+    if not candidate.is_file():
+        candidate = PRESETS_DIR / "art_direction" / f"{str(name_or_path).strip()}.json"
+    if not candidate.is_file():
+        raise FileNotFoundError(f"missing preset configuration: {name_or_path}")
+    payload = json.loads(candidate.read_text(encoding="utf-8"))
+    for section in ("name", "pacing", "animation", "typography", "map_visuals", "transitions", "sfx"):
+        if section not in payload:
+            raise ValueError(f"preset {candidate.name} missing required section: {section}")
+    if payload["animation"].get("allow_linear", False):
+        raise ValueError(f"preset {candidate.name} must disable linear easing")
+    return payload
+
+
+def preset_policy_record(preset: dict[str, Any]) -> dict[str, Any]:
+    """Merge a style preset with global policy guards."""
+    record = policy_record()
+    pacing = preset.get("pacing") or {}
+    record["preset"] = preset.get("name")
+    record["reference_editing"] = {
+        **record["reference_editing"],
+        "hook_interval_seconds": [
+            float(pacing.get("hook_min_gap_seconds", POLICY.hook_visual_interval_min)),
+            float(pacing.get("hook_max_gap_seconds", POLICY.hook_visual_interval_max)),
+        ],
+        "body_interval_seconds": [
+            float(pacing.get("body_min_gap_seconds", POLICY.body_visual_interval_min)),
+            float(pacing.get("body_max_gap_seconds", POLICY.body_visual_interval_max)),
+        ],
+        "max_principal_picture_inactivity_seconds": float(
+            pacing.get("max_inactivity_seconds", POLICY.max_principal_picture_inactivity)
+        ),
+    }
+    record["animation"] = dict(preset.get("animation") or {})
+    record["transitions"] = dict(preset.get("transitions") or {})
+    return record

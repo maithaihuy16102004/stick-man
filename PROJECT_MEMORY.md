@@ -53,3 +53,20 @@ Decision made on 2026-11-06: **autonomous free creation**. Ink Press was rejecte
 - Select a format family before scripting; do not force every niche into the same five-scene template.
 - A research brief must contain at least three sourced proof items before an authoritative explainer is rendered.
 - Generate controlled hook/duration/presentation variants and learn from post-publication analytics.
+
+
+## 2026-12-06 — VEBAY 22.0 ("Curious Earth"), hardened Studio (:8788) and V23 readiness
+
+Verified state (see `reports/VEBAY_22_CURIOUS_EARTH_REPORT.md` for Track B render evidence):
+
+- **Track split**: Track A = Studio backend/UI (`backend/`, `frontend/src/`, `tests/studio_ui_e2e.test.mjs`, `scripts/` safety hardening). Track B = engine, presets, editorial QA (`engine/`, `presets/`, `build_episode.py`, `tools/benchmark_comparator.py`). Ownership map lives in `.vebay/agent_coordination.json`.
+- **Studio backend hardening**: NTFS junction/symlink-safe scans, NUL-byte and path-escape guards, DNS-pinned SSRF-safe research/crawl fetches, Windows Job Object process-tree teardown (`scripts/codex_fallback.ps1`, `backend/local_studio_api.py`).
+- **Startup speed**: vendor asset SHA-256 signatures persist in `<state>/vendor_sha256_cache.json` (keyed by mtime+size, flushed only when changed); SQLite indexes on `projects` and `jobs`.
+- **V23 Studio contract (Studio side only; the V23 engine itself needs the user's `APPROVE V23`)**:
+  - `/api/v1/projects/{id}/benchmarks` returns `three_tier_qa` computed from three independent report tiers: `technical_compliance`, `editorial_semantic_quality` (falls back to `artistic_semantic_review`), `story_performance_quality`. Tiers are never averaged; `publication_ready` needs every present tier `PASS`, a rendered MP4, and human `APPROVED` for both visual and audio.
+  - `/api/v1/projects/{id}/human-review` (GET/PUT) stores `reports/human_review_signoff.json`, bound to the newest rendered MP4 signature. A re-render makes the sign-off stale and resets it to `PENDING` / `AUDIO_LISTENING_PENDING`. Approval without an MP4 returns 409. Nothing is ever auto-approved.
+  - `hook_strip_url` serves `hook_contact_strip.png` (per preset, or `reports/`); `/timeline` passes through `editorial_mode`, `art_direction_profile`, `narrative_beats`.
+- **Frontend layout**: `frontend/src/main.tsx` is now the app shell; `types.ts`, `api.ts`, `components/{Common,Studios,Workspace,QualityCenter,PromptBuilderModal}.tsx` and `studio-ux.css` hold the rest. `QualityCenter` is lazy-loaded.
+- **Script preflight & ChatGPT Prompt Builder**: `backend/script_preflight.py` sanitizes ChatGPT Markdown quirks (`**VOICE:**`, non-contiguous timecodes/shots, SFX synonyms, trailing prose, code fences), stages valid SFX WAVs into `audio/sfx/`, checks 13 failure modes before render, and exposes `POST /api/v1/projects/{id}/script/validate` and `GET /api/v1/prompt-template` (compact `<1,100`-token taxonomy synced live with `assets/sfx/manifest.json`, `flag-icons`, `media_warehouse`, and project uploads; see `docs/CHATGPT_SCRIPT_PROMPT_GUIDE_VI.md`).
+- **Tests**: `python -m unittest backend.test_local_studio_api` (51 tests), `node --test tests/studio_ui_e2e.test.mjs` (headless Chrome against a temp Studio instance).
+- **Human review still pending**: automated checks do not replace listening to the audio or watching the video. Audio listening status stays `AUDIO_LISTENING_PENDING` until a person signs off.

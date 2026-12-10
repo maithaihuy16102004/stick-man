@@ -1,0 +1,1 @@
+import{a}from"./c-N7RFVU3U.js";import"./c-DDUKMOJN.js";export{a as quetVungPhang};

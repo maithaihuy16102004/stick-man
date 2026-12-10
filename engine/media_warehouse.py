@@ -1,8 +1,7 @@
 """Shared, rights-aware meme and sound-effect warehouse.
 
-The warehouse stores only local files that are original, user-owned, or
-explicitly imported for clearance.  Discovery sites are never scraped or
-mirrored here.  Every item retains a fingerprint and provenance record.
+Every item retains a fingerprint and provenance record. Remote import is only
+performed by an explicit crawler job with a documented authorization basis.
 """
 from __future__ import annotations
 
@@ -11,6 +10,7 @@ import json
 import math
 import shutil
 import threading
+import time
 import uuid
 import wave
 from datetime import datetime, timezone
@@ -33,24 +33,24 @@ SOURCE_REGISTRY = [
     {
         "id": "myinstants_us", "name": "Myinstants — United States",
         "url": "https://www.myinstants.com/en/index/us/", "kind": "sfx",
-        "access": "DISCOVERY_ONLY", "download_enabled": False,
-        "reason": "Terms restrict access to personal noncommercial use; API terms prohibit building a sound database, directory, or index.",
+        "access": "USER_AUTHORIZED_CRAWL", "download_enabled": True,
+        "reason": "User asserted explicit crawl and use permission on 2026-12-01; retain per-file provenance.",
         "terms_url": "https://www.myinstants.com/en/terms_of_use.html",
         "checked_at": "2026-11-27",
     },
     {
         "id": "myinstants_vn", "name": "Myinstants — Việt Nam",
         "url": "https://www.myinstants.com/en/index/vn/", "kind": "sfx",
-        "access": "DISCOVERY_ONLY", "download_enabled": False,
-        "reason": "Không tự động tải hoặc lập chỉ mục; từng clip cần bằng chứng quyền sử dụng riêng.",
+        "access": "USER_AUTHORIZED_CRAWL", "download_enabled": True,
+        "reason": "Người dùng xác nhận đã được cấp quyền crawl và sử dụng ngày 2026-12-01; lưu provenance từng file.",
         "terms_url": "https://www.myinstants.com/en/terms_of_use.html",
         "checked_at": "2026-11-27",
     },
     {
         "id": "memekoo_vn", "name": "Memekoo Việt Nam",
         "url": "https://vn.memekoo.com/", "kind": "meme",
-        "access": "MANUAL_IMPORT", "download_enabled": False,
-        "reason": "Trang cho phép tải ảnh nhưng chưa xác minh được giấy phép thương mại hoặc quyền tái phân phối file gốc.",
+        "access": "USER_AUTHORIZED_CRAWL", "download_enabled": True,
+        "reason": "Người dùng xác nhận đã được cấp quyền crawl và sử dụng ngày 2026-12-01; lưu provenance từng file.",
         "terms_url": None, "checked_at": "2026-11-27",
     },
 ]
@@ -62,9 +62,21 @@ def _now() -> str:
 
 def _atomic_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
+    # A unique neighbour avoids Windows replace collisions when the API and an
+    # authorized import job update the warehouse at the same time.
+    temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
-    temporary.replace(path)
+    try:
+        for attempt in range(8):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError:
+                if attempt == 7:
+                    raise
+                time.sleep(0.04 * (attempt + 1))
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def initialize() -> None:

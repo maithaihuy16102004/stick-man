@@ -13,6 +13,7 @@ jobs/
 venv/
 cache/blender-*.zip
 tools/blender-portable/
+tools/vendor/caveman/
 
 .vebay/
 output/
@@ -20,15 +21,18 @@ output/
 *.sqlite3-*
 *.log
 
-# Tests and test runners
-tests/
-**/tests/
-test_*.py
-test_*.mjs
-backend/test_*.py
 # Samples, episodes, artifacts, and reference evidence
 episodes/
 artifacts/
 fixtures/
 docs/reference_evidence/
+reports/qa_runs/
 # Runtime caches and databases
+cache/
+output_youtube_ready/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+.env.*
+!.env.example

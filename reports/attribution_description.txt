@@ -1,0 +1,14 @@
+VEBAY V23 Source & Attribution Summary — EP_V23_SLICE_MALACCA_3D
+in_video_attribution=false
+
+Geospatial Engine & Layers:
+- Rendering Engine: CesiumJS 1.148.0 (Apache-2.0; Cesium ion data disabled)
+- Ellipsoid & Coastal Geometry: WGS84 Mathematical Ellipsoid + Natural Earth 1:10m Admin-0 Countries & Bathymetry (Public domain)
+- NASA Earth Observatory — Blue Marble Next Generation (Jan 2004): NASA Earth Observatory Blue Marble Next Generation (no agency insignia/endorsement implied) [nasa_open_data_no_endorsement]
+- NASA EOSDIS GIBS — BlueMarble_ShadedRelief_Bathymetry (z0..z8): NASA EOSDIS GIBS Blue Marble Shaded Relief and Bathymetry (source documented per NASA Media Usage Guidelines) [nasa_open_data_no_endorsement]
+- Natural Earth 1:10m Cultural & Physical Vectors v5.1.2: Natural Earth Vector 1:10m Admin 0 Countries & Disputed Areas (Public domain) [Public domain]
+- lipis/flag-icons (SGP, MYS, IDN): flag-icons (MIT License, LICENSE.flag-icons.txt preserved) [MIT]
+
+3D Models & Materials:
+- vebay_container_ship_generic_400m: VEBAY Original Procedural 3D Asset (Blender 5.3.0, generic twin-island 400m container vessel, zero corporate branding) [CC0-1.0, sha256=7d1664373eb5]
+- vebay_container_ship_generic_lod_low: VEBAY Original Procedural 3D Asset Low-LOD (Blender 5.3.0, generic 400m background cargo ship) [CC0-1.0, sha256=c63d4f488f24]
