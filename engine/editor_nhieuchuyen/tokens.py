@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable, Sequence
 
+import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -386,13 +387,34 @@ def wrap_text(draw: ImageDraw.ImageDraw, text: str, font_obj: ImageFont.FreeType
                 w1_px = draw.textbbox((0, 0), c1, font=font_obj)[2] - draw.textbbox((0, 0), c1, font=font_obj)[0]
                 if max(w0_px, w1_px) <= max_width:
                     d_px = abs(w0_px - w1_px)
-                    if len(c1.split(" ")) == 1 and len(c1) <= 4:
-                        d_px += round(max_width * 0.35)
+                    if len(c1.split(" ")) == 1 or len(c0.split(" ")) == 1:
+                        d_px += round(max_width * 0.55)
                     if d_px < best_diff:
                         best_diff = d_px
                         best_pair = [c0, c1]
             if best_pair is not None:
                 lines = best_pair
+    if len(lines) >= 3 and len(_tokenize_keep_units(lines[-1])) == 1:
+        prev_toks = _tokenize_keep_units(lines[-2])
+        if len(prev_toks) >= 3:
+            cand_prev = " ".join(prev_toks[:-1])
+            cand_last = f"{prev_toks[-1]} {lines[-1]}".strip()
+            bb_last = draw.textbbox((0, 0), cand_last, font=font_obj)
+            if bb_last[2] - bb_last[0] <= max_width:
+                lines[-2] = cand_prev
+                lines[-1] = cand_last
+        elif len(prev_toks) == 2 and len(lines) >= 3:
+            prev2_toks = _tokenize_keep_units(lines[-3])
+            if len(prev2_toks) >= 3:
+                cand_p2 = " ".join(prev2_toks[:-1])
+                cand_prev = f"{prev2_toks[-1]} {prev_toks[0]}".strip()
+                cand_last = f"{prev_toks[1]} {lines[-1]}".strip()
+                bb_prev = draw.textbbox((0, 0), cand_prev, font=font_obj)
+                bb_last = draw.textbbox((0, 0), cand_last, font=font_obj)
+                if (bb_prev[2] - bb_prev[0] <= max_width) and (bb_last[2] - bb_last[0] <= max_width):
+                    lines[-3] = cand_p2
+                    lines[-2] = cand_prev
+                    lines[-1] = cand_last
     return lines[:max_lines]
 
 
@@ -562,3 +584,70 @@ def render_text_sprite(
         fg = sh
     bbox = fg.getbbox()
     return fg.crop(bbox) if bbox else fg
+
+
+def draw_frosted_glass_panel(
+    backdrop_canvas: Image.Image,
+    target_layer: Image.Image,
+    box: tuple[int, int, int, int],
+    *,
+    radius: int = 12,
+    blur_px: float = 13.0,
+    tint_rgba: tuple[int, int, int, int] = (11, 18, 32, 186),
+    border_rgba: tuple[int, int, int, int] = (245, 158, 11, 220),
+    border_w: int = 2,
+    alpha_mul: float = 1.0,
+) -> None:
+    """Draw a real backdrop-blurred frosted glass panel sampling pixels underneath."""
+    a_m = clamp01(alpha_mul)
+    if a_m <= 0.01:
+        return
+    w, h = target_layer.size
+    x0 = max(0, min(w - 1, round(box[0])))
+    y0 = max(0, min(h - 1, round(box[1])))
+    x1 = max(0, min(w, round(box[2])))
+    y1 = max(0, min(h, round(box[3])))
+    pw, ph = x1 - x0, y1 - y0
+    if pw < 8 or ph < 8:
+        return
+
+    eff_blur = max(2.5, float(blur_px) * (w / 1080.0))
+    pad = max(8, round(eff_blur * 1.4))
+    bx0, by0 = max(0, x0 - pad), max(0, y0 - pad)
+    bx1, by1 = min(w, x1 + pad), min(h, y1 + pad)
+    crop_src = backdrop_canvas.crop((bx0, by0, bx1, by1)).convert("RGB")
+    blurred = crop_src.filter(ImageFilter.GaussianBlur(radius=eff_blur))
+    inner = blurred.crop((x0 - bx0, y0 - by0, x0 - bx0 + pw, y0 - by0 + ph))
+
+    # Tint blurred terrain + add subtle specular sheen across the top 26% glass bevel
+    bg_arr = np.asarray(inner, dtype=np.float32)
+    tint_a = clamp01(float(tint_rgba[3]) / 255.0)
+    tint_rgb = np.array(tint_rgba[:3], dtype=np.float32)[None, None, :]
+    glass_rgb = bg_arr * (1.0 - tint_a) + tint_rgb * tint_a
+
+    sheen_h = max(4, round(ph * 0.26))
+    sheen_grad = np.linspace(24.0, 0.0, sheen_h, dtype=np.float32)[:, None, None]
+    glass_rgb[:sheen_h] = np.clip(glass_rgb[:sheen_h] + sheen_grad, 0.0, 255.0)
+
+    # 2x SSAA rounded-rectangle corner alpha mask
+    mask_hi = Image.new("L", (pw * 2, ph * 2), 0)
+    ImageDraw.Draw(mask_hi).rounded_rectangle(
+        (0, 0, pw * 2 - 1, ph * 2 - 1),
+        radius=max(2, round(radius) * 2),
+        fill=round(255 * a_m),
+    )
+    mask_lo = mask_hi.resize((pw, ph), Image.Resampling.LANCZOS)
+
+    glass_rgba = np.empty((ph, pw, 4), dtype=np.uint8)
+    glass_rgba[..., :3] = np.clip(np.round(glass_rgb), 0, 255).astype(np.uint8)
+    glass_rgba[..., 3] = np.asarray(mask_lo, dtype=np.uint8)
+    target_layer.alpha_composite(Image.fromarray(glass_rgba), (x0, y0))
+
+    if border_w > 0 and border_rgba[3] > 0:
+        drw = ImageDraw.Draw(target_layer, "RGBA")
+        drw.rounded_rectangle(
+            (x0, y0, x1, y1),
+            radius=max(1, round(radius)),
+            outline=(border_rgba[0], border_rgba[1], border_rgba[2], round(border_rgba[3] * a_m)),
+            width=max(1, int(border_w)),
+        )

@@ -717,6 +717,7 @@ def apply_body_director_to_3d_plan(
             shot_start_s=s0,
             shot_end_s=s1,
             narration_text=narration,
+            word_timings=sh.get("word_timings"),
             domain=domain,
             has_entity=bool(shot_hero),
             has_route=bool(corridor_pts or shockwaves),

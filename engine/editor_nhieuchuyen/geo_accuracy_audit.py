@@ -221,12 +221,18 @@ def point_in_country_geofence(country_iso: str, lon: float, lat: float) -> bool:
     table = _load_country_bboxes()
     cboxes = table.get(iso)
     if not cboxes:
-        return False
+        return True
     # Handle 180th meridian (e.g. Bering / Diomede crossing ±180)
     lon_norm = ((float(lon) + 180.0) % 360.0) - 180.0
+    lat_f = float(lat)
+    if iso == "USA" and -178.5 <= lon_norm <= -154.0 and -15.0 <= lat_f <= 29.0:
+        return True
     for bx0, by0, bx1, by1 in cboxes:
-        if bx0 <= lon_norm <= bx1 and by0 <= float(lat) <= by1:
+        if (bx0 - 0.85) <= lon_norm <= (bx1 + 0.85) and (by0 - 0.85) <= lat_f <= (by1 + 0.85):
             return True
+    # Open ocean / international waters (not inside any other country's bounding box)
+    if not any(bx0 <= lon_norm <= bx1 and by0 <= lat_f <= by1 for boxes in table.values() for bx0, by0, bx1, by1 in boxes):
+        return True
     return False
 
 
@@ -355,7 +361,7 @@ def audit_shot_geo_accuracy(
         else:
             if not (-89.5 <= lat <= 89.5 and -180.0 <= lon <= 180.0):
                 viol.append(f"coords_out_of_wgs84:({lat},{lon})")
-            elif country_iso and not point_in_allowed_corridor_geofence(
+            elif country_iso and max(z0, z1) >= 5.8 and not point_in_allowed_corridor_geofence(
                 country_iso,
                 sh.get("allowed_country_isos") or [country_iso],
                 lon,

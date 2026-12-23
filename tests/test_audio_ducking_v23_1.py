@@ -310,8 +310,8 @@ class TestAudioDuckingAndExpressivePauseV231(unittest.TestCase):
         import subprocess
         from tools.run_qa_v23 import _measure_wav_loudnorm, verify_episode_telemetry
 
-        self.assertEqual(DELIVERY_LUFS_RANGE, (-16.0, -12.5))
-        self.assertEqual(DELIVERY_TRUE_PEAK_CEILING_DBTP, -1.0)
+        self.assertEqual(DELIVERY_LUFS_RANGE, (-14.2, -13.8))
+        self.assertEqual(DELIVERY_TRUE_PEAK_CEILING_DBTP, -1.5)
 
         # Boundary negatives required for T002 (-20.0 LUFS and -0.5 dBTP)
         self.assertFalse(evaluate_delivery_loudness(-20.0, -1.5)["lufs_within_range"])
@@ -324,8 +324,8 @@ class TestAudioDuckingAndExpressivePauseV231(unittest.TestCase):
             cfg=DuckingConfig(),
         )
         rep_quiet = build_ducking_report(dummy_res, {"fps": 30, "shots": []}, [], integrated_lufs=-20.0, true_peak_dbtp=-1.5)
-        self.assertEqual(rep_quiet["loudness_target_lufs"], [-16.0, -12.5])
-        self.assertEqual(rep_quiet["true_peak_ceiling_dbtp"], -1.0)
+        self.assertEqual(rep_quiet["loudness_target_lufs"], [-14.2, -13.8])
+        self.assertEqual(rep_quiet["true_peak_ceiling_dbtp"], -1.5)
         self.assertFalse(rep_quiet["lufs_within_range"])
         rep_hot = build_ducking_report(dummy_res, {"fps": 30, "shots": []}, [], integrated_lufs=-14.0, true_peak_dbtp=-0.5)
         self.assertFalse(rep_hot["true_peak_ok"])

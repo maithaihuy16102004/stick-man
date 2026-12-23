@@ -357,16 +357,25 @@ def resolve_episode_photos(
             manifest_files.append(rec)
             continue
 
-        min_w = int(spec.get("min_width", 700))
-        min_h = int(spec.get("min_height", 380))
+        explicit_url = str(spec.get("url") or spec.get("image_url") or "").strip()
+        min_w = int(spec.get("min_width", 560 if explicit_url.startswith("https://") else 700))
+        min_h = int(spec.get("min_height", 320 if explicit_url.startswith("https://") else 380))
         candidates: list[dict[str, Any]] = []
         queries = [str(q).strip() for q in (spec.get("queries") or ([spec.get("query")] if spec.get("query") else [])) if str(q).strip()]
-        explicit_url = str(spec.get("url") or spec.get("image_url") or "").strip()
         if explicit_url.startswith("https://"):
             try:
-                raw, ctype = _fetch_bytes(explicit_url)
+                fetch_target = explicit_url
+                if "wikimedia.org" in explicit_url.casefold():
+                    try:
+                        from engine.script_link_assets import _resolve_wikimedia_thumb
+                        wm_alt = _resolve_wikimedia_thumb(explicit_url)
+                        if wm_alt:
+                            fetch_target = wm_alt
+                    except Exception:
+                        pass
+                raw, ctype = _fetch_bytes(fetch_target)
                 source_url = explicit_url
-                img_url = explicit_url
+                img_url = fetch_target
                 site_credit = str(spec.get("credit") or "")
                 prefetched: bytes | None = raw if ctype.startswith("image/") else None
                 if ctype in {"text/html", "application/xhtml+xml"}:
@@ -432,6 +441,10 @@ def resolve_episode_photos(
                     rgb = ImageOps.exif_transpose(im).convert("RGB")
                     if max(rgb.size) > 2400:
                         rgb.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
+                    if not bool(spec.get("allow_white_diagram", False)):
+                        from .canvases_and_widgets import detect_white_background_diagram
+                        if detect_white_background_diagram(rgb).get("is_white_diagram"):
+                            continue
                     w, h = rgb.size
                     if w < min_w or h < min_h:
                         continue

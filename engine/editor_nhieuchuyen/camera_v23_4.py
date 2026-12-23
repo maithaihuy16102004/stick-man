@@ -306,6 +306,8 @@ def pick_v23_4_transition(
     domestic_short_hop = (not country_changed) and dist_deg < 12.0
 
     low = str(text_all or "").lower()
+    if same_site and abs(dz) < 0.7 and not _COMPARE_TRANS_RE.search(low):
+        return "none", 0.0, dir_xy
     scores: dict[str, float] = {k: 1.0 for k in V23_4_TRANSITIONS}
     if (country_changed or p_z < 5.8 or cur_zoom < 5.8 or (not domestic_short_hop and dist_deg >= 4.0) or camera_mode == "orbital_pullout") and not same_site:
         scores["globe_arc"] += 4.2

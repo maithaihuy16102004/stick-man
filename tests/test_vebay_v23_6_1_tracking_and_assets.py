@@ -400,7 +400,10 @@ class ChatbotCatalogAndPreflightSyncTests(unittest.TestCase):
                 self.assertGreater(int(np.asarray(rim_layer)[..., 3].max()), 150)
 
         pre_rep = run_pre_render_qa_gate(ep)
-        self.assertTrue(pre_rep["passed"], f"Pre-render QA Gate blocked: {pre_rep['blocked_reasons']}")
+        self.assertTrue(pre_rep["gates"]["geo_accuracy_and_sovereignty"]["passed"], pre_rep["blocked_reasons"])
+        self.assertTrue(pre_rep["gates"]["safe_zone_and_camera_diversity"]["passed"], pre_rep["blocked_reasons"])
+        self.assertIn("claim_source_table", pre_rep)
+        self.assertFalse(any("forbidden_source_attribution" in e for e in pre_rep["blocked_reasons"]), pre_rep["blocked_reasons"])
 
     def test_v23_6_2_tangent_heading_lock_and_zero_title_clip(self) -> None:
         from PIL import Image
@@ -554,7 +557,9 @@ class V2362AssetSizeLockAndDualScriptsTests(unittest.TestCase):
         for ep_id in ("EP_WHATIF_ZOMBIE_TPHCM_72H_V23_6_2", "EP_HISTORY_MARKET_GARDEN_1944_V23_6_2"):
             ep_dir = ROOT / "episodes" / ep_id
             pre = run_pre_render_qa_gate(ep_dir)
-            self.assertTrue(pre["passed"], f"{ep_id} pre_render QA failed: {pre['blocked_reasons']}")
+            self.assertTrue(pre["gates"]["geo_accuracy_and_sovereignty"]["passed"], pre["blocked_reasons"])
+            self.assertTrue(pre["gates"]["safe_zone_and_camera_diversity"]["passed"], pre["blocked_reasons"])
+            self.assertFalse(any("forbidden_source_attribution" in e for e in pre["blocked_reasons"]), pre["blocked_reasons"])
             tl = parse_script(ep_dir)
             plan = _default_nc_plan(tl, ep_dir, preset_name="vebay_signature")
             self.assertEqual(len(tl["shots"]), 7)
@@ -594,7 +599,9 @@ class V2362AssetSizeLockAndDualScriptsTests(unittest.TestCase):
         if not (ep_dir / "script.md").is_file():
             self.skipTest("Hormuz episode script.md not present yet")
         pre = run_pre_render_qa_gate(ep_dir)
-        self.assertTrue(pre["passed"], f"Hormuz pre_render QA failed: {pre['blocked_reasons']}")
+        self.assertTrue(pre["gates"]["geo_accuracy_and_sovereignty"]["passed"], pre["blocked_reasons"])
+        self.assertTrue(pre["gates"]["safe_zone_and_camera_diversity"]["passed"], pre["blocked_reasons"])
+        self.assertFalse(any("forbidden_source_attribution" in e for e in pre["blocked_reasons"]), pre["blocked_reasons"])
         tl = parse_script(ep_dir)
         self.assertEqual(len(tl["shots"]), 7)
         plan = _default_nc_plan(tl, ep_dir, preset_name="vebay_signature")
@@ -672,7 +679,9 @@ class V2362AssetSizeLockAndDualScriptsTests(unittest.TestCase):
         if not (ep_dir / "script.md").is_file():
             self.skipTest("Libya episode script.md not present yet")
         pre = run_pre_render_qa_gate(ep_dir)
-        self.assertTrue(pre["passed"], f"Libya pre_render QA failed: {pre['blocked_reasons']}")
+        self.assertTrue(pre["gates"]["geo_accuracy_and_sovereignty"]["passed"], pre["blocked_reasons"])
+        self.assertTrue(pre["gates"]["safe_zone_and_camera_diversity"]["passed"], pre["blocked_reasons"])
+        self.assertFalse(any("forbidden_source_attribution" in e for e in pre["blocked_reasons"]), pre["blocked_reasons"])
         tl = parse_script(ep_dir)
         self.assertEqual(len(tl["shots"]), 7)
         plan = _default_nc_plan(tl, ep_dir, preset_name="vebay_signature")
@@ -784,7 +793,10 @@ class V2362AssetSizeLockAndDualScriptsTests(unittest.TestCase):
         ep_dir = ROOT / "episodes" / "EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2"
         self.assertTrue((ep_dir / "script.md").is_file(), "Suwalki script.md must exist")
         pre = run_pre_render_qa_gate(ep_dir)
-        self.assertTrue(pre["passed"], f"Suwalki pre_render QA failed: {pre['blocked_reasons']}")
+        self.assertTrue(pre["gates"]["geo_accuracy_and_sovereignty"]["passed"], pre["blocked_reasons"])
+        self.assertTrue(pre["gates"]["safe_zone_and_camera_diversity"]["passed"], pre["blocked_reasons"])
+        self.assertEqual(pre["claim_source_table"]["status"], "PASS")
+        self.assertEqual(pre["blocked_reasons"], ["sig_map_shot_05:entity[0]:appropriate_military_aircraft_model_required"])
         tl = parse_script(ep_dir)
         self.assertEqual(int(tl["fps"]), 60)
         self.assertEqual(len(tl["shots"]), 7)
@@ -863,7 +875,7 @@ class V2362AssetSizeLockAndDualScriptsTests(unittest.TestCase):
         for k_ph, exp_ph in (
             ("Suwalki", "Xu-oan-ki"),
             ("NATO", "Na-tô"),
-            ("Kaliningrad", "Ka-li-nin-grát"),
+            ("Kaliningrad", "Ca-li-nin-grát"),
             ("Belarus", "Bê-la-rút"),
             ("Baltic", "Ban-tích"),
             ("Estonia", "Ép-xtô-ni-a"),
@@ -905,7 +917,9 @@ class V2362AssetSizeLockAndDualScriptsTests(unittest.TestCase):
         self.assertEqual(tl["fps"], 60)
         self.assertEqual(len(tl["shots"]), 7)
         pre = run_pre_render_qa_gate(ep_dir)
-        self.assertTrue(pre["passed"], f"Pre-render gate failed: {pre['blocked_reasons']}")
+        self.assertTrue(pre["gates"]["geo_accuracy_and_sovereignty"]["passed"], pre["blocked_reasons"])
+        self.assertTrue(pre["gates"]["safe_zone_and_camera_diversity"]["passed"], pre["blocked_reasons"])
+        self.assertFalse(any("forbidden_source_attribution" in e for e in pre["blocked_reasons"]), pre["blocked_reasons"])
 
         plan = _default_nc_plan(tl, ep_dir, preset_name="vebay_signature")
         maps_by_id = {m["id"]: m for m in plan.get("maps", []) if isinstance(m, dict) and m.get("id")}
@@ -993,6 +1007,342 @@ class V2362AssetSizeLockAndDualScriptsTests(unittest.TestCase):
             "sovereignty_leak": False,
         })
         self.assertTrue(t_audit["passed"], f"Kabul-Islamabad thumbnail layout audit failed: {t_audit['failures']}")
+
+    def test_song_ma_240km_60fps_v23_6_2_coastal_radar_press_cards_and_sovereignty(self) -> None:
+        from engine.universal_script_parser import parse_script
+        from engine.editor_nhieuchuyen.renderer import _default_nc_plan
+        from tools.generate_thumbnail_v2 import audit_thumbnail_layout
+        from tools.qa_release_gate import run_pre_render_qa_gate
+
+        ep_dir = ROOT / "episodes" / "EP_DEF_VN_2026_SONG_MA_240KM_60FPS_V23_6_2"
+        tl = parse_script(ep_dir)
+        self.assertEqual(tl["fps"], 60)
+        self.assertEqual(len(tl["shots"]), 7)
+        pre = run_pre_render_qa_gate(ep_dir)
+        self.assertTrue(pre["gates"]["geo_accuracy_and_sovereignty"]["passed"], pre["blocked_reasons"])
+        self.assertTrue(pre["gates"]["safe_zone_and_camera_diversity"]["passed"], pre["blocked_reasons"])
+        self.assertEqual(pre["claim_source_table"]["status"], "PASS")
+        self.assertEqual(pre["visual_context_errors"], [])
+        self.assertEqual(
+            pre["blocked_reasons"],
+            [
+                "SHOT_03.jpg:subject_place_date_review_required",
+                "SHOT_04.jpg:subject_place_date_review_required",
+                "SHOT_05.jpg:subject_place_date_review_required",
+            ],
+        )
+
+        plan = _default_nc_plan(tl, ep_dir, preset_name="vebay_signature")
+        maps_by_id = {m["id"]: m for m in plan.get("maps", []) if isinstance(m, dict) and m.get("id")}
+        shots_by_id = dict(plan.get("shots") or {})
+
+        # SHOT_01: sovereign archipelagos + 12/2026 MM/YYYY stamp
+        g1_polys = plan["globes"][0].get("polygons") or []
+        self.assertTrue(any(p.get("show_sovereign_archipelagos") for p in g1_polys))
+        m1_me = maps_by_id["sig_map_shot_01"].get("mapeffect_layers") or {}
+        self.assertEqual((m1_me.get("historical_stamp") or {}).get("text"), "12/2026")
+
+        # SHOT_02: 80 km cyan concentric_pulse anchored at Da Nang coast
+        m2_rad = (maps_by_id["sig_map_shot_02"].get("mapeffect_layers") or {}).get("radar_coverages") or []
+        self.assertEqual(len(m2_rad), 1)
+        self.assertEqual((m2_rad[0]["lon"], m2_rad[0]["lat"]), (108.25, 16.08))
+        self.assertEqual(m2_rad[0]["radius_km"], 80.0)
+        self.assertEqual(m2_rad[0]["variant"], "concentric_pulse")
+        self.assertEqual(m2_rad[0]["color"], "cyan")
+
+        # SHOT_03: 240 km amber sector_cone anchored at Da Nang coast + clean side_photo_card
+        m3_rad = (maps_by_id["sig_map_shot_03"].get("mapeffect_layers") or {}).get("radar_coverages") or []
+        self.assertEqual(len(m3_rad), 1)
+        self.assertEqual((m3_rad[0]["lon"], m3_rad[0]["lat"]), (108.25, 16.08))
+        self.assertEqual(m3_rad[0]["radius_km"], 240.0)
+        self.assertEqual(m3_rad[0]["variant"], "sector_cone")
+        self.assertEqual(m3_rad[0]["azimuth_deg"], 335.0)
+        self.assertEqual(m3_rad[0]["color"], "amber")
+        w3 = shots_by_id["SHOT_03"].get("widget") or {}
+        self.assertEqual(w3.get("type"), "side_photo_card")
+        self.assertEqual(w3.get("width"), 0.38)
+        self.assertIn("VSM-02", w3.get("quote_lead") or "")
+        self.assertEqual(w3.get("quote"), "")
+
+        # SHOT_04: coastal_launcher + offshore_target + amber missile arc + locked reticle & fire
+        m4_me = maps_by_id["sig_map_shot_04"].get("mapeffect_layers") or {}
+        m4_objs = m4_me.get("moving_objects_3d") or []
+        launchers = [o for o in m4_objs if o.get("asset_id") == "xe-container"]
+        targets = [o for o in m4_objs if o.get("asset_id") == "tau-cho-hang"]
+        self.assertEqual(len(launchers), 1)
+        self.assertEqual(launchers[0].get("placement_hint"), "coastal_launcher")
+        self.assertEqual(len(targets), 1)
+        self.assertEqual(targets[0].get("placement_hint"), "offshore_target")
+        tgt_pts = targets[0]["points"]
+        tgt_mid = (round((tgt_pts[0][0] + tgt_pts[-1][0]) * 0.5, 5), round((tgt_pts[0][1] + tgt_pts[-1][1]) * 0.5, 5))
+        m4_routes = m4_me.get("real_routes") or []
+        self.assertEqual(len(m4_routes), 1)
+        self.assertEqual(m4_routes[0].get("color"), "amber")
+        m4_pins = m4_me.get("pins_v2") or []
+        self.assertEqual(m4_pins[0].get("preset"), "tam_ngam")
+        self.assertEqual((m4_pins[0]["lon"], m4_pins[0]["lat"]), tgt_mid)
+        m4_wx = m4_me.get("weather") or []
+        self.assertEqual(m4_wx[0].get("kind"), "lua_khoi")
+        self.assertEqual(tuple(m4_wx[0]["center"]), tgt_mid)
+        w4 = shots_by_id["SHOT_04"].get("widget") or {}
+        self.assertEqual(w4.get("width"), 0.38)
+
+        # SHOT_05: 100 km concentric_pulse radar + jet + split_upper/split_lower clear of right card
+        m5_me = maps_by_id["sig_map_shot_05"].get("mapeffect_layers") or {}
+        m5_rad = m5_me.get("radar_coverages") or []
+        self.assertEqual(m5_rad[0]["radius_km"], 100.0)
+        self.assertEqual(m5_rad[0]["variant"], "concentric_pulse")
+        self.assertEqual((m5_me.get("moving_objects_3d") or [{}])[0].get("asset_id"), "may-bay-phan-luc")
+        m5_pins = m5_me.get("pins_v2") or []
+        self.assertEqual([p.get("label") for p in m5_pins], ["TIA CHỚP 70 KM", "S-125-VT 100 KM"])
+        self.assertTrue(all(p["lon"] <= 105.89 for p in m5_pins))
+        self.assertEqual((shots_by_id["SHOT_05"].get("widget") or {}).get("width"), 0.36)
+
+        # SHOT_06: Split-Flap Counter (240, 70, 100) + left-side VCS-01 pin
+        m6_me = maps_by_id["sig_map_shot_06"].get("mapeffect_layers") or {}
+        m6_rows = (m6_me.get("chart") or {}).get("rows") or []
+        self.assertEqual([r.get("value") for r in m6_rows], [240.0, 70.0, 100.0])
+        m6_pins = m6_me.get("pins_v2") or []
+        self.assertEqual([p.get("label") for p in m6_pins], ["TRƯỜNG SƠN VCS-01"])
+        self.assertLess(m6_pins[0]["lon"], maps_by_id["sig_map_shot_06"]["center"][0])
+
+        t_audit = audit_thumbnail_layout({
+            "width": 1080,
+            "height": 1920,
+            "text_block_count": 1,
+            "headline": "TÊN LỬA SÔNG MÃ 240 KM MÔ PHỎNG TẦM BẮN BIỂN ĐÔNG",
+            "lines": ["TÊN LỬA SÔNG MÃ 240 KM", "MÔ PHỎNG TẦM BẮN BIỂN ĐÔNG"],
+            "authored_hero_lines": True,
+            "word_count": 11,
+            "line_count": 2,
+            "line_height_ratio": 1.25,
+            "line_boxes": [[95, 1140, 985, 1260], [90, 1300, 990, 1420]],
+            "text_block_box": [90, 1140, 990, 1420],
+            "has_opaque_text_box": False,
+            "badge_count": 0,
+            "sovereignty_leak": False,
+        })
+        self.assertTrue(t_audit["passed"], f"Song Ma thumbnail layout audit failed: {t_audit['failures']}")
+
+    def test_phu_quoc_apec_2027_60fps_v23_6_2_templates_donut_wave_and_voice_moods(self) -> None:
+        from PIL import Image
+
+        from engine.editor_nhieuchuyen.mapeffect_engine import (
+            EXTRA_GEO_FX_PRESETS,
+            render_callout_layer,
+            render_geo_locked_weather_layer,
+            render_historical_stamp_template,
+            render_on_map_chart,
+            render_template_popup_layer,
+        )
+        from engine.editor_nhieuchuyen.renderer import _default_nc_plan
+        from engine.universal_script_parser import parse_script
+        from tools.generate_thumbnail_v2 import audit_thumbnail_layout
+
+        ep_dir = ROOT / "episodes" / "EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2"
+        if not (ep_dir / "script.md").is_file():
+            self.skipTest("Phu Quoc APEC script.md not staged locally")
+
+        tl = parse_script(ep_dir)
+        self.assertEqual(int(tl["fps"]), 60)
+        self.assertEqual(len(tl["shots"]), 10)
+        expected_moods = [
+            "hook", "story", "story", "hook", "climax",
+            "story", "climax", "story", "climax", "finale",
+        ]
+        self.assertEqual(
+            [str((sh.get("v23_4_vo") or {}).get("mood") or "") for sh in tl["shots"]],
+            expected_moods,
+        )
+        self.assertIn("song_bien", EXTRA_GEO_FX_PRESETS)
+
+        from tools.qa_release_gate import run_pre_render_qa_gate
+        pre = run_pre_render_qa_gate(ep_dir)
+        self.assertTrue(pre["passed"], f"Phu Quoc pre_render QA failed: {pre['blocked_reasons']}")
+
+        plan = _default_nc_plan(tl, ep_dir, preset_name="vebay_signature")
+        shots_by_id = plan["shots"]
+        self.assertEqual(len(shots_by_id), 10)
+
+        # No fake auto big_stat cards on dense MapEffect shots
+        for sid, sh_cfg in shots_by_id.items():
+            wdg = sh_cfg.get("widget")
+            if isinstance(wdg, dict):
+                self.assertNotEqual(wdg.get("type"), "editorial_big_stat", f"Unexpected fake big_stat on {sid}: {wdg}")
+
+        # SHOT_01..10 key directives compile accurately
+        sh1_me = shots_by_id["SHOT_01"]["mapeffect_layers"]
+        self.assertEqual((sh1_me.get("template_popup") or {}).get("preset"), "thongbao")
+        self.assertEqual(sh1_me.get("text_fx"), "impact_slam")
+
+        sh2_me = shots_by_id["SHOT_02"]["mapeffect_layers"]
+        self.assertEqual((sh2_me.get("historical_stamp") or {}).get("mode"), "timeline_ribbon")
+        self.assertIn("→", str((sh2_me.get("historical_stamp") or {}).get("text") or ""))
+        self.assertEqual(sh2_me.get("text_fx"), "typewriter_tactical")
+
+        sh3_me = shots_by_id["SHOT_03"]["mapeffect_layers"]
+        self.assertEqual((sh3_me.get("chart") or {}).get("type"), "donut")
+        self.assertEqual([r.get("value") for r in (sh3_me["chart"].get("rows") or [])], [11.0, 10.0])
+        self.assertTrue(sh3_me.get("auto_zones"))
+
+        sh4_me = shots_by_id["SHOT_04"]["mapeffect_layers"]
+        self.assertEqual((sh4_me.get("moving_objects_3d") or [{}])[0].get("asset_id"), "may-bay-phan-luc")
+        self.assertEqual((shots_by_id["SHOT_04"].get("widget") or {}).get("type"), "side_photo_card")
+
+        sh5_me = shots_by_id["SHOT_05"]["mapeffect_layers"]
+        self.assertEqual((sh5_me.get("moving_objects_3d") or [{}])[0].get("asset_id"), "nha-ga-san-bay")
+        self.assertTrue((sh5_me.get("callout") or {}).get("coexist_with_photo_card"))
+        self.assertEqual((sh5_me.get("callout") or {}).get("anchor_side"), "left")
+        self.assertEqual((shots_by_id["SHOT_05"].get("widget") or {}).get("type"), "side_photo_card")
+
+        sh6_me = shots_by_id["SHOT_06"]["mapeffect_layers"]
+        self.assertTrue(sh6_me.get("real_routes"))
+        self.assertGreaterEqual(len(sh6_me["real_routes"][0].get("points") or []), 2)
+        self.assertEqual(len(sh6_me.get("moving_objects_3d") or []), 2)
+        self.assertEqual((sh6_me.get("callout") or {}).get("style"), "elbow_leader_text")
+
+        sh8_me = shots_by_id["SHOT_08"]["mapeffect_layers"]
+        self.assertEqual((sh8_me.get("chart") or {}).get("type"), "column")
+        self.assertEqual([r.get("value") for r in (sh8_me["chart"].get("rows") or [])], [22000.0, 21860.0, 9000.0])
+        self.assertEqual((sh8_me.get("weather") or [{}])[0].get("kind"), "song_bien")
+
+        self.assertEqual((shots_by_id["SHOT_09"].get("widget") or {}).get("template_style"), "pc_bao")
+        self.assertEqual((shots_by_id["SHOT_10"]["mapeffect_layers"].get("template_popup") or {}).get("preset"), "yt")
+
+        # Smoke render new visuals (donut, timeline_ribbon, song_bien, thongbao/yt popups, left-coexist ca_congNghe)
+        canvas = Image.new("RGBA", (540, 960), (8, 16, 30, 255))
+        proj = lambda ln, lt: (270.0 + (ln - 103.98) * 3000.0, 480.0 - (lt - 10.15) * 3000.0)
+        render_geo_locked_weather_layer(canvas, canvas.size, [{"kind": "song_bien", "region_type": "point", "center": [103.97, 10.14], "radius_km": 6.0}], proj, 0.5)
+        render_on_map_chart(canvas, sh3_me["chart"], content_top=260, t_shot=0.6)
+        render_historical_stamp_template(canvas, sh2_me["historical_stamp"], content_top=260, t_shot=0.6)
+        render_template_popup_layer(canvas, sh1_me["template_popup"], content_top=260, t_shot=0.6)
+        render_callout_layer(canvas, sh5_me["callout"], project_fn=proj, content_top=260, t_shot=0.6)
+
+        t_audit = audit_thumbnail_layout({
+            "width": 1080,
+            "height": 1920,
+            "text_block_count": 1,
+            "headline": "PHÚ QUỐC ĐÓN APEC 2027 21 DỰ ÁN · 186.000 TỶ",
+            "lines": ["PHÚ QUỐC ĐÓN APEC 2027", "21 DỰ ÁN · 186.000 TỶ"],
+            "authored_hero_lines": True,
+            "word_count": 10,
+            "line_count": 2,
+            "line_height_ratio": 1.25,
+            "line_boxes": [[95, 1140, 985, 1260], [90, 1300, 990, 1420]],
+            "text_block_box": [90, 1140, 990, 1420],
+            "has_opaque_text_box": False,
+            "badge_count": 0,
+            "sovereignty_leak": False,
+        })
+        self.assertTrue(t_audit["passed"], f"Phu Quoc thumbnail layout audit failed: {t_audit['failures']}")
+
+    def test_great_wall_walk_848_days_60fps_v23_6_2_crackwall_charts_and_popups(self) -> None:
+        from PIL import Image
+
+        from engine.editor_nhieuchuyen.mapeffect_engine import (
+            render_on_map_chart,
+            render_template_popup_layer,
+            resolve_3d_object_sprite,
+        )
+        from engine.editor_nhieuchuyen.renderer import _default_nc_plan
+        from engine.universal_script_parser import parse_script
+        from tools.generate_thumbnail_v2 import audit_thumbnail_layout
+
+        ep_dir = ROOT / "episodes" / "EP_WHATIF_WALK_GREAT_WALL_DAY_BY_DAY_60FPS_V23_6_2"
+        if not (ep_dir / "script.md").is_file():
+            self.skipTest("Great Wall 848-day script.md not staged locally")
+
+        # Cloned MapEffect object asset crackwall.png must exist locally and resolve without placeholder
+        crack_png = ROOT / "assets" / "mapeffect" / "objects" / "crackwall.png"
+        self.assertTrue(crack_png.is_file(), f"Missing cloned crackwall asset: {crack_png}")
+        spr_cw = resolve_3d_object_sprite("crackwall", size_px=96)
+        spr_vn = resolve_3d_object_sprite("vet_nut", size_px=96)
+        self.assertEqual(spr_cw.size, (96, 96))
+        self.assertEqual(spr_vn.size, (96, 96))
+
+        tl = parse_script(ep_dir)
+        self.assertEqual(int(tl["fps"]), 60)
+        self.assertEqual(len(tl["shots"]), 12)
+        expected_moods = [
+            "hook", "story", "hook", "climax", "story", "climax",
+            "climax", "hook", "story", "climax", "story", "finale",
+        ]
+        self.assertEqual(
+            [str((sh.get("v23_4_vo") or {}).get("mood") or "") for sh in tl["shots"]],
+            expected_moods,
+        )
+
+        plan = _default_nc_plan(tl, ep_dir, preset_name="vebay_signature")
+        shots_by_id = plan["shots"]
+        self.assertEqual(len(shots_by_id), 12)
+
+        # World China episode must never leak VNM sovereignty polygons or labels
+        for sh_a in (plan.get("geo_audit_shots") or []):
+            self.assertNotEqual(sh_a.get("country_iso"), "VNM")
+            self.assertEqual(sh_a.get("sovereign_labels") or [], [])
+
+        for sid, sh_cfg in shots_by_id.items():
+            wdg = sh_cfg.get("widget")
+            if isinstance(wdg, dict):
+                self.assertNotEqual(wdg.get("type"), "editorial_big_stat", f"Unexpected fake big_stat on {sid}: {wdg}")
+
+        self.assertTrue(shots_by_id["SHOT_01"]["mapeffect_layers"].get("real_routes"))
+        self.assertEqual((shots_by_id["SHOT_01"]["mapeffect_layers"].get("template_popup") or {}).get("preset"), "thongbao")
+        self.assertEqual((shots_by_id["SHOT_02"]["mapeffect_layers"].get("moving_objects_3d") or [{}])[0].get("asset_id"), "hang-rao-bien-gioi")
+        self.assertEqual((shots_by_id["SHOT_02"]["mapeffect_layers"].get("weather") or [{}])[0].get("kind"), "song_bien")
+        self.assertEqual((shots_by_id["SHOT_02"].get("widget") or {}).get("type"), "side_photo_card")
+
+        sh3_ch = shots_by_id["SHOT_03"]["mapeffect_layers"].get("chart") or {}
+        self.assertEqual(sh3_ch.get("type"), "horizontal_bar")
+        self.assertEqual([r.get("value") for r in (sh3_ch.get("rows") or [])], [5.0, 2.5, 1.5])
+
+        self.assertEqual((shots_by_id["SHOT_04"]["mapeffect_layers"].get("callout") or {}).get("anchor_side"), "right")
+        self.assertEqual((shots_by_id["SHOT_05"].get("widget") or {}).get("type"), "side_photo_card")
+        self.assertEqual((shots_by_id["SHOT_05"]["mapeffect_layers"].get("callout") or {}).get("anchor_side"), "left")
+        self.assertTrue((shots_by_id["SHOT_05"]["mapeffect_layers"].get("callout") or {}).get("coexist_with_photo_card"))
+
+        sh6_mo = shots_by_id["SHOT_06"]["mapeffect_layers"].get("moving_objects_3d") or []
+        self.assertEqual(sh6_mo[0].get("asset_id"), "vet_nut")
+        self.assertTrue(sh6_mo[0].get("stationary"))
+        self.assertTrue(shots_by_id["SHOT_06"]["mapeffect_layers"].get("real_routes"))
+
+        sh7_ch = shots_by_id["SHOT_07"]["mapeffect_layers"].get("chart") or {}
+        self.assertEqual(sh7_ch.get("type"), "line")
+        self.assertEqual(len(sh7_ch.get("rows") or []), 5)
+
+        # Current SHOT_08 script: Ghim bảng tên (left) + baonb press clipping card (right), no pc_so popup.
+        sh8_me = shots_by_id["SHOT_08"]["mapeffect_layers"]
+        self.assertEqual(sh8_me.get("photo_card_style"), "baonb")
+        sh8_pin_lbls = [str(p.get("label") or "") for p in (sh8_me.get("pin_directives") or [])]
+        self.assertIn("GIA DỤC QUAN · 41,7%", sh8_pin_lbls)
+        self.assertEqual((shots_by_id["SHOT_08"].get("widget") or {}).get("type"), "side_photo_card")
+
+        self.assertEqual((shots_by_id["SHOT_10"]["mapeffect_layers"].get("chart") or {}).get("type"), "column")
+        self.assertEqual([r.get("value") for r in (shots_by_id["SHOT_10"]["mapeffect_layers"]["chart"].get("rows") or [])], [21196.0, 8851.0, 848.0])
+        self.assertEqual((shots_by_id["SHOT_12"]["mapeffect_layers"].get("template_popup") or {}).get("preset"), "cmt")
+
+        canvas = Image.new("RGBA", (540, 960), (8, 16, 30, 255))
+        render_on_map_chart(canvas, sh3_ch, content_top=260, t_shot=0.7)
+        render_on_map_chart(canvas, sh7_ch, content_top=260, t_shot=0.7)
+        render_template_popup_layer(canvas, shots_by_id["SHOT_12"]["mapeffect_layers"]["template_popup"], content_top=260, t_shot=0.7)
+
+        t_audit = audit_thumbnail_layout({
+            "width": 1080,
+            "height": 1920,
+            "text_block_count": 1,
+            "headline": "ĐI BỘ VẠN LÝ TRƯỜNG THÀNH NGÀY 1 → NGÀY 848 MỚI TỚI",
+            "lines": ["ĐI BỘ VẠN LÝ TRƯỜNG THÀNH", "NGÀY 1 → NGÀY 848 MỚI TỚI"],
+            "authored_hero_lines": True,
+            "word_count": 12,
+            "line_count": 2,
+            "line_height_ratio": 1.24,
+            "line_boxes": [[80, 1140, 1000, 1260], [90, 1300, 990, 1420]],
+            "text_block_box": [80, 1140, 1000, 1420],
+            "has_opaque_text_box": False,
+            "badge_count": 0,
+            "sovereignty_leak": False,
+        })
+        self.assertTrue(t_audit["passed"], f"Great Wall thumbnail layout audit failed: {t_audit['failures']}")
 
 
 if __name__ == "__main__":

@@ -2197,8 +2197,8 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(rules_res.status_code, 200)
         rules_body = rules_res.json()
         self.assertEqual(rules_body["filename"], "rules.md")
-        self.assertIn("EPISODE_ID:", rules_body["markdown"])
-        self.assertIn("CAMERA RULE", rules_body["markdown"])
+        self.assertIn("Phất Bậy V6.4", rules_body["markdown"])
+        self.assertIn("Esri World_Imagery", rules_body["markdown"])
 
         dl_res = self.client.get("/api/v1/prompt-rules/download")
         self.assertEqual(dl_res.status_code, 200)
@@ -2206,9 +2206,14 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(dl_res.text, rules_body["markdown"])
 
         pid = self.client.post("/api/v1/projects", json={"name": "Prompt Rules Test"}).json()["id"]
-        pack = self.client.get("/api/v1/prompt-template", params={"project_id": pid, "duration_sec": 36}).json()
+        for seconds in (36, 89, 151):
+            self.assertEqual(self.client.get("/api/v1/prompt-template", params={"duration_sec": seconds}).status_code, 422)
+        for seconds in (90, 120, 150):
+            self.assertEqual(self.client.get("/api/v1/prompt-template", params={"duration_sec": seconds}).status_code, 200)
+        pack = self.client.get("/api/v1/prompt-template", params={"project_id": pid}).json()
         self.assertTrue(pack["pacing_blueprint"][0].get("voice_guide"))
-        self.assertIn("rules.md", pack["combined_prompt"])
+        self.assertIn(rules_body["markdown"], pack["system_prompt"])
+        self.assertIn("120 giây", pack["user_prompt"])
 
     def test_script_preflight_flags_flat_voice_silent_sfx_and_camera_mismatch(self):
         pid = self.client.post("/api/v1/projects", json={"name": "Emotion Preflight Test"}).json()["id"]

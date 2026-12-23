@@ -1768,6 +1768,7 @@ def validate_script_preflight(
     alias_map, max_words = _cached_country_lookup(geojson_path)
 
     globals_dict, parsed_shots, anomalies = _parse_strict_for_preflight(target_md)
+    final_v64 = bool(re.search(r"(?im)^\s*VEBAY_RULES:\s*6\.4\s*$", markdown))
     for anomaly in anomalies:
         code = anomaly["code"]
         if code in {"MARKDOWN_FENCE", "MARKDOWN_FIELD_WRAPPER", "TRAILING_CHATGPT_PROSE"}:
@@ -1831,6 +1832,14 @@ def validate_script_preflight(
         fields = src["fields"]
         shot_bad = False
         shot_warn = False
+
+        if final_v64:
+            public_text = f"{fields.get('POPUP', '')}\n{fields.get('VOICE', '')}"
+            if re.search(r"\b(?:beat_sync(?:\.json)?\b|safe[- ]zone\s+ok\b|synced\s+by\b|sync\s+vo\b|ken\s+burns\s+\d+\s*%)", public_text, re.I):
+                shot_bad = True
+                errors.append({"shot": shot_id, "code": "VISIBLE_PRODUCTION_NOTE",
+                               "message": "Nhãn biên tập lẫn vào POPUP hoặc VOICE.",
+                               "hint": "Chuyển ghi chú kỹ thuật sang HÌNH ẢNH."})
 
         if src["number"] != index:
             shot_bad = True
@@ -2547,7 +2556,7 @@ def build_chatgpt_prompt_pack(
     project_id: str | None = None,
     aspect: str = "9:16",
     style: str = "vebay_master",
-    duration_sec: int = 36,
+    duration_sec: int = 120,
     topic: str = "",
     focus_notes: str = "",
     tone_mode: str = "curious_earth",
@@ -2565,7 +2574,7 @@ def build_chatgpt_prompt_pack(
     is_nc_unified = is_editor_nhieuchuyen or is_vebay_signature
     canonical_style = style_key if is_nc_unified else VEBAY_SIGNATURE_PACING["id"]
     style_title = (
-        "VEBAY Signature (Địa cầu 3D NASA × Bản đồ Vệ tinh × @editornhieuchuyen)"
+        "VEBAY Signature (Esri World Imagery)"
         if is_vebay_signature
         else (
             "Editor Nhiều Chuyện (@editornhieuchuyen · Data Explainer & Ảnh Crawl Báo Chí)"
@@ -2735,6 +2744,32 @@ SCENE TYPE: map_studio_stage
         f"dùng đúng `?` / `!` ở `VOICE:` khóa cặp `CAMERA RULE` + `SFX` thật theo từng pha, "
         f"giữ `POPUP` 2–5 từ khớp số liệu với `VOICE` và chốt Payoff rõ ở SHOT cuối."
     )
+    final_v64 = style_key in {"vebay_signature", "vebay_master"}
+    if final_v64:
+        mapeffect_summary["owner_voice_label"] = "Fenrir vi-VN"
+        if not 90 <= duration_sec <= 150:
+            raise ValueError("VEBAY V6.4 final requires 90–150 seconds")
+        contract = Path(__file__).resolve().parents[1] / "docs" / "PHAT_BAY_V6_4.md"
+        system_prompt = contract.read_text(encoding="utf-8") + (
+            "\n\nĐịnh dạng nhập Studio: trả về một khối Markdown với EPISODE_ID, FORMAT, FPS, "
+            "SCENE_TYPE: map_studio_stage. Mỗi ## SHOT NN — mm:ss–mm:ss có VOICE:, HÌNH ẢNH: "
+            "(ghi cả zoom và động cơ camera), POPUP:, SFX:, MOTION RULE:, CAMERA RULE:, "
+            "SCENE TYPE: map_studio_stage. Viết tên trường sát lề trái, không gạch đầu dòng. "
+            "Chỉ dùng ID SFX đã cho, ngăn cách bằng dấu phẩy. Timecode dự kiến sẽ khóa lại sau khi đo WAV. "
+            "Sau EPISODE_ID ghi VEBAY_RULES: 6.4. Mỗi shot thêm hai dòng telemetry, thay giá trị mẫu "
+            "bằng tọa độ WGS84 có nguồn, mã ISO3 và zoom thật: "
+            "'- **Địa điểm:** Tên (`country_iso: ISO3`) | `lat: LAT`, `lon: LON`' và "
+            "'- **Camera & Transition:** `zoom: START -> END`'. POPUP chỉ ghi chữ hiện trên hình. "
+            "Ghi chỉ dẫn đồng bộ, safe-zone, Ken Burns và tên file ở phần HÌNH ẢNH. "
+            "Giữ VOICE và POPUP chỉ chứa nội dung cho khán giả. Cuối khối ghi ## FACT CHECK + SOURCES."
+        )
+        user_prompt = (f"EPISODE_ID: {ep_id}\nFORMAT: {aspect}\nFPS: 60\n"
+                       f"Final mục tiêu {duration_sec} giây. Tổng VOICE khoảng {round(duration_sec*3.2)} từ tiếng Việt "
+                       f"(đếm các từ cách nhau bằng khoảng trắng). Chủ đề: {safe_topic}\n{safe_focus}\n"
+                       f"MOTION RULE hợp lệ: {', '.join(PURE_SAFE_MOTION_RULES)}. "
+                       f"CAMERA RULE hợp lệ: {', '.join(SAFE_CAMERA_RULES)}. "
+                       f"SFX có sẵn: {', '.join(item['id'] for item in sfx_items)}.")
+        style_title = "Phất Bậy V6.4 · Esri World Imagery · Fenrir vi-VN"
     combined_prompt = system_prompt + "\n\n---\n\n" + user_prompt
     estimated_tokens = max(1, round(len(combined_prompt) / 3.6))
 
@@ -2757,7 +2792,8 @@ SCENE TYPE: map_studio_stage
         "system_prompt": system_prompt,
         "user_prompt": user_prompt,
         "combined_prompt": combined_prompt,
-        "research_note": research_note,
+        "research_note": ("Phất Bậy V6.4 · Final 90–150 giây · Esri World_Imagery · Fenrir vi-VN"
+                          if final_v64 else research_note),
         "topic_presets": [dict(item) for item in PROMPT_TOPIC_PRESETS],
         "pacing_synthesis": {
             "title": style_title,

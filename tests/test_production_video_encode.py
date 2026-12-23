@@ -65,7 +65,7 @@ class ProductionVideoEncodeTests(unittest.TestCase):
                 subprocess.CompletedProcess([], 0, "", ""),  # gain1
                 subprocess.CompletedProcess([], 0, "", fake_meter_json(-14.6, -2.0)),  # pass 2
                 subprocess.CompletedProcess([], 0, "", ""),  # gain2
-                subprocess.CompletedProcess([], 0, "", fake_meter_json(-13.88, -1.42, 6.1)),  # final verify
+                subprocess.CompletedProcess([], 0, "", fake_meter_json(-13.88, -1.62, 4.15)),  # final verify
             ]
             idx_ok = {"n": 0}
 
@@ -79,7 +79,7 @@ class ProductionVideoEncodeTests(unittest.TestCase):
 
             with patch("engine.production_pipeline.subprocess.run", side_effect=run_ok):
                 metrics = _normalize_delivery_audio(mp4, bitrate="192k", duration=10.0, log=log)
-            self.assertEqual(metrics, {"integrated_lufs": -13.88, "true_peak_dbtp": -1.42, "lra_lu": 6.1})
+            self.assertEqual(metrics, {"integrated_lufs": -13.88, "true_peak_dbtp": -1.62, "lra_lu": 4.15})
             self.assertEqual(idx_ok["n"], len(seq_ok))
 
             # Case 2: All 3 correction passes + terminal verification fail loudness spec -> RuntimeError.
@@ -161,7 +161,7 @@ class ProductionVideoEncodeTests(unittest.TestCase):
                 subprocess.CompletedProcess([], 0, "", ""),  # normalized write
                 subprocess.CompletedProcess([], 0, "", fake_meter_json(-13.84, -0.98, 4.3)),  # pass 0: I ok, TP over
                 subprocess.CompletedProcess([], 0, "", ""),  # gain0
-                subprocess.CompletedProcess([], 0, "", fake_meter_json(-14.30, -1.20, 4.2)),  # pass 1: I slightly low, TP ok
+                subprocess.CompletedProcess([], 0, "", fake_meter_json(-14.30, -1.65, 4.2)),  # pass 1: I slightly low, TP ok
                 subprocess.CompletedProcess([], 0, "", ""),  # gain1
                 subprocess.CompletedProcess([], 0, "", fake_meter_json(-13.88, -1.78, 4.2)),  # pass 2: passed
             ]
@@ -181,10 +181,10 @@ class ProductionVideoEncodeTests(unittest.TestCase):
                 metrics = _normalize_delivery_audio(mp4, bitrate="192k", duration=10.0, log=log)
             self.assertEqual(metrics, {"integrated_lufs": -13.88, "true_peak_dbtp": -1.78, "lra_lu": 4.2})
             self.assertEqual(idx["n"], len(seq))
-            # gain0 must not attenuate overall gain when integrated (-13.84) is already inside [-14.25, -13.45]
+            # gain0 must not attenuate overall gain when integrated (-13.84) is already inside [-14.2, -13.8]
             self.assertIn("volume=0.000dB,alimiter=limit=0.72:attack=2:", recorded_filters[3])
             # gain1 must keep tightened monotonic ceiling (<= 0.72) rather than resetting back up to 0.76/0.82
-            self.assertIn("volume=0.500dB,alimiter=limit=0.72:attack=2:", recorded_filters[5])
+            self.assertIn("volume=0.300dB,alimiter=limit=0.72:attack=2:", recorded_filters[5])
 
 
 if __name__ == "__main__":

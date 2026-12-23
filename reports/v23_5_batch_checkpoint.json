@@ -1,22 +1,22 @@
 {
   "episodes": {
-    "EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2": {
+    "EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2": {
       "production": {
-        "episode_id": "EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2",
+        "episode_id": "EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2",
         "mode": "production",
         "status": "PASS",
         "passed": true,
-        "video_path": "D:\\stick-man\\episodes\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2\\renders\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2_production_1080x1920_60fps.mp4",
-        "video_bytes": 144541288,
-        "contact_sheet_jpg": "D:\\stick-man\\episodes\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2\\renders\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2_contact_sheet_4x4.jpg",
-        "thumbnail_jpg": "D:\\stick-man\\episodes\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2\\renders\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2_thumbnail_v2.jpg",
-        "thumbnail_png": "D:\\stick-man\\episodes\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2\\renders\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2_thumbnail_v2.png",
-        "report_path": "D:\\stick-man\\episodes\\EP_GEOPOL_SUWALKI_GAP_NATO_V23_6_2\\reports\\audit_release_report.json",
+        "video_path": "D:\\stick-man\\episodes\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2\\renders\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2_production_1080x1920_60fps.mp4",
+        "video_bytes": 238400960,
+        "contact_sheet_jpg": "D:\\stick-man\\episodes\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2\\renders\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2_contact_sheet_4x4.jpg",
+        "thumbnail_jpg": "D:\\stick-man\\episodes\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2\\renders\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2_thumbnail_v2.jpg",
+        "thumbnail_png": "D:\\stick-man\\episodes\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2\\renders\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2_thumbnail_v2.png",
+        "report_path": "D:\\stick-man\\episodes\\EP_INFRA_VN_2026_PHU_QUOC_APEC_60FPS_V23_6_2\\reports\\audit_release_report.json",
         "blocked_reasons": [],
         "ebur128": {
           "integrated_lufs": -13.6,
-          "lra_lu": 4.4,
-          "true_peak_dbtp": -1.5
+          "lra_lu": 4.3,
+          "true_peak_dbtp": -2.2
         }
       }
     }

@@ -285,26 +285,36 @@ class VoiceProsodyAndPhoneticTests(unittest.TestCase):
             self.assertTrue(prof["ref_prompt_wav"].endswith("owner_ref_prompt.wav"))
 
     def test_tiered_temperatures_speeds_loudness_and_trim_trailing_silence(self) -> None:
-        hook = _expressive_prosody_params("95% dân số Australia sống bám bờ biển!", shot_index=0, total_shots=8)
-        story = _expressive_prosody_params("Vùng Outback nằm sâu trong nội địa khô hạn.", shot_index=2, total_shots=8)
-        climax = _expressive_prosody_params("Cả một lục địa gần như trống trơn!", shot_index=3, total_shots=8)
-        finale = _expressive_prosody_params("Bạn chọn sống ở đâu?", shot_index=7, total_shots=8)
+        # 1. Single-reference fallback keeps V23.4 tiering (0.55-0.70)
+        hook_1 = _expressive_prosody_params("95% dân số Australia sống bám bờ biển!", shot_index=0, total_shots=8, three_mood_override=False)
+        story_1 = _expressive_prosody_params("Vùng Outback nằm sâu trong nội địa khô hạn.", shot_index=2, total_shots=8, three_mood_override=False)
+        climax_1 = _expressive_prosody_params("Cả một lục địa gần như trống trơn!", shot_index=3, total_shots=8, three_mood_override=False)
+        finale_1 = _expressive_prosody_params("Bạn chọn sống ở đâu?", shot_index=7, total_shots=8, three_mood_override=False)
 
-        self.assertGreaterEqual(hook["temperature"], 0.62)
-        self.assertLessEqual(hook["temperature"], 0.70)
-        self.assertEqual(hook["effective_speed"], 1.04)
-        self.assertGreaterEqual(climax["temperature"], 0.62)
-        self.assertEqual(climax["effective_speed"], 1.04)
-        self.assertGreaterEqual(story["temperature"], 0.55)
-        self.assertLessEqual(story["temperature"], 0.60)
-        self.assertEqual(story["top_p"], 0.85)
-        self.assertEqual(story["top_k"], 30)
-        self.assertEqual(story["effective_speed"], 1.0)
-        self.assertEqual(finale["effective_speed"], 0.96)
-        self.assertGreaterEqual(hook["target_active_dbfs"] - story["target_active_dbfs"], 1.19)
-        self.assertLessEqual(hook["target_active_dbfs"] - story["target_active_dbfs"], 1.55)
-        self.assertGreaterEqual(climax["target_active_dbfs"] - story["target_active_dbfs"], 1.19)
-        self.assertLessEqual(climax["target_active_dbfs"] - story["target_active_dbfs"], 1.55)
+        self.assertGreaterEqual(hook_1["temperature"], 0.62)
+        self.assertLessEqual(hook_1["temperature"], 0.70)
+        self.assertEqual(hook_1["effective_speed"], 1.04)
+        self.assertGreaterEqual(climax_1["temperature"], 0.62)
+        self.assertEqual(climax_1["effective_speed"], 1.04)
+        self.assertGreaterEqual(story_1["temperature"], 0.55)
+        self.assertLessEqual(story_1["temperature"], 0.60)
+        self.assertEqual(story_1["top_p"], 0.85)
+        self.assertEqual(story_1["top_k"], 30)
+        self.assertEqual(story_1["effective_speed"], 1.0)
+        self.assertEqual(finale_1["effective_speed"], 0.96)
+        self.assertGreaterEqual(hook_1["target_active_dbfs"] - story_1["target_active_dbfs"], 1.19)
+        self.assertLessEqual(hook_1["target_active_dbfs"] - story_1["target_active_dbfs"], 1.55)
+        self.assertGreaterEqual(climax_1["target_active_dbfs"] - story_1["target_active_dbfs"], 1.19)
+        self.assertLessEqual(climax_1["target_active_dbfs"] - story_1["target_active_dbfs"], 1.55)
+
+        # 2. Multi-mood calibrated V23.6.2 (Hook/Climax/Story/Finale in 0.40-0.45)
+        hook = _expressive_prosody_params("95% dân số Australia sống bám bờ biển!", shot_index=0, total_shots=8, three_mood_override=True)
+        story = _expressive_prosody_params("Vùng Outback nằm sâu trong nội địa khô hạn.", shot_index=2, total_shots=8, three_mood_override=True)
+        climax = _expressive_prosody_params("Cả một lục địa gần như trống trơn!", shot_index=3, total_shots=8, three_mood_override=True)
+        finale = _expressive_prosody_params("Bạn chọn sống ở đâu?", shot_index=7, total_shots=8, three_mood_override=True)
+        for p_item in (hook, story, climax, finale):
+            self.assertGreaterEqual(p_item["temperature"], 0.40)
+            self.assertLessEqual(p_item["temperature"], 0.45)
 
         # Synthetic wav with main speech (0.05..0.95s) + silent gap (0.95..1.10s) + 'M.' tail glitch (1.10..1.18s) + dead silence
         sr = 48000
@@ -332,7 +342,7 @@ class SfxAndBroadcastAudioTests(unittest.TestCase):
 
         cfg = DuckingConfig().clamped()
         self.assertEqual(cfg.bgm_attack_ms, 40.0)
-        self.assertEqual(cfg.bgm_release_ms, 300.0)
+        self.assertEqual(cfg.bgm_release_ms, 250.0)
 
         # Flat continuous multi-shot narration shaped cleanly into EBU R128 LRA [3.5, 5.0] LU
         sr = 48000
@@ -365,7 +375,7 @@ class AirportPackV23_4Tests(unittest.TestCase):
     def test_airport_phonetics_and_vo_spec_overrides(self) -> None:
         rules = {
             "4F": "bốn ép",
-            "APEC": "A-pếch",
+            "APEC": "Ây-pếch",
             "VIP": "Víp",
             "5.000 ha": "5000 héc-ta",
             "Changi": "Chan-ghi",

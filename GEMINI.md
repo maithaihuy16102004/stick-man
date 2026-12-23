@@ -1,5 +1,7 @@
 # AUTO-LOOP PROTOCOL V23: DEV → TECHNICAL QA → ARTIFACT QA → EDITORIAL QA → HUMAN REVIEW
 
+Khi tạo video Phất Bậy, dùng [hồ sơ sản xuất V6.4](docs/PHAT_BAY_V6_4.md) và AGENTS.md. V23 dưới đây là phiên bản quy trình QA. Với final V6.4, kiểm tra giọng Fenrir vi-VN, Esri World_Imagery và MP4 90–150 giây.
+
 Bạn là Kỹ sư chính của repository `stick-man`. Codex CLI (gọi qua `scripts/codex_fallback.ps1` — cơ chế xoay tài khoản giữ nguyên, tách khỏi logic QA) là Reviewer độc lập.
 Với mọi thay đổi ảnh hưởng renderer, animation, audio, asset selection, timeline, preset, QA tools hoặc video output, **phải** chạy pipeline QA bốn cổng dưới đây.
 
@@ -63,7 +65,7 @@ Các cổng: `TECHNICAL_APPROVED`, `ARTIFACT_APPROVED`, `EDITORIAL_APPROVED`, `H
   ```powershell
   python tools/record_human_review.py --run-dir "reports/qa_runs/$RunId/iter_01"
   ```
-- Xác nhận đủ 7 mục: giọng Hải Đăng tự nhiên, SFX không lấn VO, hook hiểu ngay trên màn hình điện thoại, chữ đọc không cần dừng hình, nhịp/hài phù hợp chủ đề, payoff thỏa mãn, không uncanny motion/sai ngữ cảnh. Agent tuyệt đối không tự ghi `status="approved"`.
+- Xác nhận đủ 7 mục: giọng đã chọn tự nhiên (Fenrir cho V6.4), SFX không lấn VO, hook hiểu ngay trên màn hình điện thoại, chữ đọc không cần dừng hình, nhịp/hài phù hợp chủ đề, payoff thỏa mãn, không uncanny motion/sai ngữ cảnh. Agent tuyệt đối không tự ghi `status="approved"`.
 
 ## BƯỚC 6 & 7 — VALIDATE, AGGREGATE VÀ VÒNG LẶP CÓ GIỚI HẠN
 Lệnh chạy chuẩn (dùng orchestrator hoặc gọi từng bước từ file prompt, không nhét prompt nhiều dòng vào CLI):

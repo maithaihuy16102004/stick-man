@@ -10,7 +10,9 @@ Do not call generated tones a Vietnamese voice. If the requested script, sheet, 
 
 ## Mandatory Full-HD map sharpness invariant
 
-All 2D/2.5D satellite maps and 3D Earth globes MUST preserve Full-HD native texel density (`min_texel_to_pixel_ratio >= 1.0`, multi-LOD tile pyramid up to Esri `zoom 17`, `4:4:4` chroma mosaics, `1.35x` supersampled 2.5D homography, 4-level trilinear NASA Earth mipmaps, auto-provisioned regional EOX/Esri 3D detail draping, sub-pixel limb anti-aliasing, and CAS sharpening) from closest zoom-in to farthest macro zoom-out.
+Gemini Tasks and Studio final prompts load [the local V6.4 contract](docs/PHAT_BAY_V6_4.md). Final duration is 90–150 seconds, default 120 seconds. Use Fenrir Vietnamese narration and Esri World Imagery throughout.
+
+The [Phất Bậy V6.4 rules](https://docs.google.com/document/d/1uWADatInG4mBTNOEUsh_9-PBLscWBs_rK3KJ5w150g0/edit) govern VEBAY production. Use native Esri World Imagery for the global texture, regional drapes and close-ups, with `hillshade_strength = 0.0`. Reproject the z5 Web Mercator tiles for the globe. Represent latitudes outside tile coverage as no data. Use native regional tiles as the camera descends, including z7, z9, z11, z13, z15 and finer detail up to z17 as needed. Preserve `min_texel_to_pixel_ratio >= 1.0`, 4:4:4 mosaics, 1.35× supersampling for the 2.5D homography, four trilinear globe mip levels, subpixel limb antialiasing and CAS sharpening. Check global, regional and close-up frames on the same camera journey.
 
 ## Codex workflow for every VEBAY chat
 

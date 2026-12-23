@@ -146,7 +146,7 @@ export function PromptBuilderModal({
   const [topic, setTopic] = useState('');
   const [focusNotes, setFocusNotes] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState({topic: '', focus: ''});
-  const [durationSec, setDurationSec] = useState(36);
+  const [durationSec, setDurationSec] = useState(120);
   const [styleMode, setStyleMode] = useState<string>(defaultStyle === 'editor_nhieuchuyen' || defaultStyle === 'vebay_signature' || defaultStyle === 'vebay_master' ? defaultStyle : 'vebay_signature');
   const [toneMode, setToneMode] = useState<'curious_earth' | 'serious_documentary'>('curious_earth');
   const [promptView, setPromptView] = useState<'combined' | 'system' | 'user'>('combined');
@@ -331,7 +331,7 @@ export function PromptBuilderModal({
   async function handleCopyPrompt() {
     const ok = await copyText(
       displayedPrompt,
-      'Đã sao chép Prompt chuẩn V23 — gửi ChatGPT xong hãy qua Bước 2 dán kết quả!',
+      'Đã sao chép prompt. Gửi cho Gemini hoặc ChatGPT rồi dán kịch bản ở Bước 2.',
     );
     if (ok) {
       setCopied(true);
@@ -454,7 +454,7 @@ export function PromptBuilderModal({
         data-testid="chatgpt-prompt-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Trợ lý tạo Prompt & nạp kịch bản ChatGPT chuẩn VEBAY V23"
+        aria-label="Tạo prompt và nhập kịch bản VEBAY"
         onMouseDown={e => e.stopPropagation()}
       >
         <button
@@ -473,7 +473,7 @@ export function PromptBuilderModal({
               <WandSparkles size={22} />
             </div>
             <div>
-              <p className="eyebrow">CHATGPT MASTER PROMPT &amp; SCRIPT IMPORTER · V23</p>
+              <p className="eyebrow">PROMPT VÀ KỊCH BẢN VEBAY</p>
               <h2>Trợ lý tạo Prompt &amp; nạp kịch bản VEBAY Master</h2>
             </div>
           </div>
@@ -513,11 +513,11 @@ export function PromptBuilderModal({
               <Sparkles size={17} />
               <div>
                 <b>
-                  Prompt tinh gọn ~{tokenEst} token · Khóa chuẩn QA V23 (Safe-Zone · Số liệu khớp VO · Payoff)
+                  Prompt · khoảng {tokenEst} token
                 </b>
                 <p>
                   {pack?.research_note ||
-                    'Không đổ thô 2.600+ file (~45.000 token) vào ChatGPT. Prompt V23 khóa sẵn Nhịp Sóng 4 Pha, 26 SFX thật 48kHz, 271 quốc kỳ tự động & chống tràn chữ 9:16.'}
+                    'Đang tải quy tắc cho preset đã chọn.'}
                 </p>
               </div>
             </div>
@@ -568,12 +568,7 @@ export function PromptBuilderModal({
               <label>
                 THỜI LƯỢNG MỤC TIÊU
                 <select value={durationSec} onChange={e => setDurationSec(Number(e.target.value))}>
-                  <option value={18}>18s · Preview nhanh (4 shots)</option>
-                  <option value={24}>24s · Ngắn súc tích (5 shots)</option>
-                  <option value={36}>36s · Chuẩn Shorts (7 shots)</option>
-                  <option value={48}>48s · Phân tích sâu (9 shots)</option>
-                  <option value={60}>60s · Đầy đủ 4 pha (11 shots)</option>
-                  <option value={90}>90s · Documentary dài (17 shots)</option>
+                  {[90, 105, 120, 135, 150].map(sec => <option key={sec} value={sec}>{sec}s · Final</option>)}
                 </select>
               </label>
 
@@ -627,7 +622,7 @@ export function PromptBuilderModal({
                 <div className="pacing-head-right">
                   <span>
                     {blueprint.length
-                      ? `${blueprint.length} shots · ${durationSec}s · Hook ${blueprint[0].duration_sec}s · Giọng chính chủ (Phất Bậy) ~3.2 từ/s`
+                      ? `${durationSec}s · Kế hoạch thời lượng trước khi đo WAV`
                       : 'Đang tính khung shot...'}
                   </span>
                   <button
@@ -877,7 +872,7 @@ export function PromptBuilderModal({
                 onClick={() => void handleCopyPrompt()}
               >
                 {copied ? <Check size={16} /> : <Copy size={16} />}
-                {copied ? 'Đã sao chép Prompt!' : 'Sao chép Prompt gửi ChatGPT'}
+                {copied ? 'Đã sao chép prompt' : 'Sao chép prompt'}
               </button>
             </div>
           </>

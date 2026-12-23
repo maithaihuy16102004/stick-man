@@ -234,7 +234,8 @@ def _fit_badge(
     placed_boxes: list[tuple[int, int, int, int]] | None = None,
     cur_zoom: float = 11.0,
     min_sep_y_px: int | None = None,
-) -> tuple[int, int, int, int]:
+    hide_if_collides: bool = False,
+) -> tuple[int, int, int, int] | None:
     safe_l, safe_t, safe_r, safe_b = safe_rect((w, h))
     eff_top = max(float(safe_t + 4), float(top_bound)) if (top_bound is not None and top_bound > 0) else float(safe_t + 4)
     clean = normalize_render_glyphs(label).strip()
@@ -292,6 +293,8 @@ def _fit_badge(
                         break
                 if placed_ok:
                     break
+            if not placed_ok and hide_if_collides:
+                return None
         placed_boxes.append((bx, by, bx + bw, by + bh))
 
     if leader and by + bh < sy - 4:
@@ -399,6 +402,8 @@ def render_pins_and_markers_layer(
     visible_fn: Callable[[float, float], bool] | None = None,
     pin_top_min_y: int = 0,
     occlude_box: tuple[int, int, int, int] | None = None,
+    occupied_boxes: list[tuple[int, int, int, int]] | None = None,
+    suppress_duplicate_primary_labels: bool = False,
 ) -> None:
     """Render all 18 geo-locked 3D ground-projected pin, reticle & badge presets in Layer L5."""
     if not pins_cfg:
@@ -409,11 +414,21 @@ def render_pins_and_markers_layer(
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     drw = ImageDraw.Draw(layer, "RGBA")
     ground_flat = max(0.32, math.cos(math.radians(max(0.0, min(68.0, float(pitch_deg))))))
-    placed_badges: list[tuple[int, int, int, int]] = []
+    placed_badges: list[tuple[int, int, int, int]] = [
+        tuple(int(v) for v in b[:4])  # type: ignore[misc]
+        for b in (occupied_boxes or [])
+        if isinstance(b, (list, tuple)) and len(b) >= 4
+    ]
     req_sep_max = max((float(p.get("sep_y_ratio") or 0.0) for p in pins_cfg if isinstance(p, dict)), default=0.0)
     min_sep_y = round(h * max(0.18, req_sep_max)) if len(pins_cfg) <= 3 else 14
+    shown_primary_labels = 0
+    allow_pair_labels = len(pins_cfg) >= 2 and any(
+        isinstance(p, dict) and float(p.get("sep_y_ratio") or 0.0) > 0.0
+        for p in pins_cfg
+    )
+    max_pin_labels = 0 if suppress_duplicate_primary_labels else (2 if allow_pair_labels else 1)
 
-    def _badge(bx_s: float, by_s: float, b_lbl: str, **kw: Any) -> tuple[int, int, int, int]:
+    def _badge(bx_s: float, by_s: float, b_lbl: str, **kw: Any) -> tuple[int, int, int, int] | None:
         kw.setdefault("w", w)
         kw.setdefault("h", h)
         kw.setdefault("top_bound", top_bound)
@@ -421,6 +436,7 @@ def render_pins_and_markers_layer(
         kw.setdefault("placed_boxes", placed_badges)
         kw.setdefault("cur_zoom", cur_zoom)
         kw.setdefault("min_sep_y_px", min_sep_y)
+        kw.setdefault("hide_if_collides", bool(occupied_boxes))
         return _fit_badge(drw, layer, bx_s, by_s, b_lbl, **kw)
 
     for idx, p in enumerate(pins_cfg):
@@ -439,6 +455,11 @@ def render_pins_and_markers_layer(
         tone = str(p.get("tone") or "cyan").strip().lower()
         col = resolve_color(p.get("color"), GLASS_AND_DROP_TONES.get(tone, (56, 189, 248)))
         label = str(p.get("label") or "").strip()
+        if label:
+            if shown_primary_labels >= max_pin_labels:
+                label = ""
+            else:
+                shown_primary_labels += 1
         a_byte = round(245 * alpha_u)
         req_icon_r = p.get("asset_size_ratio") if p.get("asset_size_ratio") is not None else p.get("size_ratio")
         icon_ratio = clamp_asset_size_ratio("pin_icon", float(req_icon_r) if req_icon_r is not None else None, cur_zoom)
@@ -524,6 +545,33 @@ def render_pins_and_markers_layer(
                         py0 = float(oy0 - plate_h - 10)
                     elif oy1 + 10 + plate_h <= safe_b - 6:
                         py0 = float(oy1 + 10)
+            holo_collides = False
+            if placed_badges:
+                def _h_col(cx_h: float, cy_h: float) -> bool:
+                    return any(
+                        cx_h < ob[2] + 12 and cx_h + plate_w > ob[0] - 12 and cy_h < ob[3] + 12 and cy_h + plate_h > ob[1] - 12
+                        for ob in placed_badges
+                    )
+                if _h_col(px0, py0):
+                    found_h = False
+                    for ob in placed_badges:
+                        for cand_x, cand_y in (
+                            (float(ob[0]) - plate_w - 14, py0),
+                            (px0, float(ob[1]) - plate_h - 14),
+                            (px0, float(ob[3]) + 14),
+                        ):
+                            cx_c = max(float(safe_l + 6), min(float(safe_r - plate_w - 6), cand_x))
+                            cy_c = max(top_bound, min(float(safe_b - plate_h - 6), cand_y))
+                            if not _h_col(cx_c, cy_c):
+                                px0, py0 = cx_c, cy_c
+                                found_h = True
+                                break
+                        if found_h:
+                            break
+                    if not found_h and bool(occupied_boxes):
+                        holo_collides = True
+            if holo_collides:
+                continue
             # Fan beams rising from ground reticle to floating hologram card
             drw.polygon([(sx - grx * 0.55, sy), (sx + grx * 0.55, sy), (px0 + plate_w, py0 + plate_h), (px0, py0 + plate_h)], fill=(56, 189, 248, round(42 * alpha_u)))
             drw.rounded_rectangle((px0, py0, px0 + plate_w, py0 + plate_h), radius=6, fill=(10, 26, 48, round(192 * alpha_u)), outline=(56, 189, 248, round(230 * alpha_u)), width=2)

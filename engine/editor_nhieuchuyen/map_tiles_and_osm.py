@@ -52,9 +52,6 @@ TILE_CACHE_DIR = ROOT / "cache" / "nc_tiles"
 OSM_CACHE_DIR = ROOT / "cache" / "nc_osm"
 FLAG_CLUSTER_CACHE_DIR = ROOT / "cache" / "nc_flags"
 GLOBAL_FLAGS_DIR = ROOT / "assets" / "flags"
-NASA_BLUE_MARBLE_HI_PATH = ROOT / "library" / "maps" / "nasa" / "world.200401.3x21600x10800.jpg"
-NASA_BLUE_MARBLE_PATH = ROOT / "library" / "maps" / "nasa" / "world.200401.3x5400x2700.jpg"
-NASA_RELIEF_PATH = ROOT / "library" / "maps" / "nasa" / "gebco_08_rev_elev_5400x2700.jpg"
 NATURAL_EARTH_COUNTRIES_PATH = ROOT / "library" / "maps" / "natural_earth" / "ne_10m_admin_0_countries.geojson"
 NATURAL_EARTH_DISPUTED_PATH = ROOT / "library" / "maps" / "natural_earth" / "ne_10m_admin_0_disputed_areas.geojson"
 USER_AGENT = "VEBAY-EditorNhieuChuyen-Map/1.0 (+https://github.com/maithaihuy16102004/stick-man)"
@@ -77,7 +74,7 @@ TILE_PROVIDERS = {
         "max_zoom": 13,
     },
     "esri_world": {
-        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false",
         "license": "Esri World Imagery Standard Attribution",
         "source_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
         "attribution": "Esri",
@@ -343,6 +340,15 @@ def _choose_provider_chain(zoom: int, preferred: str = "auto") -> list[str]:
     return list(dict.fromkeys(chain))
 
 
+def _is_esri_placeholder_rgb(im: Image.Image) -> bool:
+    """Detect Esri neutral light-gray 'Map data not yet available' placeholder tiles."""
+    arr = np.asarray(im.convert("RGB"), dtype=np.float32)
+    gray = arr.mean(axis=2)
+    chroma = arr.max(axis=2) - arr.min(axis=2)
+    p_gray = float(np.mean((gray > 195.0) & (gray < 236.0) & (chroma < 6.0)))
+    return p_gray > 0.75 and float(gray.std()) > 2.2
+
+
 def _fetch_tile_bytes(provider: str, z: int, x: int, y: int) -> bytes:
     spec = TILE_PROVIDERS[provider]
     n_tiles = 2 ** z
@@ -351,13 +357,27 @@ def _fetch_tile_bytes(provider: str, z: int, x: int, y: int) -> bytes:
         raise ValueError(f"tile y out of range: z={z}, y={y}")
     cache_path = TILE_CACHE_DIR / provider / str(z) / str(wx) / f"{y}.jpg"
     if cache_path.is_file() and cache_path.stat().st_size > 256:
-        return cache_path.read_bytes()
+        raw_cached = cache_path.read_bytes()
+        try:
+            with Image.open(io.BytesIO(raw_cached)) as im_c:
+                im_c.load()
+                if im_c.size != (256, 256):
+                    raise ValueError("invalid_tile_dimensions")
+                if provider == "esri_world" and z >= 13 and _is_esri_placeholder_rgb(im_c):
+                    raise ValueError("esri_placeholder_tile")
+            return raw_cached
+        except (OSError, ValueError):
+            pass  # Replace only after the fresh response has been validated.
     url = spec["url"].format(z=z, x=wx, y=y)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=18) as resp:
         raw = resp.read()
     with Image.open(io.BytesIO(raw)) as im:
         im.load()
+        if im.size != (256, 256):
+            raise ValueError(f"invalid_tile_dimensions: z={z}, x={wx}, y={y}")
+        if provider == "esri_world" and z >= 13 and _is_esri_placeholder_rgb(im):
+            raise ValueError(f"esri_placeholder_tile: z={z}, x={wx}, y={y}")
         is_native_raster = raw[:3] == b"\xff\xd8\xff" or raw[:8] == b"\x89PNG\r\n\x1a\n"
         if is_native_raster and len(raw) > 256 and im.mode in {"RGB", "RGBA", "L"}:
             out_bytes = raw
@@ -367,9 +387,12 @@ def _fetch_tile_bytes(provider: str, z: int, x: int, y: int) -> bytes:
             rgb.save(buf, format="JPEG", quality=96, subsampling=0)
             out_bytes = buf.getvalue()
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = cache_path.with_name(f"{cache_path.stem}.{threading.get_ident()}.tmp")
-    tmp_path.write_bytes(out_bytes)
-    tmp_path.replace(cache_path)
+    tmp_path = cache_path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        tmp_path.write_bytes(out_bytes)
+        tmp_path.replace(cache_path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
     return out_bytes
 
 
@@ -378,6 +401,11 @@ def fetch_tile(z: int, x: int, y: int, *, preferred_provider: str = "auto") -> t
     if y < 0 or y >= n_tiles:
         return Image.new("RGB", (256, 256), (10, 18, 28)), "none"
     wx = x % n_tiles
+    if preferred_provider == "esri_world":
+        # A requested native mosaic must never cache a rescaled parent as target zoom.
+        raw = _fetch_tile_bytes("esri_world", z, wx, y)
+        with Image.open(io.BytesIO(raw)) as im:
+            return im.convert("RGB"), "esri_world"
     for prov in _choose_provider_chain(z, preferred_provider):
         if z > TILE_PROVIDERS[prov]["max_zoom"]:
             continue
@@ -402,7 +430,7 @@ def fetch_tile(z: int, x: int, y: int, *, preferred_provider: str = "auto") -> t
                     cell = 256.0 / scale
                     ox = (wx % scale) * cell
                     oy = (y % scale) * cell
-                    crop = rgb.crop((ox, oy, ox + cell, oy + cell)).resize((256, 256), Image.Resampling.BICUBIC)
+                    crop = rgb.resize((256, 256), resample=Image.Resampling.LANCZOS, box=(ox, oy, ox + cell, oy + cell))
                     return crop, prov
             except Exception:
                 continue
@@ -559,13 +587,15 @@ def _compute_lod_plan(spec: dict[str, Any], plan_size: tuple[int, int]) -> list[
         sub_samps = [(sub_a + (sub_b - sub_a) * (k / 8.0), _camera_params_at_u(spec, sub_a + (sub_b - sub_a) * (k / 8.0))) for k in range(9)]
         t_samps = [s for s in sub_samps if s[1][2] >= 5.5] or sub_samps
         seg_z_min = min(float(s[1][2]) for s in t_samps)
+        tilt_max = max(float(s[1][4]) for s in t_samps)
+        tilt_mul = 1.0 + 0.42 * math.sin(math.radians(min(55.0, max(0.0, tilt_max))))
         pad_scale = 2.0 ** max(0.0, min(1.2, float(z_t) - seg_z_min))
         if z_t >= 14 and travel_tiles <= 24.0:
-            pad_x = max(7, min(12, round(5.0 * pad_scale)))
-            pad_y = max(9, min(14, round(6.5 * pad_scale)))
+            pad_x = max(7, min(14, round(5.2 * pad_scale * tilt_mul)))
+            pad_y = max(9, min(16, round(6.8 * pad_scale * tilt_mul)))
         else:
-            pad_x = max(4, min(9, round(4.2 * pad_scale)))
-            pad_y = max(5, min(11, round(5.5 * pad_scale)))
+            pad_x = max(6, min(13, round(4.8 * pad_scale * tilt_mul)))
+            pad_y = max(8, min(15, round(6.2 * pad_scale * tilt_mul)))
         ctxs: list[int] = []
         ctys: list[int] = []
         for _, (sln, slat, _, _, _) in t_samps:
@@ -583,21 +613,42 @@ def _compute_lod_plan(spec: dict[str, Any], plan_size: tuple[int, int]) -> list[
         nonlocal child_idx
         box = _covered_centers_box(sub_a, sub_b, z_t)
         cnt = (box[2] - box[0] + 1) * (box[3] - box[1] + 1)
-        if cnt > 340 and depth < 2:
+        if cnt > 380 and depth < 2:
             sub_mid = 0.5 * (sub_a + sub_b)
-            _emit_sub_tiers(sub_a, min(1.0, sub_mid + 0.02), z_t, depth + 1)
-            _emit_sub_tiers(max(0.0, sub_mid - 0.02), sub_b, z_t, depth + 1)
-            return
+            ta_l, tb_l = sub_a, min(1.0, sub_mid + 0.02)
+            ta_r, tb_r = max(0.0, sub_mid - 0.02), sub_b
+            box_l = _covered_centers_box(ta_l, tb_l, z_t)
+            box_r = _covered_centers_box(ta_r, tb_r, z_t)
+            cnt_l = (box_l[2] - box_l[0] + 1) * (box_l[3] - box_l[1] + 1)
+            cnt_r = (box_r[2] - box_r[0] + 1) * (box_r[3] - box_r[1] + 1)
+            if max(cnt_l, cnt_r) < cnt * 0.82:
+                _emit_sub_tiers(ta_l, tb_l, z_t, depth + 1)
+                _emit_sub_tiers(ta_r, tb_r, z_t, depth + 1)
+                return
         tiers.append((f"{mid}__lod{child_idx}", z_t, (round(sub_a, 3), round(sub_b, 3)), *box))
         child_idx += 1
 
-    # Pre-fetch full-frustum Z+1 bridge tier across early fly-in for local closeups when base jumps >= 2 levels
-    if z_base >= 11 and z_base + 1 <= max_prov_z and (_z_for(z_hi_req) - z_base) >= 2 and travel_tiles <= 30.0:
-        early_tb = (0.0, 0.55)
-        b_mid = _frustum_tile_bounds(spec, z_base + 1, plan_size, early_tb)
-        if (b_mid[2] - b_mid[0] + 1) * (b_mid[3] - b_mid[1] + 1) <= 140:
-            tiers.append((f"{mid}__lod{child_idx}", z_base + 1, early_tb, *b_mid))
-            child_idx += 1
+    # Guarantee intermediate bridge LOD tiers whenever zoom climbs >= 2 levels across any trajectory
+    z_hi = _z_for(z_hi_req)
+    z_gap = z_hi - z_base
+    if z_gap >= 2 and z_base + 1 <= max_prov_z:
+        if z_gap == 2:
+            mid_zs = [z_base + 1]
+        elif z_gap == 3:
+            mid_zs = [z_base + 1, z_base + 2]
+        else:
+            step_z = max(2, z_gap // 3)
+            mid_zs = sorted({z_base + step_z, z_base + max(step_z + 1, (2 * z_gap) // 3)})
+        for z_mid in mid_zs:
+            if z_mid <= z_base or z_mid >= z_hi or z_mid > max_prov_z:
+                continue
+            bridge_tb = (0.0, 0.65)
+            b_mid = _frustum_tile_bounds(spec, z_mid, plan_size, bridge_tb)
+            if (b_mid[2] - b_mid[0] + 1) * (b_mid[3] - b_mid[1] + 1) > 220:
+                b_mid = _covered_centers_box(bridge_tb[0], bridge_tb[1], z_mid)
+            if (b_mid[2] - b_mid[0] + 1) * (b_mid[3] - b_mid[1] + 1) <= 360:
+                tiers.append((f"{mid}__lod{child_idx}", z_mid, bridge_tb, *b_mid))
+                child_idx += 1
 
     for si in range(n_seg):
         ta = max(0.0, si * seg_w - 0.03)
@@ -618,7 +669,36 @@ def _compute_lod_plan(spec: dict[str, Any], plan_size: tuple[int, int]) -> list[
         else:
             tiers.append((f"{mid}__lod{child_idx}", z_sub, (round(ta, 3), round(tb, 3)), *tb_bounds))
             child_idx += 1
-    return tiers
+
+    # Deduplicate and coalesce redundant same-zoom child LODs (e.g. tilted-pan emitting 8-12 identical 55MP mosaics)
+    base_sig = (int(tiers[0][1]), int(tiers[0][3]), int(tiers[0][4]), int(tiers[0][5]), int(tiers[0][6]))
+    merged_children: list[tuple[int, tuple[float, float], int, int, int, int]] = []
+    for _, z_t, (ta_c, tb_c), ax0, ay0, ax1, ay1 in tiers[1:]:
+        if (int(z_t), int(ax0), int(ay0), int(ax1), int(ay1)) == base_sig:
+            continue
+        merged = False
+        for idx_m, (mz_m, (m_ta, m_tb), mx0, my0, mx1, my1) in enumerate(merged_children):
+            if int(z_t) != mz_m:
+                continue
+            if (ax0, ay0, ax1, ay1) == (mx0, my0, mx1, my1) and ta_c <= m_tb + 0.16 and m_ta <= tb_c + 0.16:
+                merged_children[idx_m] = (mz_m, (round(min(m_ta, ta_c), 3), round(max(m_tb, tb_c), 3)), mx0, my0, mx1, my1)
+                merged = True
+                break
+            ux0, uy0, ux1, uy1 = min(ax0, mx0), min(ay0, my0), max(ax1, mx1), max(ay1, my1)
+            cnt_a = (ax1 - ax0 + 1) * (ay1 - ay0 + 1)
+            cnt_m = (mx1 - mx0 + 1) * (my1 - my0 + 1)
+            cnt_u = (ux1 - ux0 + 1) * (uy1 - uy0 + 1)
+            if ta_c <= m_tb + 0.16 and m_ta <= tb_c + 0.16 and cnt_u <= max(cnt_a, cnt_m) * 1.15 and cnt_u <= 1080:
+                merged_children[idx_m] = (mz_m, (round(min(m_ta, ta_c), 3), round(max(m_tb, tb_c), 3)), ux0, uy0, ux1, uy1)
+                merged = True
+                break
+        if not merged:
+            merged_children.append((int(z_t), (round(float(ta_c), 3), round(float(tb_c), 3)), int(ax0), int(ay0), int(ax1), int(ay1)))
+
+    out_tiers: list[tuple[str, int, tuple[float, float], int, int, int, int]] = [tiers[0]]
+    for k_idx, (mz_m, m_iv, mx0, my0, mx1, my1) in enumerate(merged_children, 1):
+        out_tiers.append((f"{mid}__lod{k_idx}", mz_m, m_iv, mx0, my0, mx1, my1))
+    return out_tiers
 
 
 def prepare_episode_maps(
@@ -627,6 +707,7 @@ def prepare_episode_maps(
     osm_specs: list[dict[str, Any]] | None = None,
     *,
     render_size: tuple[int, int] = (1080, 1920),
+    cleanup_stale: bool = True,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
     """Build stitched Full-HD multi-LOD satellite mosaics & resolved OSM polygons with provenance."""
     ep_dir = Path(folder)
@@ -639,6 +720,7 @@ def prepare_episode_maps(
     mosaic_meta: dict[str, dict[str, Any]] = {}
     manifest_files: list[dict[str, Any]] = []
     providers_used: set[str] = set()
+    grid_mem_cache: dict[tuple[int, int, int, int, int, str], tuple[bytes, int, int, list[str]]] = {}
 
     def _build_or_reuse_mosaic(
         lod_id: str,
@@ -652,47 +734,78 @@ def prepare_episode_maps(
     ) -> dict[str, Any]:
         meta_file = tiles_dir / f"map_{lod_id}.meta.json"
         jpg_file = tiles_dir / f"map_{lod_id}.jpg"
-        grid_sig = {"id": lod_id, "z": target_z, "tx0": tx0, "ty0": ty0, "tx1": tx1, "ty1": ty1, "pref": pref, "q": 97, "sub": 0, "v": "fhd_v2"}
+        grid_sig = {"z": target_z, "tx0": tx0, "ty0": ty0, "tx1": tx1, "ty1": ty1, "pref": pref, "q": 96, "sub": 0, "v": "fhd_v3"}
+        grid_key = (target_z, tx0, ty0, tx1, ty1, pref)
+        if pref == "esri_world":
+            grid_sig["native_esri"] = True
         rec: dict[str, Any] | None = None
         if jpg_file.is_file() and meta_file.is_file():
             try:
                 old_m = json.loads(meta_file.read_text(encoding="utf-8"))
+                old_gs = old_m.get("grid_sig") or {}
+                sig_match = (
+                    old_gs == grid_sig
+                    or (
+                        pref != "esri_world" and old_gs.get("z") == target_z and old_gs.get("tx0") == tx0 and old_gs.get("ty0") == ty0
+                        and old_gs.get("tx1") == tx1 and old_gs.get("ty1") == ty1 and old_gs.get("pref") == pref
+                        and old_gs.get("sub") == 0
+                    )
+                )
                 if (
-                    old_m.get("grid_sig") == grid_sig
+                    sig_match
                     and hashlib.sha256(jpg_file.read_bytes()).hexdigest().lower() == str(old_m.get("sha256", "")).lower()
                 ):
                     providers_used.update(old_m.get("providers") or [])
-                    rec = {**old_m, "abs_path": str(jpg_file)}
+                    new_tr = [float(t_interval[0]), float(t_interval[1])]
+                    updated_m = {
+                        **old_m,
+                        "id": lod_id,
+                        "path": jpg_file.name,
+                        "meta_path": meta_file.name,
+                        "t_range": new_tr,
+                    }
+                    if old_m.get("t_range") != new_tr or old_m.get("id") != lod_id:
+                        meta_bytes_u = json.dumps(updated_m, indent=2, ensure_ascii=False).encode("utf-8")
+                        meta_file.write_bytes(meta_bytes_u)
+                        updated_m["meta_sha256"] = hashlib.sha256(meta_bytes_u).hexdigest()
+                    rec = {**updated_m, "abs_path": str(jpg_file)}
             except (OSError, ValueError):
                 rec = None
 
         if rec is None:
-            cols = tx1 - tx0 + 1
-            rows = ty1 - ty0 + 1
-            mosaic = Image.new("RGB", (cols * 256, rows * 256), (10, 18, 28))
-            tile_provs: set[str] = set()
-            n_world = 2 ** target_z
-            unique_keys = sorted({(tx % n_world, ty) for tx in range(tx0, tx1 + 1) for ty in range(ty0, ty1 + 1)})
+            cached_grid = grid_mem_cache.get(grid_key)
+            if cached_grid is not None:
+                jpg_bytes, mw_c, mh_c, provs_list = cached_grid
+            else:
+                cols = tx1 - tx0 + 1
+                rows = ty1 - ty0 + 1
+                mosaic = Image.new("RGB", (cols * 256, rows * 256), (10, 18, 28))
+                tile_provs: set[str] = set()
+                n_world = 2 ** target_z
+                unique_keys = sorted({(tx % n_world, ty) for tx in range(tx0, tx1 + 1) for ty in range(ty0, ty1 + 1)})
 
-            def _dl_one(coord: tuple[int, int]) -> tuple[tuple[int, int], Image.Image, str]:
-                t_im, p_used = fetch_tile(target_z, coord[0], coord[1], preferred_provider=pref)
-                return coord, t_im, p_used
+                def _dl_one(coord: tuple[int, int]) -> tuple[tuple[int, int], Image.Image, str]:
+                    t_im, p_used = fetch_tile(target_z, coord[0], coord[1], preferred_provider=pref)
+                    return coord, t_im, p_used
 
-            fetched_map: dict[tuple[int, int], tuple[Image.Image, str]] = {}
-            with ThreadPoolExecutor(max_workers=12) as pool:
-                for coord, tile_img, prov in pool.map(_dl_one, unique_keys):
-                    fetched_map[coord] = (tile_img, prov)
-                    tile_provs.add(prov)
-            for tx in range(tx0, tx1 + 1):
-                wx = tx % n_world
-                for ty in range(ty0, ty1 + 1):
-                    mosaic.paste(fetched_map[(wx, ty)][0], ((tx - tx0) * 256, (ty - ty0) * 256))
-            buf = io.BytesIO()
-            mosaic.save(buf, format="JPEG", quality=97, subsampling=0, optimize=True)
-            jpg_bytes = buf.getvalue()
+                fetched_map: dict[tuple[int, int], tuple[Image.Image, str]] = {}
+                with ThreadPoolExecutor(max_workers=12) as pool:
+                    for coord, tile_img, prov in pool.map(_dl_one, unique_keys):
+                        fetched_map[coord] = (tile_img, prov)
+                        tile_provs.add(prov)
+                for tx in range(tx0, tx1 + 1):
+                    wx = tx % n_world
+                    for ty in range(ty0, ty1 + 1):
+                        mosaic.paste(fetched_map[(wx, ty)][0], ((tx - tx0) * 256, (ty - ty0) * 256))
+                buf = io.BytesIO()
+                mosaic.save(buf, format="JPEG", quality=96, subsampling=0)
+                jpg_bytes = buf.getvalue()
+                mw_c, mh_c = mosaic.width, mosaic.height
+                provs_list = sorted(tile_provs)
+                grid_mem_cache[grid_key] = (jpg_bytes, mw_c, mh_c, provs_list)
             jpg_file.write_bytes(jpg_bytes)
             sha = hashlib.sha256(jpg_bytes).hexdigest()
-            providers_used.update(tile_provs)
+            providers_used.update(provs_list)
             meta = {
                 "id": lod_id,
                 "path": jpg_file.name,
@@ -703,9 +816,9 @@ def prepare_episode_maps(
                 "tx1": tx1,
                 "ty1": ty1,
                 "t_range": [float(t_interval[0]), float(t_interval[1])],
-                "width": mosaic.width,
-                "height": mosaic.height,
-                "providers": sorted(tile_provs),
+                "width": mw_c,
+                "height": mh_c,
+                "providers": provs_list,
                 "grid_sig": grid_sig,
                 "subsampling": "4:4:4",
                 "sha256": sha,
@@ -769,16 +882,31 @@ def prepare_episode_maps(
         mosaic_meta[mid]["plan_size"] = list(plan_size)
 
     active_tile_names = {item["path"] for item in manifest_files}
-    for stale in tiles_dir.glob("map_*"):
-        if stale.is_file() and stale.name not in active_tile_names:
-            stale.unlink(missing_ok=True)
+    if cleanup_stale:
+        for stale in tiles_dir.glob("map_*"):
+            if stale.is_file() and stale.name not in active_tile_names:
+                stale.unlink(missing_ok=True)
+    else:
+        src_json = tiles_dir / "source.json"
+        if src_json.is_file():
+            try:
+                old_data = json.loads(src_json.read_text(encoding="utf-8"))
+                old_files = list(old_data.get("files") or [])
+                merged_map = {str(it.get("path") or ""): it for it in old_files if isinstance(it, dict) and it.get("path")}
+                for it in manifest_files:
+                    merged_map[str(it.get("path") or "")] = it
+                manifest_files = list(merged_map.values())
+            except Exception:
+                pass
     if manifest_files:
+        esri = TILE_PROVIDERS["esri_world"]
+        esri_only = all(item.get("source_url") == esri["source_url"] for item in manifest_files)
         (tiles_dir / "source.json").write_text(
             json.dumps({
                 "schema": "vebay.asset-source.v1",
-                "owner": "Satellite imagery tiles (NASA GIBS / EOX Sentinel-2 Cloudless / Esri)",
-                "license": "CC BY 4.0 / NASA EOSDIS / Esri Standard Attribution",
-                "url": "https://tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml",
+                "owner": "Esri World Imagery" if esri_only else "Satellite imagery tiles (see per-file sources)",
+                "license": esri["license"] if esri_only else "See per-file licenses",
+                "url": next((f["source_url"] for f in manifest_files if f.get("source_url")), ""),
                 "files": manifest_files,
             }, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
@@ -1170,7 +1298,7 @@ def _get_flag_clusters(flag_png_path: str, geom_obj: Any) -> tuple[dict[str, Any
     if not p_flag.is_file():
         return ()
     st_f = p_flag.stat()
-    ckey = hashlib.sha256(f"f3_v23_6|{st_f.st_mtime_ns}|{st_f.st_size}|{geom_json}".encode("utf-8")).hexdigest()[:24]
+    ckey = hashlib.sha256(f"f4_v23_6_hi|{st_f.st_mtime_ns}|{st_f.st_size}|{geom_json}".encode("utf-8")).hexdigest()[:24]
     with _POLY_CACHE_LOCK:
         mem_hit = _FLAG_MEM_CACHE.get(ckey)
         if mem_hit is not None:
@@ -1311,23 +1439,33 @@ def _bake_geo_flag_clusters(flag_png_path: str, geom_json: str) -> tuple[dict[st
             cos_lat = max(0.22, math.cos(math.radians(0.5 * (c_min_lat + c_max_lat))))
             phys_w = span_lon * cos_lat
             phys_h = span_lat
-            max_dim = 2048 if len(batches_raw) == 1 else 1536
+            if len(batches_raw) == 1:
+                max_dim = 4096 if max(span_lon, span_lat) >= 16.0 else 2560
+            else:
+                max_dim = 3072 if max(span_lon, span_lat) >= 24.0 else 2048
             fw = max(256, min(max_dim, round(max_dim * phys_w / max(phys_w, phys_h))))
             fh = max(256, min(max_dim, round(max_dim * phys_h / max(phys_w, phys_h))))
+
+            # Rasterize country boundary mask at 2x supersampling then downsample with LANCZOS for sub-pixel edges
+            fw_ss, fh_ss = fw * 2, fh * 2
 
             def _to_px(ln: float, lt: float) -> tuple[float, float]:
                 return (ln - c_min_lon) / span_lon * (fw - 1), (c_max_lat - lt) / span_lat * (fh - 1)
 
-            mask_img = Image.new("L", (fw, fh), 0)
-            md = ImageDraw.Draw(mask_img)
+            def _to_px_ss(ln: float, lt: float) -> tuple[float, float]:
+                return (ln - c_min_lon) / span_lon * (fw_ss - 1), (c_max_lat - lt) / span_lat * (fh_ss - 1)
+
+            mask_ss = Image.new("L", (fw_ss, fh_ss), 0)
+            md = ImageDraw.Draw(mask_ss)
             for s_rings in shifted_cluster:
-                outer_px = [_to_px(ln, lt) for ln, lt in s_rings[0]]
+                outer_px = [_to_px_ss(ln, lt) for ln, lt in s_rings[0]]
                 if len(outer_px) >= 3:
                     md.polygon(outer_px, fill=255)
                 for hole in s_rings[1:]:
-                    hole_px = [_to_px(ln, lt) for ln, lt in hole]
+                    hole_px = [_to_px_ss(ln, lt) for ln, lt in hole]
                     if len(hole_px) >= 3:
                         md.polygon(hole_px, fill=0)
+            mask_img = mask_ss.resize((fw, fh), Image.Resampling.LANCZOS)
 
             flag_layer = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
             main_pts_px = [_to_px(ln + round((ref_lon - ref_info["center_lon"]) / 360.0) * 360.0, lt) for ln, lt in ref_info["rings"][0]]
@@ -1361,7 +1499,7 @@ def _bake_geo_flag_clusters(flag_png_path: str, geom_json: str) -> tuple[dict[st
                 emblem_im = src_rgba.resize((ew, eh), Image.Resampling.LANCZOS)
                 flag_layer.paste(emblem_im, (round(best_cx - ew * 0.5), round(best_cy - eh * 0.5)), emblem_im)
             else:
-                flag_layer.paste(src_rgba.resize((fw, fh), Image.Resampling.BILINEAR), (0, 0))
+                flag_layer.paste(src_rgba.resize((fw, fh), Image.Resampling.LANCZOS), (0, 0))
                 nat_ratio = src_rgba.width / max(1.0, float(src_rgba.height))
                 bbox_ratio = main_pw / max(1.0, main_ph)
                 target_ratio = max(nat_ratio / 1.28, min(nat_ratio * 1.28, bbox_ratio))
@@ -1374,13 +1512,12 @@ def _bake_geo_flag_clusters(flag_png_path: str, geom_json: str) -> tuple[dict[st
                 fitted_im = src_rgba.resize((fit_w, fit_h), Image.Resampling.LANCZOS)
                 flag_layer.paste(fitted_im, (round(main_cx - fit_w * 0.5), round(main_cy - fit_h * 0.5)), fitted_im)
 
-            # Anti-aliased subpixel border + subtle rim luminance boost
-            k_outer = max(3, (min(fw, fh) // 28) | 1)
-            k_inner = max(5, (min(fw, fh) // 13) | 1)
-            erode_outer = np.asarray(mask_img.filter(ImageFilter.MinFilter(k_outer)), dtype=np.float32) / 255.0
-            erode_inner = np.asarray(mask_img.filter(ImageFilter.MinFilter(k_inner)), dtype=np.float32) / 255.0
-            m_arr = np.asarray(mask_img.filter(ImageFilter.GaussianBlur(radius=0.48)), dtype=np.float32) / 255.0
-            mul = np.where(erode_outer < 0.5, 1.0, np.where(erode_inner < 0.5, 0.95, 0.90))
+            # Smooth isotropic rim vignette via Gaussian interior falloff (no square MinFilter steps)
+            m_arr = np.asarray(mask_img, dtype=np.float32) * (1.0 / 255.0)
+            sig_rim = max(2.0, min(fw, fh) * 0.022)
+            soft_in = cv2.GaussianBlur(m_arr, (0, 0), sigmaX=sig_rim, borderType=cv2.BORDER_CONSTANT)
+            rim_t = np.clip((soft_in - 0.50) / 0.48, 0.0, 1.0)
+            mul = 1.0 - 0.10 * rim_t
             rgba_arr = np.asarray(flag_layer, dtype=np.uint8).copy()
             rgba_arr[..., 3] = np.clip(np.round((rgba_arr[..., 3].astype(np.float32) / 255.0) * m_arr * mul * 255.0), 0, 255).astype(np.uint8)
             out_clusters.append({
@@ -2403,6 +2540,7 @@ def _render_vector_map_overlays(
 
     # 4c. Native MapEffect Engine Layers (V23.5.2 L2..L5 via VisualHarmonyCoordinator, stateless per-shot)
     me_layers = scene_cfg.get("mapeffect_layers")
+    glb_boxes: list[tuple[int, int, int, int]] = []
     if isinstance(me_layers, dict) and me_layers and not is_inset:
         from .mapeffect_engine import VisualHarmonyCoordinator
         coord = VisualHarmonyCoordinator()
@@ -2419,7 +2557,9 @@ def _render_vector_map_overlays(
             visible_fn=visible_fn,
             pin_top_min_y=int(scene_cfg.get("pin_top_min_y") or 0),
             occlude_box=(occlude_box if (occlude_box is not None and occlude_alpha > 0.1) else None),
+            out_object_boxes=glb_boxes,
         )
+        scene_cfg["_last_glb_boxes"] = glb_boxes
         if out_pin_coords is not None and isinstance(me_layers.get("callout"), dict):
             co = me_layers["callout"]
             if "lon" in co and "lat" in co:
@@ -2431,12 +2571,17 @@ def _render_vector_map_overlays(
     pin_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pin_layer, "RGBA")
     fnt_lbl = get_font(max(11 if is_inset else 13, round(w * (0.017 if is_inset else 0.022))), "extrabold")
-    placed_pin_boxes: list[tuple[int, int, int, int]] = []
+    placed_pin_boxes: list[tuple[int, int, int, int]] = [
+        (0, round(h * 0.12), w, max(round(h * 0.22), int(scene_cfg.get("pin_top_min_y") or 0))),
+        *glb_boxes,
+    ]
     seen_pin_labels: set[str] = set()
     seen_pin_ids: set[str] = set()
     me_v2_labels: set[str] = set()
     me_v2_pts: list[tuple[float, float]] = []
+    has_me_primary_callout = False
     if isinstance(me_layers, dict) and not is_inset:
+        has_me_primary_callout = isinstance(me_layers.get("callout"), dict)
         for mp in (me_layers.get("pins_v2") or []):
             if not isinstance(mp, dict):
                 continue
@@ -2582,13 +2727,18 @@ def _render_vector_map_overlays(
                     break
             bx, by = chosen[0], chosen[1]
 
-            if occlude_box is not None and not is_inset and _rects_overlap((bx, by, bx + bw, by + bh), occlude_box, pad=12):
+            if (has_me_primary_callout or me_v2_labels) and not is_sov_compact and not is_inset:
+                lbl_alpha = 0.0
+            elif occlude_box is not None and not is_inset and _rects_overlap((bx, by, bx + bw, by + bh), occlude_box, pad=12):
                 if is_sov_compact:
                     lbl_alpha = max(alpha_u * 0.92, lbl_alpha)
                     dot_alpha = max(alpha_u * 0.92, dot_alpha)
                 else:
                     lbl_alpha = alpha_u * max(0.0, 1.0 - 1.35 * occlude_alpha)
                     dot_alpha = alpha_u * max(0.18, 1.0 - 0.85 * occlude_alpha)
+            elif not found_free and not is_sov_compact and not is_inset and avoid_boxes:
+                # Hide colliding secondary pin text rather than overlapping Title / Card / GLB
+                lbl_alpha = 0.0
         elif occlude_box is not None and not is_inset and not is_sov_compact:
             ox0, oy0, ox1, oy1 = occlude_box
             if (ox0 - 10) <= sx <= (ox1 + 10) and (oy0 - 10) <= sy <= (oy1 + 10):
@@ -2668,51 +2818,52 @@ def _render_vector_map_overlays(
     canvas.alpha_composite(pin_layer)
 
 
-_NASA_LOAD_LOCK = threading.Lock()
-_NASA_ARRAYS_CACHE: tuple[np.ndarray, np.ndarray | None] | None = None
-_NASA_MIPMAPS_CACHE: tuple[np.ndarray, ...] | None = None
+_ESRI_GLOBE_LOCK = threading.Lock()
+_ESRI_GLOBE_MIPS: tuple[np.ndarray, ...] | None = None
 
 
-def _load_nasa_earth_arrays() -> tuple[np.ndarray, np.ndarray | None]:
-    """Load high-res NASA Blue Marble NG (21600x10800 preferred) + GEBCO relief arrays as compact uint8."""
-    global _NASA_ARRAYS_CACHE, _NASA_MIPMAPS_CACHE
-    with _NASA_LOAD_LOCK:
-        if _NASA_ARRAYS_CACHE is not None:
-            return _NASA_ARRAYS_CACHE
-        src_path = NASA_BLUE_MARBLE_HI_PATH if NASA_BLUE_MARBLE_HI_PATH.is_file() else NASA_BLUE_MARBLE_PATH
-        if not src_path.is_file():
-            raise FileNotFoundError(f"missing NASA Blue Marble texture: {src_path}")
-        prev_limit = Image.MAX_IMAGE_PIXELS
-        Image.MAX_IMAGE_PIXELS = max(int(prev_limit or 0), 260_000_000)
-        try:
-            with Image.open(src_path) as im:
-                rgb_im = im.convert("RGB")
-                earth_arr = np.asarray(rgb_im, dtype=np.uint8)
-                l1 = rgb_im.resize((max(256, rgb_im.width // 2), max(128, rgb_im.height // 2)), Image.Resampling.LANCZOS)
-                l2 = l1.resize((max(256, l1.width // 2), max(128, l1.height // 2)), Image.Resampling.LANCZOS)
-                l3 = l2.resize((max(256, l2.width // 2), max(128, l2.height // 2)), Image.Resampling.LANCZOS)
-                _NASA_MIPMAPS_CACHE = (
-                    earth_arr,
-                    np.asarray(l1, dtype=np.uint8),
-                    np.asarray(l2, dtype=np.uint8),
-                    np.asarray(l3, dtype=np.uint8),
-                )
-            relief_arr = None
-            if NASA_RELIEF_PATH.is_file():
-                with Image.open(NASA_RELIEF_PATH) as rim:
-                    relief_arr = np.asarray(rim.convert("L"), dtype=np.uint8)
-            _NASA_ARRAYS_CACHE = (earth_arr, relief_arr)
-            return _NASA_ARRAYS_CACHE
-        finally:
-            Image.MAX_IMAGE_PIXELS = prev_limit
+def _esri_equirectangular(zoom: int) -> np.ndarray:
+    """Reproject native XYZ tile rows to the globe's longitude/latitude grid."""
+    tiles = 1 << zoom
+    width = tiles * 256
+    height = width // 2
+    globe = np.zeros((height, width, 3), dtype=np.uint8)
+    latitude = np.linspace(90.0, -90.0, height)
+    covered = np.abs(latitude) <= MAX_MERCATOR_LAT
+    radians = np.radians(np.clip(latitude, -MAX_MERCATOR_LAT, MAX_MERCATOR_LAT))
+    source_y = np.clip((1.0 - np.arcsinh(np.tan(radians)) / math.pi) * width / 2 - 0.5, 0, width - 1)
+    # Longitude zero in the renderer is a tile boundary, half a texel before its centre.
+    source_x = np.arange(width, dtype=np.float32) - 0.5
+    previous = None
+    for ty in range(tiles):
+        row = np.empty((256, width, 3), dtype=np.uint8)
+        for tx in range(tiles):
+            try:
+                tile, _ = fetch_tile(zoom, tx, ty, preferred_provider="esri_world")
+            except (ValueError, OSError, RuntimeError) as exc:
+                raise RuntimeError(f"World_Imagery globe missing tile z={zoom}, x={tx}, y={ty}") from exc
+            row[:, tx*256:(tx+1)*256] = np.asarray(tile)
+        # Include adjacent scanlines for bilinear filtering across tile boundaries.
+        first_y = ty * 256 - int(previous is not None)
+        strip = row if previous is None else np.concatenate((previous, row))
+        indices = np.flatnonzero(covered & (source_y >= first_y) & (source_y <= first_y + len(strip) - 1))
+        if indices.size:
+            mx, my = np.meshgrid(source_x, (source_y[indices] - first_y).astype(np.float32))
+            globe[indices] = cv2.remap(strip, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        previous = row[-1:].copy()
+    # Polar caps beyond the Web Mercator extent have no satellite data.
+    return globe
 
 
-def _load_nasa_earth_mipmaps() -> tuple[tuple[np.ndarray, ...], np.ndarray | None]:
-    """Return 4-level LANCZOS NASA Earth pyramid (L0..L3) plus GEBCO relief array."""
-    earth_arr, relief_arr = _load_nasa_earth_arrays()
-    with _NASA_LOAD_LOCK:
-        mips = _NASA_MIPMAPS_CACHE or (earth_arr,)
-    return mips, relief_arr
+def _load_esri_globe_mipmaps() -> tuple[np.ndarray, ...]:
+    global _ESRI_GLOBE_MIPS
+    with _ESRI_GLOBE_LOCK:
+        if _ESRI_GLOBE_MIPS is None:
+            levels = [_esri_equirectangular(5)]
+            for _ in range(3):
+                levels.append(cv2.resize(levels[-1], None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
+            _ESRI_GLOBE_MIPS = tuple(levels)
+        return _ESRI_GLOBE_MIPS
 
 
 _CAS_CROSS_U8 = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=np.uint8)
@@ -2755,41 +2906,103 @@ def _apply_cas_sharpen(rgb_u8: np.ndarray, strength: float = 0.42) -> np.ndarray
     np.copyto(img_f, src)
     cv2.filter2D(img_f, cv2.CV_32F, _CAS_NEIGH4_F32, dst=blur_f, borderType=cv2.BORDER_REPLICATE)
     np.subtract(img_f, blur_f, out=blur_f)
-    np.multiply(blur_f, w_lut[rng_u8][..., None], out=blur_f)
+    w_eff = w_lut[rng_u8]
+    # Attenuate CAS on smooth blue open-water pixels so offshore JPEG/sub-tile edges never blockify
+    src_b = src[..., 2].astype(np.int16)
+    src_r = src[..., 0].astype(np.int16)
+    flat_sea = (src_b > (src_r + 8)) & (rng_u8 < 26)
+    if np.any(flat_sea):
+        w_eff = np.where(flat_sea, w_eff * 0.22, w_eff)
+    np.multiply(blur_f, w_eff[..., None], out=blur_f)
     np.add(img_f, blur_f, out=blur_f)
     np.clip(blur_f, 0.0, 255.0, out=blur_f)
     out_u8 = blur_f.astype(np.uint8)
     return cv2.min(cv2.max(out_u8, lo_u8), hi_u8)
 
 
+def _cv2_remap_1d(
+    src_arr: np.ndarray,
+    fx_1d: np.ndarray,
+    fy_1d: np.ndarray,
+    *,
+    border_mode: int = cv2.BORDER_REPLICATE,
+    border_val: tuple[int, ...] = (0, 0, 0, 0),
+) -> np.ndarray:
+    """SIMD C++ bilinear gather over 1D pixel streams reshaped into 2D strips for cv2.remap."""
+    n = int(fx_1d.shape[0])
+    if n == 0:
+        c = src_arr.shape[2] if src_arr.ndim == 3 else 1
+        return np.empty((0, c) if src_arr.ndim == 3 else (0,), dtype=np.float32)
+    stride = 2048 if n >= 2048 else n
+    rows = (n + stride - 1) // stride
+    pad_n = rows * stride
+    if pad_n > n:
+        gx = np.zeros(pad_n, dtype=np.float32)
+        gy = np.zeros(pad_n, dtype=np.float32)
+        gx[:n] = fx_1d
+        gy[:n] = fy_1d
+        gx_2d = gx.reshape(rows, stride)
+        gy_2d = gy.reshape(rows, stride)
+    else:
+        gx_2d = np.ascontiguousarray(fx_1d, dtype=np.float32).reshape(rows, stride)
+        gy_2d = np.ascontiguousarray(fy_1d, dtype=np.float32).reshape(rows, stride)
+    if border_mode == cv2.BORDER_CONSTANT:
+        remapped = cv2.remap(
+            src_arr,
+            gx_2d,
+            gy_2d,
+            interpolation=cv2.INTER_LINEAR,
+            borderMode=border_mode,
+            borderValue=border_val,
+        )
+    else:
+        remapped = cv2.remap(
+            src_arr,
+            gx_2d,
+            gy_2d,
+            interpolation=cv2.INTER_LINEAR,
+            borderMode=border_mode,
+        )
+    if src_arr.ndim == 3:
+        return remapped.reshape(pad_n, src_arr.shape[2])[:n].astype(np.float32)
+    return remapped.reshape(pad_n)[:n].astype(np.float32)
+
+
 def _sample_equirect_bilinear(arr: np.ndarray, u_f: np.ndarray, v_f: np.ndarray) -> np.ndarray:
-    """Vectorized bilinear sampling with horizontal wrap for RGB or grayscale equirectangular arrays."""
+    """Vectorized C++ bilinear sampling with seamless horizontal wrap for RGB or grayscale equirectangular arrays."""
     th, tw = arr.shape[:2]
-    uf_m = u_f % float(tw)
-    vf_c = np.clip(v_f, 0.0, float(th - 1))
-    x0 = np.floor(uf_m).astype(np.int32) % tw
-    y0 = np.clip(np.floor(vf_c).astype(np.int32), 0, th - 1)
-    x1 = (x0 + 1) % tw
-    y1 = np.minimum(th - 1, y0 + 1)
-    wx = (uf_m - np.floor(uf_m)).astype(np.float32)
-    wy = (vf_c - y0).astype(np.float32)
+    orig_shape = u_f.shape
+    uf_m = (u_f % float(tw)).astype(np.float32).ravel()
+    vf_c = np.clip(v_f, 0.0, float(th - 1)).astype(np.float32).ravel()
+    out = _cv2_remap_1d(arr, uf_m, vf_c, border_mode=cv2.BORDER_REPLICATE)
+    wrap_idx = np.flatnonzero(uf_m > float(tw - 1))
+    if wrap_idx.size > 0:
+        uw = uf_m[wrap_idx]
+        vw = vf_c[wrap_idx]
+        wx = (uw - float(tw - 1)).astype(np.float32)
+        y0 = np.clip(np.floor(vw).astype(np.int32), 0, th - 1)
+        y1 = np.minimum(th - 1, y0 + 1)
+        wy = (vw - y0).astype(np.float32)
+        if arr.ndim == 3:
+            wx = wx[..., None]
+            wy = wy[..., None]
+        c00 = arr[y0, tw - 1].astype(np.float32)
+        c10 = arr[y0, 0].astype(np.float32)
+        c01 = arr[y1, tw - 1].astype(np.float32)
+        c11 = arr[y1, 0].astype(np.float32)
+        out[wrap_idx] = (1.0 - wy) * ((1.0 - wx) * c00 + wx * c10) + wy * ((1.0 - wx) * c01 + wx * c11)
     if arr.ndim == 3:
-        wx = wx[..., None]
-        wy = wy[..., None]
-    c00 = arr[y0, x0].astype(np.float32)
-    c10 = arr[y0, x1].astype(np.float32)
-    c01 = arr[y1, x0].astype(np.float32)
-    c11 = arr[y1, x1].astype(np.float32)
-    return (1.0 - wy) * ((1.0 - wx) * c00 + wx * c10) + wy * ((1.0 - wx) * c01 + wx * c11)
+        return out.reshape(*orig_shape, arr.shape[2])
+    return out.reshape(orig_shape)
 
 
-def _sample_nasa_trilinear(
+def _sample_globe_trilinear(
     mips: tuple[np.ndarray, ...],
     lon_rad: np.ndarray,
     lat_rad: np.ndarray,
     texels_per_px: np.ndarray,
 ) -> np.ndarray:
-    """Trilinear mipmapped sampling across the 4-level NASA Earth pyramid."""
+    """Trilinear sampling across the four Esri globe texture levels."""
     max_lvl = len(mips) - 1
     lod = np.clip(np.log2(np.maximum(1.0, texels_per_px)) - 0.15, 0.0, float(max_lvl))
     k_low = np.floor(lod).astype(np.int32)
@@ -2818,21 +3031,12 @@ def _sample_nasa_trilinear(
 
 
 def _sample_rgba_bilinear(rgba_cl: np.ndarray, fx: np.ndarray, fy: np.ndarray) -> np.ndarray:
-    """Bilinear RGBA flag sampling avoiding nearest-neighbor pixelation at close zoom."""
+    """C++ SIMD bilinear RGBA flag sampling avoiding nearest-neighbor pixelation at close zoom."""
     fh_c, fw_c = rgba_cl.shape[:2]
-    fx_c = np.clip(fx, 0.0, float(fw_c - 1))
-    fy_c = np.clip(fy, 0.0, float(fh_c - 1))
-    x0 = np.floor(fx_c).astype(np.int32)
-    y0 = np.floor(fy_c).astype(np.int32)
-    x1 = np.minimum(fw_c - 1, x0 + 1)
-    y1 = np.minimum(fh_c - 1, y0 + 1)
-    wx = (fx_c - x0).astype(np.float32)[:, None]
-    wy = (fy_c - y0).astype(np.float32)[:, None]
-    c00 = rgba_cl[y0, x0].astype(np.float32)
-    c10 = rgba_cl[y0, x1].astype(np.float32)
-    c01 = rgba_cl[y1, x0].astype(np.float32)
-    c11 = rgba_cl[y1, x1].astype(np.float32)
-    return (1.0 - wy) * ((1.0 - wx) * c00 + wx * c10) + wy * ((1.0 - wx) * c01 + wx * c11)
+    fx_c = np.clip(fx, 0.0, float(fw_c - 1)).astype(np.float32).ravel()
+    fy_c = np.clip(fy, 0.0, float(fh_c - 1)).astype(np.float32).ravel()
+    pixels = _cv2_remap_1d(np.ascontiguousarray(rgba_cl, dtype=np.float32), fx_c, fy_c, border_mode=cv2.BORDER_REPLICATE)
+    return pixels.reshape((*fx.shape, rgba_cl.shape[2]))
 
 
 @lru_cache(maxsize=6)
@@ -2886,8 +3090,8 @@ _GLOBE_BASE_CACHE: dict[tuple[Any, ...], Image.Image] = {}
 
 
 def _get_mosaic_mip_level(mosaic_img: Image.Image, mmeta: dict[str, Any], view_scale: float) -> tuple[Image.Image, int]:
-    """Return LANCZOS pre-filtered mipmap level keeping sampling scale in [1.0, 2.15)."""
-    k = int(math.floor(math.log2(max(1.0, float(view_scale)) / 1.15))) if float(view_scale) >= 2.15 else 0
+    """Return LANCZOS pre-filtered mipmap level keeping sampling scale in [0.92, 1.85)."""
+    k = int(math.floor(math.log2(max(1.0, float(view_scale)) / 1.05))) if float(view_scale) >= 1.85 else 0
     k = max(0, min(3, k))
     while k > 0 and min(mosaic_img.width >> k, mosaic_img.height >> k) < 128:
         k -= 1
@@ -2898,24 +3102,31 @@ def _get_mosaic_mip_level(mosaic_img: Image.Image, mmeta: dict[str, Any], view_s
     with _POLY_CACHE_LOCK:
         hit = _MOSAIC_MIP_CACHE.get(key)
         if hit is not None:
+            _MOSAIC_MIP_CACHE.pop(key)
+            _MOSAIC_MIP_CACHE[key] = hit
             return hit, mip_factor
     mip_im = mosaic_img.resize((max(64, mosaic_img.width >> k), max(64, mosaic_img.height >> k)), Image.Resampling.LANCZOS)
     with _POLY_CACHE_LOCK:
-        if len(_MOSAIC_MIP_CACHE) >= 32:
-            _MOSAIC_MIP_CACHE.clear()
-        _MOSAIC_MIP_CACHE[key] = mip_im
+        cost = mip_im.width * mip_im.height * 4
+        while _MOSAIC_MIP_CACHE and (len(_MOSAIC_MIP_CACHE) >= 36 or
+                sum(im.width*im.height*4 for im in _MOSAIC_MIP_CACHE.values()) + cost > 256*1024**2):
+            _MOSAIC_MIP_CACHE.pop(next(iter(_MOSAIC_MIP_CACHE)))
+        if cost <= 256*1024**2:
+            _MOSAIC_MIP_CACHE[key] = mip_im
     return mip_im, mip_factor
 
 
-@lru_cache(maxsize=24)
+@lru_cache(maxsize=4)
 def _feather_mask_np(mw: int, mh: int) -> np.ndarray:
-    """Create contiguous edge-feathered 8-bit array for seamless multi-LOD overlay compositing."""
-    mx = max(8.0, min(64.0, mw * 0.08))
-    my = max(8.0, min(64.0, mh * 0.08))
+    """Create contiguous smoothstep edge-feathered 8-bit array for seamless multi-LOD overlay compositing."""
+    mx = max(16.0, min(160.0, mw * 0.14))
+    my = max(16.0, min(160.0, mh * 0.14))
     xx = np.arange(mw, dtype=np.float32)
     yy = np.arange(mh, dtype=np.float32)
-    wx = np.clip(np.minimum(xx, float(mw - 1) - xx) / mx, 0.0, 1.0)
-    wy = np.clip(np.minimum(yy, float(mh - 1) - yy) / my, 0.0, 1.0)
+    tx = np.clip(np.minimum(xx, float(mw - 1) - xx) / mx, 0.0, 1.0)
+    ty = np.clip(np.minimum(yy, float(mh - 1) - yy) / my, 0.0, 1.0)
+    wx = tx * tx * (3.0 - 2.0 * tx)
+    wy = ty * ty * (3.0 - 2.0 * ty)
     return np.ascontiguousarray(np.clip(wy[:, None] * wx[None, :] * 255.0, 0.0, 255.0).astype(np.uint8))
 
 
@@ -2933,13 +3144,17 @@ def _mosaic_to_np(mosaic_img: Image.Image, mmeta: dict[str, Any]) -> np.ndarray:
         if cached is not None:
             arr_c, ref_im = cached
             if ref_im is None or ref_im is mosaic_img:
+                _MOSAIC_NP_CACHE.pop(key)
+                _MOSAIC_NP_CACHE[key] = cached
                 return arr_c
     rgb_im = mosaic_img if mosaic_img.mode == "RGB" else mosaic_img.convert("RGB")
     arr = np.ascontiguousarray(rgb_im, dtype=np.uint8)
     with _POLY_CACHE_LOCK:
-        if len(_MOSAIC_NP_CACHE) >= 24:
-            _MOSAIC_NP_CACHE.clear()
-        _MOSAIC_NP_CACHE[key] = (arr, None if stable_sha else mosaic_img)
+        while _MOSAIC_NP_CACHE and (len(_MOSAIC_NP_CACHE) >= 24 or
+                sum(value[0].nbytes for value in _MOSAIC_NP_CACHE.values()) + arr.nbytes > 640*1024**2):
+            _MOSAIC_NP_CACHE.pop(next(iter(_MOSAIC_NP_CACHE)))
+        if arr.nbytes <= 640*1024**2:
+            _MOSAIC_NP_CACHE[key] = (arr, None if stable_sha else mosaic_img)
     return arr
 
 
@@ -2988,8 +3203,7 @@ def _render_inset_map(
             px_m, py_m = lonlat_to_px(lon, lat, mz)
             return ix0 + ((px_m - tx0 * 256.0) - lm) / max(1e-5, cw) * iw, iy0 + ((py_m - ty0 * 256.0) - tm) / max(1e-5, ch) * ih
     else:
-        # Local NASA Blue Marble crop equirectangular projection (zero extra network overhead)
-        earth_arr, _ = _load_nasa_earth_arrays()
+        earth_arr = _load_esri_globe_mipmaps()[0]
         th_e, tw_e, _ = earth_arr.shape
         span_lon = float(inset_cfg.get("span_lon", 22.0))
         span_lat = span_lon * (ih / float(max(1, iw))) * math.cos(math.radians(float(c0[1])))
@@ -3078,13 +3292,13 @@ def _blend_cinematic_flag_rgb(base_f32: np.ndarray, flag_f32: np.ndarray, fa: np
 
 
 def compute_zoom_gated_flag_alpha(cur_zoom: float, base_alpha: float = 0.48) -> float:
-    """Fade out territory country_flag_fill smoothly across zoom 8.5..9.0 and force 0.0 above zoom 9.0."""
+    """Fade the territorial overlay through the regional-to-detail zoom band."""
     z = float(cur_zoom)
-    if z <= 8.5:
+    if z <= 8.0:
         return float(base_alpha)
-    if z > 9.0:
+    if z >= 9.4:
         return 0.0
-    u = smoothstep((z - 8.5) / 0.5)
+    u = smoothstep((z - 8.0) / 1.4)
     return float(base_alpha) * (1.0 - u)
 
 
@@ -3094,7 +3308,7 @@ def _compute_flag_fade_weight(
     t_shot: float,
     cur_zoom: float | None = None,
 ) -> float:
-    """Compute zoom-gated smooth 0.35s fade-in opacity (0.0 for urban closeups above zoom 9.0)."""
+    """Combine territorial zoom opacity with the shot's timed fade-in."""
     z_eff = float(cur_zoom) if cur_zoom is not None else float(scene_cfg.get("_cur_zoom", scene_cfg.get("zoom", 5.0)))
     raw_alpha = compute_zoom_gated_flag_alpha(z_eff, float(pspec.get("flag_alpha", 0.48)))
     if raw_alpha <= 1e-5:
@@ -3543,6 +3757,15 @@ def _apply_cinematic_map_grading_and_focus(
     out_f = np.empty((h, w, 3), dtype=np.float32)
     np.copyto(out_f, base_u8)
     out_f *= gain_full
+    # Softly smooth deep open-water interiors to erase Esri offshore square sub-tile boundaries while keeping coasts/islands sharp
+    if float(np.max(water_mask)) > 0.08:
+        w_int_h = cv2.erode((water_mask > 0.45).astype(np.float32), np.ones((7, 7), np.uint8))
+        w_int_h = np.clip(cv2.GaussianBlur(w_int_h, (0, 0), sigmaX=max(3.5, hw * 0.014)) * water_mask * 1.15, 0.0, 0.85)
+        if float(np.max(w_int_h)) > 0.04:
+            smooth_sea_h = cv2.GaussianBlur(half_rgb, (0, 0), sigmaX=max(7.0, hw * 0.028))
+            base_sea_f = cv2.resize(smooth_sea_h, (w, h), interpolation=cv2.INTER_LINEAR) * gain_full
+            w_int_f = cv2.resize(w_int_h, (w, h), interpolation=cv2.INTER_LINEAR)[..., None] * 0.58
+            out_f = out_f * (1.0 - w_int_f) + base_sea_f * w_int_f
     if bool(scene_cfg.get("deep_navy_ocean", water_spec_on)) and float(np.max(water_mask)) > 0.04:
         w_full = cv2.resize(water_mask, (w, h), interpolation=cv2.INTER_LINEAR)[..., None] * 0.22
         navy_rgb = np.array([10.0, 26.0, 50.0], dtype=np.float32)
@@ -3625,24 +3848,56 @@ def render_satellite_map_frame(
     use_persp = (abs(cur_bearing) > 0.05) or (cur_tilt > 0.05) or (abs(cx_s - w * 0.5) > 0.5) or (abs(cy_s - h * 0.5) > 0.5)
 
     # Assemble base + higher-resolution child LOD tiers sorted by ascending zoom
-    lod_pairs: list[tuple[Image.Image, dict[str, Any]]] = [(mosaic_img, mosaic_meta)]
+    # Select metadata before decoding. A long shot can own many high-resolution
+    # mosaics, but only the LODs overlapping this frame belong in memory.
+    lod_records: list[tuple[str | None, dict[str, Any]]] = [(None, mosaic_meta)]
     if loaded_mosaics and mosaic_metas:
         for cid in mosaic_meta.get("lod_ids") or []:
             if cid in loaded_mosaics and cid in mosaic_metas:
-                lod_pairs.append((loaded_mosaics[cid], mosaic_metas[cid]))
-    lod_pairs.sort(key=lambda pair: int(pair[1]["zoom"]))
+                lod_records.append((cid, mosaic_metas[cid]))
+    lod_records.sort(key=lambda pair: int(pair[1]["zoom"]))
 
-    base_im, base_meta = lod_pairs[0]
-    active_lods: list[tuple[Image.Image, dict[str, Any]]] = []
-    for ov_im, ov_meta in lod_pairs[1:]:
+    base_id, base_meta = lod_records[0]
+    base_im = mosaic_img if base_id is None else loaded_mosaics[base_id]
+    raw_cands: list[tuple[str | None, dict[str, Any], float]] = []
+    seen_lod_boxes: dict[tuple[int, int, int, int, int], int] = {}
+    for ov_id, ov_meta in lod_records[1:]:
         oz = int(ov_meta["zoom"])
-        if oz > cur_zoom + 2.25:
-            continue
         t_iv = ov_meta.get("t_range")
+        t_w = 1.0
         if isinstance(t_iv, (list, tuple)) and len(t_iv) >= 2:
-            if t_shot < float(t_iv[0]) - 0.14 or t_shot > float(t_iv[1]) + 0.14:
+            t_a, t_b = float(t_iv[0]), float(t_iv[1])
+            if t_shot < t_a - 0.14 or t_shot > t_b + 0.14:
                 continue
-        active_lods.append((ov_im, ov_meta))
+            if t_shot < t_a - 0.04:
+                t_w = clamp01((t_shot - (t_a - 0.14)) / 0.10)
+            elif t_shot > t_b + 0.04:
+                t_w = clamp01(((t_b + 0.14) - t_shot) / 0.10)
+        if oz > cur_zoom + 2.25 and any(int(pm["zoom"]) >= cur_zoom + 0.35 and tw_p >= 0.85 for _, pm, tw_p in raw_cands):
+            continue
+        sm_tw = smoothstep(t_w)
+        if sm_tw <= 0.01:
+            continue
+        box_k = (oz, int(ov_meta["tx0"]), int(ov_meta["ty0"]), int(ov_meta["tx1"]), int(ov_meta["ty1"]))
+        if box_k in seen_lod_boxes:
+            prev_i = seen_lod_boxes[box_k]
+            if sm_tw > raw_cands[prev_i][2]:
+                raw_cands[prev_i] = (ov_id, ov_meta, sm_tw)
+        else:
+            seen_lod_boxes[box_k] = len(raw_cands)
+            raw_cands.append((ov_id, ov_meta, sm_tw))
+    if len(raw_cands) > 2:
+        lower_c = [x for x in raw_cands if int(x[1]["zoom"]) <= cur_zoom + 1.05]
+        upper_c = [x for x in raw_cands if int(x[1]["zoom"]) > cur_zoom + 1.05]
+        chosen_cands = ([max(lower_c, key=lambda x: (int(x[1]["zoom"]), x[2]))] if lower_c else []) + (
+            sorted(upper_c, key=lambda x: (int(x[1]["zoom"]), -x[2]))[: (1 if lower_c else 2)]
+        )
+    else:
+        chosen_cands = raw_cands
+    active_lods: list[tuple[Image.Image, dict[str, Any], float]] = [
+        (mosaic_img if ov_id is None else loaded_mosaics[ov_id], ov_meta, tw)
+        for ov_id, ov_meta, tw in chosen_cands
+    ]
 
     cas_strength = float(scene_cfg.get("cas_strength", 0.44))
     sat_v = float(scene_cfg.get("sat", 1.08))
@@ -3667,7 +3922,7 @@ def render_satellite_map_frame(
         w, h, str(base_meta.get("sha256") or ""),
         round(cur_lon, 5), round(cur_lat, 5), round(cur_zoom, 4),
         round(cur_bearing, 3), round(cur_tilt, 3), round(cx_s, 1), round(cy_s, 1),
-        tuple((str(m.get("sha256") or ""), int(m["zoom"])) for _, m in active_lods),
+        tuple((str(m.get("sha256") or ""), int(m["zoom"]), round(tw, 2)) for _, m, tw in active_lods),
         round(cas_strength, 3), round(sat_v, 3), round(con_v, 3), round(bri_v, 3),
         tuple(flag_sig_2d),
         round(eff_ret, 2),
@@ -3695,7 +3950,9 @@ def render_satellite_map_frame(
 
         if active_lods:
             crop_np = crop_np.copy()
-            for ov_im, ov_meta in active_lods:
+            for ov_im, ov_meta, ov_tw in active_lods:
+                if ov_tw <= 0.01:
+                    continue
                 ov_rgb_np, ov_alpha_np, _ = _warp_single_lod_np(
                     (w, h), ov_im, ov_meta, cur_lon, cur_lat, cur_zoom, cur_bearing, cur_tilt, cx_s, cy_s, with_feather_alpha=True,
                 )
@@ -3703,7 +3960,7 @@ def render_satellite_map_frame(
                     rx0, ry0, rbw, rbh = cv2.boundingRect(ov_alpha_np)
                     if rbw > 0 and rbh > 0:
                         a_sub = ov_alpha_np[ry0:ry0 + rbh, rx0:rx0 + rbw]
-                        a_roi = a_sub[..., None].astype(np.float32) * (1.0 / 255.0)
+                        a_roi = a_sub[..., None].astype(np.float32) * (ov_tw / 255.0)
                         dst_roi = crop_np[ry0:ry0 + rbh, rx0:rx0 + rbw]
                         src_roi = ov_rgb_np[ry0:ry0 + rbh, rx0:rx0 + rbw]
                         ring = (a_sub >= 12) & (a_sub <= 240)
@@ -3836,6 +4093,35 @@ def render_satellite_map_frame(
     return canvas
 
 
+def globe_to_map_handoff(globe: Image.Image, terrain: Image.Image, globe_camera: Mapping[str, Any],
+                         map_camera: Mapping[str, Any], progress: float) -> Image.Image:
+    """Match four ground points and reveal native terrain outward from the camera target."""
+    u = smoothstep(clamp01(progress))
+    if u <= 0:
+        return globe
+    if u >= 1:
+        return terrain
+    w, h = terrain.size
+    mx, my = map_camera["world_cx"], map_camera["world_cy"]
+    span = min(w, h) * 0.30 * map_camera["view_scale"]
+    anchors = [px_to_lonlat(mx + dx * span, my + dy * span, int(map_camera["mz"]))
+               for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    old = np.float32([project_lonlat_to_frame(*ll, globe_camera) for ll in anchors])
+    new = np.float32([project_lonlat_to_frame(*ll, map_camera) for ll in anchors])
+    target = old + u * (new - old)
+    globe_h = cv2.getPerspectiveTransform(old, target)
+    map_h = cv2.getPerspectiveTransform(new, target)
+    out = cv2.warpPerspective(np.asarray(globe), globe_h, (w, h), borderMode=cv2.BORDER_REPLICATE)
+    detail = cv2.warpPerspective(np.asarray(terrain), map_h, (w, h))
+    valid = cv2.warpPerspective(np.full((h, w), 255, np.uint8), map_h, (w, h))
+    yy, xx = np.ogrid[:h, :w]
+    cx, cy = target.mean(axis=0)
+    radius = u * math.hypot(max(cx, w-cx), max(cy, h-cy))
+    # Only a narrow edge of the registered detail patch is feathered.
+    weight = (valid / np.float32(255)) * np.clip((radius - np.hypot(xx-cx, yy-cy)) / 8, 0, 1)
+    return Image.fromarray(np.uint8(out + weight[..., None] * (detail.astype(np.float32) - out)))
+
+
 def _drape_mosaic_on_sphere(
     sampled_rgb: np.ndarray,
     lon_deg: np.ndarray,
@@ -3844,6 +4130,7 @@ def _drape_mosaic_on_sphere(
     mmeta: dict[str, Any],
     *,
     px_km_med: float | None = None,
+    chunk_pixels: int = 65536,
 ) -> None:
     """Blend a mipmapped Web Mercator mosaic cleanly onto visible 3D sphere pixels with smooth edge feathering."""
     mz_orig = int(mmeta["zoom"])
@@ -3872,37 +4159,29 @@ def _drape_mosaic_on_sphere(
     if cand.size == 0:
         return
 
-    fx = mw * 0.5 + (dlon[cand] / 360.0) * world_scale
-    lat_c = np.radians(np.clip(lat_deg[cand], -MAX_MERCATOR_LAT, MAX_MERCATOR_LAT))
-    fy = (1.0 - np.arcsinh(np.tan(lat_c)) / math.pi) * 0.5 * world_scale - float(ty0 * tile_px)
-    inside = (fx >= 0.0) & (fx <= float(mw - 1)) & (fy >= 0.0) & (fy <= float(mh - 1))
-    if not np.any(inside):
-        return
-
-    sub = cand[inside]
-    fx_s = fx[inside]
-    fy_s = fy[inside]
     mip_meta = {**mmeta, "sha256": f"{mmeta.get('sha256', '')}_m{mip_factor}"}
     m_arr = _mosaic_to_np(mip_img, mip_meta)
-    x0 = np.floor(fx_s).astype(np.int32)
-    y0 = np.floor(fy_s).astype(np.int32)
-    x1 = np.minimum(mw - 1, x0 + 1)
-    y1 = np.minimum(mh - 1, y0 + 1)
-    wx = (fx_s - x0).astype(np.float32)[:, None]
-    wy = (fy_s - y0).astype(np.float32)[:, None]
-
-    c00 = m_arr[y0, x0].astype(np.float32)
-    c10 = m_arr[y0, x1].astype(np.float32)
-    c01 = m_arr[y1, x0].astype(np.float32)
-    c11 = m_arr[y1, x1].astype(np.float32)
-    tex_rgb = (1.0 - wy) * ((1.0 - wx) * c00 + wx * c10) + wy * ((1.0 - wx) * c01 + wx * c11)
-    tex_rgb = np.clip((tex_rgb - 128.0) * 1.07 + 128.0, 0.0, 255.0) * 0.98
-
     margin = max(16.0, 0.12 * float(min(mw, mh)))
-    edge_d = np.minimum(np.minimum(fx_s, float(mw - 1) - fx_s), np.minimum(fy_s, float(mh - 1) - fy_s))
-    w_f = np.clip(edge_d / margin, 0.0, 1.0).astype(np.float32)
-    w_f = (w_f * w_f * (3.0 - 2.0 * w_f))[:, None]
-    sampled_rgb[sub] = sampled_rgb[sub] * (1.0 - w_f) + tex_rgb * w_f
+    # Same bilinear sample/feather equations, bounded temporary buffers. Full-HD
+    # previously allocated four RGB float arrays for every visible pixel per worker.
+    chunk_pixels = max(1, int(chunk_pixels))
+    for offset in range(0, len(cand), chunk_pixels):
+        indices = cand[offset:offset+chunk_pixels]
+        fx = mw * 0.5 + (dlon[indices] / 360.0) * world_scale
+        lat_c = np.radians(np.clip(lat_deg[indices], -MAX_MERCATOR_LAT, MAX_MERCATOR_LAT))
+        fy = (1.0 - np.arcsinh(np.tan(lat_c)) / math.pi) * 0.5 * world_scale - float(ty0 * tile_px)
+        inside = (fx >= 0.0) & (fx <= float(mw - 1)) & (fy >= 0.0) & (fy <= float(mh - 1))
+        if not np.any(inside):
+            continue
+        sub = indices[inside]
+        fx_s = fx[inside].astype(np.float32)
+        fy_s = fy[inside].astype(np.float32)
+        tex_rgb = _cv2_remap_1d(m_arr, fx_s, fy_s, border_mode=cv2.BORDER_REPLICATE)
+        tex_rgb = np.clip((tex_rgb - 128.0) * 1.07 + 128.0, 0.0, 255.0) * 0.98
+        edge_d = np.minimum(np.minimum(fx_s, float(mw - 1) - fx_s), np.minimum(fy_s, float(mh - 1) - fy_s))
+        w_f = np.clip(edge_d / margin, 0.0, 1.0).astype(np.float32)
+        w_f = (w_f * w_f * (3.0 - 2.0 * w_f))[:, None]
+        sampled_rgb[sub] = sampled_rgb[sub] * (1.0 - w_f) + tex_rgb * w_f
 
 
 def render_globe_3d_frame(
@@ -3917,13 +4196,12 @@ def render_globe_3d_frame(
     occlude_box: tuple[int, int, int, int] | None = None,
     occlude_alpha: float = 0.0,
 ) -> Image.Image:
-    """Render true 3D perspective NASA Earth globe with 4-level trilinear mipmaps, draped satellite tiles, bilinear flags & limb AA."""
+    """Render an Esri World Imagery globe with regional detail and limb antialiasing."""
     w, h = size
     cx = float(scene_cfg.get("globe_cx", 0.50)) * w
     cy = float(scene_cfg.get("globe_cy", 0.50)) * h
-    mips, relief_arr = _load_nasa_earth_mipmaps()
-    tex_h, tex_w, _ = mips[0].shape
-    rel_h, rel_w = relief_arr.shape[:2] if relief_arr is not None else (0, 0)
+    mips = _load_esri_globe_mipmaps()
+    equator_km_per_texel = 2.0 * math.pi * 6371.0 / mips[0].shape[1]
 
     proj_mode = str(scene_cfg.get("projection") or "perspective").lower()
     if proj_mode == "orthographic":
@@ -3973,12 +4251,15 @@ def render_globe_3d_frame(
             Pz = nx * E[2] + ny * N[2] + nz * F[2]
             lat = np.arcsin(np.clip(Pz, -1.0, 1.0))
             lon = np.arctan2(Py, Px)
-            tpx_ortho = (6371.0 / max(1.0, R)) / (1.853 * np.maximum(0.32, np.sqrt(np.maximum(0.05, nz))))
-            sampled = _sample_nasa_trilinear(mips, lon, lat, tpx_ortho)
-            if relief_arr is not None:
-                ru_f = ((lon / math.pi) * 0.5 + 0.5) * rel_w
-                rv_f = (0.5 - lat / math.pi) * (rel_h - 1)
-                sampled *= (0.90 + 0.22 * (_sample_equirect_bilinear(relief_arr, ru_f, rv_f) / 255.0))[..., None]
+            tpx_ortho = (6371.0 / max(1.0, R)) / (equator_km_per_texel * np.maximum(0.32, np.sqrt(np.maximum(0.05, nz))))
+            sampled = _sample_globe_trilinear(mips, lon, lat, tpx_ortho)
+            if loaded_mosaics and mosaic_metas:
+                ids = scene_cfg.get("detail_map_ids") or [scene_cfg.get("detail_map_id")]
+                for did in ids:
+                    if did in mosaic_metas and did in loaded_mosaics:
+                        _drape_mosaic_on_sphere(sampled.reshape(-1, 3), np.degrees(lon).ravel(),
+                                                np.degrees(lat).ravel(), loaded_mosaics[did],
+                                                mosaic_metas[did], px_km_med=6371.0/R)
             term = scene_cfg.get("day_night_terminator")
             if isinstance(term, dict):
                 s_lon = math.radians(float(term.get("sun_lon", cam_lon - 28.0)))
@@ -4060,6 +4341,19 @@ def render_globe_3d_frame(
             cur_range = max(eff_min_r, _range_from_zoom(cur_globe_zoom))
             cur_pitch = -max(32.0, min(86.0, 84.0 - max(0.0, min(55.0, float(ttilt))) * 0.85))
             cur_hdg = float(tbrg)
+            if scene_cfg.get("match_terrain_camera"):
+                # At the handoff, one Mercator pixel and one camera pixel cover
+                # the same ground distance at the target latitude.
+                km_at_z0 = 2 * math.pi * R_EARTH * math.cos(math.radians(cam_lat)) / 256
+                focal_px = h / (2 * tan_half)
+                join_z = 5.65
+                join_range = focal_px * km_at_z0 / (2 ** join_z)
+                u = clamp01((cur_globe_zoom - 2.5) / (join_z - 2.5))
+                if cur_globe_zoom < join_z:
+                    cur_range = math.exp((1-u)*math.log(_range_from_scale(0.42)) + u*math.log(join_range))
+                else:
+                    cur_range = focal_px * km_at_z0 / (2 ** cur_globe_zoom)
+                cur_pitch += u * ((float(ttilt) - 90.0) - cur_pitch)
         else:
             cam_span = max(0.18, float(scene_cfg.get("camera_duration", 0.94)))
             cam_t = quintic_in_out(clamp01(t_shot / cam_span))
@@ -4120,6 +4414,9 @@ def render_globe_3d_frame(
 
         if not detail_ids and cur_range <= 4200.0 and loaded_mosaics:
             detail_ids = [str(k) for k in loaded_mosaics.keys() if "__lod" not in str(k)]
+        if mosaic_metas:
+            # Paint coarse coverage first so a regional patch cannot obscure finer imagery.
+            detail_ids = sorted(detail_ids, key=lambda did: (mosaic_metas.get(did) or {}).get("zoom", -1))
         detail_sig = tuple(
             (did, str((mosaic_metas or {}).get(did, {}).get("sha256", "")))
             for did in detail_ids
@@ -4173,11 +4470,8 @@ def render_globe_3d_frame(
 
         if cached_base_img is None:
             rays_cam = _camera_ray_bundle(w, h, round(cx), round(cy), round(fov_deg * 10.0))
-            D = (
-                rays_cam[:, 0:1] * Cam_R[None, :]
-                + rays_cam[:, 1:2] * Cam_U[None, :]
-                + rays_cam[:, 2:3] * Cam_F[None, :]
-            )
+            basis = np.stack([Cam_R, Cam_U, Cam_F], axis=0)
+            D = rays_cam @ basis
             b = D[:, 0] * C_cam[0] + D[:, 1] * C_cam[1] + D[:, 2] * C_cam[2]
             c_cam_sq = float(np.dot(C_cam, C_cam))
             c_val = c_cam_sq - (R_EARTH * R_EARTH)
@@ -4207,12 +4501,8 @@ def render_globe_3d_frame(
 
                 ndotv = np.clip(-(P[:, 0] * D_hit[:, 0] + P[:, 1] * D_hit[:, 1] + P[:, 2] * D_hit[:, 2]), 0.0, 1.0)
                 px_km = t_hit * ((2.0 * tan_half) / float(max(1, h)))
-                tpx = px_km / (1.853 * np.maximum(0.28, np.sqrt(np.maximum(0.06, ndotv))))
-                sampled = _sample_nasa_trilinear(mips, lon_r, lat_r, tpx)
-                if relief_arr is not None:
-                    ru_f = ((lon_r / math.pi) * 0.5 + 0.5) * rel_w
-                    rv_f = (0.5 - lat_r / math.pi) * (rel_h - 1)
-                    sampled *= (0.88 + 0.24 * (_sample_equirect_bilinear(relief_arr, ru_f, rv_f) / 255.0))[:, None]
+                tpx = px_km / (equator_km_per_texel * np.maximum(0.28, np.sqrt(np.maximum(0.06, ndotv))))
+                sampled = _sample_globe_trilinear(mips, lon_r, lat_r, tpx)
 
                 if loaded_mosaics and mosaic_metas:
                     px_km_med = float(np.median(px_km))
@@ -4284,7 +4574,11 @@ def render_globe_3d_frame(
                 half_v = half_v / np.maximum(np.linalg.norm(half_v), 1e-6)
                 ndoth = np.clip(P[:, 0] * half_v[0] + P[:, 1] * half_v[1] + P[:, 2] * half_v[2], 0.0, 1.0)
                 sea_mask = np.clip((sampled[:, 2] - sampled[:, 0] * 1.12 - 6.0) / 24.0, 0.0, 1.0) * np.clip((175.0 - sampled[:, 1]) / 65.0, 0.0, 1.0)
-                ocean_spec = ((ndoth ** 24) * sea_mask)[:, None] * np.array([[22.0, 34.0, 42.0]], dtype=np.float32)
+                _nd2 = ndoth * ndoth
+                _nd4 = _nd2 * _nd2
+                _nd8 = _nd4 * _nd4
+                _nd24 = _nd8 * _nd8 * _nd8
+                ocean_spec = (_nd24 * sea_mask)[:, None] * np.array([[22.0, 34.0, 42.0]], dtype=np.float32)
                 lit_globe = sampled * light + atmo + ocean_spec
                 if abs(con_g - 1.0) > 1e-3 or abs(bri_g - 1.0) > 1e-3:
                     earth_luma = float(np.mean(0.299 * lit_globe[:, 0] + 0.587 * lit_globe[:, 1] + 0.114 * lit_globe[:, 2]))

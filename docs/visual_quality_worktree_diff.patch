@@ -1,0 +1,938 @@
+diff --git a/engine/editor_nhieuchuyen/canvases_and_widgets.py b/engine/editor_nhieuchuyen/canvases_and_widgets.py
+index e305751b..a8e46805 100644
+--- a/engine/editor_nhieuchuyen/canvases_and_widgets.py
++++ b/engine/editor_nhieuchuyen/canvases_and_widgets.py
+@@ -237,8 +237,10 @@ def compute_cut_safe_text_alpha(
+     u = clamp01(t_shot)
+     t_el = u * dur
+     t_rem = (1.0 - u) * dur
+-    eff_fade = max(0.06, float(fade_s))
+-    in_guard = max(float(guard_s), float(trans_in_s))
++    # Reserve at least 88% of the shot for fully readable title content.
++    eff_fade = min(max(0.0, float(fade_s)), dur * 0.04)
++    guard_s = min(max(0.0, float(guard_s)), dur * 0.02)
++    in_guard = min(max(float(guard_s), float(trans_in_s)), dur * 0.02)
+ 
+     if is_first_shot:
+         in_a = 1.0
+@@ -281,7 +283,7 @@ def draw_section_header(
+     w, h = canvas.size
+     safe_l, safe_t, safe_r, safe_b = safe_rect(canvas.size)
+     safe_cx = (safe_l + safe_r) * 0.5
+-    max_w = (safe_r - safe_l) - round(w * 0.03)
++    max_w = min(round(w * 0.82), (safe_r - safe_l) - round(w * 0.03))
+     cur_y = top_y + round(h * 0.006)
+     instant = bool(header.get("instant_cover", False))
+     rev = (1.0 if instant else (0.72 + 0.28 * smoothstep(t_shot / 0.10))) * cut_a
+@@ -342,7 +344,7 @@ def draw_section_header(
+             h_scale = 1.0
+         hs = render_text_sprite(
+             headline, max_w, start_size=h_size, min_size=20,
+-            max_lines=int(header.get("max_lines", 2)),
++            max_lines=min(2, int(header.get("max_lines", 2))),
+             weight="extrabold", color=h_col, alpha=h_alpha,
+             italic=bool(header.get("italic", False)),
+             shadow=dark_canvas,
+@@ -1464,11 +1466,13 @@ def render_widget(
+             y0 = max(content_top + 6, min(safe_b - tot_h - 6, round(cy_cur - tot_h * 0.5)))
+ 
+         c_style = str(widget.get("callout_style") or "").strip().lower()
++        t_style = str(widget.get("template_style") or "").strip().lower()
+         entry_fx = str(widget.get("entry_fx") or "").strip().lower()
+         is_tech_card = c_style in {"ca_congnghe", "ca_radarquet"}
+         is_gold_card = c_style == "ca_vangkim"
+-        accent_rgb = (56, 189, 248) if is_tech_card else ((245, 158, 11) if is_gold_card else (255, 212, 0))
+-        border_rgb = (56, 189, 248) if is_tech_card else ((245, 158, 11) if is_gold_card else (241, 245, 249))
++        is_press_badge = t_style == "pc_bao"
++        accent_rgb = (56, 189, 248) if is_tech_card else ((239, 68, 68) if is_press_badge else ((245, 158, 11) if is_gold_card else (255, 212, 0)))
++        border_rgb = (56, 189, 248) if is_tech_card else ((245, 158, 11) if (is_gold_card or is_press_badge) else (241, 245, 249))
+ 
+         if anchor is not None:
+             ax, ay = float(anchor[0]), float(anchor[1])
+@@ -1497,6 +1501,14 @@ def render_widget(
+         if photo is not None and card_scale >= 0.65:
+             t_kb = min(1.0, max(0.0, (t_shot - w0) / max(0.18, w1 - w0)))
+             _draw_shadowed_photo_card(layer, photo, (x0 + 2, y0 + 2, x0 + card_w - 2, y0 + img_h), radius=10, border_px=0, ken_burns_t=t_kb, alpha=card_alpha)
++        if is_press_badge and card_scale >= 0.80:
++            f_pb = get_font(max(9, round(w * 0.014)), "extrabold")
++            pb_txt = "BÁO CHÍ · ĐỐI NGOẠI"
++            tb_pb = draw.textbbox((0, 0), pb_txt, font=f_pb)
++            pb_w = min(card_w - 16, (tb_pb[2] - tb_pb[0]) + 14)
++            pb_h = (tb_pb[3] - tb_pb[1]) + 8
++            draw.rounded_rectangle((x0 + 8, y0 + 8, x0 + 8 + pb_w, y0 + 8 + pb_h), radius=5, fill=(220, 38, 38, round(242 * card_alpha)), outline=(250, 204, 21, round(220 * card_alpha)), width=1)
++            draw.text((x0 + 15 - tb_pb[0], y0 + 12 - tb_pb[1]), pb_txt, font=f_pb, fill=(255, 255, 255, round(252 * card_alpha)))
+         if entry_fx == "sabervao" and w0 <= t_shot <= w0 + 0.42:
+             su = clamp01((t_shot - w0) / 0.42)
+             s_a = round(235 * (1.0 - su) * card_alpha)
+diff --git a/engine/editor_nhieuchuyen/mapeffect_engine/geo_locked_weather.py b/engine/editor_nhieuchuyen/mapeffect_engine/geo_locked_weather.py
+index 56f69a36..748fc968 100644
+--- a/engine/editor_nhieuchuyen/mapeffect_engine/geo_locked_weather.py
++++ b/engine/editor_nhieuchuyen/mapeffect_engine/geo_locked_weather.py
+@@ -18,7 +18,7 @@ WEATHER_PRESETS: tuple[str, ...] = (
+     "suong_mu",
+     "bao_xoay",
+ )
+-EXTRA_GEO_FX_PRESETS: tuple[str, ...] = ("dong_song",)
++EXTRA_GEO_FX_PRESETS: tuple[str, ...] = ("dong_song", "song_bien")
+ 
+ WEATHER_REGION_TYPES: tuple[str, ...] = ("point", "circle", "polygon")
+ 
+@@ -210,6 +210,26 @@ def render_geo_locked_weather_layer(
+                 sy = bend_pts[idx0][1] * (1.0 - frac) + bend_pts[idx1][1] * frac
+                 rd.ellipse((sx - 5, sy - 3, sx + 5, sy + 3), fill=(240, 249, 255, round(235 * alpha_u)))
+ 
++        elif kind == "song_bien":
++            alpha_u = min(alpha_u, 0.30)
++            # MapEffect "Sóng biển": translucent turquoise coastal sheen + rolling silver-aqua wave crests
++            rd.polygon(poly_pts, fill=(14, 116, 144, round(38 * alpha_u)))
++            bw = max(24.0, x1 - x0)
++            bh = max(24.0, y1 - y0)
++            lw_crest = max(2, round(w * 0.0042))
++            for wi in range(5):
++                u_band = 0.16 + 0.16 * wi
++                drift_x = math.sin(t_shot * math.tau * 0.45 + wi * 1.1) * bw * 0.045
++                drift_y = math.cos(t_shot * math.tau * 0.35 + wi * 0.9) * bh * 0.025
++                w_pts: list[tuple[float, float]] = []
++                for si in range(15):
++                    u_s = si / 14.0
++                    px = x0 + bw * (0.08 + 0.84 * u_s) + drift_x
++                    py = y0 + bh * u_band + math.sin(u_s * math.pi * 3.0 + t_shot * 3.2 + wi) * max(3.0, bh * 0.032) + drift_y
++                    w_pts.append((px, py))
++                rd.line(w_pts, fill=(56, 189, 248, round(155 * alpha_u)), width=lw_crest + 2, joint="curve")
++            region_layer = region_layer.filter(ImageFilter.GaussianBlur(max(1.0, w * 0.002)))
++
+         elif kind == "tuyet":
+             rd.polygon(poly_pts, fill=(186, 230, 253, round(38 * alpha_u)))
+             for fi in range(18):
+diff --git a/engine/editor_nhieuchuyen/mapeffect_engine/motion_fx_and_typo.py b/engine/editor_nhieuchuyen/mapeffect_engine/motion_fx_and_typo.py
+index e0de4f58..1f052cae 100644
+--- a/engine/editor_nhieuchuyen/mapeffect_engine/motion_fx_and_typo.py
++++ b/engine/editor_nhieuchuyen/mapeffect_engine/motion_fx_and_typo.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import math
++import re
+ from typing import Any, Callable
+ 
+ from PIL import Image, ImageChops, ImageDraw, ImageFilter
+@@ -436,75 +437,169 @@ def render_on_map_chart(
+             canvas.alpha_composite(layer)
+             return
+ 
+-    card_w = min(safe_r - safe_l - 8, max(160, round(w * float(chart_cfg.get("width", 0.68)))))
+-    card_h = max(130, min(safe_b - max(safe_t, content_top) - 8, round(h * float(chart_cfg.get("height", 0.22)))))
+-    cx0 = max(safe_l + 4, min(safe_r - card_w - 4, round(float(chart_cfg.get("x", 0.08)) * w)))
+-    cy0 = max(max(safe_t + 4, content_top), min(safe_b - card_h - 4, round(float(chart_cfg.get("y", 0.44)) * h)))
++    if ctype == "donut":
++        raw_w_d = chart_cfg.get("width_ratio") if chart_cfg.get("width_ratio") is not None else chart_cfg.get("width")
++        eff_w_d = clamp_asset_size_ratio("card", float(raw_w_d) if raw_w_d is not None else 0.38, cur_zoom)
++        card_w = min(safe_r - safe_l - 8, max(172, round(w * eff_w_d)))
++        req_x_d = float(chart_cfg["x"]) if chart_cfg.get("x") is not None else max(0.44, 0.83 - eff_w_d)
++        cx0 = max(safe_l + 6, min(safe_r - card_w - 6, round(req_x_d * w)))
++        card_h = max(round(card_w * 1.12), min(safe_b - max(safe_t, content_top) - 10, round(h * float(chart_cfg.get("height", 0.25)))))
++        cy0 = max(max(safe_t + 6, content_top + 8), min(safe_b - card_h - 6, round(float(chart_cfg.get("y", 0.40)) * h)))
++
++        layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
++        drw = ImageDraw.Draw(layer, "RGBA")
++        drw.rounded_rectangle(
++            (cx0, cy0, cx0 + card_w, cy0 + card_h),
++            radius=13,
++            fill=(11, 18, 32, round(238 * alpha_u)),
++            outline=(245, 158, 11, round(215 * alpha_u)),
++            width=max(1, round(w * 0.002)),
++        )
++        title = normalize_render_glyphs(str(chart_cfg.get("title") or "CƠ CẤU DỮ LIỆU").strip().upper())
++        fnt_t = get_font(max(11, round(w * 0.0195)), "extrabold")
++        fnt_v = get_font(max(10, round(w * 0.016)), "bold")
++        drw.text((cx0 + 14, cy0 + 10), title, font=fnt_t, fill=(250, 204, 21, round(250 * alpha_u)))
++
++        vals = [float(r.get("value", 0.0)) for r in rows[:6] if isinstance(r, dict)]
++        lbls = [normalize_render_glyphs(str(r.get("label") or f"M{i+1}")) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
++        cols = [resolve_color(r.get("color"), [(56, 189, 248), (245, 158, 11), (34, 197, 94), (239, 68, 68), (168, 85, 247), (249, 115, 22)][i % 6]) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
++        if not vals:
++            return
++        tot = max(1e-3, sum(max(0.0, v) for v in vals))
++        grow_u = smoothstep((t_shot - float(chart_cfg.get("delay", 0.08))) / 0.42)
++        legend_rows = min(4, len(vals))
++        leg_h = legend_rows * 22 + 12
++        avail_ring_h = max(72, card_h - 42 - leg_h)
++        r_d = max(28, min((card_w - 36) // 2, avail_ring_h // 2 - 4))
++        dcx = cx0 + card_w * 0.5
++        dcy = cy0 + 34 + avail_ring_h * 0.5
++
++        # 2x SSAA crisp anti-aliased donut ring
++        ss_box = r_d * 4 + 16
++        ss_im = Image.new("RGBA", (ss_box, ss_box), (0, 0, 0, 0))
++        ss_drw = ImageDraw.Draw(ss_im, "RGBA")
++        sc = ss_box * 0.5
++        sr = r_d * 2.0
++        a_cur = -90.0
++        for val, col in zip(vals, cols):
++            span = (max(0.0, val) / tot) * 360.0 * grow_u
++            if span > 1.0:
++                ss_drw.pieslice((sc - sr, sc - sr, sc + sr, sc + sr), a_cur, a_cur + span, fill=(col[0], col[1], col[2], round(242 * alpha_u)))
++            a_cur += span
++        sir = sr * 0.56
++        ss_drw.ellipse((sc - sir, sc - sir, sc + sir, sc + sir), fill=(11, 18, 32, 255))
++        ss_drw.ellipse((sc - sr, sc - sr, sc + sr, sc + sr), outline=(248, 250, 252, round(40 * alpha_u)), width=2)
++        ring_down = ss_im.resize((ss_box // 2, ss_box // 2), Image.Resampling.LANCZOS)
++        layer.alpha_composite(ring_down, (round(dcx - ring_down.width * 0.5), round(dcy - ring_down.height * 0.5)))
++
++        tot_lbl = f"{round(tot)}" if abs(tot - round(tot)) < 0.05 else f"{tot:.1f}"
++        fnt_tot = get_font(max(13, round(r_d * 0.44)), "extrabold")
++        tb_tot = drw.textbbox((0, 0), tot_lbl, font=fnt_tot)
++        drw.text((round(dcx - (tb_tot[2] - tb_tot[0]) * 0.5 - tb_tot[0]), round(dcy - (tb_tot[3] - tb_tot[1]) * 0.5 - tb_tot[1])), tot_lbl, font=fnt_tot, fill=(250, 204, 21, round(250 * alpha_u)))
++
++        leg_y0 = round(dcy + r_d + 10)
++        for i, (lbl, val, col) in enumerate(zip(lbls[:4], vals[:4], cols[:4])):
++            ly = leg_y0 + i * 21
++            if ly + 16 > cy0 + card_h - 4:
++                break
++            lx = cx0 + 14
++            drw.rounded_rectangle((lx, ly + 3, lx + 10, ly + 13), radius=2, fill=(col[0], col[1], col[2], round(245 * alpha_u)))
++            pct_s = f"{round(val * 100 / tot)}%"
++            val_i = f"{round(val)}" if abs(val - round(val)) < 0.05 else f"{val:.1f}"
++            row_txt = f"{lbl} · {val_i} ({pct_s})"
++            max_tw = card_w - 38
++            if drw.textlength(row_txt, font=fnt_v) > max_tw:
++                row_txt = f"{lbl[:15]} · {pct_s}"
++            drw.text((lx + 15, ly), row_txt, font=fnt_v, fill=(241, 245, 249, round(244 * alpha_u)))
++
++        clip_to_safe_rect(layer, safe_rect(canvas.size))
++        canvas.alpha_composite(layer)
++        return
++
++    raw_w_m = chart_cfg.get("width_ratio") if chart_cfg.get("width_ratio") is not None else chart_cfg.get("width")
++    eff_w_m = clamp_asset_size_ratio("card", float(raw_w_m) if raw_w_m is not None else 0.40, cur_zoom) if raw_w_m is not None or float(chart_cfg.get("x", 0.08)) >= 0.40 else float(chart_cfg.get("width", 0.68))
++    card_w = min(safe_r - safe_l - 8, max(172, round(w * eff_w_m)))
++    req_x_m = float(chart_cfg.get("x", 0.44))
++    cx0 = max(safe_l + 6, min(safe_r - card_w - 6, round(req_x_m * w)))
++    card_h = max(round(card_w * 0.92), min(safe_b - max(safe_t, content_top) - 10, round(h * float(chart_cfg.get("height", 0.25)))))
++    cy0 = max(max(safe_t + 6, content_top + 8), min(safe_b - card_h - 6, round(float(chart_cfg.get("y", 0.40)) * h)))
+ 
+     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+     drw = ImageDraw.Draw(layer, "RGBA")
+-    bg_a = round(212 * alpha_u)
+-    drw.rounded_rectangle((cx0, cy0, cx0 + card_w, cy0 + card_h), radius=14, fill=(8, 15, 28, bg_a), outline=(56, 189, 248, round(195 * alpha_u)), width=2)
++    bg_a = round(238 * alpha_u)
++    drw.rounded_rectangle(
++        (cx0, cy0, cx0 + card_w, cy0 + card_h),
++        radius=13,
++        fill=(11, 18, 32, bg_a),
++        outline=(245, 158, 11, round(215 * alpha_u)),
++        width=max(1, round(w * 0.002)),
++    )
+ 
+     title = normalize_render_glyphs(str(chart_cfg.get("title") or "BIỂU ĐỒ DỮ LIỆU").strip().upper())
+-    fnt_t = get_font(max(12, round(w * 0.021)), "extrabold")
+-    fnt_v = get_font(max(11, round(w * 0.017)), "bold")
+-    drw.text((cx0 + 14, cy0 + 10), title, font=fnt_t, fill=(250, 204, 21, round(248 * alpha_u)))
++    t_sz_c = max(11, round(w * 0.0185))
++    fnt_t = get_font(t_sz_c, "extrabold")
++    while t_sz_c > 10 and (drw.textlength(title, font=fnt_t) + 28) > card_w:
++        t_sz_c -= 1
++        fnt_t = get_font(t_sz_c, "extrabold")
++    fnt_v = get_font(max(10, round(w * 0.0155)), "bold")
++    fnt_nv = get_font(max(10, round(w * 0.0155)), "extrabold")
++    drw.text((cx0 + 13, cy0 + 10), title, font=fnt_t, fill=(250, 204, 21, round(250 * alpha_u)))
+ 
+     vals = [float(r.get("value", 0.0)) for r in rows[:6] if isinstance(r, dict)]
+     lbls = [normalize_render_glyphs(str(r.get("label") or f"M{i+1}")) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
+-    cols = [resolve_color(r.get("color"), [(56, 189, 248), (250, 204, 21), (34, 197, 94), (239, 68, 68), (168, 85, 247), (249, 115, 22)][i % 6]) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
++    cols = [resolve_color(r.get("color"), [(56, 189, 248), (245, 158, 11), (34, 197, 94), (239, 68, 68), (168, 85, 247), (249, 115, 22)][i % 6]) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
+     if not vals:
+         return
+     max_v = max(1e-3, max(vals))
+     grow_u = smoothstep((t_shot - float(chart_cfg.get("delay", 0.08))) / 0.42)
+ 
+-    px0, py0 = cx0 + 16, cy0 + 38
+-    pw, ph = card_w - 32, max(48, card_h - 54)
++    px0, py0 = cx0 + 14, cy0 + 36
++    pw, ph = card_w - 28, max(54, card_h - 48)
+ 
+     if ctype == "horizontal_bar":
+         row_h = ph / max(1, len(vals))
++        bar_max_w = max(48, pw - 42)
+         for i, (val, lbl, col) in enumerate(zip(vals, lbls, cols)):
+-            by = py0 + i * row_h + 4
+-            bh = max(10, round(row_h * 0.56))
+-            bw = max(4, round((val / max_v) * pw * 0.62 * grow_u))
+-            drw.text((px0, by), lbl[:14], font=fnt_v, fill=(226, 232, 240, round(240 * alpha_u)))
+-            bx_s = px0 + round(pw * 0.34)
+-            drw.rounded_rectangle((bx_s, by, bx_s + bw, by + bh), radius=4, fill=(col[0], col[1], col[2], round(235 * alpha_u)))
++            by_lbl = py0 + i * row_h + 1
++            lbl_txt = lbl
++            while len(lbl_txt) > 8 and drw.textlength(lbl_txt, font=fnt_v) > pw - 8:
++                lbl_txt = lbl_txt[:-2] + "…"
++            drw.text((px0, by_lbl), lbl_txt, font=fnt_v, fill=(226, 232, 240, round(244 * alpha_u)))
++            by_bar = by_lbl + 15
++            bh = max(11, min(18, round(row_h * 0.34)))
++            drw.rounded_rectangle((px0, by_bar, px0 + bar_max_w, by_bar + bh), radius=5, fill=(27, 36, 54, round(220 * alpha_u)))
++            bw = max(8, round((val / max_v) * bar_max_w * grow_u))
++            drw.rounded_rectangle((px0, by_bar, px0 + bw, by_bar + bh), radius=5, fill=(col[0], col[1], col[2], round(242 * alpha_u)))
++            v_str = f"{round(val * grow_u)}" if abs(val - round(val)) < 0.05 else f"{(val * grow_u):.1f}"
++            drw.text((px0 + bar_max_w + 6, by_bar - 1), v_str, font=fnt_nv, fill=(250, 204, 21, round(250 * alpha_u)))
+ 
+     elif ctype == "line":
+         pts_l: list[tuple[float, float]] = []
+         n_v = max(2, len(vals))
++        gx0, gx1 = px0 + 8, px0 + pw - 8
++        gy0, gy1 = py0 + 10, py0 + ph - 22
++        for gi in range(3):
++            gy_g = gy0 + (gy1 - gy0) * (gi / 2.0)
++            drw.line([(gx0, gy_g), (gx1, gy_g)], fill=(148, 163, 184, round(55 * alpha_u)), width=1)
+         for i, val in enumerate(vals):
+-            lx = px0 + (i / max(1, n_v - 1)) * pw
+-            ly = py0 + ph - 18 - (val / max_v) * max(16, ph - 26)
++            lx = gx0 + (i / max(1, n_v - 1)) * max(20.0, gx1 - gx0)
++            ly = gy1 - (val / max_v) * max(20.0, gy1 - gy0)
+             pts_l.append((lx, ly))
+         n_draw = max(2, round(len(pts_l) * grow_u)) if len(pts_l) >= 2 else len(pts_l)
+         sub_l = pts_l[:n_draw]
+         if len(sub_l) >= 2:
+-            drw.line(sub_l, fill=(56, 189, 248, round(240 * alpha_u)), width=4, joint="curve")
+-        for lx, ly in sub_l:
+-            drw.ellipse((lx - 4, ly - 4, lx + 4, ly + 4), fill=(250, 204, 21, round(250 * alpha_u)))
+-
+-    elif ctype == "donut":
+-        tot = max(1e-3, sum(max(0.0, v) for v in vals))
+-        r_d = max(22, min(pw // 4, ph // 2 - 4))
+-        dcx, dcy = px0 + r_d + 8, py0 + ph * 0.5
+-        a_cur = -90.0
+-        for val, lbl, col in zip(vals, lbls, cols):
+-            span = (max(0.0, val) / tot) * 360.0 * grow_u
+-            if span > 1.0:
+-                drw.pieslice((dcx - r_d, dcy - r_d, dcx + r_d, dcy + r_d), a_cur, a_cur + span, fill=(col[0], col[1], col[2], round(235 * alpha_u)))
+-            a_cur += span
+-        ir = round(r_d * 0.54)
+-        drw.ellipse((dcx - ir, dcy - ir, dcx + ir, dcy + ir), fill=(8, 15, 28, bg_a))
+-        for i, (lbl, val, col) in enumerate(zip(lbls[:4], vals[:4], cols[:4])):
+-            ly = py0 + i * 20 + 6
+-            lx = dcx + r_d + 18
+-            drw.rectangle((lx, ly + 3, lx + 10, ly + 13), fill=(col[0], col[1], col[2], round(245 * alpha_u)))
+-            drw.text((lx + 16, ly), f"{lbl[:12]} ({round(val * 100 / tot)}%)", font=fnt_v, fill=(241, 245, 249, round(240 * alpha_u)))
+-
+-    else:  # column
++            poly_fill = [(sub_l[0][0], gy1)] + sub_l + [(sub_l[-1][0], gy1)]
++            drw.polygon(poly_fill, fill=(56, 189, 248, round(46 * alpha_u)))
++            drw.line(sub_l, fill=(56, 189, 248, round(242 * alpha_u)), width=4, joint="curve")
++        for li_p, (lx, ly) in enumerate(sub_l):
++            dot_c = (245, 158, 11) if li_p == len(sub_l) - 1 else (250, 204, 21)
++            drw.ellipse((lx - 4, ly - 4, lx + 4, ly + 4), fill=(dot_c[0], dot_c[1], dot_c[2], round(252 * alpha_u)), outline=(255, 255, 255, round(220 * alpha_u)), width=1)
++        fnt_x = get_font(max(9, round(w * 0.013)), "bold")
++        drw.text((gx0, gy1 + 4), lbls[0][:10], font=fnt_x, fill=(148, 163, 184, round(235 * alpha_u)))
++        end_lbl = lbls[-1][:10]
++        drw.text((max(gx0 + 30, gx1 - drw.textlength(end_lbl, font=fnt_x)), gy1 + 4), end_lbl, font=fnt_x, fill=(250, 204, 21, round(245 * alpha_u)))
++
++    else:  # non-donut / fallback column
+         fnt_num = get_font(max(10, round(w * 0.017)), "extrabold")
+         fnt_cat = get_font(max(8, round(w * 0.0135)), "bold")
+         slot_w = pw / max(1, len(vals))
+@@ -693,22 +788,46 @@ def render_callout_layer(
+     else:
+         title = normalize_render_glyphs(str(callout_cfg.get("title") or callout_cfg.get("label") or "ĐIỂM NÓNG").strip().upper())
+         sub = normalize_render_glyphs(str(callout_cfg.get("subtitle") or callout_cfg.get("value") or "").strip())
+-        fnt_t = get_font(max(12, round(w * 0.022)), "extrabold")
+-        fnt_s = get_font(max(11, round(w * 0.018)), "bold")
++        max_card_w = round(w * float(callout_cfg.get("width_ratio") or 0.36))
++        t_sz = max(11, round(w * 0.020))
++        s_sz = max(10, round(w * 0.017))
++        fnt_t = get_font(t_sz, "extrabold")
++        fnt_s = get_font(s_sz, "bold")
++        while t_sz > 10 and (drw.textlength(title, font=fnt_t) + 24) > max_card_w:
++            t_sz -= 1
++            fnt_t = get_font(t_sz, "extrabold")
++        while sub and s_sz > 9 and (drw.textlength(sub, font=fnt_s) + 24) > max_card_w:
++            s_sz -= 1
++            fnt_s = get_font(s_sz, "bold")
+         tb_t = drw.textbbox((0, 0), title, font=fnt_t)
+         tb_s = drw.textbbox((0, 0), sub, font=fnt_s) if sub else (0, 0, 0, 0)
+-        bw = max(tb_t[2] - tb_t[0], tb_s[2] - tb_s[0]) + 24
+-        bh = (tb_t[3] - tb_t[1]) + ((tb_s[3] - tb_s[1]) + 6 if sub else 0) + 18
+-        bx = max(safe_l + 6, min(safe_r - bw - 6, round(ax + w * 0.08 if ax < 0.52 * w else ax - bw - w * 0.08)))
+-        by = max(max(safe_t + 6, content_top + 6), min(safe_b - bh - 6, round(ay - bh - h * 0.05)))
+-        mid_x = 0.5 * (ax + bx + (0 if ax < bx else bw))
+-        drw.line([(ax, ay), (mid_x, by + bh * 0.5), (bx if ax < bx else bx + bw, by + bh * 0.5)], fill=(col[0], col[1], col[2], round(240 * alpha_u)), width=2)
++        bw = min(safe_r - safe_l - 12, max(tb_t[2] - tb_t[0], tb_s[2] - tb_s[0]) + 24)
++        bh = (tb_t[3] - tb_t[1]) + ((tb_s[3] - tb_s[1]) + 7 if sub else 0) + 18
++        anchor_side = str(callout_cfg.get("anchor_side") or "").strip().lower()
++        if anchor_side == "left":
++            bx = max(safe_l + 6, min(round(w * 0.45) - bw, round(ax - bw * 0.4)))
++            by = max(safe_t + 6, content_top + 10)
++        elif anchor_side == "right":
++            bx = max(round(w * 0.44), min(safe_r - bw - 6, round(w * 0.82 - bw)))
++            by = max(max(safe_t + 6, content_top + 8), min(safe_b - bh - 6, round(ay - bh * 0.5)))
++        else:
++            bx = max(safe_l + 6, min(safe_r - bw - 6, round(ax + w * 0.08 if ax < 0.52 * w else ax - bw - w * 0.08)))
++            by = max(max(safe_t + 6, content_top + 6), min(safe_b - bh - 6, round(ay - bh - h * 0.05)))
++        conn_x = bx + bw if ax >= bx + bw * 0.5 else bx
++        conn_y = by + bh * 0.5
++        mid_x = 0.5 * (ax + conn_x)
++        drw.line([(ax, ay), (mid_x, conn_y), (conn_x, conn_y)], fill=(col[0], col[1], col[2], round(240 * alpha_u)), width=2)
+         drw.ellipse((ax - 5, ay - 5, ax + 5, ay + 5), fill=(col[0], col[1], col[2], round(250 * alpha_u)), outline=(255, 255, 255, round(245 * alpha_u)), width=2)
+-        bg_c = (45, 10, 14, round(232 * alpha_u)) if style == "warning_alert_callout" else (11, 18, 32, round(236 * alpha_u))
+-        drw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=10, fill=bg_c, outline=(col[0], col[1], col[2], round(240 * alpha_u)), width=2)
++        bg_c = (45, 10, 14, round(232 * alpha_u)) if style == "warning_alert_callout" else (11, 18, 32, round(238 * alpha_u))
++        drw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=10, fill=bg_c, outline=(col[0], col[1], col[2], round(235 * alpha_u)), width=2)
++        if str(callout_cfg.get("raw_style") or "").lower() in {"ca_congnghe", "ca_radarquet"}:
++            tk = max(7, round(bw * 0.07))
++            t_col = (125, 211, 252, round(245 * alpha_u))
++            for kx, ky, dx_k, dy_k in ((bx - 1, by - 1, 1, 1), (bx + bw + 1, by - 1, -1, 1), (bx - 1, by + bh + 1, 1, -1), (bx + bw + 1, by + bh + 1, -1, -1)):
++                drw.line([(kx, ky + dy_k * tk), (kx, ky), (kx + dx_k * tk, ky)], fill=t_col, width=2)
+         drw.text((bx + 12 - tb_t[0], by + 8 - tb_t[1]), title, font=fnt_t, fill=(250, 204, 21, round(248 * alpha_u)))
+         if sub:
+-            drw.text((bx + 12 - tb_s[0], by + 14 + (tb_t[3] - tb_t[1]) - tb_s[1]), sub, font=fnt_s, fill=(241, 245, 249, round(240 * alpha_u)))
++            drw.text((bx + 12 - tb_s[0], by + 15 + (tb_t[3] - tb_t[1]) - tb_s[1]), sub, font=fnt_s, fill=(241, 245, 249, round(245 * alpha_u)))
+ 
+     canvas.alpha_composite(layer)
+ 
+@@ -907,6 +1026,56 @@ def render_historical_stamp_template(
+     w, h = canvas.size
+     safe_l, safe_t, safe_r, safe_b = safe_rect(canvas.size)
+     raw_r = stamp_cfg.get("asset_size_ratio") if stamp_cfg.get("asset_size_ratio") is not None else stamp_cfg.get("size_ratio")
++    is_ribbon = str(stamp_cfg.get("mode") or "") == "timeline_ribbon" or "→" in txt_raw
++    if is_ribbon:
++        nodes = [p.strip().upper() for p in re.split(r"\s*→\s*", txt_raw) if p.strip()][:4]
++        eff_r = clamp_asset_size_ratio("card", float(raw_r) if raw_r is not None else 0.36, 7.0)
++        box_w = min(safe_r - safe_l - 12, max(168, round(w * eff_r)))
++        f_ms = max(11, round(w * 0.020))
++        fnt_ms = get_font(f_ms, "extrabold")
++        row_step = round(f_ms * 1.95)
++        box_h = 26 + len(nodes) * row_step
++        bx1 = safe_r - 8
++        bx0 = max(safe_l + 6, bx1 - box_w)
++        by0 = max(safe_t + 8, min(safe_b - box_h - 10, content_top + round(h * 0.012)))
++        by1 = by0 + box_h
++        layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
++        drw = ImageDraw.Draw(layer, "RGBA")
++        drw.rounded_rectangle(
++            (bx0, by0, bx1, by1),
++            radius=12,
++            fill=(11, 18, 32, round(236 * alpha_u)),
++            outline=(245, 158, 11, round(215 * alpha_u)),
++            width=max(1, round(w * 0.002)),
++        )
++        line_x = bx0 + 20
++        if len(nodes) >= 2:
++            y_top_n = by0 + 16 + row_step // 2
++            y_bot_n = by0 + 16 + (len(nodes) - 1) * row_step + row_step // 2
++            drw.line([(line_x, y_top_n), (line_x, y_bot_n)], fill=(245, 158, 11, round(170 * alpha_u)), width=2)
++        draw_u = smoothstep((t_shot - float(stamp_cfg.get("delay", 0.10))) / 0.42)
++        for ni, n_txt in enumerate(nodes):
++            ny_c = by0 + 16 + ni * row_step + row_step // 2
++            is_last = ni == len(nodes) - 1
++            dot_r = 6 if is_last else 5
++            dot_col = (250, 204, 21) if is_last else (56, 189, 248)
++            drw.ellipse((line_x - dot_r, ny_c - dot_r, line_x + dot_r, ny_c + dot_r), fill=(dot_col[0], dot_col[1], dot_col[2], round(250 * alpha_u)), outline=(255, 255, 255, round(235 * alpha_u)), width=1)
++            f_sz_n = f_ms
++            fnt_n = fnt_ms
++            while f_sz_n > 10 and (drw.textlength(n_txt, font=fnt_n) + 46) > box_w:
++                f_sz_n -= 1
++                fnt_n = get_font(f_sz_n, "extrabold")
++            tb_n = drw.textbbox((0, 0), n_txt, font=fnt_n)
++            tx_n = line_x + 14
++            ty_n = ny_c - (tb_n[3] - tb_n[1]) * 0.5 - tb_n[1]
++            drw.text((tx_n, ty_n), n_txt, font=fnt_n, fill=((250, 204, 21, round(252 * alpha_u)) if is_last else (241, 245, 249, round(242 * alpha_u))))
++            if is_last and draw_u > 0.08:
++                hw = min(box_w - 32, (tb_n[2] - tb_n[0]) + 14)
++                drw.rounded_rectangle((tx_n - 6, ny_c - row_step * 0.42, tx_n - 6 + hw, ny_c + row_step * 0.42), radius=8, outline=(250, 204, 21, round(220 * alpha_u * draw_u)), width=2)
++        clip_to_safe_rect(layer, safe_rect(canvas.size))
++        canvas.alpha_composite(layer)
++        return
++
+     eff_r = clamp_asset_size_ratio("stamp", float(raw_r) if raw_r is not None else None, 7.0)
+     stamp_w = min(safe_r - safe_l - 12, max(120, round(w * eff_r)))
+ 
+@@ -959,3 +1128,129 @@ def render_historical_stamp_template(
+ 
+     clip_to_safe_rect(layer, safe_rect(canvas.size))
+     canvas.alpha_composite(layer)
++
++
++def render_template_popup_layer(
++    canvas: Image.Image,
++    popup_cfg: dict[str, Any],
++    *,
++    content_top: int,
++    t_shot: float,
++    shot_dur_s: float = 5.0,
++) -> None:
++    """Render MapEffect 'templates: thongbao' or 'templates: yt' editorial popup card inside Safe-Zone L6."""
++    if not isinstance(popup_cfg, dict):
++        return
++    txt_raw = normalize_render_glyphs(str(popup_cfg.get("text") or "").strip())
++    if any(placeholder in txt_raw.upper() for placeholder in
++           ("THẢO LUẬN CUỐI TẬP", "BẠN NGHĨ SAO? BÌNH LUẬN BÊN DƯỚI")):
++        raise ValueError("Template placeholder text must be replaced with authored content")
++    if not txt_raw:
++        return
++    cut_a = compute_cut_safe_text_alpha(
++        t_shot,
++        float(popup_cfg.get("shot_dur_s") or shot_dur_s),
++        is_first_shot=bool(popup_cfg.get("is_first_shot", False)),
++        is_last_shot=bool(popup_cfg.get("is_last_shot", False)),
++        trans_in_s=float(popup_cfg.get("trans_in_s") or 0.0),
++    )
++    pop_a = smoothstep((t_shot - float(popup_cfg.get("delay", 0.08))) / 0.18)
++    alpha_u = cut_a * pop_a
++    if alpha_u <= 0.02:
++        return
++
++    w, h = canvas.size
++    safe_l, safe_t, safe_r, safe_b = safe_rect(canvas.size)
++    preset = str(popup_cfg.get("preset") or "thongbao").strip().lower()
++    raw_r = popup_cfg.get("asset_size_ratio")
++    eff_r = clamp_asset_size_ratio("card", float(raw_r) if raw_r is not None else 0.38, 7.0)
++    eff_r = max(0.34, eff_r)
++    anchor_side = str(popup_cfg.get("anchor_side") or "").strip().lower()
++    if anchor_side == "left":
++        eff_r = min(eff_r, 0.36)
++        card_w = min(round(w * 0.37), max(158, round(w * eff_r)))
++        bx0 = safe_l + 6
++        bx1 = bx0 + card_w
++    else:
++        card_w = min(safe_r - safe_l - 12, max(180, round(w * eff_r)))
++        bx1 = safe_r - 8
++        bx0 = max(safe_l + 6, bx1 - card_w)
++
++    parts = [p.strip() for p in re.split(r"\s*[·|]\s*", txt_raw) if p.strip()]
++    if preset == "yt":
++        badge_txt = str(popup_cfg.get("badge") or "").strip()
++    elif preset == "cmt":
++        badge_txt = "BÌNH LUẬN CỘNG ĐỒNG"
++    elif preset == "pc_so":
++        badge_txt = "CHỈ SỐ TIẾN ĐỘ"
++    else:
++        badge_txt = "TIN TIÊU ĐIỂM"
++    head_txt = (parts[0] if parts else txt_raw).upper()
++    if len(parts) > 1:
++        body_txt = " · ".join(parts[1:]).upper()
++    elif preset in {"yt", "cmt"}:
++        body_txt = str(popup_cfg.get("body") or "").strip()
++    else:
++        body_txt = ""
++
++    f_b = max(10, round(w * 0.0155))
++    f_h = max(12, round(w * (0.024 if preset == "pc_so" else 0.0205)))
++    f_s = max(10, round(w * 0.0165))
++    fnt_b = get_font(f_b, "extrabold")
++    fnt_h = get_font(f_h, "extrabold")
++    fnt_s = get_font(f_s, "bold")
++    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
++    drw = ImageDraw.Draw(layer, "RGBA")
++
++    while f_h > 10 and (drw.textlength(head_txt, font=fnt_h) + 26) > card_w:
++        f_h -= 1
++        fnt_h = get_font(f_h, "extrabold")
++    while body_txt and f_s > 9 and (drw.textlength(body_txt, font=fnt_s) + 26) > card_w:
++        f_s -= 1
++        fnt_s = get_font(f_s, "bold")
++
++    tb_b = drw.textbbox((0, 0), badge_txt, font=fnt_b)
++    tb_h = drw.textbbox((0, 0), head_txt, font=fnt_h)
++    tb_s = drw.textbbox((0, 0), body_txt, font=fnt_s) if body_txt else (0, 0, 0, 0)
++    pill_w = min(card_w - 20, (tb_b[2] - tb_b[0]) + 18)
++    pill_h = (tb_b[3] - tb_b[1]) + 10
++    cmt_extra = 28 if preset == "cmt" else (14 if preset == "pc_so" else 0)
++    box_h = 16 + pill_h + 8 + (tb_h[3] - tb_h[1]) + ((tb_s[3] - tb_s[1]) + 8 if body_txt else 0) + 12 + cmt_extra
++
++    slide_y = round((1.0 - pop_a) * 14.0)
++    pref_y_frac = 0.04 if anchor_side == "left" else 0.14
++    by0 = max(safe_t + 8, min(safe_b - box_h - 8, content_top + round(h * pref_y_frac))) + slide_y
++    if by0 + box_h > safe_b - 6:
++        by0 = max(safe_t + 8, safe_b - box_h - 6)
++
++    acc_col = (239, 68, 68) if preset == "yt" else ((56, 189, 248) if preset in {"cmt", "pc_so"} else (245, 158, 11))
++    drw.rounded_rectangle(
++        (bx0, by0, bx1, by0 + box_h),
++        radius=12,
++        fill=(11, 18, 32, round(240 * alpha_u)),
++        outline=(acc_col[0], acc_col[1], acc_col[2], round(230 * alpha_u)),
++        width=max(1, round(w * 0.002)),
++    )
++    drw.rounded_rectangle((bx0 + 12, by0 + 10, bx0 + 12 + pill_w, by0 + 10 + pill_h), radius=6, fill=(acc_col[0], acc_col[1], acc_col[2], round(242 * alpha_u)))
++    drw.text((bx0 + 21 - tb_b[0], by0 + 15 - tb_b[1]), badge_txt, font=fnt_b, fill=(255, 255, 255, round(252 * alpha_u)) if preset == "yt" else (11, 18, 32, round(252 * alpha_u)))
++
++    hy = by0 + 10 + pill_h + 8
++    drw.text((bx0 + 13 - tb_h[0], hy - tb_h[1]), head_txt, font=fnt_h, fill=(250, 204, 21, round(252 * alpha_u)))
++    cur_y = hy + (tb_h[3] - tb_h[1]) + 7
++    if body_txt:
++        drw.text((bx0 + 13 - tb_s[0], cur_y - tb_s[1]), body_txt, font=fnt_s, fill=(248, 250, 252, round(246 * alpha_u)))
++        cur_y += (tb_s[3] - tb_s[1]) + 7
++    if preset == "pc_so":
++        m_pct = re.search(r"(\d+(?:[.,]\d+)?)\s*%", txt_raw)
++        pct_v = max(0.05, min(1.0, float(m_pct.group(1).replace(",", ".")) / 100.0)) if m_pct else 0.42
++        bar_w_p = card_w - 26
++        drw.rounded_rectangle((bx0 + 13, cur_y + 2, bx0 + 13 + bar_w_p, cur_y + 9), radius=4, fill=(27, 36, 54, round(235 * alpha_u)))
++        drw.rounded_rectangle((bx0 + 13, cur_y + 2, bx0 + 13 + max(10, round(bar_w_p * pct_v * pop_a)), cur_y + 9), radius=4, fill=(56, 189, 248, round(245 * alpha_u)))
++    elif preset == "cmt":
++        f_cm = get_font(max(9, round(w * 0.014)), "bold")
++        drw.rounded_rectangle((bx0 + 12, cur_y + 2, bx1 - 12, cur_y + 22), radius=8, fill=(24, 34, 52, round(235 * alpha_u)), outline=(148, 163, 184, round(120 * alpha_u)), width=1)
++        drw.ellipse((bx0 + 18, cur_y + 7, bx0 + 28, cur_y + 17), fill=(250, 204, 21, round(245 * alpha_u)))
++        drw.text((bx0 + 34, cur_y + 5), "THỬ THÁCH 848 NGÀY!", font=f_cm, fill=(226, 232, 240, round(240 * alpha_u)))
++
++    clip_to_safe_rect(layer, safe_rect(canvas.size))
++    canvas.alpha_composite(layer)
+diff --git a/engine/editor_nhieuchuyen/mapeffect_engine/moving_objects_3d.py b/engine/editor_nhieuchuyen/mapeffect_engine/moving_objects_3d.py
+index fdd87900..8b76e461 100644
+--- a/engine/editor_nhieuchuyen/mapeffect_engine/moving_objects_3d.py
++++ b/engine/editor_nhieuchuyen/mapeffect_engine/moving_objects_3d.py
+@@ -22,6 +22,7 @@ from ..tokens import ROOT, clamp01, clip_to_safe_rect, resolve_color, safe_rect,
+ 
+ LOCAL_MAPEFFECT_MODELS_DIR = ROOT / "assets" / "mapeffect" / "models"
+ LOCAL_MAPEFFECT_SPRITES_DIR = ROOT / "assets" / "mapeffect" / "sprites"
++LOCAL_MAPEFFECT_OBJECTS_DIR = ROOT / "assets" / "mapeffect" / "objects"
+ REPO_3D_MODELS_DIR = ROOT / "assets" / "3d" / "models"
+ 
+ BLOCKED_HUMAN_ASSET_RE = re.compile(
+@@ -81,10 +82,10 @@ MOVING_3D_CATALOG: dict[str, dict[str, Any]] = {
+     "bieu_do_cot": {"group": "infra_geo_hazard", "sprite": "", "sheet_type": "proc_bar_3d", "alt": 0.0},
+     "mui_ten_tang_giam": {"group": "infra_geo_hazard", "sprite": "", "sheet_type": "proc_trend_arrow", "alt": 0.0},
+     "may_giong_set": {"group": "infra_geo_hazard", "sprite": "", "sheet_type": "proc_storm_cloud", "alt": 0.5},
+-    "ngon_lua": {"group": "infra_geo_hazard", "sprite": "vebay_fx_explosion_fireball", "sheet_type": "4view", "alt": 0.1},
+-    "bien_canh_bao": {"group": "infra_geo_hazard", "sprite": "", "sheet_type": "proc_warning_sign", "alt": 0.0},
+-    "pho_do_nat": {"group": "infra_geo_hazard", "sprite": "", "sheet_type": "proc_ruins", "alt": 0.0},
+-    "vet_nut": {"group": "infra_geo_hazard", "sprite": "", "sheet_type": "proc_crack", "alt": 0.0},
++    "ngon_lua": {"group": "infra_geo_hazard", "mapeffect_object": "flame.png", "sprite": "vebay_fx_explosion_fireball", "sheet_type": "4view", "alt": 0.1},
++    "bien_canh_bao": {"group": "infra_geo_hazard", "mapeffect_object": "warning.png", "sprite": "", "sheet_type": "proc_warning_sign", "alt": 0.0},
++    "pho_do_nat": {"group": "infra_geo_hazard", "mapeffect_object": "ruins.png", "sprite": "", "sheet_type": "proc_ruins", "alt": 0.0},
++    "vet_nut": {"group": "infra_geo_hazard", "mapeffect_object": "crackwall.png", "sprite": "", "sheet_type": "proc_crack", "alt": 0.0},
+ }
+ 
+ _MOVING_3D_SLUG_ALIASES: dict[str, dict[str, Any]] = {
+@@ -102,6 +103,11 @@ _MOVING_3D_SLUG_ALIASES: dict[str, dict[str, Any]] = {
+     "dai-bac": {"group": "vehicle_military", "mapeffect_sprite": "dai-bac_4view.png", "sheet_type": "4view", "alt": 0.0},
+     "tank": {"group": "vehicle_military", "sprite": "vebay_mil_battle_tank", "sheet_type": "16dir", "alt": 0.0},
+     "xe-tang": {"group": "vehicle_military", "sprite": "vebay_mil_battle_tank", "sheet_type": "16dir", "alt": 0.0},
++    "crackwall": {"group": "infra_geo_hazard", "mapeffect_object": "crackwall.png", "sheet_type": "proc_crack", "alt": 0.0},
++    "crackwhite": {"group": "infra_geo_hazard", "mapeffect_object": "crackwhite.png", "sheet_type": "proc_crack", "alt": 0.0},
++    "ruins": {"group": "infra_geo_hazard", "mapeffect_object": "ruins.png", "sheet_type": "proc_ruins", "alt": 0.0},
++    "warning": {"group": "infra_geo_hazard", "mapeffect_object": "warning.png", "sheet_type": "proc_warning_sign", "alt": 0.0},
++    "flame": {"group": "infra_geo_hazard", "mapeffect_object": "flame.png", "sheet_type": "4view", "alt": 0.1},
+ }
+ 
+ 
+@@ -361,9 +367,10 @@ def rasterize_3d_mesh_sprite(
+     p_str = str(Path(model_path).resolve())
+     if is_blocked_human_asset(p_str):
+         raise ValueError(f"Blocked human 3D model: {p_str}")
+-    q_hdg = round(float(heading_deg) / 10.0) * 10
+-    q_tilt = round(float(tilt_deg) / 10.0) * 10
+-    ckey = (p_str, int(size_px), q_hdg, q_tilt)
++    q_hdg = float(heading_deg) % 360.0
++    q_tilt = float(tilt_deg)
++    output_size = int(size_px)
++    ckey = (p_str, output_size, q_hdg, q_tilt, tuple(base_rgb))
+     with _MESH_CACHE_LOCK:
+         hit = _GLB_OBJ_SPRITE_CACHE.get(ckey)
+         if hit is not None:
+@@ -373,8 +380,8 @@ def rasterize_3d_mesh_sprite(
+     if mesh is None:
+         return None
+     verts, faces = mesh
+-    if len(faces) > 1600:
+-        faces = faces[:: max(1, len(faces) // 1600)]
++    # Preserve every face: dropping triangles creates holes in the silhouette.
++    size_px = output_size * 2
+ 
+     yaw = math.radians(q_hdg)
+     pit = math.radians(q_tilt)
+@@ -417,6 +424,7 @@ def rasterize_3d_mesh_sprite(
+         poly = [(float(sx[f[0]]), float(sy_p[f[0]])), (float(sx[f[1]]), float(sy_p[f[1]])), (float(sx[f[2]]), float(sy_p[f[2]]))]
+         drw.polygon(poly, fill=c_tri)
+ 
++    img = img.resize((output_size, output_size), Image.Resampling.LANCZOS)
+     with _MESH_CACHE_LOCK:
+         if len(_GLB_OBJ_SPRITE_CACHE) >= 96:
+             _GLB_OBJ_SPRITE_CACHE.clear()
+@@ -596,6 +604,19 @@ def _tight_crop_alpha_square(im: Image.Image, pad_frac: float = 0.08) -> Image.I
+     return out
+ 
+ 
++def _fit_native_sprite(source: Image.Image, size_px: int) -> Image.Image:
++    """Contain at native density; transparent padding never magnifies raster pixels."""
++    side = max(1, int(size_px))
++    ratio = min(1.0, side / source.width, side / source.height)
++    fitted = source.convert("RGBA").resize(
++        (max(1, round(source.width * ratio)), max(1, round(source.height * ratio))),
++        Image.Resampling.LANCZOS,
++    )
++    result = Image.new("RGBA", (side, side), (0, 0, 0, 0))
++    result.alpha_composite(fitted, ((side - fitted.width) // 2, (side - fitted.height) // 2))
++    return result
++
++
+ def _sample_16dir_cell(
+     sheet: Image.Image,
+     heading_deg: float,
+@@ -614,7 +635,7 @@ def _sample_16dir_cell(
+     if abs(rem_deg) > 0.4:
+         cell = cell.rotate(-rem_deg, resample=Image.Resampling.BICUBIC, expand=True)
+     cell = _tight_crop_alpha_square(cell, pad_frac=0.08)
+-    return cell.resize((size_px, size_px), Image.Resampling.LANCZOS)
++    return _fit_native_sprite(cell, size_px)
+ 
+ 
+ def _sample_mapeffect_sprite_sheet(
+@@ -636,8 +657,8 @@ def _sample_mapeffect_sprite_sheet(
+         cw = max(64, sheet.width // 2)
+         vx0, vy0 = (v_idx % 2) * cw, (v_idx // 2) * cw
+         cell = _tight_crop_alpha_square(sheet.crop((vx0, vy0, vx0 + cw, vy0 + cw)), pad_frac=0.06)
+-        return cell.resize((size_px, size_px), Image.Resampling.LANCZOS)
+-    return sheet.resize((size_px, size_px), Image.Resampling.LANCZOS)
++        return _fit_native_sprite(cell, size_px)
++    return _fit_native_sprite(sheet, size_px)
+ 
+ 
+ def _lift_dark_3d_sprite_contrast(im: Image.Image) -> Image.Image:
+@@ -656,6 +677,24 @@ def _lift_dark_3d_sprite_contrast(im: Image.Image) -> Image.Image:
+     return Image.fromarray(arr.astype(np.uint8))
+ 
+ 
++def _load_mapeffect_object_png(filename: str, size_px: int, *, crack_rim: bool = False) -> Image.Image | None:
++    obj_p = LOCAL_MAPEFFECT_OBJECTS_DIR / filename
++    if not obj_p.is_file():
++        return None
++    with Image.open(obj_p) as raw_im:
++        sq = _tight_crop_alpha_square(raw_im.convert("RGBA"), pad_frac=0.06)
++    out = _fit_native_sprite(sq, size_px)
++    if crack_rim:
++        # Preserve authentic fissure texture while adding subtle sunlit sandstone relief on edges
++        alpha_m = out.split()[3]
++        edge_halo = alpha_m.filter(ImageFilter.MaxFilter(5))
++        rim_im = Image.new("RGBA", out.size, (251, 191, 36, 0))
++        rim_im.putalpha(edge_halo.point(lambda v: round(v * 0.48)))
++        rim_im.alpha_composite(out)
++        return rim_im
++    return out
++
++
+ def resolve_3d_object_sprite(
+     asset_id: str,
+     *,
+@@ -673,8 +712,20 @@ def resolve_3d_object_sprite(
+ 
+     slug_key = asset_id.strip().lower()
+     spec = _lookup_3d_spec(slug_key)
++    # Prefer actual geometry at the current continuous bearing over directional atlases.
++    model_slug = str((spec or {}).get("glb") or slug_key)
++    for base_dir in (LOCAL_MAPEFFECT_MODELS_DIR, REPO_3D_MODELS_DIR):
++        candidate = base_dir / f"{model_slug}.glb"
++        if candidate.is_file():
++            mesh_image = rasterize_3d_mesh_sprite(candidate, size_px=size_px,
++                                                heading_deg=heading_deg, tilt_deg=tilt_deg)
++            if mesh_image is not None:
++                return mesh_image
+     if spec is None:
+-        # Check cloned MapEffect Blender sprites (_16dir / _4view) & local .glb/.obj models by exact slug FIRST
++        # Check cloned MapEffect PNG objects & Blender sprites (_16dir / _4view) by exact slug FIRST
++        direct_obj = _load_mapeffect_object_png(f"{slug_key}.png", max(48, size_px), crack_rim="crackwall" in slug_key)
++        if direct_obj is not None:
++            return direct_obj
+         for suf in ("_16dir.png", "_4view.png"):
+             direct_spr = _sample_mapeffect_sprite_sheet(f"{slug_key}{suf}", heading_deg, max(64, size_px))
+             if direct_spr is not None:
+@@ -688,7 +739,12 @@ def resolve_3d_object_sprite(
+                         return mesh_im
+         return _render_procedural_3d_sprite(asset_id, max(64, size_px), heading_deg=heading_deg, tilt_deg=tilt_deg)
+ 
+-    # 1. Check real cloned MapEffect Blender-rendered sprite sheets FIRST (assets/mapeffect/sprites/)
++    # 1. Check real cloned MapEffect Blender-rendered sprite sheets & /assets/objects/ PNGs FIRST
++    me_obj_name = str(spec.get("mapeffect_object") or "")
++    if me_obj_name:
++        obj_im = _load_mapeffect_object_png(me_obj_name, max(48, size_px), crack_rim="crackwall" in me_obj_name)
++        if obj_im is not None:
++            return obj_im
+     me_spr_name = str(spec.get("mapeffect_sprite") or "")
+     st_type = str(spec.get("sheet_type") or "")
+     if me_spr_name:
+@@ -720,7 +776,7 @@ def resolve_3d_object_sprite(
+             cw = max(64, sheet.width // 2)
+             vx0, vy0 = (v_idx % 2) * cw, (v_idx // 2) * cw
+             cell = _tight_crop_alpha_square(sheet.crop((vx0, vy0, vx0 + cw, vy0 + cw)), pad_frac=0.06)
+-            return _lift_dark_3d_sprite_contrast(cell.resize((size_px, size_px), Image.Resampling.LANCZOS))
++            return _lift_dark_3d_sprite_contrast(_fit_native_sprite(cell, size_px))
+ 
+     # 3. Direct repo / local mapeffect .glb fallback when mapped
+     for base_m in (LOCAL_MAPEFFECT_MODELS_DIR, REPO_3D_MODELS_DIR):
+@@ -942,6 +998,7 @@ def render_moving_objects_3d_layer(
+         ground_rim = asset_id.strip().lower() in {
+             "xe_tang", "tank", "xe-tang", "dai-bac", "hang-rao-bien-gioi",
+             "xe-container", "van_tai_da_phuong_thuc",
++            "vet_nut", "crackwall", "crackwhite", "pho_do_nat", "ruins", "bien_canh_bao",
+         }
+         composite_sprite_with_sun_shadow(
+             layer, spr, sx, sy, alpha_mul=alpha_u, altitude=alt,
+diff --git a/tools/batch_render_v23_5.py b/tools/batch_render_v23_5.py
+index 2909027b..4b452377 100644
+--- a/tools/batch_render_v23_5.py
++++ b/tools/batch_render_v23_5.py
+@@ -22,7 +22,7 @@ from tools.clone_my_voice import _upload_to_drive
+ from tools.export_v23_4_review_pack import _build_contact_sheet_4x4, _probe_media
+ from tools.generate_thumbnail_v2 import generate_thumbnail_v2
+ from tools.produce_v23_4_airport_pack import _transcode_light_preview
+-from tools.qa_release_gate import run_post_render_qa_gate, run_pre_render_qa_gate
++from tools.qa_release_gate import run_post_render_qa_gate, run_pre_render_qa_gate, validate_release_report
+ 
+ DEFAULT_CHECKPOINT_PATH = ROOT / "reports" / "v23_5_batch_checkpoint.json"
+ 
+@@ -111,7 +111,13 @@ def _is_resume_ready(cp_entry: dict[str, Any] | None, *, mode: str) -> bool:
+         req_paths.append(mode_rec.get("contact_sheet_jpg"))
+     elif mode == "production":
+         req_paths.append(mode_rec.get("thumbnail_png"))
+-    return all(bool(p) and Path(str(p)).is_file() for p in req_paths)
++    if not all(bool(p) and Path(str(p)).is_file() for p in req_paths):
++        return False
++    try:
++        report = json.loads(Path(mode_rec["report_path"]).read_text(encoding="utf-8"))
++        return validate_release_report(report, Path(mode_rec["video_path"]))["status"] == "PASS"
++    except (OSError, ValueError, TypeError, KeyError):
++        return False
+ 
+ 
+ def process_episode_v23_5(
+diff --git a/tools/qa_release_gate.py b/tools/qa_release_gate.py
+index 9c7b372d..f3369758 100644
+--- a/tools/qa_release_gate.py
++++ b/tools/qa_release_gate.py
+@@ -10,6 +10,8 @@ Blocks rendering or batch release whenever ANY of the 5 invariants fail:
+ from __future__ import annotations
+ 
+ import argparse
++import hashlib
++from datetime import datetime, timezone
+ import json
+ import os
+ import re
+@@ -26,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+-from engine.delivery_policy import DELIVERY_FPS
++from engine.delivery_policy import DELIVERY_FPS, DELIVERY_POLICY_VERSION
+ from engine.editor_nhieuchuyen.geo_accuracy_audit import (
+     FORBIDDEN_SOURCE_TEXT_RE,
+     GeoAccuracyError,
+@@ -49,6 +51,52 @@ def _norm_txt(txt: Any) -> str:
+     return re.sub(r"[^0-9a-zA-ZÀ-ỹ]+", " ", str(txt or "")).strip().upper()
+ 
+ 
++def _audit_image_sources(folder: Path) -> list[str]:
++    source_path = folder / "assets" / "script_links" / "source.json"
++    if not source_path.is_file():
++        return []
++    try:
++        rows = json.loads(source_path.read_text(encoding="utf-8")).get("files", [])
++    except (OSError, ValueError, AttributeError):
++        return ["invalid_image_source_manifest"]
++    errors = []
++    required = ("origin_page", "real_location", "capture_date", "rights_holder", "license_terms", "attribution")
++    episode_name = folder.name.casefold()
++    for row in rows:
++        name = str(row.get("path") or "unnamed")
++        for field in required:
++            if not str(row.get(field) or "").strip():
++                errors.append(f"{name}:missing_{field}")
++        evidence = f"{row.get('source_url', '')} {row.get('origin_page', '')} {row.get('real_location', '')}".casefold()
++        if "phu_quoc" in episode_name and re.search(r"da[-_ ]nang", evidence):
++            errors.append(f"{name}:location_conflict_da_nang_vs_phu_quoc")
++    return errors
++
++
++def _audit_voice_contract(folder: Path) -> tuple[list[str], list[dict[str, Any]]]:
++    errors, review = [], []
++    try:
++        manifest = json.loads((folder / "audio" / "tts_manifest.json").read_text(encoding="utf-8"))
++        timing = json.loads((folder / "reports" / "voice_edit_timeline.json").read_text(encoding="utf-8"))
++    except (OSError, ValueError) as exc:
++        return [f"missing_or_invalid_voice_evidence:{exc}"], []
++    for row in manifest.get("shots", []):
++        sid = str(row.get("shot_id") or "")
++        requested, resolved = row.get("owner_mood_requested"), row.get("owner_mood_resolved")
++        if requested not in {"hook", "story", "climax", "finale"} or requested != resolved:
++            errors.append(f"{sid}:mood_mismatch:{requested}:{resolved}")
++        evidence = timing.get("shots", {}).get(sid, {})
++        wav = folder / "audio" / f"{sid}.wav"
++        if not wav.is_file() or evidence.get("wav_sha256") != hashlib.sha256(wav.read_bytes()).hexdigest():
++            errors.append(f"{sid}:word_timings_wav_hash_mismatch")
++        if not evidence.get("word_timings"):
++            errors.append(f"{sid}:missing_measured_word_timings")
++        review.extend({"shot_id": sid, **flag} for flag in evidence.get("suspected_terms", []))
++    if not manifest.get("shots"):
++        errors.append("empty_tts_manifest")
++    return errors, review
++
++
+ def _check_audio_tail_clean(media_path: Path) -> dict[str, Any]:
+     """Extract final 0.35s of rendered audio via ffmpeg and detect hard trailing syllable/click cutoffs."""
+     ffmpeg_bin = "ffmpeg"
+@@ -242,6 +290,7 @@ def run_pre_render_qa_gate(ep_dir: Path) -> dict[str, Any]:
+                 g3_errors.append(f"{sid}:forbidden_source_attribution:{t_str[:60]}")
+                 break
+ 
++    g3_errors.extend(_audit_image_sources(folder))
+     gate3 = {"passed": len(g3_errors) == 0, "errors": g3_errors}
+     all_errs = g1_errors + g2_errors + g3_errors
+     return {
+@@ -270,6 +319,13 @@ def run_post_render_qa_gate(
+     """Run all 5 Release QA Gates after render & write <ep_dir>/reports/audit_release_report.json."""
+     folder = Path(ep_dir).resolve()
+     vid = Path(video_path).resolve()
++    video_sha256 = ""
++    if vid.is_file():
++        digest = hashlib.sha256()
++        with vid.open("rb") as media_stream:
++            for chunk in iter(lambda: media_stream.read(1024 * 1024), b""):
++                digest.update(chunk)
++        video_sha256 = digest.hexdigest()
+     pre = run_pre_render_qa_gate(folder)
+     ep_id = pre["episode_id"]
+ 
+@@ -358,7 +414,23 @@ def run_post_render_qa_gate(
+         }
+ 
+     all_errors = list(pre["blocked_reasons"]) + g4_errors + list(gate5["errors"])
++    voice_errors, voice_review = _audit_voice_contract(folder)
++    all_errors.extend(voice_errors)
++    transition_review = []
++    if vid.is_file() and probe.get("format", {}).get("duration"):
++        from tools.transition_review import extract_transition_review
++        try:
++            transition_review = extract_transition_review(folder, vid, float(probe["format"]["duration"]))
++        except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
++            all_errors.append(f"transition_review_failed:{exc}")
+     report: dict[str, Any] = {
++        "voice_terms_for_human_review": voice_review,
++        "voice_contract_errors": voice_errors,
++        "transition_frames_for_human_review": transition_review,
++        "video_sha256": video_sha256,
++        "delivery_policy_version": DELIVERY_POLICY_VERSION,
++        "delivery_fps": DELIVERY_FPS,
++        "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+         "protocol": "VEBAY_V23_5_PRODUCTION_LOCK",
+         "episode_id": ep_id,
+         "mode": mode,
+@@ -392,6 +464,22 @@ def run_post_render_qa_gate(
+     return report
+ 
+ 
++def validate_release_report(report: dict[str, Any], video_path: Path) -> dict[str, Any]:
++    """A prior PASS is valid only for the exact current encoded file and policy."""
++    if not video_path.is_file():
++        return {"status": "STALE / RECHECK_REQUIRED", "reason": "video_missing"}
++    digest = hashlib.sha256()
++    with video_path.open("rb") as media_stream:
++        for chunk in iter(lambda: media_stream.read(1024 * 1024), b""):
++            digest.update(chunk)
++    valid = (report.get("video_sha256") == digest.hexdigest()
++             and report.get("delivery_policy_version") == DELIVERY_POLICY_VERSION
++             and report.get("delivery_fps") == DELIVERY_FPS
++             and bool(report.get("checked_at_utc")))
++    return {"status": report.get("status") if valid else "STALE / RECHECK_REQUIRED",
++            "reason": "current" if valid else "hash_policy_or_timestamp_mismatch"}
++
++
+ def main() -> int:
+     ap = argparse.ArgumentParser(description="VEBAY V23.5 Pre/Post-Render QA Release Gate")
+     ap.add_argument("episode_dir", type=Path, help="Path to episodes/<ID>")

@@ -386,7 +386,7 @@ class VieNeuVoiceFingerprintTests(unittest.TestCase):
             "equalizer=f=1800:width_type=o:width=1.2:g=1.8",
             "equalizer=f=3600:width_type=o:width=1.2:g=3.8",
             "deesser=i=0.18:m=0.35:f=0.5:s=o",
-            "acompressor=threshold=-20dB:ratio=1.5:attack=15:release=160:makeup=1.0:knee=4",
+            "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=160:makeup=1.0:knee=4",
         ):
             self.assertIn(token, joined_eq)
 
@@ -574,7 +574,7 @@ class VieNeuVoiceFingerprintTests(unittest.TestCase):
                 }, denoise=False)
                 self.assertTrue(enrolled["three_mood_ready"])
                 self.assertEqual(select_owner_mood("Câu mở đầu!", "hook_engaging"), "hook")
-                self.assertEqual(select_owner_mood("Bùng nổ khổng lồ!", "urgent_climax"), "hook")
+                self.assertEqual(select_owner_mood("Bùng nổ khổng lồ!", "urgent_climax"), "climax")
                 self.assertEqual(select_owner_mood("Thực tế tuyến dài 1.541 km.", "dramatic_reveal"), "story")
                 self.assertEqual(select_owner_mood("Theo bạn nghĩ sao?", "documentary_warm"), "finale")
 
@@ -683,7 +683,7 @@ class VieNeuVoiceFingerprintTests(unittest.TestCase):
                 self.assertEqual(pkg["voice_id"], "Phất Bậy")
                 self.assertEqual(pkg["voice_display"], OWNER_VOICE_DISPLAY)
                 self.assertEqual(pkg["voice_profile"], OWNER_VOICE_PROFILE)
-                self.assertEqual(pkg["phonetic_engine"], "v23_2_multipref_presence_pause")
+                self.assertEqual(pkg["phonetic_engine"], "v23_4_broadcast_warm_2_5")
 
                 # 4. Corrupt owner_v3turbo.npz must ALSO fail-fast (no silent preset fallback)
                 (owner_dir / "owner_v3turbo.npz").write_bytes(b"corrupt-npz-bytes")
@@ -698,12 +698,12 @@ class VieNeuVoiceFingerprintTests(unittest.TestCase):
                 man = synthesize_episode(ep)
                 self.assertTrue(man["owner_voice_active"])
                 self.assertEqual(man["voice_profile"], "owner_cloned_v3turbo")
-                self.assertEqual(man["phonetic_engine"], "v23_2_multipref_presence_pause")
+                self.assertEqual(man["phonetic_engine"], "v23_4_broadcast_warm_2_5")
                 self.assertEqual(len(man["ref_sha256"]), 64)
                 audit_md = (ep / "reports" / "Audit_Report.md").read_text(encoding="utf-8")
                 self.assertIn("owner_voice_active = true", audit_md)
                 self.assertIn('voice_profile = "owner_cloned_v3turbo"', audit_md)
-                self.assertIn('phonetic_engine = "v23_2_multipref_presence_pause"', audit_md)
+                self.assertIn('phonetic_engine = "v23_4_broadcast_warm_2_5"', audit_md)
                 self.assertIn(man["ref_sha256"], audit_md)
 
                 # 5. --restore-haidang unlocks preset cleanly until next install
@@ -713,6 +713,110 @@ class VieNeuVoiceFingerprintTests(unittest.TestCase):
                 syn_rest = synthesize("Sau restore Hải Đăng.", ep / "restored.wav", use_cache=False)
                 self.assertEqual(syn_rest["voice_id"], "Hải Đăng")
                 self.assertFalse(syn_rest["owner_voice_active"])
+
+    def test_four_mood_hook_climax_story_finale_clip_bank_and_low_temp(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src_dir = root / "src"
+            src_dir.mkdir()
+            sr_ref = 44_100
+            arr = np.arange(int(6.0 * sr_ref), dtype=np.float32) / float(sr_ref)
+            for name, amp in (
+                ("hook_a1", 9000),
+                ("hook_a2", 9500),
+                ("climax_b1", 11000),
+                ("climax_b2", 11500),
+                ("story_c1", 8000),
+                ("finale_d1", 7500),
+            ):
+                samp = np.clip(np.round(amp * np.sin(2.0 * np.pi * 155.0 * arr)), -32768, 32767).astype("<i2").tolist()
+                _pcm_samples_wav(src_dir / f"{name}.wav", samp, rate=sr_ref)
+
+            class _FourMoodBackend:
+                def prepare_reference(self, audio_path, *, denoise=True, use_ref_codes=True, max_seconds=30.0):
+                    nm = Path(audio_path).stem
+                    vec = np.array([1.0, 0.2, 0.0, 0.0], dtype=np.float32) if "hook" in nm else (
+                        np.array([0.0, 1.0, 0.2, 0.0], dtype=np.float32) if "climax" in nm else (
+                            np.array([0.0, 0.2, 1.0, 0.0], dtype=np.float32) if "story" in nm else np.array([0.0, 0.0, 0.2, 1.0], dtype=np.float32)
+                        )
+                    )
+                    tag = 11 if "hook" in nm else (22 if "climax" in nm else (33 if "story" in nm else 44))
+                    return vec, (np.array([tag], dtype=np.int64) if use_ref_codes else None)
+
+                def infer(self, **kwargs):
+                    self.last_temp = kwargs.get("temperature")
+                    return np.linspace(-0.2, 0.2, 4800, dtype=np.float32)
+
+            class _FourMoodEngine:
+                sample_rate = 48_000
+
+                def __init__(self):
+                    self.engine = _FourMoodBackend()
+                    self._preset_voices = {"Hải Đăng": {"speaker_emb": np.array([9.0, 0.0, 0.0, 0.0], dtype=np.float32), "codes": np.array([99], dtype=np.int64)}}
+
+                def list_preset_voices(self):
+                    return [("Hải Đăng (Nam)", "Hải Đăng")]
+
+                def _resolve_ref(self, voice, ref_audio, denoise, use_ref_codes):
+                    p = self._preset_voices[voice]
+                    return p["speaker_emb"], p.get("codes")
+
+                def _apply_watermark(self, wav):
+                    return wav
+
+                def save(self, audio, out_path):
+                    _pcm_samples_wav(Path(out_path), [4000] * 12000, rate=48_000)
+
+            def _fake_pcm(src: Path, dst: Path, speed: float):
+                _pcm_samples_wav(dst, [5000] * 12000, rate=48_000)
+
+            eng = _FourMoodEngine()
+            ref_texts = {
+                "hook": "Khoan đã anh em có tin được không!",
+                "climax": "Khủng khiếp hơn nữa hàng trăm triệu tấn bụi mịn!",
+                "story": "Nghe thì tưởng vô lý nhưng nhìn thẳng vào bản đồ!",
+                "finale": "67 tỷ đô cho 1.541 km đường sắt Việt Nam.",
+            }
+            extra = {
+                "hook": [(src_dir / "hook_a2.wav", "Nghe thật khó tin nhưng sa mạc đang nuôi rừng Amazon.")],
+                "climax": [(src_dir / "climax_b2.wav", "Chưa dừng lại ở đó mực nước biển dâng vọt!")],
+            }
+            with mock.patch.object(vieneu_provider, "TTS_CACHE_DIR", root / "tts_cache"), \
+                 mock.patch.object(vieneu_provider, "_engine", return_value=eng), \
+                 mock.patch.object(vieneu_provider, "_pcm16", side_effect=_fake_pcm):
+                enrolled = install_owner_voice_profiles(
+                    {
+                        "hook": src_dir / "hook_a1.wav",
+                        "climax": src_dir / "climax_b1.wav",
+                        "story": src_dir / "story_c1.wav",
+                        "finale": src_dir / "finale_d1.wav",
+                    },
+                    denoise=False,
+                    replace_all=True,
+                    ref_texts=ref_texts,
+                    extra_clips=extra,
+                )
+                self.assertTrue(enrolled["three_mood_ready"])
+                self.assertEqual(set(enrolled["active_profiles"]), {"hook", "climax", "story", "finale", "default"})
+                self.assertEqual(len(enrolled["clip_bank"]["hook"]), 2)
+                self.assertEqual(len(enrolled["clip_bank"]["climax"]), 2)
+                self.assertEqual(select_owner_mood("Câu mở!", "urgent_climax"), "climax")
+
+                res_c = synthesize("Không kịp nữa! Sóng thần khổng lồ tràn vào!", root / "c.wav", shot_index=2, total_shots=5, use_cache=False)
+                self.assertEqual(res_c["owner_mood_resolved"], "climax")
+                self.assertGreaterEqual(float(res_c["temperature"]), 0.40)
+                self.assertLessEqual(float(res_c["temperature"]), 0.45)
+
+                clauses_m = split_expressive_clauses(
+                    "Nhưng sự thật là, hơn 80% dữ liệu vẫn qua eo biển này! Bạn nghĩ sao?",
+                    shot_index=2,
+                    total_shots=6,
+                )
+                self.assertTrue(all(0.40 <= float(c["temperature"]) <= 0.45 for c in clauses_m))
+                for mood_name, idx in (("hook", 0), ("story", 2), ("finale", 5)):
+                    pros_m = vieneu_provider._expressive_prosody_params("Phân tích bản đồ vệ tinh.", shot_index=idx, total_shots=6)
+                    self.assertGreaterEqual(pros_m["temperature"], 0.40, msg=mood_name)
+                    self.assertLessEqual(pros_m["temperature"], 0.45, msg=mood_name)
 
 
 if __name__ == "__main__":

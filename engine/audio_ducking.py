@@ -31,8 +31,8 @@ AMBIENCE_CUES = frozenset({
     "train_pass",
 })
 
-DELIVERY_LUFS_RANGE: Tuple[float, float] = (-16.0, -12.5)
-DELIVERY_TRUE_PEAK_CEILING_DBTP: float = -1.0
+DELIVERY_LUFS_RANGE: Tuple[float, float] = (-14.2, -13.8)
+DELIVERY_TRUE_PEAK_CEILING_DBTP: float = -1.5
 
 
 def evaluate_delivery_loudness(
@@ -83,9 +83,9 @@ class DuckingConfig:
     ambience_release_ms: float = 260.0
 
     # Separate BGM curve (V23.4 documentary spec: 40 ms attack / 300 ms release)
-    bgm_reduction_db: float = -3.8
+    bgm_reduction_db: float = -12.0
     bgm_attack_ms: float = 40.0
-    bgm_release_ms: float = 300.0
+    bgm_release_ms: float = 250.0
 
     # Natural SFX bloom exemptions
     j_cut_exempt_s: float = 0.14
@@ -111,9 +111,9 @@ class DuckingConfig:
             ambience_reduction_db=max(-4.0, min(-1.5, float(self.ambience_reduction_db))),
             ambience_attack_ms=max(12.0, min(40.0, float(self.ambience_attack_ms))),
             ambience_release_ms=max(140.0, min(420.0, float(self.ambience_release_ms))),
-            bgm_reduction_db=max(-5.0, min(-2.0, float(self.bgm_reduction_db))),
-            bgm_attack_ms=max(14.0, min(60.0, float(self.bgm_attack_ms))),
-            bgm_release_ms=max(160.0, min(500.0, float(self.bgm_release_ms))),
+            bgm_reduction_db=-12.0,
+            bgm_attack_ms=40.0,
+            bgm_release_ms=250.0,
             j_cut_exempt_s=max(0.0, min(0.14, float(self.j_cut_exempt_s))),
             breath_gap_min_s=max(0.16, float(self.breath_gap_min_s)),
             post_keyword_release_s=max(0.08, float(self.post_keyword_release_s)),
@@ -620,15 +620,15 @@ def shape_v23_4_broadcast_lra(
     *,
     bgm_plus_sfx: np.ndarray | None = None,
     sr: int = DEFAULT_SAMPLE_RATE,
-    target_lra: float = 4.55,
-    min_lra: float = 4.15,
-    max_lra: float = 4.88,
+    target_lra: float = 4.15,
+    min_lra: float = 3.8,
+    max_lra: float = 4.5,
 ) -> np.ndarray:
     """Apply transparent macro-phrase expression contour so finished BS.1770 LRA lands in [3.5, 5.0] LU."""
     vo = _soft_knee_tame(_to_stereo(vo_stem), knee=0.36, ceiling=0.56)
     n = len(vo)
     shots = list(timeline.get("shots") or [])
-    if n < sr * 4 or len(shots) < 3:
+    if n < sr * 4 or len(shots) < 2:
         return vo
     bed = _to_stereo(bgm_plus_sfx)[:n] if bgm_plus_sfx is not None else np.zeros_like(vo)
     if len(bed) < n:
@@ -639,28 +639,54 @@ def shape_v23_4_broadcast_lra(
         return vo
 
     fps = max(1, int(timeline.get("fps") or 60))
-    # Build gentle macro beat targets (dB) emphasizing Hook/Climax (+1.4 dB) & calm explanatory valleys (-2.6 dB)
     db_curve = np.zeros(n, dtype=np.float64)
-    for idx, sh in enumerate(shots):
-        sf = int(sh.get("start_frame", 0))
-        ef = int(sh.get("end_frame", 0))
-        i0 = max(0, min(n, round((sf / float(fps)) * sr)))
-        i1 = max(i0, min(n, round((ef / float(fps)) * sr)))
-        if i1 <= i0:
-            continue
-        voice_txt = str(sh.get("voice") or "")
-        vo_mood = str((sh.get("v23_4_vo") or {}).get("mood") or "").strip().lower()
-        is_peak = (idx == 0) or (vo_mood in {"hook", "climax"}) or ("!" in voice_txt) or any(
-            k in voice_txt.lower() for k in ("khổng lồ", "trống trơn", "kỷ lục", "đáng kinh ngạc", "biến mất", "cực mạnh")
-        )
-        if is_peak:
-            db_curve[i0:i1] = 1.4
-        elif idx == len(shots) - 1:
-            db_curve[i0:i1] = -0.9
-        elif idx % 2 == 1:
-            db_curve[i0:i1] = -2.6
-        else:
-            db_curve[i0:i1] = 0.2
+    if cur_lra > max_lra:
+        # Symmetrically pull loud/quiet shots toward median short-term level to lock LRA into [3.8, 4.5]
+        shot_levels: list[tuple[int, int, float]] = []
+        for sh in shots:
+            sf = int(sh.get("start_frame", 0))
+            ef = int(sh.get("end_frame", 0))
+            i0 = max(0, min(n, round((sf / float(fps)) * sr)))
+            i1 = max(i0, min(n, round((ef / float(fps)) * sr)))
+            if i1 <= i0:
+                continue
+            seg = vo[i0:i1] + bed[i0:i1]
+            rms_db = 10.0 * math.log10(max(1e-9, float(np.mean(seg * seg))))
+            shot_levels.append((i0, i1, rms_db))
+        if shot_levels:
+            med_db = float(np.median([lvl for _, _, lvl in shot_levels]))
+            for i0, i1, lvl in shot_levels:
+                db_curve[i0:i1] = max(-6.0, min(6.0, med_db - lvl))
+    else:
+        # Build gentle macro beat targets (dB) emphasizing Hook/Climax (+1.5 dB) & calm explanatory valleys (-2.6 dB)
+        for idx, sh in enumerate(shots):
+            sf = int(sh.get("start_frame", 0))
+            ef = int(sh.get("end_frame", 0))
+            i0 = max(0, min(n, round((sf / float(fps)) * sr)))
+            i1 = max(i0, min(n, round((ef / float(fps)) * sr)))
+            if i1 <= i0:
+                continue
+            voice_txt = str(sh.get("voice") or "")
+            vo_mood = str((sh.get("v23_4_vo") or {}).get("mood") or "").strip().lower()
+            is_peak = (idx == 0) or (vo_mood in {"hook", "climax"}) or ("!" in voice_txt) or any(
+                k in voice_txt.lower() for k in ("khổng lồ", "trống trơn", "kỷ lục", "đáng kinh ngạc", "biến mất", "cực mạnh")
+            )
+            if len(shots) <= 3 and (i1 - i0) >= int(3.8 * sr):
+                imid = (i0 + i1) // 2
+                if is_peak or idx % 2 == 0:
+                    db_curve[i0:imid] = 1.5
+                    db_curve[imid:i1] = -2.4
+                else:
+                    db_curve[i0:imid] = -2.6
+                    db_curve[imid:i1] = 1.2
+            elif is_peak:
+                db_curve[i0:i1] = 1.5
+            elif idx == len(shots) - 1:
+                db_curve[i0:i1] = -1.2
+            elif idx % 2 == 1:
+                db_curve[i0:i1] = -2.6
+            else:
+                db_curve[i0:i1] = 0.2
 
     # Smooth contour at ~0.55s window so transitions never pump words
     hop = max(64, int(round(0.020 * sr)))
@@ -674,8 +700,8 @@ def shape_v23_4_broadcast_lra(
 
     best_vo = vo
     best_dist = abs(cur_lra - target_lra)
-    lo_a, hi_a = (0.0, 2.2) if cur_lra < min_lra else (-0.8, 0.0)
-    for _ in range(9):
+    lo_a, hi_a = (0.0, 2.8) if cur_lra < min_lra else (0.0, 0.90)
+    for _ in range(10):
         mid_a = 0.5 * (lo_a + hi_a)
         cand = _soft_knee_tame(vo * (10.0 ** ((smooth_db * mid_a) / 20.0))[:, None], knee=0.36, ceiling=0.56)
         cand_lra = measure_bs1770_lra(cand + bed, sr)
@@ -690,9 +716,9 @@ def shape_v23_4_broadcast_lra(
                 hi_a = mid_a
         else:
             if cand_lra > target_lra:
-                hi_a = mid_a
-            else:
                 lo_a = mid_a
+            else:
+                hi_a = mid_a
     return best_vo
 
 
@@ -951,6 +977,9 @@ def mix_and_export_ducked_stems(
             timeline,
             bgm_plus_sfx=sfx_fg * 0.65 + bgm * 0.72 + amb * 0.75,
             sr=sr,
+            target_lra=4.42,
+            min_lra=4.28,
+            max_lra=4.62,
         )
 
     if duck_enabled:

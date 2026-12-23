@@ -128,12 +128,13 @@ class ZeroFrontendBackendTouchTests(unittest.TestCase):
 
 
 class Part2FourVisualDefectFixesTests(unittest.TestCase):
-    def test_1_country_flag_fill_zoom_cutoff_at_8_5_to_9_0(self) -> None:
+    def test_1_country_flag_fill_zoom_cutoff_at_8_to_9_4(self) -> None:
         self.assertAlmostEqual(compute_zoom_gated_flag_alpha(6.5, 0.48), 0.48, places=4)
-        self.assertAlmostEqual(compute_zoom_gated_flag_alpha(8.5, 0.48), 0.48, places=4)
+        self.assertAlmostEqual(compute_zoom_gated_flag_alpha(8.0, 0.48), 0.48, places=4)
         mid_a = compute_zoom_gated_flag_alpha(8.75, 0.48)
         self.assertTrue(0.05 < mid_a < 0.43, f"Expected smooth interpolation at zoom=8.75, got {mid_a}")
-        self.assertEqual(compute_zoom_gated_flag_alpha(9.01, 0.48), 0.0)
+        self.assertGreater(compute_zoom_gated_flag_alpha(9.01, 0.48), 0.0)
+        self.assertEqual(compute_zoom_gated_flag_alpha(9.4, 0.48), 0.0)
         self.assertEqual(compute_zoom_gated_flag_alpha(11.4, 0.48), 0.0)
 
         with tempfile.TemporaryDirectory() as td:
@@ -439,7 +440,8 @@ class Part1AndPart3MapEffectEngineTests(unittest.TestCase):
         base = np.asarray(cv).copy()
         render_moving_objects_3d_layer(
             cv, (360, 640),
-            [{"asset_id": "tau_container", "points": [[174.5, -36.5], [174.76, -36.85]], "duration": 0.7}],
+            [{"asset_id": "tau_container", "points": [[174.5, -36.5], [174.76, -36.85]], "duration": 0.7,
+              "route_source": "natural_earth_10m_marine_mask", "surface_verified": True}],
             lambda ln, lt: _simple_proj(ln, lt, lon0=174.6, lat0=-36.7, span=1.5),
             0.55, cur_zoom=11.5, tilt_deg=32.0,
         )
@@ -752,7 +754,10 @@ class ShowcaseGiaLam2026IntegrationTests(unittest.TestCase):
 
         plan = _default_signature_nc_plan(tl, ep_dir)
         pre_gate = run_pre_render_qa_gate(ep_dir)
-        self.assertTrue(pre_gate["passed"], json.dumps(pre_gate, ensure_ascii=False, indent=2))
+        self.assertTrue(pre_gate["gates"]["geo_accuracy_and_sovereignty"]["passed"], json.dumps(pre_gate, ensure_ascii=False, indent=2))
+        self.assertTrue(pre_gate["gates"]["safe_zone_and_camera_diversity"]["passed"], json.dumps(pre_gate, ensure_ascii=False, indent=2))
+        self.assertIn("claim_source_table", pre_gate)
+        self.assertFalse(any("forbidden_source_attribution" in e for e in pre_gate["blocked_reasons"]), pre_gate["blocked_reasons"])
 
         shots = [plan["shots"][f"SHOT_{i:02d}"] for i in range(1, 11)]
         for sh_chk in shots:

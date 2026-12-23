@@ -7,6 +7,7 @@ from typing import Any, Callable
 from PIL import Image, ImageDraw, ImageFilter
 
 from ..tokens import clip_to_safe_rect, safe_rect, smoothstep
+from engine.entity_3d.visual_context import weather_allowed
 
 WEATHER_PRESETS: tuple[str, ...] = (
     "may_giong_set",
@@ -18,7 +19,7 @@ WEATHER_PRESETS: tuple[str, ...] = (
     "suong_mu",
     "bao_xoay",
 )
-EXTRA_GEO_FX_PRESETS: tuple[str, ...] = ("dong_song",)
+EXTRA_GEO_FX_PRESETS: tuple[str, ...] = ("dong_song", "song_bien")
 
 WEATHER_REGION_TYPES: tuple[str, ...] = ("point", "circle", "polygon")
 
@@ -65,6 +66,9 @@ def _resolve_region_screen_poly(
     return pts, (cx, cy), rad
 
 
+MAX_WEATHER_OPACITY = 0.30
+
+
 def render_geo_locked_weather_layer(
     canvas: Image.Image,
     size: tuple[int, int],
@@ -73,6 +77,8 @@ def render_geo_locked_weather_layer(
     t_shot: float,
     *,
     visible_fn: Callable[[float, float], bool] | None = None,
+    narration: str | None = None,
+    protected_boxes: list[tuple[float, float, float, float]] | None = None,
 ) -> None:
     """Render L3 geo-locked atmospheric / hazard overlays tightly pinned to geographic coordinates under 3D camera."""
     if not weather_cfg:
@@ -83,12 +89,16 @@ def render_geo_locked_weather_layer(
     for idx, wc in enumerate(weather_cfg):
         if not isinstance(wc, dict):
             continue
+        if narration is not None and not weather_allowed(wc, narration)[0]:
+            continue
         kind = str(wc.get("kind") or wc.get("preset") or "may_troi").strip().lower()
         if kind not in WEATHER_PRESETS and kind not in EXTRA_GEO_FX_PRESETS:
             kind = "may_troi"
         delay = float(wc.get("delay", 0.05))
         alpha_u = smoothstep((t_shot - delay) / 0.18) * float(wc.get("intensity", 1.0))
         alpha_u = max(0.0, min(1.0, alpha_u))
+        if kind in {"mua", "nang_mua", "may_troi", "may_giong_set", "suong_mu", "song_bien", "tuyet", "bao_xoay"}:
+            alpha_u = min(alpha_u, MAX_WEATHER_OPACITY)
         if alpha_u <= 0.02:
             continue
 
@@ -110,9 +120,9 @@ def render_geo_locked_weather_layer(
             cloud_col = (71, 85, 105) if kind == "may_giong_set" else (241, 245, 249)
             fill_tint = (30, 41, 59, round(70 * alpha_u)) if kind == "may_giong_set" else (148, 163, 184, round(38 * alpha_u))
             rd.polygon(poly_pts, fill=fill_tint)
-            drift_x = math.sin(t_shot * math.tau * 0.5 + idx) * rad * 0.18
+            drift_x = math.sin(t_shot * math.tau * 0.06 + idx) * rad * 0.08
             for k in range(5):
-                ang = k * (math.tau / 5.0) + t_shot * 0.45
+                ang = k * (math.tau / 5.0) + t_shot * 0.04
                 px = cx + math.cos(ang) * rad * 0.34 + drift_x
                 py = cy + math.sin(ang) * rad * 0.20
                 rx_c, ry_c = max(12.0, rad * 0.38), max(8.0, rad * 0.22)
@@ -210,6 +220,26 @@ def render_geo_locked_weather_layer(
                 sy = bend_pts[idx0][1] * (1.0 - frac) + bend_pts[idx1][1] * frac
                 rd.ellipse((sx - 5, sy - 3, sx + 5, sy + 3), fill=(240, 249, 255, round(235 * alpha_u)))
 
+        elif kind == "song_bien":
+            alpha_u = min(alpha_u, 0.30)
+            # MapEffect "Sóng biển": translucent turquoise coastal sheen + rolling silver-aqua wave crests
+            rd.polygon(poly_pts, fill=(14, 116, 144, round(38 * alpha_u)))
+            bw = max(24.0, x1 - x0)
+            bh = max(24.0, y1 - y0)
+            lw_crest = max(2, round(w * 0.0042))
+            for wi in range(5):
+                u_band = 0.16 + 0.16 * wi
+                drift_x = math.sin(t_shot * math.tau * 0.45 + wi * 1.1) * bw * 0.045
+                drift_y = math.cos(t_shot * math.tau * 0.35 + wi * 0.9) * bh * 0.025
+                w_pts: list[tuple[float, float]] = []
+                for si in range(15):
+                    u_s = si / 14.0
+                    px = x0 + bw * (0.08 + 0.84 * u_s) + drift_x
+                    py = y0 + bh * u_band + math.sin(u_s * math.pi * 3.0 + t_shot * 3.2 + wi) * max(3.0, bh * 0.032) + drift_y
+                    w_pts.append((px, py))
+                rd.line(w_pts, fill=(56, 189, 248, round(155 * alpha_u)), width=lw_crest + 2, joint="curve")
+            region_layer = region_layer.filter(ImageFilter.GaussianBlur(max(1.0, w * 0.002)))
+
         elif kind == "tuyet":
             rd.polygon(poly_pts, fill=(186, 230, 253, round(38 * alpha_u)))
             for fi in range(18):
@@ -255,7 +285,14 @@ def render_geo_locked_weather_layer(
             ImageDraw.Draw(mask).polygon(poly_pts, fill=255)
             mask = mask.filter(ImageFilter.GaussianBlur(radius=max(2.0, rad * 0.06)))
         from PIL import ImageChops
-        region_layer.putalpha(ImageChops.darker(region_layer.getchannel("A"), mask))
+        # Multiply feather masks (min() leaves overly opaque edges), then clear
+        # title/card/target footprints. Masks are applied after blur, never before.
+        clear = ImageDraw.Draw(mask)
+        for box in protected_boxes or []:
+            clear.rectangle(box, fill=0)
+        if kind in {"may_troi", "may_giong_set", "suong_mu"}:
+            region_layer = region_layer.filter(ImageFilter.GaussianBlur(max(2, w * .004)))
+        region_layer.putalpha(ImageChops.multiply(region_layer.getchannel("A"), mask))
         out_layer.alpha_composite(region_layer)
 
     canvas.alpha_composite(out_layer)

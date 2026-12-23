@@ -443,6 +443,9 @@ def render_custom_media_layer(
             continue
 
         rm_cfg = mcfg.get("remove_bg")
+        if "lon" in mcfg and "lat" in mcfg:
+            # Preserve documentary context; no extracted photo pasted onto a site.
+            rm_cfg = False
         if rm_cfg:
             if isinstance(rm_cfg, dict):
                 im = remove_media_background(

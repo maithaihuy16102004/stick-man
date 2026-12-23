@@ -1,6 +1,6 @@
 # VEBAY V23 MASTER SCRIPT RULES (`rules.md`) — Đạo diễn Kịch bản, Ngữ điệu Cảm xúc & Camera Zoom
 
-> **Cách dùng file này với ChatGPT / Custom GPT**: Tải trực tiếp file `rules.md` này lên làm Project Knowledge / Instructions, rồi nhắn: `"Viết kịch bản VEBAY 9:16 dài 40 giây về <chủ đề của bạn>"`. ChatGPT sẽ xuất đúng 1 khối Markdown sạch 100%, giọng đọc có cảm xúc "wow", tự bắt cặp **Ngữ điệu mạnh ↔ Camera Zoom ra/vào ↔ SFX 48kHz** và không dính bất kỳ lỗi parser hay địa lý nào.
+> Với task Phất Bậy hiện tại, dùng [quy tắc V6.4](docs/PHAT_BAY_V6_4.md) và prompt xuất từ Studio. Final 90–150 giây, Esri World_Imagery, Fenrir vi-VN. Ví dụ V23 bên dưới phục vụ các dự án cũ.
 
 ---
 

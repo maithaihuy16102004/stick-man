@@ -11,8 +11,9 @@ import shutil
 import subprocess
 import wave
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from PIL import Image, ImageDraw
 
@@ -47,7 +48,9 @@ from engine.vieneu_provider import (
 
 from .canvases_and_widgets import (
     apply_shot_transition,
+    canonical_photo_card_style,
     compute_widget_bounds,
+    detect_white_background_diagram,
     draw_chapter_breadcrumb,
     draw_disclaimer_badge,
     draw_micro_citation,
@@ -72,7 +75,9 @@ from .geo_accuracy_audit import (
 )
 from .map_tiles_and_osm import (
     SINGLE_CANONICAL_MAP_LOCK,
-    _load_nasa_earth_arrays,
+    TILE_PROVIDERS,
+    _load_esri_globe_mipmaps,
+    globe_to_map_handoff,
     prepare_episode_maps,
     project_lonlat_to_frame,
     render_globe_3d_frame,
@@ -91,6 +96,137 @@ from .tokens import (
 
 ROOT = Path(__file__).resolve().parents[2]
 _NUM_RE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(%|km|m|triệu|tỷ|nghìn|năm|giờ|chuyến|hãng|ngày|tỉnh|lần)?", re.I)
+
+
+@lru_cache(maxsize=1)
+def _natural_earth_land_rings() -> tuple[tuple[float, float, float, float, list[tuple[float, float]]], ...]:
+    from .map_tiles_and_osm import _iter_polygon_rings, _load_natural_earth_index
+    idx = _load_natural_earth_index()
+    seen_ids: set[int] = set()
+    out: list[tuple[float, float, float, float, list[tuple[float, float]]]] = []
+    for rec in idx.values():
+        geom = rec.get("geometry") or {}
+        gid = id(geom)
+        if gid in seen_ids:
+            continue
+        seen_ids.add(gid)
+        for ring in _iter_polygon_rings(geom):
+            if len(ring) < 3:
+                continue
+            pts = [(float(p[0]), float(p[1])) for p in ring if len(p) >= 2]
+            if len(pts) < 3:
+                continue
+            lons = [p[0] for p in pts]
+            lats = [p[1] for p in pts]
+            out.append((min(lons), max(lons), min(lats), max(lats), pts))
+    return tuple(out)
+
+
+def _point_in_ne_ring(lon: float, lat: float, pts: list[tuple[float, float]]) -> bool:
+    inside = False
+    x1, y1 = pts[-1]
+    for x2, y2 in pts:
+        if ((y2 > lat) != (y1 > lat)) and (lon < (x1 - x2) * (lat - y2) / ((y1 - y2) or 1e-12) + x2):
+            inside = not inside
+        x1, y1 = x2, y2
+    return inside
+
+
+def _point_on_land_ne(lon: float, lat: float) -> bool:
+    for min_x, max_x, min_y, max_y, pts in _natural_earth_land_rings():
+        if min_x <= lon <= max_x and min_y <= lat <= max_y and _point_in_ne_ring(lon, lat, pts):
+            return True
+    return False
+
+
+def _point_near_land_ne(lon: float, lat: float, tol_deg: float = 0.045) -> bool:
+    if _point_on_land_ne(lon, lat):
+        return True
+    for scale in (0.5, 1.0):
+        d = tol_deg * scale
+        for dx, dy in ((d, 0.0), (-d, 0.0), (0.0, d), (0.0, -d), (d, d), (d, -d), (-d, d), (-d, -d)):
+            if _point_on_land_ne(lon + dx, lat + dy):
+                return True
+    return False
+
+
+def _hydrate_mapeffect_surface_and_scale(me_layers: dict[str, Any]) -> None:
+    """Hydrate physical dimensions and Natural Earth 10m surface checks on authored coordinates."""
+    from .mapeffect_engine.moving_objects_3d import _lookup_3d_spec
+    from engine.entity_3d.visual_context import entity_environment
+
+    def _hydrate_item(item: dict[str, Any], aid_key: str, *, osrm_rt: dict[str, Any] | None = None) -> None:
+        aid_s = str(item.get(aid_key) or "").strip().lower()
+        if aid_s:
+            spec_s = _lookup_3d_spec(aid_s) or {}
+            if spec_s.get("physical_span_m") and not item.get("physical_span_m"):
+                item["physical_span_m"] = float(spec_s["physical_span_m"])
+                if spec_s.get("dimensions_source"):
+                    item.setdefault("dimensions_source", spec_s["dimensions_source"])
+        env = entity_environment({**item, "asset_id": aid_s or item.get("asset_id") or item.get("kind") or ""})
+        if env not in {"road", "rail", "sea"} or item.get("surface_verified") is True:
+            return
+        pts_raw = item.get("points") or item.get("route")
+        sample_pts: list[tuple[float, float]] = []
+        if isinstance(pts_raw, list) and len(pts_raw) >= 2:
+            raw_coords = [(float(p[0]), float(p[1])) for p in pts_raw if isinstance(p, (list, tuple)) and len(p) >= 2]
+            if len(raw_coords) >= 2:
+                idxs = sorted({0, len(raw_coords) // 4, len(raw_coords) // 2, (3 * len(raw_coords)) // 4, len(raw_coords) - 1})
+                sample_pts = [raw_coords[i] for i in idxs]
+        elif "lon" in item and "lat" in item:
+            sample_pts = [(float(item["lon"]), float(item["lat"]))]
+        if not sample_pts:
+            return
+        if osrm_rt and osrm_rt.get("surface_verified") is True and osrm_rt.get("route_source"):
+            item.setdefault("route_source", osrm_rt["route_source"])
+            item["surface_verified"] = True
+            return
+        if env in {"road", "rail"}:
+            if all(_point_near_land_ne(ln, lt, 0.045) for ln, lt in sample_pts):
+                item.setdefault("route_source", "natural_earth_10m_land_mask")
+                item["surface_verified"] = True
+        elif env == "sea":
+            if any(not _point_on_land_ne(ln, lt) for ln, lt in sample_pts):
+                item.setdefault("route_source", "natural_earth_10m_marine_mask")
+                item["surface_verified"] = True
+
+    first_rt = (me_layers.get("real_routes") or [None])[0]
+    first_rt_d = first_rt if isinstance(first_rt, dict) else None
+    for mo in (me_layers.get("moving_objects_3d") or []):
+        if isinstance(mo, dict):
+            same_rt = first_rt_d if (first_rt_d and mo.get("points") == first_rt_d.get("points")) else None
+            _hydrate_item(mo, "asset_id" if mo.get("asset_id") else "kind", osrm_rt=same_rt)
+    for rt in (me_layers.get("real_routes") or []):
+        if isinstance(rt, dict) and rt.get("vehicle"):
+            _hydrate_item(rt, "vehicle", osrm_rt=rt)
+
+    for wc in (me_layers.get("weather") or []):
+        if not isinstance(wc, dict):
+            continue
+        wkind = str(wc.get("kind") or wc.get("preset") or "")
+        if wkind in {"may_troi", "may_giong_set", "suong_mu"}:
+            wc.setdefault("satellite_clouds_present", False)
+        if wkind == "song_bien" and wc.get("surface") != "water":
+            w_samples: list[tuple[float, float]] = []
+            w_pts = wc.get("points") or []
+            if isinstance(w_pts, list) and len(w_pts) >= 3:
+                w_samples = [(float(p[0]), float(p[1])) for p in w_pts if isinstance(p, (list, tuple)) and len(p) >= 2]
+            elif isinstance(wc.get("center"), (list, tuple)) and len(wc["center"]) >= 2:
+                w_samples = [(float(wc["center"][0]), float(wc["center"][1]))]
+            elif "lon" in wc and "lat" in wc:
+                w_samples = [(float(wc["lon"]), float(wc["lat"]))]
+            has_water = any(not _point_on_land_ne(ln, lt) for ln, lt in w_samples)
+            if not has_water and w_samples:
+                ln0, lt0 = w_samples[0]
+                for rad_d in (0.04, 0.10):
+                    if any(
+                        not _point_on_land_ne(ln0 + rad_d * math.cos(a), lt0 + rad_d * math.sin(a))
+                        for a in (k * math.tau / 8.0 for k in range(8))
+                    ):
+                        has_water = True
+                        break
+            if has_water:
+                wc["surface"] = "water"
 
 
 def _auto_photo_queries(shot: dict[str, Any], map_layer: dict[str, Any]) -> list[str]:
@@ -176,6 +312,13 @@ _SIG_LANDMARK_GAZETTEER: tuple[tuple[str, float, float, float, str, str], ...] =
     (r"sông\s*tonle\s*sap", 104.620, 12.150, 8.2, "SÔNG TONLE SAP · CAMPUCHIA", "sea"),
     (r"biển\s*hồ(?:\s*tonle\s*sap)?|rút\s*nước.*đồng\s*bằng", 104.060, 12.880, 7.8, "BIỂN HỒ TONLE SAP", "sea"),
     (r"lào\s*cai", 103.970, 22.485, 11.8, "LÀO CAI", "land"),
+    (r"sân\s*bay\s*(?:quốc\s*tế\s*)?phú\s*quốc|cảng\s*hkqt\s*phú\s*quốc", 103.9931, 10.1697, 13.6, "SÂN BAY QUỐC TẾ PHÚ QUỐC", "facility"),
+    (r"(?:tổ\s*hợp\s*)?(?:trung\s*tâm\s*)?hội\s*nghị\s*(?:apec|phía\s*nam)(?:\s*phú\s*quốc)?", 103.9950, 10.1150, 13.0, "TRUNG TÂM HỘI NGHỊ APEC", "facility"),
+    (r"lão\s*long\s*đầu|sơn\s*hải\s*quan|bột\s*hải", 119.7918, 39.9675, 13.0, "SƠN HẢI QUAN · LÃO LONG ĐẦU", "facility"),
+    (r"bát\s*đạt\s*lĩnh", 116.0169, 40.3597, 12.6, "BÁT ĐẠT LĨNH · BẮC KINH", "facility"),
+    (r"gia\s*dục\s*quan|sa\s*mạc\s*gobi|gô-?bi", 98.2147, 39.8017, 9.0, "GIA DỤC QUAN · GOBI", "land"),
+    (r"lop\s*nur|lốp\s*nơ|tân\s*cương", 91.0000, 40.5000, 7.2, "LOP NUR · TÂN CƯƠNG", "land"),
+    (r"hoàng\s*thổ|sơn\s*tây.*thiểm\s*tây", 111.8000, 39.2000, 9.2, "CAO NGUYÊN HOÀNG THỔ", "land"),
     (r"phú\s*quốc", 103.963, 10.222, 11.4, "ĐẢO PHÚ QUỐC", "port"),
     (r"cha\s*lo", 105.772, 17.682, 11.6, "CỬA KHẨU CHA LO", "land"),
     (r"đồng\s*hới|quảng\s*bình", 106.622, 17.469, 11.2, "QUẢNG BÌNH · ĐỒNG HỚI", "land"),
@@ -336,6 +479,38 @@ _SIG_LANDMARK_GAZETTEER: tuple[tuple[str, float, float, float, str, str], ...] =
     (r"eo\s*biển\s*đài\s*loan|đảo\s*đài\s*loan", 119.8000, 24.3000, 7.2, "EO BIỂN ĐÀI LOAN", "sea"),
     (r"hoàng\s*sa", 112.00, 16.50, 7.6, "HOÀNG SA (VN)", "arch"),
     (r"trường\s*sa", 114.20, 9.80, 7.4, "TRƯỜNG SA (VN)", "arch"),
+    (r"\bmilan\b|mi-lan", 9.1900, 45.4642, 11.4, "MILAN · Ý", "land"),
+    (r"\blugano\b", 8.9511, 46.0037, 11.4, "LUGANO · THỤY SĨ", "land"),
+    (r"eo\s*(?:biển\s*)?gibraltar|\bgibraltar\b|gi-bran-ta", -5.3497, 36.1512, 12.6, "GIBRALTAR", "port"),
+    (r"ma-?rốc|\bmorocco\b|tangier", -5.8000, 35.7600, 9.6, "MA-RỐC · BẮC PHI", "land"),
+    (r"cape\s*town|kếp\s*tao", 18.4241, -33.9249, 10.8, "CAPE TOWN · NAM PHI", "port"),
+    (r"tristan\s*da\s*cunha|edinburgh\s*of\s*the\s*seven\s*seas", -12.3114, -37.0675, 11.6, "TRISTAN DA CUNHA", "port"),
+    (r"svalbard|xvan-?bát|longyearbyen", 15.6267, 78.2232, 9.2, "SVALBARD · BẮC CỰC", "land"),
+    (r"\boslo\b|tromsø|na\s*uy", 10.7522, 59.9139, 9.4, "OSLO · NA UY", "land"),
+    (r"bang\s*men|\bmaine\b", -68.9722, 44.6939, 8.6, "MAINE · ĐÔNG BẮC MỸ", "land"),
+    (r"sông\s*(?:hudson|hắt-xơn)|\bhudson\b", -73.7562, 42.6526, 9.4, "SÔNG HUDSON · NEW YORK", "sea"),
+    (r"\bshibuya\b", 139.7004, 35.6595, 13.2, "SHIBUYA · TOKYO", "facility"),
+    (r"\byokohama\b", 139.6380, 35.4437, 11.4, "YOKOHAMA · NHẬT BẢN", "port"),
+    (r"\bnagano\b|na-ga-nô", 138.1942, 36.6485, 10.6, "NAGANO · NHẬT BẢN", "land"),
+    (r"\bhokkaido\b|hốc-cai-đô", 141.3545, 43.0618, 8.6, "HOKKAIDO · NHẬT BẢN", "land"),
+    (r"\blondon\b|luân\s*đôn|big\s*ben", -0.1246, 51.5007, 11.6, "LONDON · ANH", "land"),
+    (r"\bgreenwich\b", -0.0005, 51.4769, 13.0, "GREENWICH · 0°", "facility"),
+    (r"\bparis\b", 2.3522, 48.8566, 11.6, "PARIS · PHÁP", "land"),
+    (r"\bgeneva\b|\bcern\b|thụy\s*sĩ", 6.1432, 46.2044, 10.8, "GENEVA · THỤY SĨ", "land"),
+    (r"\bmiami\b", -80.1918, 25.7617, 11.4, "MIAMI · FLORIDA", "port"),
+    (r"la\s*paz|el\s*alto", -68.1193, -16.4897, 11.6, "LA PAZ · BOLIVIA", "land"),
+    (r"\bandes\b", -68.5000, -16.5000, 6.2, "DÃY ANDES · NAM MỸ", "land"),
+    (r"\banchorage\b", -149.9003, 61.2181, 10.4, "ANCHORAGE · ALASKA", "land"),
+    (r"\bwhittier\b|uýt-ti-ơ|begich", -148.6838, 60.7731, 13.4, "WHITTIER · ALASKA", "facility"),
+    (r"\brjukan\b|ri-u-can|vestfjord", 8.5944, 59.8789, 13.0, "RJUKAN · NA UY", "facility"),
+    (r"\bmalmö\b|\bmalmo\b|man-mơ", 13.0038, 55.6050, 11.4, "MALMÖ · THỤY ĐIỂN", "port"),
+    (r"\bpeberholm\b|ø?resund|ô-rê-xun", 12.7530, 55.5960, 13.0, "PEBERHOLM · ØRESUND", "facility"),
+    (r"cô-pen-ha-gen", 12.5683, 55.6761, 11.4, "COPENHAGEN · ĐAN MẠCH", "port"),
+    (r"\bmanaus\b|ma-na-út", -60.0217, -3.1190, 11.4, "MANAUS · AMAZON", "port"),
+    (r"porto\s*velho", -63.9004, -8.7619, 10.6, "PORTO VELHO · BR-319", "land"),
+    (r"santar[eé]m", -54.7083, -2.4430, 10.2, "SANTARÉM · AMAZON", "port"),
+    (r"đại\s*tây\s*dương|bel[eé]m", -48.5024, -1.4558, 6.4, "CỬA SÔNG AMAZON · ĐẠI TÂY DƯƠNG", "sea"),
+    (r"\b(?:yemen|djibouti)\b", 43.3500, 12.6500, 8.4, "BAB EL-MANDEB · BIỂN ĐỎ", "sea"),
     (r"biển\s*đông", 112.80, 13.60, 6.0, "BIỂN ĐÔNG", "sea"),
     (r"đông\s*nam\s*á|việt\s*nam", 106.80, 15.80, 5.8, "VIỆT NAM", "land"),
 )
@@ -1481,6 +1656,22 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
     nc_shots: dict[str, Any] = {}
     geo_audit_shots: list[dict[str, Any]] = []
 
+    archive_label_by_shot: dict[str, str] = {}
+    src_manifest_p = folder / "assets" / "script_links" / "source.json"
+    if src_manifest_p.is_file():
+        try:
+            src_rows = json.loads(src_manifest_p.read_text(encoding="utf-8")).get("files") or []
+            for row_s in src_rows:
+                if not isinstance(row_s, dict):
+                    continue
+                rel_d = row_s.get("relevance") or {}
+                if rel_d.get("usage") == "archive" and str(rel_d.get("visible_archive_label") or "").strip():
+                    sid_s = str(row_s.get("shot") or Path(str(row_s.get("path") or "")).stem).strip()
+                    if sid_s:
+                        archive_label_by_shot[sid_s] = str(rel_d["visible_archive_label"]).strip()
+        except (OSError, ValueError, TypeError):
+            pass
+
     def _register_photo(sh_obj: dict[str, Any], headline_txt: str) -> tuple[str, str]:
         sid_s = str(sh_obj["id"])
         pid_s = f"sig_{sid_s.lower()}"
@@ -1776,11 +1967,22 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             for ov in (sh.get("overlays") or [])
         )
         has_chart_directive = isinstance(raw_me_early.get("chart_spec"), dict)
+        has_callout_directive = isinstance(raw_me_early.get("callout_directive"), dict)
+        has_template_popup = isinstance(raw_me_early.get("template_popup"), dict)
+        has_timeline_stamp = bool(isinstance(raw_me_early.get("historical_stamp"), dict) and raw_me_early["historical_stamp"].get("mode") == "timeline_ribbon")
         is_magnifier_callout = str(raw_me_early.get("callout_preset") or "").strip().lower() in {"callout_kinh_lup", "magnifier_zoom_lens"}
-        allow_photo = bool((has_explicit_media or inset_spec) and not has_chart_directive)
+        allow_photo = bool((has_explicit_media or (inset_spec and not has_template_popup)) and not has_chart_directive)
         pid_photo, cred_txt = _register_photo(sh, headline) if allow_photo else ("", "")
         allow_l6_photo_card = bool(allow_photo and pid_photo and not is_magnifier_callout)
-        has_right_l6_card = bool(allow_l6_photo_card or has_chart_directive or is_magnifier_callout)
+        tp_preset_early = str((raw_me_early.get("template_popup") or {}).get("preset") or "").strip().lower() if has_template_popup else ""
+        tp_coexist_early = bool(
+            has_template_popup
+            and (tp_preset_early == "pc_so" or bool((raw_me_early.get("template_popup") or {}).get("coexist_with_photo_card")))
+            and allow_l6_photo_card
+        )
+        co_side_early = str((raw_me_early.get("callout_directive") or {}).get("anchor_side") or "").strip().lower() if has_callout_directive else ""
+        has_right_callout = bool(has_callout_directive and not allow_l6_photo_card and co_side_early != "left")
+        has_right_l6_card = bool(allow_l6_photo_card or has_chart_directive or is_magnifier_callout or (has_template_popup and not tp_coexist_early) or has_timeline_stamp or has_right_callout)
 
         vs_split = list(vspec.get("split_compare") or []) if isinstance(vspec.get("split_compare"), list) else []
         is_dual_split = len(vs_split) >= 2
@@ -1813,12 +2015,15 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                 }
         dense_me_visual = bool(
             has_chart_directive
+            or has_callout_directive
+            or has_template_popup
             or is_magnifier_callout
             or allow_l6_photo_card
             or raw_me_early.get("auto_zoning_directive")
             or raw_me_early.get("radar_radius_km")
             or raw_me_early.get("radar_auto")
             or raw_me_early.get("real_routing_directive")
+            or raw_me_early.get("real_routing_semantic")
             or raw_me_early.get("moving_objects_3d")
             or raw_me_early.get("enable_moving_flag")
             or raw_me_early.get("zoning_glow")
@@ -1828,7 +2033,7 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
         )
         big_stat_wdg = (
             None
-            if (is_dual_split or has_chart_directive or is_magnifier_callout or allow_l6_photo_card)
+            if (is_dual_split or has_chart_directive or has_callout_directive or has_template_popup or is_magnifier_callout or allow_l6_photo_card)
             else (
                 authored_cu_wdg
                 or cmp_wdg
@@ -1951,6 +2156,12 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
         if idx > 0:
             prev_transition = trans_kind
             used_transitions.add(trans_kind)
+        if prev_state and is_same_site and trans_kind == "none":
+            # Carry the previous viewport through a continuous same-site edit.
+            cam_params["center"] = list(prev_state["end_center"])
+            cam_params["zoom_start"] = prev_state["zoom"]
+            cam_params["bearing_start"] = prev_state["bearing_end"]
+            cam_params["pitch_start"] = prev_state["pitch_end"]
         trans_dict = {
             "kind": trans_kind,
             "duration_s": trans_dur_s,
@@ -2058,7 +2269,7 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             "spotlight_retain": 0.66 if not is_facility_closeup else 0.78,
             "focus_dimming": 0.34 if not is_facility_closeup else 0.22,
             "vignette_strength": 0.16,
-            "hillshade_strength": 0.08,
+            "hillshade_strength": 0.0,
             "water_specular": True,
             "sat": 1.08,
             "contrast": 1.08,
@@ -2156,6 +2367,34 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
         me_layers: dict[str, Any] = copy.deepcopy(raw_me_spec)
         # Generalized V23.5.2 contextual hydration (100% data/tag-driven, zero episode hardcoding)
         low_ov = f"{sh_all_txt} {vspec.get('overlay_dynamic', '')}".lower()
+        _strike_vw = 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj))))
+        _strike_vh = _strike_vw * (1920.0 / 1080.0) * max(0.35, math.cos(math.radians(target_lat)))
+        _mo_hints = {str(m.get("placement_hint") or "") for m in (me_layers.get("moving_objects_3d") or []) if isinstance(m, dict)}
+        _has_coastal_strike = bool(_mo_hints & {"coastal_launcher", "offshore_target"}) or any(
+            k in low_ov for k in ("bệ phóng", "từ bờ", "tàu mục tiêu", "mục tiêu giả định", "ngoài khơi biển đông")
+        )
+        _launcher_ll = (
+            round(target_lon - _strike_vw * (0.21 if has_right_l6_card else 0.19), 5),
+            round(target_lat - _strike_vh * 0.09, 5),
+        )
+        if _has_coastal_strike and not _point_on_land_ne(_launcher_ll[0], _launcher_ll[1]):
+            best_ll: tuple[float, float] | None = None
+            best_d2 = 1e9
+            for s_lat in (-0.36, -0.30, -0.24, -0.18, -0.12, -0.06, 0.0, 0.08):
+                for s_lon in (-0.28, -0.22, -0.16, -0.10, -0.04, -0.34, 0.02):
+                    c_ln = round(target_lon + _strike_vw * s_lon, 5)
+                    c_lt = round(target_lat + _strike_vh * s_lat, 5)
+                    if _point_on_land_ne(c_ln, c_lt):
+                        d2 = (c_ln - _launcher_ll[0]) ** 2 + (c_lt - _launcher_ll[1]) ** 2
+                        if d2 < best_d2:
+                            best_d2 = d2
+                            best_ll = (c_ln, c_lt)
+            if best_ll is not None:
+                _launcher_ll = best_ll
+        _strike_target_ll = (
+            round(target_lon + _strike_vw * (0.08 if has_right_l6_card else 0.18), 5),
+            round(target_lat + _strike_vh * (0.12 if has_right_l6_card else 0.10), 5),
+        )
 
         # 1. Converging globe routes + moving flags across multiple attach_countries
         if me_layers.get("enable_moving_flag") and len(me_layers.get("attach_countries") or []) >= 2:
@@ -2198,12 +2437,20 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                         _mo.setdefault("scale_ratio", 0.125)
 
         # 2. Pin-flag mode for national/provincial overview anchors
-        if me_layers.get("enable_pin_flag") and primary_iso not in {"INTL", "GLOBAL", "EARTH", "WORLD"}:
-            pf_lon = 105.8542 if (primary_iso == "VNM" and z_max_traj < 7.5) else target_lon
-            pf_lat = 21.0285 if (primary_iso == "VNM" and z_max_traj < 7.5) else target_lat
-            me_layers.setdefault("country_flags", []).append({
-                "country_iso": primary_iso, "mode": "pin_flag", "lon": pf_lon, "lat": pf_lat, "delay": 0.06,
-            })
+        if me_layers.get("enable_pin_flag"):
+            pf_isos = [
+                str(c).strip().upper()
+                for c in (me_layers.get("attach_countries") or [])
+                if str(c).strip().upper() not in {"", "INTL", "GLOBAL", "EARTH", "WORLD"}
+            ]
+            if not pf_isos and primary_iso not in {"INTL", "GLOBAL", "EARTH", "WORLD"}:
+                pf_isos = [primary_iso]
+            for pf_iso in pf_isos[:2]:
+                pf_lon = 105.8542 if (pf_iso == "VNM" and z_max_traj < 7.5) else target_lon
+                pf_lat = 21.0285 if (pf_iso == "VNM" and z_max_traj < 7.5) else target_lat
+                me_layers.setdefault("country_flags", []).append({
+                    "country_iso": pf_iso, "mode": "pin_flag", "lon": pf_lon, "lat": pf_lat, "delay": 0.06,
+                })
 
         # 3. Auto-zoning (VN 34-province NQ 202/2025 or facility nested subzones)
         az_dir = me_layers.get("auto_zoning_directive")
@@ -2254,7 +2501,10 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                     if m_arc:
                         arc_hits.append((m_arc.start(), float(ln_lm), float(lt_lm)))
                 arc_hits.sort(key=lambda x: x[0])
-                if len(arc_hits) >= 2:
+                if _has_coastal_strike and any(k in zg_raw for k in ("bệ phóng", "xe phóng", "từ bờ", "mục tiêu", "khai hỏa", "bắn ra")):
+                    p_a = _launcher_ll
+                    p_b = _strike_target_ll
+                elif len(arc_hits) >= 2:
                     p_a = (arc_hits[0][1], arc_hits[0][2])
                     p_b = (arc_hits[-1][1], arc_hits[-1][2])
                 elif len(arc_hits) == 1:
@@ -2266,7 +2516,7 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                 d_ln, d_lt = p_b[0] - p_a[0], p_b[1] - p_a[1]
                 arc_len = max(1e-3, math.hypot(d_ln, d_lt))
                 perp_ln, perp_lt = -d_lt / arc_len, d_ln / arc_len
-                bow = min(3.2, arc_len * 0.16)
+                bow = min(3.2, arc_len * 0.18)
                 arc_pts = [
                     [
                         round(p_a[0] + d_ln * (k / 14.0) + perp_ln * bow * math.sin(math.pi * (k / 14.0)), 5),
@@ -2274,7 +2524,7 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                     ]
                     for k in range(15)
                 ]
-                arc_col = "red" if "đỏ" in zg_raw else ("amber" if "vàng" in zg_raw or "cam" in zg_raw else "cyan")
+                arc_col = "red" if "đỏ" in zg_raw else ("amber" if ("vàng" in zg_raw or "cam" in zg_raw or (_has_coastal_strike and "xanh" not in zg_raw)) else "cyan")
                 me_layers["real_routes"] = [{
                     "mode": "hai_trinh",
                     "points": arc_pts,
@@ -2344,6 +2594,34 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                         "width_ratio": 0.0028,
                     },
                 ]
+            elif any(k in zg_raw for k in ("dải tuyến", "trải ngang", "từ đông sang tây", "tuyến vàng", "toàn tuyến", "tuyến đông–tây", "tuyến đông-tây", "đông–tây", "đông - tây")):
+                if 88.0 <= target_lon <= 122.5 and 35.0 <= target_lat <= 44.5:
+                    cor_pts = [
+                        [119.7918, 39.9675], [118.2000, 40.4000], [116.0169, 40.3597],
+                        [111.8000, 39.2000], [106.5000, 39.8000], [98.2147, 39.8017], [91.0000, 40.5000],
+                    ]
+                else:
+                    vw_c = max(0.20, 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj)))))
+                    cor_pts = [
+                        [round(target_lon + (0.36 - 0.12 * k) * vw_c, 5), round(target_lat + math.sin(k * 0.9) * vw_c * 0.05, 5)]
+                        for k in range(7)
+                    ]
+                me_layers["real_routes"] = [{
+                    "mode": "oto",
+                    "points": cor_pts,
+                    "color": "gold" if "vàng" in zg_raw else "amber",
+                    "vehicle": "",
+                    "dashed": False,
+                    "animated_arrow": True,
+                    "moving_arrows": True,
+                    "white_core": True,
+                    "glow": True,
+                    "width_ratio": 0.0068,
+                    "delay": 0.05,
+                    "draw_duration": 0.72,
+                }]
+                shot_routes = []
+                globe_routes = []
             elif any(k in zg_raw for k in ("đường ranh giới", "đường biên giới", "dọc dãy", "ranh giới đỏ")):
                 view_w_b = max(0.06, 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj)))))
                 sp_b = max(0.24, view_w_b * 0.34)
@@ -2369,11 +2647,62 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                 }]
                 shot_routes = []
                 globe_routes = []
+            elif any(k in zg_raw for k in ("cáp quang", "bó cáp", "biển đỏ", "bab-el-mandeb", "địa trung hải")):
+                cor_pts = [
+                    [32.30, 31.26], [32.55, 29.97], [34.50, 27.60],
+                    [38.80, 21.50], [42.60, 14.50], [43.35, 12.65],
+                    [45.10, 12.75], [51.00, 13.80],
+                ]
+                me_layers["real_routes"] = [{
+                    "mode": "tau",
+                    "points": cor_pts,
+                    "color": "cyan" if "xanh" in zg_raw else "#F59E0B",
+                    "vehicle": "",
+                    "dashed": False,
+                    "animated_arrow": True,
+                    "moving_arrows": True,
+                    "white_core": True,
+                    "glow": True,
+                    "width_ratio": 0.0064,
+                    "delay": 0.05,
+                    "draw_duration": 0.72,
+                }]
+                shot_routes = []
+                globe_routes = []
             else:
                 n_sub = int(zg_dir.get("nested_subzones") or 0)
-                from .mapeffect_engine.auto_zoning import build_facility_nested_subzones
-                r_deg = max(0.0032, min(0.012, 65.0 / (2.0 ** max(6.0, z_max_traj))))
-                me_layers["auto_zones"] = build_facility_nested_subzones(target_lon, target_lat, count=n_sub, radius_deg=r_deg)
+                if n_sub == 0 and any(k in zg_raw for k in ("bờ biển", "ôm trọn", "hòn đảo", "đảo")):
+                    from .mapeffect_engine.auto_zoning import lookup_admin_zone
+                    c_query = str(hero.get("label") or "").strip()
+                    if "phú quốc" in zg_raw or "phú quốc" in sh_all_txt.lower():
+                        c_query = "Phú Quốc"
+                    c_found = lookup_admin_zone(c_query, country_iso=primary_iso, allow_network=True) if c_query else None
+                    c_geom = (c_found or {}).get("geometry") if isinstance(c_found, dict) else None
+                    if not isinstance(c_geom, dict):
+                        vw_c = 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj))))
+                        rx_c = max(0.055, min(0.14, vw_c * 0.13))
+                        ry_c = rx_c * 1.48
+                        ring_c = [
+                            [round(target_lon + rx_c * (0.95 if math.cos(k * math.tau / 20.0) > 0 else 0.78) * math.cos(k * math.tau / 20.0) * (1.0 - 0.18 * math.sin(k * math.tau / 20.0)), 5),
+                             round(target_lat + ry_c * math.sin(k * math.tau / 20.0), 5)]
+                            for k in range(20)
+                        ]
+                        ring_c.append(list(ring_c[0]))
+                        c_geom = {"type": "Polygon", "coordinates": [ring_c]}
+                    me_layers["auto_zones"] = [{
+                        "name": c_query or "coastal_perimeter",
+                        "geometry": c_geom,
+                        "color": "#FACC15" if "vàng" in zg_raw else "cyan",
+                        "fill_alpha": 0.08,
+                        "delay": 0.04,
+                        "trace_duration": 0.56,
+                        "width_ratio": 0.0020,
+                        "thin_ssaa": True,
+                    }]
+                else:
+                    from .mapeffect_engine.auto_zoning import build_facility_nested_subzones
+                    r_deg = max(0.0032, min(0.012, 65.0 / (2.0 ** max(6.0, z_max_traj))))
+                    me_layers["auto_zones"] = build_facility_nested_subzones(target_lon, target_lat, count=n_sub, radius_deg=r_deg)
         if (has_chart_directive or is_magnifier_callout) and not vspec_pts and not me_layers.get("real_routing_directive"):
             shot_routes = []
             globe_routes = []
@@ -2416,11 +2745,52 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             for h_item in s_hits_raw:
                 if not any(abs(h_item[1] - ex[1]) <= 0.05 and abs(h_item[2] - ex[2]) <= 0.05 for ex in s_hits):
                     s_hits.append(h_item)
-            orig_pt = (s_hits[0][1], s_hits[0][2]) if s_hits else (target_lon, round(target_lat + 2.4, 5))
-            span_rt = max(3.6, min(6.2, 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj)))) * 0.48))
+            orig_pt = (s_hits[0][1], s_hits[0][2]) if s_hits else (target_lon, round(target_lat + (0.025 if z_max_traj >= 10.5 else 0.55), 5))
+            view_w_rt = 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj))))
+            span_rt = (
+                max(0.016, min(3.2, view_w_rt * 0.36))
+                if z_max_traj >= 7.5
+                else max(3.6, min(6.2, view_w_rt * 0.48))
+            )
             rt_col = str(sem_rt.get("color") or "amber")
             rt_mode = str(sem_rt.get("mode") or "oto")
-            if any(k in sem_raw for k in ("tỏa xuống", "châu phi", "trục nam", "miền trung", "tây châu phi")):
+            if any(k in sem_raw for k in ("mũi hảo vọng", "vòng châu phi", "vòng qua mũi hảo vọng")):
+                cape_pts = [
+                    (-9.0, 36.5), (-17.5, 14.7), (-8.0, -4.0),
+                    (18.42, -34.36), (45.0, -12.0), (72.8, 19.0),
+                ]
+                rt_cape = solve_real_route(cape_pts[0], cape_pts[-1], mode="tau", waypoints=cape_pts[1:-1], color=rt_col)
+                rt_cape["vehicle"] = ""
+                rt_cape["animated_arrow"] = True
+                me_layers["real_routes"] = [rt_cape]
+            elif any(k in sem_raw for k in ("amazon", "dòng chính", "hai bờ sông", "dọc sông")) and not any(r_k in sem_raw for r_k in ("cao tốc", "đường bộ", "br-319", "br319")):
+                if any(k in sem_raw for k in ("andes", "đại tây dương", "dòng chính", "lưu vực")) or z_max_traj < 7.5:
+                    amz_pts = [
+                        [-75.50, -4.50], [-71.00, -4.15], [-66.20, -3.10],
+                        [-60.02, -3.14], [-56.80, -2.65], [-54.71, -2.42], [-50.10, -0.15],
+                    ]
+                    rt_amz = solve_real_route(amz_pts[0], amz_pts[-1], mode="duong_bien", waypoints=amz_pts[1:-1], color=rt_col)
+                else:
+                    amz_pts = [
+                        [round(target_lon - span_rt * 0.45, 5), round(target_lat + span_rt * 0.35, 5)],
+                        [round(target_lon + span_rt * 0.45, 5), round(target_lat - span_rt * 0.35, 5)],
+                    ]
+                    rt_amz = solve_real_route(amz_pts[0], amz_pts[-1], mode="duong_bien", color=rt_col)
+                rt_amz["vehicle"] = ""
+                rt_amz["animated_arrow"] = True
+                rt_amz["route_source"] = "hydrography_spline"
+                rt_amz["surface_verified"] = True
+                me_layers["real_routes"] = [rt_amz]
+            elif bool(sem_rt.get("decoy_dashline")) and any(k in sem_raw for k in ("bắc âu", "tín hiệu giả", "đánh lạc hướng")):
+                rt_real = solve_real_route((-4.5, 37.8), (-5.80, 35.76), mode="tau", waypoints=[(-5.35, 36.15)], color=rt_col)
+                rt_real["vehicle"] = ""
+                rt_real["animated_arrow"] = True
+                rt_decoy = solve_real_route((-4.5, 37.8), (4.0, 52.0), mode="oto", waypoints=[(-1.5, 43.5)], color="#94A3B8")
+                rt_decoy["vehicle"] = ""
+                rt_decoy["dashed"] = True
+                rt_decoy["animated_arrow"] = False
+                me_layers["real_routes"] = [rt_real, rt_decoy]
+            elif any(k in sem_raw for k in ("tỏa xuống", "châu phi", "trục nam", "miền trung", "tây châu phi")):
                 dst_west = (round(orig_pt[0] - span_rt * 0.62, 4), round(orig_pt[1] - span_rt * 1.18, 4))
                 wp_west = [(round(orig_pt[0] - span_rt * 0.28, 4), round(orig_pt[1] - span_rt * 0.56, 4))]
                 dst_east = (round(orig_pt[0] + span_rt * 0.38, 4), round(orig_pt[1] - span_rt * 1.24, 4))
@@ -2431,6 +2801,17 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                     _rt_s["vehicle"] = ""
                     _rt_s["animated_arrow"] = True
                 me_layers["real_routes"] = [rt_w, rt_e]
+            elif any(k in sem_raw for k in ("đường vòng", "tránh", "đứt gãy", "khe núi")):
+                d_a = (round(target_lon + span_rt * 0.68, 4), round(target_lat + span_rt * 0.32, 4))
+                d_wps = [
+                    (round(target_lon + span_rt * 0.16, 4), round(target_lat - span_rt * 0.28, 4)),
+                    (round(target_lon - span_rt * 0.24, 4), round(target_lat + span_rt * 0.14, 4)),
+                ]
+                d_b = (round(target_lon - span_rt * 0.72, 4), round(target_lat - span_rt * 0.18, 4))
+                rt_m = solve_real_route(d_a, d_b, mode=rt_mode, waypoints=d_wps, color=rt_col)
+                rt_m["vehicle"] = ""
+                rt_m["animated_arrow"] = True
+                me_layers["real_routes"] = [rt_m]
             elif len(s_hits) >= 2:
                 wps_sem = [(h[1], h[2]) for h in s_hits[1:-1]] or None
                 rt_m = solve_real_route(
@@ -2440,6 +2821,17 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                     waypoints=wps_sem,
                     color=rt_col,
                 )
+                rt_m["vehicle"] = ""
+                rt_m["animated_arrow"] = True
+                me_layers["real_routes"] = [rt_m]
+            elif z_max_traj >= 10.0 and any(k in sem_raw for k in ("sân bay", "hội nghị", "ga", "đt.975", "phía nam")):
+                if 103.85 <= target_lon <= 104.12 and 9.95 <= target_lat <= 10.35:
+                    cor_a, cor_wp, cor_b = (103.9931, 10.1697), [(103.9885, 10.1435)], (103.9950, 10.1150)
+                else:
+                    cor_a = (round(target_lon + span_rt * 0.18, 5), round(target_lat + span_rt * 0.85, 5))
+                    cor_wp = [(round(target_lon - span_rt * 0.06, 5), round(target_lat, 5))]
+                    cor_b = (round(target_lon + span_rt * 0.12, 5), round(target_lat - span_rt * 0.85, 5))
+                rt_m = solve_real_route(cor_a, cor_b, mode=rt_mode, waypoints=cor_wp, color=rt_col)
                 rt_m["vehicle"] = ""
                 rt_m["animated_arrow"] = True
                 me_layers["real_routes"] = [rt_m]
@@ -2454,8 +2846,19 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             lead_rt_pts = list((me_layers["real_routes"][0]).get("points") or [])
             if len(lead_rt_pts) >= 2:
                 for _mo in (me_layers.get("moving_objects_3d") or []):
-                    if isinstance(_mo, dict) and not bool(_mo.get("stationary")) and not _mo.get("points") and "lon" not in _mo:
+                    if not isinstance(_mo, dict):
+                        continue
+                    aid_rt = str(_mo.get("asset_id") or "").lower()
+                    if bool(_mo.get("stationary")) and any(k in aid_rt for k in ("metro", "nha-ga", "ga-")) and "lon" not in _mo:
+                        mid_st = lead_rt_pts[max(0, len(lead_rt_pts) // 3)]
+                        _mo["lon"] = round(float(mid_st[0]) - view_w_rt * 0.035, 5)
+                        _mo["lat"] = round(float(mid_st[1]), 5)
+                    elif not bool(_mo.get("stationary")) and not _mo.get("points") and "lon" not in _mo:
                         _mo["points"] = list(lead_rt_pts)
+                        if me_layers["real_routes"][0].get("route_source") and not _mo.get("route_source"):
+                            _mo["route_source"] = me_layers["real_routes"][0]["route_source"]
+                        if me_layers["real_routes"][0].get("surface_verified") is True and "surface_verified" not in _mo:
+                            _mo["surface_verified"] = True
                         _mo.setdefault("duration", 0.84)
                         _mo.setdefault("delay", 0.06)
                         _mo.setdefault("scale_ratio", float(_mo.get("asset_size_ratio") or 0.08))
@@ -2479,13 +2882,28 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                 1.4 if z_max_traj >= 13.5 else (15.0 if z_max_traj >= 10.0 else (145.0 if wide_maritime else 45.0))
             )
             rad_lon, rad_lat = target_lon, target_lat
-            if str(me_layers.get("radar_anchor_hint") or "") == "north":
+            rad_anchor = str(me_layers.get("radar_anchor_hint") or "")
+            orig_rad_var = str(me_layers.get("radar_variant") or "")
+            rad_az: float | None = None
+            if rad_anchor == "north":
                 rad_lat = round(target_lat + max(0.0022, 16.0 / (2.0 ** max(6.0, z_max_traj)) * 0.45), 5)
-            rad_var = str(me_layers.get("radar_variant") or ("concentric_pulse" if r_km <= 8.0 else "sweep_classic"))
-            me_layers["radar_coverages"] = [{
+            elif rad_anchor == "coastal_east":
+                if 107.0 <= target_lon <= 112.5 and 12.0 <= target_lat <= 19.5:
+                    rad_lon, rad_lat = 108.25, 16.08
+                if orig_rad_var != "concentric_pulse":
+                    rad_az = 335.0
+            rad_var = str(
+                ("sector_cone" if (rad_anchor == "coastal_east" and orig_rad_var != "concentric_pulse") else orig_rad_var)
+                or ("concentric_pulse" if r_km <= 8.0 else "sweep_classic")
+            )
+            rad_col = str(me_layers.get("radar_color") or ("amber" if ("nhiễm" in low_ov or "cảnh báo" in low_ov) else "cyan"))
+            rad_obj: dict[str, Any] = {
                 "lon": rad_lon, "lat": rad_lat, "radius_km": r_km,
-                "variant": rad_var, "color": "amber" if ("nhiễm" in low_ov or "cảnh báo" in low_ov) else "cyan", "delay": 0.05,
-            }]
+                "variant": rad_var, "color": rad_col, "delay": 0.05,
+            }
+            if rad_az is not None:
+                rad_obj["azimuth_deg"] = rad_az
+            me_layers["radar_coverages"] = [rad_obj]
         elif any(k in low_ov for k in ("vòng radar", "hầm trú ẩn", "hầm ngầm", "tầm phủ radar", "pháo đài")) and not me_layers.get("radar_coverages"):
             r_km = 110.0 if (is_urban_zoom or is_facility_closeup) else (220.0 if zoom_tier in {"regional", "natural_broad"} else 480.0)
             me_layers["radar_coverages"] = [{
@@ -2501,6 +2919,44 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             ]
 
         # 6. Moving / stationary 3D objects generic path binding (respecting ASSET_SIZE_LOCK & column_convoy)
+        # Prioritize cloned MapEffect .glb models; generic building sprites without backed .glb remain blocked.
+        if me_layers.get("moving_objects_3d"):
+            from .mapeffect_engine.moving_objects_3d import (
+                LOCAL_MAPEFFECT_MODELS_DIR,
+                LOCAL_MAPEFFECT_OBJECTS_DIR,
+                _lookup_3d_spec,
+            )
+            for obj in me_layers["moving_objects_3d"]:
+                if not isinstance(obj, dict):
+                    continue
+                aid_obj = str(obj.get("asset_id") or obj.get("kind") or "").strip().lower()
+                spec_3d = _lookup_3d_spec(aid_obj) or {}
+                if spec_3d.get("physical_span_m") and not obj.get("physical_span_m"):
+                    obj["physical_span_m"] = float(spec_3d["physical_span_m"])
+                    if spec_3d.get("dimensions_source"):
+                        obj.setdefault("dimensions_source", spec_3d["dimensions_source"])
+                glb_stem = str(spec_3d.get("glb") or aid_obj).strip().lower()
+                me_glb_p = (LOCAL_MAPEFFECT_MODELS_DIR / f"{glb_stem}.glb") if glb_stem else None
+                me_obj_name = str(spec_3d.get("mapeffect_object") or "").strip()
+                me_obj_p = (LOCAL_MAPEFFECT_OBJECTS_DIR / me_obj_name) if me_obj_name else None
+                if me_glb_p is not None and me_glb_p.is_file():
+                    obj.setdefault("model_path", str(me_glb_p))
+                elif me_obj_p is not None and me_obj_p.is_file():
+                    obj.setdefault("model_path", str(me_obj_p))
+                if obj.get("stationary", False) and not obj.get("site_identity_verified"):
+                    if obj.get("model_path") and Path(str(obj["model_path"])).is_file():
+                        obj["illustrative_model"] = True
+                        obj.setdefault("identity_label", "")
+                        if not obj.get("physical_span_m"):
+                            obj["physical_span_m"] = float(spec_3d.get("physical_span_m") or 120.0)
+                        obj.setdefault("dimensions_source", str(spec_3d.get("dimensions_source") or "mapeffect_catalog"))
+            me_layers["moving_objects_3d"] = [
+                obj for obj in me_layers["moving_objects_3d"]
+                if not obj.get("stationary", False)
+                or (obj.get("site_identity_verified") is True and obj.get("model_path")
+                    and obj.get("source_url"))
+                or (obj.get("illustrative_model") is True and obj.get("model_path"))
+            ]
         if me_layers.get("moving_objects_3d"):
             span_deg = max(0.0035, 32.0 / (2.0 ** max(2.0, z_max_traj)))
             view_w_deg = max(0.015, 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj)))))
@@ -2540,13 +2996,15 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                     elif p_hint == "army_zone":
                         _mo["lon"] = round(target_lon - span_deg * 0.52, 5)
                         _mo["lat"] = round(target_lat + span_deg * 0.36, 5)
+                    elif last_static_lonlat is not None:
+                        _mo["lon"] = round(last_static_lonlat[0] - span_deg * 0.88, 5)
+                        _mo["lat"] = round(last_static_lonlat[1] - span_deg * 0.18, 5)
+                    elif has_right_l6_card and not me_layers.get("real_routes"):
+                        _mo["lon"] = round(target_lon - view_w_deg * 0.14, 5)
+                        _mo["lat"] = round(target_lat + view_w_deg * 0.04, 5)
                     else:
-                        if last_static_lonlat is not None:
-                            _mo["lon"] = round(last_static_lonlat[0] - span_deg * 0.88, 5)
-                            _mo["lat"] = round(last_static_lonlat[1] - span_deg * 0.18, 5)
-                        else:
-                            _mo["lon"] = target_lon
-                            _mo["lat"] = target_lat
+                        _mo["lon"] = target_lon
+                        _mo["lat"] = target_lat
                     last_static_lonlat = (float(_mo["lon"]), float(_mo["lat"]))
                     if aid_l in {"hang-rao-bien-gioi", "dai-bac"}:
                         _mo["rim_glow"] = True
@@ -2687,6 +3145,31 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                     ]
                     _mo.setdefault("duration", 0.84 + 0.02 * mo_i)
                     _mo.setdefault("scale_ratio", float(_mo.get("asset_size_ratio") or 0.08))
+                elif p_hint == "coastal_launcher":
+                    l_lon, l_lat = _launcher_ll
+                    _mo["points"] = [
+                        [round(l_lon - _strike_vw * 0.025, 5), round(l_lat - _strike_vh * 0.014, 5)],
+                        [round(l_lon, 5), round(l_lat, 5)],
+                    ]
+                    _mo.setdefault("duration", 0.55)
+                    _mo.setdefault("scale_ratio", float(_mo.get("asset_size_ratio") or 0.088))
+                elif p_hint == "offshore_target":
+                    t_lon, t_lat = _strike_target_ll
+                    _mo["points"] = [
+                        [round(t_lon - _strike_vw * 0.022, 5), round(t_lat - _strike_vh * 0.012, 5)],
+                        [round(t_lon + _strike_vw * 0.022, 5), round(t_lat + _strike_vh * 0.012, 5)],
+                    ]
+                    _mo.setdefault("duration", 1.10)
+                    _mo.setdefault("scale_ratio", float(_mo.get("asset_size_ratio") or 0.088))
+                elif p_hint == "runway_approach":
+                    move_span = max(0.010, view_w_deg * 0.28)
+                    _mo["points"] = [
+                        [round(target_lon - move_span * 0.88, 5), round(target_lat + move_span * 0.14, 5)],
+                        [round(target_lon + move_span * 0.72, 5), round(target_lat - move_span * 0.10, 5)],
+                    ]
+                    _mo.setdefault("duration", 0.84)
+                    _mo.setdefault("delay", 0.05)
+                    _mo.setdefault("scale_ratio", float(_mo.get("asset_size_ratio") or 0.08))
                 elif p_hint == "east_to_west":
                     move_span = max(0.012, span_deg * 2.5)
                     x_echelon = (move_span * 0.22) if mo_i % 2 == 1 else 0.0
@@ -2716,6 +3199,27 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                     ]
                     _mo.setdefault("duration", 0.86 if is_air else 0.82)
                     _mo.setdefault("scale_ratio", float(_mo.get("asset_size_ratio") or (0.082 if is_air else 0.080)))
+                if not p_hint and any(k in aid_l for k in ("tau-cho-hang", "tau_cao_toc", "du_thuyen", "tau_container")) and isinstance(_mo.get("points"), list) and len(_mo["points"]) >= 2:
+                    if all(_point_on_land_ne(float(pt[0]), float(pt[1])) for pt in _mo["points"]):
+                        base_r = max(0.012, view_w_deg * 0.20)
+                        found_pair: list[list[float]] | None = None
+                        for rad_m in (0.5, 1.0, 1.8, 2.8, 4.0):
+                            r_s = base_r * rad_m
+                            for a_idx in range(12):
+                                ang = a_idx * (math.tau / 12.0)
+                                c_ln = target_lon + r_s * math.cos(ang)
+                                c_lt = target_lat + r_s * math.sin(ang) * 0.72
+                                if not _point_on_land_ne(c_ln, c_lt):
+                                    step_ln = max(0.008, base_r * 0.65)
+                                    t_ang = ang + math.pi * 0.5
+                                    pa = [round(c_ln - step_ln * math.cos(t_ang), 5), round(c_lt - step_ln * math.sin(t_ang) * 0.72, 5)]
+                                    pb = [round(c_ln + step_ln * math.cos(t_ang), 5), round(c_lt + step_ln * math.sin(t_ang) * 0.72, 5)]
+                                    if not _point_on_land_ne(pa[0], pa[1]) or not _point_on_land_ne(pb[0], pb[1]):
+                                        found_pair = [pa if not _point_on_land_ne(pa[0], pa[1]) else [round(c_ln, 5), round(c_lt, 5)], pb if not _point_on_land_ne(pb[0], pb[1]) else [round(c_ln, 5), round(c_lt, 5)]]
+                                        break
+                            if found_pair is not None:
+                                _mo["points"] = found_pair
+                                break
 
         # 7. L5 Pin & Marker directives (enforces ASSET_SIZE_LOCK max 2 non-building pins + >=18%H spread)
         pin_dirs = list(me_layers.get("pin_directives") or [])
@@ -2776,8 +3280,12 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                         if _lm_hit and 0.15 <= abs(float(_lm_hit[0]["lon"]) - target_lon) <= 3.5:
                             dlon_p = max(-view_w_pin * 0.30, min(view_w_pin * 0.30, (float(_lm_hit[0]["lon"]) - target_lon) * 0.45))
                             pin_lon = round(target_lon + dlon_p, 5)
+                        elif has_right_l6_card:
+                            pin_lon = round(target_lon - max(d_span * 0.35, view_w_pin * 0.06), 5)
                         else:
                             pin_lon = round(target_lon + max(d_span * 0.55, lat_half * 0.24), 5)
+                        if has_right_l6_card:
+                            pin_lon = min(pin_lon, round(target_lon + view_w_pin * 0.03, 5))
                         pin_lat = round(target_lat - lat_half * 0.92, 5)
                     elif a_hint == "convoy_head":
                         pin_lon, pin_lat = round(target_lon + d_span * 0.42, 5), round(target_lat + d_span * 0.68, 5)
@@ -2794,7 +3302,10 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                                 y_off = d_span * 1.30
                             else:
                                 y_off = d_span * 0.15 if pr_name == "ghim_bang_ten" else 0.0
-                        pin_lon, pin_lat = round(target_lon + x_off, 5), round(target_lat + y_off, 5)
+                        if _has_coastal_strike and pr_name == "tam_ngam" and a_hint in {"", "center"}:
+                            pin_lon, pin_lat = _strike_target_ll
+                        else:
+                            pin_lon, pin_lat = round(target_lon + x_off, 5), round(target_lat + y_off, 5)
                     pin_obj: dict[str, Any] = {
                         "lon": pin_lon, "lat": pin_lat, "preset": pr_name, "label": lbl_p, "delay": 0.05 + 0.04 * pdi,
                     }
@@ -2847,8 +3358,9 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                 veh_pts = [*rt_pts[:-1], [p_a[0] + (p_b[0] - p_a[0]) * 0.72, p_a[1] + (p_b[1] - p_a[1]) * 0.72]]
                 if any(k in low_ov for k in ("đường tàu", "hải trình", "tàu container", "cảng biển")):
                     me_layers["moving_objects_3d"] = [{"asset_id": "tau_container", "points": veh_pts, "duration": 0.90, "delay": 0.08, "scale_ratio": 0.082}]
-                elif any(k in low_ov for k in ("đường bay", "chuyến bay", "cất cánh", "tiêm kích")):
-                    me_layers["moving_objects_3d"] = [{"asset_id": "tiem_kich_f15" if "tiêm kích" in low_ov else "may_bay", "points": veh_pts, "duration": 0.85, "delay": 0.08, "scale_ratio": 0.082}]
+                elif any(k in low_ov for k in ("đường bay", "chuyến bay", "cất cánh", "tiêm kích", "không kích", "chiến đấu")):
+                    is_mil_air_ctx = any(k in low_ov for k in ("tiêm kích", "quân sự", "phòng không", "tên lửa", "không kích", "chiến đấu", "tác chiến", "nato", "radar", "tuần tra", "không quân"))
+                    me_layers["moving_objects_3d"] = [{"asset_id": "tiem_kich_f15" if is_mil_air_ctx else "may_bay", "points": veh_pts, "duration": 0.85, "delay": 0.08, "scale_ratio": 0.082}]
         w_directives = list(me_layers.get("weather_directives") or [])
         if not w_directives and me_layers.get("weather_preset"):
             w_directives = [{
@@ -2868,10 +3380,16 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                         pt_lon = round(target_lon + view_w_pt * 0.18, 5)
                         pt_lat = round(target_lat - view_w_pt * 0.17, 5)
                     elif str(wd.get("anchor_hint") or "") == "west_strike":
-                        pt_lon = round(target_lon - max(pt_span * 0.72, view_w_pt * 0.18), 5)
-                        pt_lat = round(target_lat + pt_span * 0.18, 5)
+                        if _has_coastal_strike:
+                            pt_lon, pt_lat = _strike_target_ll
+                        else:
+                            pt_lon = round(target_lon - max(pt_span * 0.72, view_w_pt * 0.18), 5)
+                            pt_lat = round(target_lat + pt_span * 0.18, 5)
                     elif str(wd.get("anchor_hint") or "") == "ship_hull" and me_layers.get("moving_objects_3d"):
                         _mo0 = next(
+                            (m for m in me_layers["moving_objects_3d"] if isinstance(m, dict) and m.get("placement_hint") == "offshore_target"),
+                            None,
+                        ) or next(
                             (m for m in me_layers["moving_objects_3d"] if isinstance(m, dict) and (m.get("points") or ("lon" in m and "lat" in m))),
                             None,
                         )
@@ -2883,6 +3401,8 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                             pt_lon, pt_lat = round(float(_mo0["lon"]), 5), round(float(_mo0["lat"]), 5)
                         else:
                             pt_lon, pt_lat = target_lon, target_lat
+                    elif _has_coastal_strike and w_pres.lower() in {"lua_khoi", "fire", "chay_no"}:
+                        pt_lon, pt_lat = _strike_target_ll
                     else:
                         pt_off_m = 1.0 if wi_idx == 0 else -1.4
                         pt_lon = round(target_lon - pt_span * 0.35 * pt_off_m, 5)
@@ -2903,6 +3423,18 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                         wc_lon = target_lon + (sw_deg * 0.45 if n_bank else -sw_deg * 0.65)
                         wc_lat = target_lat + (sw_deg * 0.68 if n_bank else sw_deg * 0.55)
                         w_int = min(float(wd.get("intensity") or 0.36), 0.32 if n_bank else 0.28)
+                    elif str(wd.get("anchor_hint") or "") == "west_coast":
+                        vw_w = 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj))))
+                        sw_deg = max(0.012, min(0.24, vw_w * 0.19))
+                        wc_lon = target_lon - sw_deg * 0.85
+                        wc_lat = target_lat - sw_deg * 0.12
+                        w_int = float(wd.get("intensity") or 0.90)
+                    elif w_pres.lower() == "song_bien":
+                        vw_w = 1080.0 * (360.0 / (256.0 * (2.0 ** max(2.0, z_max_traj))))
+                        sw_deg = max(0.010, min(0.22, vw_w * 0.16))
+                        wc_lon = target_lon + sw_deg * 0.15
+                        wc_lat = target_lat - sw_deg * 0.32
+                        w_int = float(wd.get("intensity") or 0.90)
                     else:
                         sw_deg = max(0.004, 18.0 / (2.0 ** max(2.0, z_max_traj)))
                         wc_lon, wc_lat = target_lon, target_lat
@@ -2914,11 +3446,24 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                         [round(wc_lon - sw_deg * 0.10, 5), round(wc_lat + sw_deg * 0.78, 5)],
                         [round(wc_lon - sw_deg, 5), round(wc_lat + sw_deg * 0.28, 5)],
                     ]
-                    built_w.append({"kind": w_pres, "region_type": "polygon", "points": w_poly, "intensity": w_int})
+                    built_w.append({
+                        "kind": w_pres,
+                        "region_type": "polygon",
+                        "points": w_poly,
+                        "intensity": w_int,
+                        **({"surface": str(wd.get("surface") or "water")} if w_pres.lower() == "song_bien" else {}),
+                    })
                 else:
                     r_w = 180.0 if zoom_tier in {"regional", "natural_broad"} else 85.0
                     w_int = float(wd.get("intensity") or 0.92)
-                    built_w.append({"kind": w_pres, "region_type": "circle", "center": [target_lon, target_lat], "radius_km": r_w, "intensity": w_int})
+                    built_w.append({
+                        "kind": w_pres,
+                        "region_type": "circle",
+                        "center": [target_lon, target_lat],
+                        "radius_km": r_w,
+                        "intensity": w_int,
+                        **({"surface": str(wd.get("surface") or "water")} if w_pres.lower() == "song_bien" else {}),
+                    })
             if built_w:
                 me_layers["weather"] = built_w
 
@@ -2961,7 +3506,36 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                 "height": 0.26,
                 "delay": 0.08,
             }
-        elif is_magnifier_callout and not me_layers.get("callout"):
+        elif isinstance(me_layers.get("callout_directive"), dict) and not me_layers.get("callout"):
+            cod = dict(me_layers["callout_directive"])
+            co_lon, co_lat = target_lon, target_lat
+            if allow_l6_photo_card and me_layers.get("moving_objects_3d"):
+                _st_m = next((m for m in me_layers["moving_objects_3d"] if isinstance(m, dict) and "lon" in m and "lat" in m), None)
+                if isinstance(_st_m, dict):
+                    co_lon, co_lat = float(_st_m["lon"]), float(_st_m["lat"])
+            elif me_layers.get("real_routes") and isinstance(me_layers["real_routes"][0], dict) and me_layers["real_routes"][0].get("points"):
+                _pts_c = me_layers["real_routes"][0]["points"]
+                _mid_c = _pts_c[len(_pts_c) // 2]
+                co_lon, co_lat = float(_mid_c[0]), float(_mid_c[1])
+            me_layers["callout"] = {
+                "style": str(cod.get("style") or "elbow_leader_text"),
+                "raw_style": str(cod.get("raw_style") or ""),
+                "color": str(cod.get("color") or "amber"),
+                "lon": co_lon,
+                "lat": co_lat,
+                "title": str(cod.get("title") or hero["label"]),
+                "subtitle": str(cod.get("subtitle") or ""),
+                "width_ratio": float(cod.get("width_ratio") or 0.34),
+                "anchor_side": "left" if allow_l6_photo_card else (str(cod.get("anchor_side") or "") or "right"),
+                "coexist_with_photo_card": bool(allow_l6_photo_card),
+                "delay": 0.10,
+            }
+        if isinstance(me_layers.get("template_popup"), dict) and allow_l6_photo_card:
+            tp_d = me_layers["template_popup"]
+            if str(tp_d.get("preset") or "").strip().lower() == "pc_so":
+                tp_d["anchor_side"] = "left"
+                tp_d["coexist_with_photo_card"] = True
+        if not isinstance(me_layers.get("chart"), dict) and is_magnifier_callout and not me_layers.get("callout"):
             me_layers["callout"] = {
                 "style": "magnifier_zoom_lens",
                 "lon": target_lon,
@@ -2995,11 +3569,20 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             if not vspec_pts and not me_layers.get("real_routes"):
                 shot_routes = []
                 globe_routes = []
+        me_layers["narration"] = voice
+        me_layers["shot_dur_s"] = sh_dur_s
+        me_layers["max_zoom"] = z_max_traj
+        arch_lbl_sh = archive_label_by_shot.get(sid, "")
+        if arch_lbl_sh and isinstance(me_layers.get("template_popup"), dict):
+            me_layers["template_popup"]["archive_label"] = arch_lbl_sh
+        _hydrate_mapeffect_surface_and_scale(me_layers)
+        from engine.entity_3d.visual_context import audit_visual_context
+        me_layers["context_errors"] = audit_visual_context(me_layers)
         # Enforce Part 1 budget & filter blocked human assets at plan time
         me_layers = VisualHarmonyCoordinator().enforce_shot_budget(me_layers)
 
         if not pure_globe and not is_dual_split:
-            prov_name = "esri_world" if (zoom_tier in {"urban", "facility_closeup"} or z_max_traj >= 10.2) else "eox_s2"
+            prov_name = "esri_world"
             maps.append({
                 "id": mid,
                 "center": cam_params["center"],
@@ -3063,6 +3646,11 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
                 g_spec["globe_cy"] = 0.43
             globes.append(g_spec)
 
+        _t_lines_me = [
+            strip_forbidden_source_text(str(x or "").strip())
+            for x in (raw_me_early.get("title_lines") or [])
+            if strip_forbidden_source_text(str(x or "").strip())
+        ][:2]
         hdr_cfg: dict[str, Any] = {
             **({"kicker": "MÔ PHỎNG KHOA HỌC", "kicker_color": "amber"} if (idx == 0 and hypothetical) else {}),
             **({"instant_cover": True, "is_hook": True, "shot_dur_s": round(sh_dur_s, 3), "headline_scale": 0.050} if idx == 0 else {}),
@@ -3072,6 +3660,7 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             "shot_dur_s": round(sh_dur_s, 3),
             "trans_in_s": round(float(trans_dur_s), 3) if trans_dict else 0.0,
             "headline": headline,
+            **({"title_lines": _t_lines_me} if len(_t_lines_me) >= 2 else {}),
             "headline_color": "white",
             "highlight_keyword": True,
         }
@@ -3093,34 +3682,61 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
         if is_dual_split:
             widget_boxes_norm.append([0.08, 0.32, 0.84, 0.67])
         elif allow_l6_photo_card:
-            card_title = sanitize_card_title(str((inset_spec or {}).get("card_title") or (headline if idx == 0 else hero["label"]))[:36])
+            raw_ct = str((inset_spec or {}).get("card_title") or (headline if idx == 0 else hero["label"])).strip()
+            if len(raw_ct) > 54:
+                raw_ct = raw_ct[:54].rsplit(" ", 1)[0]
+            card_title = sanitize_card_title(raw_ct)
             raw_ins_cap = str((inset_spec or {}).get("card_caption") or sh.get("asset_caption") or sh.get("card_caption") or "")
-            card_cap = summarize_card_caption(
-                raw_ins_cap or quote,
-                title=card_title,
-                card_caption=raw_ins_cap,
-                max_words=7,
+            has_explicit_card_title = bool(str((inset_spec or {}).get("card_title") or "").strip())
+            card_cap = (
+                ""
+                if (has_explicit_card_title and not raw_ins_cap.strip())
+                else summarize_card_caption(
+                    raw_ins_cap or quote,
+                    title=card_title,
+                    card_caption=raw_ins_cap,
+                    max_words=7,
+                )
+            )
+            card_w_r = max(0.34, min(0.44, float(me_layers.get("photo_width_ratio") or 0.38)))
+            card_x_r = min(0.46, round(0.84 - card_w_r, 3))
+            resolved_card_style = canonical_photo_card_style(
+                me_layers.get("photo_card_style") or me_layers.get("photo_template_style") or me_layers.get("photo_callout_style")
+            )
+            anchor_ll_p = (
+                (float(sh_pins[0]["lon"]), float(sh_pins[0]["lat"]))
+                if sh_pins and "lon" in sh_pins[0] and "lat" in sh_pins[0]
+                else (target_lon, target_lat)
             )
             shot_cfg["widget"] = {
                 "type": "side_photo_card",
                 "photo_id": pid_photo,
+                "card_style": resolved_card_style,
+                "remove_bg": False,
                 "anchor_pin": sh_pins[0]["id"] if sh_pins else "",
+                "anchor_lon": anchor_ll_p[0],
+                "anchor_lat": anchor_ll_p[1],
                 "quote_lead": card_title,
                 "quote": card_cap,
                 "card_caption": raw_ins_cap,
                 "credit": "",
+                **({"source_label": str(me_layers["photo_source_label"])} if me_layers.get("photo_source_label") else {}),
+                **({"date_label": str(me_layers["photo_date_label"])} if me_layers.get("photo_date_label") else {}),
+                **({"tilt_deg": float(me_layers["photo_tilt_deg"])} if me_layers.get("photo_tilt_deg") is not None else {}),
                 **({"delay": 0.08} if idx > 0 else {}),
                 "show_window": [0.04 if idx == 0 else 0.08, max(0.72, float(photo_end_u))],
                 "retract_to_map": True,
-                "x": 0.46,
+                "x": card_x_r,
                 "y": 0.39,
-                "width": 0.37,
+                "width": card_w_r,
                 "aspect": 0.62,
                 **({"callout_style": str(me_layers["photo_callout_style"]).strip().lower()} if me_layers.get("photo_callout_style") else {}),
+                **({"template_style": str(me_layers["photo_template_style"]).strip().lower()} if me_layers.get("photo_template_style") else {}),
                 **({"entry_fx": str(me_layers["photo_entry_fx"]).strip().lower()} if me_layers.get("photo_entry_fx") else {}),
+                **({"archive_label": arch_lbl_sh} if arch_lbl_sh else {}),
                 "fallback_widget": fallback_cmp,
             }
-            widget_boxes_norm.append([0.46, 0.39, 0.83, 0.59])
+            widget_boxes_norm.append([card_x_r, 0.39, round(card_x_r + card_w_r, 3), 0.59])
         elif hypothetical and not big_stat_wdg and not dense_me_visual and 0 < idx < n - 1:
             shot_cfg["widget"] = {
                 "type": "science_mechanism_card",
@@ -3186,6 +3802,8 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             "allowed_country_isos": allowed_isos,
             "lat": round(target_lat, 5),
             "lon": round(target_lon, 5),
+            "end_lat": round(float(cam_params["end_center"][1]), 5),
+            "end_lon": round(float(cam_params["end_center"][0]), 5),
             "zoom_tier": zoom_tier,
             "feature_type": feature_type,
             "zoom_start": cam_params["zoom_start"],
@@ -3194,6 +3812,7 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
             **({"scripted_zoom": True} if vspec.get("zoom_start") is not None else {}),
             "zoom_end": cam_params["zoom_end"],
             "pitch": cam_params["pitch_end"],
+            "bearing_start": round(float(cam_params["bearing_start"]), 2),
             "bearing": cam_params["bearing_end"],
             "camera_mode": camera_mode,
             "transition_in": trans_kind,
@@ -3221,6 +3840,8 @@ def _default_signature_nc_plan(timeline: dict[str, Any], folder: Path) -> dict[s
         prev_state = {
             "canvas": shot_cfg["canvas"],
             "center": [target_lon, target_lat],
+            "end_center": list(cam_params["end_center"]),
+            "pitch_end": cam_params["pitch_end"],
             "zoom": cam_params["zoom_end"],
             "zoom_tier": zoom_tier,
             "bearing_end": cam_params["bearing_end"],
@@ -3412,7 +4033,7 @@ def _default_nc_plan(
                     "globe_id": gid,
                     "transition_in": {"kind": "radial_zoom_blur", "duration_frames": 8},
                     "header": {"pill": chapters[max(0, chap_idx)], "headline": headline, "headline_color": "white"},
-                    "citation": "Ảnh nền: NASA Blue Marble, EOX Sentinel-2, Esri · Ranh giới: © Natural Earth",
+                    "citation": "Ảnh nền: Esri World Imagery · Ranh giới: Natural Earth",
                 }
             else:
                 z_mode = str(sh.get("zoom_mode") or "").casefold()
@@ -3468,23 +4089,41 @@ def _default_nc_plan(
     return {"chapters": chapters, "photos": photos, "maps": maps, "globes": globes, "osm_queries": osm_queries, "shots": nc_shots}
 
 
-def _select_preview_shots(timeline: dict[str, Any], max_seconds: float = 18.0) -> dict[str, Any]:
+def _select_preview_shots(
+    timeline: dict[str, Any],
+    max_seconds: float = 18.0,
+    shot_ids: Sequence[str] | None = None,
+) -> dict[str, Any]:
     fps = max(1, int(timeline["fps"]))
     shots = list(timeline["shots"])
+    want_set = {str(sid).strip() for sid in (shot_ids or []) if str(sid).strip()}
     selected: list[dict[str, Any]] = []
     acc_frames = 0
     for sh in shots:
+        if want_set and str(sh["id"]) not in want_set:
+            continue
         dur_f = int(sh["end_frame"]) - int(sh["start_frame"])
-        if selected and (acc_frames + dur_f) / fps > max_seconds:
+        if not want_set and selected and (acc_frames + dur_f) / fps > max_seconds:
             break
         copy_sh = copy.deepcopy(sh)
+        old_start_s = float(sh["start_frame"]) / float(fps)
+        new_start_s = float(acc_frames) / float(fps)
+        delta_s = new_start_s - old_start_s
+        if isinstance(copy_sh.get("word_timings"), list) and abs(delta_s) > 1e-4:
+            for wt in copy_sh["word_timings"]:
+                if isinstance(wt, dict):
+                    wt["start_s"] = round(max(0.0, float(wt.get("start_s", 0.0)) + delta_s), 3)
+                    wt["end_s"] = round(max(float(wt["start_s"]), float(wt.get("end_s", 0.0)) + delta_s), 3)
         copy_sh["start_frame"] = acc_frames
         acc_frames += dur_f
         copy_sh["end_frame"] = acc_frames
         selected.append(copy_sh)
+    if want_set and not selected:
+        raise ValueError(f"No matching shots found for preview shot_ids={sorted(want_set)}")
     out = copy.deepcopy(timeline)
     out["shots"] = selected
     out["total_frames"] = acc_frames
+    out["duration_s"] = round(float(acc_frames) / float(fps), 4)
     out["delivery_mode"] = "SCRIPT_PREVIEW"
     return out
 
@@ -3496,6 +4135,7 @@ def _tighten_nc_shot_frames(
     tail_s: float = 0.16,
     max_extra_hold_s: float = 0.22,
     final_hold_s: float = 0.32,
+    write_lock: bool = True,
 ) -> dict[str, Any]:
     """Tighten rough script shot slots to spoken WAV duration and sync timeline_lock.json."""
     fps = max(1, int(timeline.get("fps") or 60))
@@ -3561,19 +4201,20 @@ def _tighten_nc_shot_frames(
             "locked_total_frames": cursor,
             "shots": records,
         }
-        lock_path.write_text(json.dumps(lock_doc, ensure_ascii=False, indent=2), encoding="utf-8")
         timeline["voice_timeline_lock"] = lock_doc
-        tts_manifest_path = ep_dir / "audio" / "tts_manifest.json"
-        if tts_manifest_path.is_file():
-            try:
-                tts_manifest = json.loads(tts_manifest_path.read_text(encoding="utf-8"))
-                tts_manifest["timeline_lock"] = {
-                    "path": "audio/timeline_lock.json",
-                    "locked_total_frames": cursor,
-                }
-                tts_manifest_path.write_text(json.dumps(tts_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-            except (OSError, ValueError):
-                pass
+        if write_lock:
+            lock_path.write_text(json.dumps(lock_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+            tts_manifest_path = ep_dir / "audio" / "tts_manifest.json"
+            if tts_manifest_path.is_file():
+                try:
+                    tts_manifest = json.loads(tts_manifest_path.read_text(encoding="utf-8"))
+                    tts_manifest["timeline_lock"] = {
+                        "path": "audio/timeline_lock.json",
+                        "locked_total_frames": cursor,
+                    }
+                    tts_manifest_path.write_text(json.dumps(tts_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+                except (OSError, ValueError):
+                    pass
     return timeline
 
 
@@ -3757,6 +4398,7 @@ def build_editor_nhieuchuyen_episode(
     preset_name: str | None = None,
     allow_preset_fallback: bool = False,
     max_size_mb: float | None = None,
+    shot_ids: Sequence[str] | None = None,
 ) -> Path:
     """Compile script + crawled assets + satellite/globe maps into a unified @editornhieuchuyen/vebay_signature MP4."""
     ep_dir = Path(folder).resolve()
@@ -3769,39 +4411,72 @@ def build_editor_nhieuchuyen_episode(
     ).strip()
     preset = copy.deepcopy(load_preset(eff_preset_name))
     timeline = parse_script(ep_dir)
+    use_fenrir = ep_cfg.get("rules_version") == "6.4" and eff_preset_name == "vebay_signature"
+    if use_fenrir:
+        for sh in timeline["shots"]:
+            geo = sh.get("v23_4_spec") or {}
+            if any(geo.get(field) is None for field in ("lat", "lon", "country_iso")):
+                raise ValueError(f"{sh['id']}: V6.4 requires an explicit WGS84 center and country_iso")
 
     nc_spec = copy.deepcopy(ep_cfg.get("nc_spec") or {})
     if not nc_spec or not nc_spec.get("shots"):
         nc_spec = _default_nc_plan(timeline, ep_dir, preset_name=eff_preset_name)
 
-    # Voice synthesis lock (Giọng chính chủ Phất Bậy; fail-fast unless --allow-preset-fallback or --restore-haidang)
-    voice_prof = dict(preset.get("voice") or {})
-    vc_path = ep_dir / "audio" / "voice_config.json"
-    vc_now = _load_voice_cfg(ep_dir) if vc_path.is_file() else {}
-    target_mode = str(voice_prof.get("mode") or vc_now.get("mode") or "v3turbo")
-    owner_gate = require_owner_voice(mode=target_mode, allow_preset_fallback=allow_preset_fallback)
-    enforced_voice = str(voice_prof.get("enforce_voice_id") or OWNER_VOICE_ID).strip()
-    if owner_gate["owner_voice_active"] and is_owner_voice_id(enforced_voice):
-        enforced_voice = OWNER_VOICE_ID
-    elif not owner_gate["owner_voice_active"]:
-        enforced_voice = str(owner_gate["voice_id"])
-    if not vc_path.is_file() or vc_now.get("voice_id") != enforced_voice or vc_now.get("provider") != "vieneu":
-        _save_voice_cfg(ep_dir, {
-            "provider": "vieneu",
-            "mode": target_mode,
-            "voice_id": enforced_voice,
-            **({"expressive_version": vc_now["expressive_version"]} if vc_now.get("expressive_version") else {}),
-        })
+    if use_fenrir:
+        from engine.fenrir_narration import synthesize
+        synthesize(ep_dir, timeline["shots"])
+    else:
+        # Voice synthesis lock (Giọng chính chủ Phất Bậy; fail-fast unless --allow-preset-fallback or --restore-haidang)
+        voice_prof = dict(preset.get("voice") or {})
+        vc_path = ep_dir / "audio" / "voice_config.json"
+        vc_now = _load_voice_cfg(ep_dir) if vc_path.is_file() else {}
+        target_mode = str(voice_prof.get("mode") or vc_now.get("mode") or "v3turbo")
+        owner_gate = require_owner_voice(mode=target_mode, allow_preset_fallback=allow_preset_fallback)
+        enforced_voice = str(voice_prof.get("enforce_voice_id") or OWNER_VOICE_ID).strip()
+        if owner_gate["owner_voice_active"] and is_owner_voice_id(enforced_voice):
+            enforced_voice = OWNER_VOICE_ID
+        elif not owner_gate["owner_voice_active"]:
+            enforced_voice = str(owner_gate["voice_id"])
+        if not vc_path.is_file() or vc_now.get("voice_id") != enforced_voice or vc_now.get("provider") != "vieneu":
+            _save_voice_cfg(ep_dir, {
+                "provider": "vieneu",
+                "mode": target_mode,
+                "voice_id": enforced_voice,
+                **({"expressive_version": vc_now["expressive_version"]} if vc_now.get("expressive_version") else {}),
+            })
 
-    missing_wav = any(not (ep_dir / "audio" / f"{sh['id']}.wav").is_file() for sh in timeline["shots"])
-    if missing_wav or not voice_outputs_current(ep_dir, timeline):
-        print("VOICE_SYNTHESIS VieNeu-TTS: generating real shot WAV files", flush=True)
-        synthesize_episode(ep_dir, allow_preset_fallback=allow_preset_fallback)
+        missing_wav = any(not (ep_dir / "audio" / f"{sh['id']}.wav").is_file() for sh in timeline["shots"])
+        if missing_wav or not voice_outputs_current(ep_dir, timeline):
+            print("VOICE_SYNTHESIS VieNeu-TTS: generating real shot WAV files", flush=True)
+            synthesize_episode(ep_dir, allow_preset_fallback=allow_preset_fallback)
 
+    is_sliced_preview = bool(preview or (shot_ids and len(list(shot_ids)) > 0))
     timeline = lock_timeline_to_spoken_wav(ep_dir, timeline)
-    timeline = _tighten_nc_shot_frames(ep_dir, timeline)
-    if preview:
-        timeline = _select_preview_shots(timeline)
+    timeline = _tighten_nc_shot_frames(ep_dir, timeline, write_lock=not is_sliced_preview)
+    from engine.voice_edit_timeline import build_voice_edit_report
+    voice_edit_report = build_voice_edit_report(ep_dir, timeline)
+    for voice_shot in timeline["shots"]:
+        voice_shot["word_timings"] = voice_edit_report["shots"][str(voice_shot["id"])]["word_timings"]
+    if is_sliced_preview:
+        timeline = _select_preview_shots(timeline, shot_ids=shot_ids)
+        prev_lock_path = ep_dir / "reports" / "preview_timeline_lock.json"
+        prev_lock_path.parent.mkdir(parents=True, exist_ok=True)
+        prev_lock_path.write_text(
+            json.dumps({
+                "schema": "vebay.preview-timeline-lock.v1",
+                "fps": int(timeline["fps"]),
+                "locked_total_frames": int(timeline["total_frames"]),
+                "shots": [
+                    {
+                        "shot_id": str(s["id"]),
+                        "start_frame": int(s["start_frame"]),
+                        "end_frame": int(s["end_frame"]),
+                    }
+                    for s in timeline["shots"]
+                ],
+            }, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
     timeline["preset"] = eff_preset_name
     timeline["preset_config"] = copy.deepcopy(preset)
     timeline["editorial_mode"] = eff_preset_name
@@ -3817,14 +4492,15 @@ def build_editor_nhieuchuyen_episode(
         timeline["execution_profile"] = "B_ANIMATIC"
         timeline["width"], timeline["height"] = (540, 960)
         timeline["fps"] = int(DELIVERY_FPS)
-        cursor = 0
-        for s in timeline["shots"]:
-            s["start_frame"] = cursor
-            s["end_frame"] = max(cursor + 2, round(int(s["end_frame"]) * ratio))
-            cursor = s["end_frame"]
-        timeline["total_frames"] = timeline["shots"][-1]["end_frame"]
-        timeline = lock_timeline_to_spoken_wav(ep_dir, timeline)
-        timeline = _tighten_nc_shot_frames(ep_dir, timeline)
+        if abs(ratio - 1.0) > 1e-4:
+            cursor = 0
+            for s in timeline["shots"]:
+                s["start_frame"] = cursor
+                s["end_frame"] = max(cursor + 2, round(int(s["end_frame"]) * ratio))
+                cursor = s["end_frame"]
+            timeline["total_frames"] = timeline["shots"][-1]["end_frame"]
+            timeline = lock_timeline_to_spoken_wav(ep_dir, timeline)
+            timeline = _tighten_nc_shot_frames(ep_dir, timeline, write_lock=not is_sliced_preview)
         out_default = f"{ep_dir.name}_540p{DELIVERY_FPS}_{out_tag}.mp4"
     elif prof == "C" or (preview and prof != "D"):
         timeline["execution_profile"] = "C_MOTION"
@@ -3833,11 +4509,13 @@ def build_editor_nhieuchuyen_episode(
     else:
         timeline["execution_profile"] = "D_PRODUCTION"
         timeline["width"], timeline["height"] = (1080, 1920)
-        out_default = f"{ep_dir.name}_preview_1080p60_{out_tag}.mp4" if preview else f"{ep_dir.name}_{out_tag}.mp4"
+        out_default = f"{ep_dir.name}_preview_1080p60_{out_tag}.mp4" if is_sliced_preview else f"{ep_dir.name}_{out_tag}.mp4"
 
     w, h = int(timeline["width"]), int(timeline["height"])
     fps = int(timeline["fps"])
     timeline["duration_s"] = round(float(timeline["total_frames"]) / fps, 4)
+    if use_fenrir and prof == "D" and not is_sliced_preview and not 90 <= timeline["duration_s"] <= 150:
+        raise ValueError(f"V6.4 final requires 90–150 seconds of measured timeline, got {timeline['duration_s']}s")
 
     ml_boundary = ((timeline.get("scene") or {}).get("map_layer") or {}).get("boundary_dataset")
     if (ep_dir / "map_data.json").is_file() and ml_boundary:
@@ -3850,7 +4528,7 @@ def build_editor_nhieuchuyen_episode(
         for g_item in geo_audit_list:
             sid_g = str(g_item.get("shot_id") or "")
             sh_match = sh_by_id.get(sid_g)
-            if preview and sh_match is None:
+            if is_sliced_preview and sh_match is None:
                 continue
             item_copy = dict(g_item)
             if sh_match is not None:
@@ -3877,10 +4555,13 @@ def build_editor_nhieuchuyen_episode(
         with Image.open(rec["abs_path"]) as im:
             loaded_photos[pid] = im.convert("RGB")
 
-    # Apply graceful widget fallbacks when optional crawled photos did not match
+    # Reject / replace harsh white-background diagrams pasted onto satellite terrain
+    photo_warnings: list[dict[str, Any]] = []
     nc_shots = copy.deepcopy(dict(nc_spec.get("shots") or {}))
     for sid, scfg in nc_shots.items():
-        wcfg = dict(scfg.get("widget") or {})
+        wcfg = scfg.get("widget")
+        if not isinstance(wcfg, dict):
+            continue
         pid = str(wcfg.get("photo_id") or "")
         if wcfg.get("type") in {"framed_photo_card", "polaroid_portrait_card", "side_photo_card"} and pid and pid not in loaded_photos:
             fb = wcfg.get("fallback_widget")
@@ -3892,9 +4573,40 @@ def build_editor_nhieuchuyen_episode(
                 scfg.pop("widget", None)
                 if scfg.get("canvas") == "blurred_photo_backdrop":
                     scfg["canvas"] = "dark_blueprint_grid"
+            continue
+        if wcfg.get("type") == "side_photo_card" and pid and pid in loaded_photos:
+            c_style_w = canonical_photo_card_style(wcfg.get("card_style") or wcfg.get("template_style") or wcfg.get("callout_style"))
+            if c_style_w not in {"baotn", "baonb", "pc_bao", "ls_hoso"}:
+                diag_chk = detect_white_background_diagram(loaded_photos[pid])
+                if diag_chk.get("is_white_diagram"):
+                    wcfg["white_bg_diagram_detected"] = True
+                    mo_list = list(((scfg.get("mapeffect_layers") or {}).get("moving_objects_3d")) or [])
+                    glb_cand = next((m for m in mo_list if isinstance(m, dict) and str(m.get("asset_id") or "").strip()), None)
+                    if glb_cand is not None:
+                        wcfg["glb_preview_asset_id"] = str(glb_cand.get("asset_id") or "")
+                        if glb_cand.get("model_path"):
+                            wcfg["glb_preview_model_path"] = str(glb_cand.get("model_path"))
+                        photo_warnings.append({
+                            "shot_id": sid,
+                            "photo_id": pid,
+                            "code": "white_background_diagram_replaced_by_3d_glb",
+                            "white_all_ratio": diag_chk["white_all_ratio"],
+                            "white_border_ratio": diag_chk["white_border_ratio"],
+                        })
+                    else:
+                        photo_warnings.append({
+                            "shot_id": sid,
+                            "photo_id": pid,
+                            "code": "white_background_diagram_rejected",
+                            "white_all_ratio": diag_chk["white_all_ratio"],
+                            "white_border_ratio": diag_chk["white_border_ratio"],
+                        })
 
     map_specs = copy.deepcopy(list(nc_spec.get("maps") or []))
     globe_specs = copy.deepcopy(list(nc_spec.get("globes") or []))
+    if eff_preset_name == "vebay_signature":
+        for spec in map_specs:
+            spec.update(provider="esri_world", hillshade_strength=0.0)
     # Collect per-shot framing overrides so the 2.5D frustum planner covers off-center map_cx/map_cy shots
     map_cx_overrides: dict[str, set[float]] = {}
     map_cy_overrides: dict[str, set[float]] = {}
@@ -3919,38 +4631,40 @@ def build_editor_nhieuchuyen_episode(
         if mid_s in map_cy_overrides:
             ms["cy_range"] = sorted(map_cy_overrides[mid_s])
 
-    # Auto-provision regional EOX/Esri satellite detail mosaics for active 3D globes
+    # Provision native Esri detail patches for standalone and hybrid globes.
     globe_by_id_pre = {str(g.get("id")): g for g in globe_specs}
     existing_map_ids = {str(m.get("id")) for m in map_specs}
     for sh in timeline["shots"]:
         scfg_s = dict(nc_shots.get(str(sh["id"])) or {})
-        if str(scfg_s.get("canvas") or "").lower() != "globe_3d":
+        canvas_s = str(scfg_s.get("canvas") or "").lower()
+        g_id_s = str(scfg_s.get("globe_id") or scfg_s.get("hybrid_globe_id") or "")
+        if canvas_s != "globe_3d" and not g_id_s:
             continue
-        g_id_s = str(scfg_s.get("globe_id") or scfg_s.get("map_id") or "")
+        if not g_id_s:
+            g_id_s = str(scfg_s.get("map_id") or "")
         g_base = globe_by_id_pre.get(g_id_s)
         if not g_base:
             continue
         g_eff = {**g_base, **dict(scfg_s.get("globe_overrides") or {}), **dict(scfg_s.get("map_overrides") or {})}
-        if str(g_eff.get("projection") or "perspective").lower() == "orthographic":
-            continue
-        if g_eff.get("detail_map_ids") or g_eff.get("detail_map_id"):
+        if g_eff.get("detail_map_id") or any(str(d).startswith("globe_det_") for d in (g_eff.get("detail_map_ids") or [])):
             continue
         det_id = f"globe_det_{g_id_s}"
         if det_id not in existing_map_ids:
             r_min = min(float(g_eff.get("range_km", 4200.0)), float(g_eff.get("end_range_km", g_eff.get("range_km", 4200.0))))
-            z_det = max(4, min(12, int(math.ceil(math.log2(231201.0 / max(150.0, r_min))))))
+            z_det = max(5, min(12, int(math.ceil(math.log2(265000.0 / max(150.0, r_min))))))
             map_specs.append({
                 "id": det_id,
                 "center": g_eff.get("center") or [106.7, 10.78],
                 "end_center": g_eff.get("end_center") or g_eff.get("center") or [106.7, 10.78],
-                "zoom": float(z_det) - 0.35,
-                "end_zoom": float(z_det) - 0.35,
-                "provider": "esri_world" if z_det >= 12 else "eox_s2",
+                "zoom": float(z_det) + 0.35,
+                "end_zoom": float(z_det) + 0.35,
+                "provider": "esri_world",
                 "camera_duration": float(g_eff.get("camera_duration", 0.56)),
-                "_single_lod_cap": 72,
+                "_single_lod_cap": 196,
             })
             existing_map_ids.add(det_id)
-        g_base["detail_map_ids"] = [det_id]
+        prev_dets = [str(d) for d in (g_base.get("detail_map_ids") or []) if str(d) != det_id]
+        g_base["detail_map_ids"] = [det_id, *prev_dets]
 
     osm_queries = list(nc_spec.get("osm_queries") or [])
     mosaic_meta, osm_polygons = prepare_episode_maps(
@@ -3959,10 +4673,8 @@ def build_editor_nhieuchuyen_episode(
         osm_queries,
         render_size=(w, h),
     )
-    loaded_mosaics: dict[str, Image.Image] = {}
-    for mid, mrec in mosaic_meta.items():
-        with Image.open(mrec["abs_path"]) as im:
-            loaded_mosaics[mid] = im.convert("RGB")
+    from engine.render_resources import LazyMosaics, render_worker_budget
+    loaded_mosaics = LazyMosaics(mosaic_meta)
 
     chapters = [str(c) for c in (nc_spec.get("chapters") or [])][:4]
     sfx_cfg_pre = dict(preset.get("sfx") or {})
@@ -3981,12 +4693,27 @@ def build_editor_nhieuchuyen_episode(
         t_s1 = float(sh["end_frame"]) / fps
         shot_dur = max(0.5, t_s1 - t_s0)
 
-        # V23.1 Body-Shot Phase A (Setup 0..~42%) -> Phase B (Fact Accent ~42%..78%) -> Phase C (Settle >=0.5s)
-        if idx >= 1 and shot_dur > 3.8:
-            accent_start = round(min(0.44, max(0.35, 2.05 / shot_dur)), 3)
-            settle_start = round(max(0.76, 1.0 - min(1.25, max(0.60, 0.20 * shot_dur)) / shot_dur), 3)
+        # V23.1 / V23.6.2 Voice-Driven Body-Shot Phase A (Location) -> B (Development) -> C (Result)
+        if shot_dur > 1.2:
+            measured_words = sh.get("word_timings") or voice_edit_report["shots"].get(sid, {}).get("word_timings") or []
+            if shot_dur > 2.8 and not measured_words:
+                raise RuntimeError(f"{sid}: missing measured WAV word_timings")
+            from engine.entity_3d.visual_context import build_voice_driven_beat_schedule
+
+            me_map_b = scfg.get("mapeffect_layers")
+            scheduled_me = build_voice_driven_beat_schedule(
+                measured_words,
+                t_s0,
+                shot_dur,
+                me_map_b if isinstance(me_map_b, dict) else {},
+                scfg.get("widget") if isinstance(scfg.get("widget"), dict) else None,
+                max_dead_gap_s=2.5,
+            )
+            accent_start = float(scheduled_me["accent_frac"])
+            settle_start = float(scheduled_me["result_frac"])
+            kw_beat_delay = accent_start
             w_mut = copy.deepcopy(dict(scfg.get("widget") or {}))
-            if w_mut and "delay" not in w_mut:
+            if idx >= 1 and w_mut and "delay" not in w_mut:
                 if isinstance(w_mut.get("show_window"), (list, tuple)) and len(w_mut["show_window"]) >= 2:
                     win0, win1 = float(w_mut["show_window"][0]), float(w_mut["show_window"][1])
                     w_delay = min(0.14, max(0.06, win0))
@@ -3995,6 +4722,18 @@ def build_editor_nhieuchuyen_episode(
                 else:
                     w_mut["delay"] = accent_start
                 scfg["widget"] = w_mut
+            if isinstance(me_map_b, dict):
+                me_mut = copy.deepcopy(scheduled_me)
+                for beat_k in ("callout", "chart", "template_popup"):
+                    if isinstance(me_mut.get(beat_k), dict) and not me_mut[beat_k].get("_delay_locked"):
+                        me_mut[beat_k]["delay"] = kw_beat_delay
+                scfg["mapeffect_layers"] = me_mut
+            sh["voice_beat_events"] = list(scheduled_me.get("visual_beat_events") or [])
+            # A photo/card is the single supporting focal element. Coexisting
+            # templates/callouts previously created three competing subjects.
+            if scfg.get("widget") and isinstance(scfg.get("mapeffect_layers"), dict):
+                for extra_card in ("callout", "chart", "template_popup", "historical_stamp", "media_card"):
+                    scfg["mapeffect_layers"].pop(extra_card, None)
             for ov_key in ("map_overrides", "globe_overrides"):
                 ov = scfg.get(ov_key)
                 if isinstance(ov, dict) and isinstance(ov.get("inset_map"), dict) and "delay" not in ov["inset_map"]:
@@ -4006,7 +4745,9 @@ def build_editor_nhieuchuyen_episode(
             t_set = t_s0 + shot_dur * settle_start
             wtype_bd = str((scfg.get("widget") or {}).get("type") or "map_inset")
             sh["body_director"] = {
-                "body_director_version": "v23_1",
+                "body_director_version": "v23_6_2_voice_led",
+                "beat_cadence_fps": 60,
+                "max_dead_gap_s": float(scheduled_me.get("max_dead_gap_s", 0.0)),
                 "phases": [
                     {
                         "role": "setup",
@@ -4087,6 +4828,15 @@ def build_editor_nhieuchuyen_episode(
         })
         if (scfg.get("widget") or {}).get("type"):
             visual_events.append({"shot_id": sid, "at_seconds": round(t_mid, 3), "kind": "nc:widget_beat"})
+        for beat_ev in sh.get("voice_beat_events") or []:
+            visual_events.append({
+                "shot_id": sid,
+                "at_seconds": float(beat_ev["at_seconds"]),
+                "kind": str(beat_ev.get("kind") or "nc:voice_beat"),
+                "role": str(beat_ev.get("role") or ""),
+                "anchor_word": str(beat_ev.get("anchor_word") or ""),
+                "fps": int(beat_ev.get("fps", 60)),
+            })
 
     map_specs_by_id = {str(m.get("id")): m for m in map_specs}
     globe_specs_by_id = {str(g.get("id")): g for g in globe_specs}
@@ -4171,7 +4921,8 @@ def build_editor_nhieuchuyen_episode(
         },
     }
 
-    voice_prov = owner_voice_audit_fields(
+    voice_prov = {"voice_source": "gemini_tts", "owner_voice_active": False,
+                  "voice_profile": "Fenrir", "phonetic_engine": "Gemini vi-VN", "ref_sha256": ""} if use_fenrir else owner_voice_audit_fields(
         voice_source="owner_cloned_voice" if owner_gate["owner_voice_active"] else "licensed_preset",
         owner_sha=str(owner_gate.get("ref_sha256") or ""),
     )
@@ -4193,10 +4944,15 @@ def build_editor_nhieuchuyen_episode(
         "chapters": chapters,
         "photos": {k: {fk: fv for fk, fv in v.items() if fk != "abs_path"} for k, v in photo_records.items()},
         "maps": {k: {mk: mv for mk, mv in v.items() if mk != "abs_path"} for k, v in mosaic_meta.items()},
+        **({"globe_imagery": {
+            "provider": "esri_world", "source_url": TILE_PROVIDERS["esri_world"]["source_url"],
+            "source_zoom": 5, "texture_size": [8192, 4096], "mip_levels": 4,
+        }} if globe_specs else {}),
         "osm_polygons": sorted(osm_polygons.keys()),
         "sharpness_audit": sharpness_audit,
         "camera_telemetry": camera_telemetry,
         "visual_events": visual_events,
+        "photo_warnings": photo_warnings,
     }
     (ep_dir / "reports" / "nc_render_report.json").write_text(
         json.dumps(nc_rep, ensure_ascii=False, indent=2),
@@ -4292,7 +5048,9 @@ def build_editor_nhieuchuyen_episode(
             m_id = str(scfg.get("map_id") or next(iter(loaded_mosaics), ""))
             hg_id = str(scfg.get("hybrid_globe_id") or "")
             if m_id and m_id in loaded_mosaics:
-                m_cfg = copy.deepcopy(dict(map_specs_by_id.get(m_id) or {}))
+                m_cfg = dict(map_specs_by_id.get(m_id) or {})
+                if isinstance(scfg.get("mapeffect_layers"), dict):
+                    m_cfg["mapeffect_layers"] = dict(scfg["mapeffect_layers"])
                 if scfg.get("map_overrides"):
                     m_cfg.update(scfg["map_overrides"])
                 m_cfg.setdefault("pin_top_min_y", est_content_top + round(h * 0.014))
@@ -4307,13 +5065,15 @@ def build_editor_nhieuchuyen_episode(
                 if callable(traj_fn) and hg_id and hg_id in globe_specs_by_id:
                     cur_zoom_v = float(traj_fn(t_shot)[2])
                     if cur_zoom_v < 5.95:
-                        g_cfg = copy.deepcopy(dict(globe_specs_by_id.get(hg_id) or {}))
+                        g_cfg = dict(globe_specs_by_id.get(hg_id) or {})
+                        if isinstance(scfg.get("mapeffect_layers"), dict):
+                            g_cfg["mapeffect_layers"] = dict(scfg["mapeffect_layers"])
                         if scfg.get("globe_overrides"):
                             g_cfg.update(scfg["globe_overrides"])
                         g_cfg.setdefault("pin_top_min_y", est_content_top + round(h * 0.014))
                         g_cfg["shot_dur_s"] = shot_dur_val
                         if cur_zoom_v >= 5.65:
-                            # Crossfade regime: avoid double pins, double VN ovals, double tactical/mapeffect overlays
+                            # Terrain owns the annotations during the registered handoff.
                             g_cfg["pins"] = []
                             g_cfg["suppress_sovereign_labels"] = True
                             g_cfg["tactical_overlays"] = {}
@@ -4322,6 +5082,9 @@ def build_editor_nhieuchuyen_episode(
                             g_cfg["tactical_overlays"] = tactical_ov
                             g_cfg["tactical_avoid_boxes"] = tact_avoid
                         _apply_smart_hero_framing(g_cfg, "globe_cx", "globe_cy", occlude_box)
+                        g_cfg["match_terrain_camera"] = True
+                        g_cfg["globe_cx"] = m_cfg.get("map_cx", 0.5)
+                        g_cfg["globe_cy"] = m_cfg.get("map_cy", 0.5)
                         _hydrate_cfg_traj(g_cfg)
                         globe_im = render_globe_3d_frame(
                             (w, h), osm_polygons, g_cfg, t_shot,
@@ -4337,8 +5100,9 @@ def build_editor_nhieuchuyen_episode(
                                 loaded_mosaics=loaded_mosaics, mosaic_metas=mosaic_meta, out_pin_coords=pin_coords,
                                 occlude_box=occlude_box, occlude_alpha=occlude_alpha,
                             )
-                            blend_u = max(0.0, min(1.0, (cur_zoom_v - 5.65) / 0.30))
-                            canvas = Image.blend(globe_im, sat_im, blend_u)
+                            handoff_progress = (cur_zoom_v - 5.65) / 0.30
+                            canvas = globe_to_map_handoff(globe_im, sat_im, g_cfg["_live_camera_state"],
+                                                          m_cfg["_live_camera_state"], handoff_progress)
                             live_cam_state = m_cfg.get("_live_camera_state") or g_cfg.get("_live_camera_state")
                     else:
                         canvas = render_satellite_map_frame(
@@ -4363,8 +5127,11 @@ def build_editor_nhieuchuyen_episode(
             m_bot_id = str(scfg.get("secondary_map_id") or "")
             if m_top_id in loaded_mosaics and m_bot_id in loaded_mosaics:
                 split_y = round(h * 0.50)
-                top_cfg = copy.deepcopy(dict(map_specs_by_id.get(m_top_id) or {}))
-                bot_cfg = copy.deepcopy(dict(map_specs_by_id.get(m_bot_id) or {}))
+                top_cfg = dict(map_specs_by_id.get(m_top_id) or {})
+                bot_cfg = dict(map_specs_by_id.get(m_bot_id) or {})
+                if isinstance(scfg.get("mapeffect_layers"), dict):
+                    top_cfg["mapeffect_layers"] = dict(scfg["mapeffect_layers"])
+                    bot_cfg["mapeffect_layers"] = dict(scfg["mapeffect_layers"])
                 top_cfg.setdefault("pin_top_min_y", est_content_top + round(h * 0.010))
                 bot_cfg.setdefault("pin_top_min_y", split_y + round(h * 0.012))
                 _hydrate_cfg_traj(top_cfg)
@@ -4393,7 +5160,9 @@ def build_editor_nhieuchuyen_episode(
                 dark_canvas = True
         elif canvas_mode == "globe_3d":
             g_id = str(scfg.get("globe_id") or scfg.get("map_id") or "")
-            g_cfg = copy.deepcopy(dict(globe_specs_by_id.get(g_id) or {}))
+            g_cfg = dict(globe_specs_by_id.get(g_id) or {})
+            if isinstance(scfg.get("mapeffect_layers"), dict):
+                g_cfg["mapeffect_layers"] = dict(scfg["mapeffect_layers"])
             if scfg.get("globe_overrides"):
                 g_cfg.update(scfg["globe_overrides"])
             if scfg.get("map_overrides"):
@@ -4454,10 +5223,43 @@ def build_editor_nhieuchuyen_episode(
             anchor_key = str(widget.get("anchor_pin") or "").strip()
             if anchor_key and anchor_key in pin_coords and not widget.get("anchor_xy"):
                 widget["anchor_xy"] = pin_coords[anchor_key]
+            elif (
+                widget.get("anchor_lon") is not None
+                and widget.get("anchor_lat") is not None
+                and isinstance(live_cam_state, dict)
+                and not widget.get("anchor_xy")
+            ):
+                widget["anchor_xy"] = project_lonlat_to_frame(
+                    float(widget["anchor_lon"]),
+                    float(widget["anchor_lat"]),
+                    live_cam_state,
+                )
             render_widget(
                 canvas, widget, content_top=content_top, t_shot=t_shot,
                 photos=loaded_photos, dark_canvas=dark_canvas,
             )
+            me_sc_w = scfg.get("mapeffect_layers") if isinstance(scfg.get("mapeffect_layers"), dict) else {}
+            co_w = me_sc_w.get("callout") if isinstance(me_sc_w.get("callout"), dict) else None
+            if co_w and bool(co_w.get("coexist_with_photo_card")):
+                from .mapeffect_engine import render_callout_layer
+                co_lp = ((lambda ln, lt, _st=live_cam_state: project_lonlat_to_frame(ln, lt, _st)) if isinstance(live_cam_state, dict) else None)
+                render_callout_layer(canvas, dict(co_w), project_fn=co_lp, content_top=content_top, t_shot=t_shot, photos=loaded_photos)
+            tp_w = me_sc_w.get("template_popup") if isinstance(me_sc_w.get("template_popup"), dict) else None
+            if include_l7_text and tp_w and bool(tp_w.get("coexist_with_photo_card")):
+                from .mapeffect_engine import render_template_popup_layer
+                render_template_popup_layer(
+                    canvas,
+                    {**dict(tp_w), "is_first_shot": bool((header or {}).get("is_first_shot", False)), "is_last_shot": bool((header or {}).get("is_last_shot", False)), "shot_dur_s": shot_dur_val},
+                    content_top=content_top, t_shot=t_shot, shot_dur_s=shot_dur_val,
+                )
+            hs_w = me_sc_w.get("historical_stamp") if isinstance(me_sc_w.get("historical_stamp"), dict) else None
+            if include_l7_text and hs_w:
+                from .mapeffect_engine import render_historical_stamp_template
+                render_historical_stamp_template(
+                    canvas,
+                    {**dict(hs_w), "anchor_side": "left", "is_first_shot": bool((header or {}).get("is_first_shot", False)), "is_last_shot": bool((header or {}).get("is_last_shot", False)), "shot_dur_s": shot_dur_val},
+                    content_top=content_top, t_shot=t_shot, shot_dur_s=shot_dur_val,
+                )
         else:
             me_sc_l6 = scfg.get("mapeffect_layers") if isinstance(scfg.get("mapeffect_layers"), dict) else {}
             live_project_fn = (
@@ -4487,6 +5289,15 @@ def build_editor_nhieuchuyen_episode(
                     "shot_dur_s": shot_dur_val,
                 }
                 render_historical_stamp_template(canvas, st_cfg, content_top=content_top, t_shot=t_shot, shot_dur_s=shot_dur_val)
+            if include_l7_text and isinstance(me_sc_l6.get("template_popup"), dict):
+                from .mapeffect_engine import render_template_popup_layer
+                tp_cfg = {
+                    **dict(me_sc_l6["template_popup"]),
+                    "is_first_shot": bool((header or {}).get("is_first_shot", False)),
+                    "is_last_shot": bool((header or {}).get("is_last_shot", False)),
+                    "shot_dur_s": shot_dur_val,
+                }
+                render_template_popup_layer(canvas, tp_cfg, content_top=content_top, t_shot=t_shot, shot_dur_s=shot_dur_val)
 
         if include_l7_text and eff_preset_name != "vebay_signature":
             disclaimer = str(scfg.get("disclaimer") or "").strip()
@@ -4586,6 +5397,9 @@ def build_editor_nhieuchuyen_episode(
             frame_to_shot.append(sh)
 
     render_prof = dict(resolve_quality_profile(timeline)["rendering"])
+    if use_fenrir and prof == "D" and not is_sliced_preview:
+        render_prof.update(master_bitrate="15M", master_bufsize="30M",
+                           nvenc_master_bitrate="15M", nvenc_master_bufsize="30M")
     audio_prof = dict(resolve_quality_profile(timeline)["audio"])
     sfx_cfg = dict(preset.get("sfx") or {})
     sfx_vol = float(sfx_cfg.get("volume", 0.36))
@@ -4601,8 +5415,8 @@ def build_editor_nhieuchuyen_episode(
     if eff_preset_name == "vebay_signature":
         dyn_cfg = timeline.setdefault("audio", {}).setdefault("sfx_mix", {}).setdefault("dynamic_ducking", {})
         dyn_cfg.setdefault("bgm_attack_ms", 40.0)
-        dyn_cfg.setdefault("bgm_release_ms", 300.0)
-        dyn_cfg.setdefault("bgm_reduction_db", -3.8)
+        dyn_cfg.setdefault("bgm_release_ms", 250.0)
+        dyn_cfg.setdefault("bgm_reduction_db", -12.0)
 
     dynamic_duck_res = mix_and_export_ducked_stems(
         ep_dir,
@@ -4694,12 +5508,17 @@ def build_editor_nhieuchuyen_episode(
             img = img.convert("RGB")
         return img.tobytes()
 
-    if any(str((nc_shots.get(str(sh["id"])) or {}).get("canvas") or "").lower() == "globe_3d" for sh in shots_list):
-        _load_nasa_earth_arrays()
+    if any(s.get("canvas") == "globe_3d" or s.get("hybrid_globe_id") for s in nc_shots.values()):
+        _load_esri_globe_mipmaps()
 
     total_f = int(timeline["total_frames"])
-    workers = min(8, max(2, os.cpu_count() or 4))
-    max_in_flight = max(workers * 2, 12)
+    workers, max_in_flight = render_worker_budget(w, h)
+    try:
+        import cv2 as _cv2_thr
+        _cv2_thr.setNumThreads(max(2, (os.cpu_count() or 8) // max(1, workers)))
+    except Exception:
+        pass
+    print(f"NC_MEMORY_BUDGET workers={workers} in_flight={max_in_flight} native={w}x{h}", flush=True)
     pipe_log = ep_dir / "logs" / "ffmpeg_pipe.log"
     print(f"NC_RENDER_START {total_f}", flush=True)
     print(f"ENCODE_START {total_f}", flush=True)

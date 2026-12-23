@@ -12,7 +12,8 @@ from typing import Any, Callable
 from PIL import Image, ImageDraw
 
 from ..map_tiles_and_osm import _chaikin_smooth, _sample_polyline_slice
-from ..tokens import ROOT, clamp01, clip_to_safe_rect, resolve_color, safe_rect, slerp_lonlat, smoothstep
+from ..tokens import ROOT, clamp01, clip_to_safe_rect, resolve_color, safe_rect, slerp_lonlat, smoothstep, get_font
+from engine.entity_3d.visual_context import geo_at_screen_progress, validate_route_context, ROUTE_STYLES, bank_for_turn
 
 ROUTE_CACHE_DIR = ROOT / "cache" / "mapeffect_routes"
 
@@ -83,6 +84,36 @@ def _smooth_fallback_spline(
     return [[round(p[0], 5), round(p[1], 5)] for p in smoothed]
 
 
+def _decimate_geo_polyline(pts: list[list[float]] | list[tuple[float, float]], max_points: int = 360) -> list[list[float]]:
+    """Reduce oversized road polylines (e.g. 60k OSRM overview=full points) while keeping bends & endpoints exact."""
+    n = len(pts)
+    cap = max(8, int(max_points))
+    if n <= cap:
+        return [[round(float(p[0]), 5), round(float(p[1]), 5)] for p in pts]
+    # Fast initial stride down to <= cap*4 before iterative Visvalingam-style corner pruning
+    pre_cap = cap * 4
+    if n > pre_cap:
+        idxs = sorted({0, n - 1, *[round(k * (n - 1) / (pre_cap - 1)) for k in range(pre_cap)]})
+        work = [(float(pts[i][0]), float(pts[i][1])) for i in idxs]
+    else:
+        work = [(float(p[0]), float(p[1])) for p in pts]
+    # Keep top `cap` points by turning deviation score while preserving endpoints
+    while len(work) > cap:
+        m = len(work)
+        scores: list[tuple[float, int]] = []
+        for i in range(1, m - 1):
+            ax, ay = work[i - 1]
+            bx, by = work[i]
+            cx, cy = work[i + 1]
+            area = abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay))
+            scores.append((area, i))
+        scores.sort(key=lambda item: item[0])
+        drop_cnt = min(len(scores), max(1, (m - cap + 1) // 2 if (m - cap) > 64 else (m - cap)))
+        drop_set = {scores[k][1] for k in range(drop_cnt)}
+        work = [pt for idx_w, pt in enumerate(work) if idx_w not in drop_set]
+    return [[round(p[0], 5), round(p[1], 5)] for p in work]
+
+
 def _query_osrm_route(
     coords: list[tuple[float, float]],
     profile: str,
@@ -100,7 +131,7 @@ def _query_osrm_route(
             geom = routes[0].get("geometry") or {}
             pts = geom.get("coordinates") or []
             if len(pts) >= 2:
-                return [[round(float(p[0]), 5), round(float(p[1]), 5)] for p in pts]
+                return _decimate_geo_polyline(pts, max_points=360)
     except (OSError, ValueError, urllib.error.URLError, TimeoutError):
         return None
     return None
@@ -149,7 +180,7 @@ def solve_real_route(
             try:
                 cached = json.loads(cache_p.read_text(encoding="utf-8"))
                 if isinstance(cached, dict) and len(cached.get("points") or []) >= 2:
-                    pts = cached["points"]
+                    pts = _decimate_geo_polyline(cached["points"], max_points=360)
                     source = "osrm_cache"
             except (OSError, ValueError):
                 pts = []
@@ -166,7 +197,7 @@ def solve_real_route(
             pts = _smooth_fallback_spline(s_ll, e_ll, waypoints=wp_clean, curvature=0.12)
             source = "offline_road_spline"
 
-    return {
+    out: dict[str, Any] = {
         "mode": eff_mode,
         "source": source,
         "points": pts,
@@ -178,6 +209,10 @@ def solve_real_route(
         "white_core": True,
         "glow": True,
     }
+    if source in {"osrm_cache", "osrm_live_cached"}:
+        out["route_source"] = f"osrm:{meta['osrm_profile']}"
+        out["surface_verified"] = True
+    return out
 
 
 def sample_route_pose(
@@ -189,17 +224,19 @@ def sample_route_pose(
 ) -> tuple[list[tuple[float, float]], tuple[float, float], tuple[float, float], float]:
     """Return (drawn_screen_pts, head_lonlat, head_screen_xy, heading_rad) at normalized progress_u in [0, 1]."""
     geo_pts = [(float(p[0]), float(p[1])) for p in (points or []) if len(p) >= 2]
-    if visible_fn is not None:
-        geo_pts = [p for p in geo_pts if visible_fn(p[0], p[1])]
+    if visible_fn is not None and not all(visible_fn(*p) for p in geo_pts):
+        # Never join disjoint visible parts across the hidden side of a globe.
+        return [], (0.0, 0.0), (0.0, 0.0), 0.0
     if len(geo_pts) < 2:
         fallback_ll = geo_pts[0] if geo_pts else (0.0, 0.0)
         return [], fallback_ll, project_fn(*fallback_ll), 0.0
 
     u = clamp01(progress_u)
     spts = [project_fn(ln, lt) for ln, lt in geo_pts]
-    drawn, head_xy, head_ang = _sample_polyline_slice(spts, 0.0, max(0.02, u))
-    g_idx = min(len(geo_pts) - 1, max(0, round(u * (len(geo_pts) - 1))))
-    return drawn, geo_pts[g_idx], head_xy, head_ang
+    drawn, head_xy, _ = _sample_polyline_slice(spts, 0.0, u)
+    from .moving_objects_3d import evaluate_polyline_screen_pose
+    sx, sy, heading = evaluate_polyline_screen_pose(spts, u)
+    return drawn, geo_at_screen_progress(geo_pts, spts, u), (sx, sy), math.radians(heading)
 
 
 def render_real_route_layer(
@@ -222,6 +259,10 @@ def render_real_route_layer(
     for rspec in routes_cfg:
         if not isinstance(rspec, dict):
             continue
+        if validate_route_context(rspec):
+            continue
+        style = ROUTE_STYLES.get(rspec.get("semantic"), {})
+        rspec = {**rspec, **style}
         pts = rspec.get("points") or []
         if len(pts) < 2 and rspec.get("from") and rspec.get("to"):
             solved = solve_real_route(
@@ -237,6 +278,8 @@ def render_real_route_layer(
             pts = solved["points"]
         if len(pts) < 2:
             continue
+        if len(pts) > 420:
+            pts = _decimate_geo_polyline(pts, max_points=360)
         delay = float(rspec.get("delay", 0.05))
         draw_dur = max(0.08, float(rspec.get("draw_duration", 0.58)))
         start_p = float(rspec.get("start_progress", 0.04))
@@ -244,9 +287,31 @@ def render_real_route_layer(
         if prog <= 0.01:
             continue
 
-        drawn, head_ll, head_xy, head_ang = sample_route_pose(pts, prog, project_fn, visible_fn=visible_fn)
-        if len(drawn) < 2:
+        # Single-pass projection (instead of 3x sample_route_pose calls per frame)
+        geo_pts = [(float(p[0]), float(p[1])) for p in pts if len(p) >= 2]
+        if visible_fn is not None and not all(visible_fn(*p) for p in geo_pts):
             continue
+        if len(geo_pts) < 2:
+            continue
+        spts = [project_fn(ln, lt) for ln, lt in geo_pts]
+        drawn_raw, _, _ = _sample_polyline_slice(spts, 0.0, prog)
+        if len(drawn_raw) < 2:
+            continue
+        from .moving_objects_3d import evaluate_polyline_screen_pose
+        sx_h, sy_h, hd_deg = evaluate_polyline_screen_pose(spts, prog)
+        head_ll = geo_at_screen_progress(geo_pts, spts, prog)
+        head_xy = (sx_h, sy_h)
+        head_ang = math.radians(hd_deg)
+        dt = .02
+        hb_deg = evaluate_polyline_screen_pose(spts, max(0.0, prog - dt))[2]
+        ha_deg = evaluate_polyline_screen_pose(spts, min(1.0, prog + dt))[2]
+
+        # Skip sub-pixel (<1.5 px) segments before expensive PIL joint="curve"
+        drawn = [drawn_raw[0]]
+        for pt_d in drawn_raw[1:-1]:
+            if math.hypot(pt_d[0] - drawn[-1][0], pt_d[1] - drawn[-1][1]) >= 1.5:
+                drawn.append(pt_d)
+        drawn.append(drawn_raw[-1])
         rcol = resolve_color(rspec.get("color"), (56, 189, 248))
         lw = max(3, round(w * float(rspec.get("width_ratio", 0.0052))))
         drw.line(drawn, fill=(rcol[0], rcol[1], rcol[2], 82), width=lw + 9, joint="curve")
@@ -278,7 +343,24 @@ def render_real_route_layer(
             drw.line(drawn, fill=(rcol[0], rcol[1], rcol[2], 250), width=lw + 2, joint="curve")
             drw.line(drawn, fill=(255, 255, 255, 165), width=max(1, lw // 3), joint="curve")
 
+        if style.get("arrow") and len(drawn) >= 2:
+            ax, ay = head_xy
+            length = max(10, w * .014)
+            side = length * .5
+            dx, dy = math.cos(head_ang), math.sin(head_ang)
+            drw.polygon([(ax, ay), (ax - length*dx + side*dy, ay - length*dy - side*dx),
+                         (ax - length*dx - side*dy, ay - length*dy + side*dx)], fill=(*rcol[:3], 245))
+        semantic = str(rspec.get("semantic") or "")
+        if semantic:
+            caption = ("MÔ PHỎNG GIẢ ĐỊNH" if rspec.get("scenario") == "hypothetical"
+                       else f"{semantic.upper()} · {rspec.get('effective_date', '')}")
+            font = get_font(max(11, round(w*.02)))
+            drw.text((w*.08, h*.77), caption, font=font, fill=(240, 245, 250, 240),
+                     stroke_width=max(1, round(w/540)), stroke_fill=(8, 14, 24, 230))
         poses.append({
+            **{key: rspec[key] for key in ("physical_span_m", "dimensions_source", "altitude_m",
+                                          "environment", "route_source", "surface_verified", "scenario",
+                                          "schematic", "aircraft_class") if key in rspec},
             "route_id": str(rspec.get("id") or f"rt_{len(poses)}"),
             "mode": str(rspec.get("mode") or "oto"),
             "vehicle": str(rspec.get("vehicle") or ""),
@@ -287,6 +369,8 @@ def render_real_route_layer(
             "heading_rad": head_ang,
             "heading_deg": math.degrees(head_ang),
             "progress": prog,
+            "bank_deg": bank_for_turn(hb_deg, ha_deg,
+                                      2*dt*draw_dur*float(rspec.get("shot_dur_s") or 5)),
         })
 
     canvas.alpha_composite(layer)

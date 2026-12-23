@@ -31,7 +31,7 @@
 
 ### THUMBNAIL V2
 * **Nền:** Quả địa cầu 3D hoặc bản đồ 3D (`satellite_canonical`) sáng rõ, đường tia/vùng khoanh nổi khối, gradient tối mượt nửa dưới.
-* **Hero Text (1 cụm 2 dòng, `6–8` từ):**
+* **Hero Text (tối đa 2 dòng, tối đa 8 từ tổng, tối đa 4 từ mỗi dòng; ưu tiên dễ đọc trên điện thoại):**
   * Dòng 1: **`<TỪ KHÓA HOOK CHÍNH>`** (`#FACC15`)
   * Dòng 2: **`<BỐI CẢNH / CON SỐ CHỐT>`** (`#FFFFFF`)
 

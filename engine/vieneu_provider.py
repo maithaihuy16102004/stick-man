@@ -44,13 +44,16 @@ OWNER_VOICE_ALIASES: frozenset[str] = frozenset({
     BUILTIN_PRESET_VOICE,
 })
 OWNER_MOOD_PROFILES: tuple[str, ...] = ("hook", "story", "finale")
+OPTIONAL_MOOD_PROFILES: tuple[str, ...] = ("climax",)
+ALL_OWNER_MOOD_PROFILES: tuple[str, ...] = ("hook", "climax", "story", "finale")
 _OWNER_MOOD_PRIORITY: dict[str, tuple[str, ...]] = {
-    "hook": ("hook", "story", "default", "finale"),
-    "story": ("story", "default", "hook", "finale"),
-    "finale": ("finale", "story", "default", "hook"),
+    "hook": ("hook", "climax", "story", "default", "finale"),
+    "climax": ("climax", "hook", "story", "default", "finale"),
+    "story": ("story", "default", "finale", "hook", "climax"),
+    "finale": ("finale", "story", "default", "hook", "climax"),
 }
 EXPRESSIVE_VERSION = "v23_1_keyword_pause"
-PHONETIC_ENGINE_VERSION = "v23_2_multipref_presence_pause"
+PHONETIC_ENGINE_VERSION = "v23_4_broadcast_warm_2_5"
 OWNER_DEFAULT_REF_TEXT = (
     "67 tỷ đô cho 1.541 km đường sắt, 350 km mỗi giờ của Việt Nam, "
     "siêu tuyến nối thẳng từ Hà Nội vào tới Thành phố Hồ Chí Minh, đi qua 15 tỉnh thành."
@@ -62,7 +65,7 @@ BROADCAST_PRESENCE_FILTERS: tuple[str, ...] = (
     "equalizer=f=1800:width_type=o:width=1.2:g=1.8",
     "equalizer=f=3600:width_type=o:width=1.2:g=3.8",
     "deesser=i=0.18:m=0.35:f=0.5:s=o",
-    "acompressor=threshold=-20dB:ratio=1.5:attack=15:release=160:makeup=1.0:knee=4",
+    "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=160:makeup=1.0:knee=4",
     "alimiter=limit=0.891:attack=3:release=45:level=false",
 )
 DEFAULT_PAUSE_PARAMS: dict[str, Any] = {
@@ -149,7 +152,7 @@ def _profile_filenames(profile_key: str) -> dict[str, str]:
             "prompt_wav": "owner_ref_prompt.wav",
             "raw_stem": "owner_raw_source",
         }
-    if key not in OWNER_MOOD_PROFILES:
+    if key not in ALL_OWNER_MOOD_PROFILES:
         raise VieNeuError(f"Mood giọng clone không hợp lệ: {profile_key}")
     return {
         "npz": f"owner_{key}.npz",
@@ -166,7 +169,7 @@ def _active_owner_profiles(meta: dict[str, Any] | None = None) -> dict[str, dict
     out: dict[str, dict[str, Any]] = {}
     profiles = data.get("profiles")
     if isinstance(profiles, dict) and profiles:
-        for key in (*OWNER_MOOD_PROFILES, "default"):
+        for key in (*ALL_OWNER_MOOD_PROFILES, "default"):
             entry = profiles.get(key)
             if not isinstance(entry, dict):
                 continue
@@ -198,17 +201,21 @@ def _owner_voice_sha256() -> str:
 
 
 def select_owner_mood(text: str, expressive_profile: str = "", vo_spec: dict[str, Any] | None = None) -> str:
-    """Route a narration beat to hook / story / finale owner voice profile."""
+    """Route a narration beat to hook / climax / story / finale owner voice profile."""
     if isinstance(vo_spec, dict) and vo_spec.get("mood"):
         m = str(vo_spec.get("mood") or "").strip().lower()
-        if m in {"hook", "climax"}:
+        if m == "climax":
+            return "climax"
+        if m == "hook":
             return "hook"
         if m == "finale":
             return "finale"
         if m == "story":
             return "story"
     prof = str(expressive_profile or "").strip().lower()
-    if prof in {"hook_engaging", "urgent_climax"}:
+    if prof == "urgent_climax":
+        return "climax"
+    if prof == "hook_engaging":
         return "hook"
     if prof in {"finale_payoff", "question_hook"} or str(text or "").strip().endswith("?"):
         return "finale"
@@ -964,11 +971,13 @@ def _encode_owner_profile(
     profile_key: str,
     denoise: bool,
     ref_text: str = "",
+    custom_names: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    names = _profile_filenames(profile_key)
+    names = dict(custom_names) if custom_names else _profile_filenames(profile_key)
     src_path = Path(source_audio)
     raw_ext = src_path.suffix.lower() or ".wav"
     raw_backup = base / f"{names['raw_stem']}{raw_ext}"
+    raw_backup.parent.mkdir(parents=True, exist_ok=True)
     try:
         if src_path.is_file() and not _is_link_or_junction(src_path) and src_path.resolve() != raw_backup.resolve():
             shutil.copy2(src_path, raw_backup)
@@ -976,6 +985,8 @@ def _encode_owner_profile(
         pass
     ref_dst = base / names["ref_wav"]
     prompt_dst = base / names["prompt_wav"]
+    ref_dst.parent.mkdir(parents=True, exist_ok=True)
+    prompt_dst.parent.mkdir(parents=True, exist_ok=True)
     wav_meta = _prepare_clean_reference_wav(src_path, ref_dst)
     prompt_meta = _slice_phrase_locked_ref_prompt(ref_dst, prompt_dst, min_sec=9.0, max_sec=11.2)
     sha = hashlib.sha256(ref_dst.read_bytes()).hexdigest()
@@ -996,6 +1007,7 @@ def _encode_owner_profile(
         raise VieNeuError(f"Không trích xuất được đặc trưng giọng từ file mẫu ({profile_key})")
     speaker_emb = _calibrate_northern_speaker_emb(eng, speaker_emb, alpha=0.34)
     npz_dst = base / names["npz"]
+    npz_dst.parent.mkdir(parents=True, exist_ok=True)
     tmp_npz = npz_dst.with_name(f".{npz_dst.stem}.{uuid.uuid4().hex[:8]}.tmp.npz")
     try:
         save_kwargs: dict[str, Any] = {"speaker_emb": np.asarray(speaker_emb, dtype=np.float32)}
@@ -1030,6 +1042,62 @@ def _encode_owner_profile(
     }
 
 
+def _blend_pooled_speaker_emb(
+    base: Path,
+    profile_npz_names: list[str],
+    all_npz_names: list[str],
+) -> None:
+    """Blend unit-normalized speaker x-vectors across multi-clip recordings for stable timbre."""
+    unit_vecs: list[np.ndarray] = []
+    for rel_name in all_npz_names:
+        npz_p = base / rel_name
+        if not npz_p.is_file():
+            continue
+        try:
+            with np.load(str(npz_p)) as z:
+                vec = np.asarray(z["speaker_emb"], dtype=np.float32).reshape(-1)
+        except (OSError, KeyError, ValueError):
+            continue
+        nrm = float(np.linalg.norm(vec))
+        if nrm > 1e-6 and bool(np.all(np.isfinite(vec))):
+            unit_vecs.append(vec / nrm)
+    if len(unit_vecs) < 2:
+        return
+    pool = np.mean(unit_vecs, axis=0)
+    pool_norm = float(np.linalg.norm(pool))
+    if pool_norm < 1e-6:
+        return
+    pool_unit = pool / pool_norm
+    for rel_name in profile_npz_names:
+        npz_p = base / rel_name
+        if not npz_p.is_file():
+            continue
+        try:
+            with np.load(str(npz_p)) as z:
+                emb_orig = np.asarray(z["speaker_emb"], dtype=np.float32)
+                codes_orig = np.asarray(z["codes"], dtype=np.int64) if "codes" in z else None
+        except (OSError, KeyError, ValueError):
+            continue
+        flat = emb_orig.reshape(-1)
+        orig_nrm = float(np.linalg.norm(flat))
+        if orig_nrm < 1e-6:
+            continue
+        blended = 0.60 * (flat / orig_nrm) + 0.40 * pool_unit
+        b_nrm = float(np.linalg.norm(blended))
+        if b_nrm < 1e-6:
+            continue
+        final_emb = (blended / b_nrm * orig_nrm).reshape(emb_orig.shape).astype(np.float32)
+        tmp_p = npz_p.with_name(f".{npz_p.stem}.{uuid.uuid4().hex[:8]}.blend.npz")
+        try:
+            kw: dict[str, Any] = {"speaker_emb": final_emb}
+            if codes_orig is not None:
+                kw["codes"] = codes_orig
+            np.savez_compressed(str(tmp_p), **kw)
+            os.replace(tmp_p, npz_p)
+        finally:
+            tmp_p.unlink(missing_ok=True)
+
+
 def install_owner_voice_profiles(
     sources: dict[str, Path | str],
     *,
@@ -1037,14 +1105,15 @@ def install_owner_voice_profiles(
     replace_all: bool = False,
     ref_text: str = "",
     ref_texts: dict[str, str] | None = None,
+    extra_clips: dict[str, list[tuple[Path | str, str]]] | None = None,
 ) -> dict[str, Any]:
-    """Enroll one fallback or up to 3 mood profiles (hook / story / finale) into Hải Đăng slot."""
+    """Enroll one fallback or multi-mood profiles (hook / climax / story / finale) into Hải Đăng slot."""
     if not sources:
         raise VieNeuError("Cần ít nhất 1 file audio mẫu để clone giọng")
     normalized_sources: dict[str, Path] = {}
     for key, path_val in sources.items():
         k = str(key or "").strip().lower()
-        if k not in {"default", *OWNER_MOOD_PROFILES}:
+        if k not in {"default", *ALL_OWNER_MOOD_PROFILES}:
             raise VieNeuError(f"Mood giọng clone không hỗ trợ: {key}")
         normalized_sources[k] = Path(path_val)
     with _LOCK:
@@ -1055,7 +1124,7 @@ def install_owner_voice_profiles(
         eng = _engine("v3turbo")
         if replace_all:
             profiles_meta: dict[str, dict[str, Any]] = {}
-            for m in OWNER_MOOD_PROFILES:
+            for m in ALL_OWNER_MOOD_PROFILES:
                 names = _profile_filenames(m)
                 for fn in (names["npz"], names["ref_wav"], names["prompt_wav"]):
                     p = _safe_owner_file(fn)
@@ -1086,6 +1155,53 @@ def install_owner_voice_profiles(
                 denoise=denoise,
                 ref_text=rt,
             )
+
+        existing_bank = dict(((_load_owner_meta() or {}).get("clip_bank")) or {}) if not replace_all else {}
+        clip_bank: dict[str, list[dict[str, Any]]] = {str(ck): list(cv) for ck, cv in existing_bank.items() if isinstance(cv, list)}
+        extra_npz_rel: list[str] = []
+        for k, p_entry in profiles_meta.items():
+            if k in normalized_sources:
+                clip_bank[k] = [{
+                    "slot": k,
+                    "source_name": normalized_sources[k].name,
+                    "primary": True,
+                    **p_entry,
+                }]
+        if extra_clips:
+            for k_raw, clip_items in extra_clips.items():
+                k = str(k_raw or "").strip().lower()
+                if k not in {"default", *ALL_OWNER_MOOD_PROFILES}:
+                    raise VieNeuError(f"Mood clip_bank không hỗ trợ: {k_raw}")
+                entries = clip_bank.setdefault(k, [])
+                for c_idx, (c_path, c_text) in enumerate(clip_items or [], start=1):
+                    src_c = Path(c_path)
+                    stem_c = f"clips/{k}_alt{c_idx}"
+                    c_names = {
+                        "npz": f"{stem_c}.npz",
+                        "ref_wav": f"{stem_c}.wav",
+                        "prompt_wav": f"{stem_c}_prompt.wav",
+                        "raw_stem": f"clips/raw_{k}_alt{c_idx}",
+                    }
+                    c_meta = _encode_owner_profile(
+                        eng,
+                        src_c,
+                        base=base,
+                        profile_key=k,
+                        denoise=denoise,
+                        ref_text=str(c_text or "").strip(),
+                        custom_names=c_names,
+                    )
+                    extra_npz_rel.append(c_names["npz"])
+                    entries.append({
+                        "slot": f"{k}_alt{c_idx}",
+                        "source_name": src_c.name,
+                        "primary": False,
+                        **c_meta,
+                    })
+
+        if extra_npz_rel:
+            prim_npzs = [str(v.get("npz") or "") for v in profiles_meta.values() if isinstance(v, dict) and v.get("npz")]
+            _blend_pooled_speaker_emb(base, prim_npzs, [*prim_npzs, *extra_npz_rel])
 
         nano_old = _safe_owner_file("owner_v3nano.npz")
         if nano_old and nano_old.is_file():
@@ -1132,6 +1248,7 @@ def install_owner_voice_profiles(
             "ref_text": str(primary.get("ref_text") or ""),
             "denoise": bool(denoise),
             "profiles": profiles_meta,
+            **({"clip_bank": clip_bank} if clip_bank else {}),
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
         tmp_meta = meta_dst.with_name(f".{meta_dst.stem}.{uuid.uuid4().hex[:8]}.tmp.json")
@@ -1160,6 +1277,7 @@ def install_owner_voice_profiles(
         "three_mood_ready": all(m in profiles_meta for m in OWNER_MOOD_PROFILES),
         "active_profiles": list(profiles_meta.keys()),
         "profiles": profiles_meta,
+        **({"clip_bank": clip_bank} if clip_bank else {}),
         "owner_voice_dir": str(base),
     }
 
@@ -1189,7 +1307,7 @@ def restore_builtin_haidang_voice() -> dict[str, Any]:
             "owner_v3turbo.npz",
             "owner_v3nano.npz",
         ]
-        for mood in OWNER_MOOD_PROFILES:
+        for mood in ALL_OWNER_MOOD_PROFILES:
             names = _profile_filenames(mood)
             targets.extend([names["npz"], names["ref_wav"], names["prompt_wav"]])
         for fname in targets:
@@ -1261,9 +1379,9 @@ _GEOGRAPHIC_PHONETIC_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bUkraine\b", re.IGNORECASE), "U-crai-na"),
     (re.compile(r"\bKyiv\b|\bKiev\b", re.IGNORECASE), "Ki-ép"),
     (re.compile(r"\bMoscow\b", re.IGNORECASE), "Mát-xcơ-va"),
-    (re.compile(r"\bSuwalki\b", re.IGNORECASE), "Xu-oan-ki"),
+    (re.compile(r"\bSuwa[łl]ki\b", re.IGNORECASE), "Xu-oan-ki"),
     (re.compile(r"\bNATO\b", re.IGNORECASE), "Na-tô"),
-    (re.compile(r"\bKaliningrad\b", re.IGNORECASE), "Ka-li-nin-grát"),
+    (re.compile(r"\bKaliningrad\b", re.IGNORECASE), "Ca-li-nin-grát"),
     (re.compile(r"\bBelarus\b", re.IGNORECASE), "Bê-la-rút"),
     (re.compile(r"\bBaltic\b", re.IGNORECASE), "Ban-tích"),
     (re.compile(r"\bEstonia\b", re.IGNORECASE), "Ép-xtô-ni-a"),
@@ -1330,7 +1448,7 @@ _GEOGRAPHIC_PHONETIC_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bmetro\b", re.IGNORECASE), "mê-trô"),
     (re.compile(r"\btransit\b", re.IGNORECASE), "trung chuyển"),
     (re.compile(r"\b4F\b", re.IGNORECASE), "bốn ép"),
-    (re.compile(r"\bAPEC\b", re.IGNORECASE), "A-pếch"),
+    (re.compile(r"\bAPEC\b", re.IGNORECASE), "Ây-pếch"),
     (re.compile(r"\bVIP\b", re.IGNORECASE), "Víp"),
     (re.compile(r"\bS[\s-]*125[\s-]*VT\b", re.IGNORECASE), "Ét một hai lăm Vê Tê"),
     (re.compile(r"\bXTC[\s-]*03\b", re.IGNORECASE), "Ích Tê Xê không ba"),
@@ -1543,6 +1661,82 @@ _FORBIDDEN_VO_SOURCE_RE = re.compile(
 )
 
 
+def _number_to_vietnamese(value: int) -> str:
+    digits = ("không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín")
+    if value == 0:
+        return digits[0]
+    def group(n: int, full: bool = False) -> str:
+        hundreds, rem = divmod(n, 100)
+        tens, units = divmod(rem, 10)
+        out = []
+        if hundreds or full:
+            out.extend((digits[hundreds], "trăm"))
+        if tens >= 2:
+            out.extend((digits[tens], "mươi"))
+            if units:
+                out.append("mốt" if units == 1 else "lăm" if units == 5 else digits[units])
+        elif tens == 1:
+            out.append("mười")
+            if units:
+                out.append("lăm" if units == 5 else digits[units])
+        elif units:
+            if hundreds or full:
+                out.append("lẻ")
+            out.append(digits[units])
+        return " ".join(out)
+    parts = []
+    groups = []
+    while value:
+        value, remainder = divmod(value, 1000)
+        groups.append(remainder)
+    for i in range(len(groups) - 1, -1, -1):
+        if not groups[i]:
+            continue
+        parts.append(group(groups[i], full=bool(parts and groups[i] < 100)))
+        if i:
+            parts.append(("", "nghìn", "triệu", "tỷ")[i] if i < 4 else "tỷ")
+    return " ".join(parts)
+
+
+_TTS_TAG_PROTECT_RE = re.compile(r"(<\|[^|]+\|>|\[[^\]\n]+\])")
+_TTS_DECIMAL_COMMA_RE = re.compile(r"(?<!\d\.)(?<![\dA-Za-zÀ-ỹ_-])(\d{1,12}),(\d{1,6})(?!\d)(?!\.\d)(?![A-Za-zÀ-ỹ_-])")
+_TTS_THOUSAND_DOTS_RE = re.compile(r"(?<!\d\.)(?<![\dA-Za-zÀ-ỹ_-])(\d{1,3}(?:\.\d{3})+)(?!\d)(?!\.\d)(?![A-Za-zÀ-ỹ_-])")
+_TTS_INT_TOKEN_RE = re.compile(r"(?<!\d\.)(?<![\dA-Za-zÀ-ỹ_-])(\d{1,12})(?!\d)(?!\.\d)")
+
+
+def _fraction_digits_to_vietnamese(frac: str) -> str:
+    if len(frac) > 1 and frac.startswith("0"):
+        return " ".join(_number_to_vietnamese(int(ch)) for ch in frac)
+    return _number_to_vietnamese(int(frac))
+
+
+def expand_numbers_to_vietnamese_words(text: Any) -> str:
+    """Convert Arabic numerals into Vietnamese words before TTS G2P while keeping IPs/tags intact."""
+    raw = str(text or "")
+    if not raw or not any(ch.isdigit() for ch in raw):
+        return raw
+
+    parts = _TTS_TAG_PROTECT_RE.split(raw)
+    for idx in range(0, len(parts), 2):
+        seg = parts[idx]
+        if not seg or not any(ch.isdigit() for ch in seg):
+            continue
+        seg = _TTS_DECIMAL_COMMA_RE.sub(
+            lambda m: f"{_number_to_vietnamese(int(m.group(1)))} phẩy {_fraction_digits_to_vietnamese(m.group(2))}",
+            seg,
+        )
+        seg = _TTS_THOUSAND_DOTS_RE.sub(
+            lambda m: _number_to_vietnamese(int(m.group(1).replace(".", ""))),
+            seg,
+        )
+        seg = _TTS_INT_TOKEN_RE.sub(
+            lambda m: _number_to_vietnamese(int(m.group(1))),
+            seg,
+        )
+        parts[idx] = seg
+    return "".join(parts)
+
+
 def normalize_vietnamese_narration(text: Any) -> str:
     """Normalize Vietnamese numbers, scientific units, geographic names, and strip forbidden source tags."""
     cleaned = unicodedata.normalize("NFC", str(text or ""))
@@ -1551,6 +1745,8 @@ def normalize_vietnamese_narration(text: Any) -> str:
     cleaned = " ".join(cleaned.split()).strip(" ,;:-")
     if not cleaned:
         return ""
+    cleaned = re.sub(r"\b(?:APEC|A-pếc)\b", "Ây-pếch", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bVIP\b", "Víp", cleaned, flags=re.IGNORECASE)
     # Convert decimal comma percentages & numbers before stripping thousands dots.
     cleaned = re.sub(r"(?<!\w)(\d+),(\d+)\s*%", r"\1 phẩy \2 phần trăm", cleaned)
     cleaned = re.sub(r"(?<!\w)(\d+),(\d+)(?!\w)", r"\1 phẩy \2", cleaned)
@@ -1868,12 +2064,14 @@ def split_expressive_clauses(
     total_shots: int = 1,
     pause_params: dict[str, Any] | None = None,
     vo_spec: dict[str, Any] | None = None,
+    three_mood_override: bool | None = None,
 ) -> list[dict[str, Any]]:
     """Split a normalized Vietnamese shot narration into expressive intonation clauses."""
     text = " ".join(str(shaped_text or "").split()).strip()
     if not text:
         return []
     pause_cfg = resolve_pause_params(pause_params)
+    three_mood = bool(owner_voice_status().get("three_mood_ready")) if three_mood_override is None else bool(three_mood_override)
     raw_sentences = [p.strip() for p in re.split(r"(?<=[?!.…;])\s+", text) if p.strip()]
     if not raw_sentences:
         raw_sentences = [text]
@@ -1918,27 +2116,33 @@ def split_expressive_clauses(
         is_hook_or_finale = (exp_mood in {"hook", "climax", "finale"}) if exp_mood else ((shot_index == 0) or (total_shots >= 2 and shot_index >= total_shots - 1))
         if is_setup:
             role = "pre_shock_setup"
-            temp, top_k, top_p, gain_db = (0.64 if is_hook_or_finale else 0.55), (35 if is_hook_or_finale else 30), (0.88 if is_hook_or_finale else 0.85), -0.35
+            temp_def = 0.40 if three_mood else (0.64 if is_hook_or_finale else 0.55)
+            temp, top_k, top_p, gain_db = temp_def, (35 if is_hook_or_finale else 30), (0.88 if is_hook_or_finale else 0.85), -0.35
             pause_s = max(0.15, min(0.18, float(setup_pause_s)))
         elif ending == "?":
             role = "question_hook"
-            temp, top_k, top_p, gain_db = (0.67 if is_hook_or_finale else 0.58), (35 if is_hook_or_finale else 30), (0.88 if is_hook_or_finale else 0.85), 0.70 if is_shock_reveal else 0.45
+            temp_def = (0.44 if is_hook_or_finale else 0.43) if three_mood else (0.67 if is_hook_or_finale else 0.58)
+            temp, top_k, top_p, gain_db = temp_def, (35 if is_hook_or_finale else 30), (0.88 if is_hook_or_finale else 0.85), 0.70 if is_shock_reveal else 0.45
             pause_s = 0.18 if idx < n_parts - 1 else 0.06
         elif ending == "!":
             role = "wow_exclamation"
-            temp, top_k, top_p, gain_db = (exp_temp if (exp_mood == "story" and exp_temp is not None) else 0.68), (30 if exp_mood == "story" else 35), (0.85 if exp_mood == "story" else 0.88), 0.90 if is_shock_reveal else 0.70
+            base_exc = (0.43 if exp_mood == "story" else 0.45) if three_mood else 0.68
+            temp, top_k, top_p, gain_db = (exp_temp if (exp_mood == "story" and exp_temp is not None) else base_exc), (30 if exp_mood == "story" else 35), (0.85 if exp_mood == "story" else 0.88), 0.90 if is_shock_reveal else 0.70
             pause_s = 0.18 if idx < n_parts - 1 else 0.06
         elif is_shock_reveal:
             role = "shock_reveal"
-            temp, top_k, top_p, gain_db = (0.66 if is_hook_or_finale else 0.58), (35 if is_hook_or_finale else 30), (0.88 if is_hook_or_finale else 0.85), 0.60
+            temp_def = (0.44 if is_hook_or_finale else 0.43) if three_mood else (0.66 if is_hook_or_finale else 0.58)
+            temp, top_k, top_p, gain_db = temp_def, (35 if is_hook_or_finale else 30), (0.88 if is_hook_or_finale else 0.85), 0.60
             pause_s = 0.16 if idx < n_parts - 1 else 0.06
         elif any(kw in low for kw in ("thực tế,", "thế nhưng,", "tuy nhiên,", "thế rồi,", "đáng kinh ngạc", "bất ngờ thay", "chỉ có duy nhất")):
             role = "contrast_pivot"
-            temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else (0.65 if is_hook_or_finale else 0.57)), (35 if is_hook_or_finale else 30), (0.88 if is_hook_or_finale else 0.85), 0.35
+            temp_def = (0.43 if is_hook_or_finale else 0.42) if three_mood else (0.65 if is_hook_or_finale else 0.57)
+            temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else temp_def), (35 if is_hook_or_finale else 30), (0.88 if is_hook_or_finale else 0.85), 0.35
             pause_s = 0.16 if idx < n_parts - 1 else 0.06
         elif (exp_mood == "finale" or (not exp_mood and total_shots >= 2 and shot_index >= total_shots - 1)) and idx == n_parts - 1:
             role = "finale_payoff"
-            temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else 0.66), 35, 0.88, 0.30
+            temp_def = 0.42 if three_mood else 0.66
+            temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else temp_def), 35, 0.88, 0.30
             pause_s = 0.06
         else:
             role = "documentary_warm"
@@ -1946,18 +2150,25 @@ def split_expressive_clauses(
                 w in low for w in ("tỷ", "triệu", "thẳng ra", "nước sâu", "chiến lược", "cao tốc", "biên giới", "hoàn thành")
             )
             if is_hook_or_finale:
-                temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else 0.67), 35, 0.88, 0.40
+                temp_def = (0.45 if exp_mood == "climax" else 0.44) if three_mood else 0.67
+                temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else temp_def), 35, 0.88, 0.40
             elif has_punch:
-                temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else 0.57), 30, 0.85, 0.15
+                temp_def = 0.42 if three_mood else 0.57
+                temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else temp_def), 30, 0.85, 0.15
             else:
-                temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else 0.56), 30, 0.85, -0.25
+                temp_def = 0.41 if three_mood else 0.56
+                temp, top_k, top_p, gain_db = (exp_temp if exp_temp is not None else temp_def), 30, 0.85, -0.25
             pause_s = 0.16 if idx < n_parts - 1 else 0.06
-        if exp_mood == "story":
-            temp = max(0.55, min(0.58, float(temp)))
+        if exp_temp is not None:
+            temp = max(0.35, min(0.70, float(temp)))
+            if exp_mood == "story":
+                top_k, top_p = 30, 0.85
+            elif exp_mood in {"hook", "climax", "finale"} and not is_setup:
+                top_k, top_p = 35, 0.88
+        elif exp_mood == "story":
+            lo_s, hi_s = (0.40, 0.44) if three_mood else (0.55, 0.58)
+            temp = max(lo_s, min(hi_s, float(temp)))
             top_k, top_p = 30, 0.85
-        elif exp_mood in {"hook", "climax", "finale"} and exp_temp is not None and not is_setup:
-            temp = max(0.64, min(0.70, float(exp_temp)))
-            top_k, top_p = 35, 0.88
         clauses.append({
             "text": clean,
             "ending": ending,
@@ -1975,7 +2186,7 @@ def _phonemize_clause_preserving_emotion(clause_text: str) -> str:
     """Phonemize one clause while defeating sea_g2p's `<5 word -> '.'` override on `?`, `!`, and `,`."""
     from vieneu_utils import phonemize_text as _pt
 
-    clean = str(clause_text or "").strip()
+    clean = expand_numbers_to_vietnamese_words(str(clause_text or "").strip())
     if not clean:
         return ""
     ending = clean[-1] if clean[-1] in {"?", "!", ".", ","} else ""
@@ -2213,12 +2424,13 @@ def _expressive_prosody_params(
     total_shots: int = 1,
     base_speed: float = 1.0,
     vo_spec: dict[str, Any] | None = None,
+    three_mood_override: bool | None = None,
 ) -> dict[str, Any]:
-    """Choose V23.5 Northern-locked prosody: 3-ref full expressive OR 1-ref fallback (Hook +1.5 dB, safe temps)."""
+    """Choose V23.6.2 Northern-locked prosody: multi-mood calibrated 0.40-0.45 OR 1-ref fallback."""
     raw = str(text or "")
     low = raw.casefold()
     speed_clamp = lambda factor: round(min(1.35, max(0.85, float(base_speed) * factor)), 3)
-    three_mood = bool(owner_voice_status().get("three_mood_ready"))
+    three_mood = bool(owner_voice_status().get("three_mood_ready")) if three_mood_override is None else bool(three_mood_override)
 
     def _pick_p(h_val: float, f_val: float, s_val: float) -> float:
         return h_val if three_mood else 0.85
@@ -2237,7 +2449,7 @@ def _expressive_prosody_params(
             }
             def_speed = 1.04 if mood in {"hook", "climax"} else (0.96 if mood == "finale" else 1.00)
             if three_mood:
-                def_temp = 0.67 if mood in {"hook", "climax"} else (0.65 if mood == "finale" else 0.56)
+                def_temp = 0.44 if mood == "hook" else (0.45 if mood == "climax" else (0.42 if mood == "finale" else 0.41))
                 hook_db = -15.0
                 fin_db = -15.8
             else:
@@ -2270,7 +2482,7 @@ def _expressive_prosody_params(
         return {
             "profile": "hook_engaging",
             "effective_speed": speed_clamp(1.04),
-            "temperature": 0.67 if three_mood else 0.64,
+            "temperature": 0.44 if three_mood else 0.64,
             "top_p": 0.88 if three_mood else 0.85,
             "top_k": 35 if three_mood else 30,
             "target_active_dbfs": -15.0 if three_mood else -14.7,
@@ -2280,7 +2492,7 @@ def _expressive_prosody_params(
         return {
             "profile": "finale_payoff",
             "effective_speed": speed_clamp(0.96),
-            "temperature": 0.66 if three_mood else 0.58,
+            "temperature": 0.42 if three_mood else 0.58,
             "top_p": 0.88 if three_mood else 0.85,
             "top_k": 35 if three_mood else 30,
             "target_active_dbfs": -15.8,
@@ -2295,7 +2507,7 @@ def _expressive_prosody_params(
         return {
             "profile": "urgent_climax",
             "effective_speed": speed_clamp(1.04),
-            "temperature": 0.67 if three_mood else 0.64,
+            "temperature": 0.45 if three_mood else 0.64,
             "top_p": 0.88 if three_mood else 0.85,
             "top_k": 35 if three_mood else 30,
             "target_active_dbfs": -15.0 if three_mood else -14.7,
@@ -2305,7 +2517,7 @@ def _expressive_prosody_params(
         return {
             "profile": "question_hook",
             "effective_speed": speed_clamp(1.00),
-            "temperature": 0.58,
+            "temperature": 0.43 if three_mood else 0.58,
             "top_p": 0.85,
             "top_k": 30,
             "target_active_dbfs": -16.2,
@@ -2317,7 +2529,7 @@ def _expressive_prosody_params(
         return {
             "profile": "dramatic_reveal",
             "effective_speed": speed_clamp(1.00),
-            "temperature": 0.57,
+            "temperature": 0.42 if three_mood else 0.57,
             "top_p": 0.85,
             "top_k": 30,
             "target_active_dbfs": -16.2,
@@ -2327,7 +2539,7 @@ def _expressive_prosody_params(
         return {
             "profile": "mechanism_explainer",
             "effective_speed": speed_clamp(1.00),
-            "temperature": 0.56,
+            "temperature": 0.41 if three_mood else 0.56,
             "top_p": 0.85,
             "top_k": 30,
             "target_active_dbfs": -16.2,
@@ -2336,7 +2548,7 @@ def _expressive_prosody_params(
     return {
         "profile": "documentary_warm",
         "effective_speed": speed_clamp(1.00),
-        "temperature": 0.57,
+        "temperature": 0.41 if three_mood else 0.57,
         "top_p": 0.85,
         "top_k": 30,
         "target_active_dbfs": -16.2,
@@ -2579,6 +2791,7 @@ def _tts_cache_key(
     pause_params: dict[str, Any] | None = None,
     owner_voice_sha256: str = "",
     vo_spec: dict[str, Any] | None = None,
+    three_mood_override: bool | None = None,
 ) -> str:
     resolved_pause = resolve_pause_params(pause_params)
     clauses = split_expressive_clauses(
@@ -2587,6 +2800,7 @@ def _tts_cache_key(
         total_shots=total_shots,
         pause_params=resolved_pause,
         vo_spec=vo_spec,
+        three_mood_override=three_mood_override,
     )
     payload = {
         "provider": "vieneu",
@@ -2677,8 +2891,11 @@ def synthesize(text: str, output: Path, *, mode: str = DEFAULT_MODE,
     owner_active = voice_source == "owner_cloned_voice"
     resolved_pause = resolve_pause_params(pause_params)
     shaped = _shape_expressive_narration(text, shot_index=shot_index, total_shots=total_shots)
+    spoken_for_tts = expand_numbers_to_vietnamese_words(shaped)
+    use_multi_mood_low_temp = bool(owner_active and owner_voice_status().get("three_mood_ready"))
     prosody = _expressive_prosody_params(
-        text, shot_index=shot_index, total_shots=total_shots, base_speed=speed, vo_spec=vo_spec
+        text, shot_index=shot_index, total_shots=total_shots, base_speed=speed, vo_spec=vo_spec,
+        three_mood_override=use_multi_mood_low_temp,
     )
     requested_mood = select_owner_mood(text, prosody["profile"], vo_spec=vo_spec)
     owner_profile = _resolve_owner_mood_profile(requested_mood) if (owner_active and mode == "v3turbo" and owner_sha) else None
@@ -2703,6 +2920,7 @@ def synthesize(text: str, output: Path, *, mode: str = DEFAULT_MODE,
         total_shots=total_shots,
         pause_params=resolved_pause,
         vo_spec=vo_spec,
+        three_mood_override=use_multi_mood_low_temp,
     )
     clause_roles = [str(c.get("role") or "") for c in clauses]
     shock_pauses = [
@@ -2715,13 +2933,14 @@ def synthesize(text: str, output: Path, *, mode: str = DEFAULT_MODE,
     cache_key = _tts_cache_key(
         mode=mode,
         voice=resolved_voice,
-        shaped_text=shaped,
+        shaped_text=f"{shaped}|numv1:{spoken_for_tts}" if spoken_for_tts != shaped else shaped,
         prosody=prosody,
         shot_index=shot_index,
         total_shots=total_shots,
         pause_params=resolved_pause,
         owner_voice_sha256=cache_owner_sha,
         vo_spec=vo_spec,
+        three_mood_override=use_multi_mood_low_temp,
     )
     cache_safe = not _is_link_or_junction(cache_dir.parent) and not _is_link_or_junction(cache_dir)
     cached_wav = cache_dir / f"{cache_key}.wav"
@@ -2742,6 +2961,7 @@ def synthesize(text: str, output: Path, *, mode: str = DEFAULT_MODE,
                         "owner_mood_resolved": resolved_mood,
                         **({"owner_voice_sha256": owner_sha} if owner_sha else {}),
                         "watermark": True, "speed": speed, "text": text, "shaped_text": shaped,
+                        "tts_spoken_text": spoken_for_tts,
                         "expressive_version": EXPRESSIVE_VERSION,
                         "phonetic_engine_version": PHONETIC_ENGINE_VERSION,
                         "pause_params": resolved_pause,
@@ -2806,7 +3026,7 @@ def synthesize(text: str, output: Path, *, mode: str = DEFAULT_MODE,
                     })
                     preset_map[engine_voice] = base_slot
                 infer_kwargs: dict[str, Any] = {
-                    "text": shaped,
+                    "text": spoken_for_tts,
                     "voice": engine_voice,
                     "apply_watermark": True,
                 }
@@ -2853,6 +3073,7 @@ def synthesize(text: str, output: Path, *, mode: str = DEFAULT_MODE,
         "owner_mood_resolved": resolved_mood,
         **({"owner_voice_sha256": owner_sha} if owner_sha else {}),
         "watermark": True, "speed": speed, "text": text, "shaped_text": shaped,
+        "tts_spoken_text": spoken_for_tts,
         "expressive_version": EXPRESSIVE_VERSION,
         "phonetic_engine_version": PHONETIC_ENGINE_VERSION,
         "presence_sig": hashlib.sha256((",".join(BROADCAST_PRESENCE_FILTERS) + ":north_lock_v4_23_4").encode("utf-8")).hexdigest()[:12],
@@ -3014,6 +3235,8 @@ def voice_outputs_current(folder: Path, timeline: dict[str, Any] | None = None) 
             if (row is None or row.get("text") != shot.get("voice") or
                     not wav.is_file() or wav.stat().st_size <= 44):
                 return False
+            if is_owner and row.get("owner_mood_requested") != row.get("owner_mood_resolved"):
+                return False
         return len(evidence) == len(timeline.get("shots", []))
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         return False
@@ -3077,6 +3300,7 @@ def synthesize_episode(folder: Path, *, force: bool = False,
         prosody = _expressive_prosody_params(
             raw_voice, shot_index=shot_index - 1, total_shots=total_shots, base_speed=config["speed"], vo_spec=vo_spec
         )
+        expected_mood = select_owner_mood(raw_voice, prosody["profile"], vo_spec=vo_spec)
         prior_row = prior_shots.get(str(shot["id"])) if config_matches else None
         result: dict[str, Any] | None = None
         if (
@@ -3086,6 +3310,8 @@ def synthesize_episode(folder: Path, *, force: bool = False,
             and prior_row.get("expressive_profile") == prosody["profile"]
             and prior_row.get("effective_speed") == prosody["effective_speed"]
             and prior_row.get("temperature") == prosody["temperature"]
+            and (not expected_owner_sha or (prior_row.get("owner_mood_requested") == expected_mood
+                 and prior_row.get("owner_mood_resolved") == expected_mood))
             and output.is_file()
             and not _is_link_or_junction(output)
             and output.stat().st_size > 44
@@ -3104,6 +3330,13 @@ def synthesize_episode(folder: Path, *, force: bool = False,
                         "phonetic_engine": PHONETIC_ENGINE_VERSION,
                         "ref_sha256": expected_owner_sha,
                         "pause_params": resolved_pause,
+                        "tts_spoken_text": str(
+                            prior_row.get("tts_spoken_text")
+                            or expand_numbers_to_vietnamese_words(
+                                prior_row.get("shaped_text")
+                                or _shape_expressive_narration(shot["voice"], shot_index=shot_index - 1, total_shots=total_shots)
+                            )
+                        ),
                         "reused_shot_wav": True,
                     }
             except VieNeuError:
@@ -3123,6 +3356,8 @@ def synthesize_episode(folder: Path, *, force: bool = False,
                 use_cache=not force,
                 allow_preset_fallback=allow_preset_fallback,
             )
+        if expected_owner_sha and result.get("owner_mood_requested") != result.get("owner_mood_resolved"):
+            raise VieNeuError(f"{shot['id']}: owner mood mismatch: {result.get('owner_mood_requested')} != {result.get('owner_mood_resolved')}; missing exact mood profile")
         slot = (shot["end_frame"] - shot["start_frame"]) / timeline["fps"]
         result["relative_path"] = output.relative_to(folder).as_posix()
         result["shot_id"] = shot["id"]

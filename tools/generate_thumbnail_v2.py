@@ -194,6 +194,11 @@ def _save_bounded_jpg(img: Image.Image, jpg_path: Path, *, max_kb: int = 960) ->
         tmp.unlink(missing_ok=True)
 
 
+def _spoken_word_tokens(txt: str) -> list[str]:
+    """Return spoken word/number tokens excluding standalone punctuation connectors (e.g. '→', '·', '—')."""
+    return [wd for wd in str(txt or "").split() if re.search(r"[0-9A-Za-zÀ-ỹ]", wd)]
+
+
 def audit_thumbnail_layout(meta: dict[str, Any]) -> dict[str, Any]:
     """Validate Thumbnail V2 editorial constraints, Safe-Zone, IoU, word budget, and sovereignty."""
     failures: list[str] = []
@@ -218,15 +223,15 @@ def audit_thumbnail_layout(meta: dict[str, Any]) -> dict[str, Any]:
         if re.search(r"[·|\-:]$", headline):
             failures.append(f"stray_trailing_punctuation:{headline}")
         is_authored = bool(meta.get("authored_hero_lines", False))
-        words = [wd for wd in headline.split() if wd]
-        max_allowed = 12 if is_authored else 7
+        words = _spoken_word_tokens(headline)
+        max_allowed = 12 if is_authored else 8
         if len(words) > max_allowed:
             failures.append(f"word_count_exceeds_{max_allowed}:{len(words)}")
         if is_authored:
             for li, raw_ln in enumerate(meta.get("lines") or []):
-                lw = [wd for wd in str(raw_ln or "").split() if wd]
-                if len(lw) > 7:
-                    failures.append(f"authored_line_{li}_exceeds_7_words:{len(lw)}")
+                lw = _spoken_word_tokens(str(raw_ln or ""))
+                if len(lw) > 6:
+                    failures.append(f"authored_line_{li}_exceeds_6_words:{len(lw)}")
         # Check duplicate consecutive words
         for i in range(len(words) - 1):
             a_tok = re.sub(r"[^\wÀ-ỹ]", "", words[i].casefold())
@@ -236,7 +241,7 @@ def audit_thumbnail_layout(meta: dict[str, Any]) -> dict[str, Any]:
                 break
 
     word_cnt = int(meta.get("word_count") or 0)
-    max_reported = 12 if bool(meta.get("authored_hero_lines", False)) else 7
+    max_reported = 12 if bool(meta.get("authored_hero_lines", False)) else 8
     if word_cnt <= 0 or word_cnt > max_reported:
         failures.append(f"reported_word_count_out_of_range:{word_cnt}")
 
@@ -371,16 +376,111 @@ def generate_thumbnail_v2(
     chosen_globe = next((g for g in globes if hero_sid and hero_sid in str(g.get("id") or "").lower()), None) or (globes[0] if globes else None)
     chosen_map = next((m for m in maps if hero_sid and hero_sid in str(m.get("id") or "").lower()), None) or (maps[0] if maps else None)
 
+    is_great_wall_corridor_thumb = bool(
+        prefer_satellite_map
+        and maps
+        and any(k in hint_low for k in ("bột hải", "vạn lý trường thành", "gia dục quan", "bắc trung quốc", "trường thành"))
+    )
+    is_island_corridor_thumb = bool(
+        prefer_satellite_map
+        and maps
+        and any(k in hint_low for k in ("phú quốc", "đảo ngọc", "đt.975", "vịnh thái lan"))
+    )
+    is_central_biendong_thumb = bool(
+        prefer_satellite_map
+        and chosen_map is not None
+        and "biển đông" in hint_low
+        and any(k in hint_low for k in ("miền trung", "hoàng sa", "trường sa", "240 km", "bờ biển"))
+    )
+    if is_great_wall_corridor_thumb:
+        thumb_map = copy.deepcopy(chosen_map or maps[0])
+        thumb_map["center"] = [106.5, 40.2]
+        thumb_map["end_center"] = [106.5, 40.2]
+        thumb_map["zoom"] = 4.65
+        thumb_map["end_zoom"] = 4.65
+        thumb_map["tilt_deg"] = 16.0
+        thumb_map["end_tilt_deg"] = 16.0
+        thumb_map["map_cx"] = 0.50
+        thumb_map["map_cy"] = 0.37
+        thumb_map["provider"] = "eox_s2"
+        thumb_map.pop("projection", None)
+        if isinstance(thumb_map.get("cam_v23_4"), dict):
+            thumb_map["cam_v23_4"]["center"] = [106.5, 40.2]
+            thumb_map["cam_v23_4"]["end_center"] = [106.5, 40.2]
+            thumb_map["cam_v23_4"]["zoom_start"] = 4.65
+            thumb_map["cam_v23_4"]["zoom_end"] = 4.65
+            thumb_map["cam_v23_4"]["pitch_start"] = 16.0
+            thumb_map["cam_v23_4"]["pitch_end"] = 16.0
+            thumb_map["cam_v23_4"]["projection"] = "satellite_map"
+        chosen_map = thumb_map
+        show_vn_sovereign = False
+    elif is_island_corridor_thumb:
+        base_is_map = next(
+            (m for m in maps if float(m.get("zoom") or 0.0) >= 10.0 and float(m.get("center", [0, 0])[0]) != 0.0),
+            maps[min(2, len(maps) - 1)],
+        )
+        thumb_map = copy.deepcopy(base_is_map)
+        thumb_map["center"] = [103.986, 10.146]
+        thumb_map["end_center"] = [103.986, 10.146]
+        thumb_map["zoom"] = 11.35
+        thumb_map["end_zoom"] = 11.35
+        thumb_map["tilt_deg"] = 18.0
+        thumb_map["end_tilt_deg"] = 18.0
+        thumb_map["map_cx"] = 0.50
+        thumb_map["map_cy"] = 0.39
+        thumb_map["provider"] = "esri_world"
+        thumb_map["polygons"] = []
+        if isinstance(thumb_map.get("cam_v23_4"), dict):
+            thumb_map["cam_v23_4"]["center"] = [103.986, 10.146]
+            thumb_map["cam_v23_4"]["end_center"] = [103.986, 10.146]
+            thumb_map["cam_v23_4"]["zoom_start"] = 11.35
+            thumb_map["cam_v23_4"]["zoom_end"] = 11.35
+            thumb_map["cam_v23_4"]["pitch_start"] = 18.0
+            thumb_map["cam_v23_4"]["pitch_end"] = 18.0
+        chosen_map = thumb_map
+        show_vn_sovereign = False
+    elif is_central_biendong_thumb:
+        thumb_map = copy.deepcopy(chosen_map)
+        thumb_map["center"] = [110.8, 13.8]
+        thumb_map["end_center"] = [110.8, 13.8]
+        thumb_map["zoom"] = 5.45
+        thumb_map["end_zoom"] = 5.45
+        thumb_map["tilt_deg"] = 16.0
+        thumb_map["end_tilt_deg"] = 16.0
+        thumb_map["map_cx"] = 0.50
+        thumb_map["map_cy"] = 0.44
+        thumb_map["provider"] = "eox_s2"
+        if isinstance(thumb_map.get("cam_v23_4"), dict):
+            thumb_map["cam_v23_4"]["center"] = [110.8, 13.8]
+            thumb_map["cam_v23_4"]["end_center"] = [110.8, 13.8]
+            thumb_map["cam_v23_4"]["zoom_start"] = 5.45
+            thumb_map["cam_v23_4"]["zoom_end"] = 5.45
+            thumb_map["cam_v23_4"]["pitch_start"] = 16.0
+            thumb_map["cam_v23_4"]["pitch_end"] = 16.0
+        if (
+            chosen_globe is not None
+            and isinstance(chosen_globe.get("polygons"), list)
+            and len(chosen_globe["polygons"]) > len(thumb_map.get("polygons") or [])
+        ):
+            thumb_map["polygons"] = copy.deepcopy(chosen_globe["polygons"])
+        chosen_map = thumb_map
+
     t_eval = 0.72 if macro_arc_thumb else 0.68
     use_globe = bool(
         is_equatorial_split
         or is_converging_globe
         or (
-            not prefer_satellite_map
+            not is_great_wall_corridor_thumb
+            and not is_island_corridor_thumb
+            and not prefer_satellite_map
             and chosen_globe is not None
             and (chosen_map is None or float(chosen_globe.get("zoom", 3.5)) < 5.8)
         )
     )
+    if not use_globe and chosen_map is not None:
+        chosen_map = copy.deepcopy(chosen_map)
+        chosen_map["id"] = f"thumb_v2_{chosen_map.get('id') or 'map'}"
+        chosen_map.setdefault("provider", "esri_world" if float(chosen_map.get("zoom", 8.0)) >= 10.2 else "eox_s2")
     map_specs_list = [] if use_globe else ([copy.deepcopy(chosen_map)] if chosen_map is not None else [])
     focal_isos: list[str] = []
     for sh_a in audit_shots:
@@ -454,16 +554,14 @@ def generate_thumbnail_v2(
         map_specs_list,
         osm_specs_list,
         render_size=(THUMB_W, THUMB_H),
+        cleanup_stale=False,
     )
     if is_world:
         osm_polygons.pop("VNM", None)
 
-    loaded_mosaics: dict[str, Any] = {}
-    mosaic_metas: dict[str, dict[str, Any]] = {}
-    for m_id, mp in (mosaic_meta or {}).items():
-        mosaic_metas[m_id] = mp
-        with Image.open(mp["abs_path"]) as src:
-            loaded_mosaics[m_id] = src.convert("RGB")
+    from engine.render_resources import LazyMosaics
+    mosaic_metas = dict(mosaic_meta or {})
+    loaded_mosaics = LazyMosaics(mosaic_metas)
 
     thumb_grade: dict[str, Any] = {
         "brightness": 1.22,
@@ -556,18 +654,50 @@ def generate_thumbnail_v2(
         m_cfg["tactical_overlays"] = {}
         m_cfg["suppress_sovereign_labels"] = not show_vn_sovereign
         m_cfg["map_cy"] = 0.38
-        if thumb_flag_polys:
+        if is_island_corridor_thumb:
+            m_cfg["polygons"] = []
+            m_cfg["suppress_sovereign_labels"] = True
+        elif thumb_flag_polys:
             m_cfg["polygons"] = thumb_flag_polys
         m_me = copy.deepcopy(dict(m_cfg.get("mapeffect_layers") or {}))
         for k_clr in (
             "pins_v2", "country_flags", "stroke_icons", "utilities", "custom_media",
-            "moving_objects_3d", "weather", "historical_stamp", "chart", "callout", "media_card",
+            "moving_objects_3d", "weather", "historical_stamp", "template_popup", "chart", "callout", "media_card",
         ):
             m_me.pop(k_clr, None)
         c_ctr = list(m_cfg.get("center") or [0.0, 0.0])
         c_lon, c_lat = float(c_ctr[0]), float(c_ctr[1])
         m_z = float(m_cfg.get("end_zoom") or m_cfg.get("zoom") or 9.2)
         px_deg = 360.0 / (256.0 * (2.0 ** max(2.0, m_z)))
+        if is_great_wall_corridor_thumb and not m_me.get("real_routes"):
+            m_me["real_routes"] = [{
+                "mode": "oto",
+                "points": [
+                    [119.7918, 39.9675], [118.2000, 40.4000], [116.0169, 40.3597],
+                    [111.8000, 39.2000], [106.5000, 39.8000], [98.2147, 39.8017], [91.0000, 40.5000],
+                ],
+                "color": "gold", "vehicle": "", "dashed": False, "animated_arrow": True,
+                "moving_arrows": False, "white_core": True, "glow": True, "width_ratio": 0.0085, "delay": 0.0,
+            }]
+            m_me["radar_coverages"] = [
+                {"lon": 119.7918, "lat": 39.9675, "radius_km": 110.0, "variant": "concentric_pulse", "color": "gold", "delay": 0.0},
+            ]
+        elif is_island_corridor_thumb and not m_me.get("real_routes"):
+            m_me["real_routes"] = [
+                {
+                    "mode": "duong_bay",
+                    "points": [[103.974, 10.172], [103.993, 10.1695], [104.011, 10.167]],
+                    "color": "gold", "vehicle": "", "dashed": False, "animated_arrow": False, "moving_arrows": False, "white_core": True, "glow": True, "width_ratio": 0.0085, "delay": 0.0,
+                },
+                {
+                    "mode": "oto",
+                    "points": [[103.9931, 10.1697], [103.9885, 10.1435], [103.9950, 10.1150]],
+                    "color": "amber", "vehicle": "", "dashed": False, "animated_arrow": True, "moving_arrows": False, "white_core": True, "glow": True, "width_ratio": 0.0075, "delay": 0.0,
+                },
+            ]
+            m_me["radar_coverages"] = [
+                {"lon": 103.9950, "lat": 10.1150, "radius_km": 2.4, "variant": "concentric_pulse", "color": "gold", "delay": 0.0},
+            ]
         if any(k in hint_low for k in ("luồng tàu", "tuyến hàng hải", "đỏ-vàng")) and not m_me.get("real_routes"):
             half_w = max(0.03, min(2.2, THUMB_W * px_deg * 0.34))
             arch_h = half_w * 0.24
@@ -662,12 +792,27 @@ def generate_thumbnail_v2(
                 _rt_th["delay"] = 0.0
                 _rt_th["draw_duration"] = 0.45
         if "radar" in hint_low:
-            rad_off = max(0.18, min(1.8, THUMB_W * px_deg * 0.22))
-            rad_km = max(18.0, min(95.0, rad_off * 111.0 * 0.72))
-            m_me["radar_coverages"] = [
-                {"lon": round(c_lon - rad_off * 0.25, 4), "lat": round(c_lat + rad_off * 0.92, 4), "radius_km": round(rad_km, 1), "variant": "sector_cone", "azimuth_deg": 235.0, "color": "amber", "delay": 0.0},
-                {"lon": round(c_lon + rad_off * 0.12, 4), "lat": round(c_lat - rad_off * 0.85, 4), "radius_km": round(rad_km, 1), "variant": "sector_cone", "azimuth_deg": 55.0, "color": "cyan", "delay": 0.0},
-            ]
+            if "biển đông" in hint_low or "240" in hint_low or "miền trung" in hint_low:
+                m_km = re.search(r"(\d+(?:\.\d+)?)\s*km", hint_low)
+                r_thumb_km = float(m_km.group(1)) if m_km else 240.0
+                m_me["radar_coverages"] = [
+                    {
+                        "lon": 108.25,
+                        "lat": 16.08,
+                        "radius_km": r_thumb_km,
+                        "variant": "sector_cone",
+                        "azimuth_deg": 335.0,
+                        "color": "amber",
+                        "delay": 0.0,
+                    },
+                ]
+            else:
+                rad_off = max(0.18, min(1.8, THUMB_W * px_deg * 0.22))
+                rad_km = max(18.0, min(95.0, rad_off * 111.0 * 0.72))
+                m_me["radar_coverages"] = [
+                    {"lon": round(c_lon - rad_off * 0.25, 4), "lat": round(c_lat + rad_off * 0.92, 4), "radius_km": round(rad_km, 1), "variant": "sector_cone", "azimuth_deg": 235.0, "color": "amber", "delay": 0.0},
+                    {"lon": round(c_lon + rad_off * 0.12, 4), "lat": round(c_lat - rad_off * 0.85, 4), "radius_km": round(rad_km, 1), "variant": "sector_cone", "azimuth_deg": 55.0, "color": "cyan", "delay": 0.0},
+                ]
         m_cfg["mapeffect_layers"] = m_me
         cp = m_cfg.get("cam_v23_4")
         if isinstance(cp, dict) and cp.get("camera_mode"):
@@ -688,10 +833,24 @@ def generate_thumbnail_v2(
     _draw_gradient_backdrop(canvas)
 
     raw_auth_lines = [sanitize_card_title(ln).upper() for ln in (thumb_spec.get("lines") or []) if sanitize_card_title(ln)][:2]
+    if raw_auth_lines and sum(len(_spoken_word_tokens(ln)) for ln in raw_auth_lines) > 8:
+        filler = {"CỦA", "TẠI", "Ở", "VÀ", "TRÊN", "TRONG", "CHO", "VỀ", "VỚI", "TỪ", "ĐỂ", "MÀ", "KHI", "ĐÃ"}
+        condensed_lines: list[str] = []
+        budget = 8
+        for idx_ln, ln in enumerate(raw_auth_lines):
+            max_ln = min(4 if len(raw_auth_lines) > 1 else 8, budget - (1 if idx_ln == 0 and len(raw_auth_lines) > 1 else 0))
+            toks = _spoken_word_tokens(ln)
+            while len(toks) > max(1, max_ln) and toks[-1] in filler:
+                toks.pop()
+            toks = toks[: max(1, max_ln)]
+            if toks:
+                condensed_lines.append(" ".join(toks))
+                budget = max(0, budget - len(toks))
+        raw_auth_lines = condensed_lines
     authored_hero_flag = bool(
         raw_auth_lines
-        and all(1 <= len(ln.split()) <= 7 for ln in raw_auth_lines)
-        and sum(len(ln.split()) for ln in raw_auth_lines) <= 12
+        and all(1 <= len(_spoken_word_tokens(ln)) <= 7 for ln in raw_auth_lines)
+        and 1 <= sum(len(_spoken_word_tokens(ln)) for ln in raw_auth_lines) <= 8
     )
     if authored_hero_flag:
         headline = " ".join(raw_auth_lines)
@@ -809,7 +968,7 @@ def generate_thumbnail_v2(
         "lines": lines,
         "authored_hero_lines": authored_hero_flag,
         "font_size_px": font_px,
-        "word_count": len(headline.split()),
+        "word_count": len(_spoken_word_tokens(headline)),
         "line_count": len(lines),
         "line_height_ratio": lh_ratio,
         "text_block_count": 1,

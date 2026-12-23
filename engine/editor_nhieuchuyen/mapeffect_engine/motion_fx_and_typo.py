@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 from typing import Any, Callable
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -10,9 +11,10 @@ from ..canvases_and_widgets import (
     compute_cut_safe_text_alpha,
     draw_section_header,
     draw_split_flap_counter_card,
+    fit_raster_no_upscale,
     render_widget,
 )
-from ..tokens import clamp01, clip_to_safe_rect, get_font, normalize_render_glyphs, resolve_color, safe_rect, smoothstep
+from ..tokens import clamp01, clip_to_safe_rect, draw_frosted_glass_panel, get_font, normalize_render_glyphs, resolve_color, safe_rect, smoothstep
 from .media_tools import load_media_frame_at_time, remove_media_background, render_media_polygon_zone, render_tracked_media_attachment
 from .moving_objects_3d import clamp_asset_size_ratio
 from .stroke_icons_100 import render_stroke_draw_icon_100
@@ -314,6 +316,9 @@ def render_3d_directional_arrow(
     for arr in arrows_cfg:
         if not isinstance(arr, dict):
             continue
+        from engine.entity_3d.visual_context import validate_route_context
+        if validate_route_context(arr):
+            continue
         p0 = arr.get("from")
         if not (isinstance(p0, (list, tuple)) and len(p0) >= 2):
             continue
@@ -436,108 +441,213 @@ def render_on_map_chart(
             canvas.alpha_composite(layer)
             return
 
-    card_w = min(safe_r - safe_l - 8, max(160, round(w * float(chart_cfg.get("width", 0.68)))))
-    card_h = max(130, min(safe_b - max(safe_t, content_top) - 8, round(h * float(chart_cfg.get("height", 0.22)))))
-    cx0 = max(safe_l + 4, min(safe_r - card_w - 4, round(float(chart_cfg.get("x", 0.08)) * w)))
-    cy0 = max(max(safe_t + 4, content_top), min(safe_b - card_h - 4, round(float(chart_cfg.get("y", 0.44)) * h)))
+    if ctype == "donut":
+        raw_w_d = chart_cfg.get("width_ratio") if chart_cfg.get("width_ratio") is not None else chart_cfg.get("width")
+        eff_w_d = clamp_asset_size_ratio("card", float(raw_w_d) if raw_w_d is not None else 0.38, cur_zoom)
+        card_w = min(safe_r - safe_l - 8, max(round(w * 0.34), round(w * max(0.34, eff_w_d))))
+        req_x_d = float(chart_cfg["x"]) if chart_cfg.get("x") is not None else max(0.44, 0.83 - eff_w_d)
+        cx0 = max(safe_l + 6, min(safe_r - card_w - 6, round(req_x_d * w)))
+        card_h = max(round(card_w * 1.12), min(safe_b - max(safe_t, content_top) - 10, round(h * float(chart_cfg.get("height", 0.25)))))
+        cy0 = max(max(safe_t + 6, content_top + 8), min(safe_b - card_h - 6, round(float(chart_cfg.get("y", 0.40)) * h)))
+
+        layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        drw = ImageDraw.Draw(layer, "RGBA")
+        draw_frosted_glass_panel(
+            canvas,
+            layer,
+            (cx0, cy0, cx0 + card_w, cy0 + card_h),
+            radius=13,
+            blur_px=13.0,
+            tint_rgba=(11, 18, 32, 188),
+            border_rgba=(245, 158, 11, 220),
+            border_w=max(1, round(w * 0.002)),
+            alpha_mul=alpha_u,
+        )
+        title = normalize_render_glyphs(str(chart_cfg.get("title") or "CƠ CẤU DỮ LIỆU").strip().upper())
+        fnt_t = get_font(max(11, round(w * 0.0195)), "extrabold")
+        fnt_v = get_font(max(10, round(w * 0.016)), "bold")
+        drw.text((cx0 + 14, cy0 + 10), title, font=fnt_t, fill=(250, 204, 21, round(250 * alpha_u)))
+
+        vals = [float(r.get("value", 0.0)) for r in rows[:6] if isinstance(r, dict)]
+        lbls = [normalize_render_glyphs(str(r.get("label") or f"M{i+1}")) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
+        cols = [resolve_color(r.get("color"), [(56, 189, 248), (245, 158, 11), (34, 197, 94), (239, 68, 68), (168, 85, 247), (249, 115, 22)][i % 6]) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
+        if not vals:
+            return
+        tot = max(1e-3, sum(max(0.0, v) for v in vals))
+        grow_u = smoothstep((t_shot - float(chart_cfg.get("delay", 0.08))) / 0.42)
+        legend_rows = min(4, len(vals))
+        leg_h = legend_rows * 22 + 12
+        avail_ring_h = max(72, card_h - 42 - leg_h)
+        r_d = max(28, min((card_w - 36) // 2, avail_ring_h // 2 - 4))
+        dcx = cx0 + card_w * 0.5
+        dcy = cy0 + 34 + avail_ring_h * 0.5
+
+        # 2x SSAA crisp anti-aliased donut ring
+        ss_box = r_d * 4 + 16
+        ss_im = Image.new("RGBA", (ss_box, ss_box), (0, 0, 0, 0))
+        ss_drw = ImageDraw.Draw(ss_im, "RGBA")
+        sc = ss_box * 0.5
+        sr = r_d * 2.0
+        a_cur = -90.0
+        for val, col in zip(vals, cols):
+            span = (max(0.0, val) / tot) * 360.0 * grow_u
+            if span > 1.0:
+                ss_drw.pieslice((sc - sr, sc - sr, sc + sr, sc + sr), a_cur, a_cur + span, fill=(col[0], col[1], col[2], round(242 * alpha_u)))
+            a_cur += span
+        sir = sr * 0.56
+        hole_m = Image.new("L", (ss_box, ss_box), 255)
+        ImageDraw.Draw(hole_m).ellipse((sc - sir, sc - sir, sc + sir, sc + sir), fill=0)
+        ss_im.putalpha(ImageChops.darker(ss_im.getchannel("A"), hole_m))
+        ss_drw.ellipse((sc - sr, sc - sr, sc + sr, sc + sr), outline=(248, 250, 252, round(40 * alpha_u)), width=2)
+        ring_down = ss_im.resize((ss_box // 2, ss_box // 2), Image.Resampling.LANCZOS)
+        layer.alpha_composite(ring_down, (round(dcx - ring_down.width * 0.5), round(dcy - ring_down.height * 0.5)))
+
+        tot_lbl = f"{round(tot)}" if abs(tot - round(tot)) < 0.05 else f"{tot:.1f}"
+        fnt_tot = get_font(max(13, round(r_d * 0.44)), "extrabold")
+        tb_tot = drw.textbbox((0, 0), tot_lbl, font=fnt_tot)
+        drw.text((round(dcx - (tb_tot[2] - tb_tot[0]) * 0.5 - tb_tot[0]), round(dcy - (tb_tot[3] - tb_tot[1]) * 0.5 - tb_tot[1])), tot_lbl, font=fnt_tot, fill=(250, 204, 21, round(250 * alpha_u)))
+
+        leg_y0 = round(dcy + r_d + 10)
+        for i, (lbl, val, col) in enumerate(zip(lbls[:4], vals[:4], cols[:4])):
+            ly = leg_y0 + i * 21
+            if ly + 16 > cy0 + card_h - 4:
+                break
+            lx = cx0 + 14
+            drw.rounded_rectangle((lx, ly + 3, lx + 10, ly + 13), radius=2, fill=(col[0], col[1], col[2], round(245 * alpha_u)))
+            pct_s = f"{round(val * 100 / tot)}%"
+            val_i = f"{round(val)}" if abs(val - round(val)) < 0.05 else f"{val:.1f}"
+            row_txt = f"{lbl} · {val_i} ({pct_s})"
+            max_tw = card_w - 38
+            if drw.textlength(row_txt, font=fnt_v) > max_tw:
+                row_txt = f"{lbl[:15]} · {pct_s}"
+            drw.text((lx + 15, ly), row_txt, font=fnt_v, fill=(241, 245, 249, round(244 * alpha_u)))
+
+        clip_to_safe_rect(layer, safe_rect(canvas.size))
+        canvas.alpha_composite(layer)
+        return
+
+    raw_w_m = chart_cfg.get("width_ratio") if chart_cfg.get("width_ratio") is not None else chart_cfg.get("width")
+    eff_w_m = clamp_asset_size_ratio("card", float(raw_w_m) if raw_w_m is not None else 0.40, cur_zoom) if raw_w_m is not None or float(chart_cfg.get("x", 0.08)) >= 0.40 else float(chart_cfg.get("width", 0.68))
+    card_w = min(safe_r - safe_l - 8, max(round(w * 0.34), round(w * max(0.34, eff_w_m))))
+    req_x_m = float(chart_cfg.get("x", 0.44))
+    cx0 = max(safe_l + 6, min(safe_r - card_w - 6, round(req_x_m * w)))
+    card_h = max(round(card_w * 0.92), min(safe_b - max(safe_t, content_top) - 10, round(h * float(chart_cfg.get("height", 0.25)))))
+    cy0 = max(max(safe_t + 6, content_top + 8), min(safe_b - card_h - 6, round(float(chart_cfg.get("y", 0.40)) * h)))
 
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    drw = ImageDraw.Draw(layer, "RGBA")
-    bg_a = round(212 * alpha_u)
-    drw.rounded_rectangle((cx0, cy0, cx0 + card_w, cy0 + card_h), radius=14, fill=(8, 15, 28, bg_a), outline=(56, 189, 248, round(195 * alpha_u)), width=2)
+    draw_frosted_glass_panel(
+        canvas,
+        layer,
+        (cx0, cy0, cx0 + card_w, cy0 + card_h),
+        radius=13,
+        blur_px=13.0,
+        tint_rgba=(11, 18, 32, 188),
+        border_rgba=(245, 158, 11, 220),
+        border_w=max(1, round(w * 0.002)),
+        alpha_mul=alpha_u,
+    )
+    fg_hi = Image.new("RGBA", (card_w * 2, card_h * 2), (0, 0, 0, 0))
+    drw = ImageDraw.Draw(fg_hi, "RGBA")
 
     title = normalize_render_glyphs(str(chart_cfg.get("title") or "BIỂU ĐỒ DỮ LIỆU").strip().upper())
-    fnt_t = get_font(max(12, round(w * 0.021)), "extrabold")
-    fnt_v = get_font(max(11, round(w * 0.017)), "bold")
-    drw.text((cx0 + 14, cy0 + 10), title, font=fnt_t, fill=(250, 204, 21, round(248 * alpha_u)))
+    t_sz_c = max(24, round(w * 0.0195) * 2)
+    fnt_t = get_font(t_sz_c, "extrabold")
+    while t_sz_c > 20 and (drw.textlength(title, font=fnt_t) + 56) > card_w * 2:
+        t_sz_c -= 2
+        fnt_t = get_font(t_sz_c, "extrabold")
+    fnt_v = get_font(max(20, round(w * 0.0165) * 2), "bold")
+    fnt_nv = get_font(max(20, round(w * 0.0165) * 2), "extrabold")
+    drw.text((26, 20), title, font=fnt_t, fill=(250, 204, 21, round(250 * alpha_u)))
 
     vals = [float(r.get("value", 0.0)) for r in rows[:6] if isinstance(r, dict)]
     lbls = [normalize_render_glyphs(str(r.get("label") or f"M{i+1}")) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
-    cols = [resolve_color(r.get("color"), [(56, 189, 248), (250, 204, 21), (34, 197, 94), (239, 68, 68), (168, 85, 247), (249, 115, 22)][i % 6]) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
+    cols = [resolve_color(r.get("color"), [(56, 189, 248), (245, 158, 11), (34, 197, 94), (239, 68, 68), (168, 85, 247), (249, 115, 22)][i % 6]) for i, r in enumerate(rows[:6]) if isinstance(r, dict)]
     if not vals:
         return
     max_v = max(1e-3, max(vals))
     grow_u = smoothstep((t_shot - float(chart_cfg.get("delay", 0.08))) / 0.42)
 
-    px0, py0 = cx0 + 16, cy0 + 38
-    pw, ph = card_w - 32, max(48, card_h - 54)
+    px0, py0 = 28, 72
+    pw, ph = card_w * 2 - 56, max(108, card_h * 2 - 96)
 
     if ctype == "horizontal_bar":
         row_h = ph / max(1, len(vals))
+        bar_max_w = max(96, pw - 84)
         for i, (val, lbl, col) in enumerate(zip(vals, lbls, cols)):
-            by = py0 + i * row_h + 4
-            bh = max(10, round(row_h * 0.56))
-            bw = max(4, round((val / max_v) * pw * 0.62 * grow_u))
-            drw.text((px0, by), lbl[:14], font=fnt_v, fill=(226, 232, 240, round(240 * alpha_u)))
-            bx_s = px0 + round(pw * 0.34)
-            drw.rounded_rectangle((bx_s, by, bx_s + bw, by + bh), radius=4, fill=(col[0], col[1], col[2], round(235 * alpha_u)))
+            by_lbl = py0 + i * row_h + 2
+            lbl_txt = lbl
+            while len(lbl_txt) > 8 and drw.textlength(lbl_txt, font=fnt_v) > pw - 16:
+                lbl_txt = lbl_txt[:-2] + "…"
+            drw.text((px0, by_lbl), lbl_txt, font=fnt_v, fill=(226, 232, 240, round(244 * alpha_u)))
+            by_bar = by_lbl + 30
+            bh = max(22, min(36, round(row_h * 0.34)))
+            drw.rounded_rectangle((px0, by_bar, px0 + bar_max_w, by_bar + bh), radius=10, fill=(27, 36, 54, round(220 * alpha_u)))
+            bw = max(16, round((val / max_v) * bar_max_w * grow_u))
+            drw.rounded_rectangle((px0, by_bar, px0 + bw, by_bar + bh), radius=10, fill=(col[0], col[1], col[2], round(242 * alpha_u)))
+            v_str = f"{round(val * grow_u)}" if abs(val - round(val)) < 0.05 else f"{(val * grow_u):.1f}"
+            drw.text((px0 + bar_max_w + 12, by_bar - 2), v_str, font=fnt_nv, fill=(250, 204, 21, round(250 * alpha_u)))
 
     elif ctype == "line":
         pts_l: list[tuple[float, float]] = []
         n_v = max(2, len(vals))
+        gx0, gx1 = px0 + 16, px0 + pw - 16
+        gy0, gy1 = py0 + 20, py0 + ph - 44
+        for gi in range(3):
+            gy_g = gy0 + (gy1 - gy0) * (gi / 2.0)
+            drw.line([(gx0, gy_g), (gx1, gy_g)], fill=(148, 163, 184, round(55 * alpha_u)), width=2)
         for i, val in enumerate(vals):
-            lx = px0 + (i / max(1, n_v - 1)) * pw
-            ly = py0 + ph - 18 - (val / max_v) * max(16, ph - 26)
+            lx = gx0 + (i / max(1, n_v - 1)) * max(40.0, gx1 - gx0)
+            ly = gy1 - (val / max_v) * max(40.0, gy1 - gy0)
             pts_l.append((lx, ly))
         n_draw = max(2, round(len(pts_l) * grow_u)) if len(pts_l) >= 2 else len(pts_l)
         sub_l = pts_l[:n_draw]
         if len(sub_l) >= 2:
-            drw.line(sub_l, fill=(56, 189, 248, round(240 * alpha_u)), width=4, joint="curve")
-        for lx, ly in sub_l:
-            drw.ellipse((lx - 4, ly - 4, lx + 4, ly + 4), fill=(250, 204, 21, round(250 * alpha_u)))
+            poly_fill = [(sub_l[0][0], gy1)] + sub_l + [(sub_l[-1][0], gy1)]
+            drw.polygon(poly_fill, fill=(56, 189, 248, round(46 * alpha_u)))
+            drw.line(sub_l, fill=(56, 189, 248, round(242 * alpha_u)), width=8, joint="curve")
+        for li_p, (lx, ly) in enumerate(sub_l):
+            dot_c = (245, 158, 11) if li_p == len(sub_l) - 1 else (250, 204, 21)
+            drw.ellipse((lx - 8, ly - 8, lx + 8, ly + 8), fill=(dot_c[0], dot_c[1], dot_c[2], round(252 * alpha_u)), outline=(255, 255, 255, round(220 * alpha_u)), width=2)
+        fnt_x = get_font(max(18, round(w * 0.014) * 2), "bold")
+        drw.text((gx0, gy1 + 8), lbls[0][:10], font=fnt_x, fill=(148, 163, 184, round(235 * alpha_u)))
+        end_lbl = lbls[-1][:10]
+        drw.text((max(gx0 + 60, gx1 - drw.textlength(end_lbl, font=fnt_x)), gy1 + 8), end_lbl, font=fnt_x, fill=(250, 204, 21, round(245 * alpha_u)))
 
-    elif ctype == "donut":
-        tot = max(1e-3, sum(max(0.0, v) for v in vals))
-        r_d = max(22, min(pw // 4, ph // 2 - 4))
-        dcx, dcy = px0 + r_d + 8, py0 + ph * 0.5
-        a_cur = -90.0
-        for val, lbl, col in zip(vals, lbls, cols):
-            span = (max(0.0, val) / tot) * 360.0 * grow_u
-            if span > 1.0:
-                drw.pieslice((dcx - r_d, dcy - r_d, dcx + r_d, dcy + r_d), a_cur, a_cur + span, fill=(col[0], col[1], col[2], round(235 * alpha_u)))
-            a_cur += span
-        ir = round(r_d * 0.54)
-        drw.ellipse((dcx - ir, dcy - ir, dcx + ir, dcy + ir), fill=(8, 15, 28, bg_a))
-        for i, (lbl, val, col) in enumerate(zip(lbls[:4], vals[:4], cols[:4])):
-            ly = py0 + i * 20 + 6
-            lx = dcx + r_d + 18
-            drw.rectangle((lx, ly + 3, lx + 10, ly + 13), fill=(col[0], col[1], col[2], round(245 * alpha_u)))
-            drw.text((lx + 16, ly), f"{lbl[:12]} ({round(val * 100 / tot)}%)", font=fnt_v, fill=(241, 245, 249, round(240 * alpha_u)))
-
-    else:  # column
-        fnt_num = get_font(max(10, round(w * 0.017)), "extrabold")
-        fnt_cat = get_font(max(8, round(w * 0.0135)), "bold")
+    else:  # non-donut / fallback column
+        fnt_num = get_font(max(20, round(w * 0.0175) * 2), "extrabold")
+        fnt_cat = get_font(max(18, round(w * 0.014) * 2), "bold")
         slot_w = pw / max(1, len(vals))
-        bar_w = max(14, round(slot_w * 0.48))
-        top_pad = 18
-        bot_pad = 24
+        bar_w = max(28, round(slot_w * 0.48))
+        top_pad = 36
+        bot_pad = 48
         base_y = py0 + ph - bot_pad
-        avail_h = max(18, ph - top_pad - bot_pad)
-        drw.line([(px0, base_y), (px0 + pw, base_y)], fill=(148, 163, 184, round(130 * alpha_u)), width=1)
+        avail_h = max(36, ph - top_pad - bot_pad)
+        drw.line([(px0, base_y), (px0 + pw, base_y)], fill=(148, 163, 184, round(130 * alpha_u)), width=2)
         for i, (val, lbl, col) in enumerate(zip(vals, lbls, cols)):
             cx_col = px0 + (i + 0.5) * slot_w
             bx = cx_col - bar_w * 0.5
-            bh = max(8, round((val / max_v) * avail_h * grow_u))
-            drw.rounded_rectangle((bx, base_y - bh, bx + bar_w, base_y), radius=5, fill=(col[0], col[1], col[2], round(238 * alpha_u)))
-            drw.line([(bx + 2, base_y - bh + 2), (bx + bar_w - 2, base_y - bh + 2)], fill=(255, 255, 255, round(150 * alpha_u)), width=2)
+            bh = max(16, round((val / max_v) * avail_h * grow_u))
+            drw.rounded_rectangle((bx, base_y - bh, bx + bar_w, base_y), radius=10, fill=(col[0], col[1], col[2], round(238 * alpha_u)))
+            drw.line([(bx + 4, base_y - bh + 4), (bx + bar_w - 4, base_y - bh + 4)], fill=(255, 255, 255, round(150 * alpha_u)), width=4)
             cur_v = val * grow_u
             v_str = f"{round(cur_v)}" if abs(val - round(val)) < 0.05 else f"{cur_v:.1f}"
             tv = drw.textbbox((0, 0), v_str, font=fnt_num)
             vx = round(cx_col - (tv[2] - tv[0]) * 0.5 - tv[0])
-            vy = max(py0, round(base_y - bh - (tv[3] - tv[1]) - 5 - tv[1]))
+            vy = max(py0, round(base_y - bh - (tv[3] - tv[1]) - 10 - tv[1]))
             drw.text((vx, vy), v_str, font=fnt_num, fill=(250, 204, 21, round(250 * alpha_u)))
             tc = drw.textbbox((0, 0), lbl, font=fnt_cat)
-            if (tc[2] - tc[0]) <= slot_w - 3 or " " not in lbl:
-                lx = max(cx0 + 4, min(cx0 + card_w - (tc[2] - tc[0]) - 4, round(cx_col - (tc[2] - tc[0]) * 0.5 - tc[0])))
-                drw.text((lx, base_y + 4 - tc[1]), lbl, font=fnt_cat, fill=(226, 232, 240, round(240 * alpha_u)))
+            if (tc[2] - tc[0]) <= slot_w - 6 or " " not in lbl:
+                lx = max(8, min(card_w * 2 - (tc[2] - tc[0]) - 8, round(cx_col - (tc[2] - tc[0]) * 0.5 - tc[0])))
+                drw.text((lx, base_y + 8 - tc[1]), lbl, font=fnt_cat, fill=(226, 232, 240, round(240 * alpha_u)))
             else:
                 parts_c = lbl.split()
                 mid_c = max(1, len(parts_c) // 2)
                 for li, line_c in enumerate((" ".join(parts_c[:mid_c]), " ".join(parts_c[mid_c:]))):
                     tl = drw.textbbox((0, 0), line_c, font=fnt_cat)
-                    lx = max(cx0 + 4, min(cx0 + card_w - (tl[2] - tl[0]) - 4, round(cx_col - (tl[2] - tl[0]) * 0.5 - tl[0])))
-                    drw.text((lx, base_y + 3 + li * 10 - tl[1]), line_c, font=fnt_cat, fill=(226, 232, 240, round(240 * alpha_u)))
+                    lx = max(8, min(card_w * 2 - (tl[2] - tl[0]) - 8, round(cx_col - (tl[2] - tl[0]) * 0.5 - tl[0])))
+                    drw.text((lx, base_y + 6 + li * 20 - tl[1]), line_c, font=fnt_cat, fill=(226, 232, 240, round(240 * alpha_u)))
 
+    layer.alpha_composite(fg_hi.resize((card_w, card_h), Image.Resampling.LANCZOS), (cx0, cy0))
     clip_to_safe_rect(layer, safe_rect(canvas.size))
     canvas.alpha_composite(layer)
 
@@ -605,9 +715,9 @@ def render_callout_layer(
 
         if src_im is not None:
             # Render real press photos intact inside a clean Editorial Glass Card (zero GrabCut artifacts)
-            card_w = min(safe_r - safe_l - 14, max(168, round(w * float(callout_cfg.get("card_width", 0.42)))))
+            card_w = min(safe_r - safe_l - 14, max(round(w * 0.34), round(w * max(0.34, float(callout_cfg.get("card_width", 0.42))))))
             img_h = max(92, round(card_w * 0.62))
-            fnt_cap = get_font(max(11, round(w * 0.018)), "extrabold")
+            fnt_cap = get_font(max(12, round(w * 0.018)), "extrabold")
             tb_c = drw.textbbox((0, 0), cap.upper(), font=fnt_cap) if cap else (0, 0, 0, 0)
             foot_h = (tb_c[3] - tb_c[1]) + 18 if cap else 8
             card_h = img_h + foot_h
@@ -633,26 +743,25 @@ def render_callout_layer(
             )
             layer.alpha_composite(halo.filter(ImageFilter.GaussianBlur(8)))
 
-            drw.rounded_rectangle(
+            draw_frosted_glass_panel(
+                canvas,
+                layer,
                 (bx, by, bx + card_w, by + card_h),
                 radius=12,
-                fill=(11, 18, 32, round(238 * alpha_u)),
-                outline=(245, 158, 11, round(215 * alpha_u)),
-                width=max(1, round(w * 0.0020)),
+                blur_px=13.0,
+                tint_rgba=(11, 18, 32, 190),
+                border_rgba=(245, 158, 11, 225),
+                border_w=max(1, round(w * 0.0020)),
+                alpha_mul=alpha_u,
             )
             in_w, in_h = max(40, card_w - 6), max(40, img_h - 4)
             kb = 1.00 + 0.06 * smoothstep(t_shot)
-            src_rgb = src_im.convert("RGB")
-            sc_fit = max(in_w / float(max(1, src_rgb.width)), in_h / float(max(1, src_rgb.height))) * kb
-            rw = max(in_w, round(src_rgb.width * sc_fit))
-            rh = max(in_h, round(src_rgb.height * sc_fit))
-            resized = src_rgb.resize((rw, rh), Image.Resampling.LANCZOS)
-            cx_c = (rw - in_w) // 2
-            cy_c = (rh - in_h) // 2
-            cropped = resized.crop((cx_c, cy_c, cx_c + in_w, cy_c + in_h)).convert("RGBA")
-            mask_p = Image.new("L", (in_w, in_h), 0)
-            ImageDraw.Draw(mask_p).rounded_rectangle((0, 0, in_w - 1, in_h - 1), radius=9, fill=round(255 * alpha_u))
-            cropped.putalpha(mask_p)
+            cropped, _ = fit_raster_no_upscale(
+                src_im, in_w, in_h, zoom_req=kb, drift=smoothstep(t_shot) * 0.5, v_drift=smoothstep(t_shot) * 0.5
+            )
+            mask_hi_p = Image.new("L", (in_w * 2, in_h * 2), 0)
+            ImageDraw.Draw(mask_hi_p).rounded_rectangle((0, 0, in_w * 2 - 1, in_h * 2 - 1), radius=18, fill=round(255 * alpha_u))
+            cropped.putalpha(mask_hi_p.resize((in_w, in_h), Image.Resampling.LANCZOS))
             layer.alpha_composite(cropped, (bx + 3, by + 3))
             if cap:
                 drw.text((bx + 12 - tb_c[0], by + img_h + 6 - tb_c[1]), cap.upper(), font=fnt_cap, fill=(248, 250, 252, round(248 * alpha_u)))
@@ -693,22 +802,59 @@ def render_callout_layer(
     else:
         title = normalize_render_glyphs(str(callout_cfg.get("title") or callout_cfg.get("label") or "ĐIỂM NÓNG").strip().upper())
         sub = normalize_render_glyphs(str(callout_cfg.get("subtitle") or callout_cfg.get("value") or "").strip())
-        fnt_t = get_font(max(12, round(w * 0.022)), "extrabold")
-        fnt_s = get_font(max(11, round(w * 0.018)), "bold")
-        tb_t = drw.textbbox((0, 0), title, font=fnt_t)
-        tb_s = drw.textbbox((0, 0), sub, font=fnt_s) if sub else (0, 0, 0, 0)
-        bw = max(tb_t[2] - tb_t[0], tb_s[2] - tb_s[0]) + 24
-        bh = (tb_t[3] - tb_t[1]) + ((tb_s[3] - tb_s[1]) + 6 if sub else 0) + 18
-        bx = max(safe_l + 6, min(safe_r - bw - 6, round(ax + w * 0.08 if ax < 0.52 * w else ax - bw - w * 0.08)))
-        by = max(max(safe_t + 6, content_top + 6), min(safe_b - bh - 6, round(ay - bh - h * 0.05)))
-        mid_x = 0.5 * (ax + bx + (0 if ax < bx else bw))
-        drw.line([(ax, ay), (mid_x, by + bh * 0.5), (bx if ax < bx else bx + bw, by + bh * 0.5)], fill=(col[0], col[1], col[2], round(240 * alpha_u)), width=2)
+        max_card_w = max(round(w * 0.34), round(w * max(0.34, float(callout_cfg.get("width_ratio") or 0.36))))
+        t_sz2 = max(24, round(w * 0.021) * 2)
+        s_sz2 = max(20, round(w * 0.0175) * 2)
+        fnt_t2 = get_font(t_sz2, "extrabold")
+        fnt_s2 = get_font(s_sz2, "bold")
+        while t_sz2 > 22 and (drw.textlength(title, font=fnt_t2) + 48) > max_card_w * 2:
+            t_sz2 -= 2
+            fnt_t2 = get_font(t_sz2, "extrabold")
+        while sub and s_sz2 > 18 and (drw.textlength(sub, font=fnt_s2) + 48) > max_card_w * 2:
+            s_sz2 -= 2
+            fnt_s2 = get_font(s_sz2, "bold")
+        tb_t2 = drw.textbbox((0, 0), title, font=fnt_t2)
+        tb_s2 = drw.textbbox((0, 0), sub, font=fnt_s2) if sub else (0, 0, 0, 0)
+        bw = min(safe_r - safe_l - 12, max(round(w * 0.34), round(max(tb_t2[2] - tb_t2[0], tb_s2[2] - tb_s2[0]) * 0.5) + 26))
+        bh = round(((tb_t2[3] - tb_t2[1]) + ((tb_s2[3] - tb_s2[1]) + 14 if sub else 0) + 36) * 0.5)
+        anchor_side = str(callout_cfg.get("anchor_side") or "").strip().lower()
+        if anchor_side == "left":
+            bx = max(safe_l + 6, min(round(w * 0.45) - bw, round(ax - bw * 0.4)))
+            by = max(safe_t + 6, content_top + 10)
+        elif anchor_side == "right":
+            bx = max(round(w * 0.44), min(safe_r - bw - 6, round(w * 0.82 - bw)))
+            by = max(max(safe_t + 6, content_top + 8), min(safe_b - bh - 6, round(ay - bh * 0.5)))
+        else:
+            bx = max(safe_l + 6, min(safe_r - bw - 6, round(ax + w * 0.08 if ax < 0.52 * w else ax - bw - w * 0.08)))
+            by = max(max(safe_t + 6, content_top + 6), min(safe_b - bh - 6, round(ay - bh - h * 0.05)))
+        conn_x = bx + bw if ax >= bx + bw * 0.5 else bx
+        conn_y = by + bh * 0.5
+        mid_x = 0.5 * (ax + conn_x)
+        drw.line([(ax, ay), (mid_x, conn_y), (conn_x, conn_y)], fill=(col[0], col[1], col[2], round(240 * alpha_u)), width=2)
         drw.ellipse((ax - 5, ay - 5, ax + 5, ay + 5), fill=(col[0], col[1], col[2], round(250 * alpha_u)), outline=(255, 255, 255, round(245 * alpha_u)), width=2)
-        bg_c = (45, 10, 14, round(232 * alpha_u)) if style == "warning_alert_callout" else (11, 18, 32, round(236 * alpha_u))
-        drw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=10, fill=bg_c, outline=(col[0], col[1], col[2], round(240 * alpha_u)), width=2)
-        drw.text((bx + 12 - tb_t[0], by + 8 - tb_t[1]), title, font=fnt_t, fill=(250, 204, 21, round(248 * alpha_u)))
+        bg_c = (45, 10, 14, 195) if style == "warning_alert_callout" else (11, 18, 32, 188)
+        draw_frosted_glass_panel(
+            canvas,
+            layer,
+            (bx, by, bx + bw, by + bh),
+            radius=10,
+            blur_px=12.0,
+            tint_rgba=bg_c,
+            border_rgba=(col[0], col[1], col[2], 235),
+            border_w=2,
+            alpha_mul=alpha_u,
+        )
+        fg_hi = Image.new("RGBA", (bw * 2, bh * 2), (0, 0, 0, 0))
+        dfg = ImageDraw.Draw(fg_hi, "RGBA")
+        dfg.text((24 - tb_t2[0], 16 - tb_t2[1]), title, font=fnt_t2, fill=(250, 204, 21, round(248 * alpha_u)))
         if sub:
-            drw.text((bx + 12 - tb_s[0], by + 14 + (tb_t[3] - tb_t[1]) - tb_s[1]), sub, font=fnt_s, fill=(241, 245, 249, round(240 * alpha_u)))
+            dfg.text((24 - tb_s2[0], 30 + (tb_t2[3] - tb_t2[1]) - tb_s2[1]), sub, font=fnt_s2, fill=(241, 245, 249, round(245 * alpha_u)))
+        layer.alpha_composite(fg_hi.resize((bw, bh), Image.Resampling.LANCZOS), (bx, by))
+        if str(callout_cfg.get("raw_style") or "").lower() in {"ca_congnghe", "ca_radarquet"}:
+            tk = max(7, round(bw * 0.07))
+            t_col = (125, 211, 252, round(245 * alpha_u))
+            for kx, ky, dx_k, dy_k in ((bx - 1, by - 1, 1, 1), (bx + bw + 1, by - 1, -1, 1), (bx - 1, by + bh + 1, 1, -1), (bx + bw + 1, by + bh + 1, -1, -1)):
+                drw.line([(kx, ky + dy_k * tk), (kx, ky), (kx + dx_k * tk, ky)], fill=t_col, width=2)
 
     canvas.alpha_composite(layer)
 
@@ -809,11 +955,17 @@ def render_kinetic_text_fx(
 
     eff_hdr = dict(header_cfg)
     eff_hdr["enforce_cut_guard"] = True
+    eff_hdr["instant_cover"] = True
+    # Keep the complete title in a stable two-line layout. Letter/word reveal
+    # previously consumed 34-36% of the shot and reflowed on every new token.
+    if preset_id in {"typewriter_tactical", "word_pop_gold", "hud_decode"}:
+        eff_hdr.setdefault("highlight_keyword", preset_id == "word_pop_gold")
+        preset_id = "clean_fade_up"
     headline = str(eff_hdr.get("headline") or "").strip()
     eff_top = top_y
 
     if preset_id == "split_reveal" and headline:
-        prog = smoothstep(t_shot / 0.28)
+        prog = smoothstep(t_shot / 0.06)
         eff_hdr["headline"] = headline
         hdr_layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
         out_top = draw_section_header(hdr_layer, eff_hdr, top_y=eff_top, t_shot=t_shot, dark_canvas=dark_canvas)
@@ -858,7 +1010,7 @@ def render_kinetic_text_fx(
     elif preset_id == "impact_slam":
         eff_hdr["headline_scale"] = float(eff_hdr.get("headline_scale", 0.044)) * (1.16 - 0.16 * smoothstep(t_shot / 0.20))
     elif preset_id == "clean_fade_up":
-        eff_top = top_y + round((1.0 - smoothstep(t_shot / 0.22)) * 14.0)
+        eff_top = top_y + round((1.0 - smoothstep(t_shot / 0.06)) * 14.0)
     elif preset_id == "highlight_sweep":
         w, h = canvas.size
         safe_l, safe_t, safe_r, safe_b = safe_rect(canvas.size)
@@ -907,55 +1059,273 @@ def render_historical_stamp_template(
     w, h = canvas.size
     safe_l, safe_t, safe_r, safe_b = safe_rect(canvas.size)
     raw_r = stamp_cfg.get("asset_size_ratio") if stamp_cfg.get("asset_size_ratio") is not None else stamp_cfg.get("size_ratio")
-    eff_r = clamp_asset_size_ratio("stamp", float(raw_r) if raw_r is not None else None, 7.0)
-    stamp_w = min(safe_r - safe_l - 12, max(120, round(w * eff_r)))
+    is_ribbon = str(stamp_cfg.get("mode") or "") == "timeline_ribbon" or "→" in txt_raw
+    if is_ribbon:
+        nodes = [p.strip().upper() for p in re.split(r"\s*→\s*", txt_raw) if p.strip()][:4]
+        eff_r = max(0.34, clamp_asset_size_ratio("card", float(raw_r) if raw_r is not None else 0.36, 7.0))
+        box_w = min(safe_r - safe_l - 12, max(round(w * 0.34), round(w * eff_r)))
+        f_ms = max(12, round(w * 0.022))
+        fnt_ms2 = get_font(f_ms * 2, "extrabold")
+        row_step2 = round(f_ms * 2 * 1.95)
+        box_h = 28 + len(nodes) * (row_step2 // 2)
+        bx1 = safe_r - 8
+        bx0 = max(safe_l + 6, bx1 - box_w)
+        by0 = max(safe_t + 8, min(safe_b - box_h - 10, content_top + round(h * 0.012)))
+        by1 = by0 + box_h
+        layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        draw_frosted_glass_panel(
+            canvas,
+            layer,
+            (bx0, by0, bx1, by1),
+            radius=12,
+            blur_px=12.0,
+            tint_rgba=(11, 18, 32, 188),
+            border_rgba=(245, 158, 11, 220),
+            border_w=max(1, round(w * 0.002)),
+            alpha_mul=alpha_u,
+        )
+        fg_hi = Image.new("RGBA", (box_w * 2, box_h * 2), (0, 0, 0, 0))
+        drw = ImageDraw.Draw(fg_hi, "RGBA")
+        line_x = 40
+        if len(nodes) >= 2:
+            y_top_n = 32 + row_step2 // 2
+            y_bot_n = 32 + (len(nodes) - 1) * row_step2 + row_step2 // 2
+            drw.line([(line_x, y_top_n), (line_x, y_bot_n)], fill=(245, 158, 11, round(170 * alpha_u)), width=4)
+        draw_u = smoothstep((t_shot - float(stamp_cfg.get("delay", 0.10))) / 0.42)
+        for ni, n_txt in enumerate(nodes):
+            ny_c = 32 + ni * row_step2 + row_step2 // 2
+            is_last = ni == len(nodes) - 1
+            dot_r = 12 if is_last else 10
+            dot_col = (250, 204, 21) if is_last else (56, 189, 248)
+            drw.ellipse((line_x - dot_r, ny_c - dot_r, line_x + dot_r, ny_c + dot_r), fill=(dot_col[0], dot_col[1], dot_col[2], round(250 * alpha_u)), outline=(255, 255, 255, round(235 * alpha_u)), width=2)
+            f_sz_n = f_ms * 2
+            fnt_n = fnt_ms2
+            while f_sz_n > 20 and (drw.textlength(n_txt, font=fnt_n) + 92) > box_w * 2:
+                f_sz_n -= 2
+                fnt_n = get_font(f_sz_n, "extrabold")
+            tb_n = drw.textbbox((0, 0), n_txt, font=fnt_n)
+            tx_n = line_x + 28
+            ty_n = ny_c - (tb_n[3] - tb_n[1]) * 0.5 - tb_n[1]
+            drw.text((tx_n, ty_n), n_txt, font=fnt_n, fill=((250, 204, 21, round(252 * alpha_u)) if is_last else (241, 245, 249, round(242 * alpha_u))))
+            if is_last and draw_u > 0.08:
+                hw = min(box_w * 2 - 64, (tb_n[2] - tb_n[0]) + 28)
+                drw.rounded_rectangle((tx_n - 12, ny_c - row_step2 * 0.42, tx_n - 12 + hw, ny_c + row_step2 * 0.42), radius=16, outline=(250, 204, 21, round(220 * alpha_u * draw_u)), width=4)
+        layer.alpha_composite(fg_hi.resize((box_w, box_h), Image.Resampling.LANCZOS), (bx0, by0))
+        clip_to_safe_rect(layer, safe_rect(canvas.size))
+        canvas.alpha_composite(layer)
+        return
+
+    eff_r = max(0.34, clamp_asset_size_ratio("stamp", float(raw_r) if raw_r is not None else 0.36, 7.0))
+    stamp_w = min(safe_r - safe_l - 12, max(round(w * 0.34), round(w * eff_r)))
 
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    drw = ImageDraw.Draw(layer, "RGBA")
-    f_sz = max(14, round(stamp_w * 0.17))
-    fnt_date = get_font(f_sz, "extrabold")
-    tb = drw.textbbox((0, 0), txt_raw, font=fnt_date)
-    while (tb[2] - tb[0]) > stamp_w - 28 and f_sz > 12:
-        f_sz -= 1
-        fnt_date = get_font(f_sz, "extrabold")
-        tb = drw.textbbox((0, 0), txt_raw, font=fnt_date)
+    probe_d = ImageDraw.Draw(layer, "RGBA")
+    f_sz2 = max(30, round(stamp_w * 0.17) * 2)
+    fnt_date2 = get_font(f_sz2, "extrabold")
+    tb2 = probe_d.textbbox((0, 0), txt_raw, font=fnt_date2)
+    while (tb2[2] - tb2[0]) > (stamp_w * 2 - 56) and f_sz2 > 26:
+        f_sz2 -= 2
+        fnt_date2 = get_font(f_sz2, "extrabold")
+        tb2 = probe_d.textbbox((0, 0), txt_raw, font=fnt_date2)
 
-    tw, th = tb[2] - tb[0], tb[3] - tb[1]
-    box_w = max(stamp_w, tw + 28)
-    box_h = max(round(th * 2.05), 36)
+    tw2, th2 = tb2[2] - tb2[0], tb2[3] - tb2[1]
+    box_w = max(stamp_w, round((tw2 + 56) * 0.5))
+    box_h = max(round(th2 * 1.12), round(h * 0.048), 44)
     bx1 = safe_r - 8
     bx0 = max(safe_l + 6, bx1 - box_w)
     by0 = max(safe_t + 8, min(safe_b - box_h - 10, content_top + round(h * 0.008)))
     by1 = by0 + box_h
 
-    a_bg = round(224 * alpha_u)
-    drw.rounded_rectangle(
+    draw_frosted_glass_panel(
+        canvas,
+        layer,
         (bx0, by0, bx1, by1),
         radius=12,
-        fill=(24, 21, 16, a_bg),
-        outline=(250, 204, 21, round(130 * alpha_u)),
-        width=2,
+        blur_px=12.0,
+        tint_rgba=(24, 21, 16, 184),
+        border_rgba=(250, 204, 21, 165),
+        border_w=2,
+        alpha_mul=alpha_u,
     )
-    tx = bx0 + (box_w - tw) * 0.5 - tb[0]
-    ty = by0 + (box_h - th) * 0.5 - tb[1]
-    drw.text((tx + 2, ty + 2), txt_raw, font=fnt_date, fill=(0, 0, 0, round(185 * alpha_u)))
-    drw.text((tx, ty), txt_raw, font=fnt_date, fill=(254, 249, 231, round(250 * alpha_u)))
+    fg_hi = Image.new("RGBA", (box_w * 2, box_h * 2), (0, 0, 0, 0))
+    drw = ImageDraw.Draw(fg_hi, "RGBA")
+    tx2 = (box_w * 2 - tw2) * 0.5 - tb2[0]
+    ty2 = (box_h * 2 - th2) * 0.5 - tb2[1]
+    drw.text((tx2 + 4, ty2 + 4), txt_raw, font=fnt_date2, fill=(0, 0, 0, round(185 * alpha_u)))
+    drw.text((tx2, ty2), txt_raw, font=fnt_date2, fill=(254, 249, 231, round(250 * alpha_u)))
 
-    # Progressive hand-drawn golden highlighter oval (signature ls_moc look)
+    # Progressive hand-drawn golden highlighter oval (2x HiDPI LANCZOS signature ls_moc look)
     draw_u = smoothstep((t_shot - float(stamp_cfg.get("delay", 0.10))) / 0.38)
     if draw_u > 0.04:
-        cx_o = 0.5 * (bx0 + bx1)
-        cy_o = 0.5 * (by0 + by1)
-        rx_o = box_w * 0.45
-        ry_o = box_h * 0.41
-        steps = 36
+        cx_o = float(box_w)
+        cy_o = float(box_h)
+        rx_o = box_w * 0.90
+        ry_o = box_h * 0.82
+        steps = 48
         end_i = max(2, round(steps * draw_u))
         loop_pts: list[tuple[float, float]] = []
         for i in range(end_i + 1):
             ang = -math.pi * 0.72 + (i / float(steps)) * (math.tau * 1.06)
             wob = 1.0 + 0.03 * math.sin(ang * 3.0)
             loop_pts.append((cx_o + math.cos(ang) * rx_o * wob, cy_o + math.sin(ang) * ry_o * wob))
-        drw.line(loop_pts, fill=(250, 204, 21, round(242 * alpha_u)), width=max(3, round(w * 0.0046)), joint="curve")
+        drw.line(loop_pts, fill=(250, 204, 21, round(242 * alpha_u)), width=max(6, round(w * 0.0046) * 2), joint="curve")
+    layer.alpha_composite(fg_hi.resize((box_w, box_h), Image.Resampling.LANCZOS), (bx0, by0))
+
+    clip_to_safe_rect(layer, safe_rect(canvas.size))
+    canvas.alpha_composite(layer)
+
+
+def render_template_popup_layer(
+    canvas: Image.Image,
+    popup_cfg: dict[str, Any],
+    *,
+    content_top: int,
+    t_shot: float,
+    shot_dur_s: float = 5.0,
+) -> None:
+    """Render MapEffect 'templates: thongbao' or 'templates: yt' editorial popup card inside Safe-Zone L6."""
+    if not isinstance(popup_cfg, dict):
+        return
+    txt_raw = normalize_render_glyphs(str(popup_cfg.get("text") or "").strip())
+    if any(placeholder in txt_raw.upper() for placeholder in
+           ("THẢO LUẬN CUỐI TẬP", "BẠN NGHĨ SAO? BÌNH LUẬN BÊN DƯỚI")):
+        raise ValueError("Template placeholder text must be replaced with authored content")
+    if not txt_raw:
+        return
+    cut_a = compute_cut_safe_text_alpha(
+        t_shot,
+        float(popup_cfg.get("shot_dur_s") or shot_dur_s),
+        is_first_shot=bool(popup_cfg.get("is_first_shot", False)),
+        is_last_shot=bool(popup_cfg.get("is_last_shot", False)),
+        trans_in_s=float(popup_cfg.get("trans_in_s") or 0.0),
+    )
+    pop_a = smoothstep((t_shot - float(popup_cfg.get("delay", 0.08))) / 0.18)
+    alpha_u = cut_a * pop_a
+    if alpha_u <= 0.02:
+        return
+
+    w, h = canvas.size
+    safe_l, safe_t, safe_r, safe_b = safe_rect(canvas.size)
+    preset = str(popup_cfg.get("preset") or "thongbao").strip().lower()
+    raw_r = popup_cfg.get("asset_size_ratio")
+    eff_r = clamp_asset_size_ratio("card", float(raw_r) if raw_r is not None else 0.38, 7.0)
+    eff_r = max(0.34, eff_r)
+    anchor_side = str(popup_cfg.get("anchor_side") or "").strip().lower()
+    if anchor_side == "left":
+        eff_r = min(0.37, max(0.34, eff_r))
+        card_w = min(round(w * 0.38), max(round(w * 0.34), round(w * eff_r)))
+        bx0 = safe_l + 6
+        bx1 = bx0 + card_w
+    else:
+        card_w = min(safe_r - safe_l - 12, max(round(w * 0.34), round(w * eff_r)))
+        bx1 = safe_r - 8
+        bx0 = max(safe_l + 6, bx1 - card_w)
+
+    parts = [p.strip() for p in re.split(r"\s*(?:[·|]|\bvs\.?\b)\s*", txt_raw, flags=re.I) if p.strip()]
+    if preset == "yt":
+        badge_txt = str(popup_cfg.get("badge") or "").strip()
+    elif preset == "cmt":
+        badge_txt = "BÌNH LUẬN CỘNG ĐỒNG"
+    elif preset == "pc_so":
+        badge_txt = "CHỈ SỐ TIẾN ĐỘ"
+    elif preset == "ls_hoso":
+        badge_txt = "HỒ SƠ TƯ LIỆU"
+    elif preset == "cuon_so":
+        badge_txt = "THÔNG SỐ TIÊU ĐIỂM"
+    elif preset == "cuon_thang":
+        badge_txt = "SO SÁNH MÚI GIỜ"
+    elif preset == "baonb":
+        badge_txt = "TIN NỔI BẬT"
+    elif preset == "baotn":
+        badge_txt = "BẢN TIN ĐỊA LÝ"
+    elif preset == "pc_bao":
+        badge_txt = "TIÊU ĐIỂM BÁO CHÍ"
+    else:
+        badge_txt = "TIN TIÊU ĐIỂM"
+    head_txt = (parts[0] if parts else txt_raw).upper()
+    if len(parts) > 1:
+        body_txt = " · ".join(parts[1:]).upper()
+    elif preset in {"yt", "cmt"}:
+        body_txt = str(popup_cfg.get("body") or "").strip()
+    else:
+        body_txt = ""
+
+    f_b2 = max(22, round(w * 0.0165) * 2)
+    f_h2 = max(26, round(w * (0.025 if preset == "pc_so" else 0.0215)) * 2)
+    f_s2 = max(22, round(w * 0.0175) * 2)
+    fnt_b2 = get_font(f_b2, "extrabold")
+    fnt_h2 = get_font(f_h2, "extrabold")
+    fnt_s2 = get_font(f_s2, "bold")
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    probe_drw = ImageDraw.Draw(layer, "RGBA")
+
+    while f_h2 > 22 and (probe_drw.textlength(head_txt, font=fnt_h2) + 52) > card_w * 2:
+        f_h2 -= 2
+        fnt_h2 = get_font(f_h2, "extrabold")
+    while body_txt and f_s2 > 20 and (probe_drw.textlength(body_txt, font=fnt_s2) + 52) > card_w * 2:
+        f_s2 -= 2
+        fnt_s2 = get_font(f_s2, "bold")
+
+    tb_b2 = probe_drw.textbbox((0, 0), badge_txt, font=fnt_b2)
+    tb_h2 = probe_drw.textbbox((0, 0), head_txt, font=fnt_h2)
+    tb_s2 = probe_drw.textbbox((0, 0), body_txt, font=fnt_s2) if body_txt else (0, 0, 0, 0)
+    pill_w2 = min(card_w * 2 - 40, (tb_b2[2] - tb_b2[0]) + 36)
+    pill_h2 = (tb_b2[3] - tb_b2[1]) + 20
+    cmt_extra2 = 56 if preset == "cmt" else (28 if preset == "pc_so" else 0)
+    box_h2 = 32 + pill_h2 + 16 + (tb_h2[3] - tb_h2[1]) + ((tb_s2[3] - tb_s2[1]) + 16 if body_txt else 0) + 24 + cmt_extra2
+    box_h = max(68, round(box_h2 * 0.5))
+
+    slide_y = round((1.0 - pop_a) * 14.0)
+    pref_y_frac = 0.04 if anchor_side == "left" else 0.14
+    by0 = max(safe_t + 8, min(safe_b - box_h - 8, content_top + round(h * pref_y_frac))) + slide_y
+    if by0 + box_h > safe_b - 6:
+        by0 = max(safe_t + 8, safe_b - box_h - 6)
+
+    acc_col = (239, 68, 68) if preset == "yt" else ((56, 189, 248) if preset in {"cmt", "pc_so"} else (245, 158, 11))
+    draw_frosted_glass_panel(
+        canvas,
+        layer,
+        (bx0, by0, bx1, by0 + box_h),
+        radius=12,
+        blur_px=13.0,
+        tint_rgba=(11, 18, 32, 188),
+        border_rgba=(acc_col[0], acc_col[1], acc_col[2], 230),
+        border_w=max(1, round(w * 0.002)),
+        alpha_mul=alpha_u,
+    )
+    fg_hi = Image.new("RGBA", (card_w * 2, box_h * 2), (0, 0, 0, 0))
+    drw = ImageDraw.Draw(fg_hi, "RGBA")
+    drw.rounded_rectangle((24, 20, 24 + pill_w2, 20 + pill_h2), radius=12, fill=(acc_col[0], acc_col[1], acc_col[2], round(242 * alpha_u)))
+    drw.text((42 - tb_b2[0], 30 - tb_b2[1]), badge_txt, font=fnt_b2, fill=(255, 255, 255, round(252 * alpha_u)) if preset == "yt" else (11, 18, 32, round(252 * alpha_u)))
+    arch_tp = str(popup_cfg.get("archive_label") or "").strip()
+    if arch_tp:
+        fnt_ar2 = get_font(max(18, round(w * 0.013) * 2), "extrabold")
+        tb_ar2 = drw.textbbox((0, 0), arch_tp, font=fnt_ar2)
+        ar_w2 = min(card_w * 2 - pill_w2 - 56, (tb_ar2[2] - tb_ar2[0]) + 24)
+        if ar_w2 >= 96:
+            ar_x0 = card_w * 2 - 24 - ar_w2
+            drw.rounded_rectangle((ar_x0, 20, card_w * 2 - 24, 20 + pill_h2), radius=12, fill=(11, 18, 32, round(238 * alpha_u)), outline=(250, 204, 21, round(240 * alpha_u)), width=2)
+            drw.text((ar_x0 + 12 - tb_ar2[0], 30 - tb_ar2[1]), arch_tp, font=fnt_ar2, fill=(250, 204, 21, round(254 * alpha_u)))
+
+    hy2 = 20 + pill_h2 + 16
+    drw.text((26 - tb_h2[0], hy2 - tb_h2[1]), head_txt, font=fnt_h2, fill=(250, 204, 21, round(252 * alpha_u)))
+    cur_y2 = hy2 + (tb_h2[3] - tb_h2[1]) + 14
+    if body_txt:
+        drw.text((26 - tb_s2[0], cur_y2 - tb_s2[1]), body_txt, font=fnt_s2, fill=(248, 250, 252, round(246 * alpha_u)))
+        cur_y2 += (tb_s2[3] - tb_s2[1]) + 14
+    if preset == "pc_so":
+        m_pct = re.search(r"(\d+(?:[.,]\d+)?)\s*%", txt_raw)
+        pct_v = max(0.05, min(1.0, float(m_pct.group(1).replace(",", ".")) / 100.0)) if m_pct else 0.42
+        bar_w_p2 = card_w * 2 - 52
+        drw.rounded_rectangle((26, cur_y2 + 4, 26 + bar_w_p2, cur_y2 + 18), radius=8, fill=(27, 36, 54, round(235 * alpha_u)))
+        drw.rounded_rectangle((26, cur_y2 + 4, 26 + max(20, round(bar_w_p2 * pct_v * pop_a)), cur_y2 + 18), radius=8, fill=(56, 189, 248, round(245 * alpha_u)))
+    elif preset == "cmt":
+        f_cm2 = get_font(max(18, round(w * 0.0145) * 2), "bold")
+        drw.rounded_rectangle((24, cur_y2 + 4, card_w * 2 - 24, cur_y2 + 44), radius=16, fill=(24, 34, 52, round(235 * alpha_u)), outline=(148, 163, 184, round(120 * alpha_u)), width=2)
+        drw.ellipse((36, cur_y2 + 14, 56, cur_y2 + 34), fill=(250, 204, 21, round(245 * alpha_u)))
+        drw.text((68, cur_y2 + 10), normalize_render_glyphs(str(popup_cfg.get("cta_pill") or "GỬI BÌNH LUẬN...")), font=f_cm2, fill=(226, 232, 240, round(240 * alpha_u)))
+
+    layer.alpha_composite(fg_hi.resize((card_w, box_h), Image.Resampling.LANCZOS), (bx0, by0))
 
     clip_to_safe_rect(layer, safe_rect(canvas.size))
     canvas.alpha_composite(layer)

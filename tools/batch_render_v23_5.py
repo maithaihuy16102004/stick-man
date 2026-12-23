@@ -22,7 +22,7 @@ from tools.clone_my_voice import _upload_to_drive
 from tools.export_v23_4_review_pack import _build_contact_sheet_4x4, _probe_media
 from tools.generate_thumbnail_v2 import generate_thumbnail_v2
 from tools.produce_v23_4_airport_pack import _transcode_light_preview
-from tools.qa_release_gate import run_post_render_qa_gate, run_pre_render_qa_gate
+from tools.qa_release_gate import run_post_render_qa_gate, run_pre_render_qa_gate, validate_release_report
 
 DEFAULT_CHECKPOINT_PATH = ROOT / "reports" / "v23_5_batch_checkpoint.json"
 
@@ -111,7 +111,18 @@ def _is_resume_ready(cp_entry: dict[str, Any] | None, *, mode: str) -> bool:
         req_paths.append(mode_rec.get("contact_sheet_jpg"))
     elif mode == "production":
         req_paths.append(mode_rec.get("thumbnail_png"))
-    return all(bool(p) and Path(str(p)).is_file() for p in req_paths)
+    if not all(bool(p) and Path(str(p)).is_file() for p in req_paths):
+        return False
+    try:
+        from engine.delivery_policy import compute_code_sha256
+
+        expected_code_sha = compute_code_sha256(ROOT)
+        if mode_rec.get("code_sha256") != expected_code_sha:
+            return False
+        report = json.loads(Path(mode_rec["report_path"]).read_text(encoding="utf-8"))
+        return validate_release_report(report, Path(mode_rec["video_path"]))["status"] == "PASS"
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
 
 
 def process_episode_v23_5(
@@ -201,6 +212,8 @@ def process_episode_v23_5(
         "status": report["status"],
         "passed": bool(report["passed"]),
         "video_path": str(video_path),
+        "video_sha256": str(report.get("video_sha256") or ""),
+        "code_sha256": str(report.get("code_sha256") or ""),
         "video_bytes": int(video_path.stat().st_size),
         "contact_sheet_jpg": str(contact_jpg),
         "thumbnail_jpg": str(thumb_meta.get("jpg_path") or ""),

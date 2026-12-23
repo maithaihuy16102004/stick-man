@@ -110,7 +110,7 @@ def list_mapeffect_templates() -> list[str]:
 
 def apply_mapeffect_template(layer_cfg: dict[str, Any], template_id: str | None = None) -> dict[str, Any]:
     """Merge a PRO MAX composite template into shot layers without overwriting explicit shot settings."""
-    out = copy.deepcopy(layer_cfg) if isinstance(layer_cfg, dict) else {}
+    out = dict(layer_cfg) if isinstance(layer_cfg, dict) else {}
     tid = str(template_id or out.get("template") or out.get("template_id") or "").strip().lower()
     if not tid or tid not in MAPEFFECT_TEMPLATES:
         return out

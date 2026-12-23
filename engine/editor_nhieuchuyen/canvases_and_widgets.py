@@ -14,6 +14,7 @@ from .tokens import (
     PALETTE,
     clamp01,
     clip_to_safe_rect,
+    draw_frosted_glass_panel,
     ease_in_out_cubic,
     ease_out_cubic,
     ease_out_expo,
@@ -237,22 +238,25 @@ def compute_cut_safe_text_alpha(
     u = clamp01(t_shot)
     t_el = u * dur
     t_rem = (1.0 - u) * dur
-    eff_fade = max(0.06, float(fade_s))
-    in_guard = max(float(guard_s), float(trans_in_s))
+    # Reserve at least 88% of the shot for fully readable title content.
+    out_guard = min(max(0.0, float(guard_s)), dur * 0.03)
+    in_guard = min(max(float(guard_s), float(trans_in_s)), dur * 0.03)
+    eff_fade_in = max(1e-6, min(max(0.0, float(fade_s)), dur * 0.06 - in_guard))
+    eff_fade_out = max(1e-6, min(max(0.0, float(fade_s)), dur * 0.06 - out_guard))
 
     if is_first_shot:
         in_a = 1.0
     elif t_el <= in_guard:
         in_a = 0.0
     else:
-        in_a = smoothstep((t_el - in_guard) / eff_fade)
+        in_a = smoothstep((t_el - in_guard) / eff_fade_in)
 
     if is_last_shot:
         out_a = 1.0
-    elif t_rem <= float(guard_s):
+    elif t_rem <= out_guard:
         out_a = 0.0
     else:
-        out_a = smoothstep((t_rem - float(guard_s)) / eff_fade)
+        out_a = smoothstep((t_rem - out_guard) / eff_fade_out)
     return float(max(0.0, min(1.0, in_a * out_a)))
 
 
@@ -281,7 +285,7 @@ def draw_section_header(
     w, h = canvas.size
     safe_l, safe_t, safe_r, safe_b = safe_rect(canvas.size)
     safe_cx = (safe_l + safe_r) * 0.5
-    max_w = (safe_r - safe_l) - round(w * 0.03)
+    max_w = min(round(w * 0.82), (safe_r - safe_l) - round(w * 0.03))
     cur_y = top_y + round(h * 0.006)
     instant = bool(header.get("instant_cover", False))
     rev = (1.0 if instant else (0.72 + 0.28 * smoothstep(t_shot / 0.10))) * cut_a
@@ -326,7 +330,64 @@ def draw_section_header(
         cur_y += ks.height + round(h * 0.006)
 
     headline = str(header.get("headline") or "").strip()
-    if headline:
+    raw_title_lines = [
+        str(ln or "").strip()
+        for ln in (header.get("title_lines") or [])
+        if str(ln or "").strip()
+    ][:2]
+    if len(raw_title_lines) >= 2:
+        h_col = resolve_color(header.get("headline_color"), PALETTE["white"] if dark_canvas else PALETTE["ink_dark"])
+        acc_rgb = resolve_color(header.get("accent_color"), (250, 204, 21))
+        h_size = int(header.get("headline_size") or round(w * float(header.get("headline_scale", 0.044))))
+        is_hook = bool(header.get("is_hook", False))
+        if is_hook:
+            shot_dur_s = max(1.0, float(header.get("shot_dur_s") or 5.0))
+            t_sec = clamp01(t_shot) * shot_dur_s
+            u_hook = ease_out_cubic(min(1.0, t_sec / 0.25))
+            h_alpha = max(0.84, min(1.0, 0.84 + 0.16 * u_hook)) * cut_a
+            h_scale = 0.94 + 0.06 * u_hook
+        else:
+            h_alpha = rev
+            h_scale = 1.0
+        sp1 = render_text_sprite(
+            raw_title_lines[0], max_w, start_size=max(22, round(h_size * 0.90)), min_size=18,
+            max_lines=1, weight="extrabold", color=h_col, alpha=h_alpha,
+            italic=bool(header.get("italic", False)), shadow=dark_canvas, highlight_keyword=False,
+        )
+        sp2 = render_text_sprite(
+            raw_title_lines[1], max_w, start_size=h_size, min_size=18,
+            max_lines=1, weight="extrabold", color=acc_rgb, alpha=h_alpha,
+            italic=bool(header.get("italic", False)), shadow=dark_canvas, highlight_keyword=False,
+        )
+        comb_w = max(sp1.width, sp2.width)
+        gap_lines = max(4, round(h * 0.004))
+        hs = Image.new("RGBA", (comb_w, sp1.height + gap_lines + sp2.height), (0, 0, 0, 0))
+        hs.alpha_composite(sp1, ((comb_w - sp1.width) // 2, 0))
+        hs.alpha_composite(sp2, ((comb_w - sp2.width) // 2, sp1.height + gap_lines))
+        if abs(h_scale - 1.0) >= 0.004:
+            hs = hs.resize(
+                (max(1, round(hs.width * h_scale)), max(1, round(hs.height * h_scale))),
+                Image.Resampling.BICUBIC,
+            )
+        hx = max(safe_l + 4, min(safe_r - hs.width - 4, round(safe_cx - hs.width * 0.5)))
+        hy = cur_y + round((1.0 - pop) * 12)
+        if dark_canvas:
+            scrim_l = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            pad_x_s = round(w * 0.045)
+            pad_y_s = round(h * 0.018)
+            ImageDraw.Draw(scrim_l, "RGBA").ellipse(
+                (
+                    max(safe_l - 8, hx - pad_x_s),
+                    max(safe_t - 6, hy - pad_y_s),
+                    min(safe_r + 8, hx + hs.width + pad_x_s),
+                    min(safe_b, hy + hs.height + pad_y_s),
+                ),
+                fill=(6, 11, 20, round(132 * h_alpha)),
+            )
+            layer.alpha_composite(scrim_l.filter(ImageFilter.GaussianBlur(max(16, round(w * 0.024)))))
+        layer.alpha_composite(hs, (hx, hy))
+        cur_y += hs.height + round(h * 0.006)
+    elif headline:
         h_col = resolve_color(header.get("headline_color"), PALETTE["white"] if dark_canvas else PALETTE["ink_dark"])
         h_size = int(header.get("headline_size") or round(w * float(header.get("headline_scale", 0.044))))
         acc_rgb = resolve_color(header.get("accent_color"), (250, 204, 21)) if header.get("accent_color") else None
@@ -342,7 +403,7 @@ def draw_section_header(
             h_scale = 1.0
         hs = render_text_sprite(
             headline, max_w, start_size=h_size, min_size=20,
-            max_lines=int(header.get("max_lines", 2)),
+            max_lines=min(2, int(header.get("max_lines", 2))),
             weight="extrabold", color=h_col, alpha=h_alpha,
             italic=bool(header.get("italic", False)),
             shadow=dark_canvas,
@@ -527,10 +588,127 @@ def _draw_vector_icon(draw: ImageDraw.ImageDraw, kind: str, cx: float, cy: float
         draw.ellipse((cx + r * 0.16, cy + r * 0.18, cx + r * 0.36, cy + r * 0.38), fill=(250, 204, 21, color[3]))
 
 
+CRAWL_PHOTO_CARD_STYLES: tuple[str, ...] = (
+    "editorial_glass_card",
+    "baotn",
+    "baonb",
+    "pc_bao",
+    "hl_framephoto",
+    "hl_stackphoto",
+    "lc_photo",
+    "ls_hoso",
+    "ls_anh",
+)
+
+
+def canonical_photo_card_style(raw: str | None) -> str:
+    """Normalize any VEBAY crawl photo style / preset id into a canonical card style key."""
+    low = str(raw or "").strip().lower()
+    if low.startswith("baotn"):
+        return "baotn"
+    if low.startswith("baonb"):
+        return "baonb"
+    if low in {"pc_bao", "hl_framephoto", "hl_stackphoto", "lc_photo", "ls_hoso", "ls_anh", "editorial_glass_card"}:
+        return low
+    return "editorial_glass_card"
+
+
+def detect_white_background_diagram(img_or_path: Image.Image | str | Path) -> dict[str, Any]:
+    """Detect harsh white-paper diagrams unsuitable for direct pasting onto satellite terrain."""
+    close_after = False
+    if isinstance(img_or_path, Image.Image):
+        im = img_or_path
+    else:
+        im = Image.open(img_or_path)
+        close_after = True
+    try:
+        rgb = np.asarray(im.convert("RGB"), dtype=np.uint8)
+    finally:
+        if close_after:
+            im.close()
+    h_im, w_im = rgb.shape[:2]
+    if h_im < 4 or w_im < 4:
+        return {"is_white_diagram": False, "white_all_ratio": 0.0, "white_border_ratio": 0.0}
+    c_min = rgb.min(axis=2)
+    c_max = rgb.max(axis=2)
+    white_mask = (c_min >= 238) & ((c_max - c_min) <= 18)
+    white_all = float(np.mean(white_mask))
+    m_y = max(2, round(h_im * 0.12))
+    m_x = max(2, round(w_im * 0.12))
+    border = np.zeros((h_im, w_im), dtype=bool)
+    border[:m_y, :] = True
+    border[-m_y:, :] = True
+    border[:, :m_x] = True
+    border[:, -m_x:] = True
+    white_border = float(np.mean(white_mask[border]))
+    is_diag = bool(white_all >= 0.35 and white_border >= 0.45)
+    return {
+        "is_white_diagram": is_diag,
+        "white_all_ratio": round(white_all, 4),
+        "white_border_ratio": round(white_border, 4),
+    }
+
+
+def fit_raster_no_upscale(
+    photo: Image.Image,
+    target_w: int,
+    target_h: int,
+    *,
+    zoom_req: float = 1.0,
+    drift: float = 0.0,
+    v_drift: float = 0.0,
+    matte_rgb: tuple[int, int, int] = (11, 18, 32),
+) -> tuple[Image.Image, float]:
+    """Fit raster photo into target slot strictly without upscaling (> 1.0x), keeping small sources native."""
+    cw = max(16, int(target_w))
+    ch = max(16, int(target_h))
+    src = photo if photo.mode == "RGB" else photo.convert("RGB")
+    sw, sh = max(1, src.width), max(1, src.height)
+
+    if sw >= cw and sh >= ch:
+        target_ratio = cw / float(ch)
+        src_ratio = sw / float(sh)
+        max_safe_zoom = min(sw / float(cw), sh / float(ch))
+        eff_zoom = max(1.0, min(float(zoom_req), max_safe_zoom))
+        if src_ratio > target_ratio:
+            crop_h = max(float(ch), sh / eff_zoom)
+            crop_w = max(float(cw), crop_h * target_ratio)
+        else:
+            crop_w = max(float(cw), sw / eff_zoom)
+            crop_h = max(float(ch), crop_w / target_ratio)
+        crop_w = min(float(sw), crop_w)
+        crop_h = min(float(sh), crop_h)
+        cx = max(crop_w * 0.5, min(sw - crop_w * 0.5, sw * (0.46 + 0.08 * clamp01(drift))))
+        cy = max(crop_h * 0.5, min(sh - crop_h * 0.5, sh * (0.48 + 0.03 * clamp01(v_drift))))
+        cropped = src.crop((cx - crop_w * 0.5, cy - crop_h * 0.5, cx + crop_w * 0.5, cy + crop_h * 0.5))
+        eff_scale = min(1.0, max(cw / max(1.0, cropped.width), ch / max(1.0, cropped.height)))
+        out = cropped.resize((cw, ch), Image.Resampling.LANCZOS).convert("RGBA")
+        return out, round(float(eff_scale), 4)
+
+    # Small source guard: never upscale above 1.0x; downsample only oversized axes if asymmetric
+    down_scale = min(1.0, cw / float(sw), ch / float(sh))
+    if down_scale < 0.999:
+        rw = max(1, min(cw, round(sw * down_scale)))
+        rh = max(1, min(ch, round(sh * down_scale)))
+        native_im = src.resize((rw, rh), Image.Resampling.LANCZOS).convert("RGBA")
+        eff_scale = down_scale
+    else:
+        native_im = src.convert("RGBA")
+        eff_scale = 1.0
+
+    matte = Image.new("RGBA", (cw, ch), (matte_rgb[0], matte_rgb[1], matte_rgb[2], 255))
+    mdrw = ImageDraw.Draw(matte, "RGBA")
+    px = max(0, (cw - native_im.width) // 2)
+    py = max(0, (ch - native_im.height) // 2)
+    matte.alpha_composite(native_im, (px, py))
+    mdrw.rectangle((px, py, min(cw - 1, px + native_im.width - 1), min(ch - 1, py + native_im.height - 1)), outline=(255, 255, 255, 48), width=1)
+    return matte, round(float(eff_scale), 4)
+
+
 def _round_card_mask(w: int, h: int, radius: int) -> Image.Image:
-    mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=radius, fill=255)
-    return mask
+    hi = Image.new("L", (max(2, w * 2), max(2, h * 2)), 0)
+    ImageDraw.Draw(hi).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), radius=max(1, radius * 2), fill=255)
+    return hi.resize((max(1, w), max(1, h)), Image.Resampling.LANCZOS)
 
 
 def _draw_shadowed_photo_card(
@@ -542,6 +720,7 @@ def _draw_shadowed_photo_card(
     border_px: int = 3,
     ken_burns_t: float = 0.0,
     alpha: float = 1.0,
+    matte_rgb: tuple[int, int, int] = (11, 18, 32),
 ) -> None:
     x0, y0, x1, y1 = box
     cw, ch = max(40, x1 - x0), max(40, y1 - y0)
@@ -565,21 +744,12 @@ def _draw_shadowed_photo_card(
     if sx1 > sx0 and sy1 > sy0:
         layer.alpha_composite(sh_local, (dx, dy), (sx0, sy0, sx1, sy1))
 
-    # Ken Burns smooth internal crop (V23.5: 1.00 -> 1.06 gentle documentary motion)
+    # Ken Burns smooth internal crop without ever upscaling raster > 1.0x
     drift = _drift_curve(ken_burns_t)
     zoom = 1.00 + 0.06 * drift
-    src = photo if photo.mode == "RGB" else photo.convert("RGB")
-    target_ratio = cw / float(ch)
-    src_ratio = src.width / float(max(1, src.height))
-    if src_ratio > target_ratio:
-        crop_h = src.height / zoom
-        crop_w = crop_h * target_ratio
-    else:
-        crop_w = src.width / zoom
-        crop_h = crop_w / target_ratio
-    cx = max(crop_w * 0.5, min(src.width - crop_w * 0.5, src.width * (0.46 + 0.08 * drift)))
-    cy = max(crop_h * 0.5, min(src.height - crop_h * 0.5, src.height * (0.48 + 0.03 * smoothstep(ken_burns_t))))
-    fitted = src.crop((cx - crop_w * 0.5, cy - crop_h * 0.5, cx + crop_w * 0.5, cy + crop_h * 0.5)).resize((cw, ch), Image.Resampling.LANCZOS).convert("RGBA")
+    fitted, _ = fit_raster_no_upscale(
+        photo, cw, ch, zoom_req=zoom, drift=drift, v_drift=smoothstep(ken_burns_t), matte_rgb=matte_rgb
+    )
     mask = _round_card_mask(cw, ch, radius)
     if alpha < 0.99:
         mask = mask.point(lambda p: round(p * alpha))
@@ -647,9 +817,9 @@ def compute_widget_bounds(
         cy0 = max(content_top + round(h * 0.016), min(safe_b - ch - round(h * 0.018), round(h * float(widget.get("y", 0.50)))))
         return (cx0, cy0, cx0 + cw, cy0 + ch)
     if kind == "side_photo_card":
-        card_w = min(safe_w - 18, max(168, round(w * float(widget.get("width", 0.39)))))
+        card_w = min(safe_w - 18, max(round(w * 0.34), round(w * max(0.34, float(widget.get("width", 0.39))))))
         img_h = min(round(h * 0.185), max(100, round(card_w * float(widget.get("aspect", 0.62)))))
-        tot_h = img_h + round(h * 0.088)
+        tot_h = img_h + round(h * 0.095)
         x0 = max(safe_l + 6, min(safe_r - card_w - 6, round(w * float(widget.get("x", 0.43)))))
         y0 = max(content_top + round(h * 0.012), min(safe_b - tot_h - round(h * 0.016), round(h * float(widget.get("y", 0.40)))))
         return (x0, y0, x0 + card_w, y0 + tot_h)
@@ -802,13 +972,17 @@ def draw_split_flap_counter_card(
         draw.ellipse((ax - 10, ay - 10, ax + 10, ay + 10), fill=(245, 158, 11, round(72 * rev)))
         draw.ellipse((ax - 5, ay - 5, ax + 5, ay + 5), fill=(245, 158, 11, round(248 * rev)), outline=(255, 255, 255, round(245 * rev)), width=2)
 
-    draw.rounded_rectangle((px0 + 3, cur_y + 6, px0 + panel_w + 3, cur_y + panel_h + 8), radius=14, fill=(0, 0, 0, round(148 * rev)))
-    draw.rounded_rectangle(
+    draw.rounded_rectangle((px0 + 3, cur_y + 6, px0 + panel_w + 3, cur_y + panel_h + 8), radius=14, fill=(0, 0, 0, round(136 * rev)))
+    draw_frosted_glass_panel(
+        canvas,
+        layer,
         (px0, cur_y, px0 + panel_w, cur_y + panel_h),
         radius=14,
-        fill=(11, 18, 32, round(242 * rev)),
-        outline=(245, 158, 11, round(210 * rev)),
-        width=max(1, round(w * 0.0018)),
+        blur_px=13.0,
+        tint_rgba=(11, 18, 32, 192),
+        border_rgba=(245, 158, 11, 225),
+        border_w=max(1, round(w * 0.0018)),
+        alpha_mul=rev,
     )
 
     y_run = cur_y + pad_panel_v
@@ -989,7 +1163,7 @@ def render_widget(
         border = max(6, round(w * 0.010))
         if photo is not None:
             card_raw = Image.new("RGBA", (pw + border * 2, ph + border * 2), (248, 250, 252, 255))
-            p_rgb = ImageOps.fit(photo.convert("RGB"), (pw, ph), method=Image.Resampling.LANCZOS).convert("RGBA")
+            p_rgb, _ = fit_raster_no_upscale(photo, pw, ph, matte_rgb=(24, 30, 42))
             card_raw.alpha_composite(p_rgb, (border, border))
             rot = card_raw.rotate(float(widget.get("tilt_deg", -2.6)), resample=Image.Resampling.BICUBIC, expand=True)
             px = max(safe_l + 6, min(safe_r - rot.width - 6, round(safe_cx - rot.width * 0.5)))
@@ -1285,9 +1459,19 @@ def render_widget(
             cy0 = min(safe_b - ch - 8, cy0 + pop_y)
             # Shadow + card
             sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-            ImageDraw.Draw(sh, "RGBA").rounded_rectangle((cx0 + 4, cy0 + 8, cx0 + cw + 4, cy0 + ch + 10), radius=16, fill=(0, 0, 0, round(155 * rev)))
+            ImageDraw.Draw(sh, "RGBA").rounded_rectangle((cx0 + 4, cy0 + 8, cx0 + cw + 4, cy0 + ch + 10), radius=16, fill=(0, 0, 0, round(140 * rev)))
             layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
-            draw.rounded_rectangle((cx0, cy0, cx0 + cw, cy0 + ch), radius=16, fill=(12, 18, 30, round(218 * rev)), outline=(255, 255, 255, round(58 * rev)), width=2)
+            draw_frosted_glass_panel(
+                canvas,
+                layer,
+                (cx0, cy0, cx0 + cw, cy0 + ch),
+                radius=16,
+                blur_px=13.0,
+                tint_rgba=(12, 18, 30, 186),
+                border_rgba=(255, 255, 255, 96),
+                border_w=2,
+                alpha_mul=rev,
+            )
 
             fnt_rl = get_font(max(12, round(w * (0.0185 if len(rows) >= 4 or cw < round(w * 0.58) else 0.021))), "bold")
             max_val = max(1.0, max(float(r.get("value", 1.0)) for r in rows))
@@ -1406,7 +1590,7 @@ def render_widget(
             ss = render_text_sprite(sub, cw - 38, start_size=round(w * 0.022), min_size=14, max_lines=2, weight="regular", color=(203, 213, 225), alpha=rev * 0.92)
             layer.alpha_composite(ss, (round(safe_cx - ss.width * 0.5), ccy + cr + round(h * 0.018) + ts.height))
 
-    # 10. Editorial Photo Card (2-3s Ken Burns zoom + soft frosted backdrop + smooth retract back to map)
+    # 10. Editorial Photo Card (2-3s Ken Burns zoom + 9 diversified 2x HiDPI LANCZOS crawl frames)
     elif kind == "side_photo_card":
         win = widget.get("show_window")
         w0 = float(win[0]) if isinstance(win, (list, tuple)) and len(win) >= 2 else delay
@@ -1427,7 +1611,13 @@ def render_widget(
         if card_alpha <= 0.02:
             return
 
-        base_w = min(safe_w - 18, max(168, round(w * float(widget.get("width", 0.39)))))
+        c_style = str(widget.get("callout_style") or "").strip().lower()
+        t_style = str(widget.get("template_style") or "").strip().lower()
+        card_style = canonical_photo_card_style(widget.get("card_style") or t_style or c_style)
+        entry_fx = str(widget.get("entry_fx") or "").strip().lower()
+
+        min_card_w = round(w * 0.34)
+        base_w = min(safe_w - 18, max(min_card_w, round(w * max(0.34, float(widget.get("width", 0.39))))))
         base_img_h = min(round(h * 0.185), max(100, round(base_w * float(widget.get("aspect", 0.62)))))
         raw_lead = str(widget.get("quote_lead") or "").strip()
         lead_txt = sanitize_card_title(raw_lead) if raw_lead else ""
@@ -1438,15 +1628,30 @@ def render_widget(
             max_words=7,
         )
         cred_txt = str(widget.get("credit") or "").strip()
+        src_lbl = normalize_render_glyphs(str(widget.get("source_label") or "").strip())
+        date_lbl = normalize_render_glyphs(str(widget.get("date_label") or "").strip())
         cap_delay = min(0.68, w0 + 0.03)
         cap_rev = card_alpha * smoothstep((t_shot - cap_delay) / 0.10)
-        sp_lead = render_text_sprite(lead_txt, base_w - 26, start_size=max(13, round(w * 0.0205)), min_size=10, max_lines=2, weight="extrabold", color=(250, 204, 21), alpha=max(0.01, card_alpha), align="left") if lead_txt else None
-        sp_cap = render_text_sprite(cap_txt, base_w - 26, start_size=max(12, round(w * 0.0185)), min_size=10, max_lines=2, weight="bold", color=(248, 250, 252), alpha=max(0.01, min(1.0, card_alpha * 0.96)), align="left", shadow=True) if cap_txt else None
-        sp_cred = render_text_sprite(cred_txt, base_w - 26, start_size=max(10, round(w * 0.0135)), min_size=9, max_lines=1, weight="regular", color=(203, 213, 225), alpha=max(0.01, cap_rev * 0.90), align="left") if cred_txt else None
-        footer_h = 18 + (sp_lead.height + 4 if sp_lead else 0) + (sp_cap.height + 4 if sp_cap else 0) + (sp_cred.height + 3 if sp_cred else 0)
-        base_tot_h = base_img_h + footer_h
-        card_w = max(120, round(base_w * card_scale))
+
+        is_paper_clip = card_style in {"baotn", "baonb", "pc_bao"}
+        is_dossier = card_style in {"ls_hoso", "ls_anh"}
+        is_polaroid = card_style in {"hl_framephoto", "hl_stackphoto"}
+        is_sepia_hist = card_style == "ls_anh"
+
+        lead_col = (15, 23, 42) if is_paper_clip else ((245, 158, 11) if is_sepia_hist else ((15, 23, 42) if is_polaroid else (250, 204, 21)))
+        cap_col = (51, 65, 85) if (is_paper_clip or is_polaroid) else (248, 250, 252)
+        cred_col = (71, 85, 105) if (is_paper_clip or is_polaroid) else (203, 213, 225)
+        txt_box_w = max(120, base_w - 28)
+        sp_lead = render_text_sprite(lead_txt, txt_box_w, start_size=max(14, round(w * 0.0205)), min_size=12, max_lines=2, weight="extrabold", color=lead_col, alpha=max(0.01, card_alpha), align="left", shadow=(not is_paper_clip and not is_polaroid)) if lead_txt else None
+        sp_cap = render_text_sprite(cap_txt, txt_box_w, start_size=max(12, round(w * 0.0185)), min_size=11, max_lines=2, weight="bold", color=cap_col, alpha=max(0.01, min(1.0, card_alpha * 0.96)), align="left", shadow=(not is_paper_clip and not is_polaroid)) if cap_txt else None
+        sp_cred = render_text_sprite(cred_txt, txt_box_w, start_size=max(11, round(w * 0.014)), min_size=10, max_lines=1, weight="regular", color=cred_col, alpha=max(0.01, cap_rev * 0.90), align="left") if cred_txt else None
+
+        head_chrome_h = round(h * 0.022) if (is_paper_clip or is_dossier) else 0
+        footer_h = 20 + (sp_lead.height + 4 if sp_lead else 0) + (sp_cap.height + 4 if sp_cap else 0) + (sp_cred.height + 3 if sp_cred else 0)
+        base_tot_h = head_chrome_h + base_img_h + footer_h
+        card_w = max(min_card_w if card_scale >= 0.98 else 120, round(base_w * card_scale))
         img_h = max(68, round(base_img_h * card_scale))
+        head_h = round(head_chrome_h * card_scale)
         tot_h = max(90, round(base_tot_h * card_scale))
 
         x0 = max(safe_l + 6, min(safe_r - base_w - 6, round(w * float(widget.get("x", 0.45)))))
@@ -1463,52 +1668,213 @@ def render_widget(
             x0 = max(safe_l + 6, min(safe_r - card_w - 6, round(cx_cur - card_w * 0.5)))
             y0 = max(content_top + 6, min(safe_b - tot_h - 6, round(cy_cur - tot_h * 0.5)))
 
-        c_style = str(widget.get("callout_style") or "").strip().lower()
-        entry_fx = str(widget.get("entry_fx") or "").strip().lower()
         is_tech_card = c_style in {"ca_congnghe", "ca_radarquet"}
         is_gold_card = c_style == "ca_vangkim"
-        accent_rgb = (56, 189, 248) if is_tech_card else ((245, 158, 11) if is_gold_card else (255, 212, 0))
-        border_rgb = (56, 189, 248) if is_tech_card else ((245, 158, 11) if is_gold_card else (241, 245, 249))
+        is_press_badge = card_style == "pc_bao" or t_style == "pc_bao"
+        accent_rgb = (56, 189, 248) if is_tech_card else ((239, 68, 68) if is_press_badge else ((245, 158, 11) if (is_gold_card or is_dossier) else (255, 212, 0)))
+        border_rgb = (56, 189, 248) if (is_tech_card or card_style == "lc_photo") else ((245, 158, 11) if (is_gold_card or is_paper_clip or is_dossier) else (241, 245, 249))
 
-        if anchor is not None:
+        # Geo-connected leader line for lc_photo (or explicit anchor) using single camera projection
+        if anchor is not None and (card_style == "lc_photo" or not is_polaroid):
             ax, ay = float(anchor[0]), float(anchor[1])
-            cx_edge = x0 + 10 if ax < x0 + card_w * 0.5 else x0 + card_w - 10
-            cy_edge = y0 + 14 if ay < y0 + tot_h * 0.5 else y0 + tot_h - 14
-            draw.line([(ax, ay), (cx_edge, cy_edge)], fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], round(230 * card_alpha)), width=max(1, round(w * 0.0022)))
-            draw.ellipse((ax - 6, ay - 6, ax + 6, ay + 6), fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], round(245 * card_alpha)), outline=(255, 255, 255, round(240 * card_alpha)), width=2)
+            cx_edge = x0 + 6 if ax < x0 + card_w * 0.5 else x0 + card_w - 6
+            cy_edge = y0 + tot_h * 0.45
+            mid_x = 0.5 * (ax + cx_edge)
+            pts_ldr = [(ax, ay), (mid_x, cy_edge), (cx_edge, cy_edge)] if card_style == "lc_photo" else [(ax, ay), (cx_edge, cy_edge)]
+            draw.line(pts_ldr, fill=(255, 255, 255, round(155 * card_alpha)), width=max(2, round(w * 0.0036)))
+            draw.line(pts_ldr, fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], round(242 * card_alpha)), width=max(1, round(w * 0.0022)))
+            draw.ellipse((ax - 9, ay - 9, ax + 9, ay + 9), fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], round(75 * card_alpha)))
+            draw.ellipse((ax - 5, ay - 5, ax + 5, ay + 5), fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], round(248 * card_alpha)), outline=(255, 255, 255, round(245 * card_alpha)), width=2)
 
         halo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         ImageDraw.Draw(halo, "RGBA").rounded_rectangle(
             (max(safe_l, x0 - 12), max(safe_t, y0 - 10), min(safe_r, x0 + card_w + 12), min(safe_b, y0 + tot_h + 12)),
-            radius=16, fill=(6, 11, 20, round(155 * card_alpha)),
+            radius=16, fill=(6, 11, 20, round(144 * card_alpha)),
         )
         layer.alpha_composite(halo.filter(ImageFilter.GaussianBlur(9)))
-        draw.rounded_rectangle(
-            (x0, y0, x0 + card_w, y0 + tot_h),
-            radius=12, fill=(11, 18, 32, round(244 * card_alpha)),
-            outline=(border_rgb[0], border_rgb[1], border_rgb[2], round(230 * card_alpha)), width=max(2 if (is_tech_card or is_gold_card) else 1, round(w * 0.0025)),
-        )
-        if is_tech_card or is_gold_card:
-            tk = max(10, round(card_w * 0.08))
-            t_col = (125, 211, 252, round(250 * card_alpha)) if is_tech_card else (250, 204, 21, round(250 * card_alpha))
-            for bx, by, dx_t, dy_t in ((x0 - 2, y0 - 2, 1, 1), (x0 + card_w + 2, y0 - 2, -1, 1), (x0 - 2, y0 + tot_h + 2, 1, -1), (x0 + card_w + 2, y0 + tot_h + 2, -1, -1)):
-                draw.line([(bx, by + dy_t * tk), (bx, by), (bx + dx_t * tk, by)], fill=t_col, width=3)
+
         photo = photos.get(str(widget.get("photo_id") or ""))
-        if photo is not None and card_scale >= 0.65:
-            t_kb = min(1.0, max(0.0, (t_shot - w0) / max(0.18, w1 - w0)))
-            _draw_shadowed_photo_card(layer, photo, (x0 + 2, y0 + 2, x0 + card_w - 2, y0 + img_h), radius=10, border_px=0, ken_burns_t=t_kb, alpha=card_alpha)
+        glb_preview_id = str(widget.get("glb_preview_asset_id") or "").strip()
+        if glb_preview_id and bool(widget.get("white_bg_diagram_detected", False)) and not is_paper_clip:
+            # Render crisp 3D .GLB preview on frosted dark matte instead of pasting harsh white diagrams
+            from .mapeffect_engine.moving_objects_3d import resolve_3d_object_sprite
+            spr_sz = max(96, min(card_w - 8, img_h - 4) * 2)
+            spr_3d = resolve_3d_object_sprite(
+                glb_preview_id,
+                heading_deg=(t_shot * 42.0) % 360.0,
+                tilt_deg=28.0,
+                size_px=spr_sz,
+                model_path=str(widget.get("glb_preview_model_path") or "") or None,
+            )
+            matte_w, matte_h = max(40, card_w - 4), max(40, img_h - 4)
+            photo = Image.new("RGB", (matte_w, matte_h), (11, 18, 32))
+            spr_fit = spr_3d.copy()
+            spr_fit.thumbnail((max(32, matte_w - 12), max(32, matte_h - 12)), Image.Resampling.LANCZOS)
+            p_rgba = photo.convert("RGBA")
+            p_rgba.alpha_composite(spr_fit, ((matte_w - spr_fit.width) // 2, (matte_h - spr_fit.height) // 2))
+            photo = p_rgba.convert("RGB")
+        t_kb = min(1.0, max(0.0, (t_shot - w0) / max(0.18, w1 - w0)))
+
+        if is_paper_clip:
+            # baotn / baonb / pc_bao: 2x HiDPI torn-edge newspaper clipping with masthead + yellow highlighter
+            card_hi = Image.new("RGBA", (card_w * 2, tot_h * 2), (0, 0, 0, 0))
+            dh = ImageDraw.Draw(card_hi, "RGBA")
+            cw2, ch2 = card_w * 2, tot_h * 2
+            paper_col = (246, 240, 224, round(250 * card_alpha))
+            pts_poly: list[tuple[float, float]] = []
+            teeth = max(12, cw2 // 28)
+            for ti in range(teeth + 1):
+                px_t = cw2 * (ti / float(teeth))
+                py_t = 4.0 + (6.0 if ti % 2 == 1 else 0.0)
+                pts_poly.append((px_t, py_t))
+            for ti in range(teeth, -1, -1):
+                px_b = cw2 * (ti / float(teeth))
+                py_b = ch2 - 4.0 - (6.0 if ti % 2 == 1 else 0.0)
+                pts_poly.append((px_b, py_b))
+            dh.polygon(pts_poly, fill=paper_col, outline=(203, 193, 172, round(240 * card_alpha)))
+            mast_h2 = max(32, head_h * 2)
+            dh.rectangle((0, 8, cw2, mast_h2), fill=(15, 23, 42, round(245 * card_alpha)))
+            dh.rectangle((0, mast_h2 - 4, cw2, mast_h2 + 2), fill=(220, 38, 38, round(245 * card_alpha)) if is_press_badge else (245, 158, 11, round(245 * card_alpha)))
+            mast_txt = (src_lbl or ("BÁO CHÍ · ĐỐI NGOẠI" if is_press_badge else "TIN BÁO CHÍ")).upper()
+            if date_lbl:
+                mast_txt = f"{mast_txt} · {date_lbl}"
+            fnt_mast = get_font(max(18, round(w * 0.0145) * 2), "extrabold")
+            dh.text((22, 16), mast_txt[:36], font=fnt_mast, fill=(250, 204, 21, round(252 * card_alpha)))
+            if card_style in {"baonb", "pc_bao"} and lead_txt:
+                hl_u = smoothstep((t_shot - w0) / 0.28)
+                hl_y0 = mast_h2 + img_h * 2 + 12
+                hl_w = max(24, round((cw2 - 44) * hl_u))
+                dh.rounded_rectangle((22, hl_y0, 22 + hl_w, min(ch2 - 14, hl_y0 + 36)), radius=6, fill=(250, 204, 21, round(155 * card_alpha)))
+            card_lo = card_hi.resize((card_w, tot_h), Image.Resampling.LANCZOS)
+            layer.alpha_composite(card_lo, (x0, y0))
+            if photo is not None and card_scale >= 0.65:
+                _draw_shadowed_photo_card(layer, photo, (x0 + 8, y0 + head_h + 4, x0 + card_w - 8, y0 + head_h + img_h), radius=6, border_px=1, ken_burns_t=t_kb, alpha=card_alpha, matte_rgb=(235, 228, 210))
+
+        elif is_dossier:
+            # ls_hoso / ls_anh: 2x HiDPI archival dossier tab or sepia timeline photo card
+            card_hi = Image.new("RGBA", (card_w * 2, tot_h * 2), (0, 0, 0, 0))
+            dh = ImageDraw.Draw(card_hi, "RGBA")
+            cw2, ch2 = card_w * 2, tot_h * 2
+            tab_h2 = max(34, head_h * 2)
+            bg_dos = (29, 25, 20, round(242 * card_alpha)) if is_sepia_hist else (24, 30, 42, round(244 * card_alpha))
+            rim_dos = (217, 169, 92, round(235 * card_alpha)) if is_sepia_hist else (245, 158, 11, round(235 * card_alpha))
+            if card_style == "ls_hoso":
+                dh.rounded_rectangle((4, 4, round(cw2 * 0.56), tab_h2 + 14), radius=14, fill=(46, 38, 28, round(248 * card_alpha)), outline=rim_dos, width=3)
+                dh.rounded_rectangle((4, tab_h2 - 2, cw2 - 4, ch2 - 4), radius=18, fill=bg_dos, outline=rim_dos, width=3)
+                tab_txt = (src_lbl or "HỒ SƠ LƯU TRỮ").upper()
+                fnt_tab = get_font(max(18, round(w * 0.0135) * 2), "extrabold")
+                dh.text((22, 12), tab_txt[:22], font=fnt_tab, fill=(250, 204, 21, round(252 * card_alpha)))
+                if date_lbl:
+                    dh.rounded_rectangle((cw2 - 190, tab_h2 + 8, cw2 - 20, tab_h2 + 46), radius=8, outline=(239, 68, 68, round(225 * card_alpha)), width=3)
+                    dh.text((cw2 - 178, tab_h2 + 14), date_lbl[:12], font=fnt_tab, fill=(239, 68, 68, round(235 * card_alpha)))
+            else:
+                dh.rounded_rectangle((4, 4, cw2 - 4, ch2 - 4), radius=18, fill=bg_dos, outline=rim_dos, width=3)
+                rail_x = 24
+                dh.line([(rail_x, 28), (rail_x, ch2 - 28)], fill=(245, 158, 11, round(200 * card_alpha)), width=4)
+                dh.ellipse((rail_x - 10, tab_h2 + 12, rail_x + 10, tab_h2 + 32), fill=(250, 204, 21, round(250 * card_alpha)), outline=(255, 255, 255, round(220 * card_alpha)), width=2)
+                fnt_hist = get_font(max(17, round(w * 0.0135) * 2), "extrabold")
+                dh.text((rail_x + 22, 14), (date_lbl or src_lbl or "TƯ LIỆU LỊCH SỬ").upper()[:28], font=fnt_hist, fill=(250, 204, 21, round(248 * card_alpha)))
+            layer.alpha_composite(card_hi.resize((card_w, tot_h), Image.Resampling.LANCZOS), (x0, y0))
+            if photo is not None and card_scale >= 0.65:
+                ph_use = photo
+                if is_sepia_hist:
+                    sep = ImageOps.colorize(photo.convert("L"), black="#24190F", white="#F2DEC0").convert("RGB")
+                    ph_use = Image.blend(photo.convert("RGB"), sep, 0.55)
+                x_pad_d = 18 if is_sepia_hist else 8
+                _draw_shadowed_photo_card(layer, ph_use, (x0 + x_pad_d, y0 + head_h + 4, x0 + card_w - 8, y0 + head_h + img_h), radius=8, border_px=1, ken_burns_t=t_kb, alpha=card_alpha, matte_rgb=(28, 24, 18))
+
+        elif is_polaroid:
+            # hl_framephoto / hl_stackphoto: 2x HiDPI tilted Polaroid / stacked document card (2-4 deg) + top metallic clip
+            raw_tilt = float(widget.get("tilt_deg") if widget.get("tilt_deg") is not None else (-3.0 if card_style == "hl_framephoto" else 2.8))
+            sgn = -1.0 if raw_tilt < 0 else 1.0
+            tilt_deg = sgn * max(2.0, min(4.0, abs(raw_tilt)))
+            pol_card = Image.new("RGBA", (card_w, tot_h), (0, 0, 0, 0))
+            chrome_hi = Image.new("RGBA", (card_w * 2, tot_h * 2), (0, 0, 0, 0))
+            dc = ImageDraw.Draw(chrome_hi, "RGBA")
+            dc.rounded_rectangle((0, 0, card_w * 2 - 1, tot_h * 2 - 1), radius=20, fill=(248, 250, 252, round(248 * card_alpha)), outline=(203, 213, 225, round(245 * card_alpha)), width=4)
+            pol_card.alpha_composite(chrome_hi.resize((card_w, tot_h), Image.Resampling.LANCZOS), (0, 0))
+            if photo is not None and card_scale >= 0.65:
+                p_slot_w, p_slot_h = max(36, card_w - 16), max(36, img_h - 8)
+                p_fit, _ = fit_raster_no_upscale(photo, p_slot_w, p_slot_h, zoom_req=1.00 + 0.05 * _drift_curve(t_kb), drift=_drift_curve(t_kb), matte_rgb=(22, 30, 44))
+                p_fit.putalpha(_round_card_mask(p_slot_w, p_slot_h, 6))
+                pol_card.alpha_composite(p_fit, (8, 8))
+            if card_style == "hl_stackphoto":
+                # Frosted lower glass caption bar inside stacked frame
+                bar_y0 = max(img_h - 4, 48)
+                ImageDraw.Draw(pol_card, "RGBA").rounded_rectangle((6, bar_y0, card_w - 6, tot_h - 6), radius=8, fill=(11, 18, 32, round(220 * card_alpha)), outline=(56, 189, 248, round(185 * card_alpha)), width=1)
+                if sp_lead is not None:
+                    sp_lead = render_text_sprite(lead_txt, txt_box_w, start_size=max(14, round(w * 0.020)), min_size=12, max_lines=2, weight="extrabold", color=(250, 204, 21), alpha=max(0.01, card_alpha), align="left", shadow=True)
+                if sp_cap is not None:
+                    sp_cap = render_text_sprite(cap_txt, txt_box_w, start_size=max(12, round(w * 0.018)), min_size=11, max_lines=2, weight="bold", color=(248, 250, 252), alpha=max(0.01, card_alpha * 0.96), align="left", shadow=True)
+            ty_p = img_h + 6
+            for sp, sa in ((sp_lead, card_alpha), (sp_cap, max(card_alpha * 0.92, cap_rev)), (sp_cred, cap_rev)):
+                if sp is not None and sa > 0.02 and ty_p + sp.height <= tot_h - 4:
+                    pol_card.alpha_composite(sp, (14, ty_p))
+                    ty_p += sp.height + 3
+            if card_style == "hl_stackphoto":
+                back_sheet = Image.new("RGBA", (card_w, tot_h), (226, 232, 240, round(215 * card_alpha)))
+                back_rot = back_sheet.rotate(-tilt_deg * 0.85, resample=Image.Resampling.BICUBIC, expand=True)
+                layer.alpha_composite(back_rot, (max(safe_l, x0 - 6), max(safe_t, y0 - 4)))
+            pol_rot = pol_card.rotate(tilt_deg, resample=Image.Resampling.BICUBIC, expand=True)
+            px_p = max(safe_l + 4, min(safe_r - pol_rot.width - 4, round(x0 + (card_w - pol_rot.width) * 0.5)))
+            py_p = max(content_top + 4, min(safe_b - pol_rot.height - 4, round(y0 + (tot_h - pol_rot.height) * 0.5)))
+            layer.alpha_composite(pol_rot, (px_p, py_p))
+            # 2x HiDPI metallic binder clip / pin centered on top edge
+            clip_w, clip_h = max(24, round(card_w * 0.14)), max(22, round(card_w * 0.12))
+            clip_hi = Image.new("RGBA", (clip_w * 2, clip_h * 2), (0, 0, 0, 0))
+            dcl = ImageDraw.Draw(clip_hi, "RGBA")
+            cw_h, ch_h = clip_w * 2, clip_h * 2
+            dcl.rounded_rectangle((cw_h * 0.18, 6, cw_h * 0.82, ch_h - 4), radius=8, fill=(148, 163, 184, round(248 * card_alpha)), outline=(248, 250, 252, round(245 * card_alpha)), width=3)
+            dcl.rounded_rectangle((cw_h * 0.30, 2, cw_h * 0.70, ch_h * 0.52), radius=10, outline=(226, 232, 240, round(240 * card_alpha)), width=3)
+            dcl.ellipse((cw_h * 0.42, ch_h * 0.58, cw_h * 0.58, ch_h * 0.74), fill=(30, 41, 59, round(240 * card_alpha)))
+            clip_lo = clip_hi.resize((clip_w, clip_h), Image.Resampling.LANCZOS)
+            layer.alpha_composite(clip_lo, (round(px_p + pol_rot.width * 0.5 - clip_w * 0.5), max(safe_t, py_p - clip_h // 3)))
+            clip_to_safe_rect(layer, safe_rect(canvas.size))
+            canvas.alpha_composite(layer)
+            return
+
+        else:
+            # editorial_glass_card / lc_photo / ca_congNghe / ca_vangKim: Frosted Glassmorphism + 2x LANCZOS chrome
+            draw_frosted_glass_panel(
+                canvas,
+                layer,
+                (x0, y0, x0 + card_w, y0 + tot_h),
+                radius=12,
+                blur_px=13.0,
+                tint_rgba=(11, 18, 32, 192),
+                border_rgba=(border_rgb[0], border_rgb[1], border_rgb[2], 235),
+                border_w=max(2 if (is_tech_card or is_gold_card or card_style == "lc_photo") else 1, round(w * 0.0025)),
+                alpha_mul=card_alpha,
+            )
+            if is_tech_card or is_gold_card or card_style == "lc_photo":
+                tk = max(10, round(card_w * 0.08))
+                t_col = (125, 211, 252, round(250 * card_alpha)) if (is_tech_card or card_style == "lc_photo") else (250, 204, 21, round(250 * card_alpha))
+                for bx, by, dx_t, dy_t in ((x0 - 2, y0 - 2, 1, 1), (x0 + card_w + 2, y0 - 2, -1, 1), (x0 - 2, y0 + tot_h + 2, 1, -1), (x0 + card_w + 2, y0 + tot_h + 2, -1, -1)):
+                    draw.line([(bx, by + dy_t * tk), (bx, by), (bx + dx_t * tk, by)], fill=t_col, width=3)
+            if photo is not None and card_scale >= 0.65:
+                _draw_shadowed_photo_card(layer, photo, (x0 + 2, y0 + 2, x0 + card_w - 2, y0 + img_h), radius=10, border_px=0, ken_burns_t=t_kb, alpha=card_alpha)
+
+        arch_txt = str(widget.get("archive_label") or "").strip()
+        if arch_txt and card_scale >= 0.80:
+            f_ar = get_font(max(9, round(w * 0.0135)), "extrabold")
+            tb_ar = draw.textbbox((0, 0), arch_txt, font=f_ar)
+            ar_w = min(card_w - 16, (tb_ar[2] - tb_ar[0]) + 14)
+            ar_h = (tb_ar[3] - tb_ar[1]) + 8
+            ar_y = y0 + head_h + max(8, img_h - ar_h - 8)
+            draw.rounded_rectangle((x0 + 8, ar_y, x0 + 8 + ar_w, ar_y + ar_h), radius=5, fill=(11, 18, 32, round(238 * card_alpha)), outline=(250, 204, 21, round(242 * card_alpha)), width=1)
+            draw.text((x0 + 15 - tb_ar[0], ar_y + 4 - tb_ar[1]), arch_txt, font=f_ar, fill=(250, 204, 21, round(254 * card_alpha)))
         if entry_fx == "sabervao" and w0 <= t_shot <= w0 + 0.42:
             su = clamp01((t_shot - w0) / 0.42)
             s_a = round(235 * (1.0 - su) * card_alpha)
             if s_a > 6:
-                per_pts = [(x0, y0), (x0 + card_w, y0), (x0 + card_w, y0 + tot_h), (x0, y0 + tot_h), (x0, y0)]
                 seg_x = x0 + card_w * min(1.0, su * 1.4)
                 draw.line([(x0, y0), (seg_x, y0)], fill=(125, 211, 252, s_a), width=4)
                 draw.line([(x0 + card_w, y0 + tot_h), (x0 + card_w - card_w * min(1.0, su * 1.4), y0 + tot_h)], fill=(250, 204, 21, s_a), width=4)
         if card_scale >= 0.86:
             bar_h = max(10, footer_h - 14)
-            draw.rounded_rectangle((x0 + 8, y0 + img_h + 6, x0 + 13, y0 + img_h + 6 + bar_h), radius=2, fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], round(248 * card_alpha)))
-            ty = y0 + img_h + 6
+            ty_foot = y0 + head_h + img_h + 6
+            draw.rounded_rectangle((x0 + 8, ty_foot, x0 + 13, ty_foot + bar_h), radius=2, fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], round(248 * card_alpha)))
+            ty = ty_foot
             for sp, sa in ((sp_lead, card_alpha), (sp_cap, max(card_alpha * 0.92, cap_rev)), (sp_cred, cap_rev)):
                 if sp is not None and sa > 0.02 and ty + sp.height <= y0 + tot_h - 2:
                     layer.alpha_composite(sp, (x0 + 19, ty))
@@ -1578,8 +1944,18 @@ def render_widget(
         cy0 = min(safe_b - ch - 8, cy0 + round((1.0 - pop_u) * 14))
         t_anim = min(max(delay, t_shot), 0.78)
 
-        draw.rounded_rectangle((cx0 + 3, cy0 + 8, cx0 + cw + 3, cy0 + ch + 10), radius=16, fill=(0, 0, 0, round(145 * rev)))
-        draw.rounded_rectangle((cx0, cy0, cx0 + cw, cy0 + ch), radius=16, fill=(10, 17, 30, round(238 * rev)), outline=(56, 189, 248, round(155 * rev)), width=2)
+        draw.rounded_rectangle((cx0 + 3, cy0 + 8, cx0 + cw + 3, cy0 + ch + 10), radius=16, fill=(0, 0, 0, round(135 * rev)))
+        draw_frosted_glass_panel(
+            canvas,
+            layer,
+            (cx0, cy0, cx0 + cw, cy0 + ch),
+            radius=16,
+            blur_px=13.0,
+            tint_rgba=(10, 17, 30, 188),
+            border_rgba=(56, 189, 248, 175),
+            border_w=2,
+            alpha_mul=rev,
+        )
 
         mode = str(widget.get("mode") or "network_redundancy").lower()
         pad_x = round(cw * 0.04)

@@ -1965,8 +1965,11 @@ def import_markdown_scripts(payload: ScriptImportMdRequest):
                     "meme_timing": False,
                 },
             })
+            if re.search(r"(?im)^\s*VEBAY_RULES:\s*6\.4\s*$", chunk["markdown"]):
+                existing_cfg.update(rules_version="6.4", owner_voice_active=False)
             _atomic_write_bytes(cfg_path, json.dumps(existing_cfg, ensure_ascii=False, indent=2).encode("utf-8"))
-            save_voice_config(folder, {"provider": "vieneu", "mode": VIENEU_DEFAULT_MODE, "voice_id": VIENEU_DEFAULT_VOICE, "speed": 1.0})
+            if existing_cfg.get("rules_version") != "6.4":
+                save_voice_config(folder, {"provider": "vieneu", "mode": VIENEU_DEFAULT_MODE, "voice_id": VIENEU_DEFAULT_VOICE, "speed": 1.0})
 
             pf = validate_script_preflight(folder, sanitized_md, root=ROOT, auto_fix=False)
             cues = (pf.get("summary") or {}).get("sfx_cues") or []
@@ -2174,6 +2177,8 @@ def save_script(project_id: str, payload: ScriptUpdate):
             raise HTTPException(500, f"episode_config.json hỏng: {exc}") from exc
         config["auto_generate_assets"] = False
         config["media_auto"] = False
+        if re.search(r"(?im)^\s*VEBAY_RULES:\s*6\.4\s*$", raw_payload_md):
+            config.update(rules_version="6.4", preset="vebay_signature", owner_voice_active=False)
         config["character_render_mode"] = "DISABLED"
         config["render_pipeline"] = "CINEMATIC_EARTH_MAP_ONLY"
         config["geographic_renderer"] = "CINEMATIC_EARTH_CESIUM_V1"
@@ -2309,12 +2314,14 @@ def get_prompt_template(
     aspect: Literal["9:16", "16:9"] | None = Query(default=None),
     style: str = Query(default="vebay_master", max_length=80),
     tone_mode: Literal["curious_earth", "serious_documentary"] = Query(default="curious_earth"),
-    duration_sec: int = Query(default=36, ge=12, le=180),
+    duration_sec: int = Query(default=120, ge=12, le=180),
     topic: str = Query(default="", max_length=500),
     focus_notes: str = Query(default="", max_length=600),
 ):
     folder: Path | None = None
     resolved_aspect = aspect or "9:16"
+    if style.strip().lower() in {"vebay_signature", "vebay_master"} and not 90 <= duration_sec <= 150:
+        raise HTTPException(422, "VEBAY V6.4 final requires 90–150 seconds")
     if project_id:
         folder = project_folder(project_id)
         if not folder.is_dir():
@@ -2336,7 +2343,7 @@ def get_prompt_template(
 
 
 def _resolved_prompt_rules_path() -> Path:
-    rules_path = ROOT / "rules.md"
+    rules_path = ROOT / "docs" / "PHAT_BAY_V6_4.md"
     if _is_link_or_junction(rules_path) or not rules_path.is_file():
         raise HTTPException(404, "Chưa tìm thấy file rules.md")
     try:

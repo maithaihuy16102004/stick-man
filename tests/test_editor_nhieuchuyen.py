@@ -567,12 +567,12 @@ class TestEditorNhieuChuyenUnified(unittest.TestCase):
         from unittest.mock import patch
         import numpy as np
         from engine.editor_nhieuchuyen.map_tiles_and_osm import (
-            _load_nasa_earth_mipmaps,
+            _load_esri_globe_mipmaps,
             _sample_rgba_bilinear,
         )
 
-        # 1. NASA Earth equirectangular 4-level mipmaps & subpixel bilinear RGBA sampling
-        mips, _relief = _load_nasa_earth_mipmaps()
+        # 1. Esri equirectangular pyramid and subpixel bilinear RGBA sampling
+        mips = _load_esri_globe_mipmaps()
         self.assertEqual(len(mips), 4)
         sample_patch = np.zeros((4, 4, 4), dtype=np.float32)
         sample_patch[:, 2:, :] = 255.0

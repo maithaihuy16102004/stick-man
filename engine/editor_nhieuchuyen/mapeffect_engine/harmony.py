@@ -21,6 +21,7 @@ from .motion_fx_and_typo import (
     render_kinetic_text_fx,
     render_map_text_layer,
     render_on_map_chart,
+    render_template_popup_layer,
 )
 from .moving_objects_3d import filter_non_human_assets, is_blocked_human_asset, render_moving_objects_3d_layer
 from .pins_and_markers import render_map_utilities_layer, render_pins_and_markers_layer, render_radar_coverage_layer
@@ -53,14 +54,15 @@ class VisualHarmonyCoordinator:
         self.last_layer_trace = []
 
     def enforce_shot_budget(self, shot_layers: dict[str, Any]) -> dict[str, Any]:
-        """Return deep-copied, template-hydrated, budget-enforced, human-free layer config for one shot only."""
+        """Return shallow-cloned, template-hydrated, budget-enforced, human-free layer config for one shot only."""
         clean = apply_mapeffect_template(shot_layers)
 
-        # Propagate arrow_style template override into 3D arrows
+        # Propagate arrow_style template override into 3D arrows without deep-copying static points/geojson
         if clean.get("arrow_style") and isinstance(clean.get("arrows_3d"), list):
-            for arr in clean["arrows_3d"]:
-                if isinstance(arr, dict) and not arr.get("style"):
-                    arr["style"] = clean["arrow_style"]
+            clean["arrows_3d"] = [
+                ({**arr, "style": clean["arrow_style"]} if (isinstance(arr, dict) and not arr.get("style")) else arr)
+                for arr in clean["arrows_3d"]
+            ]
 
         # L4: filter banned humans & cap simultaneous 3D objects to <= 2 (unless allow_formation=True)
         raw_objs = list(clean.get("moving_objects_3d") or [])
@@ -131,9 +133,12 @@ class VisualHarmonyCoordinator:
         visible_fn: Callable[[float, float], bool] | None = None,
         pin_top_min_y: int = 0,
         occlude_box: tuple[int, int, int, int] | None = None,
+        out_object_boxes: list[tuple[int, int, int, int]] | None = None,
     ) -> list[dict[str, Any]]:
         """Execute L2 -> L3 -> L4 -> L5 strictly in order inside the map/globe coordinate frame."""
         eff = self.enforce_shot_budget(layer_cfg)
+        w, h = size
+        title_box = (0, round(h * 0.12), w, max(round(h * 0.22), int(pin_top_min_y or 0)))
 
         # L2: Auto-zoning / KML / GeoJSON / VN 34-63 progressive glow fills (flag_fill already L2 zoom-gated)
         if eff.get("auto_zones"):
@@ -149,7 +154,20 @@ class VisualHarmonyCoordinator:
         if eff.get("arrows_3d"):
             render_3d_directional_arrow(canvas, size, list(eff["arrows_3d"]), project_fn, t_shot, visible_fn=visible_fn)
         if eff.get("weather"):
-            render_geo_locked_weather_layer(canvas, size, list(eff["weather"]), project_fn, t_shot, visible_fn=visible_fn)
+            protected = [
+                (0, h * .10, w, max(h * .25, pin_top_min_y)),
+                title_box,
+            ]
+            if occlude_box is not None:
+                protected.append(occlude_box)
+            for pin in eff.get("pins_v2") or []:
+                if "lon" in pin and "lat" in pin:
+                    px, py = project_fn(float(pin["lon"]), float(pin["lat"]))
+                    protected.append((px - w*.06, py - h*.035, px + w*.06, py + h*.035))
+            render_geo_locked_weather_layer(canvas, size, list(eff["weather"]), project_fn,
+                                            t_shot, visible_fn=visible_fn,
+                                            narration=str(eff.get("narration") or ""),
+                                            protected_boxes=protected)
         rulers = [u for u in (eff.get("utilities") or []) if isinstance(u, dict) and str(u.get("kind") or u.get("tool") or "").lower() == "distance_ruler"]
         if rulers:
             render_map_utilities_layer(canvas, size, rulers, project_fn, t_shot, cur_zoom=cur_zoom, bearing_deg=bearing_deg, visible_fn=visible_fn)
@@ -158,6 +176,13 @@ class VisualHarmonyCoordinator:
         # L4: Moving/stationary 3D objects + moving_flag + geo-pinned custom media
         cap = 99 if bool(eff.get("allow_formation", False)) else self.budget.max_moving_3d_per_shot
         route_poses_capped = route_poses[: max(0, cap - len(eff.get("moving_objects_3d") or []))]
+        has_primary_id_label = bool(
+            isinstance(eff.get("callout"), dict)
+            or isinstance(eff.get("chart"), dict)
+            or occlude_box is not None
+            or any(isinstance(p, dict) and str(p.get("label") or "").strip() for p in (eff.get("pins_v2") or []))
+        )
+        glb_boxes: list[tuple[int, int, int, int]] = []
         render_moving_objects_3d_layer(
             canvas,
             size,
@@ -168,7 +193,12 @@ class VisualHarmonyCoordinator:
             tilt_deg=pitch_deg,
             visible_fn=visible_fn,
             route_poses=route_poses_capped,
+            shot_dur_s=float(eff.get("shot_dur_s") or 5.0),
+            suppress_secondary_disclosure_pills=has_primary_id_label,
+            out_object_boxes=glb_boxes,
         )
+        if out_object_boxes is not None and glb_boxes:
+            out_object_boxes.extend(glb_boxes)
         geo_media = [m for m in (eff.get("custom_media") or []) if isinstance(m, dict) and "lon" in m and "lat" in m]
         if geo_media:
             render_custom_media_layer(canvas, size, geo_media, project_fn, t_shot, shot_dur_s=float(eff.get("shot_dur_s") or 5.0), visible_fn=visible_fn)
@@ -180,6 +210,7 @@ class VisualHarmonyCoordinator:
 
         # L5: 18 Pin & Marker presets + pin_flag badges + 100 animated stroke-draw icons + compass/scale HUD
         if eff.get("pins_v2"):
+            occ_for_pins = [title_box, *([tuple(int(v) for v in occlude_box[:4])] if occlude_box is not None else []), *glb_boxes]
             render_pins_and_markers_layer(
                 canvas,
                 size,
@@ -191,6 +222,8 @@ class VisualHarmonyCoordinator:
                 visible_fn=visible_fn,
                 pin_top_min_y=pin_top_min_y,
                 occlude_box=occlude_box,
+                occupied_boxes=occ_for_pins,
+                suppress_duplicate_primary_labels=bool(isinstance(eff.get("callout"), dict)),
             )
         if eff.get("country_flags"):
             pin_f = [f for f in eff["country_flags"] if isinstance(f, dict) and str(f.get("mode", "pin_flag")).lower() == "pin_flag"]
@@ -238,6 +271,8 @@ class VisualHarmonyCoordinator:
             render_custom_media_layer(out, out.size, [eff["media_card"]], project_fn, t_shot, shot_dur_s=shot_dur_s, visible_fn=visible_fn)
         if isinstance(eff.get("historical_stamp"), dict):
             render_historical_stamp_template(out, eff["historical_stamp"], content_top=content_top, t_shot=t_shot, shot_dur_s=shot_dur_s)
+        if isinstance(eff.get("template_popup"), dict):
+            render_template_popup_layer(out, eff["template_popup"], content_top=content_top, t_shot=t_shot, shot_dur_s=shot_dur_s)
         self.last_layer_trace.append("L6")
 
         # L7: Intro accents + Active Motion FX + Styled Map Text + Kinetic Title Header (0.15s Zero Text Ghosting)

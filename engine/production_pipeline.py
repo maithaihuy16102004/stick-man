@@ -162,7 +162,7 @@ def _normalize_delivery_audio(path: Path, *, bitrate: str, duration: float,
         target = "I=-13.8:LRA=6.5:TP=-1.5"
         pass1_chain = f"acompressor=threshold=-18dB:ratio=2.8:attack=10:release=115:makeup=2.2dB,loudnorm={target}:print_format=json"
     else:
-        target = "I=-13.6:LRA=9.5:TP=-1.3"
+        target = "I=-14.0:LRA=4.15:TP=-1.5"
         pass1_chain = f"loudnorm={target}:print_format=json"
     analysis = subprocess.run(
         ["ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
@@ -183,6 +183,7 @@ def _normalize_delivery_audio(path: Path, *, bitrate: str, duration: float,
             raise RuntimeError(f"two-pass loudness analysis returned invalid {key}={measured[key]!r}") from exc
         if not math.isfinite(val):
             raise RuntimeError(f"two-pass loudness analysis returned non-finite {key}={measured[key]!r}")
+    tail_ramp = ""
     if is_v22:
         audio_filter = (
             f"acompressor=threshold=-18dB:ratio=2.8:attack=10:release=115:makeup=2.2dB,"
@@ -192,11 +193,18 @@ def _normalize_delivery_audio(path: Path, *, bitrate: str, duration: float,
             "linear=false:print_format=summary,alimiter=limit=0.76:attack=2:release=45:level=false"
         )
     else:
+        if duration >= 0.30:
+            st_fade = max(0.0, float(duration) - 0.065)
+            st_mute = max(0.0, float(duration) - 0.018)
+            tail_ramp = f",afade=t=out:st={st_fade:.4f}:d=0.045,volume=enable='gte(t,{st_mute:.4f})':volume=0"
+        in_lra_val = float(measured["input_lra"])
+        pass2_lra = max(3.8, min(4.5, round(in_lra_val + 0.15, 2))) if 3.6 <= in_lra_val <= 4.5 else 4.15
+        pass2_target = f"I=-14.0:LRA={pass2_lra}:TP=-1.5"
         audio_filter = (
-            f"loudnorm={target}:measured_I={measured['input_i']}:"
+            f"loudnorm={pass2_target}:measured_I={measured['input_i']}:"
             f"measured_LRA={measured['input_lra']}:measured_TP={measured['input_tp']}:"
             f"measured_thresh={measured['input_thresh']}:offset={measured['target_offset']}:"
-            "linear=true:print_format=summary,alimiter=limit=0.76:attack=2:release=45:level=false"
+            f"linear=true:print_format=summary,alimiter=limit=0.76:attack=2:release=45:level=false{tail_ramp}"
         )
     normalized = path.with_name(path.stem + ".normalized.mp4")
     try:
@@ -252,14 +260,14 @@ def _normalize_delivery_audio(path: Path, *, bitrate: str, duration: float,
     lim_ceil = 0.76
     for pass_index in range(3):
         integrated, true_peak, lra = _measure_loudness(path)
-        if -14.25 <= integrated <= -13.45 and true_peak <= -1.15:
+        if -14.2 <= integrated <= -13.8 and true_peak <= -1.5:
             verified = True
             break
-        if -14.25 <= integrated <= -13.45:
+        if -14.2 <= integrated <= -13.8:
             gain = -0.10 if integrated > -13.70 else 0.0
         else:
-            gain = max(-3.5, min(3.5, -13.80 - integrated))
-        if true_peak > -1.15:
+            gain = max(-3.5, min(3.5, -14.0 - integrated))
+        if true_peak > -1.5:
             lim_ceil = round(max(0.64, min(lim_ceil - 0.04, 0.74 - 0.04 * pass_index)), 2)
             if integrated > -13.45:
                 gain = min(gain, max(-2.2, -1.45 - true_peak))
@@ -268,7 +276,7 @@ def _normalize_delivery_audio(path: Path, *, bitrate: str, duration: float,
             correction = subprocess.run(
                 ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                  "-i", str(path), "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy",
-                 "-af", f"volume={gain:.3f}dB,alimiter=limit={lim_ceil:.2f}:attack=2:release=45:level=false",
+                 "-af", f"volume={gain:.3f}dB,alimiter=limit={lim_ceil:.2f}:attack=2:release=45:level=false{tail_ramp}",
                  "-c:a", "aac", "-ac", "2", "-b:a", bitrate, "-ar", "48000",
                  "-movflags", "+faststart", "-t", str(duration), str(corrected)],
                 capture_output=True, text=True,
@@ -285,11 +293,11 @@ def _normalize_delivery_audio(path: Path, *, bitrate: str, duration: float,
 
     if not verified:
         integrated, true_peak, lra = _measure_loudness(path)
-        if not (-14.25 <= integrated <= -13.45 and true_peak <= -1.15):
+        if not (-14.2 <= integrated <= -13.8 and true_peak <= -1.5):
             raise RuntimeError(
                 f"delivery audio loudness out of spec after 3 correction passes: "
-                f"I={integrated:.2f} LUFS (expected [-14.25, -13.45]), "
-                f"TP={true_peak:.2f} dBTP (expected <= -1.15)"
+                f"I={integrated:.2f} LUFS (expected [-14.2, -13.8]), "
+                f"TP={true_peak:.2f} dBTP (expected <= -1.5)"
             )
     return {
         "integrated_lufs": round(integrated, 2),

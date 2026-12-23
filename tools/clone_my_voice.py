@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
 
 from engine.universal_script_parser import parse_script  # noqa: E402
 from engine.vieneu_provider import (  # noqa: E402
+    ALL_OWNER_MOOD_PROFILES,
     DEFAULT_VOICE,
     OWNER_MOOD_PROFILES,
     OWNER_VOICE_DISPLAY,
@@ -257,7 +258,7 @@ def _discover_mood_sources(scan_dir: Path) -> dict[str, Path]:
     found: dict[str, Path] = {}
     if not scan_dir.is_dir():
         return found
-    for mood in OWNER_MOOD_PROFILES:
+    for mood in ALL_OWNER_MOOD_PROFILES:
         for stem in (f"ref_{mood}", f"huy_{mood}"):
             matched = False
             for ext in _AUDIO_EXTS:
@@ -409,7 +410,8 @@ def main() -> int:
         description="Clone personal voice (1-file or 3-mood hook/story/finale) and lock Giọng chính chủ (Phất Bậy) in VieNeu-TTS"
     )
     ap.add_argument("audio", nargs="?", type=Path, help="Optional single fallback recording (.wav/.mp3/.m4a/.flac/.ogg)")
-    ap.add_argument("--hook", type=Path, default=None, help="Path to hook/climax owner recording (huy_hook.*)")
+    ap.add_argument("--hook", type=Path, default=None, help="Path to hook owner recording (huy_hook.* / ref_hook.*)")
+    ap.add_argument("--climax", type=Path, default=None, help="Path to climax owner recording (huy_climax.* / ref_climax.*)")
     ap.add_argument("--story", type=Path, default=None, help="Path to main storytelling owner recording (huy_story.*)")
     ap.add_argument("--finale", type=Path, default=None, help="Path to question/finale owner recording (huy_finale.*)")
     ap.add_argument("--ref-text", default="", help="Exact verbatim transcript matching the sliced 8-12s owner reference WAV")
@@ -444,7 +446,7 @@ def main() -> int:
     mood_sources: dict[str, Path] = {}
     mood_sources.update(_discover_mood_sources(scan_root))
 
-    for mood_key, arg_path in (("hook", args.hook), ("story", args.story), ("finale", args.finale)):
+    for mood_key, arg_path in (("hook", args.hook), ("climax", args.climax), ("story", args.story), ("finale", args.finale)):
         if arg_path is not None:
             mood_sources[mood_key] = arg_path.resolve()
 

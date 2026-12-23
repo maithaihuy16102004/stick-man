@@ -58,6 +58,7 @@ from .motion_fx_and_typo import (
     render_map_text_layer,
     render_on_map_chart,
     render_stroke_draw_icon,
+    render_template_popup_layer,
 )
 from .moving_objects_3d import (
     ASSET_SIZE_LOCK_BOUNDS,
@@ -215,6 +216,7 @@ __all__ = [
     "render_leader_photo_callout",
     "render_callout_layer",
     "render_historical_stamp_template",
+    "render_template_popup_layer",
     "render_map_text_layer",
     "render_stroke_draw_icon",
     "render_kinetic_text_fx",

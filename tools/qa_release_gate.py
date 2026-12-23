@@ -10,6 +10,8 @@ Blocks rendering or batch release whenever ANY of the 5 invariants fail:
 from __future__ import annotations
 
 import argparse
+import hashlib
+from datetime import datetime, timezone
 import json
 import os
 import re
@@ -26,7 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from engine.delivery_policy import DELIVERY_FPS
+from engine.delivery_policy import (DELIVERY_FPS, DELIVERY_POLICY_VERSION, DELIVERY_LUFS,
+                                    DELIVERY_LUFS_TOLERANCE, DELIVERY_LRA_RANGE,
+                                    DELIVERY_TRUE_PEAK, DELIVERY_TAIL_DBFS,
+                                    compute_code_sha256)
 from engine.editor_nhieuchuyen.geo_accuracy_audit import (
     FORBIDDEN_SOURCE_TEXT_RE,
     GeoAccuracyError,
@@ -36,7 +41,7 @@ from engine.editor_nhieuchuyen.renderer import _default_nc_plan
 from engine.editor_nhieuchuyen.tokens import SAFE_B_RATIO, SAFE_L_RATIO, SAFE_R_RATIO, SAFE_T_RATIO
 from engine.universal_script_parser import parse_script
 from tools.export_v23_4_review_pack import _measure_ebur128, _probe_media
-from tools.generate_thumbnail_v2 import audit_thumbnail_layout
+from tools.generate_thumbnail_v2 import _spoken_word_tokens, audit_thumbnail_layout
 
 _CORRIDOR_OR_ROUTE_HINT_RE = re.compile(
     r"(?:tuyến|hành\s*lang|cao\s*tốc|đại\s*lộ|biên\s*giới|nối\s+từ|bay\s+từ|chạy\s+từ|đường\s*tàu|xích\s*đạo|sống\s*núi\s*lửa|"
@@ -47,6 +52,52 @@ _CORRIDOR_OR_ROUTE_HINT_RE = re.compile(
 
 def _norm_txt(txt: Any) -> str:
     return re.sub(r"[^0-9a-zA-ZÀ-ỹ]+", " ", str(txt or "")).strip().upper()
+
+
+def _audit_image_sources(folder: Path) -> list[str]:
+    source_path = folder / "assets" / "script_links" / "source.json"
+    if not source_path.is_file():
+        return []
+    try:
+        rows = json.loads(source_path.read_text(encoding="utf-8")).get("files", [])
+    except (OSError, ValueError, AttributeError):
+        return ["invalid_image_source_manifest"]
+    errors = []
+    required = ("origin_page", "real_location", "capture_date", "rights_holder", "license_terms", "attribution")
+    episode_name = folder.name.casefold()
+    for row in rows:
+        name = str(row.get("path") or "unnamed")
+        for field in required:
+            if not str(row.get(field) or "").strip():
+                errors.append(f"{name}:missing_{field}")
+        evidence = f"{row.get('source_url', '')} {row.get('origin_page', '')} {row.get('real_location', '')}".casefold()
+        if "phu_quoc" in episode_name and re.search(r"da[-_ ]nang", evidence):
+            errors.append(f"{name}:location_conflict_da_nang_vs_phu_quoc")
+    return errors
+
+
+def _audit_voice_contract(folder: Path) -> tuple[list[str], list[dict[str, Any]]]:
+    errors, review = [], []
+    try:
+        manifest = json.loads((folder / "audio" / "tts_manifest.json").read_text(encoding="utf-8"))
+        timing = json.loads((folder / "reports" / "voice_edit_timeline.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"missing_or_invalid_voice_evidence:{exc}"], []
+    for row in manifest.get("shots", []):
+        sid = str(row.get("shot_id") or "")
+        requested, resolved = row.get("owner_mood_requested"), row.get("owner_mood_resolved")
+        if requested not in {"hook", "story", "climax", "finale"} or requested != resolved:
+            errors.append(f"{sid}:mood_mismatch:{requested}:{resolved}")
+        evidence = timing.get("shots", {}).get(sid, {})
+        wav = folder / "audio" / f"{sid}.wav"
+        if not wav.is_file() or evidence.get("wav_sha256") != hashlib.sha256(wav.read_bytes()).hexdigest():
+            errors.append(f"{sid}:word_timings_wav_hash_mismatch")
+        if not evidence.get("word_timings"):
+            errors.append(f"{sid}:missing_measured_word_timings")
+        review.extend({"shot_id": sid, **flag} for flag in evidence.get("suspected_terms", []))
+    if not manifest.get("shots"):
+        errors.append("empty_tts_manifest")
+    return errors, review
 
 
 def _check_audio_tail_clean(media_path: Path) -> dict[str, Any]:
@@ -78,7 +129,7 @@ def _check_audio_tail_clean(media_path: Path) -> dict[str, Any]:
         last_db = round(20.0 * np.log10(max(rms, 1e-7)), 2)
         end_peak = float(np.max(np.abs(tail_seg[-min(tail_seg.size, round(0.004 * sr)):])))
         # Hard abrupt syllable cutoff at boundary exceeds -22 dBFS or leaves loud boundary transient > 0.14
-        clean = (last_db <= -22.0) and (end_peak <= 0.14)
+        clean = (last_db <= DELIVERY_TAIL_DBFS) and (end_peak <= 10 ** (DELIVERY_TAIL_DBFS / 20))
         return {
             "passed": clean,
             "tail_last_12ms_dbfs": last_db,
@@ -141,6 +192,17 @@ def run_pre_render_qa_gate(ep_dir: Path) -> dict[str, Any]:
         z_end = float(sh.get("zoom_end", 6.0))
         cur_iso = str(sh.get("country_iso") or "")
         cur_ll = (float(sh.get("lon", 0.0)), float(sh.get("lat", 0.0)))
+        end_ll = (float(sh.get("end_lon", cur_ll[0])), float(sh.get("end_lat", cur_ll[1])))
+        b0_deg = float(sh.get("bearing_start", sh.get("bearing", 0.0)))
+        b1_deg = float(sh.get("bearing", b0_deg))
+
+        if (
+            abs(z_end - z_start) < 0.04
+            and abs(end_ll[0] - cur_ll[0]) < 1e-4
+            and abs(end_ll[1] - cur_ll[1]) < 1e-4
+            and abs(b1_deg - b0_deg) < 0.4
+        ):
+            g2_errors.append(f"{sid}:dead_camera_interval")
 
         if cm == prev_mode and prev_mode:
             g2_errors.append(f"{sid}:consecutive_duplicate_camera_mode:{cm}")
@@ -185,11 +247,23 @@ def run_pre_render_qa_gate(ep_dir: Path) -> dict[str, Any]:
                 if not _CORRIDOR_OR_ROUTE_HINT_RE.search(txt_blob) and float(sh.get("zoom_end", 6.0)) >= 13.0:
                     g2_errors.append(f"{sid}:closeup_non_corridor_route_leak")
 
-        for b_idx, box in enumerate(sh.get("widget_boxes_norm") or []):
-            if len(box) >= 4:
-                x0_n, y0_n, x1_n, y1_n = [float(v) for v in box[:4]]
-                if x0_n < SAFE_L_RATIO - 0.015 or x1_n > SAFE_R_RATIO + 0.015 or y0_n < SAFE_T_RATIO - 0.015 or y1_n > SAFE_B_RATIO + 0.015:
-                    g2_errors.append(f"{sid}:widget_{b_idx}_outside_safe_zone:{box}")
+        wboxes = [b for b in (sh.get("widget_boxes_norm") or []) if isinstance(b, (list, tuple)) and len(b) >= 4]
+        for b_idx, box in enumerate(wboxes):
+            x0_n, y0_n, x1_n, y1_n = [float(v) for v in box[:4]]
+            if x0_n < SAFE_L_RATIO - 0.015 or x1_n > SAFE_R_RATIO + 0.015 or y0_n < SAFE_T_RATIO - 0.015 or y1_n > SAFE_B_RATIO + 0.015:
+                g2_errors.append(f"{sid}:widget_{b_idx}_outside_safe_zone:{box}")
+        for i_b in range(len(wboxes)):
+            ax0, ay0, ax1, ay1 = [float(v) for v in wboxes[i_b][:4]]
+            for j_b in range(i_b + 1, len(wboxes)):
+                bx0, by0, bx1, by1 = [float(v) for v in wboxes[j_b][:4]]
+                ix0, iy0 = max(ax0, bx0), max(ay0, by0)
+                ix1, iy1 = min(ax1, bx1), min(ay1, by1)
+                if ix1 > ix0 and iy1 > iy0:
+                    inter = (ix1 - ix0) * (iy1 - iy0)
+                    union = max(1e-6, (ax1 - ax0) * (ay1 - ay0) + (bx1 - bx0) * (by1 - by0) - inter)
+                    iou = inter / union
+                    if iou > 0.02:
+                        g2_errors.append(f"{sid}:widget_box_collision_iou={iou:.2f}")
 
     gate2 = {
         "passed": len(g2_errors) == 0,
@@ -242,6 +316,16 @@ def run_pre_render_qa_gate(ep_dir: Path) -> dict[str, Any]:
                 g3_errors.append(f"{sid}:forbidden_source_attribution:{t_str[:60]}")
                 break
 
+    from engine.editorial_evidence import image_evidence_errors, build_claim_table
+    g3_errors.extend(image_evidence_errors(folder, timeline.get("shots") or []))
+    claims = build_claim_table(folder, timeline.get("shots") or [])
+    g3_errors.extend(f"{row['shot']}:claim_source_date_unverified:{row['claim'][:90]}"
+                     for row in claims["claims"] if row["status"] != "VERIFIED")
+    context_errors = []
+    for scene in list(maps.values()) + list(globes.values()):
+        layers = scene.get("mapeffect_layers") or {}
+        context_errors.extend(f"{scene['id']}:{issue}" for issue in layers.get("context_errors", []))
+    g3_errors.extend(context_errors)
     gate3 = {"passed": len(g3_errors) == 0, "errors": g3_errors}
     all_errs = g1_errors + g2_errors + g3_errors
     return {
@@ -256,7 +340,101 @@ def run_pre_render_qa_gate(ep_dir: Path) -> dict[str, Any]:
             "editorial_cards_and_clean_ui": gate3,
         },
         "camera_report": cam_rep,
+        "visual_context_errors": context_errors,
+        "claim_source_table": claims,
     }
+
+
+def _audit_render_report_gates(folder: Path) -> tuple[list[str], dict[str, Any]]:
+    """Verify nc_render_report photo warnings (white-BG rejection) and <=2.5s visual event gaps."""
+    rep_path = folder / "reports" / "nc_render_report.json"
+    if not rep_path.is_file():
+        return [], {"present": False, "white_bg_rejected": 0, "dead_visual_gaps": []}
+    try:
+        rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"invalid_nc_render_report:{exc}"], {"present": True, "parse_error": str(exc)}
+
+    errors: list[str] = []
+    white_rej = 0
+    for warn in (rep.get("photo_warnings") or []):
+        if not isinstance(warn, dict):
+            continue
+        reason = str(warn.get("reason") or warn.get("warning") or "")
+        if "white_background_diagram_rejected" in reason:
+            white_rej += 1
+            sid = str(warn.get("shot_id") or "SHOT")
+            pid = str(warn.get("photo_id") or "")
+            errors.append(f"{sid}:white_background_diagram_rejected:{pid}")
+
+    events_by_shot: dict[str, list[float]] = {}
+    raw_events = rep.get("visual_events") or []
+    for ev in raw_events:
+        if not isinstance(ev, dict):
+            continue
+        sid = str(ev.get("shot_id") or "").strip()
+        if sid and ev.get("at_seconds") is not None:
+            events_by_shot.setdefault(sid, []).append(float(ev["at_seconds"]))
+
+    dead_gaps: list[dict[str, Any]] = []
+    if raw_events:
+        tl: dict[str, Any] = {}
+        fps = max(1.0, float(rep.get("fps") or DELIVERY_FPS))
+        rep_total_frames = int(rep.get("total_frames") or 0)
+        tl_json_path = folder / "episode_timeline.json"
+        if tl_json_path.is_file():
+            try:
+                tl_cand = json.loads(tl_json_path.read_text(encoding="utf-8"))
+                cand_shots = tl_cand.get("shots") or []
+                cand_end = int(cand_shots[-1].get("end_frame", 0)) if cand_shots else 0
+                if cand_shots and (rep_total_frames <= 0 or abs(cand_end - rep_total_frames) <= 2):
+                    tl = tl_cand
+                    fps = max(1.0, float(rep.get("fps") or tl.get("fps") or DELIVERY_FPS))
+            except Exception:
+                tl = {}
+        if not tl and events_by_shot:
+            ordered_sids: list[str] = []
+            for ev in raw_events:
+                sid = str((ev or {}).get("shot_id") or "").strip() if isinstance(ev, dict) else ""
+                if sid and sid not in ordered_sids:
+                    ordered_sids.append(sid)
+            if len(ordered_sids) >= 2 and rep_total_frames > 0:
+                total_dur_s = rep_total_frames / fps
+                starts_s = [min(events_by_shot[sid]) for sid in ordered_sids]
+                # Only trust event-derived shot windows when first/last spans stay ordered and bounded.
+                if all(starts_s[i] <= starts_s[i + 1] + 0.05 for i in range(len(starts_s) - 1)) and starts_s[-1] < total_dur_s:
+                    tl = {
+                        "fps": fps,
+                        "shots": [
+                            {
+                                "id": sid,
+                                "start_frame": round(starts_s[idx] * fps),
+                                "end_frame": round((starts_s[idx + 1] if idx + 1 < len(ordered_sids) else total_dur_s) * fps),
+                            }
+                            for idx, sid in enumerate(ordered_sids)
+                        ],
+                    }
+        if not tl:
+            try:
+                tl = parse_script(folder)
+                fps = max(1.0, float(rep.get("fps") or tl.get("fps") or DELIVERY_FPS))
+            except Exception:
+                tl = {}
+        for sh in (tl.get("shots") or []):
+            if not isinstance(sh, dict):
+                continue
+            sid = str(sh.get("id") or "")
+            t0 = float(sh.get("start_frame", 0)) / fps
+            t1 = float(sh.get("end_frame", 0)) / fps
+            if (t1 - t0) <= 2.55:
+                continue
+            pts = sorted({t0, t1, *[t for t in events_by_shot.get(sid, []) if t0 - 0.05 <= t <= t1 + 0.05]})
+            max_gap = max((pts[i + 1] - pts[i] for i in range(len(pts) - 1)), default=(t1 - t0))
+            if max_gap > 2.55:
+                dead_gaps.append({"shot_id": sid, "max_gap_s": round(max_gap, 3)})
+                errors.append(f"{sid}:dead_visual_interval_gt_2_5s:{max_gap:.2f}s")
+
+    return errors, {"present": True, "white_bg_rejected": white_rej, "dead_visual_gaps": dead_gaps}
 
 
 def run_post_render_qa_gate(
@@ -270,6 +448,13 @@ def run_post_render_qa_gate(
     """Run all 5 Release QA Gates after render & write <ep_dir>/reports/audit_release_report.json."""
     folder = Path(ep_dir).resolve()
     vid = Path(video_path).resolve()
+    video_sha256 = ""
+    if vid.is_file():
+        digest = hashlib.sha256()
+        with vid.open("rb") as media_stream:
+            for chunk in iter(lambda: media_stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        video_sha256 = digest.hexdigest()
     pre = run_pre_render_qa_gate(folder)
     ep_id = pre["episode_id"]
 
@@ -292,12 +477,12 @@ def run_post_render_qa_gate(
         lufs = ebur.get("integrated_lufs")
         lra = ebur.get("lra_lu")
         tp = ebur.get("true_peak_dbtp")
-        if lufs is None or not (-14.5 <= float(lufs) <= -13.5):
-            g4_errors.append(f"integrated_lufs_out_of_target[-14.5,-13.5]:{lufs}")
-        if strict_lra and (lra is None or not (3.5 <= float(lra) <= 5.0)):
-            g4_errors.append(f"lra_out_of_target[3.5,5.0]:{lra}")
-        if tp is None or float(tp) > -1.0 + 0.05:
-            g4_errors.append(f"true_peak_exceeds_minus_1_0_dbtp:{tp}")
+        if lufs is None or abs(float(lufs) - DELIVERY_LUFS) > DELIVERY_LUFS_TOLERANCE:
+            g4_errors.append(f"integrated_lufs_out_of_target[-14.2,-13.8]:{lufs}")
+        if strict_lra and (lra is None or not (DELIVERY_LRA_RANGE[0] <= float(lra) <= DELIVERY_LRA_RANGE[1])):
+            g4_errors.append(f"lra_out_of_target[3.8,4.5]:{lra}")
+        if tp is None or float(tp) > DELIVERY_TRUE_PEAK:
+            g4_errors.append(f"true_peak_exceeds_minus_1_5_dbtp:{tp}")
         if not tail_chk.get("passed"):
             g4_errors.append(str(tail_chk.get("reason") or "trailing_audio_cutoff"))
 
@@ -342,10 +527,17 @@ def run_post_render_qa_gate(
         gate5: dict[str, Any] = {"passed": False, "status": "FAIL", "errors": ["missing_thumbnail_v2_meta"]}
     else:
         t_aud = audit_thumbnail_layout(meta_use)
+        t_errs = list(t_aud.get("failures") or [])
+        t_words = _spoken_word_tokens(str(meta_use.get("headline") or ""))
+        if len(t_words) > 8 or int(meta_use.get("word_count") or 0) > 8:
+            msg = f"thumbnail_word_count_exceeds_8:{max(len(t_words), int(meta_use.get('word_count') or 0))}"
+            if msg not in t_errs:
+                t_errs.append(msg)
+        g5_passed = bool(t_aud.get("passed")) and not t_errs
         gate5 = {
-            "passed": bool(t_aud.get("passed")),
-            "status": t_aud.get("status"),
-            "errors": list(t_aud.get("failures") or []),
+            "passed": g5_passed,
+            "status": "PASS" if g5_passed else "FAIL",
+            "errors": t_errs,
             "meta": {
                 "headline": meta_use.get("headline"),
                 "lines": meta_use.get("lines"),
@@ -358,7 +550,72 @@ def run_post_render_qa_gate(
         }
 
     all_errors = list(pre["blocked_reasons"]) + g4_errors + list(gate5["errors"])
+    render_rep_errors, render_rep_audit = _audit_render_report_gates(folder)
+    all_errors.extend(render_rep_errors)
+    voice_errors, voice_review = _audit_voice_contract(folder)
+    all_errors.extend(voice_errors)
+    sfx_onset_review = []
+    try:
+        ducking = json.loads((folder / "reports" / "audio_ducking_report.json").read_text(encoding="utf-8"))
+        voice_timing = json.loads((folder / "reports" / "voice_edit_timeline.json").read_text(encoding="utf-8"))
+        if ducking.get("sfx_masking_vo"):
+            all_errors.append("sfx_masking_voice_after_ducking")
+        words = [word for row in voice_timing.get("shots", {}).values() for word in row.get("word_timings", [])]
+        for cue in ducking.get("cue_alignment", []):
+            at = float(cue.get("at_seconds", 0))
+            for word in words:
+                if abs(at - float(word["start_s"])) <= 0.08:
+                    sfx_onset_review.append({"at_seconds": at, "cue": cue.get("cue"),
+                                             "word": word["word"], "post_rms_db": cue.get("post_rms_db"),
+                                             "reason": "near_word_onset_requires_human_listening"})
+    except (OSError, ValueError, KeyError) as exc:
+        all_errors.append(f"missing_or_invalid_ducking_evidence:{exc}")
+    transition_review = []
+    if vid.is_file() and probe.get("format", {}).get("duration"):
+        from tools.transition_review import extract_transition_review
+        try:
+            dur_vid = float(probe["format"]["duration"])
+            eff_lock: Path | None = None
+            prev_lock = folder / "reports" / "preview_timeline_lock.json"
+            if prev_lock.is_file():
+                try:
+                    pl_data = json.loads(prev_lock.read_text(encoding="utf-8"))
+                    pl_dur = float(pl_data.get("locked_total_frames", 0)) / max(1.0, float(pl_data.get("fps", 60)))
+                    if abs(pl_dur - dur_vid) <= 1.2:
+                        eff_lock = prev_lock
+                except (OSError, ValueError, TypeError):
+                    eff_lock = None
+            transition_review = extract_transition_review(folder, vid, dur_vid, lock_path=eff_lock)
+        except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+            all_errors.append(f"transition_review_failed:{exc}")
+    code_sha256 = compute_code_sha256(ROOT)
+    human_listening_review = {
+        "status": "PENDING_HUMAN_LISTENING_REVIEW",
+        "requires_human_check": bool(
+            voice_review
+            or sfx_onset_review
+            or any("WARNING" in str(fr.get("review") or "") for fr in transition_review)
+        ),
+        "voice_terms_count": len(voice_review),
+        "sfx_onsets_count": len(sfx_onset_review),
+        "transition_frames_count": len(transition_review),
+        "items": [
+            *[{"category": "voice_term", **it} for it in voice_review],
+            *[{"category": "sfx_onset", **it} for it in sfx_onset_review],
+        ],
+    }
     report: dict[str, Any] = {
+        "voice_terms_for_human_review": voice_review,
+        "sfx_onsets_for_human_review": sfx_onset_review,
+        "voice_contract_errors": voice_errors,
+        "transition_frames_for_human_review": transition_review,
+        "human_listening_review": human_listening_review,
+        "render_report_audit": render_rep_audit,
+        "video_sha256": video_sha256,
+        "code_sha256": code_sha256,
+        "delivery_policy_version": DELIVERY_POLICY_VERSION,
+        "delivery_fps": DELIVERY_FPS,
+        "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "protocol": "VEBAY_V23_5_PRODUCTION_LOCK",
         "episode_id": ep_id,
         "mode": mode,
@@ -390,6 +647,34 @@ def run_post_render_qa_gate(
         tmp.unlink(missing_ok=True)
     report["report_path"] = str(out_json)
     return report
+
+
+def validate_release_report(report: dict[str, Any], video_path: Path) -> dict[str, Any]:
+    """A prior PASS is valid only for the exact current encoded file, code SHA-256, and policy."""
+    if not video_path.is_file():
+        return {"status": "STALE / RECHECK_REQUIRED", "reason": "video_missing"}
+    digest = hashlib.sha256()
+    with video_path.open("rb") as media_stream:
+        for chunk in iter(lambda: media_stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    video_digest = digest.hexdigest()
+    code_digest = compute_code_sha256(ROOT)
+    reasons: list[str] = []
+    if report.get("video_sha256") != video_digest:
+        reasons.append("video_sha256_mismatch")
+    if report.get("code_sha256") != code_digest:
+        reasons.append("code_sha256_mismatch")
+    if report.get("delivery_policy_version") != DELIVERY_POLICY_VERSION:
+        reasons.append("policy_version_mismatch")
+    if report.get("delivery_fps") != DELIVERY_FPS:
+        reasons.append("delivery_fps_mismatch")
+    if not report.get("checked_at_utc"):
+        reasons.append("missing_checked_at_utc")
+    valid = not reasons
+    return {
+        "status": report.get("status") if valid else "STALE / RECHECK_REQUIRED",
+        "reason": "current" if valid else ",".join(reasons),
+    }
 
 
 def main() -> int:
